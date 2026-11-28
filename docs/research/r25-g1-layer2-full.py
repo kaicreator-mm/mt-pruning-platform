@@ -13,7 +13,8 @@ def execute(root):
         need(torch.__version__=="2.5.1+cu121" and torch.cuda.is_available() and torch.cuda.get_device_capability()==(7,0),"V100")
         drv,c,prop=base.helpers();E=c.engine_module;Hybrid=module("r25_g1_full_hybrid",D/"r23_cuda_hybrid_engine_v2.py").Hybrid;ident=g1.identity();ident=dict(ident,parent_operator_source_sha256=ident["source_sha256"],source_sha256=base.sha(P(__file__).read_bytes()));need(not drv.preflight()["blockers"],"resources");pm=json.loads((A1/"prepare-manifest.json").read_bytes());need(pm["checkpoint_fingerprint"]==base.fingerprint(),"checkpoint fingerprint")
         parent=json.loads(base.pin(RR/"r23h-all8-one-swap-prefill-v1/plan.json",base.PARENT_PLAN));l42=next(x for x in parent["candidates"] if x["name"]=="l42_remove63_add120");original=json.loads(base.pinblob(base.SCREEN/"original.json",base.PINS["original.json"]))["candidates"]["96"]["kept"]
-        masks=[None,{int(k):v for k,v in original.items()},{int(k):v for k,v in l42["kept"].items()}];names=["teacher","original96","l42"]
+        masks=[None,original,l42["kept"]];names=["teacher","original96","l42"]
+        need(all(m is None or set(m)==set(map(str,range(1,48))) for m in masks),"Hybrid string-layer masks")
         prior=json.loads(base.pin(RR/"r23h-all8-one-swap-primary-v1/report.json",base.L42_REPORT));need(prior["violations"] if "violations" in prior else prior["primary_violations"],"L42 remains rejected")
         need(not root.exists(),"run root exists");root.mkdir(mode=0o700,parents=True)
         plan=dict(status="R25_G1_BATCH2_LAYER2_RMSNORM_FULL_FIT_PLAN",research=ident,parent_g1_report_sha256=base.sha((R/"r25-g1-operator-variants-v1/report.json").read_bytes()),fit_rows=[0,2],models={n:(None if m is None else base.sha(base.canon({str(k):v for k,v in m.items()}))) for n,m in zip(names,masks)},single_factor="only layer 2 ln1/q_norm/k_norm/ln2 RMSNorm evaluated on CPU; every other operation unchanged",holdout_fresh="FORBIDDEN")
@@ -48,7 +49,7 @@ def execute(root):
     finally:
         for f in locks:f.close()
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--execute",action="store_true");ap.add_argument("--root",type=P,default=R/"r25-g1-layer2-full-v1");q=ap.parse_args();need(q.execute,"execute required");root=q.root;rc=0
+    ap=argparse.ArgumentParser();ap.add_argument("--execute",action="store_true");ap.add_argument("--root",type=P,default=R/"r25-g1-layer2-full-v2");q=ap.parse_args();need(q.execute,"execute required");root=q.root;rc=0
     try:execute(root)
     except Exception as e:
         rc=1;traceback.print_exc()
