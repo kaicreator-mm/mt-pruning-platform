@@ -21,7 +21,7 @@ def verify_plan(plan):
             if rem or add:
                 need(len(rem)==len(add) and 1<=len(rem)<=(1 if rnd==1 else 2),"bounded per-layer swaps")
                 for rid,aid in zip(rem,add):changes.append(dict(layer=int(l),remove=rid,add=aid))
-        need(changes==c["changes"] and 2<=len(changes)<=(5 if rnd==1 else 6),"bounded changes")
+        need(changes==c["changes"] and 2<=len(changes)<=(5 if rnd==1 else (6 if rnd==2 else 8)),"bounded changes")
 def replay(root):
     pm=json.loads((root/"prepare-manifest.json").read_bytes());plan=json.loads(rep.pin(root/"run-plan.json",pm["run_plan_sha256"]));rep.plan_global=plan
     admission=json.loads(rep.pin(root/"admission.json",pm["admission_sha256"]));json.loads(rep.pin(root/"a0-inventory.json",pm["a0_inventory_sha256"]));ah=pm["admission_sha256"]
