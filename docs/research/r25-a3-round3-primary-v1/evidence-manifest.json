@@ -1,0 +1,36 @@
+{
+  "status": "R25_A3_ROUND3_COMPLETE_PRIMARY_GATE_FAIL_ALL_24_BUDGET_EXHAUSTED",
+  "execution_head": "d452bf1e0aa2879a6ed6d0170363d87b010480f1",
+  "execution_tree": "4a951749ef41f524e876fc636507dce0ad20eff9",
+  "run_plan_sha256": "4898280db57b2ba026ab4c8aa401d97e91a9c435bc25bef98efdf8542db3e5d5",
+  "admission_sha256": "0e8a4d50d049325c3b83389832b60dca6851c6fef34f59a470940e7db8f21ec6",
+  "completed_candidates": 24,
+  "completed_candidate_trajectories": 240,
+  "primary_gate_pass": [],
+  "next_node": "A3_BUDGET_EXHAUSTED",
+  "report_sha256": "a056514fbc6c877a95ea41247142dcfa09ed43ba26f67d8640996192be2250a6",
+  "receipt_manifest_sha256": "98eab5d4329465af21240eba58a95eabeca19d74a2cadabf978dede404191a0f",
+  "independent_script_replay_sha256": "df0e5025131a6d4b08e32b144532228bf0bd80897d2b9c2730e062eae2e30bc1",
+  "evidence_archive": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25-a3-round3-primary-v1-evidence.tar.gz",
+    "bytes": 5990603,
+    "sha256": "bd61f104c131a62c0b8639fb6d0e873378f17e18f6e4d17a9f0ec3cf73362ed3"
+  },
+  "exploratory_selection": {
+    "selection_sha256": "21dcae1661f87a6c107d4be60b9810b54b526f3c60f66b6f2ea6b676ccc3044e",
+    "r25p1": {
+      "name": "joint_39_36__l40_58_84__genes_25_32_34__l15_4_6",
+      "mask_sha256": "9e0c724df4fbab1e8197732088db5bd44f0678cf530d15fca483f974e4ba3355",
+      "violations": ["zh-my/decode/nmse"]
+    },
+    "r25p2": {
+      "name": "joint_39_36__l40_58_84__l10_100_42__l15_4_64__gene_32",
+      "mask_sha256": "59392563561e07c739327f4e8f1ec220b5a1da0c45719e3680601a55168446c0",
+      "violations": ["my-zh/prefill/kl"]
+    },
+    "scope": "Exploratory native pilot only; no formal quality admission"
+  },
+  "translation_quality": "NOT_RUN",
+  "holdout_fresh": "NOT_OPENED",
+  "k80_k64": "NOT_AUTHORIZED"
+}
