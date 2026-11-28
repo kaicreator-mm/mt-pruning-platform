@@ -1,5 +1,5 @@
 """R25 G1 batch 2: only layer-2 RMSNorm on CPU during two full Fit prefill batches."""
-import argparse,json,pathlib,resource,sys,time,traceback
+import argparse,importlib.util,json,pathlib,resource,sys,time,traceback
 P=pathlib.Path;R=P.home()/".cache/mt-pruning";D=P(__file__).resolve().parent;DRIFT=R/"r23-cuda-drift-v3";A1=R/"r25-a1-novel-primary-v1";RR=R/"r23-results"
 def module(name,path):
     s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
