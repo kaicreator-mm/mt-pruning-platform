@@ -1,0 +1,31 @@
+{
+  "status": "R25_G1_FULL_PROBE_INCONCLUSIVE_IMPLEMENTATION_NOT_TRIGGERED",
+  "gpu_proxy_qualification": "UNQUALIFIED",
+  "decision": "Pause GPU precision development after the bounded three-batch line; retain the exact CPU oracle and continue pruning on CPU",
+  "v1": {
+    "execution_head": "7b072f4d03e64734b06c01d7ca15923a5d95f82e",
+    "status": "STARTUP_OR_MASK_CONTRACT_FAILURE_NO_VALID_TRAJECTORY",
+    "admission_sha256": "bd85e6b4b3aacf4f24227a6e39eaed99aa6d6044627c85597cfadfd494694107",
+    "stderr_sha256": "dd6a6f58b5a64488fdbc4dd5cd7278776a2cc45fe590eea76fe3f6bb89518c10",
+    "preservation": "Failed directory retained; no result reused"
+  },
+  "v2": {
+    "execution_head": "f2ea3544816a28230c5ebb1c78fdf8930fba03ab",
+    "status": "COMPLETE_BASELINE_AND_UNINSTRUMENTED_VARIANT_NOT_ADMISSION",
+    "admission_sha256": "94b8a4d5b6d84a2419b7998907d5a2fd1f1d58f9bbacfa0f5cc21c2bc9dd6d7b",
+    "report_sha256": "88972435fb5274c7c60d65699ab60633eb2dee0eeda17a338318602eab673821"
+  },
+  "v3": {
+    "execution_head": "db9a2a2969c7efb1d07d840939f59cee6987cd0e",
+    "execution_tree": "7387c18b39a900d8f7a00afed78d4b9369138fef",
+    "status": "COMPLETE_NOT_ORACLE",
+    "admission_sha256": "90dd1783ee79e81aba7498c9fc2646d20b3f56fd15256b4d2c49e9d393748eb9",
+    "report_sha256": "c26b059bbb00eff2b9c5ce1f610178da85128633fd941df848307520dc4a8c81",
+    "selected_norm_calls_baseline": 0,
+    "selected_norm_calls_corrected": 0,
+    "finding": "The selective RMSNorm path was not triggered. Bit-identical baseline/corrected outputs therefore do not prove that the correction is ineffective"
+  },
+  "batch1_local_evidence": "docs/research/r25-g1-operator-variants-v1/report.json",
+  "g2": "UNQUALIFIED; no reliable full-model GPU proxy and no independent known-mask recalibration",
+  "further_gpu_batches": "STOP_BOUNDED_BUDGET"
+}

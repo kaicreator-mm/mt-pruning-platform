@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/cc/mt-pruning-r25-g1/docs/research/r25-g1-layer2-full.py", line 6, in <module>
+    base=module("r25_g1_full_a1",D/"r25-a1-novel-primary.py");g1=module("r25_g1_full_variants",D/"r25-g1-operator-variants.py")
+  File "/home/cc/mt-pruning-r25-g1/docs/research/r25-g1-layer2-full.py", line 5, in module
+    s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
+NameError: name 'importlib' is not defined
+Traceback (most recent call last):
+  File "/home/cc/mt-pruning-r25-g1/docs/research/r25-g1-layer2-full.py", line 52, in main
+    try:execute(root)
+  File "/home/cc/mt-pruning-r25-g1/docs/research/r25-g1-layer2-full.py", line 33, in execute
+    eng.norm=selective if variant=="layer2_cpu_rmsnorm" else original_norm;eng.new_sequence(3,len(ids));start=time.monotonic();out,routes=eng.forward(ids,masks);elapsed=time.monotonic()-start;selected_logits=out[:,positions].cpu();teacher=selected_logits[0]
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/cc/mt-pruning-r25-g1/docs/research/r23_cuda_hybrid_engine_v2.py", line 76, in forward
+    allowed=m[str(l.idx)];need(len(allowed)==96 and len(set(allowed))==96 and min(allowed)>=0 and max(allowed)<128,"mask")
+KeyError: '1'
