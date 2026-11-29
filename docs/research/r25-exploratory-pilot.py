@@ -3,7 +3,7 @@
 This path is forbidden unless the final A3 report rejects every formal Fit
 candidate. It never opens Holdout/Fresh and never emits production admission.
 """
-import argparse,hashlib,importlib.util,json,os,pathlib,shutil,subprocess,sys,time
+import argparse,hashlib,importlib.util,json,os,pathlib,shutil,subprocess,sys,tarfile,time
 P=pathlib.Path;R=P.home()/".cache/mt-pruning";D=P(__file__).resolve().parent
 def module(name,path):
     s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
@@ -47,10 +47,25 @@ def score(s,c):
     drv=native_driver();proto=drv.load_protocol(D/"r21-native-greedy-completion.py");sc=module("r25_pilot_scorer",D/"r21-native-greedy-score.py");e=sc.evaluator();full,smoke=drv.inputs();raw=(R/"run-d01b-r19/corpus/corpus.jsonl").read_bytes();need(base.sha(raw)==drv.CORPUS_SHA,"corpus");ctx={x["id"]:x for x in map(json.loads,raw.splitlines()) if x["split"]=="validation"}
     bp=R/"native-greedy-runs/128-pilot";cp=R/"native-greedy-runs"/(c["id"]+"-pilot");p,a,ra=sc.read_run(proto,drv,bp,full,smoke);q,b,rb=sc.read_run(proto,drv,cp,full,smoke);need(p["name"]=="128" and q["name"]==c["id"] and p["phase"]==q["phase"]=="pilot","comparison")
     got=sc.compare(e,ctx,a,b,"pilot");got.update(status="R25_EXPLORATORY_NATIVE_PILOT_ONLY",candidate=c["id"],candidate_mask_sha256=c["mask_sha256"],baseline=ra,candidate_receipts=rb,formal_quality_gate="NOT_EVALUATED",holdout_fresh="NOT_OPENED");h=base.publish(DEST_PARENT/(c["id"]+"-pilot-score.json"),got);print(json.dumps(dict(status=got["status"],candidate=c["id"],score_sha256=h,directions=got["directions"]),allow_nan=False))
+def verify_cleanup_archive(archive,bundle,score_path,candidate_id):
+    need(archive.is_file() and not archive.is_symlink(),"raw evidence archive required before cleanup")
+    prefix="native-greedy-runs/"+candidate_id+"-pilot/";required={prefix+"runs.jsonl",prefix+"complete.json"}
+    for i in range(8):required.update(prefix+f"request-{i:03d}/"+n for n in ("request.json","response.json","server.log"))
+    with tarfile.open(archive,"r:gz") as tf:
+        names=set()
+        for m in tf:
+            need(not m.issym() and not m.islnk(),"safe archive links")
+            if m.isfile():
+                names.add(m.name)
+                with tf.extractfile(m) as f:
+                    while f.read(1<<20):pass
+        need(required<=names,"complete raw native archive")
+        for name,current in ((prefix+"runs.jsonl",score_path.parent.parent/"native-greedy-runs"/(candidate_id+"-pilot")/"runs.jsonl"),("r25-exploratory/"+candidate_id+"-pilot-score.json",score_path),("r25-exploratory/"+candidate_id+"-f16/receipt.json",bundle/"receipt.json")):
+            with tf.extractfile(name) as f:need(f.read()==current.read_bytes(),"archive/current byte binding "+name)
 def cleanup(s,c):
     sp=D/"r25-exploratory-selection.json";sel=json.loads(sp.read_bytes());need(c["id"]=="r25p1" and len(sel["candidates"])==2,"cleanup only first of two")
     score_path=DEST_PARENT/(c["id"]+"-pilot-score.json");need(score_path.is_file(),"score before cleanup");sl,pub=slicer_publisher();bundle=DEST_PARENT/(c["id"]+"-f16");receipt=json.loads((bundle/"receipt.json").read_bytes());a=receipt["artifact"];model=bundle/"model.gguf";need(model.stat().st_size==a["bytes"] and sl.sha_file(model)==a["sha256"],"artifact before cleanup")
-    model.unlink();rec=dict(status="R25_REBUILDABLE_EXPLORATORY_GGUF_BYTES_REMOVED",candidate=c["id"],removed="model.gguf only; receipts, raw native evidence and score retained",artifact_sha256=a["sha256"],rebuild=dict(source=str(SOURCE),source_sha256=receipt["artifact"]["source_sha256"],mask_sha256=c["mask_sha256"],slicer="r20-p13-direct-gguf-slice.py",publisher="r22-atomic-model-publication.py"));h=base.publish(bundle/"cleanup-receipt.json",rec);print(json.dumps(dict(status=rec["status"],cleanup_sha256=h)))
+    verify_cleanup_archive(R/(c["id"]+"-exploratory-evidence.tar.gz"),bundle,score_path,c["id"]);model.unlink();rec=dict(status="R25_REBUILDABLE_EXPLORATORY_GGUF_BYTES_REMOVED",candidate=c["id"],removed="model.gguf only; receipts, raw native evidence and score retained",artifact_sha256=a["sha256"],rebuild=dict(source=str(SOURCE),source_sha256=receipt["artifact"]["source_sha256"],mask_sha256=c["mask_sha256"],slicer="r20-p13-direct-gguf-slice.py",publisher="r22-atomic-model-publication.py"));h=base.publish(bundle/"cleanup-receipt.json",rec);print(json.dumps(dict(status=rec["status"],cleanup_sha256=h)))
 def selftest():
     sl,pub=slicer_publisher();sl.selftest();pub.selftest(sl);drv=native_driver();proto=drv.load_protocol(D/"r21-native-greedy-completion.py");sc=module("r25_pilot_scorer",D/"r21-native-greedy-score.py");sc.selftest(proto,sc.evaluator());print(json.dumps(dict(status="PASS_R25_EXPLORATORY_SLICER_PUBLISHER_SCORER_SELFTESTS",real_model="NOT_RUN")))
 def main():

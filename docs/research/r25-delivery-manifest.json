@@ -19,7 +19,8 @@
     "a3_round3": "docs/research/r25-a3-round3-primary-v1/evidence-manifest.json",
     "g1_closeout": "docs/research/r25-g1-layer2-full-v3/evidence-manifest.json",
     "exploratory_p1": "docs/research/r25-exploratory/r25p1/evidence-manifest.json",
-    "exploratory_p2": "docs/research/r25-exploratory/r25p2/evidence-manifest.json"
+    "exploratory_p2": "docs/research/r25-exploratory/r25p2/evidence-manifest.json",
+    "independent_batch_review": "docs/research/r25-independent-batch-review.md"
   },
   "final_fit_report_sha256": "a056514fbc6c877a95ea41247142dcfa09ed43ba26f67d8640996192be2250a6",
   "final_fit_independent_replay_sha256": "df0e5025131a6d4b08e32b144532228bf0bd80897d2b9c2730e062eae2e30bc1",
@@ -54,6 +55,11 @@
     "en-zh": 0.0,
     "en-my": 0.0,
     "my-en": -0.06876393711079487
+  },
+  "pilot_output_flags": {
+    "zh-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "en-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "note": "Both exploratory candidates have the same repetition flags as the historical teacher pilot on these two smoke outputs; score deltas must not be quoted without this context"
   },
   "k96_quality_result": "FORMAL_PRIMARY_FIT_FAIL; exploratory native smoke only, not a formal quality result",
   "k80_quality_result": "NOT_RUN_NOT_AUTHORIZED",

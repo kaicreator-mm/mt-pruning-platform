@@ -31,6 +31,11 @@
     "en-my": 0.0,
     "my-en": -0.06876393711079487
   },
+  "pilot_output_flags": {
+    "zh-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "en-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "note": "Repetition flags did not worsen versus the historical teacher pilot; the +4.200 zh-my smoke delta must be read with this output context"
+  },
   "scope": "One smoke sample per direction plus two deterministic repeats; exploratory only, not a formal quality gate and not authorization for K80/K64",
   "evidence_archive": {
     "path_v100": "/home/cc/.cache/mt-pruning/r25p2-exploratory-evidence.tar.gz",
