@@ -1,0 +1,152 @@
+{
+  "binary_sha256": "7c3b9d554c81a7cb770a9da481ffef6554779a8d42c4c3fb8d44664d3186c7dd",
+  "files": {
+    "cpu.jsonl": "27ea84055aa4a165708f38f8d47fe890217284e762644cce23a0d19c2c0da424",
+    "cpu.log": "f55e0c78a40005fb2485a28079f311c58b4fd9fef1a1af3fc2d68139e99e44fc",
+    "route-native-v2.cpp": "6af79f1ced7d9896d97294039faa0051c24de3d28954bea0c85e55ee0c877281",
+    "route-native.cpp": "80eeaa73e543e2da13ac0ce4c7ee45e756f886253d64a28602960afdcb4ca7bf",
+    "v2-cpu.jsonl": "bb63bde4ebe8e49c6995b68eae607dd4c355b1bdf91e7075562e852972523b2d",
+    "v2-cpu.log": "1935aee7db52f22126dd8ddadbf48f4142cf811c40f9b3a8e5613db95bc8e1b2",
+    "v2-cuda-default.jsonl": "94b8e28fe11e9852782e30e5af6994b6044bf9dea24afbdf7d6562d29897fba7",
+    "v2-cuda-default.log": "398723198fc7420dc03c3992f68a2b1994a71d7465f2cca94c314244b7815008",
+    "v2-cuda-unfused.jsonl": "94b8e28fe11e9852782e30e5af6994b6044bf9dea24afbdf7d6562d29897fba7",
+    "v2-cuda-unfused.log": "398723198fc7420dc03c3992f68a2b1994a71d7465f2cca94c314244b7815008"
+  },
+  "first_attempt": "FAIL harness read noncontiguous topk view as contiguous; preserved logs; corrected per-row stride in v2",
+  "limits": "Pinned ggml CPU and CUDA backend; logits supplied synthetic, not model router matmul; default CUDA may or may not fuse, no fusion execution trace; no actual model weights or corpus, no A4 qualification. Same-backend pair exact route sets fail in ties. Oracle allows score ties within 1e-6; success exit only verifies invariants, not exact equivalence.",
+  "modes": [
+    "random",
+    "exact_tie",
+    "quantized_tie",
+    "near_tie"
+  ],
+  "runs": {
+    "cpu": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 5.96046e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 2.98023e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 54,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ],
+    "cuda-default": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 47,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ],
+    "cuda-unfused": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 47,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ]
+  },
+  "status": "SYNTHETIC_NATIVE_ROUTING_DIAGNOSTIC_COMPLETED_NOT_A4"
+}
