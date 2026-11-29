@@ -1,0 +1,307 @@
+{
+  "archive_manifest_sha256": "ad12acbbb8799c3d3a7f9fbf7f5dfbb70e30b90298b0702576fc44e29246f5e7",
+  "pair_matches": 6,
+  "report": {
+    "limitations": "Exact CPU BF16 versus native GGUF F16; native token disagreements explicitly retained; no new mask, no causal or quality admission.",
+    "plan_sha256": "f19c885b92a4d2ead79b7a9b4967d9b4d3ae3ae20cda42b44b3ab064fd4119f3",
+    "rows": [
+      {
+        "cpu_argmax": {
+          "128": 1502,
+          "96": 17192,
+          "r26e1": 17192
+        },
+        "id": "calibration:zh-en:781",
+        "native_next": {
+          "128": 1502,
+          "96": 17192
+        },
+        "pair_margin": {
+          "128": 1.0,
+          "96": -1.25,
+          "r26e1": -1.375
+        },
+        "position": 8,
+        "sha256": "dd933cb7319c4697b66314f27a186f6bf67cabce5dcc444b17e50008476da770"
+      },
+      {
+        "cpu_argmax": {
+          "128": 20325,
+          "96": 12209,
+          "r26e1": 12209
+        },
+        "id": "calibration:zh-en:163",
+        "native_next": {
+          "128": 20325,
+          "96": 12209
+        },
+        "pair_margin": {
+          "128": 0.875,
+          "96": -2.0,
+          "r26e1": -2.25
+        },
+        "position": 9,
+        "sha256": "13b0b01b8532b3c0a6a906c626dbfefa1b0f51cec6aa3ca0e9f3838d6847630e"
+      },
+      {
+        "cpu_argmax": {
+          "128": 341,
+          "96": 1307,
+          "r26e1": 1307
+        },
+        "id": "calibration:zh-en:348",
+        "native_next": {
+          "128": 341,
+          "96": 1307
+        },
+        "pair_margin": {
+          "128": 2.5,
+          "96": -3.375,
+          "r26e1": -3.625
+        },
+        "position": 13,
+        "sha256": "e00ba2c8ab6364dcf2f1e3429e948bb5764cba6e01e875bec2bc46bd72f4f533"
+      },
+      {
+        "cpu_argmax": {
+          "128": 3790,
+          "96": 7693,
+          "r26e1": 7693
+        },
+        "id": "calibration:my-en:394",
+        "native_next": {
+          "128": 3790,
+          "96": 416
+        },
+        "pair_margin": {
+          "128": 12.9375,
+          "96": -1.375,
+          "r26e1": -1.375
+        },
+        "position": 13,
+        "sha256": "cada9535c2787e47e4a08068f664f1bd035919766e03ba28ed1c15f461b78fa7"
+      },
+      {
+        "cpu_argmax": {
+          "128": 7910,
+          "96": 3381,
+          "r26e1": 3381
+        },
+        "id": "calibration:my-en:65",
+        "native_next": {
+          "128": 7910,
+          "96": 3381
+        },
+        "pair_margin": {
+          "128": 0.25,
+          "96": -0.25,
+          "r26e1": -0.875
+        },
+        "position": 3,
+        "sha256": "ba3a9dfd2c1cb7e4401e2279661654db783cb6b4bd50e4451db67af3ab090e05"
+      },
+      {
+        "cpu_argmax": {
+          "128": 44077,
+          "96": 44077,
+          "r26e1": 628
+        },
+        "id": "calibration:zh-en:352",
+        "native_next": {
+          "96": 44077,
+          "r26e1": 628
+        },
+        "pair_margin": {
+          "128": 1.5,
+          "96": 0.125,
+          "r26e1": -0.75
+        },
+        "position": 0,
+        "sha256": "ca8be313119991e8edd92d4b3f1d88a361845cc68cd9a99da3e139c926088063"
+      },
+      {
+        "cpu_argmax": {
+          "128": 7297,
+          "96": 11,
+          "r26e1": 11
+        },
+        "id": "calibration:zh-en:159",
+        "native_next": {
+          "96": 7297,
+          "r26e1": 11
+        },
+        "pair_margin": {
+          "128": 1.375,
+          "96": -0.375,
+          "r26e1": -0.375
+        },
+        "position": 33,
+        "sha256": "91a2b0c83acc7ab84c4c4c2c9f121a951bd3584eec21882e1ae53c4b1df28de4"
+      },
+      {
+        "cpu_argmax": {
+          "128": 218,
+          "96": 218,
+          "r26e1": 218
+        },
+        "id": "calibration:zh-my:470",
+        "native_next": {
+          "96": 239,
+          "r26e1": 218
+        },
+        "pair_margin": {
+          "128": -2.625,
+          "96": -0.125,
+          "r26e1": -0.125
+        },
+        "position": 5,
+        "sha256": "1b710a6aba4ea56190501a4242c57e464b6a6283c27e69e9e35540d6ba20f970"
+      },
+      {
+        "cpu_argmax": {
+          "128": 239,
+          "96": 118580,
+          "r26e1": 118580
+        },
+        "id": "calibration:zh-my:747",
+        "native_next": {
+          "128": 239,
+          "96": 118580
+        },
+        "pair_margin": {
+          "128": 1.375,
+          "96": -5.25,
+          "r26e1": -5.125
+        },
+        "position": 48,
+        "sha256": "dcfc5eabd1857d0dbf12c72eb9c79fa79e472d36283c53880aea5ce72ac86638"
+      },
+      {
+        "cpu_argmax": {
+          "128": 3356,
+          "96": 3356,
+          "r26e1": 3356
+        },
+        "id": "calibration:my-zh:642",
+        "native_next": {
+          "128": 3356,
+          "96": 20139
+        },
+        "pair_margin": {
+          "128": 0.125,
+          "96": 0.25,
+          "r26e1": 0.125
+        },
+        "position": 0,
+        "sha256": "ac915daef1892ab5084346d304cbc88f96f7b2b8e3ba9b01472ae0a386e96088"
+      }
+    ],
+    "status": "R26_DIVERGENCE_DIAGNOSTIC_COMPLETE_NOT_ADMISSION",
+    "teacher_digest": "0d1fb958cefa104dfc2f187cbb74da2ed33735437160248f7bc05261b94bbc94"
+  },
+  "report_sha256": "06131df9daa9096c960ee0a722a6931e3d8dc8a40a6238afe47219d322bf6022",
+  "rows": [
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:zh-en:781",
+      "matches": {
+        "128": true,
+        "96": true
+      },
+      "position": 8,
+      "receipt_sha256": "dd933cb7319c4697b66314f27a186f6bf67cabce5dcc444b17e50008476da770"
+    },
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:zh-en:163",
+      "matches": {
+        "128": true,
+        "96": true
+      },
+      "position": 9,
+      "receipt_sha256": "13b0b01b8532b3c0a6a906c626dbfefa1b0f51cec6aa3ca0e9f3838d6847630e"
+    },
+    {
+      "first_route_difference_vs128": 2,
+      "id": "calibration:zh-en:348",
+      "matches": {
+        "128": true,
+        "96": true
+      },
+      "position": 13,
+      "receipt_sha256": "e00ba2c8ab6364dcf2f1e3429e948bb5764cba6e01e875bec2bc46bd72f4f533"
+    },
+    {
+      "first_route_difference_vs128": 2,
+      "id": "calibration:my-en:394",
+      "matches": {
+        "128": true,
+        "96": false
+      },
+      "position": 13,
+      "receipt_sha256": "cada9535c2787e47e4a08068f664f1bd035919766e03ba28ed1c15f461b78fa7"
+    },
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:my-en:65",
+      "matches": {
+        "128": true,
+        "96": true
+      },
+      "position": 3,
+      "receipt_sha256": "ba3a9dfd2c1cb7e4401e2279661654db783cb6b4bd50e4451db67af3ab090e05"
+    },
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:zh-en:352",
+      "matches": {
+        "96": true,
+        "r26e1": true
+      },
+      "position": 0,
+      "receipt_sha256": "ca8be313119991e8edd92d4b3f1d88a361845cc68cd9a99da3e139c926088063"
+    },
+    {
+      "first_route_difference_vs128": 2,
+      "id": "calibration:zh-en:159",
+      "matches": {
+        "96": false,
+        "r26e1": true
+      },
+      "position": 33,
+      "receipt_sha256": "91a2b0c83acc7ab84c4c4c2c9f121a951bd3584eec21882e1ae53c4b1df28de4"
+    },
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:zh-my:470",
+      "matches": {
+        "96": false,
+        "r26e1": true
+      },
+      "position": 5,
+      "receipt_sha256": "1b710a6aba4ea56190501a4242c57e464b6a6283c27e69e9e35540d6ba20f970"
+    },
+    {
+      "first_route_difference_vs128": 2,
+      "id": "calibration:zh-my:747",
+      "matches": {
+        "128": true,
+        "96": true
+      },
+      "position": 48,
+      "receipt_sha256": "dcfc5eabd1857d0dbf12c72eb9c79fa79e472d36283c53880aea5ce72ac86638"
+    },
+    {
+      "first_route_difference_vs128": 1,
+      "id": "calibration:my-zh:642",
+      "matches": {
+        "128": true,
+        "96": false
+      },
+      "position": 0,
+      "receipt_sha256": "ac915daef1892ab5084346d304cbc88f96f7b2b8e3ba9b01472ae0a386e96088"
+    }
+  ],
+  "status": "AUTHOR_COMPACT_REPLAY_NOT_INDEPENDENT_ACCEPTANCE",
+  "token_matches": 16
+}
