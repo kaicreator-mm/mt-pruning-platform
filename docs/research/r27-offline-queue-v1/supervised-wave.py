@@ -7,7 +7,7 @@ def receipt(path,record):
  tmp=path.with_suffix(".pending")
  with tmp.open("x") as f:json.dump(record,f,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
  os.link(tmp,path);tmp.unlink()
-def run(argv,dest,env,deadline,*,preflight):
+def run(argv,dest,env,deadline,*,preflight,cwd=None,monitor=None,max_log_bytes=32<<20):
  # Caller binds trusted executable/argv/env, exact locks and admission. Not a real launcher.
  need(deadline>0 and not dest.exists(),"new destination/deadline")
  preflight();dest.mkdir(mode=0o700)
@@ -32,9 +32,11 @@ def run(argv,dest,env,deadline,*,preflight):
  try:
   with (dest/"stdout.log").open("xb") as out,(dest/"stderr.log").open("xb") as err:
    preflight();need(not cancel[0],"cancel before spawn")
-   proc=subprocess.Popen(argv,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)
+   proc=subprocess.Popen(argv,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True,cwd=cwd)
    while True:
     if cancel[0]:reason="CANCELLED";break
+    if os.fstat(out.fileno()).st_size+os.fstat(err.fileno()).st_size>max_log_bytes:reason="LOG_BUDGET_EXCEEDED";break
+    if monitor is not None:monitor()
     if time.monotonic()-start>=deadline:reason="TIMEOUT";break
     rc=proc.poll()
     if rc is not None:reason="EXIT_ZERO" if rc==0 else "EXIT_NONZERO";break

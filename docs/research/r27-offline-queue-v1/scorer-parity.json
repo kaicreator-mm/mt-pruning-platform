@@ -1,0 +1,72 @@
+{
+  "bootstrap": {
+    "groups": 32,
+    "index_sha256": "84b61dab341b38e4b29f0f28e7a4ac88d11fda9ad5cdfdaf0f173a35da088592",
+    "limits": "Research intervals only, not formal noninferiority. Linear empirical quantile, shared aligned-group resampling. Actual pinned scorer parity and independent review required.",
+    "models": {
+      "candidate": {
+        "ci95": {
+          "en-my": [
+            -22.304974534553452,
+            12.967723724894453
+          ],
+          "en-zh": [
+            -24.167020104485232,
+            13.130471099228508
+          ],
+          "my-en": [
+            -20.32711277510162,
+            11.880896007159192
+          ],
+          "my-zh": [
+            -24.167020104485232,
+            13.130471099228508
+          ],
+          "zh-en": [
+            -20.32711277510162,
+            11.880896007159192
+          ],
+          "zh-my": [
+            -22.304974534553452,
+            12.967723724894453
+          ]
+        },
+        "delta": {
+          "en-my": -4.882022449978962,
+          "en-zh": -5.79673763271343,
+          "my-en": -4.365632217353038,
+          "my-zh": -5.79673763271343,
+          "zh-en": -4.365632217353038,
+          "zh-my": -4.882022449978962
+        },
+        "one_sided_bonferroni_lower": {
+          "en-my": -26.33552416777767,
+          "en-zh": -28.086187482356348,
+          "my-en": -23.375487540896533,
+          "my-zh": -28.086187482356348,
+          "zh-en": -23.375487540896533,
+          "zh-my": -26.33552416777767
+        },
+        "research_numeric_pass": false
+      }
+    },
+    "replicates": 10000,
+    "seed": 270029,
+    "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  "comparisons": 1188,
+  "dependencies": {
+    "colorama": "0.4.6",
+    "lxml": "6.2.0",
+    "numpy": "2.5.5",
+    "portalocker": "4.4.2",
+    "regex": "2026.11.25",
+    "sacrebleu": "2.6.0",
+    "tabulate": "0.10.0"
+  },
+  "limits": "Synthetic public phrases only; 10k bootstrap executed, 64 shared draws independently compared via pinned scorer; no historical or prospective protected data.",
+  "max_abs_error": 2.842170943040401e-14,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "status": "SYNTHETIC_PINNED_SCORER_PARITY_PASS",
+  "version": "2.6.0"
+}
