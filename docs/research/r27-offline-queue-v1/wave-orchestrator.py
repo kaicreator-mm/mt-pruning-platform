@@ -44,7 +44,7 @@ def run(queue_bytes,root,lock_paths,hooks):
  need(root==root.resolve() and not root.exists(),"new run root only")
  # Lock and preflight happen before any staging. External trusted hooks required.
  with locks(lock_paths) as locked:
-  hooks.preflight("initial");root.mkdir(mode=0o700);(root/"traces").mkdir();(root/"process").mkdir();(root/"stages").mkdir()
+  root.mkdir(mode=0o700);(root/"traces").mkdir();(root/"process").mkdir();(root/"stages").mkdir()
   records={};stage="identity"
   def check():
    locked();hooks.preflight(stage)
@@ -52,9 +52,9 @@ def run(queue_bytes,root,lock_paths,hooks):
    seconds=hooks.stage_seconds(name) if hasattr(hooks,"stage_seconds") else 30
    return sd.run(fn,root/"stages"/(name+".json"),seconds,check,locked,hooks.export_stage_state,hooks.restore_stage_state)
   try:
-   bounded("identity",hooks.identity)
+   stage="initial";bounded("initial-preflight",lambda:None)
+   stage="identity";bounded("identity",hooks.identity)
    for stage in ("build_noop","full128","noop128","noop_gate","build_masked","masked128","compact96","masked_gate"):
-    check()
     if stage=="build_noop":bounded(stage,lambda:hooks.build_noop(root));continue
     if stage=="build_masked":
      bounded(stage,lambda:(verify_receipts(root,records,q,subset={"full128","noop128"}),hooks.build_masked(root)));continue
@@ -63,22 +63,28 @@ def run(queue_bytes,root,lock_paths,hooks):
     if stage=="masked_gate":
      bounded(stage,lambda:(verify_receipts(root,records,q),hooks.masked_gate(root,q)));continue
     for r in [v for v in q["runs"] if v["path"]==stage]:
-     check();k=r["run_id"];need(k not in records,"attempt repeated")
+     k=r["run_id"];need(k not in records,"attempt repeated")
      dest=root/"traces"/k;dest.parent.mkdir(parents=True,exist_ok=True)
      pd=root/"process"/k;pd.parent.mkdir(parents=True,exist_ok=True)
-     argv,env,deadline=hooks.command(r,dest)
-     result=sup.run(argv,pd,env,deadline,preflight=check,cwd=getattr(hooks,"cwd",None),monitor=(lambda:(locked(),hooks.monitor(r,dest))) if hasattr(hooks,"monitor") else locked)
+     argv,env,deadline=bounded("command-"+k.replace("/","-"),lambda:hooks.command(r,dest))
+     result=sup.run(argv,pd,env,deadline,preflight=locked,cwd=getattr(hooks,"cwd",None),monitor=(lambda:(locked(),hooks.monitor(r,dest))) if hasattr(hooks,"monitor") else locked)
      need(result["status"]=="EXIT_ZERO","trajectory failure "+k)
-     record=dict(run_id=k,files=t.inventory(dest,r),process_sha256=t.sha(pd/"process.json"))
-     bounded("validate-"+k.replace("/","-"),lambda:hooks.validate_run(r,dest))
-     if hasattr(hooks,"provenance_receipt"):record.update(hooks.provenance_receipt(r))
+     def validate_and_inventory():
+      record=dict(run_id=k,files=t.inventory(dest,r),process_sha256=t.sha(pd/"process.json"))
+      hooks.validate_run(r,dest)
+      if hasattr(hooks,"provenance_receipt"):record.update(hooks.provenance_receipt(r))
+      atomic(pd/"accepted-output.json",record)
+      return record
+     record=bounded("validate-"+k.replace("/","-"),validate_and_inventory)
      records[k]=record
-     atomic(pd/"accepted-output.json",record)
      # Require observer control at end of each pair, before another row.
      if r["observer"]:bounded("observer-"+k.replace("/","-"),lambda:hooks.observer_pair(root,r))
    bounded("final-receipts",lambda:verify_receipts(root,records,q))
    result=dict(status="ORCHESTRATION_COMPLETE_NOT_INDEPENDENT_ACCEPTANCE",runs=48,queue_sha256=PIN,records=records)
-   atomic(root/"complete.json",result);return result
+   if hasattr(hooks,"provenance_receipt"):
+    result["gate_sha256"]=bounded("gate-hashes",lambda:{n:t.sha(root/n) for n in ("noop-gate.json","masked-gate.json","compact-byte-oracle.json")})
+   bounded("terminal-publish",lambda:atomic(root/"complete.json",result))
+   return result
   except BaseException as e:
    atomic(root/"failed.json",dict(status="STOPPED_PRESERVED",stage=stage,error=type(e).__name__+": "+str(e),completed_runs=len(records),records=records))
    raise
@@ -92,8 +98,8 @@ def synthetic_worker(run_path,dest):
   (d/f"step-{s['step']}.bin").write_bytes(b)
 class Fake:
  def __init__(self,p,fault=None):self.p=p;self.fault=fault;self.events=[];self.spawn=0
- def export_stage_state(self):return dict(events=self.events)
- def restore_stage_state(self,state):self.events=state["events"]
+ def export_stage_state(self):return dict(events=self.events,spawn=self.spawn)
+ def restore_stage_state(self,state):self.events=state["events"];self.spawn=state["spawn"]
  def preflight(self,stage):pass
  def identity(self):self.events.append("identity")
  def build_noop(self,root):

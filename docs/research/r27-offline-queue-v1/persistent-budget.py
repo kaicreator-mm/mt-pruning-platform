@@ -16,12 +16,24 @@ class Authority:
   self.db.execute("CREATE TABLE IF NOT EXISTS events(scope TEXT, seq INTEGER, digest TEXT UNIQUE, payload TEXT, PRIMARY KEY(scope,seq))")
   self.db.execute("INSERT OR IGNORE INTO budgets VALUES(?,?)",(self.scope,self.task))
   need(self.db.execute("SELECT task FROM budgets WHERE scope=?",(self.scope,)).fetchone()[0]==self.task,"different task reuse")
- def append(self,event,review,expected_review_sha,expected_previous):
+ def append(self,event,review,expected_review_sha,expected_previous,*,replay_bytes=None,evidence_bytes=None,mechanism_bytes=None):
   need(dig(review)==expected_review_sha and review["event_sha256"]==dig(event) and review["task_sha256"]==self.task and review["independent"] is True and review["verdict"]=="ACCEPT_EXACT_EVENT","reviewed event")
+  if event["type"] in ("freeze_masks","freeze_winner"):
+   field="evidence_sha256" if event["type"]=="freeze_masks" else "ranking_sha256"
+   for k in (field,"review_sha256"):need(hex64(event[k]) and review[k]==event[k],"frozen evidence identity")
+   need(evidence_bytes is not None and hashlib.sha256(evidence_bytes).hexdigest()==event[field],"actual frozen evidence bytes")
+   evidence=json.loads(evidence_bytes)
+   if event["type"]=="freeze_masks":need(evidence["masks"]==event["masks"],"frozen masks evidence")
+   else:need(evidence["freeze_candidate"]==event["winner"] and evidence["quality_pass"] is True and hex64(evidence["quality_receipt_sha256"]),"frozen ranking/winner")
   if event["type"]=="start":
    need(all(hex64(event[k]) and review[k]==event[k] for k in ("driver_sha256","plan_sha256","input_sha256","model_sha256","attempt_sha256")),"exact wave")
-   if event["wave"].split("/",1)[1]!="teacher":need(review.get("mechanism_verdict")=="ACCEPT_SCOPED_REAL_MASK_EQUIVALENCE" and hex64(review.get("mechanism_receipt_sha256")),"candidate mechanism")
-  if event["type"]=="finish":need(hex64(event["receipt_sha256"]) and hex64(event["attempt_sha256"]) and review["attempt_sha256"]==event["attempt_sha256"] and review["journal_sha256"]==event["receipt_sha256"] and review["actual_requests"]==event["requests"],"journal receipt")
+   if event["wave"].split("/",1)[1]!="teacher":
+    need(review.get("mechanism_verdict")=="ACCEPT_SCOPED_REAL_MASK_EQUIVALENCE" and hex64(review.get("mechanism_receipt_sha256")) and mechanism_bytes is not None and hashlib.sha256(mechanism_bytes).hexdigest()==review["mechanism_receipt_sha256"]==event["mechanism_receipt_sha256"],"candidate mechanism")
+    mech=json.loads(mechanism_bytes);need(mech["verdict"]=="ACCEPT_SCOPED_REAL_MASK_EQUIVALENCE" and mech["model_sha256"]==event["model_sha256"] and mech["independent"] is True,"exact model mechanism receipt")
+  if event["type"]=="finish":
+   need(replay_bytes is not None and hashlib.sha256(replay_bytes).hexdigest()==event["replay_sha256"]==review["replay_sha256"],"actual replay receipt")
+   replay=json.loads(replay_bytes);need(replay["status"]=="NATIVE_WAVE_RECORDS_REPLAYED_NOT_QUALITY" and replay["journal_sha256"]==event["receipt_sha256"] and replay["requests"]==event["requests"] and hex64(replay["plan_sha256"]),"replay result")
+   need(hex64(event["receipt_sha256"]) and hex64(event["attempt_sha256"]) and review["attempt_sha256"]==event["attempt_sha256"] and review["journal_sha256"]==event["receipt_sha256"] and review["actual_requests"]==event["requests"],"journal receipt")
   self.db.execute("BEGIN IMMEDIATE")
   try:
    rows=self.db.execute("SELECT seq,digest,payload FROM events WHERE scope=? ORDER BY seq",(self.scope,)).fetchall()
@@ -29,7 +41,7 @@ class Authority:
    need((rows[-1][1] if rows else None)==expected_previous,"stale event")
    events=[json.loads(raw) for _,_,raw in rows]
    if event["type"]=="finish":
-    starts=[e for e in events if e["type"]=="start"];need(starts and starts[-1]["attempt_sha256"]==event["attempt_sha256"],"exact attempt finish")
+    starts=[e for e in events if e["type"]=="start"];need(starts and starts[-1]["attempt_sha256"]==event["attempt_sha256"] and replay["reservation_sha256"]==dig(starts[-1]),"exact attempt finish")
    if event["type"]=="start":
     need(not any(e["type"]=="start" and e["attempt_sha256"]==event["attempt_sha256"] for e in events),"attempt replay")
     if event["wave"].startswith("confirm/"):

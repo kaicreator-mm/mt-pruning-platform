@@ -31,7 +31,13 @@ def journal_binding(freeze,stats,judgments,journal_bytes,review):
    g,direction=k.rsplit("/",1);x=judgments["models"][name][k]
    need(v["stats"]==stats["models"][name][direction][g] and v["raw_flags"]==x["raw_flags"] and x["native_record_sha256"]==v["native_record_sha256"] and hex64(x["adjudication_receipt_sha256"]),"journal/stat/adjudication binding")
  return models
-def quality(freeze,stats,judgments,review,pins,*,journal_bytes):
+def quality(freeze,stats,judgments,review,pins,*,journal_bytes,bridge_inputs):
+ bridge=mod("quality_bridge","quality-bridge.py")
+ need(review["bridge_authority_sha256"]==digest(bridge_inputs["authority"]),"independent bridge authority")
+ derived=bridge.derive(freeze,**bridge_inputs)
+ need(derived["journal_bytes"]==journal_bytes and derived["stats"]==stats and derived["judgments"]==judgments,"raw capture derived scoring")
+ return _quality(freeze,stats,judgments,review,pins,journal_bytes=journal_bytes)
+def _quality(freeze,stats,judgments,review,pins,*,journal_bytes):
  for n,x in (("freeze",freeze),("stats",stats),("judgments",judgments),("review",review)):bind(x,pins[n])
  need(review["verdict"]=="ACCEPT_SCORING_INPUTS" and review["independent"] is True and review["freeze_sha256"]==pins["freeze"] and review["stats_sha256"]==pins["stats"] and review["judgments_sha256"]==pins["judgments"],"review binding")
  journal_binding(freeze,stats,judgments,journal_bytes,review)

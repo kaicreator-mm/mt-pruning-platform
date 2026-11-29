@@ -47,8 +47,8 @@ def run(fn,receipt,seconds,check,monitor,export,restore):
    try:
     os.setsid()
     for s in (signal.SIGINT,signal.SIGTERM):signal.signal(s,signal.SIG_DFL)
-    check();fn();check()
-    write(pending,dict(status="WORKER_COMPLETE",state=export()))
+    check();value=fn();check()
+    write(pending,dict(status="WORKER_COMPLETE",state=export(),value=value))
     os._exit(0)
    except BaseException as e:
     try:write(pending,dict(status="WORKER_FAILED",error=type(e).__name__))
@@ -64,7 +64,7 @@ def run(fn,receipt,seconds,check,monitor,export,restore):
   need(pending.is_file() and pending.stat().st_size<=8<<20,"worker receipt")
   x=json.loads(pending.read_bytes());need(x["status"]=="WORKER_COMPLETE","worker result")
   monitor();restore(x["state"]);monitor()
-  write(receipt,dict(status="COMPLETED",elapsed=time.monotonic()-start,worker_pid=pid));return
+  write(receipt,dict(status="COMPLETED",elapsed=time.monotonic()-start,worker_pid=pid));return x["value"]
  except BaseException as e:
   stopped=True if pid is None else kill()
   write(receipt,dict(status="FAILED" if stopped else "UNCERTAIN_STOP",error=type(e).__name__,elapsed=time.monotonic()-start,worker_pid=pid))

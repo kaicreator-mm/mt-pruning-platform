@@ -44,20 +44,31 @@ class CountedTransport:
   need(self.sent<len(self.rows) and q==self.proto.body(self.rows[self.sent]["prompt_ids"]) and capture_dir.name==f"request-{self.sent:03d}","exact request/order/budget")
   self.sent+=1
   return self.transport.request_once(port,q,log,timeout,capture_dir)
-def reserve_and_execute(authority,event,review,review_pin,previous,plan,panel_bytes,driver,proto,transport,*,guard):
+def reserve_and_execute(authority,event,review,review_pin,previous,plan,panel_bytes,driver,proto,transport,*,guard,mechanism_bytes=None):
  # Real caller must provide fixed independently admitted driver and guard under
  # canonical locks, not use this as a standalone CLI. No automatic finish/retry.
  rows=bind_plan(plan,event,panel_bytes,proto);guard()
- reservation=authority.append(event,review,review_pin,previous)
+ reservation=authority.append(event,review,review_pin,previous,mechanism_bytes=mechanism_bytes)
  need(reservation["reserved_durably"] is True and reservation["state"]["active"]==event["wave"],"durable reservation")
  counted=CountedTransport(transport,rows,proto);guard()
  driver.execute(plan,rows,counted,sha(canon(event)))
  need(counted.sent==event["reserved"],"incomplete request wave")
- return verify_native_wave(P(plan["destination"]),plan,rows,proto)
-def verify_native_wave(dest,plan,rows,proto):
+ return verify_native_wave(P(plan["destination"]),plan,event,panel_bytes,proto)
+def expected_command(plan,port):
+ need(type(port) is int and 1<=port<=65535,"server port")
+ return [plan["server_binary"],"--model",plan["model"],"--n-gpu-layers","99","--n-cpu-moe","40","--ctx-size","2048","--batch-size","512","--threads","16","--parallel","1","--cache-type-k","f16","--cache-type-v","f16","--no-warmup","--host","127.0.0.1","--port",str(port),"--log-verbosity","2147483647","--temp","0","--top-k","1","--top-p","1","--seed","0","--n-predict","640"]
+def verify_native_wave(dest,plan,event,panel_bytes,proto):
+ rows=bind_plan(plan,event,panel_bytes,proto)
+ need(dest==P(plan["destination"]) and dest==dest.resolve(),"wave path")
+ need({p.name for p in dest.iterdir()}=={"run-plan.json","props.json","server.log","runs.jsonl","complete.json"}|{f"request-{i:03d}" for i in range(len(rows))} and all(not p.is_symlink() for p in dest.iterdir()),"exact wave inventory")
+ need(hex64(plan["runtime_inventory_sha256"]) and hex64(plan["task_sha256"]) and event["runtime_inventory_sha256"]==plan["runtime_inventory_sha256"] and event["task_sha256"]==plan["task_sha256"],"runtime/task identity")
  raw=(dest/"runs.jsonl").read_bytes();journal=[json.loads(x) for x in raw.splitlines()];need(len(journal)==len(rows),"journal coverage")
  comp=json.loads((dest/"complete.json").read_bytes());need(comp["status"]=="NATIVE_GREEDY_RECORDS_COMPLETE_NOT_QUALITY" and comp["requests"]==len(rows) and comp["journal_sha256"]==sha(raw),"complete receipt")
  rp=json.loads((dest/"run-plan.json").read_bytes());need(all(rp[k]==v for k,v in plan.items()) and rp["actual_model_sha256"]==plan["expected_model_sha256"] and rp["model_full_hash_rechecked"] is True,"driver plan receipt")
+ need(rp["admission_sha256"]==sha(canon(event)),"actual reservation")
+ cmd=rp["server_command"];need(isinstance(cmd,list) and cmd.count("--port")==1,"server command")
+ port=cmd[cmd.index("--port")+1];need(isinstance(port,str) and port.isdecimal() and cmd==expected_command(plan,int(port)),"exact server command")
+ props=json.loads((dest/"props.json").read_bytes());need(props["model_path"]==plan["model"],"loaded model path")
  seen={};records=[]
  for idx,(j,row) in enumerate(zip(journal,rows)):
   name=f"request-{idx:03d}";p=dest/name
@@ -66,13 +77,14 @@ def verify_native_wave(dest,plan,rows,proto):
   b={f:(p/f).read_bytes() for f in ("request.json","response.json","server.log")}
   need(all(sha(b[f])==j[k] for f,k in (("request.json","request_sha256"),("response.json","response_sha256"),("server.log","server_log_sha256"))),"raw digest")
   q=json.loads(b["request.json"]);need(q==proto.body(row["prompt_ids"]),"actual sampling request")
-  v=proto.validate(q,json.loads(b["response.json"]),b["server.log"].decode("utf-8",errors="strict"))
+  response=json.loads(b["response.json"]);need(response["model"]==plan["model"] or isinstance(props.get("model_alias"),str) and response["model"]==props["model_alias"],"response model identity")
+  v=proto.validate(q,response,b["server.log"].decode("utf-8",errors="strict"))
   need(all(j[k]==v[k] for k in ("text","raw_tokens","tokens","finish","timings","task","slot")),"journal vs independent replay")
   if row["id"] in seen:need(seen[row["id"]]==(v["raw_tokens"],v["text"]),"repeat")
   else:seen[row["id"]]=(v["raw_tokens"],v["text"])
-  records.append(dict(row_id=row["id"],group=row["group"],direction=row["direction"],repeat=j["repeat"],native_record_sha256=sha(canon(j))))
+  records.append(dict(row_id=row["id"],group=row["group"],direction=row["direction"],repeat=j["repeat"],native_record_sha256=sha(canon(j)),native_record=j))
  need(comp["unique_ids"]==len(seen),"unique IDs")
- return dict(status="NATIVE_WAVE_RECORDS_REPLAYED_NOT_QUALITY",requests=len(rows),journal_sha256=sha(raw),records=records)
+ return dict(status="NATIVE_WAVE_RECORDS_REPLAYED_NOT_QUALITY",requests=len(rows),journal_sha256=sha(raw),plan_sha256=sha((dest/"run-plan.json").read_bytes()),props_sha256=sha((dest/"props.json").read_bytes()),complete_sha256=sha((dest/"complete.json").read_bytes()),reservation_sha256=sha(canon(event)),records=records)
 def synthetic_test():
  driver,proto=modules()
  # Run actual historical execute() control flow with synthetic fixture and fake
@@ -81,8 +93,8 @@ def synthetic_test():
   p=P(d);model=p/"synthetic.gguf";model.write_bytes(b"not-a-model")
   group=[f"g{i}" for i in range(32)];rows=[dict(id=g+"/"+v,group=g,direction=v,split="calibration",flores_split="dev",prompt_ids=[120000,1,2]) for g in group for v in DIRS]
   panel=canon(dict(phase="main",groups=group,rows=rows));attempt="a"*64
-  dest=p/"runs";plan=dict(wave="main/teacher",attempt_sha256=attempt,protocol_sha256=PROTOCOL,model=str(model),expected_model_sha256=sha(model.read_bytes()),destination=str(dest),requests=198,sample_ids=[x["id"] for x in rows]+[next(x["id"] for x in rows if x["direction"]==v) for v in DIRS])
-  ev=dict(type="start",wave=plan["wave"],driver_sha256=DRIVER,plan_sha256=sha(canon(plan)),input_sha256=sha(panel),model_sha256=plan["expected_model_sha256"],attempt_sha256=attempt,reserved=198)
+  dest=p/"runs";plan=dict(wave="main/teacher",attempt_sha256=attempt,protocol_sha256=PROTOCOL,server_binary=str(driver.R20/"build/bin/llama-server"),runtime_inventory_sha256="c"*64,task_sha256="b"*64,model=str(model),expected_model_sha256=sha(model.read_bytes()),destination=str(dest),requests=198,sample_ids=[x["id"] for x in rows]+[next(x["id"] for x in rows if x["direction"]==v) for v in DIRS])
+  ev=dict(type="start",wave=plan["wave"],driver_sha256=DRIVER,plan_sha256=sha(canon(plan)),input_sha256=sha(panel),model_sha256=plan["expected_model_sha256"],attempt_sha256=attempt,reserved=198,runtime_inventory_sha256="c"*64,task_sha256="b"*64)
   want=bind_plan(plan,ev,panel,proto)
   class Sock:
    def __enter__(self):return self
@@ -127,8 +139,15 @@ def synthetic_test():
   # Validate confirmation size separately, with the exact 16 frozen groups.
   cp=dict(phase="confirm",groups=group[:16],rows=[r for r in rows if r["group"] in group[:16]])
   assert len(rows_for(cp,"confirm",proto))==102
+  rp=dest/"run-plan.json";original=rp.read_bytes()
+  for changes in (dict(admission_sha256="0"*64),dict(server_command=["wrong"])):
+   rp.write_bytes(canon(dict(json.loads(original),**changes)))
+   try:verify_native_wave(dest,plan,ev,panel,proto)
+   except ValueError:pass
+   else:raise AssertionError("altered admission/command")
+  rp.write_bytes(original)
   b=dest/"request-000/request.json";b.write_bytes(b.read_bytes()+b" ")
-  try:verify_native_wave(dest,plan,want,proto)
+  try:verify_native_wave(dest,plan,ev,panel,proto)
   except ValueError:pass
   else:raise AssertionError("raw tamper accepted")
  print("PASS actual pinned driver execute control flow with fake server/HTTP, 198 request raw protocol replays, durable reservation/replay rejection, 102 confirmation shape and tamper rejection; no real requests")

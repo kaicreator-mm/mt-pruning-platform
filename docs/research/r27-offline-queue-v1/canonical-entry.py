@@ -20,7 +20,7 @@ def check(anchor,task,review,refs,code_root,now):
  need(task["root"]==anchor["root"] and task["run_root"]==anchor["run_root"] and task["locks"]==anchor["locks"],"canonical paths")
  need(task["registry"]==anchor["registry"] and task["runner_sha256"]==review["runner_sha256"] and task["queue_sha256"]==review["queue_sha256"],"runner/queue/registry")
  return dig(task)
-def validate_terminal(root,out,queue_sha,queue_bytes):
+def validate_terminal(root,out,queue_sha,queue_bytes,*,require_native=False):
  need(isinstance(out,dict) and out.get("status")=="ORCHESTRATION_COMPLETE_NOT_INDEPENDENT_ACCEPTANCE" and out.get("queue_sha256")==queue_sha and out.get("runs")==48,"terminal result")
  need(isinstance(out.get("records"),dict) and len(out["records"])==48 and sum(len(x["files"]) for x in out["records"].values())==512,"terminal inventory")
  need((root/"complete.json").is_file() and json.loads((root/"complete.json").read_bytes())==out and not (root/"failed.json").exists(),"durable terminal receipt")
@@ -28,6 +28,14 @@ def validate_terminal(root,out,queue_sha,queue_bytes):
  q=json.loads(queue_bytes);need(set(out["records"])=={r["run_id"] for r in q["runs"]},"exact terminal runs")
  sp=importlib.util.spec_from_file_location("wave",P(__file__).with_name("wave-orchestrator.py"));w=importlib.util.module_from_spec(sp);sp.loader.exec_module(w)
  w.verify_receipts(root,out["records"],q)
+ if require_native:
+  need(set(out.get("gate_sha256",{}))=={"noop-gate.json","masked-gate.json","compact-byte-oracle.json"},"real gate inventory")
+  for n,h in out["gate_sha256"].items():need(sha(root/n)==h,"gate receipt identity")
+  noop=json.loads((root/"noop-gate.json").read_bytes());masked=json.loads((root/"masked-gate.json").read_bytes());byte=json.loads((root/"compact-byte-oracle.json").read_bytes())
+  need(noop["status"]=="EXACT_FORWARD_NOOP_COMPARISON_NOT_INDEPENDENT_ACCEPTANCE" and noop["positions"]==885 and noop["route_rows"]==41595,"real no-op")
+  need(masked["pass_proposed_threshold"] is True and masked["route_rows"]==41595 and masked["changed"]>0,"real equivalence")
+  need(byte["tensors_verified"]==766,"real byte oracle")
+  need(all("native_binding_sha256" in r and "native_metadata_sha256" in r for r in out["records"].values()),"all native provenance")
  for k in out["records"]:
   p=root/"process"/k/"process.json";pr=json.loads(p.read_bytes())
   need(type(pr.get("exit_code")) is int and pr["exit_code"]==0,"terminal process exit")
@@ -47,8 +55,15 @@ def dispatch(anchor,task,review,refs,code_root,adapter,clock,queue_bytes):
    # Re-fetch/compare authenticated external references, then recheck code before dispatch.
    need(adapter.current_refs()==refs,"receipt changed/revoked");check(anchor,task,review,refs,code_root,clock())
    out=adapter.execute(P(anchor["run_root"]),[P(x) for x in anchor["locks"]])
-   validate_terminal(P(anchor["run_root"]),out,task["queue_sha256"],queue_bytes)
-   db.execute("UPDATE runs SET state='COMPLETE' WHERE scope=? AND state='RESERVED'",(SCOPE,));return out
+   # Fixed real adapter re-acquires canonical locks, verifies final evidence
+   # in a bounded worker, and retains locks through the registry terminal update.
+   if hasattr(adapter,"terminal_guard"):
+    with adapter.terminal_guard(out):
+     need(db.execute("UPDATE runs SET state='COMPLETE' WHERE scope=? AND state='RESERVED'",(SCOPE,)).rowcount==1,"registry terminal transition")
+   else:
+    validate_terminal(P(anchor["run_root"]),out,task["queue_sha256"],queue_bytes)
+    need(db.execute("UPDATE runs SET state='COMPLETE' WHERE scope=? AND state='RESERVED'",(SCOPE,)).rowcount==1,"registry terminal transition")
+   return out
   except BaseException:db.execute("UPDATE runs SET state='FAILED' WHERE scope=? AND state='RESERVED'",(SCOPE,));raise
  finally:db.close()
 def selftest():
@@ -79,7 +94,10 @@ def selftest():
   except ValueError:pass
   else:raise AssertionError("failed return accepted")
   with sqlite3.connect(pp) as db:assert db.execute("SELECT state FROM runs").fetchone()[0]=="FAILED"
-  assert dispatch(a,t,r,refs,p,Fake(),lambda:15,qb)["runs"]==48
+  complete=dispatch(a,t,r,refs,p,Fake(),lambda:15,qb);assert complete["runs"]==48
+  try:validate_terminal(p/"run",complete,qh,qb,require_native=True)
+  except ValueError:pass
+  else:raise AssertionError("fake output accepted as native")
   try:dispatch(a,t,r,refs,p,Fake(),lambda:15,qb)
   except sqlite3.IntegrityError:pass
   else:raise AssertionError("replay")
