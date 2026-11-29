@@ -1,6 +1,6 @@
 """Single reviewed-entry contract, synthetic adapter test. Real CLI stays disabled.
 External authority anchor is supplied by independent handoff, never minted here."""
-import pathlib,hashlib,json,sqlite3,sys,datetime,tempfile,importlib.util,os,time
+import pathlib,hashlib,json,sqlite3,sys,datetime,tempfile,importlib.util,os,time,re,math
 P=pathlib.Path
 def need(v,m):
  if not v:raise ValueError(m)
@@ -20,7 +20,29 @@ def check(anchor,task,review,refs,code_root,now):
  need(task["root"]==anchor["root"] and task["run_root"]==anchor["run_root"] and task["locks"]==anchor["locks"],"canonical paths")
  need(task["registry"]==anchor["registry"] and task["runner_sha256"]==review["runner_sha256"] and task["queue_sha256"]==review["queue_sha256"],"runner/queue/registry")
  return dig(task)
-def validate_terminal(root,out,queue_sha,queue_bytes,*,require_native=False):
+def stage_value(root,name):
+ p=root/"stages"/(name+".json");q=root/"stages"/(name+".worker.json")
+ need(json.loads(p.read_bytes())["status"]=="COMPLETED","stage receipt")
+ x=json.loads(q.read_bytes());need(x["status"]=="WORKER_COMPLETE","worker receipt")
+ return x["value"]
+def gate_evidence(q,records,noop,masked,byte,tensor_names):
+ expected=lambda paths:{r["run_id"]:records[r["run_id"]]["files"] for r in q["runs"] if r["path"] in paths}
+ need(noop["manifest"]==expected({"full128","noop128"}) and masked["manifest"]==expected({"full128","masked128","compact96"}),"gate exact manifest")
+ need(noop["status"]=="EXACT_FORWARD_NOOP_COMPARISON_NOT_INDEPENDENT_ACCEPTANCE" and noop["positions"]==885 and noop["steps"]==64 and noop["route_rows"]==41595,"no-op coverage")
+ need(masked["status"]=="DIAGNOSTIC_COMPARISON_NOT_INDEPENDENT_ACCEPTANCE" and masked["route_rows"]==41595 and masked["pass_proposed_threshold"] is True and type(masked["changed"]) is int and masked["changed"]>0,"physical gate")
+ wanted=[(r["row"]["direction"],st) for r in q["runs"] if r["path"]=="full128" and r["observer"] for st in r["steps"]]
+ steps=masked["steps"];need(len(steps)==len(wanted)==64,"physical step coverage")
+ # Compare by exact direction and step rather than trusting list order.
+ expected_steps={(d,s["step"]):s for d,s in wanted};seen=set();total=changed=0
+ for x in steps:
+  k=(x["direction"],x["step"]["step"]);need(k in expected_steps and k not in seen and x["step"]==expected_steps[k],"physical step identity");seen.add(k)
+  r=x["route"];m=x["logits"];need(type(r["rows"]) is int and r["rows"]==47*x["step"]["tokens"] and type(r["changed"]) is int and 0<=r["changed"]<=r["rows"],"route counts")
+  need(r["set_mismatches"]==r["order_mismatches"]==m["argmax_mismatches"]==0 and all(math.isfinite(v) and 0<=v<=limit for v,limit in ((r["weight_max_abs"],1e-6),(m["max_abs"],1e-3),(m["max_nmse"],1e-6))) and x["threshold_pass"] is True,"physical thresholds")
+  total+=r["rows"];changed+=r["changed"]
+ need(total==masked["route_rows"] and changed==masked["changed"],"physical aggregate")
+ ts=byte["tensor_sha256"]
+ need(byte["status"]=="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE" and byte["metadata_equal_except_expert_count"] is True and byte["tensors_verified"]==len(tensor_names)==766 and set(ts)==tensor_names and all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in ts.values()),"exact tensor inventory")
+def validate_terminal(root,out,queue_sha,queue_bytes,*,require_native=False,native_hooks=None):
  need(isinstance(out,dict) and out.get("status")=="ORCHESTRATION_COMPLETE_NOT_INDEPENDENT_ACCEPTANCE" and out.get("queue_sha256")==queue_sha and out.get("runs")==48,"terminal result")
  need(isinstance(out.get("records"),dict) and len(out["records"])==48 and sum(len(x["files"]) for x in out["records"].values())==512,"terminal inventory")
  need((root/"complete.json").is_file() and json.loads((root/"complete.json").read_bytes())==out and not (root/"failed.json").exists(),"durable terminal receipt")
@@ -32,10 +54,18 @@ def validate_terminal(root,out,queue_sha,queue_bytes,*,require_native=False):
   need(set(out.get("gate_sha256",{}))=={"noop-gate.json","masked-gate.json","compact-byte-oracle.json"},"real gate inventory")
   for n,h in out["gate_sha256"].items():need(sha(root/n)==h,"gate receipt identity")
   noop=json.loads((root/"noop-gate.json").read_bytes());masked=json.loads((root/"masked-gate.json").read_bytes());byte=json.loads((root/"compact-byte-oracle.json").read_bytes())
-  need(noop["status"]=="EXACT_FORWARD_NOOP_COMPARISON_NOT_INDEPENDENT_ACCEPTANCE" and noop["positions"]==885 and noop["route_rows"]==41595,"real no-op")
-  need(masked["pass_proposed_threshold"] is True and masked["route_rows"]==41595 and masked["changed"]>0,"real equivalence")
-  need(byte["tensors_verified"]==766,"real byte oracle")
-  need(all("native_binding_sha256" in r and "native_metadata_sha256" in r for r in out["records"].values()),"all native provenance")
+  need(native_hooks is not None and native_hooks.root==root,"reviewed native contract required")
+  names=native_hooks.terminal_artifacts()
+  gate_evidence(q,out["records"],noop,masked,byte,names)
+  for stage,n in (("noop_gate","noop-gate.json"),("masked_gate","masked-gate.json")):
+   need(stage_value(root,stage)==[None,out["gate_sha256"][n]],"gate worker value")
+  for run in q["runs"]:
+   k=run["run_id"];got=out["records"][k];dest=root/"traces"/k;pd=root/"process"/k
+   need(set(got)=={"run_id","files","process_sha256","native_binding_sha256","native_metadata_sha256"} and got["run_id"]==k,"native record fields")
+   need(json.loads((pd/"accepted-output.json").read_bytes())==got and stage_value(root,"validate-"+k.replace("/","-"))==got,"accepted producer record")
+   native_hooks.verify_binding(run,dest,publish=False)
+  need(stage_value(root,"gate-hashes")==out["gate_sha256"],"terminal gate hashes")
+
  for k in out["records"]:
   p=root/"process"/k/"process.json";pr=json.loads(p.read_bytes())
   need(type(pr.get("exit_code")) is int and pr["exit_code"]==0,"terminal process exit")

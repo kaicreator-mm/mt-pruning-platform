@@ -54,8 +54,8 @@ class FixedAdapter:
   root=P(self.anchor["run_root"])
   with w.locks(LOCKS) as locked:
    stage=mod("owned_terminal","owned-stage.py")
-   seconds=min(3600,self.task["overall_timeout_seconds"])
-   stage.run(lambda:e.validate_terminal(root,out,self.task["queue_sha256"],self.queue,require_native=True),root/"stages"/"canonical-terminal.json",seconds,locked,locked,lambda:{},lambda state:need(state=={},"terminal state"))
+   seconds=min(3600,self.hooks.stage_seconds("canonical-terminal"))
+   stage.run(lambda:e.validate_terminal(root,out,self.task["queue_sha256"],self.queue,require_native=True,native_hooks=self.hooks),root/"stages"/"canonical-terminal.json",seconds,locked,locked,lambda:{},lambda state:need(state=={},"terminal state"))
    locked();yield
  def execute(self,root,locks):
   need(root==P(self.anchor["run_root"]) and locks==LOCKS and root.is_relative_to(ROOT/"r27-mechanism-runs-v1"),"fixed run/locks")
@@ -67,7 +67,7 @@ class FixedAdapter:
      refs=adapter.current_refs();e.check(adapter.anchor,adapter.task,adapter.review,refs,adapter.root,time.time())
     super().preflight(stage)
   hooks=FixedHooks(trust,self.task,self.review,self.queue,*self.args)
-  need(hooks.root==root,"hook root binding")
+  need(hooks.root==root,"hook root binding");self.hooks=hooks
   return w.run(self.queue,root,LOCKS,hooks)
 def initialize(code_root,anchor,transport,inputs,mask,inventory,bias):
  bootstrap(code_root,anchor)

@@ -64,12 +64,15 @@ class RealHooks:
   sp=importlib.util.spec_from_file_location("slicer",SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
   self.preflight("compact_byte_oracle")
   rec=v.compare(self.paths["full128"],self.paths["compact96"],self.mask,s);need(rec["tensors_verified"]==766,"complete tensor inventory")
+  rec.update(source_sha256=a.SOURCE,compact_sha256=a.COMPACT,mask_sha256=a.MASK,source_identity=list(g.ident(self.paths["full128"])),compact_identity=list(g.ident(self.paths["compact96"])))
   w.atomic(self.root/"compact-byte-oracle.json",rec)
   self.cwd.mkdir();(self.root/"inputs").mkdir();g.recheck(self.pins)
+  return g.sha(self.root/"compact-byte-oracle.json")
  def build_noop(self,root):
   need(root==self.root,"root");rec=b.build(self.paths["full128"],root/"noop-artifact",[],a.SOURCE,SOURCE_SIZE,self.reserve()-SOURCE_SIZE)
   need(rec["output_sha256"]==a.SOURCE,"no-op digest")
   p=root/"noop-artifact/masked.gguf";self.paths["noop128"]=p;self.pins[str(p)]=g.ident(p);self.copies-=1
+  return g.sha(root/"noop-artifact/receipt.json")
  def build_masked(self,root):
   need(root==self.root and (root/"noop-gate.json").is_file(),"no-op gate required")
   sp=importlib.util.spec_from_file_location("slicer",SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
@@ -77,6 +80,7 @@ class RealHooks:
   rec=b.build(self.paths["full128"],root/"masked-artifact",patches,a.SOURCE,SOURCE_SIZE,self.reserve()-SOURCE_SIZE)
   p=root/"masked-artifact/masked.gguf";need(rec["regions"]==47 and rec["output_sha256"]!=a.SOURCE,"masked digest")
   self.paths["masked128"]=p;self.pins[str(p)]=g.ident(p);self.copies-=1
+  return g.sha(root/"masked-artifact/receipt.json")
  def command(self,r,dest):
   mode,raw=i.encode(r,self.inputs,self.mask);f=self.root/"inputs"/(r["run_id"].replace("/","-")+".txt")
   b.write_new(f,raw);need(g.sha(f)==a.sha(raw),"input write");self.pins[str(f)]=g.ident(f)
@@ -90,7 +94,7 @@ class RealHooks:
   native=P(str(dest)+".native.tsv")
   if native.exists():need(native.is_file() and not native.is_symlink() and native.stat().st_size<=8<<20,"native metadata budget")
   need(shutil.disk_usage(ROOT).free>=20*2**30,"disk reserve in-flight")
- def validate_run(self,r,dest):
+ def verify_binding(self,r,dest,*,publish=False):
   need(self.task.get("native_provenance_qualified") is True,"native provenance must be independently qualified")
   native_path=P(str(dest)+".native.tsv");need(native_path.is_file() and not native_path.is_symlink() and native_path.stat().st_size<=8<<20,"native metadata")
   raw=native_path.read_bytes();measured=ne.parse(raw,r,self.native)
@@ -105,11 +109,40 @@ class RealHooks:
   contract=dict(models={path:model_sha},inputs={k:a.sha(expected)},runner_sha256=self.task["runner_sha256"],argv={k:argv_sha},backend=self.native["backend"],fusion=self.native["fusion"],vocab=self.native["vocab"],abi=self.native["abi"],loaded_inventory_sha256=self.task["runtime_inventory_sha256"],placement_receipts={k:native_sha})
   meta=dict(run_id=k,model_sha256=model_sha,input_sha256=a.sha(expected),runner_sha256=self.task["runner_sha256"],argv_sha256=argv_sha,process_sha256=ph,backend=contract["backend"],fusion=contract["fusion"],vocab=contract["vocab"],abi=contract["abi"],loaded_inventory_sha256=contract["loaded_inventory_sha256"],placement_receipt_sha256=native_sha,observer=r["observer"],steps=r["steps"],manifest_sha256=bt.dig(manifest))
   envelope=bt.verify(dest,r,meta,contract,pr,manifest,mask=self.mask)
-  w.atomic(pd/"native-binding.json",dict(meta=meta,measured=measured,envelope=envelope,limits="Buffer and mapping evidence, not proof of actual kernel dispatch"))
+  expected_binding=dict(meta=meta,measured=measured,envelope=envelope,limits="Buffer and mapping evidence, not proof of actual kernel dispatch")
+  if publish:w.atomic(pd/"native-binding.json",expected_binding)
+  else:need(json.loads((pd/"native-binding.json").read_bytes())==expected_binding,"native binding evidence changed")
   for step in r["steps"]:
    _,_,tr=t.read(dest/f"step-{step['step']}.bin",step,r["observer"],r["width"],self.mask,"full128" if r["path"]=="noop128" else r["path"])
    if r["observer"]:o.validate(tr,r["path"],step["tokens"],self.mask)
+  return expected_binding
+ def validate_run(self,r,dest):
+  self.verify_binding(r,dest,publish=True)
   self.remaining-=r["upper_bound_bytes"];need(self.remaining>=0,"remaining budget")
+ def terminal_artifacts(self):
+  # Reuse actual producer identity and immutable worker handoff, no repeat
+  # weight hashing. Exact file identities must still match the completed stage.
+  root=self.root;g.recheck(self.pins)
+  def worker(name):
+   p=root/"stages"/(name+".json");q=root/"stages"/(name+".worker.json")
+   need(json.loads(p.read_bytes())["status"]=="COMPLETED","stage terminal")
+   x=json.loads(q.read_bytes());need(x["status"]=="WORKER_COMPLETE","worker terminal");return x
+  identity=worker("identity");need(identity["value"]==g.sha(root/"compact-byte-oracle.json"),"byte oracle producer receipt")
+  for name,path,count in (("build_noop","noop128",0),("build_masked","masked128",47)):
+   sub="noop-artifact" if count==0 else "masked-artifact";p=root/sub/"receipt.json";r=json.loads(p.read_bytes());x=worker(name)
+   target=root/sub/"masked.gguf"
+   need(x["value"]==(g.sha(p) if count==0 else [None,g.sha(p)]) and r["status"]=="BYTE_TRANSFORM_VERIFIED_NOT_FORWARD_EQUIVALENCE" and r["source_sha256"]==a.SOURCE and r["bytes"]==SOURCE_SIZE and r["regions"]==count and r["untouched_bytes_verified"] is True,"artifact producer receipt")
+   need(r["output_sha256"]==a.SOURCE if count==0 else re.fullmatch(r"[0-9a-f]{64}",r["output_sha256"]) and r["output_sha256"]!=a.SOURCE,"artifact digest")
+   need(x["state"]["paths"][path]==str(target) and tuple(x["state"]["pins"][str(target)])==g.ident(target),"artifact identity")
+   self.paths[path]=target
+  for path in ("full128","compact96"):
+   target=self.paths[path];need(tuple(identity["state"]["pins"][str(target)])==g.ident(target),"source identity")
+  rec=json.loads((root/"compact-byte-oracle.json").read_bytes())
+  need(rec["source_sha256"]==a.SOURCE and rec["compact_sha256"]==a.COMPACT and rec["mask_sha256"]==a.MASK and rec["source_identity"]==list(g.ident(self.paths["full128"])) and rec["compact_identity"]==list(g.ident(self.paths["compact96"])),"byte oracle source binding")
+  need(g.sha(SLICER)==SLICER_SHA,"exact slicer")
+  sp=importlib.util.spec_from_file_location("slicer",SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
+  compact=s.parse(self.paths["compact96"]);s.profile(compact,96,48,2048,768,8)
+  g.recheck(self.pins);return {x["name"] for x in compact["tensors"]}
  def provenance_receipt(self,r):
   p=self.root/"process"/r["run_id"]/"native-binding.json";n=P(str(self.root/"traces"/r["run_id"])+".native.tsv")
   need(p.is_file() and n.is_file(),"native evidence")
@@ -121,10 +154,10 @@ class RealHooks:
    x=t.read(d/"off"/f,s,False,r["width"],self.mask,path);y=t.read(d/"on"/f,s,True,r["width"],self.mask,path)
    need(x[0]==y[0] and x[1].tobytes()==y[1].tobytes(),"observer drift")
  def noop_gate(self,root,q):
-  result=n.compare(root/"traces",q,self.mask);w.atomic(root/"noop-gate.json",result)
+  result=n.compare(root/"traces",q,self.mask);w.atomic(root/"noop-gate.json",result);return g.sha(root/"noop-gate.json")
  def masked_gate(self,root,q):
   # Explicit exact predecessor subset; added no-op evidence was already validated.
-  result=t.compare_queue(root/"traces",self.predecessor,self.mask);w.atomic(root/"masked-gate.json",result);need(result["pass_proposed_threshold"],"physical equivalence failed")
+  result=t.compare_queue(root/"traces",self.predecessor,self.mask);w.atomic(root/"masked-gate.json",result);need(result["pass_proposed_threshold"],"physical equivalence failed");return g.sha(root/"masked-gate.json")
 def selftest():
  # Import and interface coverage only. No caller-supplied trust is fabricated to exercise real hooks.
  for name in ("identity","build_noop","build_masked","command","monitor","validate_run","observer_pair","noop_gate","masked_gate","preflight"):assert callable(getattr(RealHooks,name))
