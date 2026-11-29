@@ -29,6 +29,9 @@ class RealHooks:
   need(type(task["trajectory_timeout_seconds"]) is int and 1<=task["trajectory_timeout_seconds"]<=14400 and type(task["overall_timeout_seconds"]) is int and 1<=task["overall_timeout_seconds"]<=259200,"reviewed deadlines")
   self.start=time.monotonic();self.pins={};self.remaining=self.q["serialized_upper_bound_bytes"];self.copies=2
   self.paths={"full128":ROOT/"gguf-r20-r1/k128-f16.gguf","compact96":ROOT/"gguf-r20-r1/k96-f16.gguf"}
+ def stage_seconds(self,name):
+  left=self.task["overall_timeout_seconds"]-(time.monotonic()-self.start);need(left>0,"deadline")
+  return left
  def reserve(self):return self.remaining+22*2**30+self.copies*SOURCE_SIZE
  def preflight(self,stage):
   need(time.monotonic()-self.start<self.task["overall_timeout_seconds"],"global deadline")
@@ -69,11 +72,13 @@ class RealHooks:
   left=self.task["overall_timeout_seconds"]-(time.monotonic()-self.start);need(left>0,"deadline")
   return [str(self.runner),mode,str(self.paths[r["path"]]),str(f),str(dest),"1" if r["observer"] else "0"],dict(self.env),min(left,self.task["trajectory_timeout_seconds"])
  def monitor(self,r,dest):
+  g.recheck(self.pins)
   if dest.exists():
    need(dest.is_dir() and not dest.is_symlink() and all(p.is_file() and not p.is_symlink() for p in dest.iterdir()),"output path")
    need(sum(p.stat().st_size for p in dest.iterdir())<=r["upper_bound_bytes"],"trace budget")
   need(shutil.disk_usage(ROOT).free>=20*2**30,"disk reserve in-flight")
  def validate_run(self,r,dest):
+  need(self.task.get("native_provenance_qualified") is True,"native provenance must be independently qualified")
   for step in r["steps"]:
    _,_,tr=t.read(dest/f"step-{step['step']}.bin",step,r["observer"],r["width"],self.mask,"full128" if r["path"]=="noop128" else r["path"])
    if r["observer"]:o.validate(tr,r["path"],step["tokens"],self.mask)

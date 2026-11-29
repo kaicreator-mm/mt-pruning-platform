@@ -1,5 +1,5 @@
 """Local owned process group supervisor. Synthetic tests; no real dispatch CLI."""
-import json,os,pathlib,signal,subprocess,sys,time,tempfile,fcntl
+import json,os,pathlib,signal,subprocess,sys,time,tempfile,fcntl,selectors
 P=pathlib.Path
 def need(x,m):
  if not x:raise ValueError(m)
@@ -7,6 +7,7 @@ def receipt(path,record):
  tmp=path.with_suffix(".pending")
  with tmp.open("x") as f:json.dump(record,f,sort_keys=True);f.write("\n");f.flush();os.fsync(f.fileno())
  os.link(tmp,path);tmp.unlink()
+ fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
 def run(argv,dest,env,deadline,*,preflight,cwd=None,monitor=None,max_log_bytes=32<<20):
  # Caller binds trusted executable/argv/env, exact locks and admission. Not a real launcher.
  need(deadline>0 and not dest.exists(),"new destination/deadline")
@@ -32,20 +33,43 @@ def run(argv,dest,env,deadline,*,preflight,cwd=None,monitor=None,max_log_bytes=3
  try:
   with (dest/"stdout.log").open("xb") as out,(dest/"stderr.log").open("xb") as err:
    preflight();need(not cancel[0],"cancel before spawn")
-   proc=subprocess.Popen(argv,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True,cwd=cwd)
-   while True:
-    if cancel[0]:reason="CANCELLED";break
-    if os.fstat(out.fileno()).st_size+os.fstat(err.fileno()).st_size>max_log_bytes:reason="LOG_BUDGET_EXCEEDED";break
+   need(type(max_log_bytes) is int and max_log_bytes>=0,"log bound")
+   proc=subprocess.Popen(argv,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,cwd=cwd)
+   written=0;overflow=False
+   with selectors.DefaultSelector() as sel:
+    for pipe,target in ((proc.stdout,out),(proc.stderr,err)):
+     os.set_blocking(pipe.fileno(),False);sel.register(pipe,selectors.EVENT_READ,target)
+    def drain(wait):
+     nonlocal written,overflow
+     for key,_ in sel.select(wait):
+      try:data=os.read(key.fileobj.fileno(),65536)
+      except BlockingIOError:continue
+      if not data:sel.unregister(key.fileobj);key.fileobj.close();continue
+      n=min(len(data),max_log_bytes-written)
+      key.data.write(data[:n]);written+=n;overflow|=n<len(data)
+    while True:
+     drain(.025)
+     if cancel[0]:reason="CANCELLED";break
+     if overflow:reason="LOG_BUDGET_EXCEEDED";break
+     if monitor is not None:monitor()
+     if time.monotonic()-start>=deadline:reason="TIMEOUT";break
+     rc=proc.poll()
+     if rc is not None:reason="EXIT_ZERO" if rc==0 else "EXIT_NONZERO";break
+    stop();rc=proc.returncode
+    # Drain finite residual pipe contents after owned group termination.
+    end=time.monotonic()+1
+    while sel.get_map() and time.monotonic()<end:drain(.025)
+    if sel.get_map():reason="PIPE_NOT_CLOSED"
+    if overflow:reason="LOG_BUDGET_EXCEEDED"
     if monitor is not None:monitor()
-    if time.monotonic()-start>=deadline:reason="TIMEOUT";break
-    rc=proc.poll()
-    if rc is not None:reason="EXIT_ZERO" if rc==0 else "EXIT_NONZERO";break
-    time.sleep(.025)
-   # Always terminate owned process group, including children if leader already exited.
-   stop();rc=proc.returncode
+    for key in list(sel.get_map().values()):sel.unregister(key.fileobj);key.fileobj.close()
+   out.flush();err.flush();os.fsync(out.fileno());os.fsync(err.fileno())
  except BaseException as e:
   reason="EXCEPTION:"+type(e).__name__
-  if proc is not None:stop();rc=proc.returncode
+  if proc is not None:
+   stop();rc=proc.returncode
+   for pipe in (proc.stdout,proc.stderr):
+    if pipe is not None:pipe.close()
  finally:
   for s,v in old.items():signal.signal(s,v)
  result=dict(status=reason,exit_code=rc,elapsed=time.monotonic()-start,owned_group=proc.pid if proc else None,scope="process receipt only, not model/quality admission")

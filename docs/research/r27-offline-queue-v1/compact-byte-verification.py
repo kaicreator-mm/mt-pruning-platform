@@ -18,10 +18,19 @@ def compare(src,dst,mask,s,*,experts=128,layers=48,hidden=2048,width=768,top=8):
  actual={x["name"]:x for x in q["tensors"]};digests={}
  need(set(actual)=={x["name"] for x in planned},"tensor inventory")
  with src.open("rb") as f,dst.open("rb") as g:
+  original={x["name"]:x for x in h["tensors"]}
   for p in planned:
    n=p["name"];v=actual[n];need(all(p[k]==v[k] for k in ("dims","type","bytes")),"tensor descriptor "+n)
    g.seek(q["start"]+v["off"]);digest=hashlib.sha256()
-   for off,count in p["ranges"]:
+   src_tensor=original[n];start=h["start"]+src_tensor["off"]
+   suffix=n.split(".",2)[2] if n.startswith("blk.") else ""
+   mutable={"exp_probs_b","ffn_gate_inp.weight","ffn_down_exps.weight","ffn_gate_exps.weight","ffn_up_exps.weight"}
+   if suffix in mutable:
+    layer=n.split(".")[1];need(src_tensor["dims"][-1]==experts and src_tensor["bytes"]%experts==0,"independent expert axis")
+    stride=src_tensor["bytes"]//experts;ranges=[(start+i*stride,stride) for i in mask[layer]]
+   else:ranges=[(start,src_tensor["bytes"])]
+   need(sum(x[1] for x in ranges)==v["bytes"],"independent byte count")
+   for off,count in ranges:
     f.seek(off)
     while count:
      x=f.read(min(count,4<<20));y=g.read(len(x));need(bool(x) and x==y,"tensor bytes "+n);digest.update(y);count-=len(x)

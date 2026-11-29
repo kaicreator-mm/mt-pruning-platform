@@ -29,6 +29,8 @@ def selftest():
   # Start failure must have terminal receipt, not false exit success.
   r=m.run(["/nonexistent/r27-synthetic-binary"],p/"spawnfail",env,2,preflight=lambda:None)
   assert r["status"]=="EXCEPTION:FileNotFoundError" and (p/"spawnfail/process.json").exists()
- print("PASS owned descendant timeout/kill, SIGINT cancellation, second-preflight denial, spawn failure; no real process dispatch")
+  r=m.run([exe,"-c","import os;os.write(1,b'x'*100001);os.write(2,b'y'*100001)"],p/"burst",env,3,preflight=lambda:None,max_log_bytes=10)
+  assert r["status"]=="LOG_BUDGET_EXCEEDED" and sum((p/"burst"/f).stat().st_size for f in ("stdout.log","stderr.log"))<=10
+ print("PASS hard combined log cap, owned descendant timeout/kill, SIGINT cancellation, second-preflight denial, spawn failure; no real process dispatch")
 if __name__=="__main__":
  assert sys.argv[1:]==["--selftest"];selftest()

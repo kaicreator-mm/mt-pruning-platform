@@ -6,7 +6,7 @@ P=pathlib.Path
 PIN="4b927480d538d2185082ce7205f08772bb949a1ffca20618cc36e52ff75e7fc9"
 def module(name,file):
  s=importlib.util.spec_from_file_location(name,P(__file__).with_name(file));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-t=module("trajectory","trajectory.py");sup=module("supervised","supervised-wave.py")
+t=module("trajectory","trajectory.py");sup=module("supervised","supervised-wave.py");sd=module("stage_deadline","stage-deadline.py")
 def need(v,m):
  if not v:raise ValueError(m)
 def canon(x):return json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
@@ -42,34 +42,37 @@ def run(queue_bytes,root,lock_paths,hooks):
  need(root==root.resolve() and not root.exists(),"new run root only")
  # Lock and preflight happen before any staging. External trusted hooks required.
  with locks(lock_paths) as locked:
-  hooks.preflight("initial");root.mkdir(mode=0o700);(root/"traces").mkdir();(root/"process").mkdir()
+  hooks.preflight("initial");root.mkdir(mode=0o700);(root/"traces").mkdir();(root/"process").mkdir();(root/"stages").mkdir()
   records={};stage="identity"
   def check():
    locked();hooks.preflight(stage)
+  def bounded(name,fn):
+   seconds=hooks.stage_seconds(name) if hasattr(hooks,"stage_seconds") else 30
+   return sd.run_stage(fn,root/"stages"/(name+".json"),seconds,check)
   try:
-   check();hooks.identity()
+   bounded("identity",hooks.identity)
    for stage in ("build_noop","full128","noop128","noop_gate","build_masked","masked128","compact96","masked_gate"):
     check()
-    if stage=="build_noop":hooks.build_noop(root);continue
+    if stage=="build_noop":bounded(stage,lambda:hooks.build_noop(root));continue
     if stage=="build_masked":
-     verify_receipts(root,records,q,subset={"full128","noop128"});hooks.build_masked(root);continue
+     bounded(stage,lambda:(verify_receipts(root,records,q,subset={"full128","noop128"}),hooks.build_masked(root)));continue
     if stage=="noop_gate":
-     verify_receipts(root,records,q,subset={"full128","noop128"});hooks.noop_gate(root,q);continue
+     bounded(stage,lambda:(verify_receipts(root,records,q,subset={"full128","noop128"}),hooks.noop_gate(root,q)));continue
     if stage=="masked_gate":
-     verify_receipts(root,records,q);hooks.masked_gate(root,q);continue
+     bounded(stage,lambda:(verify_receipts(root,records,q),hooks.masked_gate(root,q)));continue
     for r in [v for v in q["runs"] if v["path"]==stage]:
      check();k=r["run_id"];need(k not in records,"attempt repeated")
      dest=root/"traces"/k;dest.parent.mkdir(parents=True,exist_ok=True)
      pd=root/"process"/k;pd.parent.mkdir(parents=True,exist_ok=True)
      argv,env,deadline=hooks.command(r,dest)
-     result=sup.run(argv,pd,env,deadline,preflight=check,cwd=getattr(hooks,"cwd",None),monitor=(lambda:hooks.monitor(r,dest)) if hasattr(hooks,"monitor") else None)
+     result=sup.run(argv,pd,env,deadline,preflight=check,cwd=getattr(hooks,"cwd",None),monitor=(lambda:(locked(),hooks.monitor(r,dest))) if hasattr(hooks,"monitor") else locked)
      need(result["status"]=="EXIT_ZERO","trajectory failure "+k)
      record=dict(run_id=k,files=t.inventory(dest,r),process_sha256=t.sha(pd/"process.json"))
-     hooks.validate_run(r,dest);records[k]=record
+     bounded("validate-"+k.replace("/","-"),lambda:hooks.validate_run(r,dest));records[k]=record
      atomic(pd/"accepted-output.json",record)
      # Require observer control at end of each pair, before another row.
-     if r["observer"]:hooks.observer_pair(root,r)
-   verify_receipts(root,records,q)
+     if r["observer"]:bounded("observer-"+k.replace("/","-"),lambda:hooks.observer_pair(root,r))
+   bounded("final-receipts",lambda:verify_receipts(root,records,q))
    result=dict(status="ORCHESTRATION_COMPLETE_NOT_INDEPENDENT_ACCEPTANCE",runs=48,queue_sha256=PIN,records=records)
    atomic(root/"complete.json",result);return result
   except BaseException as e:
@@ -87,7 +90,9 @@ class Fake:
  def __init__(self,p,fault=None):self.p=p;self.fault=fault;self.events=[];self.spawn=0
  def preflight(self,stage):pass
  def identity(self):self.events.append("identity")
- def build_noop(self,root):self.events.append("noop")
+ def build_noop(self,root):
+  self.events.append("noop")
+  if self.fault=="build":raise ValueError("intentional build failure")
  def build_masked(self,root):self.events.append("masked")
  def command(self,r,dest):
   self.spawn+=1;fn=self.p/f"input-{self.spawn}.json";fn.write_bytes(canon(r))
@@ -107,6 +112,7 @@ class Fake:
     k=r["run_id"];need(t.inventory(root/"traces"/k,r)==t.inventory(root/"traces"/k.replace("noop128/","full128/"),r),"fake no-op")
  def masked_gate(self,root,q):
   self.events.append("masked_gate")
+  if self.fault=="compare":raise ValueError("intentional compare failure")
   for r in q["runs"]:
    if r["path"]=="compact96":
     k=r["run_id"];need(t.inventory(root/"traces"/k,r)==t.inventory(root/"traces"/k.replace("compact96/","masked128/"),r),"fake mask")
@@ -116,12 +122,12 @@ def selftest(q):
   for f in ls:f.touch()
   h=Fake(p);r=run(q,p/"good",ls,h);assert r["runs"]==48 and h.spawn==48 and h.events==["identity","noop","noop_gate","masked","masked_gate"]
   assert sum(len(v["files"]) for v in r["records"].values())==512
-  for fault,n in (("exit",2),("noop",24)):
+  for fault,n in (("exit",2),("noop",24),("build",0),("compare",48)):
    h=Fake(p,fault)
    try:run(q,p/fault,ls,h)
    except ValueError:pass
    else:raise AssertionError("failure accepted")
-   assert h.spawn==n and "masked" not in h.events and (p/fault/"failed.json").exists() and not (p/fault/"complete.json").exists()
+   assert h.spawn==n and (fault=="compare" or "masked" not in h.events) and (p/fault/"failed.json").exists() and not (p/fault/"complete.json").exists()
   with locks(ls):
    try:run(q,p/"busy",ls,Fake(p))
    except BlockingIOError:pass

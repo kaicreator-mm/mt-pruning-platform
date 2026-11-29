@@ -13,8 +13,10 @@ def digest(p):
 def canon(o):return json.dumps(o,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
 def write_new(p,b):
  with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+def syncdir(p):
+ fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
 def atomic_receipt(p,o):
- t=p.with_suffix(".pending");write_new(t,canon(o)+b"\n");os.link(t,p);t.unlink()
+ t=p.with_suffix(".pending");write_new(t,canon(o)+b"\n");os.link(t,p);t.unlink();syncdir(p.parent)
 def identity(p):
  s=p.stat();return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns
 def regions(src,compact,slicer,mask,plan,profile):
@@ -55,7 +57,7 @@ def build(src,dst_dir,patches,source_sha,source_size,reserve):
   with out.open("rb") as f:
    for offset,before,after in patches:f.seek(offset);need(f.read(len(after))==after,"patch reread")
   need(identity(src)==original,"source stability")
-  os.link(out,published);out.unlink()
+  os.link(out,published);out.unlink();syncdir(dst_dir)
   rec=dict(status="BYTE_TRANSFORM_VERIFIED_NOT_FORWARD_EQUIVALENCE",source_sha256=hs,output_sha256=expected,bytes=source_size,regions=len(patches),untouched_bytes_verified=True)
   atomic_receipt(dst_dir/"receipt.json",rec);return rec
  except BaseException as e:

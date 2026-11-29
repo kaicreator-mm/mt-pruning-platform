@@ -5,20 +5,25 @@ CATS=("meaning_reversal","omission","addition","number_entity","wrong_language",
 HARD=("empty","truncated","digit","severe")
 def need(v,m):
  if not v:raise ValueError(m)
-def check(records):
- need(len(records)==192,"32x6 rows")
+def check(records,*,expected_groups=None,phase="main"):
+ need(phase in ("main","confirmation","validation","test"),"phase")
+ size=32 if phase=="main" else 16 if phase=="confirmation" else len(expected_groups or [])
+ need(size>=120 if phase in ("validation","test") else size in (16,32),"group count")
+ need(len(records)==size*6,"aligned rows")
  pairs={(r["group"],r["direction"]) for r in records};groups={r["group"] for r in records}
- need(len(groups)==32 and pairs=={(g,d) for g in groups for d in DIRS} and len(pairs)==len(records),"aligned matrix")
- need(len({r["id"] for r in records})==192,"unique IDs")
+ need(len(groups)==size and pairs=={(g,d) for g in groups for d in DIRS} and len(pairs)==len(records),"aligned matrix")
+ need(len({r["id"] for r in records})==size*6,"unique IDs")
+ if expected_groups is not None:need(len(expected_groups)==size and set(expected_groups)==groups,"frozen groups")
+ elif phase!="main":raise ValueError("frozen group inventory required")
  for r in records:
   need(type(r["id"]) is str and type(r["group"]) is str and math.isfinite(r["sentence_loss"]),"row identity")
   need(r["new_major_category"] is None or r["new_major_category"] in CATS,"adjudicated category")
   for role in ("teacher","candidate"):
    need(set(r[role])==set(HARD) and all(type(v) is bool for v in r[role].values()),"hard flag coverage")
  return sorted(groups)
-def hard_gate(records):
+def hard_gate(records,*,expected_groups=None,phase="main"):
  """Stricter prospective proposal: no new per-group event, even if counts net out."""
- check(records);out={}
+ check(records,expected_groups=expected_groups,phase=phase);out={}
  for d in DIRS:
   rows=[r for r in records if r["direction"]==d];out[d]={}
   for k in HARD:

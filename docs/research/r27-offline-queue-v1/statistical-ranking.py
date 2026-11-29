@@ -23,7 +23,7 @@ def sumstats(rows,indices):
  return out
 def quantile(a,p):
  a=sorted(a);i=(len(a)-1)*p;k=int(i);return a[k]+(a[min(k+1,len(a)-1)]-a[k])*(i-k)
-def evaluate(panel,models,*,replicates=10000,seed=270029):
+def _evaluate(panel,models,*,replicates=10000,seed=270029):
  need(panel["signature"]==SIGNATURE,"metric signature")
  groups=panel["groups"];n=len(groups)
  need(n in (16,32) and len(set(groups))==n and all(type(g) is str for g in groups),"panel size")
@@ -45,6 +45,9 @@ def evaluate(panel,models,*,replicates=10000,seed=270029):
    base=score(sumstats(a["teacher"][d],ii))
    for m in point:samples[m][d].append(score(sumstats(a[m][d],ii))-base)
  return dict(signature=SIGNATURE,groups=n,replicates=replicates,seed=seed,index_sha256=index_hash.hexdigest(),models={m:dict(delta=point[m],ci95={d:[quantile(v,.025),quantile(v,.975)] for d,v in ds.items()},one_sided_bonferroni_lower={d:quantile(v,.05/6) for d,v in ds.items()},research_numeric_pass=all(v>=-1 for v in point[m].values())) for m,ds in samples.items()},limits="Research intervals only, not formal noninferiority. Linear empirical quantile, shared aligned-group resampling. Actual pinned scorer parity and independent review required.")
+def evaluate(panel,models,*,replicates=10000,seed=270029):
+ need(replicates==10000 and seed==270029,"frozen production bootstrap")
+ return _evaluate(panel,models,replicates=replicates,seed=seed)
 def rank(candidates):
  """All candidates fixed before scoring. Only hard+six-direction pass may advance."""
  need(1<=len(candidates)<=3,"candidate budget")
@@ -64,13 +67,13 @@ def selftest():
  assert abs(score([10,5,5]*8)-500*.5/(2+1))<1e-12
  g=[str(i) for i in range(16)];p=dict(signature=SIGNATURE,groups=g)
  a={d:{i:perfect for i in g} for d in DIRS};b={d:{i:half for i in g} for d in DIRS}
- r=evaluate(p,{"teacher":a,"candidate":b},replicates=100);assert r["models"]["candidate"]["delta"]==dict.fromkeys(DIRS,-50.)
+ r=_evaluate(p,{"teacher":a,"candidate":b},replicates=100);assert r["models"]["candidate"]["delta"]==dict.fromkeys(DIRS,-50.)
  assert r["models"]["candidate"]["ci95"]["zh-my"]==[-50.,-50.]
  def cand(h,v,hard=True):return dict(mask_sha256=h*64,delta=dict.fromkeys(DIRS,v),hard_pass=hard,bytes=1,mechanism_accepted=True)
  x=[cand("a",0,False),cand("b",-.5),cand("c",-2)]
  assert rank(x)["freeze_candidate"]=="b"*64 and rank(x[::-1])==rank(x)
  assert rank([cand("c",-2)])["freeze_candidate"] is None
- for fn in (lambda:score([1,1,2]*8),lambda:evaluate(p,{"teacher":a,"candidate":{}},replicates=1),lambda:rank([cand("a",0),cand("a",0)])):
+ for fn in (lambda:score([1,1,2]*8),lambda:_evaluate(p,{"teacher":a,"candidate":{}},replicates=1),lambda:evaluate(p,{"teacher":a,"candidate":b},replicates=1,seed=1),lambda:rank([cand("a",0),cand("a",0)])):
   try:fn()
   except ValueError:pass
   else:raise AssertionError("negative accepted")
