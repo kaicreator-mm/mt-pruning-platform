@@ -1,5 +1,5 @@
 """Local owned process group supervisor. Synthetic tests; no real dispatch CLI."""
-import json,os,pathlib,signal,subprocess,sys,time,tempfile,fcntl,selectors
+import json,os,pathlib,signal,subprocess,sys,time,tempfile,fcntl,selectors,hashlib
 P=pathlib.Path
 def need(x,m):
  if not x:raise ValueError(m)
@@ -72,7 +72,7 @@ def run(argv,dest,env,deadline,*,preflight,cwd=None,monitor=None,max_log_bytes=3
     if pipe is not None:pipe.close()
  finally:
   for s,v in old.items():signal.signal(s,v)
- result=dict(status=reason,exit_code=rc,elapsed=time.monotonic()-start,owned_group=proc.pid if proc else None,scope="process receipt only, not model/quality admission")
+ result=dict(status=reason,exit_code=rc,argv_sha256=hashlib.sha256(json.dumps(argv,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest(),elapsed=time.monotonic()-start,owned_group=proc.pid if proc else None,scope="process receipt only, not model/quality admission")
  receipt(dest/"process.json",result);return result
 def selftest():
  with tempfile.TemporaryDirectory() as d:

@@ -6,7 +6,7 @@ P=pathlib.Path
 PIN="4b927480d538d2185082ce7205f08772bb949a1ffca20618cc36e52ff75e7fc9"
 def module(name,file):
  s=importlib.util.spec_from_file_location(name,P(__file__).with_name(file));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-t=module("trajectory","trajectory.py");sup=module("supervised","supervised-wave.py");sd=module("stage_deadline","stage-deadline.py")
+t=module("trajectory","trajectory.py");sup=module("supervised","supervised-wave.py");sd=module("owned_stage","owned-stage.py")
 def need(v,m):
  if not v:raise ValueError(m)
 def canon(x):return json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
@@ -36,6 +36,8 @@ def verify_receipts(root,run_records,q,*,subset=None):
   need(t.inventory(d,r)==got["files"],"manifest mismatch")
   proc=root/"process"/k/"process.json";need(t.sha(proc)==got["process_sha256"],"process receipt changed")
   need(json.loads(proc.read_bytes())["status"]=="EXIT_ZERO","process failed")
+  if "native_binding_sha256" in got:
+   need(t.sha(proc.parent/"native-binding.json")==got["native_binding_sha256"] and t.sha(P(str(d)+".native.tsv"))==got["native_metadata_sha256"],"native receipt changed")
 def run(queue_bytes,root,lock_paths,hooks):
  need(sha(queue_bytes)==PIN,"exact queue")
  q=json.loads(queue_bytes);need(len(q["runs"])==48 and len({r["run_id"] for r in q["runs"]})==48,"scope")
@@ -48,7 +50,7 @@ def run(queue_bytes,root,lock_paths,hooks):
    locked();hooks.preflight(stage)
   def bounded(name,fn):
    seconds=hooks.stage_seconds(name) if hasattr(hooks,"stage_seconds") else 30
-   return sd.run_stage(fn,root/"stages"/(name+".json"),seconds,check)
+   return sd.run(fn,root/"stages"/(name+".json"),seconds,check,locked,hooks.export_stage_state,hooks.restore_stage_state)
   try:
    bounded("identity",hooks.identity)
    for stage in ("build_noop","full128","noop128","noop_gate","build_masked","masked128","compact96","masked_gate"):
@@ -68,7 +70,9 @@ def run(queue_bytes,root,lock_paths,hooks):
      result=sup.run(argv,pd,env,deadline,preflight=check,cwd=getattr(hooks,"cwd",None),monitor=(lambda:(locked(),hooks.monitor(r,dest))) if hasattr(hooks,"monitor") else locked)
      need(result["status"]=="EXIT_ZERO","trajectory failure "+k)
      record=dict(run_id=k,files=t.inventory(dest,r),process_sha256=t.sha(pd/"process.json"))
-     bounded("validate-"+k.replace("/","-"),lambda:hooks.validate_run(r,dest));records[k]=record
+     bounded("validate-"+k.replace("/","-"),lambda:hooks.validate_run(r,dest))
+     if hasattr(hooks,"provenance_receipt"):record.update(hooks.provenance_receipt(r))
+     records[k]=record
      atomic(pd/"accepted-output.json",record)
      # Require observer control at end of each pair, before another row.
      if r["observer"]:bounded("observer-"+k.replace("/","-"),lambda:hooks.observer_pair(root,r))
@@ -88,6 +92,8 @@ def synthetic_worker(run_path,dest):
   (d/f"step-{s['step']}.bin").write_bytes(b)
 class Fake:
  def __init__(self,p,fault=None):self.p=p;self.fault=fault;self.events=[];self.spawn=0
+ def export_stage_state(self):return dict(events=self.events)
+ def restore_stage_state(self,state):self.events=state["events"]
  def preflight(self,stage):pass
  def identity(self):self.events.append("identity")
  def build_noop(self,root):

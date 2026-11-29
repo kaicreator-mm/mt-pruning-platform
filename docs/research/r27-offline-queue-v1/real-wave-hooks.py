@@ -7,7 +7,7 @@ import pathlib,sys,json,importlib.util,subprocess,os,shutil,time,re
 P=pathlib.Path
 def module(n,f):
  s=importlib.util.spec_from_file_location(n,P(__file__).with_name(f));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-a=module("admission","admission-contract.py");g=module("gates","runtime-gates.py");b=module("builder","masked-builder.py");t=module("trajectory","trajectory.py");i=module("input","input-binding.py");o=module("observed","observed-validation.py");n=module("noop","noop-comparator.py");w=module("wave","wave-orchestrator.py");v=module("bytes","compact-byte-verification.py")
+a=module("admission","admission-contract.py");g=module("gates","runtime-gates.py");b=module("builder","masked-builder.py");t=module("trajectory","trajectory.py");i=module("input","input-binding.py");o=module("observed","observed-validation.py");n=module("noop","noop-comparator.py");w=module("wave","wave-orchestrator.py");v=module("bytes","compact-byte-verification.py");ne=module("native_evidence","native-evidence.py");bt=module("bound_trace","bound-trace.py")
 def need(v,m):
  if not v:raise ValueError(m)
 ROOT=P("/home/cc/.cache/mt-pruning")
@@ -24,11 +24,22 @@ class RealHooks:
   self.root=ROOT/"r27-mechanism-runs-v1"/task["run_id"]
   need(str(self.root)==task["run_root"] and self.root==self.root.resolve(),"run root")
   self.cwd=self.root/"empty-cwd";self.env=task["environment"];self.task=task;self.q=json.loads(queue_bytes);self.inputs=inputs;self.mask=mask
-  self.inv=json.loads(inventory_bytes);self.bias=json.loads(bias_bytes);self.predecessor=json.loads(predecessor_bytes)
+  self.inv=json.loads(inventory_bytes)
+  self.native=task["native_contract"]
+  need(a.sha(a.canon(self.native))==review["native_contract_sha256"] and self.native["backend"]=="CPU_ONLY_MMAP" and self.native["fusion"]=="DISABLED","reviewed native contract")
+  need(self.native["abi"]=={"F32":0,"F16":1,"I32":26,"BF16":30} and type(self.native["vocab"]) is int and self.native["vocab"]==120832,"native ABI")
+  need(set(self.native["required_loaded_paths"])<=set(self.native["allowed_loaded_paths"])<=set(self.inv["files"]),"native loaded paths")
+  self.bias=json.loads(bias_bytes);self.predecessor=json.loads(predecessor_bytes)
   self.runner=P(task["runner_path"]);need(self.runner.is_absolute() and self.runner==self.runner.resolve() and self.runner.is_relative_to(ROOT) and self.inv["files"].get(str(self.runner))==task["runner_sha256"],"runner pin")
   need(type(task["trajectory_timeout_seconds"]) is int and 1<=task["trajectory_timeout_seconds"]<=14400 and type(task["overall_timeout_seconds"]) is int and 1<=task["overall_timeout_seconds"]<=259200,"reviewed deadlines")
   self.start=time.monotonic();self.pins={};self.remaining=self.q["serialized_upper_bound_bytes"];self.copies=2
   self.paths={"full128":ROOT/"gguf-r20-r1/k128-f16.gguf","compact96":ROOT/"gguf-r20-r1/k96-f16.gguf"}
+ def export_stage_state(self):
+  return dict(pins=self.pins,remaining=self.remaining,copies=self.copies,paths={k:str(v) for k,v in self.paths.items()})
+ def restore_stage_state(self,state):
+  need(set(state)=={"pins","remaining","copies","paths"} and 0<=state["remaining"]<=self.remaining and 0<=state["copies"]<=self.copies,"stage state")
+  self.pins={k:tuple(v) for k,v in state["pins"].items()};self.remaining=state["remaining"];self.copies=state["copies"];self.paths={k:P(v) for k,v in state["paths"].items()}
+  g.recheck(self.pins)
  def stage_seconds(self,name):
   left=self.task["overall_timeout_seconds"]-(time.monotonic()-self.start);need(left>0,"deadline")
   return left
@@ -76,13 +87,33 @@ class RealHooks:
   if dest.exists():
    need(dest.is_dir() and not dest.is_symlink() and all(p.is_file() and not p.is_symlink() for p in dest.iterdir()),"output path")
    need(sum(p.stat().st_size for p in dest.iterdir())<=r["upper_bound_bytes"],"trace budget")
+  native=P(str(dest)+".native.tsv")
+  if native.exists():need(native.is_file() and not native.is_symlink() and native.stat().st_size<=8<<20,"native metadata budget")
   need(shutil.disk_usage(ROOT).free>=20*2**30,"disk reserve in-flight")
  def validate_run(self,r,dest):
   need(self.task.get("native_provenance_qualified") is True,"native provenance must be independently qualified")
+  native_path=P(str(dest)+".native.tsv");need(native_path.is_file() and not native_path.is_symlink() and native_path.stat().st_size<=8<<20,"native metadata")
+  raw=native_path.read_bytes();measured=ne.parse(raw,r,self.native)
+  # Model identity is pinned under locks by the source/build receipt; actual
+  # observer buffer and loaded mapping evidence is parsed, not a caller boolean.
+  path=r["path"];model_sha=a.SOURCE if path in ("full128","noop128") else a.COMPACT if path=="compact96" else json.loads((self.root/"masked-artifact/receipt.json").read_bytes())["output_sha256"]
+  k=r["run_id"];f=self.root/"inputs"/(k.replace("/","-")+".txt")
+  mode,expected=i.encode(r,self.inputs,self.mask);need(f.read_bytes()==expected,"exact input")
+  argv=[str(self.runner),mode,str(self.paths[path]),str(f),str(dest),"1" if r["observer"] else "0"]
+  argv_sha=a.sha(a.canon(argv));pd=self.root/"process"/k;pr=pd/"process.json"
+  manifest=t.inventory(dest,r);ph=g.sha(pr);native_sha=measured["raw_sha256"]
+  contract=dict(models={path:model_sha},inputs={k:a.sha(expected)},runner_sha256=self.task["runner_sha256"],argv={k:argv_sha},backend=self.native["backend"],fusion=self.native["fusion"],vocab=self.native["vocab"],abi=self.native["abi"],loaded_inventory_sha256=self.task["runtime_inventory_sha256"],placement_receipts={k:native_sha})
+  meta=dict(run_id=k,model_sha256=model_sha,input_sha256=a.sha(expected),runner_sha256=self.task["runner_sha256"],argv_sha256=argv_sha,process_sha256=ph,backend=contract["backend"],fusion=contract["fusion"],vocab=contract["vocab"],abi=contract["abi"],loaded_inventory_sha256=contract["loaded_inventory_sha256"],placement_receipt_sha256=native_sha,observer=r["observer"],steps=r["steps"],manifest_sha256=bt.dig(manifest))
+  envelope=bt.verify(dest,r,meta,contract,pr,manifest,mask=self.mask)
+  w.atomic(pd/"native-binding.json",dict(meta=meta,measured=measured,envelope=envelope,limits="Buffer and mapping evidence, not proof of actual kernel dispatch"))
   for step in r["steps"]:
    _,_,tr=t.read(dest/f"step-{step['step']}.bin",step,r["observer"],r["width"],self.mask,"full128" if r["path"]=="noop128" else r["path"])
    if r["observer"]:o.validate(tr,r["path"],step["tokens"],self.mask)
   self.remaining-=r["upper_bound_bytes"];need(self.remaining>=0,"remaining budget")
+ def provenance_receipt(self,r):
+  p=self.root/"process"/r["run_id"]/"native-binding.json";n=P(str(self.root/"traces"/r["run_id"])+".native.tsv")
+  need(p.is_file() and n.is_file(),"native evidence")
+  return dict(native_binding_sha256=g.sha(p),native_metadata_sha256=g.sha(n))
  def observer_pair(self,root,r):
   k=r["run_id"].rsplit("/",1)[0];d=root/"traces"/k
   for s in r["steps"]:
