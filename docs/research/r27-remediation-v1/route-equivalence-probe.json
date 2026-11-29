@@ -1,0 +1,77 @@
+{
+  "fp32_router_full_vs_compact": [
+    {
+      "different_cells": 0,
+      "max_abs": 0.0,
+      "tokens": 1
+    },
+    {
+      "different_cells": 0,
+      "max_abs": 0.0,
+      "tokens": 2
+    },
+    {
+      "different_cells": 0,
+      "max_abs": 0.0,
+      "tokens": 8
+    },
+    {
+      "different_cells": 0,
+      "max_abs": 0.0,
+      "tokens": 32
+    },
+    {
+      "different_cells": 0,
+      "max_abs": 0.0,
+      "tokens": 128
+    }
+  ],
+  "legacy_vs_stable": {
+    "exact_ties": {
+      "legacy": {
+        "order_mismatches": 256,
+        "rows": 256,
+        "set_mismatches": 256,
+        "weight_max_abs": 0.0
+      },
+      "stable_origin_order": {
+        "order_mismatches": 0,
+        "rows": 256,
+        "set_mismatches": 0,
+        "weight_max_abs": 0.0
+      }
+    },
+    "quantized_ties": {
+      "legacy": {
+        "order_mismatches": 256,
+        "rows": 256,
+        "set_mismatches": 213,
+        "weight_max_abs": 0.11082354187965393
+      },
+      "stable_origin_order": {
+        "order_mismatches": 0,
+        "rows": 256,
+        "set_mismatches": 0,
+        "weight_max_abs": 0.0
+      }
+    },
+    "random": {
+      "legacy": {
+        "order_mismatches": 251,
+        "rows": 256,
+        "set_mismatches": 0,
+        "weight_max_abs": 0.09033116698265076
+      },
+      "stable_origin_order": {
+        "order_mismatches": 0,
+        "rows": 256,
+        "set_mismatches": 0,
+        "weight_max_abs": 0.0
+      }
+    }
+  },
+  "limits": "Stable tie/order changes runtime semantics; no claim of fix on real weights, original masked equivalence remains FAIL. Must match actual native backend and establish compatibility before use.",
+  "seed": 270029,
+  "status": "SYNTHETIC_ROUTING_MECHANISM_ONLY",
+  "torch": "2.10.0+cpu"
+}
