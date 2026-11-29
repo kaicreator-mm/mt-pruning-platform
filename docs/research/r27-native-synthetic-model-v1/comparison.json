@@ -1,0 +1,139 @@
+{
+  "fixture_sha256": "bbc8007e30687bec094f74e117b0b5273c94765a455b7667205c6a5b3950ac1e",
+  "limits": "Three-layer random-weight HY-V3, 12 artificial token IDs, GPU fusion disabled; not real checkpoint A4. Observer drift checked logits for each path, no native default dispatch proof. Threshold as proposed, not independently accepted. No production claim.",
+  "runs": {
+    "cpu": {
+      "argmax_mismatches": 0,
+      "boundary_ties": 0,
+      "evidence": {
+        "compact": {
+          "logits": "f430996627f3f6a5ded4e170bd17c8e88c90c2bf9be81c27ace6afc3773b2c2e",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 11136,
+            "width": 96
+          },
+          "trace": "767a3017b7b38112c24e576f0dcdeedfe783ef0fd81bac23cb657be02d17dd86"
+        },
+        "full": {
+          "logits": "c73f1aefca2a2506326ed2d4e508fdf02adf0c3062b0518eed8aaedfd480aef6",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 13440,
+            "width": 128
+          },
+          "trace": "faf3baa733ba6a720546efa94138eced02bbcf1e64a53d5edc96ad49bf55db37"
+        },
+        "masked": {
+          "logits": "f430996627f3f6a5ded4e170bd17c8e88c90c2bf9be81c27ace6afc3773b2c2e",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 13440,
+            "width": 128
+          },
+          "trace": "834366189fa689f8cd051e449ba8d58d333a04bad034390e6a51a5b91eaf73c6"
+        }
+      },
+      "full_vs_mask_changed_sets": 23,
+      "id_aligned_common_weight_max_abs": 0.0,
+      "layer_tensor_max_abs": {
+        "ffn_moe_logits": 0,
+        "ffn_moe_out": 0,
+        "ffn_moe_probs": 0,
+        "ffn_moe_probs_biased": 0,
+        "ffn_norm": 0
+      },
+      "logit_max_abs": 0.0,
+      "masked_removed_selection": 0,
+      "masked_vs_compact_set_mismatches": 0,
+      "max_row_nmse": 0.0,
+      "mechanism_proposed_threshold_pass": true,
+      "mismatches": [],
+      "order_mismatches": 0,
+      "positions": 12,
+      "route_rows": 24
+    },
+    "gpu": {
+      "argmax_mismatches": 0,
+      "boundary_ties": 0,
+      "evidence": {
+        "compact": {
+          "logits": "c51ef34f05ed748f677d4ef079cdd36079a329e062145edc1b88c39b082b556a",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 11136,
+            "width": 96
+          },
+          "trace": "e763cca63a2786efcd03ae1f019b589668155963c2191bdfd834cbda150b6ade"
+        },
+        "full": {
+          "logits": "dce18b9d5a69959f908704a5074c00c22bc42b93e128b3bd56edf6f894e1b86c",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 13440,
+            "width": 128
+          },
+          "trace": "330df8b9d4496d165106e4f538de200bd7eecf0136a68ceaf6a7208e1574076d"
+        },
+        "masked": {
+          "logits": "c51ef34f05ed748f677d4ef079cdd36079a329e062145edc1b88c39b082b556a",
+          "observer": {
+            "argmax_equal": true,
+            "logit_max_abs": 0,
+            "rows": 12,
+            "status": "SYNTHETIC_MODEL_OBSERVER_TEST",
+            "steps": 9,
+            "trace_tensors": 135,
+            "trace_values": 13440,
+            "width": 128
+          },
+          "trace": "4dfd9f750e7a5302d13d317570825c264654721af143439a88785218197c9e99"
+        }
+      },
+      "full_vs_mask_changed_sets": 23,
+      "id_aligned_common_weight_max_abs": 0.0,
+      "layer_tensor_max_abs": {
+        "ffn_moe_logits": 0,
+        "ffn_moe_out": 0,
+        "ffn_moe_probs": 0,
+        "ffn_moe_probs_biased": 0,
+        "ffn_norm": 0
+      },
+      "logit_max_abs": 0.0,
+      "masked_removed_selection": 0,
+      "masked_vs_compact_set_mismatches": 0,
+      "max_row_nmse": 0.0,
+      "mechanism_proposed_threshold_pass": true,
+      "mismatches": [],
+      "order_mismatches": 0,
+      "positions": 12,
+      "route_rows": 24
+    }
+  },
+  "status": "SYNTHETIC_FULL_MODEL_MECHANISM_DIAGNOSTIC_ONLY"
+}
