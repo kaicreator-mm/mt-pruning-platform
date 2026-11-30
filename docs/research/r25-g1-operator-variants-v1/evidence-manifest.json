@@ -1,0 +1,17 @@
+{
+  "status": "R25_G1_BATCH1_COMPLETE_NOT_ORACLE",
+  "execution_head": "0627e60b9e12126a7cbaa537e58afccc5e5dda48",
+  "execution_tree": "4b8dd8ff8b1f8b308b25ebbf892a29e13ed534d3",
+  "plan_sha256": "4087ece2c3c46610429562c02dfa4f28e5617b97824eba5de30bf1ccc5db0f0c",
+  "admission_sha256": "f91e4def448ccd99f578b576fa011f3e32c9d88344ef73781351da122cf59aaa",
+  "report_sha256": "7b6ecbae1e99903837d24359043df097320c2e634aa43a797f8abf88232c9bbf",
+  "elapsed_seconds": 11.196823463000328,
+  "peak_cuda_reserved_bytes": 2980052992,
+  "masked_route_sets": "Original96 and L42 exact top-8 sets matched on every anchored token in both Fit witnesses",
+  "masked_moe_max_nmse": 6.214810256782387e-08,
+  "variants": ["cpu_rmsnorm", "cpu_softmax", "fp64_attention"],
+  "finding": "CPU RMSNorm improved the layer-2 attention-residual error enough to justify one selective full-Fit probe; FP64 attention did not improve the paired local metrics and CPU softmax had negligible effect",
+  "full_propagation_in_this_batch": "NOT_RUN",
+  "gpu_proxy_qualification": "UNQUALIFIED",
+  "next": "R25 G1 batch 2: selective layer-2 RMSNorm only"
+}

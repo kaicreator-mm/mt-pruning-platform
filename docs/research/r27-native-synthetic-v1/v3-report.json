@@ -1,0 +1,148 @@
+{
+  "binary_sha256": "94d554277214cf2563041420701c182aded3884a9a5179fa8ae8daaf52be3d7c",
+  "files": {
+    "route-native-v3.cpp": "2c1ee16d41c82b8422e323102c17e1f8bff76c40a57bacc4e8074742a7c2b85d",
+    "v3-cpu.jsonl": "bb63bde4ebe8e49c6995b68eae607dd4c355b1bdf91e7075562e852972523b2d",
+    "v3-cpu.log": "513bd6393b352906dd4a2892ff022a403c5a23bb4d04f0f49683dd921f0956b3",
+    "v3-cuda-default.jsonl": "94b8e28fe11e9852782e30e5af6994b6044bf9dea24afbdf7d6562d29897fba7",
+    "v3-cuda-default.log": "515f10c0e08ab265be943184f02cd50e346db2ca6f79e4388abe3cb847002057",
+    "v3-cuda-unfused.jsonl": "94b8e28fe11e9852782e30e5af6994b6044bf9dea24afbdf7d6562d29897fba7",
+    "v3-cuda-unfused.log": "515f10c0e08ab265be943184f02cd50e346db2ca6f79e4388abe3cb847002057"
+  },
+  "fusion_eligibility": {
+    "128": true,
+    "96": false
+  },
+  "limits": "Direct exported ggml_cuda_should_use_topk_moe eligibility only, not actual kernel dispatch. Negative cases rejected by harness preflight, not tested with invalid graph inputs. No actual model or real prompts. Default fusion does not imply fused execution. Same-backend exact route equivalence still fails for tied scores; no production claim.",
+  "negative_preflight_count": 18,
+  "next": "For real mechanism diagnostics, first pin same unfused backend/offload/graph flags on all paths and separately compare default CUDA; require actual observer drift checks and kernel dispatch evidence before any conclusion. Preserve original sampler and model identity; no runtime semantic changes.",
+  "runs": {
+    "cpu": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 5.96046e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 2.98023e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 54,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ],
+    "cuda-default": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 47,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ],
+    "cuda-unfused": [
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 0,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 0,
+        "route_set_mismatches": 0,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 1,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 64,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 2,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 8.9407e-08,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 47,
+        "rows": 64
+      },
+      {
+        "id_aligned_common_weight_max_abs": 0,
+        "mode": 3,
+        "oracle_rank_violations": 0,
+        "oracle_weight_max_abs": 0,
+        "removed_expert_selections": 0,
+        "route_order_mismatches": 64,
+        "route_set_mismatches": 0,
+        "rows": 64
+      }
+    ]
+  },
+  "status": "SYNTHETIC_NATIVE_ELIGIBILITY_AND_PREFLIGHT_VERIFIED_NOT_A4"
+}

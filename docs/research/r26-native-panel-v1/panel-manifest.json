@@ -1,0 +1,566 @@
+{
+  "binary_hashes": {
+    "libggml-base.so": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+    "libggml-cpu.so": "4a84bac13b73ac69b2d3bc3bfb503fc0000e8a513edb6614e0d3728ae9083bd8",
+    "libggml-cuda.so": "6917f4f7c97db04bb7096a77abe9835aeb4ae85b392e8bc75cf72bf99e9a7a6b",
+    "libggml.so": "2f6ed0e405ab2482ec99d6a4d72fb239d77a969f9b8604a5ec2c1cd6858f304c",
+    "libllama-common.so": "fac5ee8d5dd6e3ead2fa3b6926bb61a1ae97ce453c94e4ef44657c01a422148a",
+    "libllama-server-impl.so": "18ffb29a829b2539eac260ad7ef91dd0ed6b2f7837ab7931c8735ad143747ce6",
+    "libllama.so": "56539d76d4ac449177efb10eb548be6dc3bb9a7b9218c22de413b7be9728fe04",
+    "libmtmd.so": "9fff963cd63201f617757f010effd160e774728b03f791daf0cac0e17085b190",
+    "llama-server": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f"
+  },
+  "corpus_sha256": "9caa788d82dea867889bdac6e62c0f1a3ff1b6d4b3ccd7cad19ba74c5a98a0c4",
+  "counts": {
+    "en-my": 10,
+    "en-zh": 10,
+    "my-en": 10,
+    "my-zh": 10,
+    "zh-en": 11,
+    "zh-my": 11
+  },
+  "exclusions": {
+    "aligned_lines": [
+      44,
+      48,
+      73,
+      93,
+      99,
+      103,
+      104,
+      112,
+      142,
+      175,
+      220,
+      224,
+      257,
+      276,
+      332,
+      344,
+      367,
+      389,
+      432,
+      473,
+      505,
+      521,
+      541,
+      549,
+      618,
+      623,
+      655,
+      663,
+      696,
+      701,
+      704,
+      714,
+      718,
+      746,
+      773,
+      811,
+      867,
+      881,
+      959,
+      980,
+      994
+    ],
+    "holdout_fresh": "FORBIDDEN",
+    "validation_test": "FORBIDDEN"
+  },
+  "limits": {
+    "new_flag_types": [
+      "empty",
+      "truncated",
+      "digits_differ_from_reference",
+      "degenerate_repetition",
+      "wrong_script",
+      "untranslated_copy"
+    ],
+    "panel": "all eligible calibration rows, below target quota, exploratory, correlated source lines",
+    "ranking": "additional output flags first, worst directional delta second, zh-my and my-zh third; descriptive only",
+    "sampling": "R21 exact greedy native"
+  },
+  "models": {
+    "128": {
+      "bytes": 60159655456,
+      "path": "/home/cc/.cache/mt-pruning/gguf-r20-r1/k128-f16.gguf",
+      "sha256": "c0f31f9243f2be7c67971b3195606bbb5ed4fa9ceb035add2520480b67f38e5b"
+    },
+    "96": {
+      "bytes": 45953803808,
+      "path": "/home/cc/.cache/mt-pruning/gguf-r20-r1/k96-f16.gguf",
+      "sha256": "baf285001817a5e3b623c4d4e20844f1dbe23e14d79bf930ffc0c8b9aea3d9bd"
+    },
+    "guarded96": {
+      "bytes": 45953803936,
+      "path": "/home/cc/.cache/mt-pruning/r22-candidates/guarded96-f16/model.gguf",
+      "sha256": "4b9df0b0382e22c7cc613fd06b50911b3aae22996073184affcbf4128516f41f"
+    },
+    "r25p2": {
+      "bytes": 45953803936,
+      "path": "/home/cc/.cache/mt-pruning/r25-exploratory/r25p2-f16/model.gguf",
+      "sha256": "62ef14434a1c7f73d0dba0b278e9d9993cc76b9b8cefc7f5c7a07f5c21bc6762"
+    }
+  },
+  "panel_sha256": "7db3f8a5785e89c2c487fda774915aa2496191290e1ee0ab24ea8f64f59d091f",
+  "prior_fit_overlap": {
+    "en-my": 10,
+    "en-zh": 10,
+    "my-en": 10,
+    "my-zh": 10,
+    "zh-en": 10,
+    "zh-my": 10
+  },
+  "repeat_ids": [
+    "calibration:zh-my:470",
+    "calibration:my-zh:390",
+    "calibration:zh-en:826",
+    "calibration:en-zh:388",
+    "calibration:en-my:250",
+    "calibration:my-en:141"
+  ],
+  "rows": [
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:470",
+      "input_reference_sha256": "c18d9526696f71486a233783c29c3a3bd89fb6d38c6b3e90099bcfb8d866bb86",
+      "line": 470
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:284",
+      "input_reference_sha256": "b011c175ea2b8c49dd5142d093d21060bbbfbcf4a5c64b619727ba850d8be710",
+      "line": 284
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:781",
+      "input_reference_sha256": "57470377159e3698b55dcdae1aa06b2434e523e13dc2b8ef71ad7e9be9159bfc",
+      "line": 781
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:352",
+      "input_reference_sha256": "92a7b9cb5f95a30fab0f31bebbc34150fb0200dde30f2c82e0bb1ca6b034b300",
+      "line": 352
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:159",
+      "input_reference_sha256": "97f54c0bf6cb40bb9ab936aa5806c6046a05701c9dec8b992de58ea373847e9a",
+      "line": 159
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:163",
+      "input_reference_sha256": "543f4df3700457a04ce5c025d17174947694699d51a4cc9eaf30605d2247d7ec",
+      "line": 163
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:747",
+      "input_reference_sha256": "9b7622f036c4eb03296df813c011258190938c5a847350cb95108d37ff805712",
+      "line": 747
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:270",
+      "input_reference_sha256": "13c358ee3ff8dd4dfa4e35fb6f83505552b188cb7d4d6c55d0837922ce411ada",
+      "line": 270
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:94",
+      "input_reference_sha256": "79d4349e7e95e9e4fbbaa983bb349ead00ddd2ab2ecbcbb1d7aa0521f6fa0074",
+      "line": 94
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:826",
+      "input_reference_sha256": "5250838ed5074dde6563a9b2a9999f275591a3735960f2461045b9b8e1e638cd",
+      "line": 826
+    },
+    {
+      "direction": "zh-my",
+      "flores_split": "dev",
+      "id": "calibration:zh-my:348",
+      "input_reference_sha256": "dd08dc8a2be42cdb29043560839f9a11e1ec9366b61435f9a7c1498e70d31905",
+      "line": 348
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:390",
+      "input_reference_sha256": "42b81871f704c158e582463d2f3ab34be273ca203c118284ab1d8386f15a8b49",
+      "line": 390
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:610",
+      "input_reference_sha256": "3d59281c755a35c306f7861d066f046e9c671c87869b89b28605b64f5a4e4e35",
+      "line": 610
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:394",
+      "input_reference_sha256": "454db8fe2075c5a5bf606af50aa3072b44166747b2068e55a011b7a7b878e826",
+      "line": 394
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:65",
+      "input_reference_sha256": "ce2737334be9e1ce7d32bca5f5db7f19b191604f1b222c463d6251e039e8933c",
+      "line": 65
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:156",
+      "input_reference_sha256": "5af41b5a96e9c57278394a75e235a0fa6311809aa8d6b0552dd616e744075448",
+      "line": 156
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:566",
+      "input_reference_sha256": "06dced6a050d7b1e03e76f650d1a504073aa5dcaedf83d3d2c96f3bacea87524",
+      "line": 566
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:163",
+      "input_reference_sha256": "2283fae3d016e62cb3bc327ddd77be25972b266978cf747da811250b07aeb884",
+      "line": 163
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:141",
+      "input_reference_sha256": "d5325f479a6739092b2601c036f4c5d88f305b628e5e872ee7a8d568cc8b948f",
+      "line": 141
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:642",
+      "input_reference_sha256": "a84af9f1585451fea71d511dd9fd3e2699e46e53d28b8361c3e1df4a8f17bd6c",
+      "line": 642
+    },
+    {
+      "direction": "my-zh",
+      "flores_split": "dev",
+      "id": "calibration:my-zh:479",
+      "input_reference_sha256": "9b8908528622ee843c5e4fc22baa39c336cce9bb45798d52c1357f138dda0c60",
+      "line": 479
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:826",
+      "input_reference_sha256": "29435dc26e8b811ba0d9cfacfa1df00d706151780d202f2f3efe1a0de5ca645f",
+      "line": 826
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:352",
+      "input_reference_sha256": "99e8cc076283002328a0398b33c2f05b7d50f406c6f679045dd5f01954edd7f0",
+      "line": 352
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:163",
+      "input_reference_sha256": "1e498737e3ec1d994d5fcfe252b8755488abb2043148425e048e61ce7b0ca013",
+      "line": 163
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:284",
+      "input_reference_sha256": "ade7378fd95e72f5c13f354c61bc716551f81b9e36247c78bd1c7c425b854267",
+      "line": 284
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:94",
+      "input_reference_sha256": "d81673910f7e057d7b626ee8e1d756ba5fd508e646544bd09bb9021976b89ff8",
+      "line": 94
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:470",
+      "input_reference_sha256": "fe96f8c39f9decd76a1cb5d61a6f8c158bc330bf5290d072c4af3a75db91fc38",
+      "line": 470
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:747",
+      "input_reference_sha256": "d14dd8584c79a7b5fa95583e4053194b2583e09e3866995ee8dfb9874283cfc2",
+      "line": 747
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:781",
+      "input_reference_sha256": "783c2579a5f60ba81b6539492d04847e9f86bf21f60840e89ffb61cf2734d00f",
+      "line": 781
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:348",
+      "input_reference_sha256": "1f682466a8eefbe2318dcf27193e49507edabef250a6546bbb49f067af0b6c97",
+      "line": 348
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:270",
+      "input_reference_sha256": "596c2541c7d147a05c2d75dff6742ac54ae1da93ff89574dd4bc73e4ed3adaa3",
+      "line": 270
+    },
+    {
+      "direction": "zh-en",
+      "flores_split": "dev",
+      "id": "calibration:zh-en:159",
+      "input_reference_sha256": "fb0964fe32f7b61978f8cbb65741014001b6c33265930f471c571d8df9d070f1",
+      "line": 159
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:388",
+      "input_reference_sha256": "a413b6c109a006ae43b546b50387612a176e02a07d0d3d6caf08b937587a2b63",
+      "line": 388
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:167",
+      "input_reference_sha256": "6c35c0706b01b38ab4968621f1e99b80d4c3cb285812909b681b061148afd168",
+      "line": 167
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:650",
+      "input_reference_sha256": "f26ea2f049a022899261daf0a10731f35e7ddecff5d5be17ee32226a15370bf9",
+      "line": 650
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:947",
+      "input_reference_sha256": "43607f357b108b521f5f9f01d05f0537b2fd3bc79c82cbff14a7d7a523268ea8",
+      "line": 947
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:250",
+      "input_reference_sha256": "cc623135d91acea413955c33df39b6ac71ef9e5602e8f2b0f0eefa2717802943",
+      "line": 250
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:570",
+      "input_reference_sha256": "ffbf6f61e91815d02feeb13dd0d8973328edcef3c3f515e667258c02c607bb3a",
+      "line": 570
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:786",
+      "input_reference_sha256": "020eb220cdab66e8a9370d14c3a0ca30c710072d1529d05068d8eccfb4872ba6",
+      "line": 786
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:699",
+      "input_reference_sha256": "8ba062eca258327ef510fcc10a115b173e6ec88025c74a59650c8ee42c0eb480",
+      "line": 699
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:546",
+      "input_reference_sha256": "2a180c6079f39a60b3ced4507c5de19579fcd9d8589341af3da7cda0e9f35363",
+      "line": 546
+    },
+    {
+      "direction": "en-zh",
+      "flores_split": "dev",
+      "id": "calibration:en-zh:863",
+      "input_reference_sha256": "337cdbb73cf95fca413249b4108d837377f60d055ca3391200bec8c528294e72",
+      "line": 863
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:250",
+      "input_reference_sha256": "6e6695cd6a6f4ee2cabf686594e2cc3c7f671297449c6f1569eaa415ac6296aa",
+      "line": 250
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:786",
+      "input_reference_sha256": "e3f601b668178279df9d00fe7a88aedea869c4874e311238c61e871c9413ad38",
+      "line": 786
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:947",
+      "input_reference_sha256": "a45af83c89bca1a8201dc8afa3f63d667059343f39de918d0f79ecb658e8fc06",
+      "line": 947
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:650",
+      "input_reference_sha256": "f3857b3f49f7fab97b80cefccf7f9407dcbe83169b6b507510f8cb62940cd4e9",
+      "line": 650
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:699",
+      "input_reference_sha256": "9ff7951a246ada19a49029d819ab6e64c01dc543428862c246243646e43cac25",
+      "line": 699
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:546",
+      "input_reference_sha256": "71d07288ea9318018e2f7dad073d0c69d6fcf5757bf2e1bc6c331bfe99714777",
+      "line": 546
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:570",
+      "input_reference_sha256": "8f15bf1c601dbcbdcff28449f761e9178b57177fa0521fa1f816a74af88adef8",
+      "line": 570
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:388",
+      "input_reference_sha256": "5592a14e4d1f8a2c0c5801ba149181555816a68e6b1a55d1c087a7d180d2d3ce",
+      "line": 388
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:167",
+      "input_reference_sha256": "2e4339a4d88637b41150656ea17ccd9e074fc05e99909da9b895fce60ade93a6",
+      "line": 167
+    },
+    {
+      "direction": "en-my",
+      "flores_split": "dev",
+      "id": "calibration:en-my:863",
+      "input_reference_sha256": "871d8b8e10857811cf4c7fc5f941d3457e34bcb8a4c530b75767a8bbfdac2b97",
+      "line": 863
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:141",
+      "input_reference_sha256": "155c9a2a51ea5dc1ff4443bb81682a5b44540d0536a4807e10a37a693e3218ed",
+      "line": 141
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:390",
+      "input_reference_sha256": "71fb3fc027cb35bbdbbea5edc5413ab2853e5e85f296824da60c3723067b8c0c",
+      "line": 390
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:394",
+      "input_reference_sha256": "158db97985f22a47885fafdd80f58a060d74c2a12c00ac75c36632608149cf7e",
+      "line": 394
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:163",
+      "input_reference_sha256": "3f8dc04119696336f2ff8df8cd3a4cbf7bbea84fa58f818b242536afd4d872a2",
+      "line": 163
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:156",
+      "input_reference_sha256": "a15247a750444548bad10dcfd9651ffe311c7273c0a02ffe7ab00239adf5df92",
+      "line": 156
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:610",
+      "input_reference_sha256": "d35f8329df8f3d0e3526468b647ac93414cf25ddc486be031f59e63b88ac6e59",
+      "line": 610
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:642",
+      "input_reference_sha256": "a128d50fff17e922242c158a3583e8271965b40c02b09681032acf956c440a82",
+      "line": 642
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:65",
+      "input_reference_sha256": "ee7e2a9b2d5e9f93f8f6ca0ede1505f20ae123002eca2e6d5734e62294cf4919",
+      "line": 65
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:479",
+      "input_reference_sha256": "9b93e4e47db0c68952d4a70538b41950c868c57835e13a5ae573a5f8a45981b3",
+      "line": 479
+    },
+    {
+      "direction": "my-en",
+      "flores_split": "dev",
+      "id": "calibration:my-en:566",
+      "input_reference_sha256": "fa62eab282e5bf0b6d386c341938447575a799155aec5ae59a14f97c5d816999",
+      "line": 566
+    }
+  ],
+  "source_head": "5e031226b973017e7f82277d23ab2cd4ae55a3ef",
+  "source_pins": {
+    "completion": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+    "driver": "5239d0e66e31d188a063ac036f3e3a8d03cd1cbd0d407b83827ae8f4fb0f9c24",
+    "score": "6c216472a38ef01526fae45d08fadd93976c31fb84a505fd8d46f1cb301fd954"
+  },
+  "source_tree": "ad1d78ca6dc729883a403022b680b5f7c17a3785",
+  "status": "R26_CALIBRATION_ONLY_FROZEN_EXPLORATORY",
+  "unique_source_lines": 30
+}

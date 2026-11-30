@@ -1,0 +1,69 @@
+{
+  "forced_tokens": 8,
+  "limits": "No new data or model inference. Exact EOG, actual header and full artifact digests, independent trusted admission, complete output manifests, process-group timeout and per-path observer controls still required. No-op byte artifact and actual forward comparison require separate run. If any selected prompt fails, stop, no reselection.",
+  "observer_modes": [
+    false,
+    true
+  ],
+  "panel_sha256": "7db3f8a5785e89c2c487fda774915aa2496191290e1ee0ab24ea8f64f59d091f",
+  "paths": [
+    "full128",
+    "masked128",
+    "compact96"
+  ],
+  "placement": "CPU-only mmap initial same-backend proposal; actual V100 CUDA later separate reviewed task",
+  "prefill_chunk": 64,
+  "rows": [
+    {
+      "direction": "zh-my",
+      "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+      "forced_tokens": 8,
+      "id": "calibration:zh-my:159",
+      "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+      "prompt_tokens": 90
+    },
+    {
+      "direction": "my-zh",
+      "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+      "forced_tokens": 8,
+      "id": "calibration:my-zh:141",
+      "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+      "prompt_tokens": 275
+    },
+    {
+      "direction": "zh-en",
+      "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+      "forced_tokens": 8,
+      "id": "calibration:zh-en:159",
+      "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+      "prompt_tokens": 89
+    },
+    {
+      "direction": "en-zh",
+      "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+      "forced_tokens": 8,
+      "id": "calibration:en-zh:167",
+      "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+      "prompt_tokens": 53
+    },
+    {
+      "direction": "en-my",
+      "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+      "forced_tokens": 8,
+      "id": "calibration:en-my:167",
+      "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+      "prompt_tokens": 55
+    },
+    {
+      "direction": "my-en",
+      "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+      "forced_tokens": 8,
+      "id": "calibration:my-en:141",
+      "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+      "prompt_tokens": 275
+    }
+  ],
+  "status": "PROPOSED_DIAGNOSTIC_FREEZE_NO_RUN",
+  "teacher_journal_sha256": "aa5a820d3b78729a1fa77737735978f870359a8afee896a493e62df187870f3d",
+  "trajectory_budget": 36
+}

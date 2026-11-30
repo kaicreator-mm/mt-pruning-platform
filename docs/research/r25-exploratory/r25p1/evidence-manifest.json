@@ -1,0 +1,49 @@
+{
+  "status": "R25_EXPLORATORY_NATIVE_PILOT_ONLY_COMPLETE",
+  "candidate": "r25p1",
+  "candidate_name": "joint_39_36__l40_58_84__genes_25_32_34__l15_4_6",
+  "mask_sha256": "9e0c724df4fbab1e8197732088db5bd44f0678cf530d15fca483f974e4ba3355",
+  "execution_head": "e8ef9c906123312a2f9f3ad0f629eddb7f8c558a",
+  "execution_tree": "5caee1c5e58052e26bf5f1cb6219fb9a1c286ff6",
+  "artifact": {
+    "bytes": 45953803936,
+    "sha256": "39b0274f714a8e9465ed7b8dd97506fcdb82219439ed09c49061f90c17d47a1d",
+    "tensors_verified": 766,
+    "reader": "PASS",
+    "receipt_sha256": "6c546b08aa2dd787da44fccb19d1a81a9b804b5a8c805aff989ad5bbeccff0bd"
+  },
+  "native": {
+    "requests": 8,
+    "unique_ids": 6,
+    "all_finish": "eos",
+    "deterministic_repeats": true,
+    "admission_sha256": "3380ec40701e549a38e53eb6e61e7c0fb023522f2cc5e52b52eec0f90511d397",
+    "journal_sha256": "b02faf0165b7597042a16f34853658a9669f3edfc543756f59f0f9a71436b83d",
+    "score_sha256": "75a410b3248314ab3308cbf25c9241bca4446473a7785ad8459473568a5ce189"
+  },
+  "pilot_deltas_chrF_pp": {
+    "zh-my": 0.0,
+    "my-zh": 1.1113394498558478,
+    "zh-en": 0.0,
+    "en-zh": 0.0,
+    "en-my": -1.0811292194184787,
+    "my-en": 6.267615965685479
+  },
+  "pilot_output_flags": {
+    "zh-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "en-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "note": "Repetition flags did not worsen versus the historical teacher pilot; score deltas are not standalone quality evidence"
+  },
+  "scope": "One smoke sample per direction plus two deterministic repeats; exploratory only, not a formal quality gate",
+  "evidence_archive": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25p1-exploratory-evidence.tar.gz",
+    "bytes": 275548,
+    "sha256": "7fbf599fedec3ba445ca306e103c17b46dda6c30338c902b34e7c64c3799cd4e"
+  },
+  "cleanup": {
+    "status": "Only reproducible model.gguf bytes removed after raw evidence archive; all receipts and translations retained",
+    "receipt_sha256": "692e065b18e989bbefba979ac3d2a41a0ec01f36c04addf8513028ced47ccdf2"
+  },
+  "formal_quality_gate": "NOT_EVALUATED",
+  "holdout_fresh": "NOT_OPENED"
+}

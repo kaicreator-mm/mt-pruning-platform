@@ -1,0 +1,72 @@
+{
+  "output_label": "MT_PRUNING_D01B_R25_LOCAL_AGENT_BATCH_DELIVERY",
+  "result": "PARTIAL",
+  "completed_dag_nodes": ["A0", "A1", "A3.1", "A3.2", "A3.3", "G1_bounded_stop", "exploratory_materialization_and_native_pilot"],
+  "primary_fit": {
+    "new_unique_masks": 91,
+    "candidate_trajectories": 910,
+    "control_teacher_trajectories": 40,
+    "control_original96_trajectories": 40,
+    "primary_gate_pass_count": 0,
+    "secondary_fit": "NOT_RUN",
+    "budget": "A3_BUDGET_EXHAUSTED",
+    "holdout_fresh": "NOT_OPENED"
+  },
+  "evidence": {
+    "a1": "docs/research/r25-a1-novel-primary-v1/evidence-manifest.json",
+    "a3_round1": "docs/research/r25-a3-round1-primary-v1/evidence-manifest.json",
+    "a3_round2": "docs/research/r25-a3-round2-primary-v1/evidence-manifest.json",
+    "a3_round3": "docs/research/r25-a3-round3-primary-v1/evidence-manifest.json",
+    "g1_closeout": "docs/research/r25-g1-layer2-full-v3/evidence-manifest.json",
+    "exploratory_p1": "docs/research/r25-exploratory/r25p1/evidence-manifest.json",
+    "exploratory_p2": "docs/research/r25-exploratory/r25p2/evidence-manifest.json",
+    "independent_batch_review": "docs/research/r25-independent-batch-review.md"
+  },
+  "final_fit_report_sha256": "a056514fbc6c877a95ea41247142dcfa09ed43ba26f67d8640996192be2250a6",
+  "final_fit_independent_replay_sha256": "df0e5025131a6d4b08e32b144532228bf0bd80897d2b9c2730e062eae2e30bc1",
+  "final_fit_archive": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25-a3-round3-primary-v1-evidence.tar.gz",
+    "bytes": 5990603,
+    "sha256": "bd61f104c131a62c0b8639fb6d0e873378f17e18f6e4d17a9f0ec3cf73362ed3"
+  },
+  "exploratory_physical_models": {
+    "r25p1": {
+      "mask_sha256": "9e0c724df4fbab1e8197732088db5bd44f0678cf530d15fca483f974e4ba3355",
+      "artifact_sha256": "39b0274f714a8e9465ed7b8dd97506fcdb82219439ed09c49061f90c17d47a1d",
+      "bytes": 45953803936,
+      "cleanup_receipt_sha256": "692e065b18e989bbefba979ac3d2a41a0ec01f36c04addf8513028ced47ccdf2",
+      "native_score_sha256": "75a410b3248314ab3308cbf25c9241bca4446473a7785ad8459473568a5ce189"
+    },
+    "r25p2": {
+      "mask_sha256": "59392563561e07c739327f4e8f1ec220b5a1da0c45719e3680601a55168446c0",
+      "artifact_path_v100": "/home/cc/.cache/mt-pruning/r25-exploratory/r25p2-f16/model.gguf",
+      "artifact_sha256": "62ef14434a1c7f73d0dba0b278e9d9993cc76b9b8cefc7f5c7a07f5c21bc6762",
+      "bytes": 45953803936,
+      "tensors_verified": 766,
+      "native_score_sha256": "ee858d639847d155d4d64b4f702d974e3a974f0870d2d901f2e1e66d0a90717a",
+      "retained": true
+    }
+  },
+  "native_pilot_scope": "16 requests total across two candidates; one smoke sample per direction per candidate plus deterministic repeats; exploratory only",
+  "r25p2_pilot_deltas_chrF_pp": {
+    "zh-my": 4.200297735163613,
+    "my-zh": 1.1113394498558478,
+    "zh-en": 0.0,
+    "en-zh": 0.0,
+    "en-my": 0.0,
+    "my-en": -0.06876393711079487
+  },
+  "pilot_output_flags": {
+    "zh-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "en-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "note": "Both exploratory candidates have the same repetition flags as the historical teacher pilot on these two smoke outputs; score deltas must not be quoted without this context"
+  },
+  "k96_quality_result": "FORMAL_PRIMARY_FIT_FAIL; exploratory native smoke only, not a formal quality result",
+  "k80_quality_result": "NOT_RUN_NOT_AUTHORIZED",
+  "k64_quality_result": "NOT_RUN_NOT_AUTHORIZED",
+  "gpu_proxy_qualification": "UNQUALIFIED_BOUNDED_STOP",
+  "gguf_v100_deployment": "EXPLORATORY_F16_NATIVE_ONLY; Q4_K_M final deployment NOT_RUN",
+  "independent_review_required": true,
+  "runbook": "docs/research/r25-runbook.md",
+  "next_task": "Independent batch review of exact PR #5 history and retained r25p2 artifact; no merge or further Fit search"
+}

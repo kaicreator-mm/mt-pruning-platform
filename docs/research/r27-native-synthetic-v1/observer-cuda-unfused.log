@@ -1,0 +1,12 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16144 MiB):
+  Device 0: Tesla V100-SXM2-16GB, compute capability 7.0, VMM: yes, VRAM: 16144 MiB
+/home/cc/.cache/mt-pruning/r20-r1/llama.cpp/ggml/src/ggml-backend.cpp:2386: GGML_ASSERT(ggml_backend_dev_type(ggml_backend_get_device(backends[n_backends - 1])) == GGML_BACKEND_DEVICE_TYPE_CPU) failed
+/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-base.so.1(+0x16bd8) [0x7d6e32ad0bd8]
+/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-base.so.1(+0x16fb4) [0x7d6e32ad0fb4]
+/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-base.so.1(ggml_abort+0x11e) [0x7d6e32ad113e]
+/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-base.so.1(ggml_backend_sched_new+0x3c4) [0x7d6e32aeb2c4]
+./observer-test(+0x4d79) [0x64f999f49d79]
+./observer-test(+0x4045) [0x64f999f49045]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a601) [0x7d6e3242a601]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x7d6e3242a718]
+./observer-test(+0x4895) [0x64f999f49895]

@@ -1,0 +1,73 @@
+{
+  "binary_sha256": "2dd4a0ab341660f853ed8c9573c6215f622f4021da83eaddc568c4830782e0d1",
+  "files": {
+    "observer-cpu.jsonl": "a12c888587fd3ee7e8d236490ed8af28b71eab68aa7fbf11321e43153b224f99",
+    "observer-cpu.log": "ed49922dbd5ee6cf6ac5e06405979340cd0b895e2edfaa8fa4b4ea44997bf049",
+    "observer-cuda-default.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observer-cuda-default.log": "a0725ec4494bdd46ceb513571680e1966999ef24f82c79503c80bf555df0859a",
+    "observer-cuda-unfused.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observer-cuda-unfused.log": "0eeb634545da251ec83a2e551e5ddec8d9f2df6ccede378da0bdbdd7a03ab66d",
+    "observer-test-v2.cpp": "7aa7950cda4222f2c9d54e2bd1c1a486e07ef223a0b6d9a990894aface94ef36",
+    "observer-test.cpp": "2b3ca08a860ee8437b1da43399784fe2573a37367ffe7c2a4862790a0a801cb6",
+    "observer-v2-cpu.jsonl": "a12c888587fd3ee7e8d236490ed8af28b71eab68aa7fbf11321e43153b224f99",
+    "observer-v2-cpu.log": "ed49922dbd5ee6cf6ac5e06405979340cd0b895e2edfaa8fa4b4ea44997bf049",
+    "observer-v2-cuda-default.jsonl": "a7627556c7cf1467bdf7a78fe2e9ab931ab82065c9c506eeda001cbead251871",
+    "observer-v2-cuda-default.log": "ed49922dbd5ee6cf6ac5e06405979340cd0b895e2edfaa8fa4b4ea44997bf049",
+    "observer-v2-cuda-unfused.jsonl": "a7627556c7cf1467bdf7a78fe2e9ab931ab82065c9c506eeda001cbead251871",
+    "observer-v2-cuda-unfused.log": "ed49922dbd5ee6cf6ac5e06405979340cd0b895e2edfaa8fa4b4ea44997bf049",
+    "observer.hpp": "42180ba0291d2527fbe755d13f3e4bcf57313d0e895a3caf5ee44f704b100719"
+  },
+  "first_attempt": "CPU passed; CUDA aborted because scheduler requires CPU fallback as last backend. Preserved logs; v2 added CPU fallback and checked four named route node placements.",
+  "limits": "Observer core only; synthetic single-layer router, four tokens per width, captures four tensors, not real 47-layer trace. Only tested route IDs/weights, not logits or hidden state. No fusion dispatch proof, full-model observer no-drift, forced-decode coverage, production mask equivalence or real model run. Duplicate/missing and cumulative capture limits still need full runner integration.",
+  "runs": {
+    "cpu": [
+      {
+        "backend": "CPU",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 128
+      },
+      {
+        "backend": "CPU",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 96
+      }
+    ],
+    "cuda-default": [
+      {
+        "backend": "CUDA0",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 128
+      },
+      {
+        "backend": "CUDA0",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 96
+      }
+    ],
+    "cuda-unfused": [
+      {
+        "backend": "CUDA0",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 128
+      },
+      {
+        "backend": "CUDA0",
+        "captured": 4,
+        "ids_equal": true,
+        "weight_max_abs": 0,
+        "width": 96
+      }
+    ]
+  },
+  "status": "SYNTHETIC_OBSERVER_NO_DRIFT_ON_ROUTER_FIXTURE_NOT_MODEL_A4"
+}

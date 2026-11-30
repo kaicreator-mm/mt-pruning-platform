@@ -1,0 +1,50 @@
+{
+  "status": "R25_A1_COMPLETE_PRIMARY_GATE_FAIL_ALL_19",
+  "execution_head": "fad48f4f6793df848d1cd7df92aceb3194de5159",
+  "execution_tree": "1a83598526f164de6393043cde4c1910b8a45065",
+  "run_path_v100": "/home/cc/.cache/mt-pruning/r25-a1-novel-primary-v1",
+  "completed_candidates": 19,
+  "completed_candidate_trajectories": 190,
+  "completed_control_teacher_trajectories": 10,
+  "completed_control_original96_trajectories": 10,
+  "primary_gate_pass": [],
+  "next_node": "A3.1",
+  "translation_quality": "NOT_RUN",
+  "holdout_fresh": "NOT_OPENED",
+  "evidence_archive": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25-a1-novel-primary-v1-evidence.tar.gz",
+    "bytes": 4749981,
+    "sha256": "5e340f9d58a187c4844acda5ff6281103216cb4f67db93c475a2bd40b24a09be",
+    "contents": "190 immutable candidate receipts, receipt manifest, frozen plan/admission/A0 inventory, wave and overall reports, events, terminal and exit records"
+  },
+  "report_sha256": "4f074568638ac0115f14534600133b52e7a39f90ac3c69096a2fb4cff6d8365b",
+  "receipt_manifest_sha256": "8ef49bcc83a22859301519e591b47d17caf1092e04fb53897ea8f10418d8b55d",
+  "wave_report_sha256": {
+    "1": "4534fb5412ec6865665eb828f49215161713b86b1b51905d2aa85b998b49384a",
+    "2": "8d9633b50c00bd6c239034c19d709caf60ca3a6f9e58139f6d9a7e3ede325b1f",
+    "3": "5dc9e2b931b6a51c6f76cb7d94600883f6fb93c29df6def4590b51e79bc7a67a"
+  },
+  "independent_script_replay": {
+    "status": "R25_A1_INDEPENDENT_SCRIPT_REPLAY_PASS",
+    "report_sha256": "ec0db85dcfc19c9d1f429979ac210c12b369d48da5e4fb4db57d16cb4686808a",
+    "log_sha256": "394cf715f42ddd4132b0a5cb7421936616efa9134249868c929e02e94999191e",
+    "scope": "Separate stdlib Python process and independently implemented receipt/aggregate replay on V100; not non-author review or independent model inference"
+  },
+  "nearest_candidates": {
+    "joint_39_36": {
+      "violations": ["zh-my/decode/nmse"],
+      "candidate_zh_my_decode_nmse": 0.044777024745924515,
+      "original96_zh_my_decode_nmse": 0.04440272289099043
+    },
+    "joint_32_34_25": {
+      "violations": ["zh-my/decode/nmse"],
+      "candidate_zh_my_decode_nmse": 0.044887070151186384,
+      "original96_zh_my_decode_nmse": 0.04440272289099043
+    },
+    "joint_39_32": {
+      "violations": ["zh-my/prefill/nmse", "zh-my/decode/kl"],
+      "candidate_zh_my_decode_nmse": 0.044382045938906406,
+      "original96_zh_my_decode_nmse": 0.04440272289099043
+    }
+  }
+}

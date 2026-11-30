@@ -1,0 +1,47 @@
+{
+  "status": "R25_EXPLORATORY_NATIVE_PILOT_ONLY_COMPLETE",
+  "candidate": "r25p2",
+  "candidate_name": "joint_39_36__l40_58_84__l10_100_42__l15_4_64__gene_32",
+  "mask_sha256": "59392563561e07c739327f4e8f1ec220b5a1da0c45719e3680601a55168446c0",
+  "execution_head": "e8ef9c906123312a2f9f3ad0f629eddb7f8c558a",
+  "execution_tree": "5caee1c5e58052e26bf5f1cb6219fb9a1c286ff6",
+  "artifact": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25-exploratory/r25p2-f16/model.gguf",
+    "bytes": 45953803936,
+    "sha256": "62ef14434a1c7f73d0dba0b278e9d9993cc76b9b8cefc7f5c7a07f5c21bc6762",
+    "tensors_verified": 766,
+    "reader": "PASS",
+    "receipt_sha256": "577c9d65d4ac3e348eb1c59b1ccc282232ec4de68d184789f84538628215c908",
+    "retained_for_independent_review": true
+  },
+  "native": {
+    "requests": 8,
+    "unique_ids": 6,
+    "all_finish": "eos",
+    "deterministic_repeats": true,
+    "admission_sha256": "8ac8143c00d2bad029197ed8aae5aea9d4cdd8c59e533ba2c38e9f470a64be1a",
+    "journal_sha256": "42408f39ca16cf182ec3e59f75c6d0b3718feb6136d4211d22f78b886a81d60c",
+    "score_sha256": "ee858d639847d155d4d64b4f702d974e3a974f0870d2d901f2e1e66d0a90717a"
+  },
+  "pilot_deltas_chrF_pp": {
+    "zh-my": 4.200297735163613,
+    "my-zh": 1.1113394498558478,
+    "zh-en": 0.0,
+    "en-zh": 0.0,
+    "en-my": 0.0,
+    "my-en": -0.06876393711079487
+  },
+  "pilot_output_flags": {
+    "zh-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "en-my": {"baseline": {"degenerate_repetition": 1}, "candidate": {"degenerate_repetition": 1}},
+    "note": "Repetition flags did not worsen versus the historical teacher pilot; the +4.200 zh-my smoke delta must be read with this output context"
+  },
+  "scope": "One smoke sample per direction plus two deterministic repeats; exploratory only, not a formal quality gate and not authorization for K80/K64",
+  "evidence_archive": {
+    "path_v100": "/home/cc/.cache/mt-pruning/r25p2-exploratory-evidence.tar.gz",
+    "bytes": 274822,
+    "sha256": "0de62befacb316da5ad7dcacc369c3b4a496408e1f4fef9e190e4e562e5df94c"
+  },
+  "formal_quality_gate": "NOT_EVALUATED",
+  "holdout_fresh": "NOT_OPENED"
+}
