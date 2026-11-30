@@ -1,0 +1,110 @@
+{
+  "budget": [
+    {
+      "groups": 7,
+      "intervention_trajectories": 56,
+      "interventions": 4,
+      "loss": 3,
+      "protection": 4,
+      "remaining": 2,
+      "shared_controls": 14,
+      "total": 70
+    },
+    {
+      "groups": 8,
+      "intervention_trajectories": 48,
+      "interventions": 3,
+      "loss": 4,
+      "protection": 4,
+      "remaining": 8,
+      "shared_controls": 16,
+      "total": 64
+    },
+    {
+      "groups": 9,
+      "intervention_trajectories": 54,
+      "interventions": 3,
+      "loss": 5,
+      "protection": 4,
+      "remaining": 0,
+      "shared_controls": 18,
+      "total": 72
+    },
+    {
+      "groups": 10,
+      "intervention_trajectories": 40,
+      "interventions": 2,
+      "loss": 6,
+      "protection": 4,
+      "remaining": 12,
+      "shared_controls": 20,
+      "total": 60
+    },
+    {
+      "groups": 11,
+      "intervention_trajectories": 44,
+      "interventions": 2,
+      "loss": 7,
+      "protection": 4,
+      "remaining": 6,
+      "shared_controls": 22,
+      "total": 66
+    },
+    {
+      "groups": 12,
+      "intervention_trajectories": 48,
+      "interventions": 2,
+      "loss": 8,
+      "protection": 4,
+      "remaining": 0,
+      "shared_controls": 24,
+      "total": 72
+    }
+  ],
+  "prior": {
+    "attribution_sha256": "3427813e4e44137375b68b8e00edbd38e601083468efb3793fed9ff6a144f609",
+    "historical": {
+      "candidates": 91,
+      "max_influence_row": "calibration:zh-my:747",
+      "receipts": 910,
+      "zh_my_decode_nmse_failures": 76
+    },
+    "historical_fit_sha256": "5ddf4c1090e02417b805dccf63175f1b38ac824c0bea83a9aad37e9514703ef0",
+    "limits": "One exposed row per direction. Hypotheses are priors only; no held-out or protected data. Future independently reviewed main-panel loss/protection groups and prospective control/intervention evidence required.",
+    "options": [
+      {
+        "add": 20,
+        "layer": 37,
+        "max_observed_removed_mass": 0.0016335007604160185,
+        "mean_replacement_mass": 0.00020381632716940734,
+        "priority_lost_mass": 0.019678484236114627,
+        "remove": 94
+      },
+      {
+        "add": 55,
+        "layer": 34,
+        "max_observed_removed_mass": 0.0008524819202826669,
+        "mean_replacement_mass": 0.00012892001070322905,
+        "priority_lost_mass": 0.01936469612197597,
+        "remove": 42
+      },
+      {
+        "add": 92,
+        "layer": 40,
+        "max_observed_removed_mass": 0.001843603975414603,
+        "mean_replacement_mass": 0.0006037484722159934,
+        "priority_lost_mass": 0.01880981446881407,
+        "remove": 77
+      },
+      {
+        "add": 52,
+        "layer": 33,
+        "max_observed_removed_mass": 0.0011658075009297166,
+        "mean_replacement_mass": 3.287270101423895e-05,
+        "priority_lost_mass": 0.017306602925380214,
+        "remove": 70
+      }
+    ],
+    "status": "EXPOSED_HYPOTHESES_NOT_MASKS_OR_ADMISSION"
+  }
+}
