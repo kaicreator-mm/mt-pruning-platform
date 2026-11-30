@@ -7,9 +7,18 @@ def need(v,m):
 def canon(x):return json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
 def dig(x):return hashlib.sha256(canon(x)).hexdigest()
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-SCOPE="R27_M0_CPU48_SINGLE_ATTEMPT"
+SCOPE="R27_CPU48_PINNED_LABEL_SUCCESSOR_SINGLE_ATTEMPT"
+PREDECESSOR_SCOPE="R27_M0_CPU48_SINGLE_ATTEMPT"
+PREDECESSOR_TASK_SHA256="f8425d181c22920a99dc237d92054714adb2d4b49069ca519e801ec41e073501"
+LABEL_POLICY="R27_PINNED_CONVERTER_LABELS_V1"
+SOURCE_HEADER_SHA256="aa7df89983ceb9a0278905e683f0568ba426d62a824155a538e0359eba6f049f"
+COMPACT_HEADER_SHA256="9a9277813bad6adc1a8d11e2dc00ebcb62ddf130609d5e45ba5b0f661c31e3c0"
+FINETUNE_RAW_SHA256="cf02126f771cf710c7ba02254a1a53753dc5fb5b42a39abb17547c7acf13acfc"
+
 def check(anchor,task,review,refs,code_root,now):
  need(anchor["scope"]==SCOPE and task["scope"]==review["scope"]==SCOPE,"scope")
+ need(task.get("predecessor_task_sha256")==PREDECESSOR_TASK_SHA256 and task.get("metadata_policy")==LABEL_POLICY,"exact successor predecessor/policy")
+ need(task.get("source_header_sha256")==SOURCE_HEADER_SHA256 and task.get("compact_header_sha256")==COMPACT_HEADER_SHA256,"exact actual header pins")
  need(dig(task)==anchor["task_sha256"] and dig(review)==anchor["review_sha256"] and refs==anchor["refs"],"external immutable receipts")
  need(task["head"]==review["head"]==anchor["head"] and task["tree"]==review["tree"]==anchor["tree"],"exact source")
  need(review["task_sha256"]==dig(task) and review["independent"] is True and review["verdict"]=="ACCEPT_SCOPED_REAL_MECHANISM_ONLY","review")
@@ -40,8 +49,12 @@ def gate_evidence(q,records,noop,masked,byte,tensor_names):
   need(r["set_mismatches"]==r["order_mismatches"]==m["argmax_mismatches"]==0 and all(math.isfinite(v) and 0<=v<=limit for v,limit in ((r["weight_max_abs"],1e-6),(m["max_abs"],1e-3),(m["max_nmse"],1e-6))) and x["threshold_pass"] is True,"physical thresholds")
   total+=r["rows"];changed+=r["changed"]
  need(total==masked["route_rows"] and changed==masked["changed"],"physical aggregate")
+ need(byte["source_header_sha256"]==SOURCE_HEADER_SHA256 and byte["compact_header_sha256"]==COMPACT_HEADER_SHA256 and byte["metadata_label_differences"]=={
+  "general.name":{"source":"08ae9acea91abe265c6236e757e49d8851e1ce06","compact":"K96"},
+  "general.size_label":{"source":"128x1.9B","compact":"96x1.9B"},
+  "general.finetune":{"source_type":8,"source_raw_sha256":FINETUNE_RAW_SHA256,"compact":"ABSENT"}},"exact converter metadata receipt")
  ts=byte["tensor_sha256"]
- need(byte["status"]=="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE" and byte["metadata_equal_except_expert_count"] is True and byte["tensors_verified"]==len(tensor_names)==766 and set(ts)==tensor_names and all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in ts.values()),"exact tensor inventory")
+ need(byte["status"]=="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE" and byte["metadata_equal_except_expert_count"] is False and byte["metadata_policy"]==LABEL_POLICY and byte["tensor_descriptors_verified"]==766 and byte["tensors_verified"]==len(tensor_names)==766 and set(ts)==tensor_names and all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in ts.values()),"exact tensor inventory")
 def validate_terminal(root,out,queue_sha,queue_bytes,*,require_native=False,native_hooks=None):
  need(isinstance(out,dict) and out.get("status")=="ORCHESTRATION_COMPLETE_NOT_INDEPENDENT_ACCEPTANCE" and out.get("queue_sha256")==queue_sha and out.get("runs")==48,"terminal result")
  need(isinstance(out.get("records"),dict) and len(out["records"])==48 and sum(len(x["files"]) for x in out["records"].values())==512,"terminal inventory")
@@ -74,12 +87,17 @@ def dispatch(anchor,task,review,refs,code_root,adapter,clock,queue_bytes):
  """Adapter is fixed by reviewed entrypoint. Synthetic test exercises same reservation.
  Actual GitHub fetch+live hook bootstrap remains gated on independent deployment."""
  ident=check(anchor,task,review,refs,code_root,clock());p=P(anchor["registry"])
- need(p==p.resolve() and p.parent.is_dir(),"registry path")
+ # The fixed adapter performs bounded, read-only header preflight BEFORE any reservation.
+ adapter.pre_reservation()
+ check(anchor,task,review,refs,code_root,clock())
+ need(p==p.resolve() and p.is_file() and not p.is_symlink(),"existing predecessor registry required")
  db=sqlite3.connect(p,isolation_level=None,timeout=5);db.execute("PRAGMA synchronous=FULL")
  try:
   db.execute("CREATE TABLE IF NOT EXISTS runs(scope TEXT PRIMARY KEY, task TEXT, state TEXT)")
   db.execute("BEGIN IMMEDIATE")
-  try:db.execute("INSERT INTO runs VALUES(?,?,?)",(SCOPE,ident,"RESERVED"));db.execute("COMMIT")
+  try:
+   need(db.execute("SELECT task,state FROM runs WHERE scope=?",(PREDECESSOR_SCOPE,)).fetchone()==(PREDECESSOR_TASK_SHA256,"FAILED"),"exact prior failed attempt required")
+   db.execute("INSERT INTO runs VALUES(?,?,?)",(SCOPE,ident,"RESERVED"));db.execute("COMMIT")
   except BaseException:db.execute("ROLLBACK");raise
   try:
    # Re-fetch/compare authenticated external references, then recheck code before dispatch.
@@ -100,11 +118,12 @@ def selftest():
  with tempfile.TemporaryDirectory() as d:
   p=P(d).resolve();(p/"code").write_text("fixture")
   qb=P(__file__).with_name("successor-queue.json").read_bytes();qh=hashlib.sha256(qb).hexdigest()
-  t=dict(scope=SCOPE,head="1"*40,tree="2"*40,owner_availability_confirmed=True,issued_epoch=10,expires_epoch=20,code_manifest={"code":sha(p/"code")},root=str(p),run_root=str(p/"run"),locks=[str(p/"a"),str(p/"b")],registry=str(p/"registry.sqlite"),runner_sha256="a"*64,queue_sha256=qh)
+  t=dict(scope=SCOPE,predecessor_task_sha256=PREDECESSOR_TASK_SHA256,metadata_policy=LABEL_POLICY,source_header_sha256=SOURCE_HEADER_SHA256,compact_header_sha256=COMPACT_HEADER_SHA256,head="1"*40,tree="2"*40,owner_availability_confirmed=True,issued_epoch=10,expires_epoch=20,code_manifest={"code":sha(p/"code")},root=str(p),run_root=str(p/"run"),locks=[str(p/"a"),str(p/"b")],registry=str(p/"registry.sqlite"),runner_sha256="a"*64,queue_sha256=qh)
   r=dict(scope=SCOPE,head=t["head"],tree=t["tree"],task_sha256=dig(t),independent=True,verdict="ACCEPT_SCOPED_REAL_MECHANISM_ONLY",revoked=False,code_manifest=t["code_manifest"],runner_sha256=t["runner_sha256"],queue_sha256=t["queue_sha256"])
   refs={"task":dict(id=1,body_sha256="c"*64,updated_at="frozen"),"review":dict(id=2,body_sha256="d"*64,updated_at="frozen")}
   a={k:t[k] for k in ("scope","head","tree","root","run_root","locks","registry")};a.update(task_sha256=dig(t),review_sha256=dig(r),refs=refs,required_code=["code"])
   class Fake:
+   def pre_reservation(self):pass
    def current_refs(self):return refs
    def execute(self,root,locks):
     assert root==p/"run" and locks==[p/"a",p/"b"]
@@ -118,12 +137,38 @@ def selftest():
    else:raise AssertionError("wrong admission")
   # Separate synthetic attempt namespace for a failed return.
   pp=p/"failure.sqlite";tt=dict(t,registry=str(pp));rr=dict(r,task_sha256=dig(tt));aa=dict(a,registry=str(pp),task_sha256=dig(tt),review_sha256=dig(rr))
+  def seed_old(path,state="FAILED",digest=PREDECESSOR_TASK_SHA256):
+   with sqlite3.connect(path) as db:
+    db.execute("CREATE TABLE IF NOT EXISTS runs(scope TEXT PRIMARY KEY, task TEXT, state TEXT)")
+    db.execute("INSERT INTO runs VALUES(?,?,?)",(PREDECESSOR_SCOPE,digest,state))
+  class HeaderFailure(Fake):
+   def pre_reservation(self):raise ValueError("header failure")
+  try:dispatch(a,t,r,refs,p,HeaderFailure(),lambda:15,qb)
+  except ValueError:pass
+  else:raise AssertionError("header failure accepted")
+  assert not P(a["registry"]).exists()
+  # Missing or nonfailed predecessor cannot reserve the new scope.
+  for state,digest in (("RESERVED",PREDECESSOR_TASK_SHA256),("FAILED","0"*64)):
+   alt=p/("bad-"+state+".sqlite");seed_old(alt,state,digest)
+   at=dict(t,registry=str(alt));ar=dict(r,task_sha256=dig(at));aa2=dict(a,registry=str(alt),task_sha256=dig(at),review_sha256=dig(ar))
+   try:dispatch(aa2,at,ar,refs,p,Fake(),lambda:15,qb)
+   except ValueError:pass
+   else:raise AssertionError("invalid predecessor accepted")
+   with sqlite3.connect(alt) as db:assert db.execute("SELECT scope,task,state FROM runs").fetchall()==[(PREDECESSOR_SCOPE,digest,state)]
+  alt=p/"missing-row.sqlite"
+  with sqlite3.connect(alt) as db:db.execute("CREATE TABLE runs(scope TEXT PRIMARY KEY,task TEXT,state TEXT)")
+  at=dict(t,registry=str(alt));ar=dict(r,task_sha256=dig(at));aa2=dict(a,registry=str(alt),task_sha256=dig(at),review_sha256=dig(ar))
+  try:dispatch(aa2,at,ar,refs,p,Fake(),lambda:15,qb)
+  except ValueError:pass
+  else:raise AssertionError("missing predecessor accepted")
+  with sqlite3.connect(alt) as db:assert not db.execute("SELECT * FROM runs").fetchall()
+  seed_old(pp);seed_old(P(a["registry"]))
   class Failed(Fake):
    def execute(self,root,locks):return {"status":"FAILED"}
   try:dispatch(aa,tt,rr,refs,p,Failed(),lambda:15,qb)
   except ValueError:pass
   else:raise AssertionError("failed return accepted")
-  with sqlite3.connect(pp) as db:assert db.execute("SELECT state FROM runs").fetchone()[0]=="FAILED"
+  with sqlite3.connect(pp) as db:assert db.execute("SELECT state FROM runs WHERE scope=?",(SCOPE,)).fetchone()[0]=="FAILED" and db.execute("SELECT task,state FROM runs WHERE scope=?",(PREDECESSOR_SCOPE,)).fetchone()==(PREDECESSOR_TASK_SHA256,"FAILED")
   complete=dispatch(a,t,r,refs,p,Fake(),lambda:15,qb);assert complete["runs"]==48
   try:validate_terminal(p/"run",complete,qh,qb,require_native=True)
   except ValueError:pass
@@ -131,5 +176,6 @@ def selftest():
   try:dispatch(a,t,r,refs,p,Fake(),lambda:15,qb)
   except sqlite3.IntegrityError:pass
   else:raise AssertionError("replay")
- print("PASS exact task/code/receipt/path/expiry binding and durable attempt reservation; synthetic adapter, real authority/dispatch NOT_RUN")
+  with sqlite3.connect(P(a["registry"])) as db:assert db.execute("SELECT task,state FROM runs WHERE scope=?",(PREDECESSOR_SCOPE,)).fetchone()==(PREDECESSOR_TASK_SHA256,"FAILED")
+ print("PASS successor predecessor binding, pre-reservation negative, preserved FAILED row, one-shot reservation and replay rejection; synthetic only")
 if __name__=="__main__":need(sys.argv[1:]==["--selftest"],"REAL CLI DISABLED");selftest()

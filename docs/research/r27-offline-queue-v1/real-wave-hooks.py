@@ -63,7 +63,7 @@ class RealHooks:
    before=g.ident(p);need(p==p.resolve() and g.sha(p)==h and before==g.ident(p),"source identity");self.pins[str(p)]=before
   sp=importlib.util.spec_from_file_location("slicer",SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
   self.preflight("compact_byte_oracle")
-  rec=v.compare(self.paths["full128"],self.paths["compact96"],self.mask,s);need(rec["tensors_verified"]==766,"complete tensor inventory")
+  rec=v.compare(self.paths["full128"],self.paths["compact96"],self.mask,s,label_policy=v.LABEL_POLICY);need(rec["tensors_verified"]==766 and rec["source_header_sha256"]==self.task["source_header_sha256"] and rec["compact_header_sha256"]==self.task["compact_header_sha256"],"complete tensor inventory and pre-reservation header pins")
   rec.update(source_sha256=a.SOURCE,compact_sha256=a.COMPACT,mask_sha256=a.MASK,source_identity=list(g.ident(self.paths["full128"])),compact_identity=list(g.ident(self.paths["compact96"])))
   w.atomic(self.root/"compact-byte-oracle.json",rec)
   self.cwd.mkdir();(self.root/"inputs").mkdir();g.recheck(self.pins)
@@ -141,6 +141,8 @@ class RealHooks:
   need(rec["source_sha256"]==a.SOURCE and rec["compact_sha256"]==a.COMPACT and rec["mask_sha256"]==a.MASK and rec["source_identity"]==list(g.ident(self.paths["full128"])) and rec["compact_identity"]==list(g.ident(self.paths["compact96"])),"byte oracle source binding")
   need(g.sha(SLICER)==SLICER_SHA,"exact slicer")
   sp=importlib.util.spec_from_file_location("slicer",SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
+  headers=v.header_check(self.paths["full128"],self.paths["compact96"],self.mask,s,label_policy=v.LABEL_POLICY)
+  need(all(rec.get(k)==val for k,val in headers.items()),"terminal header receipt binding")
   compact=s.parse(self.paths["compact96"]);s.profile(compact,96,48,2048,768,8)
   g.recheck(self.pins);return {x["name"] for x in compact["tensors"]}
  def provenance_receipt(self,r):

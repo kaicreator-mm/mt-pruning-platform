@@ -9,14 +9,45 @@ def raw_fields(h):
   end=h["kvend"] if j+1==len(a) else a[j+1][1][1]-12-len(a[j+1][0].encode("utf-8"))
   need(pos<=end<=h["kvend"],"metadata range");out[name]=(ty,h["raw"][pos:end])
  return out
-def compare(src,dst,mask,s,*,experts=128,layers=48,hidden=2048,width=768,top=8):
+LABEL_POLICY="R27_PINNED_CONVERTER_LABELS_V1"
+LABELS={
+ "general.name":("08ae9acea91abe265c6236e757e49d8851e1ce06","K96"),
+ "general.size_label":("128x1.9B","96x1.9B"),
+}
+def string_raw(x):
+ b=x.encode("utf-8");return (8,struct.pack("<Q",len(b))+b)
+def prepare_headers(src,dst,mask,s,*,label_policy=None,experts=128,layers=48,hidden=2048,width=768,top=8):
  h,_,planned,_,k=s.plan(src,mask,experts=experts,layers=layers,hidden=hidden,width=width,top=top)
  q=s.parse(dst);s.profile(q,k,layers,hidden,width,top)
- a=raw_fields(h);z=raw_fields(q);need(set(a)==set(z),"metadata keys")
+ a=raw_fields(h);z=raw_fields(q);labels={}
+ if label_policy is not None:
+  need(label_policy==LABEL_POLICY,"unknown metadata policy")
+  need(set(a)-set(z)=={"general.finetune"} and not set(z)-set(a),"exact converter label key difference")
+  for n,(before,after) in LABELS.items():
+   need(a.get(n)==string_raw(before) and z.get(n)==string_raw(after),"unexpected converter label "+n)
+   labels[n]={"source":before,"compact":after}
+  ty,raw=a["general.finetune"];need(ty==8 and len(raw)>=8 and len(raw)==8+struct.unpack_from("<Q",raw)[0],"finetune string field")
+  raw[8:].decode("utf-8")
+  labels["general.finetune"]={"source_type":8,"source_raw_sha256":hashlib.sha256(raw).hexdigest(),"compact":"ABSENT"}
+  for n in (*LABELS,"general.finetune"):a.pop(n);z.pop(n,None)
+ else:need(set(a)==set(z),"metadata keys")
  a["hy_v3.expert_count"]=(4,struct.pack("<I",k))
+ need(set(a)==set(z),"non-label metadata keys")
  differences=sorted(n for n in a if a[n]!=z[n]);need(not differences,"non-expert metadata differs: "+str(differences))
- actual={x["name"]:x for x in q["tensors"]};digests={}
+ actual={x["name"]:x for x in q["tensors"]}
  need(set(actual)=={x["name"] for x in planned},"tensor inventory")
+ for p in planned:
+  v=actual[p["name"]];need(all(p[k]==v[k] for k in ("dims","type","bytes")),"tensor descriptor "+p["name"])
+ receipt=dict(metadata_policy=label_policy or "EXPERT_COUNT_ONLY",metadata_equal_except_expert_count=label_policy is None,
+  metadata_label_differences=labels,source_header_sha256=hashlib.sha256(h["raw"]).hexdigest(),
+  compact_header_sha256=hashlib.sha256(q["raw"]).hexdigest(),tensor_descriptors_verified=len(planned))
+ return h,q,planned,actual,receipt
+def header_check(src,dst,mask,s,**kw):
+ # Pinned slicer parser caps each header at 64 MiB. No tensor payload is read.
+ return prepare_headers(src,dst,mask,s,**kw)[-1]
+def compare(src,dst,mask,s,*,label_policy=None,experts=128,layers=48,hidden=2048,width=768,top=8):
+ h,q,planned,actual,receipt=prepare_headers(src,dst,mask,s,label_policy=label_policy,experts=experts,layers=layers,hidden=hidden,width=width,top=top)
+ digests={}
  with src.open("rb") as f,dst.open("rb") as g:
   original={x["name"]:x for x in h["tensors"]}
   for p in planned:
@@ -35,7 +66,7 @@ def compare(src,dst,mask,s,*,experts=128,layers=48,hidden=2048,width=768,top=8):
     while count:
      x=f.read(min(count,4<<20));y=g.read(len(x));need(bool(x) and x==y,"tensor bytes "+n);digest.update(y);count-=len(x)
    digests[n]=digest.hexdigest()
- return dict(status="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE",tensors_verified=len(digests),metadata_equal_except_expert_count=True,tensor_sha256=digests)
+ return dict(status="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE",tensors_verified=len(digests),tensor_sha256=digests,**receipt)
 def selftest():
  src_path=P(__file__).resolve().parents[1]/"r20-p13-direct-gguf-slice.py"
  if not src_path.is_file():src_path=P(__file__).with_name("pinned-slicer.py")

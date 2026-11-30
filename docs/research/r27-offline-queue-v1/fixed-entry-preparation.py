@@ -1,12 +1,12 @@
 """Fixed external-authority entry preparation. Never creates authority anchors.
 No real CLI; actual authority account/ACL and live native runtime remain separate gates."""
-import pathlib,sys,json,hashlib,importlib.util,subprocess,time,os,stat,contextlib
+import pathlib,sys,json,hashlib,importlib.util,subprocess,time,os,stat,contextlib,signal
 P=pathlib.Path
 def mod(n,f):
  s=importlib.util.spec_from_file_location(n,P(__file__).with_name(f));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 e=a=h=w=None
 ROOT=P("/home/cc/.cache/mt-pruning")
-ANCHOR=P("/etc/mt-pruning/r27-authority/anchor.json")
+ANCHOR=P("/etc/mt-pruning/r27-authority/anchor-label-successor.json")
 REGISTRY=P("/var/lib/mt-pruning-authority/r27-mechanism.sqlite")
 LOCKS=[ROOT/"r23-admissions/pipeline.lock",ROOT/"r23-admissions/batch.lock"]
 REQUIRED={"canonical-entry.py","fixed-entry-preparation.py","authority-loader.py","admission-contract.py","real-wave-hooks.py","runtime-gates.py","masked-builder.py","stream-patch.py","compact-byte-verification.py","input-binding.py","trajectory.py","observed-validation.py","noop-comparator.py","wave-orchestrator.py","owned-stage.py","supervised-wave.py","bound-trace.py","native-evidence.py","trace-runner-v3.cpp","observer-evidence-v3.hpp","successor-queue.json","queue.json","bias-plan.json","package-manifest.json"}
@@ -46,6 +46,27 @@ class FixedAdapter:
  def __init__(self,anchor,task,review,code_root,queue_bytes,inputs,mask,inventory,bias,predecessor):
   self.anchor=anchor;self.task=task;self.review=review;self.root=code_root;self.queue=queue_bytes
   self.args=(inputs,mask,inventory,bias,predecessor)
+ def pre_reservation(self):
+  # No writes to run root or registry and no tensor payload reads.
+  trust=a.bind(self.task,self.review,self.anchor["refs"]["task"],self.anchor["refs"]["review"],self.queue)
+  hooks=h.RealHooks(trust,self.task,self.review,self.queue,*self.args)
+  g=h.g
+  need(not hooks.root.exists(),"fresh successor run root")
+  with w.locks(LOCKS) as locked:
+   need([(p.stat().st_dev,p.stat().st_ino) for p in LOCKS]==[(64512,8278004),(64512,8276097)],"original lock inodes")
+   g.live_readonly(ROOT,self.task["required_free_before_all_builds"])
+   need(g.sha(h.SLICER)==h.SLICER_SHA,"exact slicer")
+   paths=(hooks.paths["full128"],hooks.paths["compact96"])
+   need(tuple(p.stat().st_size for p in paths)==(60159655456,45953803808),"exact model sizes")
+   before={str(p):g.ident(p) for p in paths}
+   sp=importlib.util.spec_from_file_location("pinned_header_slicer",h.SLICER);s=importlib.util.module_from_spec(sp);sp.loader.exec_module(s)
+   def deadline(signum,frame):raise TimeoutError("bounded header preflight")
+   previous=signal.signal(signal.SIGALRM,deadline);signal.alarm(120)
+   try:rec=h.v.header_check(*paths,hooks.mask,s,label_policy=h.v.LABEL_POLICY)
+   finally:signal.alarm(0);signal.signal(signal.SIGALRM,previous)
+   need(rec["tensor_descriptors_verified"]==766 and rec["source_header_sha256"]==self.task["source_header_sha256"] and rec["compact_header_sha256"]==self.task["compact_header_sha256"],"reviewed header pins")
+   g.recheck(before);locked()
+   print(json.dumps(dict(status="HEADER_PREFLIGHT_ONLY_NOT_TENSOR_BYTES",**rec),sort_keys=True),flush=True)
  def current_refs(self):
   records,refs=fetch_refs(self.anchor,github_transport);need(records=={"task":self.task,"review":self.review},"receipt content")
   return refs
