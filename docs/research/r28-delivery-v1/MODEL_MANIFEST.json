@@ -1,0 +1,104 @@
+{
+ "status": "MODEL_MANIFEST_SHA256_FROM_BUILD_RECEIPTS_AND_PLANS",
+ "root": "/home/cc/.cache/mt-pruning",
+ "host": "cc@192.168.100.200 (V100-SXM2-16GB)",
+ "quantization": "Q4_K_M via llama-quantize 16 threads (pinned r20-r1 build)",
+ "models": [
+  {
+   "bytes": 60159655456,
+   "name": "k128-f16",
+   "note": "teacher, 128 experts, F16, pinned R20",
+   "path": "/home/cc/.cache/mt-pruning/gguf-r20-r1/k128-f16.gguf",
+   "sha256": "c0f31f9243f2be7c67971b3195606bbb5ed4fa9ceb035add2520480b67f38e5b",
+   "role": "teacher reference; F16 needs CPU MoE offload on 16GB (7 tok/s)",
+   "server_flag": "--n-cpu-moe 40",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 45953803808,
+   "mask_sha256": "4589d613512ac0a07f02be500e8b2fabe3f4beb78ddd171e14fd26cd8078960c",
+   "name": "k96-f16",
+   "note": "guarded96 (mask 4589d613), F16, pinned R20",
+   "path": "/home/cc/.cache/mt-pruning/gguf-r20-r1/k96-f16.gguf",
+   "sha256": "baf285001817a5e3b623c4d4e20844f1dbe23e14d79bf930ffc0c8b9aea3d9bd",
+   "role": "F16 reference for guarded96; CPU MoE offload",
+   "server_flag": "--n-cpu-moe 40",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 13933995552,
+   "name": "96q4",
+   "note": "guarded96, Q4_K_M, existing R20 artifact",
+   "path": "/home/cc/.cache/mt-pruning/gguf-r20-r1/k96-q4_k_m.gguf",
+   "sha256": "b6f73a72ad0683a5d2fd6986405058086201261957d74c0b99ae16175c46259e",
+   "role": "V100 deployable guarded96; full GPU, ctx 2048+",
+   "server_flag": "--n-cpu-moe 0",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 45953803936,
+   "mask_sha256": "276edf4fcc6287251161b55776fcebcf512e835d924a38b2188d782c54dc7aa4",
+   "name": "swap8-96-f16",
+   "note": "guarded96 + 8 attribution swaps (mask 276edf4f), F16, sliced from k128 by pinned slicer",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/swap8-96-f16.gguf",
+   "sha256": "bc5291e2380ef097bda3502b822e423e1036c2d608e51b7852c0a28b71851a19",
+   "tensors_verified": 766,
+   "role": "F16 reference for the best 96 mask (swap8)",
+   "server_flag": "--n-cpu-moe 40",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 13933995680,
+   "name": "swap8-96-q4_k_m",
+   "note": "swap8-96 quantized Q4_K_M 16 threads (llama-quantize), full-GPU V100",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/swap8-96-q4_k_m.gguf",
+   "sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+   "role": "RECOMMENDED V100 deployment: best 96 mask, Q4_K_M, full GPU, 112 tok/s (119/122 with top-7/top-6 override)",
+   "server_flag": "--n-cpu-moe 0",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 31747952416,
+   "mask_sha256": "83536b4fc45b4d3076af6543b4cf670c833d49c94f8f790eff3e97b12214e974",
+   "name": "k64-f16",
+   "note": "original64 (R19 original selection, mask 83536b4f), F16, R27 build",
+   "path": "/home/cc/.cache/mt-pruning/r27-k64-build.j9CHVvQH/k64-f16.gguf",
+   "sha256": "2239e8d36e27d39e884263edd86e3e9d411eeac145ca153a18d3f181d56576c9",
+   "role": "F16 reference for original64",
+   "server_flag": "--n-cpu-moe 40",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 9631289120,
+   "name": "64q4",
+   "note": "guarded96, Q4_K_M, existing R20 artifact",
+   "path": "/home/cc/.cache/mt-pruning/r28-models/k64-q4_k_m.gguf",
+   "sha256": "fbe9f2ef8609e14f4aab9494cc6920c78a3d2718aad04272fd3244e882d8e500",
+   "role": "original64 Q4, full GPU, 137 tok/s; research candidate (mean -6.4 chrF++)",
+   "server_flag": "--n-cpu-moe 0",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 31747952416,
+   "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+   "name": "robust64-f16",
+   "note": "P04 robust64 local-exchange mask (b215a0d2), F16, sliced from k128 by pinned slicer",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-f16.gguf",
+   "sha256": "b6e7a8985534f6434e100459bf499235f8234a83b7d6cfc3489fdcf6c559e6bb",
+   "tensors_verified": 766,
+   "role": "F16 reference for robust64",
+   "server_flag": "--n-cpu-moe 40",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  },
+  {
+   "bytes": 9631289120,
+   "name": "robust64-q4_k_m",
+   "note": "robust64 quantized Q4_K_M 16 threads (llama-quantize), full-GPU V100",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-q4_k_m.gguf",
+   "sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+   "role": "best 64 research candidate: robust64 Q4, full GPU, 135 tok/s (mean -6.0 chrF++, 2 truncations) -- documented limitation",
+   "server_flag": "--n-cpu-moe 0",
+   "sha256_verified_by": "full-file SHA256 streamed by the wave/driver before each run (model_full_hash_rechecked=true) or by the slice build receipt"
+  }
+ ]
+}
