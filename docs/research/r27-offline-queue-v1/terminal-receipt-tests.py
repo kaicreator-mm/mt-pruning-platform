@@ -21,10 +21,20 @@ def selftest():
   for st in r["steps"]:
    steps.append(dict(direction=r["row"]["direction"],step=st,route=dict(rows=47*st["tokens"],changed=1,set_mismatches=0,order_mismatches=0,weight_max_abs=0.),logits=dict(max_abs=0.,max_nmse=0.,argmax_mismatches=0),threshold_pass=True))
  ma=dict(status="DIAGNOSTIC_COMPARISON_NOT_INDEPENDENT_ACCEPTANCE",route_rows=41595,changed=len(steps),steps=steps,pass_proposed_threshold=True,manifest=man({"full128","masked128","compact96"}))
- names={f"fixture-tensor-{i}" for i in range(766)};by=dict(status="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE",metadata_equal_except_expert_count=True,tensors_verified=766,tensor_sha256={n:"b"*64 for n in names})
+ names={f"fixture-tensor-{i}" for i in range(766)};by=dict(status="ALL_TENSOR_BYTES_VERIFIED_NOT_FORWARD_EQUIVALENCE",metadata_equal_except_expert_count=False,metadata_policy=e.LABEL_POLICY,source_header_sha256=e.SOURCE_HEADER_SHA256,compact_header_sha256=e.COMPACT_HEADER_SHA256,tensor_descriptors_verified=766,metadata_label_differences={
+ "general.name":{"source":"08ae9acea91abe265c6236e757e49d8851e1ce06","compact":"K96"},
+ "general.size_label":{"source":"128x1.9B","compact":"96x1.9B"},
+ "general.finetune":{"source_type":8,"source_raw_sha256":e.FINETUNE_RAW_SHA256,"compact":"ABSENT"}},tensors_verified=766,tensor_sha256={n:"b"*64 for n in names})
  e.gate_evidence(q,records,no,ma,by,names)
  for a,b,c in ((dict(no,manifest={}),ma,by),(no,dict(ma,manifest={}),by),(no,ma,dict(by,tensor_sha256={})),(no,dict(ma,steps=steps[:-1]),by),(no,dict(ma,changed=0),by),(no,dict(ma,steps=[dict(steps[0],logits=dict(max_abs=1.,max_nmse=0.,argmax_mismatches=0))]+steps[1:]),by)):
   reject(lambda:e.gate_evidence(q,records,a,b,c,names))
+ for field,value in (("source_header_sha256","0"*64),("compact_header_sha256","0"*64),("metadata_policy","EXPERT_COUNT_ONLY"),("tensor_descriptors_verified",765),("metadata_equal_except_expert_count",True)):
+  reject(lambda:e.gate_evidence(q,records,no,ma,dict(by,**{field:value}),names))
+ for field in ("source_header_sha256","compact_header_sha256"):
+  bad=dict(by);bad.pop(field);reject(lambda:e.gate_evidence(q,records,no,ma,bad,names))
+ for key,field,value in (("general.name","compact","Other"),("general.finetune","source_raw_sha256","0"*64)):
+  bad=copy.deepcopy(by);bad["metadata_label_differences"][key][field]=value
+  reject(lambda:e.gate_evidence(q,records,no,ma,bad,names))
  with tempfile.TemporaryDirectory() as d:
   p=P(d).resolve();locks=[p/"a.lock",p/"b.lock"]
   for f in locks:f.touch()
@@ -69,6 +79,6 @@ def selftest():
   try:e.validate_terminal(root,out,w.PIN,qb,require_native=True,native_hooks=BindingFixture())
   except ValueError as exc:assert "unknown native metadata" in str(exc),str(exc)
   else:raise AssertionError("malformed native binding accepted")
- print("PASS exact synthetic gate structure, six malformed gate negatives, full 48/512 ordinary fixture and locally hashed malformed native terminal rejected")
+ print("PASS exact synthetic gate structure, six original and nine label/header gate negatives, full 48/512 ordinary fixture and locally hashed malformed native terminal rejected")
 if __name__=="__main__":
  assert sys.argv[1:]==["--selftest"];selftest()
