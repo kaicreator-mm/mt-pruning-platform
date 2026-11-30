@@ -1,0 +1,573 @@
+{
+  "baseline_result_sha256": "dede22e254988c658b8ec3e134354c6e7349a65fbad4bad339684e858f9a77be",
+  "combined_result_sha256": "f43d74e6c94d552c44c84bfa900f4c3ea0d9d8a874a690c769ef0115b66c6d3f",
+  "limitations": "12 exposed groups, automatic chrF++ and heuristic flags only. No semantic verdict or formal recurrence/quality gate. No mask authorization; any next interventions need fresh admitted physical comparison.",
+  "models": {
+    "64": {
+      "directions": [
+        {
+          "delta": -7.4436451068723315,
+          "direction": "zh-my",
+          "loss_count": 5,
+          "loss_rows": [
+            {
+              "group": "dev-703",
+              "id": "direct-dev:zh-my:703",
+              "sentence_delta": -21.353500908555684
+            },
+            {
+              "group": "dev-534",
+              "id": "direct-dev:zh-my:534",
+              "sentence_delta": -20.605086768557072
+            },
+            {
+              "group": "dev-331",
+              "id": "direct-dev:zh-my:331",
+              "sentence_delta": -8.782601865012545
+            },
+            {
+              "group": "dev-871",
+              "id": "direct-dev:zh-my:871",
+              "sentence_delta": -7.96746808155471
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:zh-my:898",
+              "sentence_delta": -7.767537968568128
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:zh-my:331"
+            ],
+            "empty": [],
+            "truncated": [
+              "direct-dev:zh-my:534",
+              "direct-dev:zh-my:703"
+            ]
+          },
+          "recurrent_numeric_loss": true
+        },
+        {
+          "delta": -1.4076250762577054,
+          "direction": "my-zh",
+          "loss_count": 4,
+          "loss_rows": [
+            {
+              "group": "dev-331",
+              "id": "direct-dev:my-zh:331",
+              "sentence_delta": -18.170737252267504
+            },
+            {
+              "group": "dev-624",
+              "id": "direct-dev:my-zh:624",
+              "sentence_delta": -9.573614962725742
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:my-zh:898",
+              "sentence_delta": -8.703800138664572
+            },
+            {
+              "group": "dev-685",
+              "id": "direct-dev:my-zh:685",
+              "sentence_delta": -8.395148574562368
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:my-zh:331"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": true
+        },
+        {
+          "delta": -6.295463369416005,
+          "direction": "zh-en",
+          "loss_count": 7,
+          "loss_rows": [
+            {
+              "group": "dev-331",
+              "id": "direct-dev:zh-en:331",
+              "sentence_delta": -20.192588484253754
+            },
+            {
+              "group": "dev-871",
+              "id": "direct-dev:zh-en:871",
+              "sentence_delta": -19.358810967237375
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:zh-en:898",
+              "sentence_delta": -12.742500840871024
+            },
+            {
+              "group": "dev-685",
+              "id": "direct-dev:zh-en:685",
+              "sentence_delta": -9.791244158221119
+            },
+            {
+              "group": "dev-624",
+              "id": "direct-dev:zh-en:624",
+              "sentence_delta": -9.502642736177634
+            },
+            {
+              "group": "dev-667",
+              "id": "direct-dev:zh-en:667",
+              "sentence_delta": -5.83837108411322
+            },
+            {
+              "group": "dev-130",
+              "id": "direct-dev:zh-en:130",
+              "sentence_delta": -5.542296260771742
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": true
+        },
+        {
+          "delta": -2.4358442710677792,
+          "direction": "en-zh",
+          "loss_count": 5,
+          "loss_rows": [
+            {
+              "group": "dev-331",
+              "id": "direct-dev:en-zh:331",
+              "sentence_delta": -14.469206133886779
+            },
+            {
+              "group": "dev-924",
+              "id": "direct-dev:en-zh:924",
+              "sentence_delta": -11.65603289858337
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:en-zh:898",
+              "sentence_delta": -8.278359176991565
+            },
+            {
+              "group": "dev-871",
+              "id": "direct-dev:en-zh:871",
+              "sentence_delta": -7.74248604745045
+            },
+            {
+              "group": "dev-685",
+              "id": "direct-dev:en-zh:685",
+              "sentence_delta": -6.388665085691009
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:en-zh:331",
+              "direct-dev:en-zh:78"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": true
+        },
+        {
+          "delta": -6.590864170139753,
+          "direction": "en-my",
+          "loss_count": 5,
+          "loss_rows": [
+            {
+              "group": "dev-331",
+              "id": "direct-dev:en-my:331",
+              "sentence_delta": -25.536379132537874
+            },
+            {
+              "group": "dev-703",
+              "id": "direct-dev:en-my:703",
+              "sentence_delta": -17.074867774912533
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:en-my:898",
+              "sentence_delta": -9.493262419383889
+            },
+            {
+              "group": "dev-871",
+              "id": "direct-dev:en-my:871",
+              "sentence_delta": -7.582967708106214
+            },
+            {
+              "group": "dev-624",
+              "id": "direct-dev:en-my:624",
+              "sentence_delta": -6.990162764479358
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:en-my:331"
+            ],
+            "empty": [],
+            "truncated": [
+              "direct-dev:en-my:703"
+            ]
+          },
+          "recurrent_numeric_loss": true
+        },
+        {
+          "delta": -14.438160376648156,
+          "direction": "my-en",
+          "loss_count": 10,
+          "loss_rows": [
+            {
+              "group": "dev-871",
+              "id": "direct-dev:my-en:871",
+              "sentence_delta": -36.34989383158694
+            },
+            {
+              "group": "dev-331",
+              "id": "direct-dev:my-en:331",
+              "sentence_delta": -34.078047157524495
+            },
+            {
+              "group": "dev-898",
+              "id": "direct-dev:my-en:898",
+              "sentence_delta": -21.96781748444964
+            },
+            {
+              "group": "dev-667",
+              "id": "direct-dev:my-en:667",
+              "sentence_delta": -21.72676056331038
+            },
+            {
+              "group": "dev-703",
+              "id": "direct-dev:my-en:703",
+              "sentence_delta": -17.220647039590574
+            },
+            {
+              "group": "dev-534",
+              "id": "direct-dev:my-en:534",
+              "sentence_delta": -15.189894021236839
+            },
+            {
+              "group": "dev-624",
+              "id": "direct-dev:my-en:624",
+              "sentence_delta": -11.104239663956562
+            },
+            {
+              "group": "dev-78",
+              "id": "direct-dev:my-en:78",
+              "sentence_delta": -9.260409116214593
+            },
+            {
+              "group": "dev-130",
+              "id": "direct-dev:my-en:130",
+              "sentence_delta": -7.237247556087951
+            },
+            {
+              "group": "dev-685",
+              "id": "direct-dev:my-en:685",
+              "sentence_delta": -6.132403813977966
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": true
+        }
+      ],
+      "loss_hypotheses": [
+        {
+          "direction": "zh-my",
+          "group": "dev-703",
+          "id": "direct-dev:zh-my:703",
+          "sentence_delta": -21.353500908555684
+        },
+        {
+          "direction": "zh-my",
+          "group": "dev-534",
+          "id": "direct-dev:zh-my:534",
+          "sentence_delta": -20.605086768557072
+        },
+        {
+          "direction": "my-zh",
+          "group": "dev-331",
+          "id": "direct-dev:my-zh:331",
+          "sentence_delta": -18.170737252267504
+        },
+        {
+          "direction": "my-zh",
+          "group": "dev-624",
+          "id": "direct-dev:my-zh:624",
+          "sentence_delta": -9.573614962725742
+        },
+        {
+          "direction": "my-zh",
+          "group": "dev-898",
+          "id": "direct-dev:my-zh:898",
+          "sentence_delta": -8.703800138664572
+        },
+        {
+          "direction": "my-zh",
+          "group": "dev-685",
+          "id": "direct-dev:my-zh:685",
+          "sentence_delta": -8.395148574562368
+        },
+        {
+          "direction": "zh-my",
+          "group": "dev-871",
+          "id": "direct-dev:zh-my:871",
+          "sentence_delta": -7.96746808155471
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-667",
+          "id": "direct-dev:my-en:667",
+          "sentence_delta": -21.72676056331038
+        }
+      ],
+      "priority_mean_delta": -4.425635091565018,
+      "protection_hypotheses": [
+        {
+          "direction": "zh-en",
+          "group": "dev-924",
+          "id": "direct-dev:zh-en:924"
+        },
+        {
+          "direction": "en-zh",
+          "group": "dev-130",
+          "id": "direct-dev:en-zh:130"
+        },
+        {
+          "direction": "en-my",
+          "group": "dev-78",
+          "id": "direct-dev:en-my:78"
+        },
+        {
+          "direction": "zh-my",
+          "group": "dev-21",
+          "id": "direct-dev:zh-my:21"
+        }
+      ],
+      "status": "NUMERICAL_HYPOTHESES_ONLY",
+      "worst_delta": -14.438160376648156
+    },
+    "96": {
+      "directions": [
+        {
+          "delta": -1.3863036836206177,
+          "direction": "zh-my",
+          "loss_count": 1,
+          "loss_rows": [
+            {
+              "group": "dev-871",
+              "id": "direct-dev:zh-my:871",
+              "sentence_delta": -5.3416368814421915
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": false
+        },
+        {
+          "delta": -0.3684844155073854,
+          "direction": "my-zh",
+          "loss_count": 1,
+          "loss_rows": [
+            {
+              "group": "dev-331",
+              "id": "direct-dev:my-zh:331",
+              "sentence_delta": -20.01754919047286
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:my-zh:331"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": false
+        },
+        {
+          "delta": 2.282331883254173,
+          "direction": "zh-en",
+          "loss_count": 1,
+          "loss_rows": [
+            {
+              "group": "dev-21",
+              "id": "direct-dev:zh-en:21",
+              "sentence_delta": -8.385634956852417
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": false
+        },
+        {
+          "delta": -0.5269408727872928,
+          "direction": "en-zh",
+          "loss_count": 1,
+          "loss_rows": [
+            {
+              "group": "dev-924",
+              "id": "direct-dev:en-zh:924",
+              "sentence_delta": -22.097095058194775
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:en-zh:78"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": false
+        },
+        {
+          "delta": 0.026788513122056656,
+          "direction": "en-my",
+          "loss_count": 2,
+          "loss_rows": [
+            {
+              "group": "dev-21",
+              "id": "direct-dev:en-my:21",
+              "sentence_delta": -7.70434413980011
+            },
+            {
+              "group": "dev-130",
+              "id": "direct-dev:en-my:130",
+              "sentence_delta": -5.043768948096165
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:en-my:331"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": false
+        },
+        {
+          "delta": -4.702710795921732,
+          "direction": "my-en",
+          "loss_count": 6,
+          "loss_rows": [
+            {
+              "group": "dev-534",
+              "id": "direct-dev:my-en:534",
+              "sentence_delta": -19.53169886800135
+            },
+            {
+              "group": "dev-331",
+              "id": "direct-dev:my-en:331",
+              "sentence_delta": -15.93655990490086
+            },
+            {
+              "group": "dev-703",
+              "id": "direct-dev:my-en:703",
+              "sentence_delta": -11.537455205570808
+            },
+            {
+              "group": "dev-667",
+              "id": "direct-dev:my-en:667",
+              "sentence_delta": -6.311992304626543
+            },
+            {
+              "group": "dev-685",
+              "id": "direct-dev:my-en:685",
+              "sentence_delta": -5.790476546438683
+            },
+            {
+              "group": "dev-871",
+              "id": "direct-dev:my-en:871",
+              "sentence_delta": -5.136838099992559
+            }
+          ],
+          "new_flag_ids": {
+            "digits_differ_from_reference": [
+              "direct-dev:my-en:331"
+            ],
+            "empty": [],
+            "truncated": []
+          },
+          "recurrent_numeric_loss": true
+        }
+      ],
+      "loss_hypotheses": [
+        {
+          "direction": "my-en",
+          "group": "dev-534",
+          "id": "direct-dev:my-en:534",
+          "sentence_delta": -19.53169886800135
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-331",
+          "id": "direct-dev:my-en:331",
+          "sentence_delta": -15.93655990490086
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-703",
+          "id": "direct-dev:my-en:703",
+          "sentence_delta": -11.537455205570808
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-667",
+          "id": "direct-dev:my-en:667",
+          "sentence_delta": -6.311992304626543
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-685",
+          "id": "direct-dev:my-en:685",
+          "sentence_delta": -5.790476546438683
+        },
+        {
+          "direction": "my-en",
+          "group": "dev-871",
+          "id": "direct-dev:my-en:871",
+          "sentence_delta": -5.136838099992559
+        }
+      ],
+      "priority_mean_delta": -0.8773940495640016,
+      "protection_hypotheses": [
+        {
+          "direction": "zh-my",
+          "group": "dev-21",
+          "id": "direct-dev:zh-my:21"
+        },
+        {
+          "direction": "my-zh",
+          "group": "dev-624",
+          "id": "direct-dev:my-zh:624"
+        },
+        {
+          "direction": "zh-en",
+          "group": "dev-130",
+          "id": "direct-dev:zh-en:130"
+        },
+        {
+          "direction": "en-my",
+          "group": "dev-78",
+          "id": "direct-dev:en-my:78"
+        }
+      ],
+      "status": "NUMERICAL_HYPOTHESES_ONLY",
+      "worst_delta": -4.702710795921732
+    }
+  },
+  "panel_sha256": "116041fcf78fb09792d90a0ccc0f092917a36d330559554297011ccfef5bbca3",
+  "status": "DEV_NUMERICAL_DIAGNOSIS_ONLY"
+}
