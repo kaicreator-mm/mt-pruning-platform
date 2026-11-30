@@ -106,7 +106,7 @@ def run(root,queue_bytes,mask,complete_bytes):
    for k in ks:
     f=root/"traces"/k/name;need(f.stat().st_size<=runs[k]["upper_bound_bytes"],"run bound")
     out.append(read_routes(f.read_bytes(),step,c["records"][k]["files"][name]))
-   a.step(d,"prefill" if step["step"]==0 else "decode",step["tokens"],*out)
+   a.step(d,"prefill" if step["position"]<runs[ks[0]]["row"]["prompt_tokens"] else "decode",step["tokens"],*out)
  r=a.report();need(r["route_rows"]==41595 and r["changed_routes"]==30740,"actual terminal totals")
  return dict(terminal_sha256=TERMINAL_SHA,queue_sha256=QUEUE_SHA,mask_sha256=MASK_SHA,**r)
 def selftest():
