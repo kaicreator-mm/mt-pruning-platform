@@ -29,11 +29,14 @@ def prior(attr_bytes,fit_bytes):
  return dict(status="EXPOSED_HYPOTHESES_NOT_MASKS_OR_ADMISSION",attribution_sha256=ATTR,historical_fit_sha256=FIT,options=options,
   historical=dict(candidates=91,receipts=910,zh_my_decode_nmse_failures=h["decode_nmse_failures"],max_influence_row=max(h["row_stats_among_decode_nmse_failures"],key=lambda k:h["row_stats_among_decode_nmse_failures"][k]["mean_gap"])),
   limits="One exposed row per direction. Hypotheses are priors only; no held-out or protected data. Future independently reviewed main-panel loss/protection groups and prospective control/intervention evidence required.")
-def count(loss,protection=4):
+def count(loss,protection=4,diagnostic_limit=None):
  need(3<=loss<=8 and protection==4,"frozen diagnostic scope")
- n=loss+protection;k=min(4,BUDGET//(2*n)-1)
+ n=loss+protection
+ # Reuse the accepted decision-policy per-panel cap (6*n), not just global72.
+ limit=min(BUDGET,6*n,diagnostic_limit if diagnostic_limit is not None else 6*n)
+ k=min(4,limit//(2*n)-1)
  need(k>=1,"intervention capacity")
- return dict(loss=loss,protection=protection,groups=n,interventions=k,shared_controls=2*n,intervention_trajectories=2*n*k,total=2*n*(1+k),remaining=BUDGET-2*n*(1+k))
+ return dict(loss=loss,protection=protection,groups=n,interventions=k,shared_controls=2*n,intervention_trajectories=2*n*k,total=2*n*(1+k),remaining=BUDGET-2*n*(1+k),effective_limit=limit)
 def divergence(prompt,teacher,candidate):
  """Common-prefix next-token divergence of verified native generated IDs.
  Preserve EOS as a possible target/control, but do not decode it as prefix.
@@ -51,7 +54,7 @@ def schedule(diagnostics,rows,original,ranked,driver_sha):
  No real invocation and no change to accepted proposal policy.
  """
  need(diagnostics["status"]=="DIAGNOSTIC_PROPOSAL_ONLY","reviewed diagnostics required")
- loss=diagnostics["loss_ids"];prot=diagnostics["protection_ids"];cap=count(len(loss),len(prot))
+ loss=diagnostics["loss_ids"];prot=diagnostics["protection_ids"];cap=count(len(loss),len(prot),diagnostics["maximum_intervention_trajectories"])
  byid={x["row_id"]:g for g,x in rows.items()}
  need(len(byid)==len(rows)==cap["groups"] and set(byid)==set(loss+prot),"exact row coverage")
  need(set(original)==set(map(str,range(1,48))) and all(len(v)==96 and v==sorted(set(v)) for v in original.values()),"original96")
@@ -72,7 +75,7 @@ def schedule(diagnostics,rows,original,ranked,driver_sha):
   for backend in ("cpu","native"):
    for option in (None,*options):
     jobs.append(dict(group=g,backend=backend,phase="control" if option is None else "intervention",intervention_id=option,row=rows[g],trajectory_id=f"{g}/{backend}/{option or 'control'}"))
- need(len(jobs)==2*len(rows)*(1+len(options))<=BUDGET,"finite budget")
+ need(len(jobs)==2*len(rows)*(1+len(options))<=cap["effective_limit"],"finite budget")
  return dict(status="PROSPECTIVE_NOT_ADMITTED",registry=reg,jobs=jobs,trajectory_count=len(jobs),shared_controls=2*len(rows))
 def margin(raw,expected_sha,prefix_len,target,competing):
  """Replay actual F32 next-token logits at last common-prefix position.
@@ -100,7 +103,7 @@ def selftest():
  ranked=[dict(layer=i,remove=i,add=96+i) for i in range(1,5)]
  for n in range(3,9):
   ids=[f"row-{i}" for i in range(n+4)]
-  d=dict(status="DIAGNOSTIC_PROPOSAL_ONLY",loss_ids=ids[:n],protection_ids=ids[n:])
+  d=dict(status="DIAGNOSTIC_PROPOSAL_ONLY",loss_ids=ids[:n],protection_ids=ids[n:],maximum_intervention_trajectories=6*(n+4))
   rows={f"g{i}":dict(row_id=x,target_token=5,competing_token=7,prefix_sha256=dig([1]*130)) for i,x in enumerate(ids)}
   plan=schedule(d,rows,orig,ranked,"a"*64);assert len(plan["jobs"])==count(n)["total"] and len({j["trajectory_id"] for j in plan["jobs"]})==len(plan["jobs"])
   assert sum(j["phase"]=="control" for j in plan["jobs"])==2*(n+4)
