@@ -1,0 +1,116 @@
+{
+  "guarded_proxy": {
+    "global_guarded96": {
+      "mean_phase_layer_mass": 0.9362812593281776,
+      "min_group_mean": 0.9045437652171205,
+      "primary_min_group": 0.9433491688195444
+    },
+    "original": {
+      "mean_phase_layer_mass": 0.9361950162434685,
+      "min_group_mean": 0.9052200522083069,
+      "primary_min_group": 0.9378407236558196
+    }
+  },
+  "historical_exposed_calibration": {
+    "en-my": {
+      "n": 10,
+      "original96_delta": 0.9447158169388814,
+      "r26e1_delta": 1.123034328623966
+    },
+    "en-zh": {
+      "n": 10,
+      "original96_delta": 7.500639435933387,
+      "r26e1_delta": 7.724297703342323
+    },
+    "my-en": {
+      "n": 10,
+      "original96_delta": -0.9317403152659836,
+      "r26e1_delta": -1.0928218104567051
+    },
+    "my-zh": {
+      "n": 10,
+      "original96_delta": 1.8857448261074232,
+      "r26e1_delta": 1.8611368715198786
+    },
+    "zh-en": {
+      "n": 11,
+      "original96_delta": -1.3790474294500896,
+      "r26e1_delta": -2.2212840415654895
+    },
+    "zh-my": {
+      "n": 11,
+      "original96_delta": 0.20652368724462633,
+      "r26e1_delta": 0.1773194765552546
+    }
+  },
+  "historical_validation_120": {
+    "en-my": {
+      "additional_digit_flags": 2,
+      "delta": -0.5655411442825411,
+      "historical_gate": false,
+      "n": 20,
+      "numeric_pass": true
+    },
+    "en-zh": {
+      "additional_digit_flags": 0,
+      "delta": -1.4816257615926105,
+      "historical_gate": false,
+      "n": 20,
+      "numeric_pass": false
+    },
+    "my-en": {
+      "additional_digit_flags": 1,
+      "delta": -0.4415020380318069,
+      "historical_gate": false,
+      "n": 20,
+      "numeric_pass": true
+    },
+    "my-zh": {
+      "additional_digit_flags": 1,
+      "delta": -2.0231697815403074,
+      "historical_gate": false,
+      "n": 20,
+      "numeric_pass": false
+    },
+    "zh-en": {
+      "additional_digit_flags": 0,
+      "delta": -1.0045014722679966,
+      "historical_gate": false,
+      "n": 20,
+      "numeric_pass": false
+    },
+    "zh-my": {
+      "additional_digit_flags": 0,
+      "delta": -0.8779053818714573,
+      "historical_gate": true,
+      "n": 20,
+      "numeric_pass": true
+    }
+  },
+  "limits": "Do not use historical validation or confirmation/test to select masks. Existing aggregate reports only; no protected corpus, no model output, no scoring or inference. Actual new calibration and independent final quality remain required.",
+  "performance": {
+    "128": {
+      "decode_tokens_per_second": 8.488748696585601,
+      "prefill_tokens_per_second": 26.483302020181632,
+      "prompt_tokens": 14428,
+      "raw_output_tokens": 10018,
+      "requests": 120,
+      "wall_seconds": 1731.6181725587812
+    },
+    "96": {
+      "decode_tokens_per_second": 8.817654687286906,
+      "prefill_tokens_per_second": 32.13740138812234,
+      "prompt_tokens": 14428,
+      "raw_output_tokens": 10112,
+      "requests": 120,
+      "wall_seconds": 1602.1705764778308
+    }
+  },
+  "source_sha256": {
+    "n4-report.json": "c74ab67d43c26254708050726e309f03ffbbd5318ca1694a554ba3905cb7e078",
+    "r20-p12-global-guarded96-results.json": "58a2d4d54ae321a5c828ab3b3511c0468bf57bc303ed5fa080fbb74073b2792c",
+    "r21-native-full-pair-results.json": "75376ae876f40f6412ce3025eb26042ef96a1fbb80681d2b14e7d96ee1e2dc4f"
+  },
+  "status": "HISTORICAL_AGGREGATE_DECISION_CONTEXT_NOT_NEW_QUALITY_EVIDENCE",
+  "wall_time_reduction": 0.07475527696135698
+}
