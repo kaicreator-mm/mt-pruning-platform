@@ -1,0 +1,29 @@
+trace-runner-cuda-candidate.cpp: In function ‘void real(int, char**)’:
+trace-runner-cuda-candidate.cpp:145:30: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+  145 |   auto batch=llama_batch_init(count,0,1);batch.n_tokens=count;
+      |              ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+In file included from trace-runner-cuda-candidate.cpp:3:
+headers/include/llama.h:981:45: note: declared here
+  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+headers/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+trace-runner-cuda-candidate.cpp:147:22: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+  147 |   int rc=llama_decode(ctx,batch);llama_batch_free(batch);need(rc==0&&ob.error.empty(),"decode");
+      |          ~~~~~~~~~~~~^~~~~~~~~~~
+headers/include/llama.h:1014:34: note: declared here
+ 1014 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+headers/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+trace-runner-cuda-candidate.cpp:147:50: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+  147 |   int rc=llama_decode(ctx,batch);llama_batch_free(batch);need(rc==0&&ob.error.empty(),"decode");
+      |                                  ~~~~~~~~~~~~~~~~^~~~~~~
+headers/include/llama.h:988:31: note: declared here
+  988 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+headers/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~

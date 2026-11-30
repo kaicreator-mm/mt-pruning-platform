@@ -1,0 +1,5218 @@
+{
+  "cpu_queue_sha256": "4b927480d538d2185082ce7205f08772bb949a1ffca20618cc36e52ff75e7fc9",
+  "estimates": {
+    "g2_max_growth_bytes": 134158111040,
+    "gpu_weights_only_not_vram_admission": {
+      "compact96": {
+        "cpu_expert_bytes_estimate": 35332816896,
+        "expert_bytes_per_layer": 905969664,
+        "gpu_weight_bytes_upper_estimate": 10620986912,
+        "non_expert_and_overhead_bytes": 3373229600
+      },
+      "full128": {
+        "cpu_expert_bytes_estimate": 47110422528,
+        "expert_bytes_per_layer": 1207959552,
+        "gpu_weight_bytes_upper_estimate": 13049232928,
+        "non_expert_and_overhead_bytes": 3385556512
+      }
+    },
+    "minimum_free_with_third_phase_bytes": 54198790784,
+    "minimum_g3_free_before_two_phase_bytes": 43290806016,
+    "optional_graph_enabled_extra_trace_and_log_bytes": 10907984768,
+    "prior_snapshot_free_bytes": 160223752192,
+    "projected_extra_bytes": 17225164864,
+    "projected_post_g2_free_bytes": 26065641152
+  },
+  "limitations": [
+    "G2 actual independent acceptance required",
+    "No production runner invocation or actual CUDA memory qualification",
+    "Fusion-default here means fusion switch unset with graphs disabled, not unrestricted production defaults",
+    "Actual fused kernel identity and placement require independent measured evidence; no inference from eligibility or module name",
+    "Separate graph-enabled production-default qualification still required; not authorized by this candidate",
+    "No replay, no deletion, no new model copies; actual deadlines and GPU budget must be frozen after G2"
+  ],
+  "observer_pairs": 36,
+  "phases": [
+    {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_DISABLE_FUSION": "1",
+        "GGML_CUDA_DISABLE_GRAPHS": "1"
+      },
+      "log_allowance_bytes": 2147483648,
+      "name": "unfused_graphs_disabled",
+      "positions": 5310,
+      "steps": 384,
+      "trace_upper_bound_bytes": 8760501120,
+      "trajectories": 36
+    },
+    {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "GGML_CUDA_DISABLE_FUSION": null,
+        "GGML_CUDA_DISABLE_GRAPHS": "1"
+      },
+      "log_allowance_bytes": 2147483648,
+      "name": "fusion_default_graphs_disabled",
+      "positions": 5310,
+      "steps": 384,
+      "trace_upper_bound_bytes": 8760501120,
+      "trajectories": 36
+    }
+  ],
+  "positions": 10620,
+  "profile": {
+    "chunk": 64,
+    "context": 2048,
+    "cpu_expert_layers_first": 40,
+    "cpu_sparse_expert_layers": 39,
+    "device": "CUDA0",
+    "gpu_sparse_expert_layers": 8,
+    "kv": "f16",
+    "moe_cache_bytes": 0,
+    "n_gpu_layers": 99,
+    "threads": 8
+  },
+  "routes_per_masked_compact_gate": 41595,
+  "runs": [
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/full128/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/full128/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 246334440,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/full128/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/full128/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/full128/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/full128/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 243827560,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/full128/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/full128/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 153513860,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/full128/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/full128/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 158527620,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/full128/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/full128/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/masked128/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/masked128/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 246334440,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/masked128/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/masked128/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/masked128/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/masked128/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 243827560,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/masked128/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/masked128/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 153513860,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/masked128/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/masked128/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 158527620,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/masked128/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/masked128/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/compact96/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "unfused_graphs_disabled/compact96/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 242797032,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/compact96/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/compact96/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 700090132,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/compact96/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "unfused_graphs_disabled/compact96/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 240326248,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/compact96/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "unfused_graphs_disabled/compact96/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 151312004,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/compact96/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "unfused_graphs_disabled/compact96/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 156253572,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/compact96/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "unfused_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "unfused_graphs_disabled/compact96/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 700090132,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 246334440,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 243827560,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 153513860,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 158527620,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "full128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/full128/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 246334440,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 243827560,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 153513860,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 158527620,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 128
+    },
+    {
+      "observer": true,
+      "path": "masked128",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/masked128/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 710305300,
+      "width": 128
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/zh-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 78400200,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-my",
+        "forced_sha256": "98bca8fb37c49f336c679d7f4f87d38384782e67faf64861aadf8ca82d17f7af",
+        "forced_tokens": 8,
+        "id": "calibration:zh-my:159",
+        "prompt_sha256": "91318c5deca8380a8a36c016c0a5dcc6c41e9e464aa24c290b052e0582370ef3",
+        "prompt_tokens": 90
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/zh-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 26
+        },
+        {
+          "position": 90,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 97,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 242797032,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/my-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-zh",
+        "forced_sha256": "f409b761d47c6064888366463a02b8ecb77282ad5cdb91511ae915b14bcd87d4",
+        "forced_tokens": 8,
+        "id": "calibration:my-zh:141",
+        "prompt_sha256": "0873787a5cf31147bb4b61fef0bba2b4290024dedfbb100a4ec737100f9d247d",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/my-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 700090132,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/zh-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 77600200,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "zh-en",
+        "forced_sha256": "c327f0d6ab174c7381bff6e7affb3a7d1f7b98d1eaaa4d8fefc62b4e8fa65582",
+        "forced_tokens": 8,
+        "id": "calibration:zh-en:159",
+        "prompt_sha256": "7b62c8e06c88c38748015791004a7ffd1c968d68eca170c9cfa2011b90e7359b",
+        "prompt_tokens": 89
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/zh-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 25
+        },
+        {
+          "position": 89,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 90,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 91,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 92,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 93,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 94,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 95,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 96,
+          "step": 9,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 240326248,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/en-zh/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 48800180,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-zh",
+        "forced_sha256": "af2bfad427e03553feecd41e3fecbead057cd66c9ce52416e4094b3ca3479895",
+        "forced_tokens": 8,
+        "id": "calibration:en-zh:167",
+        "prompt_sha256": "97e292536844bc9594590c60c8d45b78957f00cf5352112a35194793815c4df0",
+        "prompt_tokens": 53
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/en-zh/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 53
+        },
+        {
+          "position": 53,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 54,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 55,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 151312004,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/en-my/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 50400180,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "en-my",
+        "forced_sha256": "503edfab48b772b2e36d8363e91bddf216ce35375a3871f39fc70d90f6f65457",
+        "forced_tokens": 8,
+        "id": "calibration:en-my:167",
+        "prompt_sha256": "241b69679d4fca09a76fa4ee75f38743459721b51af5bbc65015a1c450efafbc",
+        "prompt_tokens": 55
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/en-my/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 55
+        },
+        {
+          "position": 55,
+          "step": 1,
+          "tokens": 1
+        },
+        {
+          "position": 56,
+          "step": 2,
+          "tokens": 1
+        },
+        {
+          "position": 57,
+          "step": 3,
+          "tokens": 1
+        },
+        {
+          "position": 58,
+          "step": 4,
+          "tokens": 1
+        },
+        {
+          "position": 59,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 60,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 61,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 62,
+          "step": 8,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 156253572,
+      "width": 96
+    },
+    {
+      "observer": false,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/my-en/off",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 226400260,
+      "width": 96
+    },
+    {
+      "observer": true,
+      "path": "compact96",
+      "phase": "fusion_default_graphs_disabled",
+      "row": {
+        "direction": "my-en",
+        "forced_sha256": "8b2b613baa2a01280b4aa0da01a9f0a7bf466a59c4186583918423e27f12970e",
+        "forced_tokens": 8,
+        "id": "calibration:my-en:141",
+        "prompt_sha256": "1d1edc02f114fa0bce5558859f133f3c59c5142a820808bf89b49ab186acd525",
+        "prompt_tokens": 275
+      },
+      "run_id": "fusion_default_graphs_disabled/compact96/my-en/on",
+      "steps": [
+        {
+          "position": 0,
+          "step": 0,
+          "tokens": 64
+        },
+        {
+          "position": 64,
+          "step": 1,
+          "tokens": 64
+        },
+        {
+          "position": 128,
+          "step": 2,
+          "tokens": 64
+        },
+        {
+          "position": 192,
+          "step": 3,
+          "tokens": 64
+        },
+        {
+          "position": 256,
+          "step": 4,
+          "tokens": 19
+        },
+        {
+          "position": 275,
+          "step": 5,
+          "tokens": 1
+        },
+        {
+          "position": 276,
+          "step": 6,
+          "tokens": 1
+        },
+        {
+          "position": 277,
+          "step": 7,
+          "tokens": 1
+        },
+        {
+          "position": 278,
+          "step": 8,
+          "tokens": 1
+        },
+        {
+          "position": 279,
+          "step": 9,
+          "tokens": 1
+        },
+        {
+          "position": 280,
+          "step": 10,
+          "tokens": 1
+        },
+        {
+          "position": 281,
+          "step": 11,
+          "tokens": 1
+        },
+        {
+          "position": 282,
+          "step": 12,
+          "tokens": 1
+        }
+      ],
+      "upper_bound_bytes": 700090132,
+      "width": 96
+    }
+  ],
+  "status": "G3_CANDIDATE_NOT_ADMITTED",
+  "step_files": 768,
+  "trajectories": 72
+}
