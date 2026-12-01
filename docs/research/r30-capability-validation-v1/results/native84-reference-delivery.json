@@ -1,0 +1,36 @@
+{
+ "merge": {
+  "status": "COMPLETE_DIRECT_F16_MERGE_RESEARCH_ONLY",
+  "source_gguf_sha256": "b6e7a8985534f6434e100459bf499235f8234a83b7d6cfc3489fdcf6c559e6bb",
+  "checkpoint_sha256": "d309c4073446a24567c572529e094b5aa5453990d969199e89beb9d111d18f3d",
+  "arm": "reference",
+  "training_receipt_sha256": "4c344db2886d9ca05e20dc8a86d1dc5115bd506e24ae986d3aa620041b54e92b",
+  "data_sha256": "4e1f5a087465b134c0c63118784a10028afc025f24c712ebd34ff968f634ab29",
+  "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "output": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/delivery/reference/k64-distill-f16.gguf",
+  "output_sha256": "4e3b3162c49324cc72fec08acf2fe9fdf4d44b9d4aedef46144bb5a22938a166",
+  "tensors": 766,
+  "merged": 336,
+  "untouched": 430,
+  "metadata_and_non_target_ranges_preserved": true,
+  "all_target_source_hf_f16_bytes_verified": true,
+  "limitations": "NF4 adapter transfer onto source F16 is not exact NF4 reconstruction. Q4 and translation quality pending."
+ },
+ "q4": {
+  "status": "COMPLETE_MATCHED_Q4_RESEARCH",
+  "arm": "reference",
+  "merge_receipt_sha256": "c73d231155aa872f36e26342dd63a15005a8285d8014ad7aa5f9a93eccc4b3d4",
+  "tuned_f16_sha256": "4e3b3162c49324cc72fec08acf2fe9fdf4d44b9d4aedef46144bb5a22938a166",
+  "tuned_q4_sha256": "4e24f8ac8659f12a49e4673ee8e39b3a7f8337489be69de1effe33fe08456ea2",
+  "control_q4_sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+  "control_path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-q4_k_m.gguf",
+  "tuned_path": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/delivery/reference/k64-distill-q4_k_m.gguf",
+  "quantizer_sha256": "a063c8dea6bf2a670f4436d68e39c040de2c504b01e022ee6ea27a852915ecbd",
+  "quantize_log_sha256": "a6085e8639fa6feb7f772adbf689899c7240724170eb52ff4332c90875f599db",
+  "same_untouched": 430,
+  "unexpected_untouched_differences": [],
+  "changed_quantized_targets": 336,
+  "seconds": 179.89291834100004,
+  "limitations": "Q4 tensor byte comparison, not translation quality; unchanged control tensors must match before using existing control."
+ }
+}

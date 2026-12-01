@@ -1,0 +1,31 @@
+{
+ "status": "Q4_LORA_RETENTION_DIAGNOSTIC_RESEARCH_ONLY",
+ "control_q4_sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+ "arms": {
+  "teacher": {
+   "tensors": 336,
+   "weights": 1170210816,
+   "q4_changed_weights": 75316724,
+   "q4_changed_frac": 0.06436167139306291,
+   "lora_rel_rms": 0.00017892534824796974,
+   "q4_delta_rel_rms": 0.00991761251433005,
+   "retention_energy": 55.42877301311936,
+   "mean_cos_q4_vs_lora": 0.018846395990899583,
+   "mean_cos_w_vs_lora": -4.418585022500423e-05,
+   "tensors_with_zero_q4_change": 0
+  },
+  "reference": {
+   "tensors": 336,
+   "weights": 1170210816,
+   "q4_changed_weights": 82501537,
+   "q4_changed_frac": 0.07050143091482074,
+   "lora_rel_rms": 0.00019350274986745203,
+   "q4_delta_rel_rms": 0.010411382787168955,
+   "retention_energy": 53.804831168035996,
+   "mean_cos_q4_vs_lora": 0.02019043392339947,
+   "mean_cos_w_vs_lora": 3.480090439764744e-05,
+   "tensors_with_zero_q4_change": 0
+  }
+ },
+ "limitations": "Dequantized Q4_K_M comparison of 336 merged attention/shared tensors; routed experts untouched; not a translation-quality measure."
+}
