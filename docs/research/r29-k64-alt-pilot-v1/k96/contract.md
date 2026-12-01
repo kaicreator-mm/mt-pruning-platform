@@ -1,0 +1,3 @@
+# K96 matched research pilot
+
+Reuse exact 48 train/24 dev ALT rows, seed127, rank8 alpha16, lr1e-4, accumulation2, 12+12 steps and six-direction target NLL; only mask/width/inventory change to swap8-96. Expected 13,536 routed NF4 matrices and 14,161 source tensors, same 10,076,160 trainable parameters. On V100, peak memory is unknown and may exceed capacity. First bounded 12-step run is a real feasibility test, preserve OOM if any; no concurrent GPU work. No claim until actual terminal receipt and resume. Do not prioritize over K64 paired native comparison. Offline syntax and boundary fixture only.
