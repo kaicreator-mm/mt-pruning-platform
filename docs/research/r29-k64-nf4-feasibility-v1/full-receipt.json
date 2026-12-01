@@ -1,0 +1,63 @@
+{
+  "adapter_changes": {
+    "adapter_tensors": 672,
+    "changed_adapter_tensors": 672,
+    "frozen_tensors_checked": 9649
+  },
+  "arch": [
+    "sm_50",
+    "sm_60",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90"
+  ],
+  "bnb": "0.45.5",
+  "cuda": "12.1",
+  "gpu": "Tesla V100-SXM2-16GB",
+  "inventory": {
+    "frozen_parameters_storage_bytes": 8696798976,
+    "quantized_linear": 9360,
+    "routed_original_parameters": 14193524736,
+    "routed_packed_bytes": 7096762368,
+    "routed_quantized_linear": 9024,
+    "trainable_parameters": 10076160
+  },
+  "limitations": "explicit HYV3 research forward, synthetic input, no quality or HF/PEFT/export equivalence claim; no trained deployable model",
+  "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "memory": {
+    "allocated_mib": 8629.873046875,
+    "peak_allocated_mib": 8817.79296875,
+    "peak_reserved_mib": 10606.0,
+    "reserved_mib": 10606.0
+  },
+  "mode": "full",
+  "source_revision": "08ae9acea91abe265c6236e757e49d8851e1ce06",
+  "source_tensors_read": 9649,
+  "status": "PASS_MECHANICAL_NF4_LORA_FEASIBILITY_FULL",
+  "steps": [
+    {
+      "allocated_mib": 8745.43603515625,
+      "grad_norm": 3.5559301376342773,
+      "loss": 14.642071723937988,
+      "peak_allocated_mib": 8783.87353515625,
+      "peak_reserved_mib": 10606.0,
+      "reserved_mib": 10606.0,
+      "seconds": 7.763397315000475,
+      "step": 1
+    },
+    {
+      "allocated_mib": 8745.43603515625,
+      "grad_norm": 2.9829139709472656,
+      "loss": 14.3638916015625,
+      "peak_allocated_mib": 8817.79296875,
+      "peak_reserved_mib": 10606.0,
+      "reserved_mib": 10606.0,
+      "seconds": 7.2985233969957335,
+      "step": 2
+    }
+  ],
+  "torch": "2.5.1+cu121",
+  "wall_seconds": 39.243827935999434
+}
