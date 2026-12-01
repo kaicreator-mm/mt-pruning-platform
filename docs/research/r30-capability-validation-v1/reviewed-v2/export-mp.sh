@@ -2,10 +2,11 @@
 # Export one v3 checkpoint as a mixed-precision GGUF (CPU only, two lease steps):
 #   F16 merge into the exact robust64 F16 (merge-v3.py) -> Q4_K_M with the 336
 #   LoRA targets kept F16 (mp-rules.txt) -> byte-level provenance vs MP control.
-# Usage: export-mp.sh <arm> <checkpoint.pt> <checkpoint_sha256> [variant=k64|k64r|k96]
+# Usage: export-mp.sh <arm> <checkpoint.pt> <checkpoint_sha256> [variant=k64|k64r|k96] [control_q4mp]
 set -uo pipefail
 arm=$1;ck=$2;cksha=$3;VARIANT=${4:-k64}
 R=/home/cc/.cache/mt-pruning;D=$R/r30-k64-distill-v2;MP=$D/mp;V3=$R/r30-distill-v3;OUT=$V3/delivery/$arm
+CONTROL=${5:-$MP/robust64-q4mp.gguf}   # mixed-precision control of the same mask
 [[ $VARIANT == k64r ]]&&export ROUTER_TARGETS=1
 TPY=$R/r29-k64-qlora-feas-v1/venv/bin/python;Q=$R/r20-r1/build/bin/llama-quantize;RULES=$D/mp-rules.txt
 export LD_LIBRARY_PATH=$R/r20-r1/conda/lib XDG_RUNTIME_DIR=/run/user/1000
@@ -15,7 +16,7 @@ mkdir -p "$V3/delivery"
 bash "$D/lease-step.sh" "r30-merge-$arm" cpu 25 -- "$TPY" -I -B "$D/merge-v3.py" --arm "$arm" --checkpoint "$ck" --checkpoint-sha "$cksha" --variant "$VARIANT"||exit $?
 [[ -e $OUT/k64-f16.gguf ]]||exit 4
 bash "$D/lease-step.sh" "r30-quant-$arm" cpu 25 -- "$Q" --tensor-type-file "$RULES" "$OUT/k64-f16.gguf" "$OUT/k64-q4mp.gguf" Q4_K_M 16||exit $?
-"$TPY" -I -B "$D/verify-mp.py" "$MP/robust64-q4mp.gguf" "$OUT/k64-q4mp.gguf" "$OUT/k64-f16.gguf" "$OUT/verify-mp.json"||exit $?
+"$TPY" -I -B "$D/verify-mp.py" "$CONTROL" "$OUT/k64-q4mp.gguf" "$OUT/k64-f16.gguf" "$OUT/verify-mp.json"||exit $?
 python3 -I -c "
 import json,hashlib,pathlib,sys
 o=pathlib.Path('$OUT');v=json.loads((o/'verify-mp.json').read_text());m=json.loads((o/'merge-receipt.json').read_text())
