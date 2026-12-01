@@ -1,0 +1,37 @@
+{
+ "a": "K128q4/runs.jsonl",
+ "b": "K64_base_q4/runs.jsonl",
+ "directions": {
+  "zh-my": {
+   "rows": 60,
+   "chrf_a_vs_b": 48.144393513850666,
+   "chrf_b_vs_a": 51.7428165535743,
+   "identical": 0,
+   "length_finish_a": 1,
+   "length_finish_b": 4,
+   "tokens_a": 13362,
+   "tokens_b": 15357,
+   "numerals_ok_a": 51,
+   "numerals_ok_b": 56
+  },
+  "my-zh": {
+   "rows": 60,
+   "chrf_a_vs_b": 44.95504307033584,
+   "chrf_b_vs_a": 45.78505185795823,
+   "identical": 1,
+   "length_finish_a": 0,
+   "length_finish_b": 0,
+   "tokens_a": 1153,
+   "tokens_b": 1187,
+   "numerals_ok_a": 59,
+   "numerals_ok_b": 54
+  }
+ },
+ "summary": {
+  "mean_chrf_a_vs_b": 46.54971829209325,
+  "mean_chrf_b_vs_a": 48.76393420576626,
+  "identical": 1,
+  "rows": 120
+ },
+ "limitations": "Agreement between two automatic systems; not quality against a human reference unless one side is such a reference."
+}

@@ -1,7 +1,7 @@
 """Build an evaluate-models.py plan: hash candidates, pin panel and runtime.
 Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --note TEXT --model name=path[,n_cpu_moe=N][,ctx=N][,env=K=V;K=V][,req=repeat_penalty=1.1;repeat_last_n=64] ...
 """
-import argparse,hashlib,json,pathlib
+import argparse,hashlib,json,pathlib,struct
 R=pathlib.Path("/home/cc/.cache/mt-pruning")
 BINARY=R/"r28-flex/build/bin/llama-server"   # pinned flex build used by every R28-R30 native wave (patches default-off)
 RUNTIME_PIN=R/"r29-alt-pilot-v1/delivery/native156-plan.json"
@@ -21,7 +21,10 @@ def main(a):
         req={}
         for item in kv.get("req","").split(";"):
             if item:
-                k,v=item.split("=",1);req[k]=float(v) if "." in v else int(v)
+                k,v=item.split("=",1)
+                # the pinned validator requires exact equality with the server-reported value, and the
+                # server stores sampler parameters as float32: send the float32-rounded double
+                req[k]=int(v) if "." not in v else float(struct.unpack("f",struct.pack("f",float(v)))[0])
         models.append(dict(name=name,path=str(p),sha256=sha(p),bytes=st.st_size,binary=str(BINARY),n_cpu_moe=int(kv.get("n_cpu_moe","0")),ctx=int(kv.get("ctx","2048")),batch=int(kv.get("batch","512")),extra_args=[x for x in kv.get("extra","").split(";") if x],env=env,request=req))
     nd=len({r["direction"] for r in rows})   # one determinism witness per direction present
     plan=dict(scope="R30_GENERIC_PANEL_RESEARCH",run_root=str(R/a.run),panel=str(panel),panel_sha256=hashlib.sha256(pr).hexdigest(),rows=len(rows),models=models,max_requests=(len(rows)+nd)*len(models),runtime_hashes=runtime,note=a.note,limitations=a.limitations)

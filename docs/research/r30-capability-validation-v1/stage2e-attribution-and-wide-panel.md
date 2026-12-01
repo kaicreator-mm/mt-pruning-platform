@@ -102,6 +102,22 @@ Paired per-sentence bootstrap (2000 resamples, seed 42), mean difference and 95%
    2 epochs (214 steps, ~35 min on the V100), mixed-precision export (attention/shared F16, experts Q4_K_M).
    More epochs overfit (train NLL 0.066 at epoch 3, held-out ALT-reference NLL above base by epoch 4).
 
-## 4. Source panel (three-teacher zh-my/my-zh prompts, agreement only)
+## 4. Source panel (three-teacher zh-my/my-zh prompts, agreement only), run `r30-wide-source-v1`
 
-Filled in by the `r30-wide-source-v1` run.
+120 synthetic everyday sentences (60 zh-my + 60 my-zh) from the staged 1000-row source panel; prompts only, no
+reference, external teacher outputs never read. Agreement = chrF++ between a model's output and the K128 Q4 proxy's
+output on the same prompt (`results/wide/source-agree-*.json`); numeral fidelity = outputs whose numbers all appear
+in the source.
+
+| Model | zh-my agreement | my-zh agreement | numerals ok zh-my / my-zh (of 60) | 640-finish zh-my |
+|---|---:|---:|---:|---:|
+| K128 Q4 proxy | – | – | 51 / 59 | 1 |
+| K64 base Q4 | 48.1 | 45.0 | 56 / 54 | 4 |
+| K64 distill s214 MP | 54.2 | 47.9 | 56 / 57 | 2 |
+| K64 router s54 MP | 54.0 | 47.6 | 55 / 57 | 1 |
+| K64 router s107 MP | 53.5 | 47.8 | 54 / 56 | 3 |
+| K96 swap8 Q4 | 69.4 | 64.7 | 55 / 57 | 1 |
+
+Out of domain (colloquial sentences, no news style) the distilled K64 agrees with the K128 teacher more than the
+base (zh-my 48→54, my-zh 45→48) and loops less; K96 stays much closer to K128 (65–69). Agreement between two
+free-running systems is a relative indicator only, not a quality score.
