@@ -43,11 +43,15 @@ arm="$RUN-s$BEST";pt="$RUNS/$RUN/step-$(printf %04d $BEST).pt"
 # 4. small panels, then the wide panel under its own run name (same 600-row panel, so
 #    per-sentence scores pair offline with the K64/K128 wide results)
 M=(--model "K96_base_q4=$R/r28-candidates/swap8-96-q4_k_m.gguf" --model "K96_base_mp=$D/mp/swap8-96-q4mp.gguf" --model "K96_distill_s${BEST}_mp=$DEL/$arm/k64-q4mp.gguf")
-for spec in "r30-k96-dev42|$V3/panels/alt-dev42.json|40" "r30-k96-p78|/opt/mt-pruning/r27-direct-dev156-v1/panel.json|50" "r30-k96-fd600|$V3/panels/flores-dev600.json|80";do
+for spec in "r30-k96-dev42|$V3/panels/alt-dev42.json|40" "r30-k96-p78|/opt/mt-pruning/r27-direct-dev156-v1/panel.json|50";do
   IFS='|' read -r name panel maxmin <<<"$spec"
-  [[ $SKIP_WIDE == 1 && $name == r30-k96-fd600 ]]&&continue
   [[ -e $R/$name/result.json ]]&&continue
   $EPY -I -B "$D/make-eval-plan.py" "$V3/plans/$name.json" "$name" "$panel" --note "K96 distillation vs K96 Q4 / MP controls" "${M[@]}"||exit $?
   sha=$(sha256sum "$V3/plans/$name.json"|cut -d' ' -f1);bash "$LS" "$name" gpu "$maxmin" --hold-akg-lock -- "$EPY" -I -B "$D/evaluate-models.py" "$V3/plans/$name.json" "$sha"||exit $?
 done
+# wide panel for the distilled K96 only (K96 swap8 Q4 and the K128 Q4 proxy are already on the same panel)
+if [[ $SKIP_WIDE != 1 && ! -e $R/r30-k96-fd600/result.json ]];then
+  $EPY -I -B "$D/make-eval-plan.py" "$V3/plans/r30-k96-fd600.json" r30-k96-fd600 "$V3/panels/flores-dev600.json" --note "distilled K96 on the 600-row public FLORES dev panel" --model "K96_distill_s${BEST}_mp=$DEL/$arm/k64-q4mp.gguf"||exit $?
+  sha=$(sha256sum "$V3/plans/r30-k96-fd600.json"|cut -d' ' -f1);bash "$LS" r30-k96-fd600 gpu 40 --hold-akg-lock -- "$EPY" -I -B "$D/evaluate-models.py" "$V3/plans/r30-k96-fd600.json" "$sha"||exit $?
+fi
 date -u +%FT%TZ >"$V3/stage3-k96.done";echo "STAGE3_COMPLETE $(date -u +%FT%TZ)"

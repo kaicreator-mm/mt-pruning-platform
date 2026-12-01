@@ -23,7 +23,8 @@ def main(a):
             if item:
                 k,v=item.split("=",1);req[k]=float(v) if "." in v else int(v)
         models.append(dict(name=name,path=str(p),sha256=sha(p),bytes=st.st_size,binary=str(BINARY),n_cpu_moe=int(kv.get("n_cpu_moe","0")),ctx=int(kv.get("ctx","2048")),batch=int(kv.get("batch","512")),extra_args=[x for x in kv.get("extra","").split(";") if x],env=env,request=req))
-    plan=dict(scope="R30_GENERIC_PANEL_RESEARCH",run_root=str(R/a.run),panel=str(panel),panel_sha256=hashlib.sha256(pr).hexdigest(),rows=len(rows),models=models,max_requests=(len(rows)+6)*len(models),runtime_hashes=runtime,note=a.note,limitations=a.limitations)
+    nd=len({r["direction"] for r in rows})   # one determinism witness per direction present
+    plan=dict(scope="R30_GENERIC_PANEL_RESEARCH",run_root=str(R/a.run),panel=str(panel),panel_sha256=hashlib.sha256(pr).hexdigest(),rows=len(rows),models=models,max_requests=(len(rows)+nd)*len(models),runtime_hashes=runtime,note=a.note,limitations=a.limitations)
     with pathlib.Path(a.out).open("x") as f:json.dump(plan,f,indent=1)
     print(json.dumps(dict(plan=a.out,plan_sha256=sha(pathlib.Path(a.out)),run=a.run,rows=len(rows),max_requests=plan["max_requests"],models=[(m["name"],m["sha256"][:12],m["n_cpu_moe"]) for m in models])))
 if __name__=="__main__":
