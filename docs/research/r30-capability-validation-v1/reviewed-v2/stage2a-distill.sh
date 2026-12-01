@@ -19,7 +19,7 @@ mkdir -p "$V3/panels" "$V3/plans" "$V3/runs" "$V3/delivery"
   $EPY -I -B "$D/make-eval-plan.py" "$V3/plans/teacher-alt480.json" r30-teacher-alt480-v1 "$V3/panels/alt-train480.json" --note "K128 Q4_K_M fast teacher (n_cpu_moe=$N) on ALT train candidates; training targets after automatic admission" --model "K128q4=$FT/k128-q4_k_m.gguf,n_cpu_moe=$N"||exit $?
   sha=$(sha256sum "$V3/plans/teacher-alt480.json"|cut -d' ' -f1)
   bash "$LS" r30-teacher-alt480-v1 gpu 120 --hold-akg-lock -- "$EPY" -I -B "$D/evaluate-models.py" "$V3/plans/teacher-alt480.json" "$sha"||exit $?
-  $EPY -I -B "$D/prepare-v3.py" "$V3/data" "$V3/r30-teacher-alt480-v1/K128q4/runs.jsonl" "$V3/panels/alt-train480.json" "K128 Q4_K_M n_cpu_moe=$N (fast teacher; agreement with pinned K128 F16 in r30-fastteacher-p78-v1)"||exit $?
+  $EPY -I -B "$D/prepare-v3.py" "$V3/data" "$R/r30-teacher-alt480-v1/K128q4/runs.jsonl" "$V3/panels/alt-train480.json" "K128 Q4_K_M n_cpu_moe=$N (fast teacher; agreement with pinned K128 F16 in r30-fastteacher-p78-v1)"||exit $?
 }
 [[ -e $V3/runs/r30-distill-v3-smoke ]]&&{ echo SMOKE_PRESENT;exit 3;}
 bash "$LS" r30-distill-v3-smoke gpu 30 -- "$TPY" -I -B "$D/train-v3.py" --run r30-distill-v3-smoke --train "$V3/data/train.jsonl" --dev "alt=$V3/data/dev-alt.jsonl" --dev "teacher=$V3/data/dev-teacher.jsonl" --steps 6 --lr 1e-4 --warmup 2 --batch 4 --accum 1 --save 6||exit $?

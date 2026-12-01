@@ -1,0 +1,43 @@
+{
+  "status": "V3_DISTILLATION_DATA_ADMITTED_BY_AUTOMATIC_RULES",
+  "teacher": "K128 Q4_K_M n_cpu_moe=14 (fast teacher; agreement with pinned K128 F16 in r30-fastteacher-p78-v1)",
+  "teacher_runs": "/home/cc/.cache/mt-pruning/r30-teacher-alt480-v1/K128q4/runs.jsonl",
+  "teacher_runs_sha256": "7b18c9c7c971e5a25bf636b18fb8642095f4b0f3cb71d9843c7367b39c26f238",
+  "teacher_model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+  "panel": "/home/cc/.cache/mt-pruning/r30-distill-v3/panels/alt-train480.json",
+  "panel_sha256": "304ec85ec33dea3007854234beda3862085d4ca6ce92b10aa15e739c368c2f5e",
+  "k128_f16_dev_journal_sha256": "94cd848fd2a6005f48e279f3223d04d7e894d2775217b30127c4d5e053a65d9a",
+  "kept": 425,
+  "kept_by_direction": {
+    "zh-my": 140,
+    "my-zh": 137,
+    "en-zh": 37,
+    "zh-en": 37,
+    "my-en": 38,
+    "en-my": 36
+  },
+  "rejected": {
+    "length_ratio": 6,
+    "numerals_invented": 31,
+    "length": 17,
+    "numerals_dropped": 1
+  },
+  "target_tokens": 29323,
+  "max_total_tokens": 262,
+  "files": {
+    "train": "4c4662bfd643c529f812a4d81906bd7fe0ab071b985297ed3ce80c6d7f843d2e",
+    "dev_teacher": "1b5feda2dc0bb34e68cfcd86bbc3c098e8194923946c4978a98ef0a9e074884c",
+    "dev_alt": "a567fb9c4702ec9d4354335572a7f65e36694ee2134e3b433449dc5cf1950649"
+  },
+  "rules": {
+    "max_total": 320,
+    "max_target": 192,
+    "numerals": "reject only numbers in the output that are absent from the source (allowing x100 / x10000 / /100 unit scaling) and dropped >=3-digit source numbers; the pronoun ၄င်း is not a number",
+    "loop": "(.{8,}?)\\1{3,}",
+    "length_ratio": [
+      0.2,
+      7.5
+    ]
+  },
+  "limitations": "Automatic filters only; no per-row semantic review, no human gold. Teacher = K128 outputs on ALT train rows; ALT references used only for the 42-row dev set."
+}

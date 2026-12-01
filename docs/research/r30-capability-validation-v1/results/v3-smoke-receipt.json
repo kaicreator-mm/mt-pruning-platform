@@ -1,0 +1,151 @@
+{
+  "status": "COMPLETE_DISTILL_V3_RESEARCH_NLL_ONLY",
+  "run": "r30-distill-v3-smoke",
+  "steps": 6,
+  "epochs": 1,
+  "rows": 387,
+  "config": {
+    "lr": 0.0001,
+    "warmup": 2,
+    "total": 6,
+    "min_ratio": 0.1,
+    "batch": 4,
+    "accum": 1,
+    "seed": 127,
+    "variant": "k64"
+  },
+  "resume_from": null,
+  "train_sha256": "5625e8ee190c793f7efb0110c0099c23ef4946b95cd717dc5b165945a0f6b350",
+  "devs": {
+    "alt": "a567fb9c4702ec9d4354335572a7f65e36694ee2134e3b433449dc5cf1950649",
+    "teacher": "1b5feda2dc0bb34e68cfcd86bbc3c098e8194923946c4978a98ef0a9e074884c"
+  },
+  "base_sha256": "277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",
+  "inventory": {
+    "quantized_linear": 9360,
+    "routed_quantized_linear": 9024,
+    "routed_original_parameters": 14193524736,
+    "routed_packed_bytes": 7096762368,
+    "trainable_parameters": 10076160,
+    "frozen_parameters_storage_bytes": 8696798976
+  },
+  "before": {
+    "alt": {
+      "zh-my": {
+        "nll": 1.1564229470712166,
+        "tokens": 1080
+      },
+      "my-zh": {
+        "nll": 5.142428307016944,
+        "tokens": 157
+      },
+      "zh-en": {
+        "nll": 2.1906426861681747,
+        "tokens": 223
+      },
+      "en-zh": {
+        "nll": 1.841027931348812,
+        "tokens": 169
+      },
+      "en-my": {
+        "nll": 1.122696263099003,
+        "tokens": 1166
+      },
+      "my-en": {
+        "nll": 3.4632484217484794,
+        "tokens": 192
+      }
+    },
+    "teacher": {
+      "zh-my": {
+        "nll": 0.22444928165466066,
+        "tokens": 1008
+      },
+      "my-zh": {
+        "nll": 1.4382978870882002,
+        "tokens": 179
+      },
+      "zh-en": {
+        "nll": 0.7339266835385737,
+        "tokens": 237
+      },
+      "en-zh": {
+        "nll": 0.4641257421944731,
+        "tokens": 186
+      },
+      "en-my": {
+        "nll": 0.23137501585163747,
+        "tokens": 1081
+      },
+      "my-en": {
+        "nll": 1.4493111888763353,
+        "tokens": 203
+      }
+    }
+  },
+  "after": {
+    "alt": {
+      "zh-my": {
+        "nll": 1.149534324363426,
+        "tokens": 1080
+      },
+      "my-zh": {
+        "nll": 5.08221046787918,
+        "tokens": 157
+      },
+      "zh-en": {
+        "nll": 2.146088578775859,
+        "tokens": 223
+      },
+      "en-zh": {
+        "nll": 1.807737248889088,
+        "tokens": 169
+      },
+      "en-my": {
+        "nll": 1.1145252731611144,
+        "tokens": 1166
+      },
+      "my-en": {
+        "nll": 3.4388327499230704,
+        "tokens": 192
+      }
+    },
+    "teacher": {
+      "zh-my": {
+        "nll": 0.22085215553404794,
+        "tokens": 1008
+      },
+      "my-zh": {
+        "nll": 1.410620034073984,
+        "tokens": 179
+      },
+      "zh-en": {
+        "nll": 0.7289914561726373,
+        "tokens": 237
+      },
+      "en-zh": {
+        "nll": 0.46412320547206426,
+        "tokens": 186
+      },
+      "en-my": {
+        "nll": 0.22593693375918295,
+        "tokens": 1081
+      },
+      "my-en": {
+        "nll": 1.440317896199344,
+        "tokens": 203
+      }
+    }
+  },
+  "checkpoints": {
+    "step-0006.pt": "709c80e75587a0ac6baccd5ab2faff810a4320534e2daecd27d542f0f880eb78"
+  },
+  "wall_seconds": 195.0806126919997,
+  "memory": {
+    "allocated_mib": 8711.328125,
+    "reserved_mib": 13540.0,
+    "peak_allocated_mib": 9804.30908203125,
+    "peak_reserved_mib": 13540.0
+  },
+  "limitations": "Teacher-forced NLL on small dev sets; no translation-quality claim. Export must keep target tensors in F16."
+}

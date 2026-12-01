@@ -48,7 +48,7 @@ def main(args):
     global BASE,BASE_SHA
     var=VARIANTS[args.variant];BASE=var["base"];BASE_SHA=var["sha"]
     need(sha(BASE)==BASE_SHA,"base trainer hash")
-    run=P(args.run);need(run.parent==ROOT/"r30-distill-v3/runs" and run.name.startswith("r30-") and P(run.name).name==run.name,"run path")
+    run=(P(args.run) if "/" in args.run else ROOT/"r30-distill-v3/runs"/args.run);need(run.parent==ROOT/"r30-distill-v3/runs" and run.name.startswith("r30-") and P(run.name).name==run.name,"run path")
     lease=json.loads((P.home()/".cache/v100-shared-lease/lease.json").read_text())
     need(lease["project"]=="mt-pruning-platform" and lease["batch"]==run.name and lease["unit"]==run.name and lease["kind"]=="gpu","shared lease")
     need("/"+run.name+".service" in P("/proc/self/cgroup").read_text(),"lease unit")
