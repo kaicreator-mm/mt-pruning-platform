@@ -1,0 +1,29 @@
+{
+  "status": "PAIRED_ALT_DISTILLATION_REVIEWED_V2",
+  "teacher_terminal_sha256": "ee1792c6e42120372d1eb207def56ea4ecb0812ef8e54c2d21d291ae871975d5",
+  "teacher_journal_sha256": "94cd848fd2a6005f48e279f3223d04d7e894d2775217b30127c4d5e053a65d9a",
+  "panel_sha256": "aa1ccc8801d7c40323e0b6b9e13a6552ded687e2a0ef86da92c0c7319fc118cc",
+  "arms": {
+    "teacher": {
+      "rows": 16,
+      "target_tokens": 1016,
+      "sha256": "8b919f142ac15b95771aaa17d8d1cd2b67e3449fe8bf6e07b4038e05c2eae133"
+    },
+    "reference": {
+      "rows": 16,
+      "target_tokens": 1110,
+      "sha256": "5a10384316da8176692bf568a9da0ffa64cceca4234556ae86fbea2685c48c9e"
+    }
+  },
+  "dev_sha256": "a567fb9c4702ec9d4354335572a7f65e36694ee2134e3b433449dc5cf1950649",
+  "counts": {
+    "zh-my": 5,
+    "my-zh": 5,
+    "zh-en": 2,
+    "en-zh": 2,
+    "en-my": 2
+  },
+  "review_sha256": "b597ef0c289b0c07f08061e0676d16d9c35c5537b488c4121f933ad0c07f1e3f",
+  "selection_seed": 131,
+  "limitations": "16 matched examples, 8 steps; target token counts differ and are recorded. No my-en training; all six evaluated. No quality acceptance."
+}
