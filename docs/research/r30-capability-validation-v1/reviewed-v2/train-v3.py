@@ -12,8 +12,9 @@ Research NLL only; export must keep the target tensors in F16 (see q4-delta.py).
 import argparse,hashlib,importlib.util,json,math,os,pathlib,random,time
 P=pathlib.Path
 ROOT=P("/home/cc/.cache/mt-pruning")
-VARIANTS={"k64":dict(base=ROOT/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py",sha="277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",routed=9024,used=9649),
-          "k96":dict(base=ROOT/"r29-alt-pilot-v1/k96/nf4-feasibility-v3.py",sha="69edc6a2427302aa37a88316dcc42b8ebb71f95fcf0094d6bb8ff4640819e2b9",routed=13536,used=14161)}
+VARIANTS={"k64":dict(base=ROOT/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py",sha="277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",routed=9024,used=9649,params=672,trainable=10076160),
+          "k96":dict(base=ROOT/"r29-alt-pilot-v1/k96/nf4-feasibility-v3.py",sha="69edc6a2427302aa37a88316dcc42b8ebb71f95fcf0094d6bb8ff4640819e2b9",routed=13536,used=14161,params=672,trainable=10076160),
+          "k64r":dict(base=ROOT/"r30-k64-distill-v2/nf4-v3-router.py",sha="f15dcfcde5738a13acf8e01c6d1cbccf5ba8878f5a2fe3c4a3b19bfb1dfee200",routed=9024,used=9649,params=766,trainable=10870272)}
 BASE=VARIANTS["k64"]["base"]
 BASE_SHA=VARIANTS["k64"]["sha"]
 DIRS=("zh-my","my-zh","zh-en","en-zh","en-my","my-en");EOS=120025;V=120832
@@ -68,7 +69,7 @@ def main(args):
         model=m.Model(reader);iv=m.inventory(model)
         need(iv["routed_quantized_linear"]==var["routed"] and len(reader.used)==var["used"],"K inventory")
         params={n:p for n,p in model.named_parameters() if p.requires_grad}
-        need(len(params)==672 and sum(p.numel() for p in params.values())==10076160 and all(n.endswith((".A",".B")) for n in params),"adapter inventory")
+        need(len(params)==var["params"] and sum(p.numel() for p in params.values())==var["trainable"] and all(n.endswith((".A",".B",".Ar",".Br")) for n in params),"adapter inventory")
         frozen=[(p,p._version) for p in model.parameters() if not p.requires_grad]
         opt=torch.optim.AdamW(list(params.values()),lr=args.lr)
         def batch_terms(chunk):
@@ -132,4 +133,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--run");p.add_argument("--train");p.add_argument("--dev",action="append",default=[])
     p.add_argument("--steps",type=int);p.add_argument("--lr",type=float);p.add_argument("--warmup",type=int,default=10);p.add_argument("--min-ratio",type=float,default=0.1)
     p.add_argument("--batch",type=int,default=4);p.add_argument("--accum",type=int,default=1);p.add_argument("--seed",type=int,default=127);p.add_argument("--max-len",type=int,default=320)
-    p.add_argument("--save",default="");p.add_argument("--resume");p.add_argument("--variant",choices=["k64","k96"],default="k64");a=p.parse_args();main(a)
+    p.add_argument("--save",default="");p.add_argument("--resume");p.add_argument("--variant",choices=["k64","k96","k64r"],default="k64");a=p.parse_args();main(a)
