@@ -23,20 +23,23 @@ def main(ctrl,tuned,f16,out):
     need(len(TARGETS)==336,"target set")
     c={t.name:t for t in gguf.GGUFReader(ctrl).tensors};u={t.name:t for t in gguf.GGUFReader(tuned).tensors}
     need(set(c)==set(u) and len(c)==766,"tensor inventory")
-    same=0;unexpected=[];targets=[];types={}
+    fm={x.name:x for x in gguf.GGUFReader(f16).tensors} if f16 else {}
+    names=sorted(c);targets=sorted(TARGETS&set(c));same=0;unexpected=[];targets_changed=[];types={}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:   # hashlib releases the GIL; a serial pass is ~7 min per file
+        dc=dict(zip(names,ex.map(lambda k:digest(c[k]),names)));du=dict(zip(names,ex.map(lambda k:digest(u[k]),names)))
+        if fm:df=dict(zip(targets,ex.map(lambda k:digest(fm[k]),targets)))
     for k,t in c.items():
         s=u[k];need(t.tensor_type==s.tensor_type and tuple(t.shape)==tuple(s.shape),"type/shape "+k)
         types[str(s.tensor_type)]=types.get(str(s.tensor_type),0)+1
-        eq=digest(t)==digest(s)
         if k in TARGETS:
             need(s.tensor_type==gguf.GGMLQuantizationType.F16,"target not F16 "+k)
-            if f16:
-                f={x.name:x for x in gguf.GGUFReader(f16).tensors}[k];need(f.tensor_type==gguf.GGMLQuantizationType.F16 and digest(f)==digest(s),"F16 payload mismatch "+k)
-            targets.append(dict(name=k,changed_vs_control=int((np.frombuffer(s.data,dtype=np.float16)!=np.frombuffer(t.data,dtype=np.float16)).sum()),elements=int(np.prod(s.shape))))
-        elif eq:same+=1
+            if fm:need(fm[k].tensor_type==gguf.GGMLQuantizationType.F16 and df[k]==du[k],"F16 payload mismatch "+k)
+            targets_changed.append(dict(name=k,changed_vs_control=int((np.frombuffer(s.data,dtype=np.float16)!=np.frombuffer(t.data,dtype=np.float16)).sum()),elements=int(np.prod(s.shape))))
+        elif dc[k]==du[k]:same+=1
         else:unexpected.append(k)
-    changed=sum(x["changed_vs_control"] for x in targets);n=sum(x["elements"] for x in targets)
-    res=dict(status="PASS_MIXED_PRECISION_PROVENANCE" if not unexpected else "FAIL_NON_TARGET_DIFFERENCE",control=str(ctrl),tuned=str(tuned),tuned_f16=str(f16) if f16 else None,same_untouched=same,unexpected_untouched_differences=unexpected,targets_f16=len(targets),target_elements=n,target_elements_changed_vs_control=changed,target_changed_frac=changed/max(1,n),tensor_types=types,limitations="Byte-level provenance of the export only; not a translation-quality measure.")
+    changed=sum(x["changed_vs_control"] for x in targets_changed);n=sum(x["elements"] for x in targets_changed)
+    res=dict(status="PASS_MIXED_PRECISION_PROVENANCE" if not unexpected else "FAIL_NON_TARGET_DIFFERENCE",control=str(ctrl),tuned=str(tuned),tuned_f16=str(f16) if f16 else None,same_untouched=same,unexpected_untouched_differences=unexpected,targets_f16=len(targets_changed),target_elements=n,target_elements_changed_vs_control=changed,target_changed_frac=changed/max(1,n),tensor_types=types,limitations="Byte-level provenance of the export only; not a translation-quality measure.")
     with P(out).open("x") as f:json.dump(res,f,indent=2)
     print(json.dumps({k:v for k,v in res.items() if k not in ("limitations",)}),flush=True)
     need(not unexpected,"non-target tensors differ")

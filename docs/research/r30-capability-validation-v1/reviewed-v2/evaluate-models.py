@@ -65,11 +65,15 @@ def score(order,allrows,panel,sc):
     e=sc.evaluator();byid={r["id"]:r for r in panel["rows"]};report={};agree={}
     for d in DIRS:
         ids=[r["id"] for r in panel["rows"] if r["direction"]==d]
-        ref=[byid[i]["reference"] for i in ids];src=[byid[i]["source"] for i in ids];z={};g={}
+        if not ids:report[d]={};agree[d]={};continue
+        ref=[byid[i].get("reference") or "" for i in ids];src=[byid[i]["source"] for i in ids];z={};g={};has_ref=all(ref)
         for n,seen in allrows.items():
-            out=[seen[i]["text"] for i in ids];met=e["chrf_pp"]();st=e["segment_stats"](met,out,ref)
-            flags=[e["failure_flags"](s,t,o,d.split("-")[1],seen[i]["finish"],seen[i]["tokens"]) for s,t,i,o in zip(src,ref,ids,out)]
-            z[n]=dict(chrf_pp=e["score_from_stats"](met,st),flags=dict(collections.Counter(f for fs in flags for f in fs)),flag_ids={i:fs for i,fs in zip(ids,flags) if fs},sentence_scores={i:e["score_from_stats"](met,e["segment_stats"](met,[o],[t])) for i,o,t in zip(ids,out,ref)},output_tokens=sum(len(seen[i]["raw_tokens"]) for i in ids),length_finish=sum(seen[i]["finish"]=="length" for i in ids))
+            out=[seen[i]["text"] for i in ids];flags=[e["failure_flags"](s,t,o,d.split("-")[1],seen[i]["finish"],seen[i]["tokens"]) for s,t,i,o in zip(src,ref,ids,out)] if has_ref else [["no_reference"] for _ in ids]
+            if has_ref:
+                met=e["chrf_pp"]();st=e["segment_stats"](met,out,ref)
+                z[n]=dict(chrf_pp=e["score_from_stats"](met,st),sentence_scores={i:e["score_from_stats"](met,e["segment_stats"](met,[o],[t])) for i,o,t in zip(ids,out,ref)})
+            else:z[n]=dict(chrf_pp=None)
+            z[n].update(flags=dict(collections.Counter(f for fs in flags for f in fs)),flag_ids={i:fs for i,fs in zip(ids,flags) if fs},output_tokens=sum(len(seen[i]["raw_tokens"]) for i in ids),length_finish=sum(seen[i]["finish"]=="length" for i in ids))
             g[n]={}
             for n2,seen2 in allrows.items():
                 if n2==n:continue
@@ -85,9 +89,9 @@ def main(plan_path,plan_sha):
     p=json.loads(raw);need(p["scope"]=="R30_GENERIC_PANEL_RESEARCH","scope")
     pr=P(p["panel"]);need(sha(pr)==p["panel_sha256"],"panel")
     panel=json.loads(pr.read_bytes());rows=panel["rows"]
-    need(len({r["id"] for r in rows})==len(rows) and {r["direction"] for r in rows}==set(DIRS),"panel matrix")
+    need(len({r["id"] for r in rows})==len(rows) and {r["direction"] for r in rows}<=set(DIRS) and rows,"panel matrix")
     for r in rows:need(proto.body(r["prompt_ids"]),"row prompt "+r["id"])
-    order=rows+[next(r for r in rows if r["direction"]==d) for d in DIRS]
+    order=rows+[next(r for r in rows if r["direction"]==d) for d in DIRS if any(r["direction"]==d for r in rows)]
     root=P(p["run_root"]);need(root.parent==R and not root.exists(),"single fresh run root")
     lease=json.loads((P.home()/".cache/v100-shared-lease/lease.json").read_text())
     need(lease["project"]=="mt-pruning-platform" and lease["batch"]==root.name and lease["unit"]==root.name and lease["kind"]=="gpu","lease")
@@ -117,7 +121,8 @@ def main(plan_path,plan_sha):
     except BaseException as e:
         m.save(root/"failed.json",dict(status="STOPPED_PRESERVED_NO_RETRY",completed=list(allrows),error=type(e).__name__+":"+str(e)[:2000]));raise
     report,agree=score(order,allrows,panel,sc)
-    summary={n:dict(mean6=sum(report[d][n]["chrf_pp"] for d in DIRS)/6,zhmy=(report["zh-my"][n]["chrf_pp"]+report["my-zh"][n]["chrf_pp"])/2) for n in allrows}
+    have=[d for d in DIRS if report.get(d)]
+    summary={n:dict(mean=sum(report[d][n]["chrf_pp"] for d in have)/len(have) if all(report[d][n]["chrf_pp"] is not None for d in have) else None,zhmy=((report["zh-my"][n]["chrf_pp"]+report["my-zh"][n]["chrf_pp"])/2 if report.get("zh-my") and report.get("my-zh") and report["zh-my"][n]["chrf_pp"] is not None else None)) for n in allrows}
     result=dict(status="COMPLETE_GENERIC_PANEL_RESEARCH_NOT_FORMAL_QUALITY",scope=p["scope"],rows=len(rows),directions=report,agreement=agree,metrics=metrics,summary=summary,limitations=p.get("limitations","Automatic chrF++ vs panel references and heuristic flags only; greedy decoding; not a formal quality acceptance."))
     m.save(root/"result.json",result);m.save(root/"complete.json",dict(status="COMPLETE_GENERIC_PANEL_RESEARCH",requests=len(order)*len(models),result_sha256=sha(root/"result.json")))
     print("COMPLETE",json.dumps(summary),flush=True)

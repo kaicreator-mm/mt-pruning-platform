@@ -3,8 +3,8 @@ Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --
 """
 import argparse,hashlib,json,pathlib
 R=pathlib.Path("/home/cc/.cache/mt-pruning")
-BINARY=R/"r20-r1/build/bin/llama-server"
-RUNTIME_PIN=R/"r30-distill-native84-v2/run/admission.json"
+BINARY=R/"r28-flex/build/bin/llama-server"   # pinned flex build used by every R28-R30 native wave (patches default-off)
+RUNTIME_PIN=R/"r29-alt-pilot-v1/delivery/native156-plan.json"
 def sha(p):
     h=hashlib.sha256()
     with p.open("rb") as f:

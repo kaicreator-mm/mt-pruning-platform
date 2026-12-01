@@ -53,7 +53,9 @@ def main(args):
     need(not ({r["article"] for r in train if "article" in r}&{r["article"] for d in devs.values() for r in d if "article" in r}),"train/dev article overlap")
     cfg=dict(lr=args.lr,warmup=args.warmup,total=args.steps,min_ratio=args.min_ratio,batch=args.batch,accum=args.accum,seed=args.seed)
     resume=P(args.resume) if args.resume else None
-    need(not run.exists(),"fresh run directory");run.mkdir(parents=True,mode=0o700)
+    if resume:need(run.is_dir() and (run/"steps.jsonl").exists(),"resume run directory")
+    else:need(not run.exists(),"fresh run directory")
+    run.mkdir(parents=True,mode=0o700,exist_ok=True)
     spec=importlib.util.spec_from_file_location("base",BASE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     torch.set_num_threads(4);torch.manual_seed(args.seed);torch.cuda.manual_seed_all(args.seed);torch.cuda.reset_peak_memory_stats()
     reader=m.Reader();start=time.monotonic();log=(run/"steps.jsonl").open("a",encoding="utf-8")
