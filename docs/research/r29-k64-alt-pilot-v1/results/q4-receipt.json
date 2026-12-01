@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE_MATCHED_Q4_RESEARCH",
+  "merge_receipt_sha256": "57d08ec425ea843e163d3e68bf84cecc48c599c5f59b3b80725fc97bec4d4f26",
+  "tuned_f16_sha256": "1b48327b24be881de61249813a4dfc0726a52c19e553b6237df06af47c25d2fb",
+  "tuned_q4_sha256": "1b5d766f1149d781a69d6ea93c0e3026edebf1694d3426fafb399393c8f73277",
+  "control_q4_sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+  "control_path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-q4_k_m.gguf",
+  "tuned_path": "/home/cc/.cache/mt-pruning/r29-alt-pilot-v1/delivery/r29-direct-merge-v1/k64-alt24-q4_k_m.gguf",
+  "quantizer_sha256": "a063c8dea6bf2a670f4436d68e39c040de2c504b01e022ee6ea27a852915ecbd",
+  "runtime_hashes": {
+    "libggml-base.so": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+    "libggml-cpu.so": "4a84bac13b73ac69b2d3bc3bfb503fc0000e8a513edb6614e0d3728ae9083bd8",
+    "libggml-cuda.so": "6917f4f7c97db04bb7096a77abe9835aeb4ae85b392e8bc75cf72bf99e9a7a6b",
+    "libggml.so": "2f6ed0e405ab2482ec99d6a4d72fb239d77a969f9b8604a5ec2c1cd6858f304c",
+    "libllama-bench-impl.so": "03604861097affee6d05ce5c7d90f73d4e4849af2e39ae152eb0bde42bee6927",
+    "libllama-cli-impl.so": "cc1c6d97ef8c5a0cb5afc099ff29a9b7538b018cbab39b200b8622fcd734f3c5",
+    "libllama-common.so": "fac5ee8d5dd6e3ead2fa3b6926bb61a1ae97ce453c94e4ef44657c01a422148a",
+    "libllama-quantize-impl.so": "562df11c8220832a02c4b4c82eeebf915c22909c16cd6f60956d1ebce2675496",
+    "libllama-server-impl.so": "18ffb29a829b2539eac260ad7ef91dd0ed6b2f7837ab7931c8735ad143747ce6",
+    "libllama.so": "56539d76d4ac449177efb10eb548be6dc3bb9a7b9218c22de413b7be9728fe04",
+    "libmtmd.so": "9fff963cd63201f617757f010effd160e774728b03f791daf0cac0e17085b190"
+  },
+  "quantize_log_sha256": "884bf2c5ecaf87fb2cd5f72545aa86052c2ee7ec0d77e9a3186d545f397cd1f5",
+  "same_untouched": 430,
+  "unexpected_untouched_differences": [],
+  "changed_quantized_targets": 336,
+  "seconds": 179.476724527,
+  "limitations": "Q4 tensor byte comparison, not translation quality; unchanged control tensors must match before using existing control."
+}

@@ -1,0 +1,60 @@
+{
+  "status": "SCALE_TOKENIZED_COUNTS_REQUIRE_ADJUSTMENT",
+  "raw_receipt_sha256": "cbea3ee6e98770a9b793fd486f897c75349212921c0c6167a5b7a1c8c87ce47d",
+  "tokenizer_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+  "template_sha256": "53e11a67caa40e918de4930d836829024973da39b357cec4f4bf5aa2da96717f",
+  "seed": 130,
+  "counts": {
+    "dev": {
+      "selected": {
+        "my-en": 8,
+        "en-my": 7,
+        "en-zh": 8,
+        "zh-en": 8,
+        "my-zh": 8,
+        "zh-my": 8
+      },
+      "eligible": {
+        "my-en": 8,
+        "en-my": 7,
+        "en-zh": 8,
+        "zh-en": 8,
+        "my-zh": 8,
+        "zh-my": 8
+      },
+      "rejected": {
+        "length": 1
+      },
+      "rows": 47,
+      "max_tokens": 369,
+      "target_tokens": 3248,
+      "sha256": "5fcd4552e945bcfa3af1827ff8299f2727fda2232b962b5a118e978dcab61d5e"
+    },
+    "train": {
+      "selected": {
+        "zh-my": 160,
+        "my-zh": 160,
+        "en-zh": 40,
+        "my-en": 40,
+        "en-my": 40,
+        "zh-en": 40
+      },
+      "eligible": {
+        "zh-my": 182,
+        "my-zh": 164,
+        "en-zh": 80,
+        "my-en": 46,
+        "en-my": 45,
+        "zh-en": 80
+      },
+      "rejected": {
+        "length": 363
+      },
+      "rows": 480,
+      "max_tokens": 256,
+      "target_tokens": 35241,
+      "sha256": "5ac4ccd317f84f38e0f5442485847fc87a1288f202d0b5590a12edd6e1693ba1"
+    }
+  },
+  "limits": "Selected ALT news data only; no formal holdout access. No claim of pretraining contamination absence."
+}
