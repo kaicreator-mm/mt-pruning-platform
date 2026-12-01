@@ -1,0 +1,160 @@
+{
+  "status": "EVAL_ONLY_CHECKPOINT_NLL_RESEARCH",
+  "run": "r30-distill-v3-rlr1e4",
+  "steps": 268,
+  "epochs": 0,
+  "rows": 425,
+  "config": {
+    "lr": 0.0001,
+    "warmup": 10,
+    "total": 429,
+    "min_ratio": 0.1,
+    "batch": 4,
+    "accum": 1,
+    "seed": 127,
+    "variant": "k64r"
+  },
+  "resume_from": "7bc2e2e0dc00ec76129b83cdd7777bb6a4174399c28541e23d5ffb712e939309",
+  "train_sha256": "4c4662bfd643c529f812a4d81906bd7fe0ab071b985297ed3ce80c6d7f843d2e",
+  "devs": {
+    "alt": "a567fb9c4702ec9d4354335572a7f65e36694ee2134e3b433449dc5cf1950649",
+    "teacher": "1b5feda2dc0bb34e68cfcd86bbc3c098e8194923946c4978a98ef0a9e074884c"
+  },
+  "base_sha256": "f15dcfcde5738a13acf8e01c6d1cbccf5ba8878f5a2fe3c4a3b19bfb1dfee200",
+  "inventory": {
+    "quantized_linear": 9360,
+    "routed_quantized_linear": 9024,
+    "routed_original_parameters": 14193524736,
+    "routed_packed_bytes": 7096762368,
+    "trainable_parameters": 10870272,
+    "frozen_parameters_storage_bytes": 8696798976
+  },
+  "before": {
+    "alt": {
+      "zh-my": {
+        "nll": 1.1564229470712166,
+        "tokens": 1080
+      },
+      "my-zh": {
+        "nll": 5.142428307016944,
+        "tokens": 157
+      },
+      "zh-en": {
+        "nll": 2.1906426861681747,
+        "tokens": 223
+      },
+      "en-zh": {
+        "nll": 1.841027931348812,
+        "tokens": 169
+      },
+      "en-my": {
+        "nll": 1.122696263099003,
+        "tokens": 1166
+      },
+      "my-en": {
+        "nll": 3.4632484217484794,
+        "tokens": 192
+      }
+    },
+    "teacher": {
+      "zh-my": {
+        "nll": 0.22444928165466066,
+        "tokens": 1008
+      },
+      "my-zh": {
+        "nll": 1.4382978870882002,
+        "tokens": 179
+      },
+      "zh-en": {
+        "nll": 0.7339266835385737,
+        "tokens": 237
+      },
+      "en-zh": {
+        "nll": 0.4641257421944731,
+        "tokens": 186
+      },
+      "en-my": {
+        "nll": 0.23137501585163747,
+        "tokens": 1081
+      },
+      "my-en": {
+        "nll": 1.4493111888763353,
+        "tokens": 203
+      }
+    }
+  },
+  "after": {
+    "alt": {
+      "zh-my": {
+        "nll": 1.2774524264865452,
+        "tokens": 1080
+      },
+      "my-zh": {
+        "nll": 4.7896132985497735,
+        "tokens": 157
+      },
+      "zh-en": {
+        "nll": 2.139701304414347,
+        "tokens": 223
+      },
+      "en-zh": {
+        "nll": 1.7904009282941649,
+        "tokens": 169
+      },
+      "en-my": {
+        "nll": 1.2718008443789866,
+        "tokens": 1166
+      },
+      "my-en": {
+        "nll": 2.9601916074752808,
+        "tokens": 192
+      }
+    },
+    "teacher": {
+      "zh-my": {
+        "nll": 0.20357050687547715,
+        "tokens": 1008
+      },
+      "my-zh": {
+        "nll": 1.1956365414837886,
+        "tokens": 179
+      },
+      "zh-en": {
+        "nll": 0.7704335063821656,
+        "tokens": 237
+      },
+      "en-zh": {
+        "nll": 0.4624898869504211,
+        "tokens": 186
+      },
+      "en-my": {
+        "nll": 0.2086873667643756,
+        "tokens": 1081
+      },
+      "my-en": {
+        "nll": 0.9343137899643095,
+        "tokens": 203
+      }
+    }
+  },
+  "checkpoints": {
+    "step-0027.pt": "ec83b3c6e1b6dd501a9de6dbc67b7cd337dc555d65516e7e57b3ea8cbfe39d6d",
+    "step-0054.pt": "84dcf07db4bc421721d506f9fa6bfc3c09486a574c83970335e972572d7a3ab3",
+    "step-0081.pt": "ac3ba78568a61652c1e823b4a50171bd9525bdc12effb4ef9a451b70ab3206db",
+    "step-0107.pt": "1273fb42552673f030d8324335642311ae6a40356d751168c61e146b791222b5",
+    "step-0161.pt": "b79db389e4e8317af8598919aae9715b6e28c161b6cb40e999a817a87ba8cfb0",
+    "step-0214.pt": "d39cdf70f1979cafcdeed0bf78fc4925b31564baadd77cf48fe3c1355cc9ae3b",
+    "step-0268.pt": "7bc2e2e0dc00ec76129b83cdd7777bb6a4174399c28541e23d5ffb712e939309",
+    "step-0321.pt": "fa50ffbf76e711ed2f7f14081f81a96bd0bbc96c9383cc2314ee3adcb4160804",
+    "step-0375.pt": "33b60e44648d6d36c8efb6a419d7958730ba59bb0bdd558f80f62a3b1c1ba383",
+    "step-0428.pt": "c507271a952f0d3fb9157bbb766527198f9f620172489afd9e36587b4f9f2c8a"
+  },
+  "wall_seconds": 72.48166811400006,
+  "memory": {
+    "allocated_mib": 8669.27294921875,
+    "reserved_mib": 13506.0,
+    "peak_allocated_mib": 9718.72265625,
+    "peak_reserved_mib": 13506.0
+  },
+  "limitations": "Teacher-forced NLL on small dev sets; no translation-quality claim. Export must keep target tensors in F16."
+}

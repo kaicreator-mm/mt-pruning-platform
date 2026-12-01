@@ -44,8 +44,23 @@ Small panels (pinned greedy):
 Paired per-sentence differences of router s54 against K64 base Q4 on panel78 are positive in all six
 directions (my-en +4.7, 10 wins/2 losses; zh-my +3.5, 10/2, 95% CI [+0.5, +8.8]; zh-en +3.6; my-zh +3.0;
 en-my +2.8; en-zh +2.2). The half-epoch checkpoint outscores the one-epoch checkpoint on both panels while
-dev NLL keeps falling afterwards: NLL and free-generation quality do not move together, so the wide panel
-carries s54, s107, plain s214 and the NLL-best extended checkpoints.
+dev NLL keeps falling afterwards: NLL and free-generation quality do not move together.
+
+### Router arm extended to 4 epochs (`stage2e-router-extend.sh`): held-out NLL by checkpoint
+
+| Router step | ALT-reference mean NLL (base 2.453) | K128-output mean NLL (base 0.757) |
+|---:|---:|---:|
+| 54 | 2.030 | 0.586 |
+| **107** | **1.923** | **0.554** |
+| 161 | 2.103 | 0.599 |
+| 214 | 2.167 | 0.555 |
+| 268 | 2.372 | 0.629 |
+| 321 | 2.371 | 0.605 |
+| 375 | 2.816 (worse than base) | 0.724 |
+| 428 | 2.644 | 0.668 |
+
+The router arm overfits after one epoch exactly like the plain arm (train NLL falls, held-out NLL rises from
+step 161). The NLL-best checkpoints are 107 and 54, already exported; no later checkpoint is a candidate.
 
 ## 3. Wide panel and source panel
 
