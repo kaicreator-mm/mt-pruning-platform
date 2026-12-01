@@ -1,0 +1,170 @@
+{
+  "status": "COMPLETE_PILOT_RESEARCH_NLL_ONLY",
+  "step": 8,
+  "resume": false,
+  "arm": "teacher",
+  "lr": 2e-05,
+  "review_sha256": "b597ef0c289b0c07f08061e0676d16d9c35c5537b488c4121f933ad0c07f1e3f",
+  "train_sha256": "8b919f142ac15b95771aaa17d8d1cd2b67e3449fe8bf6e07b4038e05c2eae133",
+  "data_receipt_sha256": "4e1f5a087465b134c0c63118784a10028afc025f24c712ebd34ff968f634ab29",
+  "base_sha256": "277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",
+  "inventory": {
+    "quantized_linear": 9360,
+    "routed_quantized_linear": 9024,
+    "routed_original_parameters": 14193524736,
+    "routed_packed_bytes": 7096762368,
+    "trainable_parameters": 10076160,
+    "frozen_parameters_storage_bytes": 8696798976
+  },
+  "before": {
+    "zh-my": {
+      "nll": 1.1508867193151404,
+      "tokens": 1080
+    },
+    "my-zh": {
+      "nll": 5.1504427915925435,
+      "tokens": 157
+    },
+    "zh-en": {
+      "nll": 2.206494754739941,
+      "tokens": 223
+    },
+    "en-zh": {
+      "nll": 1.843417839185726,
+      "tokens": 169
+    },
+    "en-my": {
+      "nll": 1.123114086955939,
+      "tokens": 1166
+    },
+    "my-en": {
+      "nll": 3.4631913204987845,
+      "tokens": 192
+    }
+  },
+  "after": {
+    "zh-my": {
+      "nll": 1.153747233638057,
+      "tokens": 1080
+    },
+    "my-zh": {
+      "nll": 5.132704497902257,
+      "tokens": 157
+    },
+    "zh-en": {
+      "nll": 2.1848801925043353,
+      "tokens": 223
+    },
+    "en-zh": {
+      "nll": 1.819381589720235,
+      "tokens": 169
+    },
+    "en-my": {
+      "nll": 1.120288070233772,
+      "tokens": 1166
+    },
+    "my-en": {
+      "nll": 3.4538824955622354,
+      "tokens": 192
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "nll": 0.4612219616518182,
+      "target_tokens": 59,
+      "grad_norm": 1.510041356086731,
+      "seconds": 19.02489910999975,
+      "allocated_mib": 8707.310546875,
+      "reserved_mib": 11292.0,
+      "peak_allocated_mib": 8845.5869140625,
+      "peak_reserved_mib": 11292.0
+    },
+    {
+      "step": 2,
+      "nll": 0.11227905700810223,
+      "target_tokens": 241,
+      "grad_norm": 0.3690339922904968,
+      "seconds": 18.51686283699928,
+      "allocated_mib": 8707.998046875,
+      "reserved_mib": 11330.0,
+      "peak_allocated_mib": 8936.078125,
+      "peak_reserved_mib": 11330.0
+    },
+    {
+      "step": 3,
+      "nll": 0.37701432088787634,
+      "target_tokens": 178,
+      "grad_norm": 0.5996785163879395,
+      "seconds": 17.920091059999322,
+      "allocated_mib": 8707.294921875,
+      "reserved_mib": 11342.0,
+      "peak_allocated_mib": 8976.578125,
+      "peak_reserved_mib": 11342.0
+    },
+    {
+      "step": 4,
+      "nll": 0.25055914498417753,
+      "target_tokens": 183,
+      "grad_norm": 0.9080604314804077,
+      "seconds": 18.909293833001357,
+      "allocated_mib": 8708.552734375,
+      "reserved_mib": 11352.0,
+      "peak_allocated_mib": 9019.1640625,
+      "peak_reserved_mib": 11352.0
+    },
+    {
+      "step": 5,
+      "nll": 0.14658236962098342,
+      "target_tokens": 104,
+      "grad_norm": 1.1305627822875977,
+      "seconds": 18.299282353000308,
+      "allocated_mib": 8707.771484375,
+      "reserved_mib": 11352.0,
+      "peak_allocated_mib": 9019.1640625,
+      "peak_reserved_mib": 11352.0
+    },
+    {
+      "step": 6,
+      "nll": 1.729418490795379,
+      "target_tokens": 47,
+      "grad_norm": 3.4597177505493164,
+      "seconds": 18.913107319998744,
+      "allocated_mib": 8708.169921875,
+      "reserved_mib": 11358.0,
+      "peak_allocated_mib": 9019.1640625,
+      "peak_reserved_mib": 11358.0
+    },
+    {
+      "step": 7,
+      "nll": 0.49334485815205703,
+      "target_tokens": 109,
+      "grad_norm": 1.0230941772460938,
+      "seconds": 17.850089828998534,
+      "allocated_mib": 8707.380859375,
+      "reserved_mib": 11358.0,
+      "peak_allocated_mib": 9019.1640625,
+      "peak_reserved_mib": 11358.0
+    },
+    {
+      "step": 8,
+      "nll": 0.45965351305509866,
+      "target_tokens": 95,
+      "grad_norm": 1.5143131017684937,
+      "seconds": 17.966404036000313,
+      "allocated_mib": 8707.755859375,
+      "reserved_mib": 11358.0,
+      "peak_allocated_mib": 9019.1640625,
+      "peak_reserved_mib": 11358.0
+    }
+  ],
+  "checkpoint_sha256": "e34057e54b77c237c71b47868b13432db26fb532239e8af8a5de7cf236e1292e",
+  "wall_seconds": 371.05065381500026,
+  "memory": {
+    "allocated_mib": 8707.755859375,
+    "reserved_mib": 11358.0,
+    "peak_allocated_mib": 9019.1640625,
+    "peak_reserved_mib": 11358.0
+  },
+  "limitations": "Matched ALT 16 training rows, 42 dev, low LR; teacher-forced NLL only, native export and actual quality pending"
+}

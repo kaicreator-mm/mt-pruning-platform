@@ -1,0 +1,170 @@
+{
+  "status": "COMPLETE_PILOT_RESEARCH_NLL_ONLY",
+  "step": 8,
+  "resume": false,
+  "arm": "reference",
+  "lr": 2e-05,
+  "review_sha256": "b597ef0c289b0c07f08061e0676d16d9c35c5537b488c4121f933ad0c07f1e3f",
+  "train_sha256": "5a10384316da8176692bf568a9da0ffa64cceca4234556ae86fbea2685c48c9e",
+  "data_receipt_sha256": "4e1f5a087465b134c0c63118784a10028afc025f24c712ebd34ff968f634ab29",
+  "base_sha256": "277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",
+  "inventory": {
+    "quantized_linear": 9360,
+    "routed_quantized_linear": 9024,
+    "routed_original_parameters": 14193524736,
+    "routed_packed_bytes": 7096762368,
+    "trainable_parameters": 10076160,
+    "frozen_parameters_storage_bytes": 8696798976
+  },
+  "before": {
+    "zh-my": {
+      "nll": 1.1508867193151404,
+      "tokens": 1080
+    },
+    "my-zh": {
+      "nll": 5.1504427915925435,
+      "tokens": 157
+    },
+    "zh-en": {
+      "nll": 2.206494754739941,
+      "tokens": 223
+    },
+    "en-zh": {
+      "nll": 1.843417839185726,
+      "tokens": 169
+    },
+    "en-my": {
+      "nll": 1.123114086955939,
+      "tokens": 1166
+    },
+    "my-en": {
+      "nll": 3.4631913204987845,
+      "tokens": 192
+    }
+  },
+  "after": {
+    "zh-my": {
+      "nll": 1.1181659133345991,
+      "tokens": 1080
+    },
+    "my-zh": {
+      "nll": 5.122938775712518,
+      "tokens": 157
+    },
+    "zh-en": {
+      "nll": 2.1638401099919204,
+      "tokens": 223
+    },
+    "en-zh": {
+      "nll": 1.8133950318105123,
+      "tokens": 169
+    },
+    "en-my": {
+      "nll": 1.0947020123385238,
+      "tokens": 1166
+    },
+    "my-en": {
+      "nll": 3.4049053887526193,
+      "tokens": 192
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "nll": 1.9326102413348298,
+      "target_tokens": 67,
+      "grad_norm": 2.2679238319396973,
+      "seconds": 18.696343227000398,
+      "allocated_mib": 8707.341796875,
+      "reserved_mib": 11288.0,
+      "peak_allocated_mib": 8845.5869140625,
+      "peak_reserved_mib": 11288.0
+    },
+    {
+      "step": 2,
+      "nll": 0.9036328155215424,
+      "target_tokens": 303,
+      "grad_norm": 0.9760487675666809,
+      "seconds": 18.449320838999483,
+      "allocated_mib": 8708.404296875,
+      "reserved_mib": 11338.0,
+      "peak_allocated_mib": 9002.328125,
+      "peak_reserved_mib": 11338.0
+    },
+    {
+      "step": 3,
+      "nll": 1.078703388664293,
+      "target_tokens": 161,
+      "grad_norm": 1.187272310256958,
+      "seconds": 17.669814623999628,
+      "allocated_mib": 8707.279296875,
+      "reserved_mib": 11338.0,
+      "peak_allocated_mib": 9002.328125,
+      "peak_reserved_mib": 11338.0
+    },
+    {
+      "step": 4,
+      "nll": 1.1895538530851666,
+      "target_tokens": 190,
+      "grad_norm": 1.921527624130249,
+      "seconds": 19.005756173999544,
+      "allocated_mib": 8708.630859375,
+      "reserved_mib": 11364.0,
+      "peak_allocated_mib": 9034.8671875,
+      "peak_reserved_mib": 11364.0
+    },
+    {
+      "step": 5,
+      "nll": 1.7883436723188921,
+      "target_tokens": 110,
+      "grad_norm": 2.2086753845214844,
+      "seconds": 18.113708246999522,
+      "allocated_mib": 8707.865234375,
+      "reserved_mib": 11364.0,
+      "peak_allocated_mib": 9034.8671875,
+      "peak_reserved_mib": 11364.0
+    },
+    {
+      "step": 6,
+      "nll": 3.058427174886068,
+      "target_tokens": 36,
+      "grad_norm": 4.671211242675781,
+      "seconds": 18.521738897999967,
+      "allocated_mib": 8708.146484375,
+      "reserved_mib": 11364.0,
+      "peak_allocated_mib": 9034.8671875,
+      "peak_reserved_mib": 11364.0
+    },
+    {
+      "step": 7,
+      "nll": 1.378915771724671,
+      "target_tokens": 127,
+      "grad_norm": 1.8236912488937378,
+      "seconds": 17.675134420998802,
+      "allocated_mib": 8707.279296875,
+      "reserved_mib": 11364.0,
+      "peak_allocated_mib": 9034.8671875,
+      "peak_reserved_mib": 11364.0
+    },
+    {
+      "step": 8,
+      "nll": 1.2743815718025997,
+      "target_tokens": 116,
+      "grad_norm": 1.6019996404647827,
+      "seconds": 18.173442907000208,
+      "allocated_mib": 8707.935546875,
+      "reserved_mib": 11364.0,
+      "peak_allocated_mib": 9034.8671875,
+      "peak_reserved_mib": 11364.0
+    }
+  ],
+  "checkpoint_sha256": "d309c4073446a24567c572529e094b5aa5453990d969199e89beb9d111d18f3d",
+  "wall_seconds": 356.9596595309995,
+  "memory": {
+    "allocated_mib": 8707.935546875,
+    "reserved_mib": 11364.0,
+    "peak_allocated_mib": 9034.8671875,
+    "peak_reserved_mib": 11364.0
+  },
+  "limitations": "Matched ALT 16 training rows, 42 dev, low LR; teacher-forced NLL only, native export and actual quality pending"
+}
