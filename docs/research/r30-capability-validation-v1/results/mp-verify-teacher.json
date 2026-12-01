@@ -1,0 +1,19 @@
+{
+  "status": "PASS_MIXED_PRECISION_PROVENANCE",
+  "control": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/mp/robust64-q4mp.gguf",
+  "tuned": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/mp/teacher-q4mp.gguf",
+  "tuned_f16": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/delivery/teacher/k64-distill-f16.gguf",
+  "same_untouched": 430,
+  "unexpected_untouched_differences": [],
+  "targets_f16": 336,
+  "target_elements": 1170210816,
+  "target_elements_changed_vs_control": 384887780,
+  "target_changed_frac": 0.32890465097188093,
+  "tensor_types": {
+    "GGMLQuantizationType.Q6_K": 24,
+    "GGMLQuantizationType.F32": 287,
+    "GGMLQuantizationType.Q4_K": 119,
+    "GGMLQuantizationType.F16": 336
+  },
+  "limitations": "Byte-level provenance of the export only; not a translation-quality measure."
+}

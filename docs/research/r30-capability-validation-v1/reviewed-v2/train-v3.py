@@ -12,8 +12,10 @@ Research NLL only; export must keep the target tensors in F16 (see q4-delta.py).
 import argparse,hashlib,importlib.util,json,math,os,pathlib,random,time
 P=pathlib.Path
 ROOT=P("/home/cc/.cache/mt-pruning")
-BASE=ROOT/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py"
-BASE_SHA="277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4"
+VARIANTS={"k64":dict(base=ROOT/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py",sha="277a225bbbef723537da9d7be8184b3dc6efefde696f768cc9d447d1f023c7e4",routed=9024,used=9649),
+          "k96":dict(base=ROOT/"r29-alt-pilot-v1/k96/nf4-feasibility-v3.py",sha="69edc6a2427302aa37a88316dcc42b8ebb71f95fcf0094d6bb8ff4640819e2b9",routed=13536,used=14161)}
+BASE=VARIANTS["k64"]["base"]
+BASE_SHA=VARIANTS["k64"]["sha"]
 DIRS=("zh-my","my-zh","zh-en","en-zh","en-my","my-en");EOS=120025;V=120832
 def need(v,m):
     if not v:raise RuntimeError(m)
@@ -43,6 +45,8 @@ def main(args):
     if args.self_test:return self_test()
     import torch
     import torch.nn.functional as F
+    global BASE,BASE_SHA
+    var=VARIANTS[args.variant];BASE=var["base"];BASE_SHA=var["sha"]
     need(sha(BASE)==BASE_SHA,"base trainer hash")
     run=P(args.run);need(run.parent==ROOT/"r30-distill-v3/runs" and run.name.startswith("r30-") and P(run.name).name==run.name,"run path")
     lease=json.loads((P.home()/".cache/v100-shared-lease/lease.json").read_text())
@@ -51,7 +55,7 @@ def main(args):
     need(torch.cuda.is_available() and torch.cuda.get_device_capability()==(7,0),"V100 sm70")
     train=load_rows(P(args.train),args.max_len);devs={n:load_rows(P(p),512) for n,p in (x.split("=",1) for x in args.dev)}
     need(not ({r["article"] for r in train if "article" in r}&{r["article"] for d in devs.values() for r in d if "article" in r}),"train/dev article overlap")
-    cfg=dict(lr=args.lr,warmup=args.warmup,total=args.steps,min_ratio=args.min_ratio,batch=args.batch,accum=args.accum,seed=args.seed)
+    cfg=dict(lr=args.lr,warmup=args.warmup,total=args.steps,min_ratio=args.min_ratio,batch=args.batch,accum=args.accum,seed=args.seed,variant=args.variant)
     resume=P(args.resume) if args.resume else None
     if resume:need(run.is_dir() and (run/"steps.jsonl").exists(),"resume run directory")
     else:need(not run.exists(),"fresh run directory")
@@ -62,7 +66,7 @@ def main(args):
     def out(**x):log.write(json.dumps(x)+"\n");log.flush();os.fsync(log.fileno());print("STEP",json.dumps(x),flush=True)
     try:
         model=m.Model(reader);iv=m.inventory(model)
-        need(iv["routed_quantized_linear"]==9024 and len(reader.used)==9649,"K64 inventory")
+        need(iv["routed_quantized_linear"]==var["routed"] and len(reader.used)==var["used"],"K inventory")
         params={n:p for n,p in model.named_parameters() if p.requires_grad}
         need(len(params)==672 and sum(p.numel() for p in params.values())==10076160 and all(n.endswith((".A",".B")) for n in params),"adapter inventory")
         frozen=[(p,p._version) for p in model.parameters() if not p.requires_grad]
@@ -94,7 +98,7 @@ def main(args):
         step=0;before=None
         if resume:
             state=torch.load(resume,map_location="cpu",weights_only=True)
-            need(state["schema"]==2 and state["base"]==BASE_SHA and state["config"]["lr"]==args.lr and state["config"]["batch"]==args.batch and state["config"]["accum"]==args.accum and state["config"]["seed"]==args.seed and state["train_sha256"]==sha(P(args.train)),"resume identity")
+            need(state["schema"]==2 and state["base"]==BASE_SHA and state["config"]["lr"]==args.lr and state["config"]["batch"]==args.batch and state["config"]["accum"]==args.accum and state["config"]["seed"]==args.seed and state["config"]["variant"]==args.variant and state["train_sha256"]==sha(P(args.train)),"resume identity")
             with torch.no_grad():
                 for n,p in params.items():p.copy_(state["adapters"][n])
             opt.load_state_dict(state["optimizer"]);torch.set_rng_state(state["cpu_rng"]);torch.cuda.set_rng_state(state["cuda_rng"]);step=state["step"];before=state["before"]
@@ -128,4 +132,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--run");p.add_argument("--train");p.add_argument("--dev",action="append",default=[])
     p.add_argument("--steps",type=int);p.add_argument("--lr",type=float);p.add_argument("--warmup",type=int,default=10);p.add_argument("--min-ratio",type=float,default=0.1)
     p.add_argument("--batch",type=int,default=4);p.add_argument("--accum",type=int,default=1);p.add_argument("--seed",type=int,default=127);p.add_argument("--max-len",type=int,default=320)
-    p.add_argument("--save",default="");p.add_argument("--resume");a=p.parse_args();main(a)
+    p.add_argument("--save",default="");p.add_argument("--resume");p.add_argument("--variant",choices=["k64","k96"],default="k64");a=p.parse_args();main(a)

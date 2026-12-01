@@ -26,7 +26,7 @@ def run_model(m,x,binary,order,dest,runtime,lease):
     with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     cmd=[a.replace("PORT",str(port)) for a in m.server_cmd(x,binary)]
     env=dict(HOME="/home/cc",PATH=str(binary.parent)+":/usr/bin:/bin",LANG="C.UTF-8",CUDA_VISIBLE_DEVICES="0",LD_LIBRARY_PATH=str(R/"r20-r1/conda/lib"),NO_PROXY="127.0.0.1,localhost",**{str(k):str(v) for k,v in x.get("env",{}).items()})
-    m.save(dest/"run-plan.json",dict(status="RESOURCE_PREFLIGHT_ONLY",name=x["name"],model=x["path"],expected_model_sha256=x["sha256"],actual_model_sha256=x["sha256"],model_full_hash_rechecked=True,runtime_file_hashes=runtime,server_command=cmd,server_profile=dict(n_cpu_moe=x["n_cpu_moe"],ctx=x.get("ctx",2048),batch=x.get("batch",512),extra_args=x.get("extra_args",[]),env=x.get("env",{})),requests=len(order),lease=lease))
+    m.save(dest/"run-plan.json",dict(status="RESOURCE_PREFLIGHT_ONLY",name=x["name"],model=x["path"],expected_model_sha256=x["sha256"],actual_model_sha256=x["sha256"],model_full_hash_rechecked=True,runtime_file_hashes=runtime,server_command=cmd,server_profile=dict(n_cpu_moe=x["n_cpu_moe"],ctx=x.get("ctx",2048),batch=x.get("batch",512),extra_args=x.get("extra_args",[]),env=x.get("env",{}),request_overrides=x.get("request",{})),requests=len(order),lease=lease))
     log=dest/"server.log";seen={};stop=threading.Event();peak=[0];samples=[0]
     th=threading.Thread(target=sampler,args=(stop,peak),daemon=True);th.start()
     try:
@@ -46,7 +46,7 @@ def run_model(m,x,binary,order,dest,runtime,lease):
                 with (dest/"runs.jsonl").open("x",encoding="utf-8") as j:
                     for i,r in enumerate(order):
                         need(child.poll() is None,"server exited")
-                        rec=proto.request_once(port,proto.body(r["prompt_ids"]),log,180,dest/f"request-{i:03d}");v=rec["verified"]
+                        rec=proto.request_once(port,dict(proto.body(r["prompt_ids"]),**x.get("request",{})),log,180,dest/f"request-{i:03d}");v=rec["verified"]
                         need(rec["response"]["model"] in (str(path),props.get("model_alias")),"response model")
                         again=any(y["id"]==r["id"] for y in order[:i])
                         if again:need((v["raw_tokens"],v["text"])==seen[r["id"]],"repeat determinism "+r["id"])

@@ -1,5 +1,5 @@
 """Build an evaluate-models.py plan: hash candidates, pin panel and runtime.
-Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --note TEXT --model name=path[,n_cpu_moe=N][,ctx=N][,env=K=V;K=V] ...
+Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --note TEXT --model name=path[,n_cpu_moe=N][,ctx=N][,env=K=V;K=V][,req=repeat_penalty=1.1;repeat_last_n=64] ...
 """
 import argparse,hashlib,json,pathlib
 R=pathlib.Path("/home/cc/.cache/mt-pruning")
@@ -18,7 +18,11 @@ def main(a):
         name,rest=spec.split("=",1);path,_,opts=rest.partition(",");kv=dict(x.split("=",1) for x in opts.split(";") if x)
         p=pathlib.Path(path);st=p.stat()
         env=dict(x.split("=",1) for x in kv.get("env","").split(";") if x)
-        models.append(dict(name=name,path=str(p),sha256=sha(p),bytes=st.st_size,binary=str(BINARY),n_cpu_moe=int(kv.get("n_cpu_moe","0")),ctx=int(kv.get("ctx","2048")),batch=int(kv.get("batch","512")),extra_args=[x for x in kv.get("extra","").split(";") if x],env=env))
+        req={}
+        for item in kv.get("req","").split(";"):
+            if item:
+                k,v=item.split("=",1);req[k]=float(v) if "." in v else int(v)
+        models.append(dict(name=name,path=str(p),sha256=sha(p),bytes=st.st_size,binary=str(BINARY),n_cpu_moe=int(kv.get("n_cpu_moe","0")),ctx=int(kv.get("ctx","2048")),batch=int(kv.get("batch","512")),extra_args=[x for x in kv.get("extra","").split(";") if x],env=env,request=req))
     plan=dict(scope="R30_GENERIC_PANEL_RESEARCH",run_root=str(R/a.run),panel=str(panel),panel_sha256=hashlib.sha256(pr).hexdigest(),rows=len(rows),models=models,max_requests=(len(rows)+6)*len(models),runtime_hashes=runtime,note=a.note,limitations=a.limitations)
     with pathlib.Path(a.out).open("x") as f:json.dump(plan,f,indent=1)
     print(json.dumps(dict(plan=a.out,plan_sha256=sha(pathlib.Path(a.out)),run=a.run,rows=len(rows),max_requests=plan["max_requests"],models=[(m["name"],m["sha256"][:12],m["n_cpu_moe"]) for m in models])))
