@@ -27,9 +27,13 @@ except my-en. The late epochs are therefore not a uniform improvement; free gene
 
 | Checkpoint | LoRA rel. RMS | q4mp SHA256 (11,294,002,976 bytes) |
 |---|---:|---|
-| step 107 (epoch 1) | see `results/lr1e4-exports.json` | `results/lr1e4-exports.json` |
-| step 214 (epoch 2) | | |
-| step 428 (epoch 4) | | |
+| step 107 (epoch 1) | 0.61% | `d838f237c0a620103506ad90ef869c7cbd468eef79f209db3a18d12190104cfd` |
+| step 214 (epoch 2) | 0.94% | `e91e7a14c92647b2d05e0c36c4f334988487cfcc7bd5121265ea177236c13956` |
+| step 428 (epoch 4) | 1.12% | `b81e033c43d0f40de551043a2c326b4570837e1f14f7ad0001ec0070fb4d302e` |
+
+Paths on the V100 host: `/home/cc/.cache/mt-pruning/r30-distill-v3/delivery/r30-distill-v3-lr1e4-s{107,214,428}/k64-q4mp.gguf`;
+checkpoints `/home/cc/.cache/mt-pruning/r30-distill-v3/runs/r30-distill-v3-lr1e4/step-NNNN.pt`
+(step 107 `4adf03a5501b70e4e53cf5c042a47a9dad60c1d9fa6ce97b788d67b6c1b36c9b`).
 
 All three: `verify-mp.py` PASS (430 non-target tensors byte-identical to the control, targets equal to the merged F16).
 Speed 114 tok/s, 11,295 MiB, same as the MP control.

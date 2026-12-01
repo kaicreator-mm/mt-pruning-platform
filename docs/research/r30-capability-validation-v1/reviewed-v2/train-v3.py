@@ -63,7 +63,7 @@ def main(args):
     run.mkdir(parents=True,mode=0o700,exist_ok=True)
     spec=importlib.util.spec_from_file_location("base",BASE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     torch.set_num_threads(4);torch.manual_seed(args.seed);torch.cuda.manual_seed_all(args.seed);torch.cuda.reset_peak_memory_stats()
-    reader=m.Reader();start=time.monotonic();log=(run/"steps.jsonl").open("a",encoding="utf-8")
+    reader=m.Reader();start=time.monotonic();log=(run/("steps.jsonl" if not args.eval_only else "eval-only-%s.log"%P(args.resume).stem)).open("a",encoding="utf-8")
     def out(**x):log.write(json.dumps(x)+"\n");log.flush();os.fsync(log.fileno());print("STEP",json.dumps(x),flush=True)
     try:
         model=m.Model(reader);iv=m.inventory(model)
@@ -104,6 +104,7 @@ def main(args):
                 for n,p in params.items():p.copy_(state["adapters"][n])
             opt.load_state_dict(state["optimizer"]);torch.set_rng_state(state["cpu_rng"]);torch.cuda.set_rng_state(state["cuda_rng"]);step=state["step"];before=state["before"]
             need(step<args.steps,"resume must progress");out(event="RESUMED",step=step)
+            if args.eval_only:args.steps=step   # --eval-only: restore a checkpoint, measure dev NLL, write receipt-eval.json, no training
         else:before=evaluate();out(event="BASELINE",dev=json.dumps(before))
         model.train();epoch=0;saves=set(int(x) for x in args.save.split(",") if x);tick=time.monotonic();done=0
         while step<args.steps:
@@ -125,12 +126,13 @@ def main(args):
             epoch+=1
             if step<args.steps and epoch>args.steps*args.accum*args.batch/max(1,len(train))+2:raise RuntimeError("no progress")
         after=evaluate();last=run/f"step-{step:04d}.pt"
-        result=dict(status="COMPLETE_DISTILL_V3_RESEARCH_NLL_ONLY",run=run.name,steps=step,epochs=epoch,rows=len(train),config=cfg,resume_from=sha(resume) if resume else None,train_sha256=sha(P(args.train)),devs={n:sha(P(p)) for n,p in (x.split("=",1) for x in args.dev)},base_sha256=BASE_SHA,inventory=iv,before=before,after=after,checkpoints={p.name:sha(p) for p in sorted(run.glob("step-*.pt"))},wall_seconds=time.monotonic()-start,memory=m.mem(),limitations="Teacher-forced NLL on small dev sets; no translation-quality claim. Export must keep target tensors in F16.")
-        with (run/"receipt.json").open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
+        result=dict(status="COMPLETE_DISTILL_V3_RESEARCH_NLL_ONLY" if not args.eval_only else "EVAL_ONLY_CHECKPOINT_NLL_RESEARCH",run=run.name,steps=step,epochs=epoch,rows=len(train),config=cfg,resume_from=sha(resume) if resume else None,train_sha256=sha(P(args.train)),devs={n:sha(P(p)) for n,p in (x.split("=",1) for x in args.dev)},base_sha256=BASE_SHA,inventory=iv,before=before,after=after,checkpoints={p.name:sha(p) for p in sorted(run.glob("step-*.pt"))},wall_seconds=time.monotonic()-start,memory=m.mem(),limitations="Teacher-forced NLL on small dev sets; no translation-quality claim. Export must keep target tensors in F16.")
+        rname="receipt.json" if not (run/"receipt.json").exists() else "receipt-resumed-%04d.json"%step   # a resumed/extended run keeps its first receipt
+        with (run/("receipt-eval-%04d.json"%step if args.eval_only else rname)).open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
         print("COMPLETE",run.name,json.dumps(dict(steps=step,wall=result["wall_seconds"],before=before,after=after)),flush=True)
     finally:reader.close();log.close()
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true");p.add_argument("--run");p.add_argument("--train");p.add_argument("--dev",action="append",default=[])
     p.add_argument("--steps",type=int);p.add_argument("--lr",type=float);p.add_argument("--warmup",type=int,default=10);p.add_argument("--min-ratio",type=float,default=0.1)
     p.add_argument("--batch",type=int,default=4);p.add_argument("--accum",type=int,default=1);p.add_argument("--seed",type=int,default=127);p.add_argument("--max-len",type=int,default=320)
-    p.add_argument("--save",default="");p.add_argument("--resume");p.add_argument("--variant",choices=["k64","k96","k64r"],default="k64");a=p.parse_args();main(a)
+    p.add_argument("--save",default="");p.add_argument("--resume");p.add_argument("--eval-only",action="store_true");p.add_argument("--variant",choices=["k64","k96","k64r"],default="k64");a=p.parse_args();main(a)
