@@ -1,7 +1,7 @@
 # R30 交付：K64/K96 恢复性蒸馏 + V100 部署（研究版本）
 
 OUTPUT_LABEL=MT_PRUNING_R30_REMAINING_DISTILLATION_AND_CAPABILITY_VALIDATION_LOCAL_EXECUTION
-REPO=kaicreator-mm/mt-pruning-platform　BRANCH=prep/r29-k64-alt-pilot-v1（PR #5）　MASTER=#1　TASK=#28
+REPO=kaicreator-mm/mt-pruning-platform　BRANCH=prep/r29-k64-alt-pilot-v1（研究分支，未开独立 PR）　MASTER=#1　TASK=#28
 
 **所有 chrF++ 数字来自已暴露的研究面板（公开 FLORES dev 600 行、ALT 官方 dev、FLORES panel78），钉死贪心解码；不是正式质量验收**（#13 独立语义评价仍是正式验收门槛，正式保留测试集从未读取）。V100 = CC-LAN200（Tesla V100-SXM2-16GB）。
 
@@ -16,7 +16,7 @@ REPO=kaicreator-mm/mt-pruning-platform　BRANCH=prep/r29-k64-alt-pilot-v1（PR #
 
 K128 的参照为 **K128 Q4 代理**（原始模型 Q4_K_M + 部分 CPU MoE，与钉死的 K128 F16 在 panel78 上质量水平相当、逐句一致性 chrF++ 约 80.5）；K128 F16（8.76 tok/s）仍是 ALT dev42 / panel78 的正式参照。
 
-启动：`bash deploy-v100.sh k64-distill 8080`（校验全文件 SHA256 → 选择运行时 → 启动 llama-server；`deploy-v100.sh list` 列出 profile；`SAMPLING_JSON='{"temp":0.2,"top_k":20,"top_p":0.9}'` 覆盖默认贪心）。
+启动：`bash deploy-v100.sh k64-distill 8080`（校验全文件 SHA256 → 选择运行时 → 启动 llama-server；`deploy-v100.sh list` 列出 profile）。默认贪心；`SAMPLING_JSON` 可覆盖，但低温采样未在钉死协议下验证（§9）。
 
 ## 2. 质量证据（600 行公开 FLORES dev，100 句/方向）
 
@@ -60,7 +60,7 @@ r30-k64-distill-v2/mp-rules.txt                 336 个 LoRA 目标张量 → F1
                                             └─ make-eval-plan.py / evaluate-models.py / paired.py   面板评价
 ```
 
-全部脚本在 `docs/research/r30-capability-validation-v1/reviewed-v2/`，结果 JSON 在 `results/`，逐步收据与说明在 `native84-and-q4-delta.md`、`stage1-mixed-precision-and-fast-teacher.md`、`stage2b-distillation.md`、`stage2e-attribution-and-wide-panel.md`、`knowledge-map.md`。
+全部脚本在 `docs/research/r30-capability-validation-v1/reviewed-v2/`，结果 JSON（含 600 行面板的逐请求日志）在 `results/`，逐步收据与说明在 `native84-and-q4-delta.md`、`stage1-mixed-precision-and-fast-teacher.md`、`stage2b-distillation.md`、`stage2e-attribution-and-wide-panel.md`、`stage3-k96-transfer.md`、`stage2d-decoding-parameters.md`、`knowledge-map.md`（均在 `docs/research/r30-capability-validation-v1/`）。
 
 ## 5. 模型清单（全文件 SHA256 由 `make-delivery.py` 在交付时重算）
 
@@ -83,7 +83,7 @@ r30-k64-distill-v2/mp-rules.txt                 336 个 LoRA 目标张量 → F1
 ## 7. 推理运行参数
 
 `deploy-v100.sh` 默认：`--n-gpu-layers 99 --ctx-size 2048 --batch-size 512 --threads 16 --parallel 1 --cache-type-k f16 --cache-type-v f16`，贪心（temp 0 / top-k 1 / top-p 1），`n_predict 640`。k64-distill 与 k64-base 全 GPU 驻留；k128-fast 需 `--n-cpu-moe 14`。
-解码参数变体（重复惩罚 1.1、低温采样 0.2）的 600 行实测见 §9。
+600 行实测表明重复惩罚 1.1 会降低 chrF++ 且不减少截断（§9），因此不附加任何惩罚；低温采样需要单独的校验协议，未纳入本轮。
 
 ## 8. 选择依据
 
@@ -94,7 +94,16 @@ r30-k64-distill-v2/mp-rules.txt                 336 个 LoRA 目标张量 → F1
 ## 9. K96 迁移与解码参数
 
 - **K96 迁移**：无收益，见 §3 与 `stage3-k96-transfer.md`；最佳 K96 仍是现有 `swap8-96-q4_k_m`。
-- **解码参数**：见下（600 行宽面板，请求级覆盖，钉死贪心服务器）。
+- **解码参数**（600 行宽面板，请求级覆盖，钉死贪心服务器，`stage2d-decoding-parameters.md`）：
+
+| 模型 / 解码 | en-my | en-zh | my-en | my-zh | zh-en | zh-my | 均值 | zh↔my | 640 截断 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| K64 蒸馏 s214 MP，贪心 | 40.69 | 28.69 | 50.40 | 18.51 | 56.94 | 36.79 | **38.67** | **27.65** | 3 |
+| K64 蒸馏 s214 MP，重复惩罚 1.1 | 39.26 | 28.08 | 50.27 | 17.97 | 54.74 | 35.44 | 37.63 | 26.71 | 3 |
+| K96 swap8 Q4，贪心 | 43.18 | 31.70 | 56.09 | 20.84 | 59.26 | 39.28 | **41.73** | **30.06** | 0 |
+| K96 swap8 Q4，重复惩罚 1.1 | 42.25 | 31.49 | 56.09 | 20.77 | 59.19 | 38.57 | 41.39 | 29.67 | 0 |
+
+  重复惩罚在六方向上都略伤（缅甸语目标方向最明显：K64 zh-my −1.52 [−2.33, −0.80]、K96 en-my −0.96 [−1.70, −0.22]），且截断数不变——**两个推荐配置都保持纯贪心**。低温采样（0.2）被钉死的贪心校验协议按设计拒绝，未测。
 
 ## 10. 仍存在的差距与限制
 
@@ -102,5 +111,5 @@ r30-k64-distill-v2/mp-rules.txt                 336 个 LoRA 目标张量 → F1
 - 蒸馏后的 K64 在六方向仍显著落后 K96 swap8（−1.4～−5.8），尤其 my-en（−5.8）与 zh-my（−2.3）；要达到 K96 水平仍需保留更多专家。
 - 评价全部是自动 chrF++ + 启发式标志，面板为已暴露的研究集；没有独立人工语义评价，未触碰正式测试集。
 - 教师为 K128 的 Q4 代理而非钉死 F16（两者逐句一致性约 80.5 chrF++，质量水平相当）；ALT 训练域为新闻，域外一致性仍低（K64 与 K128 输出一致性 54/48）。
-- 贪心解码对扰动高度敏感，单次输出有随机性；部署建议使用 §9 实测的防循环参数。
+- 贪心解码对扰动高度敏感（F16 最低位级别即可改变约一半输出），单次输出有随机性；蒸馏后的 K64 在 600 行上仍有 3 次 640 截断（原 18 次），重复惩罚无济于事。低温采样未在钉死协议下验证。
 - 知识地图（`knowledge-map.md`）是相关统计，不是专家功能的因果证明；未做受控专家干预。
