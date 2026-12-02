@@ -70,7 +70,7 @@ r30-k64-distill-v2/mp-rules.txt                 336 个 LoRA 目标张量 → F1
 | k64-robust64-q4_k_m | `b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731` | 9,631,289,120 | `r28-candidates/robust64-q4_k_m.gguf` |
 | k128-q4_k_m（快速档） | `5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619` | 18,236,702,240 | `r30-fast-teacher-v1/k128-q4_k_m.gguf` |
 
-Google Drive：`bba_gdrive:MT-Pruning/R30-delivery-v1/`（上传后 `rclone check` 校验，链接与哈希在 Issue #28 登记）。
+模型只保存在 V100 宿主 `cc@192.168.100.200` 的上述路径（未上传到任何外部存储）；`MODEL_MANIFEST.json` 中的 SHA256 由 `reviewed-v2/make-delivery.py` 在宿主上对实际文件重新计算，`deploy-v100.json` 与 `MODEL_MANIFEST.json` 放在本目录即可配合 `deploy-v100.sh` 使用。
 
 ## 6. 权重来源、掩码与训练配置
 

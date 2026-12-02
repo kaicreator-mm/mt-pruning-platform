@@ -1,0 +1,121 @@
+{
+ "status": "R30_DELIVERY_CONFIG_RESEARCH_NOT_FORMAL_QUALITY",
+ "host": "cc@192.168.100.200 (Tesla V100-SXM2-16GB, CUDA 12.4, sm_70)",
+ "runtime": {
+  "pinned_bin": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/llama-server",
+  "flex_bin": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+  "conda_lib": "/home/cc/.cache/mt-pruning/r20-r1/conda/lib",
+  "note": "pinned_bin = independently qualified native runtime (bit-exact baseline). flex_bin = same objects + env-gated patches (LLAMA_EXPERT_USED_OVERRIDE, LLAMA_MOE_MASS_THRESHOLD, LLAMA_MOE_MIN_K, LLAMA_MOE_MAX_K, LLAMA_MOE_SPARSE_IDS); with no env set it reproduces pinned_bin byte-for-byte (12/12 rows). Use flex_bin only when a profile sets activation.",
+  "patches": "docs/research/r28-flex-runtime-v1/apply-flex-patches.py (sha 94473492…, 15 patches; fresh apply reproduces the live tree byte-for-byte)",
+  "flex_build_sha256": {
+   "llama-server": "5cb0f99a3dd420ef",
+   "libllama.so.1": "8871ebda57ce6089",
+   "libggml-cuda.so.1": "a6f737ab6b63d7bb"
+  },
+  "flex_equivalence": "final build with all 15 patches: default (no env) 12/12 rows byte-identical to pinned_bin on the frozen panel subset"
+ },
+ "server_defaults": {
+  "n_gpu_layers": 99,
+  "batch": 512,
+  "threads": 16,
+  "parallel": 1,
+  "cache_type": "f16",
+  "sampling": {
+   "temp": 0.0,
+   "top_k": 1,
+   "top_p": 1.0,
+   "seed": 0,
+   "n_predict": 640
+  },
+  "note": "greedy by default (translation); override with SAMPLING_JSON for sampling deployments"
+ },
+ "activation_env": {
+  "fixed": {
+   "LLAMA_EXPERT_USED_OVERRIDE": "{k}"
+  },
+  "adaptive": {
+   "LLAMA_MOE_MASS_THRESHOLD": "{mass_threshold}",
+   "LLAMA_MOE_MIN_K": "{min_k}",
+   "LLAMA_MOE_MAX_K": "{max_k}",
+   "LLAMA_MOE_SPARSE_IDS": "{sparse_ids}"
+  },
+  "adaptive_defaults": {
+   "min_k": 4,
+   "max_k": 8,
+   "mass_threshold": 0.9,
+   "sparse_ids": 0
+  },
+  "sparse_ids_warning": "sparse_ids=1 (real expert work reduction) is validated on the CPU MoE path only. On CUDA the decode MMVQ kernel is patched but the prefill MMQ scatter path still faults (see r28-batch-report-v1.md section T04.3); keep sparse_ids=0 for full-GPU profiles."
+ },
+ "profiles": {
+  "k64-distill": {
+   "model": "k64-distill-s214-q4mp",
+   "n_cpu_moe": 0,
+   "ctx": 2048,
+   "activation": {
+    "mode": "fixed",
+    "k": 8
+   },
+   "role": "best 64-expert candidate (R30): K128 sequence-level distillation, attention/shared LoRA 2 epochs, mixed precision",
+   "measured": {
+    "tok_s": 111,
+    "peak_mib": 11297,
+    "fd600_mean": 38.67,
+    "fd600_zhmy": 34.69,
+    "fd600_640_finish": 3
+   }
+  },
+  "k64-base-q4": {
+   "model": "k64-robust64-q4_k_m",
+   "n_cpu_moe": 0,
+   "ctx": 2048,
+   "activation": {
+    "mode": "fixed",
+    "k": 8
+   },
+   "role": "incumbent 64-expert research candidate (pure Q4_K_M), R28; R30 wide-panel control",
+   "measured": {
+    "tok_s": 142,
+    "peak_mib": 9737,
+    "fd600_mean": 35.98,
+    "fd600_zhmy": 31.86,
+    "fd600_640_finish": 18
+   }
+  },
+  "k96-quality": {
+   "model": "k96-swap8-q4_k_m",
+   "n_cpu_moe": 0,
+   "ctx": 2048,
+   "activation": {
+    "mode": "fixed",
+    "k": 8
+   },
+   "role": "RECOMMENDED V100 deployment: best 96-expert mask, within noise of the K128 Q4 proxy on the 600-row panel",
+   "measured": {
+    "tok_s": 123,
+    "peak_mib": 13843,
+    "fd600_mean": 41.73,
+    "fd600_zhmy": 37.44,
+    "fd600_640_finish": 0
+   }
+  },
+  "k128-fast": {
+   "model": "k128-q4_k_m",
+   "n_cpu_moe": 14,
+   "ctx": 2048,
+   "activation": {
+    "mode": "fixed",
+    "k": 8
+   },
+   "role": "original 128-expert model, Q4_K_M with partial CPU MoE (K128 Q4 proxy / fast teacher); slowest",
+   "measured": {
+    "tok_s": 50.5,
+    "peak_mib": 13543,
+    "fd600_mean": 42.6,
+    "fd600_zhmy": 37.74,
+    "fd600_640_finish": 0
+   }
+  }
+ },
+ "limitations": "Research delivery. chrF++ numbers come from exposed research panels (public FLORES dev, ALT dev) under greedy decoding; the formal independent quality acceptance (#13) is not replaced."
+}

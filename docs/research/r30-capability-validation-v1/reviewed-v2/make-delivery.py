@@ -24,6 +24,7 @@ def sha(p):
     return h.hexdigest()
 def load(arg):return None if arg=="-" else json.loads(pathlib.Path(arg).read_text())
 def main(out,extra,profiles,r28cfg):
+    extra=load(extra);profiles=load(profiles)   # r28cfg stays a path string
     models=[]
     for name,path,role,expect in MODELS+[tuple(x) for x in (extra or [])]:
         p=pathlib.Path(path);s=sha(p)

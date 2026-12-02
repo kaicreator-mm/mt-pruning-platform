@@ -1,0 +1,65 @@
+{
+ "status": "MODEL_MANIFEST_SHA256_RECOMPUTED_AT_DELIVERY",
+ "root": "/home/cc/.cache/mt-pruning",
+ "host": "cc@192.168.100.200 (Tesla V100-SXM2-16GB)",
+ "generated_utc": "2026-12-02T03:01:50.424762+00:00",
+ "quantization": "experts on the Q4_K_M mixture via pinned llama-quantize (16 threads); 'q4mp' = attention/dense/shared targets kept F16 via --tensor-type rules (reviewed-v2/mp-rules.txt)",
+ "models": [
+  {
+   "name": "k64-robust64-q4_k_m",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-q4_k_m.gguf",
+   "bytes": 9631289120,
+   "sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+   "role": "incumbent 64-expert research candidate (pure Q4_K_M), R28",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k64-robust64-q4mp",
+   "path": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/mp/robust64-q4mp.gguf",
+   "bytes": 11294002976,
+   "sha256": "de1f3feca6881f5f62c4ede923f8129ca234db7fc2dc1daa5cbe495cf82f599d",
+   "role": "mixed-precision control of the same mask (attention/shared F16, experts on the Q4_K_M mixture)",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k64-distill-s214-q4mp",
+   "path": "/home/cc/.cache/mt-pruning/r30-distill-v3/delivery/r30-distill-v3-lr1e4-s214/k64-q4mp.gguf",
+   "bytes": 11294002976,
+   "sha256": "e91e7a14c92647b2d05e0c36c4f334988487cfcc7bd5121265ea177236c13956",
+   "role": "sequence-level distillation from K128 Q4, attention/shared LoRA, 2 epochs, mixed precision",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k64-rlora-s54-q4mp",
+   "path": "/home/cc/.cache/mt-pruning/r30-distill-v3/delivery/r30-distill-v3-rlr1e4-s54/k64-q4mp.gguf",
+   "bytes": 11294002976,
+   "sha256": "b4aabb382c1b8898a4fdf4ba31605ebf10dfbf82c26747879b0f29286a012906",
+   "role": "sequence-level distillation, attention/shared + router LoRA, half epoch, mixed precision",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k64-rlora-s107-q4mp",
+   "path": "/home/cc/.cache/mt-pruning/r30-distill-v3/delivery/r30-distill-v3-rlr1e4-s107/k64-q4mp.gguf",
+   "bytes": 11294002976,
+   "sha256": "44684d7188ae727041c384de5571332c991e9ac0c841665b84c4da8eab73bfa8",
+   "role": "sequence-level distillation, attention/shared + router LoRA, 1 epoch, mixed precision",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k96-swap8-q4_k_m",
+   "path": "/home/cc/.cache/mt-pruning/r28-candidates/swap8-96-q4_k_m.gguf",
+   "bytes": 13933995680,
+   "sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+   "role": "best 96-expert mask (R28 recommended quality deployment)",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  },
+  {
+   "name": "k128-q4_k_m",
+   "path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+   "bytes": 18236702240,
+   "sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+   "role": "original 128-expert model, Q4_K_M; needs --n-cpu-moe 14 on 16 GB (K128 Q4 proxy / fast teacher)",
+   "sha256_verified_by": "full-file SHA256 recomputed by make-delivery.py at delivery time"
+  }
+ ]
+}
