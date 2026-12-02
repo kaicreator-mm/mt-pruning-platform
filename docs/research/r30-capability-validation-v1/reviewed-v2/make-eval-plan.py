@@ -1,5 +1,5 @@
 """Build an evaluate-models.py plan: hash candidates, pin panel and runtime.
-Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --note TEXT --model name=path[,n_cpu_moe=N][,ctx=N][,env=K=V;K=V][,req=repeat_penalty=1.1;repeat_last_n=64] ...
+Usage: python -I -B make-eval-plan.py <out.json> <run_root_name> <panel.json> --note TEXT --model name=path[,n_cpu_moe=N][,ctx=N][,env=K=V;K=V][,req=repeat_penalty=1.1|repeat_last_n=64] ...
 """
 import argparse,hashlib,json,pathlib,struct
 R=pathlib.Path("/home/cc/.cache/mt-pruning")
@@ -19,7 +19,7 @@ def main(a):
         p=pathlib.Path(path);st=p.stat()
         env=dict(x.split("=",1) for x in kv.get("env","").split(";") if x)
         req={}
-        for item in kv.get("req","").split(";"):
+        for item in kv.get("req","").split("|"):   # inner separator is | (";" separates model options)
             if item:
                 k,v=item.split("=",1)
                 # the pinned validator requires exact equality with the server-reported value, and the
