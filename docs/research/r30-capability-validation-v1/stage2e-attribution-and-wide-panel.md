@@ -2,6 +2,11 @@
 
 Status: research evidence on exposed panels. Not a formal quality claim.
 
+> Erratum (2026-12-02): earlier revisions of the R30 documents, commit messages and Issue #28 comments carried
+> "zh-my/my-zh average" values computed as (en-my + en-zh)/2 by the session summary script. Per-direction scores
+> were transcribed from the result headers and are unaffected; the averages and derived gap figures were recomputed
+> from the result files (600-row panel: K128 31.11, K96 30.06, K64 base 24.09, K64 s214 27.65) and corrected.
+
 ## 1. Same-step attribution (held-out teacher-forced NLL, step 107 = 1 epoch, both arms)
 
 | Direction | K128 outputs: base → plain LoRA (Δ) → router LoRA (Δ) | ALT references: base → plain (Δ) → router (Δ) |
@@ -34,12 +39,12 @@ Small panels (pinned greedy):
 
 | Panel / model | en-my | en-zh | my-en | my-zh | zh-en | zh-my | mean | zh-my/my-zh | 640-finish |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FLORES p78: K64 base Q4 | 36.17 | 29.05 | 50.49 | 18.17 | 53.71 | 30.41 | 36.33 | 32.61 | 2 |
-| FLORES p78: router s54 | 40.04 | 30.64 | 55.31 | 19.91 | 57.13 | 34.36 | 39.56 | 35.34 | 0 |
-| FLORES p78: router s107 | 36.55 | 30.46 | 53.84 | 20.25 | 58.41 | 33.27 | 38.80 | 33.50 | 1 |
-| ALT dev42: K64 base Q4 | 34.23 | 36.83 | 47.15 | 11.58 | 59.27 | 31.81 | 36.81 | 35.53 | 0 |
-| ALT dev42: router s54 | 37.66 | 42.03 | 50.25 | 12.65 | 60.20 | 33.75 | 39.42 | 39.84 | 0 |
-| ALT dev42: router s107 | 35.68 | 41.85 | 48.94 | 12.20 | 61.66 | 32.41 | 38.79 | 38.77 | 0 |
+| FLORES p78: K64 base Q4 | 36.17 | 29.05 | 50.49 | 18.17 | 53.71 | 30.41 | 36.33 | 24.29 | 2 |
+| FLORES p78: router s54 | 40.04 | 30.64 | 55.31 | 19.91 | 57.13 | 34.36 | 39.56 | 27.14 | 0 |
+| FLORES p78: router s107 | 36.55 | 30.46 | 53.84 | 20.25 | 58.41 | 33.27 | 38.80 | 26.76 | 1 |
+| ALT dev42: K64 base Q4 | 34.23 | 36.83 | 47.15 | 11.58 | 59.27 | 31.81 | 36.81 | 21.70 | 0 |
+| ALT dev42: router s54 | 37.66 | 42.03 | 50.25 | 12.65 | 60.20 | 33.75 | 39.42 | 23.20 | 0 |
+| ALT dev42: router s107 | 35.68 | 41.85 | 48.94 | 12.20 | 61.66 | 32.41 | 38.79 | 22.30 | 0 |
 
 Paired per-sentence differences of router s54 against K64 base Q4 on panel78 are positive in all six
 directions (my-en +4.7, 10 wins/2 losses; zh-my +3.5, 10/2, 95% CI [+0.5, +8.8]; zh-en +3.6; my-zh +3.0;
@@ -68,12 +73,12 @@ chrF++ vs FLORES references (`results/wide/`, per-request journals included):
 
 | Model | en-my | en-zh | my-en | my-zh | zh-en | zh-my | mean | zh-my/my-zh | 640-finish | tok/s | VRAM MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| K128 Q4 proxy (n_cpu_moe 14) | 43.10 | 32.39 | 58.00 | 22.14 | 59.90 | 40.07 | 42.60 | 37.74 | 0 | 50.5 | 13,543 |
-| K96 swap8 Q4 (R28 recommended) | 43.18 | 31.70 | 56.09 | 20.84 | 59.26 | 39.28 | **41.73** | **37.44** | 0 | 123.3 | 13,843 |
-| K64 base Q4 (robust64, incumbent) | 36.08 | 27.65 | 47.69 | 16.65 | 56.29 | 31.53 | 35.98 | 31.86 | 18 | 142.0 | 9,737 |
-| **K64 distill s214 MP (plain LoRA, epoch 2)** | 40.69 | 28.69 | 50.40 | 18.51 | 56.94 | 36.79 | **38.67** | **34.69** | **3** | 110.8 | 11,297 |
-| K64 router LoRA s107 MP | 38.57 | 29.08 | 51.08 | 17.93 | 57.45 | 35.14 | 38.21 | 33.83 | 10 | 110.5 | 11,297 |
-| K64 router LoRA s54 MP | 39.32 | 28.95 | 50.37 | 19.01 | 57.01 | 35.24 | 38.32 | 34.14 | 9 | 111.4 | 11,297 |
+| K128 Q4 proxy (n_cpu_moe 14) | 43.10 | 32.39 | 58.00 | 22.14 | 59.90 | 40.07 | 42.60 | 31.11 | 0 | 50.5 | 13,543 |
+| K96 swap8 Q4 (R28 recommended) | 43.18 | 31.70 | 56.09 | 20.84 | 59.26 | 39.28 | **41.73** | **30.06** | 0 | 123.3 | 13,843 |
+| K64 base Q4 (robust64, incumbent) | 36.08 | 27.65 | 47.69 | 16.65 | 56.29 | 31.53 | 35.98 | 24.09 | 18 | 142.0 | 9,737 |
+| **K64 distill s214 MP (plain LoRA, epoch 2)** | 40.69 | 28.69 | 50.40 | 18.51 | 56.94 | 36.79 | **38.67** | **27.65** | **3** | 110.8 | 11,297 |
+| K64 router LoRA s107 MP | 38.57 | 29.08 | 51.08 | 17.93 | 57.45 | 35.14 | 38.21 | 26.53 | 10 | 110.5 | 11,297 |
+| K64 router LoRA s54 MP | 39.32 | 28.95 | 50.37 | 19.01 | 57.01 | 35.24 | 38.32 | 27.13 | 9 | 111.4 | 11,297 |
 
 Paired per-sentence bootstrap (2000 resamples, seed 42), mean difference and 95% CI, wins/losses:
 
@@ -91,8 +96,8 @@ Paired per-sentence bootstrap (2000 resamples, seed 42), mean difference and 95%
 1. **Sequence-level distillation from the K128 fast teacher recovers a robust share of the pruning loss.**
    Every distilled K64 beats the incumbent K64 Q4 on all six directions; for s214 five of six 95% CIs exclude
    zero (zh-my +4.73 with 77 wins/23 losses, en-my +4.75, my-en +2.55, my-zh +1.79, en-zh +1.59; zh-en +0.88 is at
-   the noise edge). The K64→K96 gap narrows from −5.75 to −3.06 on the mean and from −5.58 to −2.75 on
-   zh-my/my-zh; 640-token loops fall from 18 to 3.
+   the noise edge; +3.56 on the zh-my/my-zh average). The K64→K96 gap narrows from −5.75 to −3.06 on the
+   mean and from −5.97 to −2.41 on zh-my/my-zh; 640-token loops fall from 18 to 3.
 2. **The router LoRA adds nothing in free generation** (differences against s214 are within noise, and it loops
    more: 9–10 vs 3). The plain attention/shared LoRA at epoch 2 (step 214) is the final K64 candidate.
 3. **K96 swap8 Q4 remains the recommended V100 deployment**: within noise of the K128 Q4 proxy (−0.87 mean,

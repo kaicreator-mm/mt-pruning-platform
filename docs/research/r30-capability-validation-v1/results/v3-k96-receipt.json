@@ -1,0 +1,158 @@
+{
+ "status": "COMPLETE_DISTILL_V3_RESEARCH_NLL_ONLY",
+ "run": "r30-distill-v3-k96",
+ "steps": 425,
+ "epochs": 1,
+ "rows": 425,
+ "config": {
+  "lr": 0.0001,
+  "warmup": 10,
+  "total": 425,
+  "min_ratio": 0.1,
+  "batch": 1,
+  "accum": 1,
+  "seed": 127,
+  "variant": "k96"
+ },
+ "resume_from": "a966ed6d3eb346f2726764e50d39818ff1782d8b2fa4f98dd96c4e6ed888e33d",
+ "train_sha256": "4c4662bfd643c529f812a4d81906bd7fe0ab071b985297ed3ce80c6d7f843d2e",
+ "devs": {
+  "alt": "a567fb9c4702ec9d4354335572a7f65e36694ee2134e3b433449dc5cf1950649",
+  "teacher": "1b5feda2dc0bb34e68cfcd86bbc3c098e8194923946c4978a98ef0a9e074884c"
+ },
+ "base_sha256": "69edc6a2427302aa37a88316dcc42b8ebb71f95fcf0094d6bb8ff4640819e2b9",
+ "inventory": {
+  "quantized_linear": 13872,
+  "routed_quantized_linear": 13536,
+  "routed_original_parameters": 21290287104,
+  "routed_packed_bytes": 10645143552,
+  "trainable_parameters": 10076160,
+  "frozen_parameters_storage_bytes": 12257506944
+ },
+ "before": {
+  "alt": {
+   "zh-my": {
+    "nll": 1.0984557469685872,
+    "tokens": 1080
+   },
+   "my-zh": {
+    "nll": 4.530271615192389,
+    "tokens": 157
+   },
+   "zh-en": {
+    "nll": 1.765867164851304,
+    "tokens": 223
+   },
+   "en-zh": {
+    "nll": 1.7149319733388326,
+    "tokens": 169
+   },
+   "en-my": {
+    "nll": 1.1117634388840218,
+    "tokens": 1166
+   },
+   "my-en": {
+    "nll": 3.035678803920746,
+    "tokens": 192
+   }
+  },
+  "teacher": {
+   "zh-my": {
+    "nll": 0.06285851815390209,
+    "tokens": 1008
+   },
+   "my-zh": {
+    "nll": 0.5694937412965231,
+    "tokens": 179
+   },
+   "zh-en": {
+    "nll": 0.2769659596656445,
+    "tokens": 237
+   },
+   "en-zh": {
+    "nll": 0.23182361677128782,
+    "tokens": 186
+   },
+   "en-my": {
+    "nll": 0.08172282149238128,
+    "tokens": 1081
+   },
+   "my-en": {
+    "nll": 0.6608154233453309,
+    "tokens": 203
+   }
+  }
+ },
+ "after": {
+  "alt": {
+   "zh-my": {
+    "nll": 1.077766764605487,
+    "tokens": 1080
+   },
+   "my-zh": {
+    "nll": 4.262779296583431,
+    "tokens": 157
+   },
+   "zh-en": {
+    "nll": 1.635018128450676,
+    "tokens": 223
+   },
+   "en-zh": {
+    "nll": 1.6506231183836446,
+    "tokens": 169
+   },
+   "en-my": {
+    "nll": 1.0877621750479907,
+    "tokens": 1166
+   },
+   "my-en": {
+    "nll": 2.615006446838379,
+    "tokens": 192
+   }
+  },
+  "teacher": {
+   "zh-my": {
+    "nll": 0.06528839776440272,
+    "tokens": 1008
+   },
+   "my-zh": {
+    "nll": 0.5611588595299747,
+    "tokens": 179
+   },
+   "zh-en": {
+    "nll": 0.2761421445049817,
+    "tokens": 237
+   },
+   "en-zh": {
+    "nll": 0.2454643932081038,
+    "tokens": 186
+   },
+   "en-my": {
+    "nll": 0.0841112855845971,
+    "tokens": 1081
+   },
+   "my-en": {
+    "nll": 0.5146960965518294,
+    "tokens": 203
+   }
+  }
+ },
+ "checkpoints": {
+  "step-0053.pt": "a966ed6d3eb346f2726764e50d39818ff1782d8b2fa4f98dd96c4e6ed888e33d",
+  "step-0106.pt": "9a961b22c5fba178a1f96f233a9f29a80aa583e473281a0616f131a37d538b42",
+  "step-0159.pt": "2c45afe0f170cfe0a232a2a31a68a32055963420c8e3e945894ba128c94efc75",
+  "step-0212.pt": "a3bb50f50e340437e2b151fdf3b8f842bfbf9855c73e95b4bdd739d25056dcc5",
+  "step-0265.pt": "29780713cf19b71deae90f5bdb3a2c7483fe201f40774ebe240c4892dc5389ce",
+  "step-0318.pt": "1998a0d540760d58968589516efd414dbb117171d44fa7134ff7cd1f8dabc486",
+  "step-0371.pt": "176d7b3fbf61cfd1732c8ad0c4430ea8da37557ebcf8b6a5efa4076029cf27ce",
+  "step-0425.pt": "4c60a59f7baed48ad19968e2b024525ce86b7717536739c9e652fafed8dc4e19"
+ },
+ "wall_seconds": 5093.2194187410005,
+ "memory": {
+  "allocated_mib": 12215.88134765625,
+  "reserved_mib": 12676.0,
+  "peak_allocated_mib": 12530.35986328125,
+  "peak_reserved_mib": 12676.0
+ },
+ "limitations": "Teacher-forced NLL on small dev sets; no translation-quality claim. Export must keep target tensors in F16."
+}

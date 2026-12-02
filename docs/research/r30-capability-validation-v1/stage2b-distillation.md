@@ -42,30 +42,31 @@ FLORES panel78 (12 rows per direction), chrF++ vs FLORES references:
 
 | Model | en-my | en-zh | my-en | my-zh | zh-en | zh-my | mean | zh-my/my-zh avg | 640-finish |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| K64 base Q4 (incumbent robust64) | 36.17 | 29.05 | 50.49 | 18.17 | 53.71 | 30.41 | 36.33 | 32.61 | 2 |
-| K64 base MP control | 30.40 | 29.46 | 50.25 | 18.22 | 52.10 | 27.93 | 34.73 | 29.93 | 4 |
-| distill s107 MP | 32.71 | 30.36 | 52.89 | 19.33 | 57.08 | 34.13 | 37.75 | 31.54 | 2 |
-| **distill s214 MP** | **41.33** | 29.39 | 52.34 | **20.94** | 56.78 | **34.22** | **39.17** | **35.36** | **0** |
-| distill s428 MP | 35.69 | 28.87 | 54.21 | 18.47 | 58.15 | 33.98 | 38.23 | 32.28 | 1 |
+| K64 base Q4 (incumbent robust64) | 36.17 | 29.05 | 50.49 | 18.17 | 53.71 | 30.41 | 36.33 | 24.29 | 2 |
+| K64 base MP control | 30.40 | 29.46 | 50.25 | 18.22 | 52.10 | 27.93 | 34.73 | 23.07 | 4 |
+| distill s107 MP | 32.71 | 30.36 | 52.89 | 19.33 | 57.08 | 34.13 | 37.75 | 26.73 | 2 |
+| **distill s214 MP** | **41.33** | 29.39 | 52.34 | **20.94** | 56.78 | **34.22** | **39.17** | **27.58** | **0** |
+| distill s428 MP | 35.69 | 28.87 | 54.21 | 18.47 | 58.15 | 33.98 | 38.23 | 26.22 | 1 |
 
 ALT dev42 (7 rows per direction):
 
 | Model | en-my | en-zh | my-en | my-zh | zh-en | zh-my | mean | zh-my/my-zh avg | 640-finish |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| K64 base Q4 | 34.23 | 36.83 | 47.15 | 11.58 | 59.27 | 31.81 | 36.81 | 35.53 | 0 |
-| K64 base MP control | 35.10 | 38.25 | 49.59 | 11.70 | 59.98 | 29.85 | 37.41 | 36.68 | 1 |
-| distill s107 MP | 37.05 | 43.97 | 47.51 | 12.34 | 46.46 | 34.03 | 36.89 | 40.51 | 1 |
-| distill s214 MP | 36.82 | 43.90 | 52.65 | 12.44 | 58.00 | 32.40 | 39.37 | 40.36 | 0 |
-| distill s428 MP | 34.62 | 36.73 | 53.46 | 12.43 | 48.38 | 31.60 | 36.21 | 35.68 | 0 |
+| K64 base Q4 | 34.23 | 36.83 | 47.15 | 11.58 | 59.27 | 31.81 | 36.81 | 21.70 | 0 |
+| K64 base MP control | 35.10 | 38.25 | 49.59 | 11.70 | 59.98 | 29.85 | 37.41 | 20.78 | 1 |
+| distill s107 MP | 37.05 | 43.97 | 47.51 | 12.34 | 46.46 | 34.03 | 36.89 | 23.19 | 1 |
+| distill s214 MP | 36.82 | 43.90 | 52.65 | 12.44 | 58.00 | 32.40 | 39.37 | 22.42 | 0 |
+| distill s428 MP | 34.62 | 36.73 | 53.46 | 12.43 | 48.38 | 31.60 | 36.21 | 22.01 | 0 |
 
 Agreement of the distilled checkpoints with the MP control is 43–53 chrF (zh-my/my-zh): the outputs changed
 substantially, unlike the F16-ulp-level 8-step arms.
 
 ## 4. Reading
 
-1. The two-epoch checkpoint (s214) is the best of the three on FLORES: +2.8 mean, +2.75 on zh-my/my-zh and no
-   640-finish, with every direction at or above the incumbent K64 Q4. On ALT it gains most on the English-target
-   directions (en-zh +7.1, my-en +5.5) and slightly on zh-my/my-zh (+0.6/+0.9), losing on one zh-en sentence.
+1. The two-epoch checkpoint (s214) is the best of the three on FLORES: +2.8 mean, +3.29 on zh-my/my-zh and no
+   640-finish, with every direction at or above the incumbent K64 Q4 (+3.29 on the zh-my/my-zh average). On ALT it gains
+   most on the English-target directions (en-zh +7.1, my-en +5.5) and slightly on zh-my/my-zh (+0.6/+0.9),
+   losing on one zh-en sentence.
 2. One epoch is weaker (a zh-en loop), four epochs overfit (ALT en-zh/zh-en fall back to the base).
 3. Twelve rows per direction cannot establish the size of the gain; s214 (and s107 as the earlier point) go to the
    600-row public FLORES-dev panel against K64 base Q4, K96 swap8 Q4 and the K128 Q4 proxy.
