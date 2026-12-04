@@ -64,14 +64,14 @@ def main(a):
         panel=index(read(p)["rows"]);need(len(panel)==400 and not set(panel)&set(panels),"panel cardinality")
         panels.update(panel)
         k=R/f"r31-wave01-k128-b{b['batch']:02d}"/"K128_Q4"
-        if not (k/"complete.json").is_file():continue
+        need((k/"complete.json").is_file(),"native batch incomplete")
         c=read(k/"complete.json");p=k/"runs.jsonl";need(sha(p)==c["journal_sha256"],"journal sha")
         jr=rows(p);rr=index([r for r in jr if not r["repeat"]]);need(len(jr)==402 and set(rr)==set(panel),"journal exact IDs")
         for r in jr:
             need(r["model_sha256"]=="5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619" and r["direction"]==panel[r["id"]]["direction"],"model/dir")
             if r["repeat"]:need(r["raw_tokens"]==rr[r["id"]]["raw_tokens"] and r["text"]==rr[r["id"]]["text"],"repeat determinism")
         k128.update(rr);runs.append({"batch":b["batch"],"journal_sha256":sha(p),"rows":len(rr),"finish":dict(C.Counter(r["finish"] for r in rr.values()))})
-    need(set(panels)=={r["id"] for r in src},"panel coverage")
+    need(set(panels)==set(k128)=={r["id"] for r in src},"full native/panel coverage")
     corpus=R/"run-d01b-r19/corpus/corpus.jsonl";fd=R/"r31-k64-small-v1/flores-zhmy200.json"
     need(sha(corpus)=="9caa788d82dea867889bdac6e62c0f1a3ff1b6d4b3ccd7cad19ba74c5a98a0c4" and sha(fd)=="2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63","protected pins")
     protected={norm(r[key]) for r in rows(corpus)+read(fd)["rows"] for key in ("source","reference") if r.get(key)}
@@ -87,6 +87,7 @@ def main(a):
     def token_candidate(r,target,teacher,check,native=None):
         reasons=[];p=panels[r["id"]];s=p["prompt_ids"];t=target
         if not t.strip() or "\ufffd" in t:reasons.append("empty_or_replacement")
+        if any(U.category(c)=="Cc" and c not in "\r\n\t" for c in t):reasons.append("invalid_control")
         if check.get("direct_state")=="material" or not check.get("eligible_for_provisional_selection",True):reasons.append("known_error_or_invalid")
         if native and native["finish"]!="eos":reasons.append("native_not_eos")
         if not re.search("[\u1000-\u109f]" if r["direction"]=="zh-my" else "[\u3400-\u9fff]",t):reasons.append("wrong_script")

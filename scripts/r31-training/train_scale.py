@@ -92,6 +92,19 @@ def latest_checkpoint(run,plan_sha,schedule_sha):
     r=read(rs[-1]);p=rs[-1].with_suffix(".pt")
     need(r["plan_sha256"]==plan_sha and r["schedule_sha256"]==schedule_sha and r["step"]==int(p.stem.split("-")[1]) and sha(p)==r["sha256"],"checkpoint receipt")
     return p
+def response_terms(model,b,torch):
+    import torch.nn.functional as F
+    L=max(len(r["input_ids"]) for r in b)
+    t=torch.full((len(b),L),EOS,dtype=torch.long,device="cuda")
+    for i,r in enumerate(b):t[i,:len(r["input_ids"])]=torch.tensor(r["input_ids"],device="cuda")
+    z=model(t);result=[]
+    for i,r in enumerate(b):
+        s=r["response_start"];l=len(r["input_ids"])
+        ce=F.cross_entropy(z[i,s-1:l-1,:].reshape(-1,V),t[i,s:l],reduction="sum")
+        need(torch.isfinite(ce).item(),"nonfinite CE")
+        result.append((r["direction"],ce,l-s))
+    return result
+
 def main(a):
     R=P.Path(a.root)
     plan_sha=a.plan_sha;plan,ad,man,train,dev=load_gate(P.Path(a.plan),plan_sha,P.Path(a.admission),a.admission_sha,R)
@@ -133,17 +146,7 @@ def main(a):
         frozen=[(p,p._version) for p in model.parameters() if not p.requires_grad]
         opt=torch.optim.AdamW(list(params.values()),lr=cfg["lr"])
         data=P.Path(plan["dataset_dir"]);train_sha=man["files"]["train.jsonl"]["sha256"];dev_sha=man["files"]["dev.jsonl"]["sha256"]
-        def terms(b):
-            L=max(len(r["input_ids"]) for r in b)
-            t=torch.full((len(b),L),EOS,dtype=torch.long,device="cuda")
-            for i,r in enumerate(b):t[i,:len(r["input_ids"])]=torch.tensor(r["input_ids"],device="cuda")
-            z=model(t);result=[]
-            for i,r in enumerate(b):
-                s=r["response_start"];l=len(r["input_ids"])
-                ce=F.cross_entropy(z[i,s-1:l-1,:].reshape(-1,V),t[i,s:l],reduction="sum")
-                need(torch.isfinite(ce).item(),"nonfinite CE")
-                result.append((r["direction"],ce,l-s))
-            return result
+        def terms(b):return response_terms(model,b,torch)
         def eval_dev():
             model.eval();sums={d:[0.,0] for d in DIRECTIONS}
             with torch.no_grad():
@@ -174,7 +177,7 @@ def main(a):
                 for mb in microbatches(b):
                     loss=0.
                     for d,ce,k in terms(mb):loss=loss+0.5*ce/counts[d];sums[d]+=float(ce.detach())
-                    loss.backward()
+                    loss.backward();del loss,ce
                 gs=[p.grad for p in params.values()]
                 need(all(g is not None and torch.isfinite(g).all().item() for g in gs),"gradient finite")
                 grad=float(torch.nn.utils.clip_grad_norm_(list(params.values()),1.0));need(math.isfinite(grad) and grad>0,"gradient norm")
