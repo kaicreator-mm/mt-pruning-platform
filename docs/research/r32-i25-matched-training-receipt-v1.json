@@ -1,0 +1,515 @@
+{
+  "status": "ACTUAL_I25_MATCHED_TRAINING_TERMINAL_NOT_QUALITY",
+  "training_job": "job_01M945XZXT00VNKN2JV0RH7YMH",
+  "readback_job": "job_01M946K0SM00Z45P205QEQ5S1B",
+  "train_sha256": "1eebdae078842c9280834aa05e8f4a55f0b2d7d6f48fdc1ef898c832aef496f4",
+  "arms": {
+    "ce": {
+      "changed_adapter_tensors": 672,
+      "checkpoint_sha256": "b995dc6b05b0513c3a375df695e519af0adad7b7a46befe991c9784a88deabee",
+      "grad_norm": 0.9947178959846497,
+      "limits": "Eight actual steps and checkpoint reload; NOT export or quality. Frozen routed weights use NF4 rather than MP; F16 target bytes exact.",
+      "peak": {
+        "allocated_mib": 10413.05126953125,
+        "peak_allocated_mib": 10955.81494140625,
+        "peak_reserved_mib": 13748,
+        "reserved_mib": 13748
+      },
+      "plan_sha256": "86b04da8c90a2277ad2bc6c5011961400020448cb780ec7d72e454d47ac82d86",
+      "status": "ACTUAL_I25_MATCHED_FIRST_PILOT_ARM",
+      "terms": [
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "nll": 0.7347983121871948,
+              "tokens": 25
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.32159626483917236,
+              "tokens": 262
+            }
+          },
+          "first": {},
+          "grad_norm": 0.7904328107833862,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13272,
+            "reserved_mib": 13272
+          },
+          "step": 1
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "nll": 1.4004641771316528,
+              "tokens": 10
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.21569743752479553,
+              "tokens": 200
+            }
+          },
+          "first": {},
+          "grad_norm": 1.9046430587768555,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13274,
+            "reserved_mib": 13274
+          },
+          "step": 2
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "nll": 0.6331362128257751,
+              "tokens": 28
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "nll": 0.177444189786911,
+              "tokens": 117
+            }
+          },
+          "first": {},
+          "grad_norm": 0.7398571372032166,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13274,
+            "reserved_mib": 13274
+          },
+          "step": 3
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "nll": 0.9220168590545654,
+              "tokens": 39
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.3080767095088959,
+              "tokens": 262
+            }
+          },
+          "first": {},
+          "grad_norm": 0.9624504446983337,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 4
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "nll": 0.5843974351882935,
+              "tokens": 25
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.21431107819080353,
+              "tokens": 200
+            }
+          },
+          "first": {},
+          "grad_norm": 0.7045539021492004,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 5
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "nll": 1.0980995893478394,
+              "tokens": 10
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "nll": 0.16582828760147095,
+              "tokens": 117
+            }
+          },
+          "first": {},
+          "grad_norm": 1.538332223892212,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 6
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "nll": 0.5295485854148865,
+              "tokens": 28
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.2840227782726288,
+              "tokens": 262
+            }
+          },
+          "first": {},
+          "grad_norm": 0.71193927526474,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 7
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "nll": 0.8170694708824158,
+              "tokens": 39
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.20217910408973694,
+              "tokens": 200
+            }
+          },
+          "first": {},
+          "grad_norm": 0.9947178959846497,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 8
+        }
+      ],
+      "result_sha256": "ce3dc70253c194f53c4c4895a9d0a8b03774fc9b38053306f711b8964bebfb04"
+    },
+    "first": {
+      "changed_adapter_tensors": 672,
+      "checkpoint_sha256": "42fd45a7d19c591601949749b643320f2a66f07ff0594c5756dc4bf891f1280b",
+      "grad_norm": 7.03091287612915,
+      "limits": "Eight actual steps and checkpoint reload; NOT export or quality. Frozen routed weights use NF4 rather than MP; F16 target bytes exact.",
+      "peak": {
+        "allocated_mib": 10413.05126953125,
+        "peak_allocated_mib": 10955.81494140625,
+        "peak_reserved_mib": 13748,
+        "reserved_mib": 13748
+      },
+      "plan_sha256": "12c62e423728c107089a04a67471457c34f0b268560d9e93109493a366e53268",
+      "status": "ACTUAL_I25_MATCHED_FIRST_PILOT_ARM",
+      "terms": [
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "nll": 0.7347983121871948,
+              "tokens": 25
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.32159626483917236,
+              "tokens": 262
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "loss": 5.480230331420898,
+              "margin": -2.015625,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "loss": 3.953320264816284,
+              "margin": -3.46875,
+              "mode": "TEACHER_SOFT_FIRST"
+            }
+          },
+          "grad_norm": 3.4031600952148438,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13272,
+            "reserved_mib": 13272
+          },
+          "step": 1
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "nll": 1.4096516370773315,
+              "tokens": 10
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.21639525890350342,
+              "tokens": 200
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "loss": 3.658540964126587,
+              "margin": -0.0234375,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "loss": 0.6623505353927612,
+              "margin": 0.125,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            }
+          },
+          "grad_norm": 2.9447524547576904,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13274,
+            "reserved_mib": 13274
+          },
+          "step": 2
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "nll": 0.6325766444206238,
+              "tokens": 28
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "nll": 0.17655587196350098,
+              "tokens": 117
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "loss": 3.3491997718811035,
+              "margin": 0.4921875,
+              "mode": "TEACHER_SOFT_FIRST"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "loss": 1.6322335004806519,
+              "margin": -0.46875,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            }
+          },
+          "grad_norm": 2.410356044769287,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10864.53857421875,
+            "peak_reserved_mib": 13274,
+            "reserved_mib": 13274
+          },
+          "step": 3
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "nll": 0.9222611784934998,
+              "tokens": 39
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.3161613643169403,
+              "tokens": 262
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "loss": 4.57412576675415,
+              "margin": -4.5,
+              "mode": "TEACHER_SOFT_FIRST"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "loss": 2.5954179763793945,
+              "margin": -1.765625,
+              "mode": "TEACHER_SOFT_FIRST"
+            }
+          },
+          "grad_norm": 6.991464614868164,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 4
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "nll": 0.6802566647529602,
+              "tokens": 25
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.21474000811576843,
+              "tokens": 200
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000657",
+              "loss": 4.635687828063965,
+              "margin": -1.21875,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "loss": 0.43463069200515747,
+              "margin": 0.6875,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            }
+          },
+          "grad_norm": 2.182600498199463,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 5
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "nll": 1.1897982358932495,
+              "tokens": 10
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "nll": 0.1724696308374405,
+              "tokens": 117
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000553",
+              "loss": 2.6894216537475586,
+              "margin": 0.6796875,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001355",
+              "loss": 1.226556658744812,
+              "margin": 0.140625,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            }
+          },
+          "grad_norm": 2.828629732131958,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 6
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "nll": 0.5762456059455872,
+              "tokens": 28
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "nll": 0.30803927779197693,
+              "tokens": 262
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-000556",
+              "loss": 2.3554317951202393,
+              "margin": 2.0078125,
+              "mode": "TEACHER_SOFT_FIRST"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-000359",
+              "loss": 1.8021066188812256,
+              "margin": -0.34375,
+              "mode": "TEACHER_SOFT_FIRST"
+            }
+          },
+          "grad_norm": 3.111903667449951,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 7
+        },
+        {
+          "ce": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "nll": 0.8811963796615601,
+              "tokens": 39
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "nll": 0.21016566455364227,
+              "tokens": 200
+            }
+          },
+          "first": {
+            "my-zh": {
+              "id": "gemini-scale01-my-zh-001191",
+              "loss": 2.1425700187683105,
+              "margin": -1.703125,
+              "mode": "TEACHER_SOFT_FIRST"
+            },
+            "zh-my": {
+              "id": "gemini-scale01-zh-my-001875",
+              "loss": 0.1416396200656891,
+              "margin": 2,
+              "mode": "SOURCE_HARD_FIRST_NO_TEACHER_ERROR_CLAIM"
+            }
+          },
+          "grad_norm": 7.03091287612915,
+          "peak": {
+            "allocated_mib": 10413.05126953125,
+            "peak_allocated_mib": 10955.81494140625,
+            "peak_reserved_mib": 13748,
+            "reserved_mib": 13748
+          },
+          "step": 8
+        }
+      ],
+      "result_sha256": "2938fc99b937581e523aedde63039734e7ad727557c7ee016b708f985c0702da"
+    }
+  },
+  "limits": "Training terminal receipts, checkpoints hash verified. Online loss and margin values are pre-update per-step, not final checkpoint/deployed quality. Both arms had same preflight and 5/7 matching negative pair margins. No quality conclusion."
+}
