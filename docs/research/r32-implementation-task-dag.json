@@ -416,7 +416,7 @@
     {
       "id": "I24",
       "priority": "P0",
-      "state": "ORIGINAL_TOKEN_ALIGNMENT_VERIFIED_SEMANTIC_REVIEW_PENDING",
+      "state": "SCOPED_SPAN_PLAN_AND_SCORER_READY_NOT_EXECUTED",
       "depends_on": [
         "I23"
       ],
@@ -1640,7 +1640,7 @@
       "retained_q4_and_teacher_fusion_verified": true
     },
     "I24": {
-      "status": "ORIGINAL_TOKEN_ALIGNMENT_VERIFIED_SEMANTIC_REVIEW_PENDING",
+      "status": "SCOPED_SPAN_PLAN_AND_SCORER_READY_NOT_EXECUTED",
       "source_i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
       "manifest_commit": "2742e35fa3ecaee315531e38dcfbe740dda78689",
       "manifest_blob": "ee064b853e63517f31dd93b46873096e2c2c8cb4",
@@ -1672,12 +1672,35 @@
       },
       "exact_boundary_job": "job_01M942221D00MRJ122B0HCHQ3E",
       "bounded_boundary_job": "job_01M9423MS900ZQNFZEM4MEGMHX",
-      "semantic_review_verified": false,
+      "semantic_review_verified": true,
       "resource_probe": "job_01M941YYAZ00TD68VMKRJCVQPR",
       "latest_gpu_mib": 0,
       "latest_load1": 0.23,
       "latest_disk_free_bytes": 154911830016,
-      "next_action": "Verify six local source-grounded spans and the adequate scope of generated prefixes; use the exact original decision-prefix token IDs, two paths per source and model, 24 captures if all six pass. No EOS in mid-sentence span; no deployment unless permitted, no new training or quality claim."
+      "next_action": "Actual authorized capture using six frozen rows, two spans per model, 24 files. Compare exact same-prefix scores and original greedy wrong token argmax witness. No artificial EOS, no training yet.",
+      "semantic_review_scope": "BUILDER_LOCAL_FACT_DIAGNOSTIC_ONLY_NOT_INDEPENDENT_OR_TRAINING",
+      "span_plan_commit": "ceaccde22b5510bcb88b4d7ac3e541cdca7a2910",
+      "span_plan_blob": "3216155d71d232df073bfe4bfd142d9e262f7307",
+      "span_plan_counts": {
+        "sources": 6,
+        "zh_my": 3,
+        "my_zh": 3,
+        "paths_per_model": 12,
+        "raw_files": 24
+      },
+      "scorer_commit": "3b3f45d3cc725bdff0c9c4b7f0ff446e70cafedb",
+      "scorer_blob": "45c809ff369ad13e38ab68c1d1471902ad3aca0c",
+      "scorer_sha256": "dba5bf80c788ccb8c3fdb6f2a922da5e0e234b681cd9fb542d8d2b85cc5165b0",
+      "local_synthetic": {
+        "files": 24,
+        "model_pairs": 12,
+        "analytic_pass": true,
+        "unequal_lengths_pass": true,
+        "greedy_witness_pass": true,
+        "prefix_mismatch_rejected": true,
+        "missing_capture_rejected": true
+      },
+      "latest_resource_probe": "job_01M942D1CC001YK7C9266J9A7X"
     }
   }
 }
