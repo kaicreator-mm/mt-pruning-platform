@@ -74,3 +74,10 @@
 - 同一语料的累计语料级metric从逐句文本重新计算，不能平均各批语料分数；选层批和确认批标记独立cohort，配对分层bootstrap和语义检查分别记录。
 - 外部消费绑定可信plan/result、原始response哈希、请求ID、精确源及其SHA、完整EOS、实际token和解码文本。旧schema缺source hash仅允许从独立pinned源记录核对ID/source/prompt/direction后派生；不降低原请求绑定。错误来源、token、ID的负对照必须拒绝。保留原始/锚点/修订及编辑lineage；绑定不是认证，也非语义精度验证。
 - 共用GPU优先一次实际生成多种后续CPU消费；一个任务使用GPU时，另一任务冻结计划、编译、做离线分析，待前任务释放租约再执行。控制器使用有界依赖等待与共享lease，不抢占、不把pending当完成；依赖终态缺失时停止，不用不完整数据发布结论。
+
+## 7. 最小隔离重建与循环数值诊断（EXP-082–086）
+
+- CMake可能使用Unity Build；单文件缺编译数据库条目不是源码失败。读取实际unity include和编译flags、只读获取真实target链接清单。复制受影响unity，独立替换include/object、重链新的动态库；44未改目标文件及4后端库、原lib SHA前后一致（EXP-083）。禁止直接执行现役build target覆盖运行库，不把局部重链称完整发布构建。
+- 实际加载库需用运行时符号地址/路径（dladdr）核对，不能只信LD_LIBRARY_PATH或文件名。固定process mode及no-hook greedy协议，原库对历史token、实验库off对原库见证，再scale与loop；任何打开路径非有限值立即停止面板。记录真实graph nodes、compute buffer和采样显存，区分分配量与进程总显存。
+- 数值故障优先最小真实输入和最短prefix，沿实际L18输入、norm、router、权重、MoE/shared、residual和后续层记录nonfinite数量/RMS/maxabs；重复同名tensor按执行序号区分，CPU/partial GPU对照。observer会改变调度，hook正常不等于no-hook已修复。修复诊断工具字段/API错误仅重做受影响诊断，不重跑有效历史推理。
+- 候选复现失败则止损，后验选型不代替新源确认；外部规则用原始实际输出增量回放，覆盖数据和reference一致性不当真实模型收益。常见范围测试暴露语义缺陷后保守回退并保留此前正确编辑，避免为小概率表达做大规模语法扩建。
