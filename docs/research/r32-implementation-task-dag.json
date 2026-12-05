@@ -440,6 +440,21 @@
       "deliverable": "Small source-distinct train and held-out facts matched to four witnessed mechanisms; actual student prefixes and teacher qualification; one matched first-decision objective vs CE with same data/init/steps, preservation guard and actual free-generation evaluation; reuse prior training/export implementation when appropriate",
       "accept": "New training rows source-bound and hash-deduplicated against native200/dev and reserved protection/evaluation; teacher soft labels only when source-correct first argmax qualified, separate source hard target when teacher wrong; do not label mismatched witness as reproduced failure; report actual local decision and free-generation transfer by direction; fixed incumbent and bilateral quality gates; no training until eligible objective/data/bridge ready",
       "stop": "No duplicate canonical contrast or unchanged retention run, no full-sentence positive from known wrong prefix or suffix; hold if too few distinct qualified facts or no matched objective difference; no mask search or K48 before I07"
+    },
+    {
+      "id": "I26",
+      "priority": "P0",
+      "state": "ACTUAL_HISTORICAL_REPLAY_COMPLETE_CONTEXT_CAPTURE_DISPATCHED",
+      "depends_on": [
+        "I25",
+        "I21"
+      ],
+      "condition": "Recurrent actual generation failure :298 in I09/I10/I20/I25; I25 :866 has same initial divergence as CE but different later behavior; I21 :298 observer witness failed",
+      "resource": "CPU_EXISTING_EVIDENCE_THEN_SHARED_GPU_SERIAL",
+      "title": "真实重复生成的入口与自强化决策定位",
+      "deliverable": "Actual token replay of five sources across six historical configurations; six exact original-prefix contexts (two sources, first CE-vs-first divergence and one/two loop copies) on Fusion/CE/first; 18 full-logit captures with raw greedy witness qualification",
+      "accept": "Verify exact request/response/log/model/tokenizer lineage; same-context next-token comparisons; separately report actual greedy agreement, rank, log probability and margin. Treat mismatched capture witness as hold, no causal or training claim from native200",
+      "stop": "No new training, coefficient scan, global decode change or mask search. If context comparison does not establish a reproducible mechanism, close scoped diagnostic without further GPU work; no promotion/K48."
     }
   ],
   "latest_wave": {
@@ -1968,6 +1983,45 @@
       "transfer_established": false,
       "retention_pass": false,
       "incumbent": "Fusion"
+    },
+    "I26": {
+      "status": "ACTUAL_HISTORICAL_REPLAY_COMPLETE_CONTEXT_CAPTURE_DISPATCHED",
+      "historical_commit": "20aebb1c471ff63af4a3a9ad5d99eae3c25f66e5",
+      "historical_job": "job_01M947W2FK00HT8FF9SVM1VEJ4",
+      "historical_sources": 5,
+      "historical_arms": 6,
+      "verified_raw_files": 90,
+      "recurrent_298": {
+        "common_generated_prefix": 115,
+        "first_divergent_token_i09_i10_i25": 225,
+        "first_divergent_token_i20": 75426,
+        "repeat_periods": [
+          15,
+          12,
+          18,
+          15
+        ],
+        "repeat_starts": [
+          249,
+          248,
+          240,
+          244
+        ]
+      },
+      "case_866": {
+        "common_initial_divergence_vs_fusion": 60,
+        "ce_and_first_initial_token": 41484,
+        "first_repeat_period": 8,
+        "first_repeat_copies": 72
+      },
+      "i21_prior_witness_excluded": true,
+      "code_commit": "9d4e6c7ae09c9fa8ad0c65d0799c9e52f793a877",
+      "controller_commit": "ec524d3298f3f9271e508676cd00100689209321",
+      "gateway_job": "job_01M947ZDSC00ZYAMR8MPQWS2XY",
+      "expected_new_captures": 18,
+      "actual_new_captures_verified": 0,
+      "training_admitted": false,
+      "next_action": "Read current job actual terminal and score per-context witness; no duplicate dispatch. Keep I25 CE/first exports while dependent diagnostic active."
     }
   }
 }
