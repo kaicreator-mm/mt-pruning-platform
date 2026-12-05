@@ -14,7 +14,7 @@ check b4f307f1307a859a220ae15ffd727a8595cf74ff7a20d07a57bab6ddc2ac0667 "$B"
 check a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 "$F"
 "$PY" -I -B - "$R" "$O" <<'PY'
 import pathlib as P,json,hashlib,sys
-R,O=map(P.Path,sys.argv[1]);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+R,O=map(P.Path,sys.argv[1:]);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for n,h in json.loads((O/"plan.json").read_text())["runtime_hashes"].items():assert sha(R/"r28-flex/build/bin"/n)==h
 PY
 export LD_LIBRARY_PATH="$R/r20-r1/conda/lib" CUDA_VISIBLE_DEVICES=0
