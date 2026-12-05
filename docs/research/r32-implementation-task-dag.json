@@ -412,6 +412,20 @@
       "deliverable": "16 historical TRAIN sources, V2 fact-aligned 5 recovery per direction, protection zh-my2/my-zh3, diagnostic zh-my1; 64 actual captures, complete decision paths and source-level protection",
       "accept": "V2 pinned source and reference lineage, tokenizer roundtrip, unique decision prefix, actual paired common-prefix logits equality; exact role counts, all64 captures, separate first/suffix/EOS/sequence/mean; no semantic claim from canonical probability alone；按实际历史逐事实教师资格分层，7个教师支持仅为待真实完整路径核验候选、3个需源目标、5个保护、1个诊断，不把句级教师正确性等同全路径资格。",
       "stop": "仅历史TRAIN开发基线，不作独立测试、native训练或候选晋级；部署/资源阻塞时保留未执行状态"
+    },
+    {
+      "id": "I24",
+      "priority": "P0",
+      "state": "HISTORICAL_SPANS_COMMITTED_TOKEN_ALIGNMENT_PENDING",
+      "depends_on": [
+        "I23"
+      ],
+      "condition": "I23 actual local probability and free-generation mismatch; distinguish first decision, span continuation, context before decision and prior erroneous prefixes rather than repeat canonical-only training",
+      "resource": "ASSISTANT_CPU_THEN_SHARED_LEASE_IF_AUTHORIZED",
+      "title": "学生真实生成前缀与事实跨度恢复诊断",
+      "deliverable": "10 historical recovery text span proposals, verified original token IDs / boundary, matched student-prefix teacher/Fusion factual span scores, canonical comparator reuse, separate five protection and one diagnostic cases; bounded next training hypothesis only after actual results",
+      "accept": "retain 10 original source identities; distinguish 6 canonical contrast rank1 (including 2 positive full-path cases), 4 non-rank1; six provisional fact-span candidates and four prior-error/uncertain holds; verify archived generated token IDs or exact pinned replay; source-grounded correct span, identical verified prefix, no use of corrupted suffix as positive, report first/span likelihood, length and free-generation outcomes separately; protection rows not training or independent gold",
+      "stop": "if exact prefix identity or correct target not established hold that row; no new GPU without permitted deployment and shared lease; no training until source and matched objective qualified; no native/dev training, new masks, parameter sweeps or K48"
     }
   ],
   "latest_wave": {
@@ -1310,7 +1324,7 @@
             "kind": "cpu",
             "acquire_utc": "2026-12-05T20:32:43Z",
             "max_minutes": 15,
-            "admitted_load1": 0.0,
+            "admitted_load1": 0,
             "gpu_used_mib_at_admit": 0,
             "release_utc": "2026-12-05T20:33:05Z",
             "rc": 0,
@@ -1624,6 +1638,22 @@
       "post_free_bytes": 149577039872,
       "post_use_percent": 90,
       "retained_q4_and_teacher_fusion_verified": true
+    },
+    "I24": {
+      "status": "HISTORICAL_SPANS_COMMITTED_TOKEN_ALIGNMENT_PENDING",
+      "source_i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
+      "manifest_commit": "2742e35fa3ecaee315531e38dcfbe740dda78689",
+      "manifest_blob": "ee064b853e63517f31dd93b46873096e2c2c8cb4",
+      "counts": {
+        "recovery": 10,
+        "canonical_contrast_rank1": 6,
+        "canonical_sequence_positive_but_contrast_rank1": 2,
+        "provisional_local_fact": 6,
+        "prior_error_hold": 4
+      },
+      "token_alignment_verified": false,
+      "new_gpu_captures": 0,
+      "training_admitted": false
     }
   }
 }
