@@ -280,7 +280,7 @@
     {
       "id": "I14",
       "priority": "P0",
-      "state": "FROZEN_NEW_SOURCE_REPLICATION_RUNNING",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I13"
       ],
@@ -293,7 +293,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-130–131",
+    "experience": "EXP-130–132",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -340,7 +340,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I13 actual scoped 2x2 interaction pass, two positive target joint effects and controls within bound, all argmax unchanged. I14 source-only frozen four new TRAIN source replication started, no terminal. I12 below gate preserved. Fusion incumbent/I07 blocked/K48 paused. 131 ongoing+18 historical=149; common blob eedde3d783989b379110611e05093f65bb32c366.",
+    "notes": "I13 scoped interaction pass retained, I14 frozen new-source actual negative terminal. Co-selected time target joint effect negative despite positive interaction; fraction lacks co-selection; controls pass. Stop fixed pair, no further scan or quality promotion. Fusion incumbent/I07 blocked/K48 paused. 132 ongoing+18 historical=150; common blob22e899ea54679335c69d9f5a7cdf9e7f471b2858.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -777,9 +777,9 @@
       "quality_gate_passed": false
     },
     "I14": {
-      "status": "FROZEN_NEW_SOURCE_REPLICATION_RUNNING",
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "started": true,
-      "terminal": false,
+      "terminal": true,
       "source_count": 4,
       "source_ids": [
         "gemini-scale01-zh-my-000575",
@@ -792,7 +792,37 @@
       "plan_sha256": "249ccb7ff79ea3243fb60dcb993f1eec33e00e87d698e58f4c789f81d8a59104",
       "job": "job_01M93JHF4000WAR34PTMWN15HM",
       "unit": "mt-r32-i14-cross-layer-new-source-controller-v1",
-      "expected_forwards": 24
+      "expected_forwards": 24,
+      "exit": 0,
+      "result_sha256": "c4b92a9e94f3b4eea1126898f78b5bd5f7cb8bb473aec665d296d85ad6acd70c",
+      "readback_job": "job_01M93JNQY800Q5YHF9KQGFWAGB",
+      "actual_forwards": 24,
+      "raw_files": 40,
+      "witness_gate": true,
+      "replication_gate": false,
+      "observer_kl_max": 0.0005367512773547922,
+      "target_mechanism_matches": [
+        true,
+        false
+      ],
+      "joint_deltas": [
+        -0.13774871827,
+        -0.01072692871,
+        0.177131652832,
+        -0.02074813843
+      ],
+      "interactions": [
+        0.08332252502,
+        -0.0050830841,
+        -0.048446655274,
+        -0.02135467529
+      ],
+      "target_over_best_single": [
+        -0.07200813294,
+        -0.01851654052
+      ],
+      "free_generation": false,
+      "model_mutation": false
     }
   }
 }
