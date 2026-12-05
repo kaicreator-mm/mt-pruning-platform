@@ -1201,7 +1201,7 @@
       "fusion_old_sequence_positive": 2,
       "deployment_verified": false,
       "actual_execution": false,
-      "blocker": "Previous deployment safety refusal retained; current load12.03>5.0; controller committed, awaiting authorized deployment",
+      "blocker": "Previous deployment safety refusal retained; latest resource probe load0.76, GPU idle; controller and V2 synthetic analyzer test ready, awaiting authorized deployment and fresh lease admission",
       "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
       "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
@@ -1231,7 +1231,7 @@
         "my-zh/protection": 3
       },
       "v2_score_function_byte_identity": true,
-      "v2_integration_executed": false,
+      "v2_integration_executed": true,
       "summary_commit": "3626bf697831cdc7c634fccc15a081d5901c8557",
       "teacher_fact_audit_commit": "87d50cbdfa4de61f6ae38ae344f2e164415a0087",
       "historical_fact_eligibility": {
@@ -1240,17 +1240,37 @@
         "incumbent_protection": 5,
         "diagnostic_only": 1
       },
-      "latest_resource_probe": "job_01M93STMR500NEGBW9D8FC67EV",
+      "latest_resource_probe": "job_01M93W1GX800ZY2A5KW2D919QM",
       "latest_gpu_mib": 0,
       "latest_gpu_util": 0,
-      "latest_load1": 12.03,
+      "latest_load1": 0.76,
       "controller_commit": "b1fdd743af08ef10ac5ac614645db994ae5e91e6",
       "controller_blob": "504194fc6eb735478a2e4865a2aa28cc0f7bab27",
       "controller_sha256": "f43e29c659a5fbf8a4a996288d6269b7ea626ac08ab44ee0d119c4881e4cbdbf",
       "controller_syntax_pass": true,
       "controller_runtime_verified": false,
       "logical_cpu_count": 16,
-      "resource_observation": "11 running clang processes plus make; 59GiB available; CPU/IO PSI zero at sample"
+      "resource_observation": "11 running clang processes plus make; 59GiB available; CPU/IO PSI zero at sample",
+      "v2_integration_scope": "SYNTHETIC_ANALYZE_ONLY",
+      "v2_integration_test_commit": "9ef9ada3252455c3460cea030becb7f7015b5794",
+      "v2_integration_checks": 7,
+      "v2_exact_source_sha256": "4488e469e3144c835cb8ae2e3ae7d1510ff8a368363da43ca5ee0f0936d5056d"
+    },
+    "artifact_cleanup": {
+      "status": "COMPLETE_VERIFIED",
+      "experiment": "EXP-153",
+      "job": "job_01M93V90QW00FZG4V6PNZFB6YP",
+      "readback_job": "job_01M93W1GX800ZY2A5KW2D919QM",
+      "exit": 0,
+      "deleted_paths": [
+        "r27-k64-build.j9CHVvQH/k64-f16.gguf",
+        "r31-k64-small-v1/primary-k48/k48-f16.gguf",
+        "r31-k64-small-v1/delivery/k48-f16.gguf"
+      ],
+      "allocated_bytes": 81038024704,
+      "post_free_bytes": 149577039872,
+      "post_use_percent": 90,
+      "retained_q4_and_teacher_fusion_verified": true
     }
   }
 }
