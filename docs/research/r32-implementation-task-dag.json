@@ -194,7 +194,7 @@
     {
       "id": "I08",
       "priority": "P0",
-      "state": "RUNNING_BOUNDED_PATH_DIAGNOSTIC",
+      "state": "COMPLETE_SCOPED_LOCAL_EFFECT_DIAGNOSIS",
       "depends_on": [
         "I06"
       ],
@@ -207,7 +207,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-105–107",
+    "experience": "EXP-105–109",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -254,7 +254,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I05 and I06 terminal; no current candidate meets gates; Fusion remains incumbent, I07 blocked. I08 diagnostic successor only, no new training. EXP-105–107 synchronized; 125 cumulative.",
+    "notes": "I06 actual negative terminal and I08 scoped mechanism terminal. Contrast locally improves 3/4 training pairs over CE but no task gain; update geometry highly aligned, no causal claim. Keep Fusion, I07 blocked, no blind scale-up. Next bounded hypothesis must separate common vs differential update or protect incumbent behavior; no new training automatically. 127 cumulative experience.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -299,12 +299,36 @@
       "new_length_finish_both": "direct-dev:zh-my:298"
     },
     "I08": {
-      "status": "RUNNING_BOUNDED_PATH_DIAGNOSTIC",
+      "status": "COMPLETE_SCOPED_LOCAL_EFFECT_DIAGNOSIS",
       "job": "job_01M935V0ZK0048FHGEHKWP9J2J",
       "plan_sha256": "a2ba8dd484dee2db676687b46dffc44b8dac5bc36bf69602b8f885fd42f990b0",
       "new_captures": 16,
-      "observed": 1,
-      "terminal": false
+      "observed": 16,
+      "terminal": true,
+      "exit": 0,
+      "result_sha256": "8595cf6b73df1bc6f9b2d205e8c66289639aafb2e49f8677050bb3bb1681a47b",
+      "delta_geometry_result_sha256": "689bbabd5bf605e6038c71026fa5b4a7d21e015bf6402e1c847cd41076d62d0c",
+      "delta_geometry_job": "job_01M9368B4G00EP6EVFEND84XT1",
+      "mean_margin_fusion": [
+        0.012657418,
+        0.020176092,
+        -0.930134356,
+        -0.609142412
+      ],
+      "mean_margin_ce": [
+        0.017134206,
+        0.019868535,
+        -0.27520877,
+        -0.160958613
+      ],
+      "mean_margin_contrast": [
+        0.011267949,
+        0.024384905,
+        -0.172769085,
+        -0.078473672
+      ],
+      "delta_cosine": 0.970510772,
+      "difference_to_ce": 0.243252397
     }
   }
 }
