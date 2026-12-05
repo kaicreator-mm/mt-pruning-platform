@@ -364,7 +364,7 @@
     {
       "id": "I20",
       "priority": "P0",
-      "state": "ACTUAL_EVALUATION_RUNNING",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I19"
       ],
@@ -373,10 +373,23 @@
       "deliverable": "dev16/native200固定候选真实输出与历史精确Fusion配对、双向质量/语义/资源",
       "accept": "native双方向原有I07门槛，严重语义退化检查；正式独立#13资格仍另行",
       "stop": "先取得实际terminal与精确配对，不扫候选、不修改门槛、不晋级K48"
+    },
+    {
+      "id": "I21",
+      "priority": "P0",
+      "state": "ACTUAL_TRAJECTORY_DIAGNOSTIC_RUNNING",
+      "depends_on": [
+        "I20"
+      ],
+      "resource": "GPU_SHARED_LEASE_THEN_CPU",
+      "title": "物理专家重选实际生成首分歧轨迹桥接",
+      "deliverable": "六条真实生成见证，三模型同因果前缀 off/on、实际greedy token见证、48层状态与logit差异",
+      "accept": "两K64原server下一token argmax复现，三模型off/on argmax一致且KL<=.01；只解释通过的见证",
+      "stop": "见证失败保留差异，不盲重试；不使用native训练/选mask，不将跨状态距离当因果或质量"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-136–138",
+    "experience": "EXP-139–140",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -423,7 +436,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I17 nonuniform below gate; I18 three-layer uniform functional pass; I19 actual physical K64 verified; I20 fixed candidate evaluation running, no terminal quality yet. Fusion incumbent/I07 blocked/K48 paused. 138 ongoing+18 historical=156; common blob8ce0e046bf8942e0c37175ab6dfe7ba208e401d2.",
+    "notes": "I20 exact paired actual negative, 220 requests/1320 raw, severe source-confirmed regressions; I21 six shared-prefix diagnostics running. Fusion incumbent/I07 blocked/K48 paused. 140 ongoing+18 historical=158; common blob2e89383eef960928e8a24f73091e6a23fdb0a181.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1056,12 +1069,47 @@
       "untouched_tensors": 751
     },
     "I20": {
-      "status": "ACTUAL_EVALUATION_RUNNING",
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "job": "job_01M93MV1R700G22AZN58DW4EHG",
       "unit": "mt-r32-i20-three-layer-eval-controller-v1",
       "expected_requests": 220,
-      "terminal": false,
-      "quality_gate_passed": false
+      "terminal": true,
+      "quality_gate_passed": false,
+      "exit": 0,
+      "actual_requests": 220,
+      "native_result_sha256": "eeb3628c69dd2261bdcf1b5d5c551e9d78a1dc81a98c3e9df34ca4679d9ea176",
+      "dev_result_sha256": "9262aa81f79c7323774081f8a7790382e452c49b1dc0e2a732d969a1def1abe4",
+      "paired_result_sha256": "b295b456a325ec3cec7674e1627fbc3f6d6f7ae297c92e32476bc0eae10cdb",
+      "paired_job": "job_01M93N7X550024DDMXD6Y3J6PX",
+      "raw_hashes": 1320,
+      "native_scores": [
+        36.72057551904085,
+        19.102749683034315
+      ],
+      "dev_scores": [
+        41.30337051576356,
+        39.8916577768845
+      ],
+      "native_sentence_ci": [
+        [
+          -1.1489063037352003,
+          0.21988179315475292
+        ],
+        [
+          -1.2389104495985979,
+          0.4851160963049572
+        ]
+      ],
+      "new_length_finishes": 2,
+      "confirmed_new_year_error": true
+    },
+    "I21": {
+      "status": "ACTUAL_TRAJECTORY_DIAGNOSTIC_RUNNING",
+      "job": "job_01M93NDDAP00HVT2824W2CK16E",
+      "unit": "mt-r32-i21-trajectory-bridge-controller-v1",
+      "plan_sha256": "ce52eb3a1877229f75218c5fc67c693a79cfab357944712d9224b34c8b166440",
+      "expected_captures": 36,
+      "terminal": false
     }
   }
 }
