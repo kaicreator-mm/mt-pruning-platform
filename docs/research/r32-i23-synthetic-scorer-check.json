@@ -1,0 +1,29 @@
+{
+  "status": "SYNTHETIC_SCORER_CHECKS_AND_STATIC_MANIFEST_PASS",
+  "manifest_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
+  "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
+  "scorer_commit": "78c10640b2875872ee87d9ee649a5f8afa9c7771",
+  "test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
+  "manifest_checks": {
+    "unique_ids": 16,
+    "unique_declared_source_hashes": 16,
+    "exact_literal_edits": 16,
+    "counts": {
+      "zh-my/recovery": 6,
+      "zh-my/protection": 2,
+      "my-zh/recovery": 6,
+      "my-zh/protection": 2
+    }
+  },
+  "synthetic_tests": {
+    "local_copied_score_function": true,
+    "count": 15,
+    "valid_scoring_cases": 9,
+    "malformed_capture_rejections": 4,
+    "prefix_digest_checks": 2,
+    "oracle_max_tolerance": 1e-12,
+    "local_extract_sha256": "f153ed872bc4efade6c1ebc6c012ec8d2e0f286a05bc943cc131e6797eec8184"
+  },
+  "fix": "Require exact same captured logits bytes across all common prefill chunk endpoints in each model's paired path, before accepting path margin. Previously individually valid captures with identical prompt IDs but differing logits were accepted. Direction/role balance asserted in prepare.",
+  "limits": "Local tests executed on copied scoring function, not end-to-end exact repository module or actual GGUF. Test source committed for rerun. Manifest checks uniqueness and literal edits, not actual tokenizer or remote source hashes revalidation. Exact prefix mismatch is diagnostic fail-closed; do not silently relax. No I22/I23 model execution verified."
+}
