@@ -99,7 +99,7 @@
     {
       "id": "I05",
       "priority": "P0",
-      "state": "TRAINING_TERMINAL_EXPORT_RUNNING",
+      "state": "COMPLETE_SCOPED_MATCHED_DEPLOYMENT",
       "depends_on": [
         "I04"
       ],
@@ -112,7 +112,7 @@
     {
       "id": "I06",
       "priority": "P0",
-      "state": "WAIT_EXPORT_GATED_CONTROLLER_STARTED",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I05"
       ],
@@ -125,7 +125,7 @@
     {
       "id": "I07",
       "priority": "P0",
-      "state": "CONDITIONAL",
+      "state": "BLOCKED_QUALITY_GATE",
       "depends_on": [
         "I06"
       ],
@@ -190,10 +190,24 @@
       "deliverable": "独立后继任务设计：K48/K32、动态专家/循环、推测解码或物理层替换",
       "accept": "仅按各自质量/资源及机制前提另行准入；完整block recurrence还需KV/RoPE，动态循环需固定循环收益",
       "stop": "当前不实施；不将不同优化强绑定或假设添加循环即节省参数"
+    },
+    {
+      "id": "I08",
+      "priority": "P0",
+      "state": "RUNNING_BOUNDED_PATH_DIAGNOSTIC",
+      "depends_on": [
+        "I06"
+      ],
+      "condition": "I06 actual negative terminal permits diagnostic only; not positive quality qualification",
+      "resource": "V100_MINIMAL_THEN_CPU",
+      "title": "负质量结果的目标路径效果定位",
+      "deliverable": "四组原冻结训练源同前缀两新部署臂16条路径，复用I03原teacher/Fusion，累计及均值margin、first/suffix/EOS、NF4首步同anchor有限对照",
+      "accept": "实际核验模型和路径身份、完整16条捕获，区分辅助目标是否转移到部署与自由生成负结果",
+      "stop": "不以四训练源代替泛化；无具体新机制停止该配置，不自动增加训练预算；若需要新的训练表示检查另行有界准入"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-102–104",
+    "experience": "EXP-105–107",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -221,12 +235,12 @@
       "synthetic_gradient_error": 1.4901161193847656e-8
     },
     "I05": {
-      "status": "TRAINING_TERMINAL_EXPORT_RUNNING",
+      "status": "COMPLETE_SCOPED_MATCHED_DEPLOYMENT",
       "failed_start": "job_01M933YK8A005A6MJ2JBEAT1N6",
       "failed_guard": "job_01M9340NDW00KYJB8PH2607PF1",
       "failure": "non-deterministic repeated path; before first optimizer step, no checkpoint",
       "successor": "job_01M9349JDT00Q8162MZM7EWEME",
-      "terminal": false,
+      "terminal": true,
       "training_terminal": true,
       "training_exit": 0,
       "steps_per_arm": 11,
@@ -234,11 +248,15 @@
       "peak_reserved_mib": 13902,
       "ce_result_sha256": "e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a",
       "contrast_result_sha256": "7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c",
-      "export_controller": "job_01M934Q7BV00PCNEGT674CW15Q"
+      "export_controller": "job_01M934Q7BV00PCNEGT674CW15Q",
+      "ce_export_sha256": "21f4a2b5f14417223aa96f0bc99ba8f6e89a36f0878d8f76974363cba0bef6b5",
+      "contrast_export_sha256": "200f3736fec8a47e7bce576a2aba301ed40def18b0de32ffbcdc9debda4407bc",
+      "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
+      "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I05 both 11-step training arms exited 0; actual checkpoints reload; first export started. I06 gated native/dev evaluation and paired analysis dispatched, not yet actual evaluation results. I07 and K48 unchanged.",
+    "notes": "I05 and I06 terminal; no current candidate meets gates; Fusion remains incumbent, I07 blocked. I08 diagnostic successor only, no new training. EXP-105–107 synchronized; 125 cumulative.",
     "I06": {
-      "status": "WAIT_EXPORT_GATED_CONTROLLER_STARTED",
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
       "dev_panel": "16 disjoint pilot sources, three arms",
       "baseline_raw_files_verified": 606,
@@ -247,6 +265,45 @@
         "my_zh": 19.43251940126127
       },
       "paired_analysis_controller": "job_01M934VPMZ007ZJB3BKVXC3MNY",
+      "terminal": true,
+      "paired_result_sha256": "127c7655359309cf8e870359ee687ff1c2d42717e68ca995133f90e9461ca828",
+      "verified_raw_files": 1980,
+      "native": {
+        "fusion": [
+          37.110449,
+          19.432519
+        ],
+        "ce": [
+          36.812182,
+          19.315331
+        ],
+        "contrast": [
+          36.893757,
+          19.237243
+        ]
+      },
+      "dev16": {
+        "fusion": [
+          40.124077,
+          41.511501
+        ],
+        "ce": [
+          39.918957,
+          42.00411
+        ],
+        "contrast": [
+          39.382775,
+          39.996517
+        ]
+      },
+      "new_length_finish_both": "direct-dev:zh-my:298"
+    },
+    "I08": {
+      "status": "RUNNING_BOUNDED_PATH_DIAGNOSTIC",
+      "job": "job_01M935V0ZK0048FHGEHKWP9J2J",
+      "plan_sha256": "a2ba8dd484dee2db676687b46dffc44b8dac5bc36bf69602b8f885fd42f990b0",
+      "new_captures": 16,
+      "observed": 1,
       "terminal": false
     }
   }
