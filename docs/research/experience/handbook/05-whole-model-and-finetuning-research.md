@@ -356,3 +356,19 @@ controller job_01M92RZ3HD00RXJ8QXJ8AZW5TT exit0，84/84原始文件SHA读回，2
 ## 39. 同observer层选择干预（EXP-064）
 
 固定原侧车、门控、decode-only observer及16新留出源，比较仅L18、仅L22、联合，48新请求+2历史观察见证，共50。不因局部增益盲目增加参数；先查层贡献及交互。C++ cb3ba4a9aeb6c3e7e29e8a3733b28c081ca50550，binary58518d5cba1003666e0c5c79e37cbe5627432d979ec794fc1f50550ab31a1bc8，runner9809c2cb6f0892bbae0345dc91706eda84d6e73b，controller job_01M92SM8S8007JMFNFJ90K1HVR running；尚无终态。历史见证不一致则限制复用；无晋级或K48。
+
+## 40. 单层Decode补偿真实终态（EXP-065）
+
+controller job_01M92SM8S8007JMFNFJ90K1HVR exit0(9m1.170s)，50/50 raw SHA，2/2历史见证exact，result770cf3516e5126e98b17f0d1fdffb5bf58db3de44af60a0f3e7f7aa336b5119d。observe/L18/L22/both corpus zh-my49.961224/51.336288/50.004313/49.477857，my-zh34.219030/34.544506/34.766657/34.766657。中→缅L18-observe句均+1.141799 CI[.169423,2.554267]，L22-.101758、both-.323754，CI均跨0；缅→中L22/both +.714314 CI[0,1.765751]。全部无截断。联合可抵消单层，局部恢复不能代替任务级贡献。选择方向专属L18/L22后必须用固定新来源复现；非独立正式质量，不晋级。
+
+## 41. 外部事实角色规则与学习记忆（EXP-066）
+
+代码52777f392e4bb154ab277090d0cf389468d0d5e8，job_01M92TWMTK00XR816C043VGMGE exit0，result4bbb8e33a819195b6aadc7716a286925fcb1e2797d746c88b899be0205b87980。手工双语日期（完整相同组成、唯一、源日期有效）、同币种MMK整数、房间号角色，7机制fixtures。冻结数字锚点，复用251已有实际输出，role-only、anchor、combined及unrelated对照。role-only8 edits含重叠；combined在anchor后新增5处源文正确事实：native zh-my17759→1759，rollout zh-my房间993→1903、155→1506，my-zh金额31000→315000 MMK、月份2→12。累计14个不同事实修改，不是独立质量准确率。combined native37.162154/19.592398，ALT31.178135/14.561608，rollout51.171557/37.188390；unrelated rollout my-zh一条错日期两角色编辑，chrF33.470262。手工规则不是纯Ngram或内部神经恢复，历史暴露数据只用于诊断；日期缺失角色、歧义、币种不符不修改；不推断星期、单位换算、完整事件语义。保留反事实负证据。
+
+## 42. 实际源文绑定消费入口（EXP-067）
+
+代码0e33fd086350a56dfe58679ba906ec35bb44b839，job_01M92V29NA00F1VVSHH2Z536ZC exit0，result0694636b618c141cc8cd8d801abd03eac7be0cdd5fd68a1e5eddedbba1203a60。可信immutable plan/result及逐raw SHA、request id、source exact+SHA、raw tokens、方向、完整stop、解码文本一致性绑定。16历史rollout真实输出复用，anchor及combined16/16逐字等同既有结果；wrong_source16/16、wrong_tokens16/16、wrong_id16/16全部拒绝。保留原文、原始/修订输出和修改lineage。无新增事实编辑，不算重复质量实验。绑定正确≠语义正确，可信收据前提≠认证/生产部署。新方向复现终态后消费两模式结果。
+
+## 43. 方向专属层固定复现（EXP-068）
+
+中→缅仅L18、缅→中仅L22，冻结原sidecar及gates，另16个普通长度分层dev源（8/方向，无显式数字），排除原160+40源组、train/native200规范化源。每源新同observer基线+选定层，32实际请求。C++ b4e41a1b5e7a1a6997e82f17ebb2a99bfd95b325，binary e4ea4cd793b678ad5f700a854eae337b643b6ea2c0d47194b6779713648ad92b，runner26b6e43b117e73716fe9aeec4127f5d350e665a0，plan80a1804ccaa18959044a94a98914b89923663c45b04a98c661dba35359f61df7，input91588c3013666a34527cda9d8896bd4f6d9debe7eee044724c06f6dc08719ace。controller job_01M92TQYV200EJQJ4ZT1TAFFP5 active；前4次MT_PROCS_ACTIVE租约拒绝、第五次进入实际运行，至少12/32 raw；不绕过锁，终态待取得。新源复现用于判断选择后稳定性和外部非数字场景误改；不重新拟合或晋级。
