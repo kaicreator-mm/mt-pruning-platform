@@ -90,7 +90,7 @@ try:
             result["gradient_cosine_vs_ce"]=dot/(norm*n0);result["gradient_relative_change_vs_ce"]=math.sqrt(sum(float((gs[n].double()-grad0[n].double()).square().sum()) for n in gs))/n0
         print("ARM",json.dumps(result,allow_nan=False),flush=True);results.append(result)
         del z,loss,ce,zz,t,gs,k
-    receipt=dict(status="PASS_REAL_K64_KD_BACKWARD_NO_OPTIMIZER",cache_sha256=sha(W/"sparse-targets.json"),base_sha256=sha(BASE),source_sha256=sha(P(__file__)),inventory=iv,rows=[r["id"] for r in batch],counts=counts,results=results,limitations="Real 4 historical K128 sequence candidates, no optimizer, no parameter change, no translation quality claim; NF4 training vs GGUF teacher runtime differs; candidate data auto-filtered, not human semantic gold.")
+    receipt=dict(status="PASS_REAL_K64_KD_BACKWARD_NO_OPTIMIZER",cache_sha256=sha(W/"sparse-targets.json"),base_sha256=sha(BASE),source_sha256=sha(P.Path(__file__)),inventory=iv,rows=[r["id"] for r in batch],counts=counts,results=results,limitations="Real 4 historical K128 sequence candidates, no optimizer, no parameter change, no translation quality claim; NF4 training vs GGUF teacher runtime differs; candidate data auto-filtered, not human semantic gold.")
     f=O/"receipt.json"
     with f.open("x") as h:json.dump(receipt,h,indent=2,allow_nan=False)
     print("BACKWARD_COMPLETE",sha(f),flush=True)
