@@ -1675,8 +1675,8 @@
       "semantic_review_verified": true,
       "resource_probe": "job_01M941YYAZ00TD68VMKRJCVQPR",
       "latest_gpu_mib": 0,
-      "latest_load1": 0.23,
-      "latest_disk_free_bytes": 154911830016,
+      "latest_load1": 12.16,
+      "latest_disk_free_bytes": 150306258944,
       "next_action": "Observe actual dispatched job terminal receipt; no duplicate dispatch. Preserve 24 raw files and verify result; no training yet.",
       "semantic_review_scope": "BUILDER_LOCAL_FACT_DIAGNOSTIC_ONLY_NOT_INDEPENDENT_OR_TRAINING",
       "span_plan_commit": "ceaccde22b5510bcb88b4d7ac3e541cdca7a2910",
@@ -1700,7 +1700,7 @@
         "prefix_mismatch_rejected": true,
         "missing_capture_rejected": true
       },
-      "latest_resource_probe": "job_01M942D1CC001YK7C9266J9A7X",
+      "latest_resource_probe": "job_01M943CAGV00T216VZPTMSNB3V",
       "controller_commit": "ae14837ae2da6567e7e1957e49a0c3f6eb983ac6",
       "controller_blob": "63c3a4995a3188eb697f25dcc3791f9c4bf2d87e",
       "controller_syntax_pass": true,
@@ -1709,7 +1709,9 @@
       "deployment_scope": "I24 only; normal Gateway job, exact pinned git blobs, no permission or lease changes",
       "actual_gateway_job": "job_01M9438Y1W00MGQDP8RE5VSWQQ",
       "actual_gateway_status": "RUNNING_PREPARE_WAITING_FOR_LOAD",
-      "actual_execution_verified": false
+      "actual_execution_verified": false,
+      "latest_resource_probe_utc": "2026-12-05T21:57:24Z",
+      "resource_observation": "GPU idle and four locks free; twelve active clang compiler processes, CPU load above existing <5.0 gate. Existing job still running; do not interrupt other workloads, weaken resource gate, or dispatch duplicate. No actual capture evidence yet."
     }
   }
 }
