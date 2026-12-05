@@ -4,7 +4,7 @@
   "scope": "R32 implementation successor",
   "issue": 30,
   "date": "2026-12-05",
-  "status": "ACTIVE_IMPLEMENTATION_PLAN_NOT_EXECUTION",
+  "status": "ACTIVE_IMPLEMENTATION",
   "incumbent": {
     "name": "K64 Fusion",
     "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
@@ -45,7 +45,7 @@
     {
       "id": "I01",
       "priority": "P0",
-      "state": "READY",
+      "state": "COMPLETE_SCOPED_PILOT",
       "depends_on": [
         "I00"
       ],
@@ -58,7 +58,7 @@
     {
       "id": "I02",
       "priority": "P0",
-      "state": "READY",
+      "state": "RUNNING_NATIVE_CALIBRATION",
       "depends_on": [
         "I00"
       ],
@@ -71,7 +71,7 @@
     {
       "id": "I03",
       "priority": "P0",
-      "state": "READY",
+      "state": "RUNNING_TASK_PATH_PROBE",
       "depends_on": [
         "I00"
       ],
@@ -191,5 +191,27 @@
       "accept": "仅按各自质量/资源及机制前提另行准入；完整block recurrence还需KV/RoPE，动态循环需固定循环收益",
       "stop": "当前不实施；不将不同优化强绑定或假设添加循环即节省参数"
     }
-  ]
+  ],
+  "latest_wave": {
+    "experience": "EXP-093–096",
+    "I01": {
+      "result_sha256": "c3faa4110c19885f2151e802ef023cb48254c7e3a624794b3e66583c209eb363",
+      "train": 20,
+      "hold": 4,
+      "calibration": 8,
+      "development": 16
+    },
+    "I02": {
+      "bridge_result_sha256": "1ef4de312e9ee898b0d3282d386f1ca334a91415b4a3820d36fca9f9c4d76153",
+      "export_result_sha256": "19598bbe0d35fff6f7e804768b1bcc63987c77dff4f88ca127b57a4ee94d2ab2",
+      "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75"
+    },
+    "I03": {
+      "plan_sha256": "ef9f6fdcb0a70f179aedf094fb857d7c5ba42c56f661de026143280a3b5961ff",
+      "job": "job_01M932TZHH00K3NQ0X6P3CTXTJ",
+      "last_observed_paths": 38,
+      "total_paths": 40
+    },
+    "notes": "I01 is scoped builder pilot data, not independent gold. I02/I03 pending actual terminal; I04 wait. R02 not allocated new GPU while P0 active."
+  }
 }
