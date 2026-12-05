@@ -32,9 +32,9 @@ I03 的首批可证伪恢复假设是 I04 的输入，不是整个模型知识�
 | I02 | P0 | COMPLETE_SCOPED_BRIDGE | I00 | 可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据 |
 | I03 | P0 | COMPLETE_SCOPED_PATH | I00 | 源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设 |
 | I04 | P0 | COMPLETE_SCOPED_PILOT | I01、I02、I03 | 冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件 |
-| I05 | P0 | TRAINING_TERMINAL_EXPORT_RUNNING | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
-| I06 | P0 | WAIT_EXPORT_GATED_CONTROLLER_STARTED | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
-| I07 | P0 | CONDITIONAL | I06 | 精确候选指纹、原#13保护集/正式双向资格及部署收据 |
+| I05 | P0 | COMPLETE_SCOPED_MATCHED_DEPLOYMENT | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
+| I06 | P0 | COMPLETE_NEGATIVE_NO_PROMOTION | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
+| I07 | P0 | BLOCKED_QUALITY_GATE | I06 | 精确候选指纹、原#13保护集/正式双向资格及部署收据 |
 | R01 | P1 | CONDITIONAL | I03 | 单个可证伪专家贡献/组合或功能替代候选及实测边界 |
 | R02 | P1 | READY_BOUNDED | I00 | 具体专家槽位/激活/量化或图复用定位、一次有依据修复的off/scale/loop实际结果，或停止收据 |
 | R03 | P1 | CONDITIONAL | I01 | 冻结规则/学习记忆的真实新源验证及独立外部消费结果 |
@@ -158,3 +158,13 @@ v1 corrected controller exit1：真实无梯度/有梯度重复forward分数不�
 ### 波次三 EXP-102–104
 
 I05两臂实际训练终态：controller job_01M9349JDT00Q8162MZM7EWEME exit0，11/11步各臂、672 adapter tensors更新、各checkpoint reload；CE/contrast峰值allocated均11065.886MiB、reserved均13902MiB。result e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a / 7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c。工程可行性成立，质量待证。I05导出controller job_01M934Q7BV00PCNEGT674CW15Q已启动，13:04:09Z CE CPU export开始；同Fusion锚点F16 overlay、配对plan/terminal检查、336映射/430未修改tensor校验。两臂实际导出后按共享GPU租约执行native200两新臂、dev16三臂。I06配对分析代码d40f569，历史Fusion 606 raw SHA实检，复算chrF++37.1104494969/19.4325194013，无length finish；新结果未终态。配对分析controller job_01M934VPMZ007ZJB3BKVXC3MNY受两panel终态约束。两分支共同经验JSONL blob f18cc2741348e668fb322047a68c592bebb6ff16，122条（104持续+18历史）。I07不变；K48暂停。
+
+### 波次四 EXP-105–107：实际负质量终态及 I08 诊断后继
+
+I05/I06 两 controller exit0，实际导出各11294002976B/336映射/430未修改张量；native200 404新增请求、dev16 54请求，paired结果127c7655359309cf8e870359ee687ff1c2d42717e68ca995133f90e9461ca828、1980 raw hashes。native Fusion/CE/contrast 中→缅37.110449/36.812182/36.893757，缅→中19.432519/19.315331/19.237243，两新臂同298新增真实循环截断。I06负终态，不晋级、保持Fusion、暂停K48；I07既有质量门槛不变。源级诊断与本地CPU归一化路径复算见 [实际终态报告](r32-i06-negative-terminal-i08-path-effect.md)。
+
+| ID | 优先级 | 状态 | 依赖与范围 |
+| --- | --- | --- | --- |
+| I08 | P0 | RUNNING_BOUNDED_PATH_DIAGNOSTIC | I06负终态→只诊断（不回边、不替代I07）。两个新部署臂各8条原冻结路径；复用teacher/Fusion；累计/均值/first/suffix/EOS与首步NF4桥接对照。 |
+
+I08实际controller job_01M935V0ZK0048FHGEHKWP9J2J，plan a2ba8dd484dee2db676687b46dffc44b8dac5bc36bf69602b8f885fd42f990b0，观察1/16 capture，未终态。若局部目标改变但自由生成未改善，仍不晋级；若无明确新证据停止训练配置，不盲增规模。经验两分支共同blob1e3a729d510e7c430ae42b3096399b8ce885fd47，107 ongoing+18 historical=125。
