@@ -483,6 +483,20 @@
       "deliverable": "Two recurrent sources, CE and first models, natural/self/swap branches, 12 actual paths with per-token trace, complete decoded outputs and repeat diagnostics",
       "accept": "All four natural and all four self branches must reproduce entire original raw token paths and finish on each source/model; exactly one override at witnessed original argmax for swapped branch; compare actual EOS and repetition and complete source meaning separately. If controls fail hold affected causal claim.",
       "stop": "No model update, no native200 training, no global decode or coefficient sweep; diagnostic only. If causal result positive, require source-distinct evidence before any candidate policy or training."
+    },
+    {
+      "id": "I29",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_TRAIN_CENSUS_NO_NEW_RECOVERY_ADMISSION",
+      "depends_on": [
+        "I28"
+      ],
+      "condition": "I28 scoped causal entry; source-distinct evidence required before loop recovery training",
+      "resource": "CPU_EXISTING_TRACE_READBACK_ONLY",
+      "title": "已有训练源轨迹全量筛查与高价值问题复核",
+      "deliverable": "All available frozen TRAIN source-matched teacher and K64 trajectories scanned for length stop and exact long periodicity, source relation coverage and scoped manual review",
+      "accept": "Actual journal/model/source lineage, scan all token lengths, raw K64 request/response/log hash and prompt alignment; distinguish overlapping model-source sequences from independent sources; no native training",
+      "stop": "No source-distinct repeated failure: close loop-only training admission, no blind GPU expansion. Relation marker review does not establish new isolated mechanism; no new training based on markers alone."
     }
   ],
   "latest_wave": {
@@ -2202,6 +2216,49 @@
       "causal_entry_supported": true,
       "recovery_scope": "1/2 exposed cases, no transfer qualification",
       "promoted": false
+    },
+    "I29": {
+      "status": "COMPLETE_SCOPED_TRAIN_CENSUS_NO_NEW_RECOVERY_ADMISSION",
+      "inventory_job": "job_01M949VV4W003PT2H7B9D4QEA3",
+      "discovery_job": "job_01M949WHBR00Y22E731GFTPGYB",
+      "census_job": "job_01M949YAHH0075RPDKWEMXSASG",
+      "census_commit": "505c9023817a709a0b76a09be005b5110add9b2c",
+      "model_source_sequences": {
+        "teacher": 2000,
+        "fusion": 64,
+        "ce": 20,
+        "first": 20
+      },
+      "total_sequences": 2104,
+      "teacher_journal_level_only": true,
+      "k64_verified_raw_files": 312,
+      "length_stops": 0,
+      "long_periodic": 0,
+      "scan_definition": "all lengths; period<=32, >=4 consecutive copies, >=64 covered tokens",
+      "source_relation_job": "job_01M94A16DV000AH1KNRAGJB4CD",
+      "relation_review_commit": "d615834afc5a5660e7a428519fb37610441463a0",
+      "relation_marker_counts": {
+        "zh_my": {
+          "conditional": 94,
+          "negation": 60,
+          "contrast": 83
+        },
+        "my_zh": {
+          "conditional": 59,
+          "negation": 97,
+          "contrast": 102
+        }
+      },
+      "existing_fusion_marker_positive": 11,
+      "relation_review": {
+        "reviewed": 10,
+        "pass": 9,
+        "partial": 1
+      },
+      "loop_training_admitted": false,
+      "new_relation_training_admitted": false,
+      "new_gpu_requests": 0,
+      "next_action": "Retain I28 causal diagnostic and I29 negative admission. Do not expand loop-only sampling or relation-only training without new source-grounded common mechanism. Prioritize actual bilingual translation fidelity and remaining quality gap, reusing prior K128/Fusion evidence; new candidate must identify different supported mechanism and source-distinct evidence, not rerun historical negative configs. I07 blocked; R01/R03 conditional, R02 hold, R04 deferred."
     }
   }
 }
