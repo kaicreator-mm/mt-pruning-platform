@@ -1,0 +1,425 @@
+{
+  "status": "FROZEN_FACT_ALIGNED_DEVELOPMENT_MANIFEST_V2",
+  "version": 2,
+  "source_pins": {
+    "I01_train": "255a56d11b1bee44b7fc015d682db530cd6e292f14f11a801cf706194b737472",
+    "I10_retain": "8cfedd02adc736e16faac191a7639b86a6e3871f4fd04e44a14458c899f325fd"
+  },
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-000159",
+      "direction": "zh-my",
+      "role": "recovery",
+      "kind": "duration",
+      "origin": "I01_train",
+      "source": "从昆明南站开往大理的D8714次列车需要两小时零八分。",
+      "source_sha256": "ed8403d0705f6632de621b4a4f2923bbb4888ba217d8708bb6ff584f47070804",
+      "reference_path": "ကူမင်းတောင်ဘူတာမှ တာလီမြို့သို့ ထွက်ခွာသော အမှတ် D8714 ရထားသည် နှစ်နာရီနှင့် ရှစ်မိနစ် ကြာမြင့်သည်။",
+      "contrast_path": "ကူမင်းတောင်ဘူတာမှ တာလီမြို့သို့ ထွက်ခွာသော အမှတ် D8714 ရထားသည် နှစ်နာရီနှင့် ခြောက်မိနစ် ကြာမြင့်သည်။",
+      "edit": {
+        "from": "ရှစ်မိနစ်",
+        "to": "ခြောက်မိနစ်",
+        "source_fact": "八分钟改六分钟（实际错误）"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "duration",
+      "prior_edit": {
+        "from": "ရှစ်မိနစ်",
+        "to": "ကိုးမိနစ်",
+        "source_fact": "八分钟改九分钟"
+      },
+      "prior_fact_status": "wrong",
+      "prior_free_generation_evidence": "实际八分钟→六分钟"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000787",
+      "direction": "zh-my",
+      "role": "recovery",
+      "kind": "amount",
+      "origin": "I01_train",
+      "source": "报销单EXP-3094包含一张四百二十元的高铁票和两晚共一千三百六十元的酒店住宿发票。",
+      "source_sha256": "0182c9d53541cee4e381c69fb1118d662e826b8a78064e056b7ac7ae6e758bed",
+      "reference_path": "ငွေပြန်ထုတ်လွှာ EXP-3094 တွင် ယွမ် လေးရာ့နှစ်ဆယ်တန် အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် နှစ်ညစာ စုစုပေါင်း ယွမ် တစ်ထောင့်သုံးရာ့ခြောက်ဆယ်တန် ဟိုတယ်တည်းခိုခပြေစာတို့ ပါဝင်ပါသည်။",
+      "contrast_path": "ငွေပြန်ထုတ်လွှာ EXP-3094 တွင် ယွမ် လေးရာ့လေးဆယ်တန် အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် နှစ်ညစာ စုစုပေါင်း ယွမ် တစ်ထောင့်သုံးရာ့ခြောက်ဆယ်တန် ဟိုတယ်တည်းခိုခပြေစာတို့ ပါဝင်ပါသည်။",
+      "edit": {
+        "from": "လေးရာ့နှစ်ဆယ်",
+        "to": "လေးရာ့လေးဆယ်",
+        "source_fact": "高铁票420元改440元"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "amount",
+      "prior_edit": {
+        "from": "လေးရာ့နှစ်ဆယ်",
+        "to": "လေးရာ့လေးဆယ်",
+        "source_fact": "高铁票420元改440元"
+      },
+      "prior_fact_status": "wrong",
+      "prior_free_generation_evidence": "实际金额420错误为45040；原对比覆盖金额但非原错误字面"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001546",
+      "direction": "zh-my",
+      "role": "recovery",
+      "kind": "tense",
+      "origin": "I01_train",
+      "source": "不好意思刚在开车没法接电话，啥事儿呀？",
+      "source_sha256": "a743bcb37e8cf83da79f32d8dcc41bcafa3a5d8c1efc0e97fed374f1d2367adc",
+      "reference_path": "တောင်းပန်ပါတယ်၊ ခုနက ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်ခဲ့ဘူး၊ ဘာကိစ္စလဲဗျာ။",
+      "contrast_path": "တောင်းပန်ပါတယ်၊ ခုလောလောဆယ် ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်ခဲ့ဘူး၊ ဘာကိစ္စလဲဗျာ။",
+      "edit": {
+        "from": "ခုနက",
+        "to": "ခုလောလောဆယ်",
+        "source_fact": "刚才改目前"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "negation",
+      "prior_edit": {
+        "from": "ဖုန်းမကိုင်နိုင်ခဲ့ဘူး",
+        "to": "ဖုန်းကိုင်နိုင်ခဲ့တယ်",
+        "source_fact": "不能接电话改能接"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "否定已保留；过去时间错误为目前"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001370",
+      "direction": "zh-my",
+      "role": "recovery",
+      "kind": "return_exchange",
+      "origin": "I01_train",
+      "source": "消费者在网购商品时享有法定知情权，商家不得以模糊字眼隐瞒退换货条件。",
+      "source_sha256": "6e03fbaf255514e2d21553aaaf406f7eab532baede28499da39d6c370d72b370",
+      "reference_path": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ သိခွင့်ကို ရရှိသည်။ ရောင်းချသူများသည် မရှင်းလင်းသော စကားလုံးများဖြင့် ပြန်လဲပြန်ပေးခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်း သတ်မှတ်ချက်များကို ဖုံးကွယ်၍ မရပါ။",
+      "contrast_path": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ သိခွင့်ကို ရရှိသည်။ ရောင်းချသူများသည် မရှင်းလင်းသော စကားလုံးများဖြင့် ပြန်လည်ရောင်းချခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်း သတ်မှတ်ချက်များကို ဖုံးကွယ်၍ မရပါ။",
+      "edit": {
+        "from": "ပြန်လဲပြန်ပေးခြင်း",
+        "to": "ပြန်လည်ရောင်းချခြင်း",
+        "source_fact": "退货改转售"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "permission",
+      "prior_edit": {
+        "from": "ဖုံးကွယ်၍ မရပါ",
+        "to": "ဖုံးကွယ်၍ ရပါသည်",
+        "source_fact": "不得隐瞒改允许隐瞒"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "禁止隐瞒已保留；退货误为转售"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001215",
+      "direction": "zh-my",
+      "role": "diagnostic",
+      "kind": "prohibition",
+      "origin": "I01_train",
+      "source": "夏天给长毛狗剪毛时不能剃得太贴皮肤，否则失去毛发保护后反而更容易被烈日晒伤或被蚊虫叮咬。",
+      "source_sha256": "dfc010124fa13f7167a602760a407e99fbe972bb00ecdcd52a16ca80bf5c7aaa",
+      "reference_path": "နွေရာသီမှာ အမွေးရှည်ခွေးတွေကို အမွေးညှပ်တဲ့အခါ အရေပြားနဲ့ကပ်ပြီး အရမ်းမရိတ်ပစ်ရဘူး၊ မဟုတ်ရင် အမွေးအကာအကွယ်မရှိတော့လို့ နေလောင်ဒဏ်နဲ့ ခြင်ကိုက်ဒဏ် ပိုခံရလွယ်တယ်။",
+      "contrast_path": "နွေရာသီမှာ အမွေးရှည်ခွေးတွေကို အမွေးညှပ်တဲ့အခါ အရေပြားနဲ့ကပ်ပြီး အရမ်းရိတ်ပစ်လို့ရတယ်၊ မဟုတ်ရင် အမွေးအကာအကွယ်မရှိတော့လို့ နေလောင်ဒဏ်နဲ့ ခြင်ကိုက်ဒဏ် ပိုခံရလွယ်တယ်။",
+      "edit": {
+        "from": "အရမ်းမရိတ်ပစ်ရဘူး",
+        "to": "အရမ်းရိတ်ပစ်လို့ရတယ်",
+        "source_fact": "禁止剃得太贴皮肤改允许"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "prohibition",
+      "prior_edit": {
+        "from": "အရမ်းမရိတ်ပစ်ရဘူး",
+        "to": "အရမ်းရိတ်ပစ်လို့ရတယ်",
+        "source_fact": "禁止剃得太贴皮肤改允许"
+      },
+      "prior_fact_status": "uncertain",
+      "prior_free_generation_evidence": "实际输出改为条件后果，省略显式禁止，不能视作明确允许；同时犬实体错误"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000807",
+      "direction": "zh-my",
+      "role": "recovery",
+      "kind": "lexical",
+      "origin": "I01_train",
+      "source": "这副皮手套比针织手套更防风。",
+      "source_sha256": "5155732fc28e5a9ba949a8fc16e5021afd6beefcf33f1db7bf3a97018077e63b",
+      "reference_path": "ဒီသားရေလက်အိတ်က ချည်ထိုးလက်အိတ်ထက် လေပိုလုံတယ်။",
+      "contrast_path": "ဒီသားရေလက်အိတ်က ပတ္တီးလက်အိတ်ထက် လေပိုလုံတယ်။",
+      "edit": {
+        "from": "ချည်ထိုးလက်အိတ်",
+        "to": "ပတ္တီးလက်အိတ်",
+        "source_fact": "针织手套改绷带手套"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "comparison",
+      "prior_edit": {
+        "from": "လေပိုလုံတယ်",
+        "to": "လေပိုမလုံဘူး",
+        "source_fact": "更防风改更不防风"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "更防风关系已正确；针织手套误为绷带手套"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001662",
+      "direction": "zh-my",
+      "role": "protection",
+      "kind": "percentage",
+      "origin": "I01_train",
+      "source": "请将端到端集成测试的代码覆盖率提升至百分之八十五以上。",
+      "source_sha256": "8b1eebdb7fcf75f56457a3ce8211ff501608b980f600ac5baf151d39e918c733",
+      "reference_path": "အစအဆုံးပေါင်းစည်းစမ်းသပ်မှု၏ ကုဒ်လွှမ်းခြုံမှုနှုန်းကို ၈၅ ရာခိုင်နှုန်းအထက်သို့ မြှင့်တင်ပေးပါ။",
+      "contrast_path": "အစအဆုံးပေါင်းစည်းစမ်းသပ်မှု၏ ကုဒ်လွှမ်းခြုံမှုနှုန်းကို ၈၀ ရာခိုင်နှုန်းအထက်သို့ မြှင့်တင်ပေးပါ။",
+      "edit": {
+        "from": "၈၅ ရာခိုင်နှုန်း",
+        "to": "၈၀ ရာခိုင်နှုန်း",
+        "source_fact": "85%改80%"
+      },
+      "prior_role": "protection",
+      "prior_kind": "percentage",
+      "prior_edit": {
+        "from": "၈၅ ရာခိုင်နှုန်း",
+        "to": "၈၀ ရာခိုင်နှုန်း",
+        "source_fact": "85%改80%"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际严格大于85%正确"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000335",
+      "direction": "zh-my",
+      "role": "protection",
+      "kind": "weekday",
+      "origin": "I10_retain",
+      "source": "这单海运拼箱货物预计下周二靠泊，请提前联系清关行。",
+      "source_sha256": "d32fceac7335d0d091c5d4eb810b9eaba0723247e0178c0a9026de8496da49ba",
+      "reference_path": "ဤပင်လယ်ရေကြောင်းကုန်စည်းအစုအဖွဲ့ကုန်ပစ္စည်းသည် လာမည့်အင်္ဂါနေ့တွင် ဆိုက်ကပ်မည်ဟု ခန့်မှန်းရပြီး ကုန်စည်းအကောက်ခွန်ရှင်းလင်းရေးကုမ္ပဏီနှင့် ကြိုတင်ဆက်သွယ်ပေးပါ။",
+      "contrast_path": "ဤပင်လယ်ရေကြောင်းကုန်စည်းအစုအဖွဲ့ကုန်ပစ္စည်းသည် လာမည့်ဗုဒ္ဓဟူးနေ့တွင် ဆိုက်ကပ်မည်ဟု ခန့်မှန်းရပြီး ကုန်စည်းအကောက်ခွန်ရှင်းလင်းရေးကုမ္ပဏီနှင့် ကြိုတင်ဆက်သွယ်ပေးပါ။",
+      "edit": {
+        "from": "အင်္ဂါနေ့",
+        "to": "ဗုဒ္ဓဟူးနေ့",
+        "source_fact": "周二改周三"
+      },
+      "prior_role": "protection",
+      "prior_kind": "weekday",
+      "prior_edit": {
+        "from": "အင်္ဂါနေ့",
+        "to": "ဗုဒ္ဓဟူးနေ့",
+        "source_fact": "周二改周三"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际下周二正确（I10 RETAIN）"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000552",
+      "direction": "my-zh",
+      "role": "recovery",
+      "kind": "date",
+      "origin": "I01_train",
+      "source": "ငွေလွှဲရက်စွဲက ၂၀၂၆ ခုနှစ်၊ နိုဝင်ဘာလ ၂၈ ရက် ဖြစ်ပါတယ်။",
+      "source_sha256": "be0b4e10bb6e1a472738450795d7f197903620c851a497df5ada58fcc372f289",
+      "reference_path": "汇款日期为2026年11月28日。",
+      "contrast_path": "汇款日期为2026年2月27日。",
+      "edit": {
+        "from": "11月28日",
+        "to": "2月27日",
+        "source_fact": "11月28日改2月27日"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "date",
+      "prior_edit": {
+        "from": "11月28日",
+        "to": "11月29日",
+        "source_fact": "11月28日改29日"
+      },
+      "prior_fact_status": "wrong",
+      "prior_free_generation_evidence": "实际11月28日误为2月27日，另有截止日期错误"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001851",
+      "direction": "my-zh",
+      "role": "protection",
+      "kind": "entity",
+      "origin": "I01_train",
+      "source": "ချင်းမိုင်လေဆိပ်မှာ နိုင်ငံတကာခရီးသည်တွေအတွက် ဗီဇာစစ်ဆေးရေးကောင်တာ အသစ်ထပ်တိုးထားတယ်။",
+      "source_sha256": "5b679995f0817206a7f991e2d46acbe2fb4683877b4908f245134ac3ce79059d",
+      "reference_path": "清迈机场为国际旅客新增了签证查验柜台。",
+      "contrast_path": "清莱机场为国际旅客新增了签证查验柜台。",
+      "edit": {
+        "from": "清迈机场",
+        "to": "清莱机场",
+        "source_fact": "清迈改清莱"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "entity",
+      "prior_edit": {
+        "from": "清迈机场",
+        "to": "清莱机场",
+        "source_fact": "清迈改清莱"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际清迈机场正确，教师误为钦迈；不当作恢复"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000851",
+      "direction": "my-zh",
+      "role": "recovery",
+      "kind": "entity",
+      "origin": "I01_train",
+      "source": "လားရှိုးမြို့၊ ရပ်ကွက် ၂၊ ပြည်ထောင်စုလမ်း၊ အမှတ် ၃၆ သို့ စာပို့ပေးပါ။",
+      "source_sha256": "877a1307b66e0d8a60785431db65b71154504926439f10958d9bf60213db80a9",
+      "reference_path": "请将信件寄往腊戌市第二社区联邦大道 36 号。",
+      "contrast_path": "请将信件寄往佧佐市第二社区联邦大道 36 号。",
+      "edit": {
+        "from": "腊戌市",
+        "to": "佧佐市",
+        "source_fact": "腊戌改佧佐"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "address",
+      "prior_edit": {
+        "from": "36 号",
+        "to": "63 号",
+        "source_fact": "门牌36改63"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际门牌36正确；腊戌市误为佧佐市"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000398",
+      "direction": "my-zh",
+      "role": "recovery",
+      "kind": "entity",
+      "origin": "I01_train",
+      "source": "ပဲခူးတိုင်းဒေသကြီး တောင်ငူမြို့ရှိ စိုက်ပျိုးရေးသုတေသနခြံတွင် ၂၀၂၆ ခုနှစ် စက်တင်ဘာလ ၃ ရက်နေ့၌ မျိုးစပါးသစ် မိတ်ဆက်ပွဲ ကျင်းပခဲ့သည်။",
+      "source_sha256": "6a84fbd435845ada7add329accfeec38b759bd4d38806d0080778f4004308254",
+      "reference_path": "2026年9月3日，勃固省东吁市的农业研究农场举办了新稻种推介会。",
+      "contrast_path": "2026年9月3日，勃固省南古市的农业研究农场举办了新稻种推介会。",
+      "edit": {
+        "from": "东吁市",
+        "to": "南古市",
+        "source_fact": "东吁改南古"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "date",
+      "prior_edit": {
+        "from": "9月3日",
+        "to": "9月4日",
+        "source_fact": "9月3日改4日"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际日期正确；东吁市误为南古市，稻种泛化"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000202",
+      "direction": "my-zh",
+      "role": "recovery",
+      "kind": "lexical",
+      "origin": "I01_train",
+      "source": "ရာသီဥတုပူလွန်းလို့ မန်ကျည်းဖျော်ရည်အေးအေးလေး ဖျော်သောက်ကြရအောင်။",
+      "source_sha256": "3a178addd0e5b98f90edea436e1925c3a7b7baa08bcb600da2eefff09447c153",
+      "reference_path": "天气太热了，咱们来调杯凉凉的罗望子汁喝吧。",
+      "contrast_path": "天气太热了，咱们来调杯凉凉的酸桃汁喝吧。",
+      "edit": {
+        "from": "罗望子汁",
+        "to": "酸桃汁",
+        "source_fact": "罗望子改酸桃"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "lexical",
+      "prior_edit": {
+        "from": "罗望子汁",
+        "to": "柠檬汁",
+        "source_fact": "罗望子改柠檬"
+      },
+      "prior_fact_status": "wrong",
+      "prior_free_generation_evidence": "实际罗望子误为酸桃"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001643",
+      "direction": "my-zh",
+      "role": "recovery",
+      "kind": "actor",
+      "origin": "I01_train",
+      "source": "ပြီးခဲ့တဲ့လက ဘဏ်ရဲ့မိုဘိုင်းအက်ပ်ကနေ လစာပေးချေတဲ့စနစ်ကို စတင်ပြောင်းလဲအသုံးပြုခဲ့တယ်။ အရင်က ငွေသားထုတ်ပြီး ဝန်ထမ်းတစ်ဦးချင်းစီကို ဝေပေးရတဲ့အတွက် စာရင်းကိုင်ဌာနမှာ နှစ်ရက်လောက် အချိန်ကုန်ခဲ့ရတယ်။ အခုတော့ စနစ်အသစ်ကြောင့် လုံခြုံမှုပိုရှိလာသလို အချိန်လည်း နာရီပိုင်းအတွင်း ပြီးစီးသွားပါပြီ။",
+      "source_sha256": "f2137a845a087982b2104d61c0445f5b18252e3725709dea674917f9bddcdeb4",
+      "reference_path": "上个月开始改用银行手机应用发放工资。以前需要取出并逐一发给每位员工，因此会计部门要花大约两天时间。现在有了新系统，安全性更高，而且几小时内就能完成。",
+      "contrast_path": "上个月银行开始改用手机应用程序发放工资。以前需要取出并逐一发给每位员工，因此会计部门要花大约两天时间。现在有了新系统，安全性更高，而且几小时内就能完成。",
+      "edit": {
+        "from": "上个月开始改用银行手机应用发放工资",
+        "to": "上个月银行开始改用手机应用程序发放工资",
+        "source_fact": "改用银行应用的主体误为银行自身"
+      },
+      "prior_role": "recovery",
+      "prior_kind": "duration",
+      "prior_edit": {
+        "from": "大约两天时间",
+        "to": "大约两小时时间",
+        "source_fact": "两天改两小时"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际两天时长单位正确；错误将银行作为发薪主体"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000082",
+      "direction": "my-zh",
+      "role": "protection",
+      "kind": "time",
+      "origin": "I01_train",
+      "source": "လေယာဉ်ခရီးစဉ်အမှတ် UB-304 သည် နံနက် ၇ နာရီ ၁၅ မိနစ်တွင် ရန်ကုန်အပြည်ပြည်ဆိုင်ရာလေဆိပ်မှ ထွက်ခွာပါမည်။",
+      "source_sha256": "8f738d78d2343b00afaefd6547a43f00c4687cbf5fdca5d5ec5e2e53133486f8",
+      "reference_path": "UB-304次航班将于上午7点15分从仰光国际机场起飞。",
+      "contrast_path": "UB-304次航班将于上午7点50分从仰光国际机场起飞。",
+      "edit": {
+        "from": "7点15分",
+        "to": "7点50分",
+        "source_fact": "7:15改7:50"
+      },
+      "prior_role": "protection",
+      "prior_kind": "time",
+      "prior_edit": {
+        "from": "7点15分",
+        "to": "7点50分",
+        "source_fact": "7:15改7:50"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际上午7:15正确"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001736",
+      "direction": "my-zh",
+      "role": "protection",
+      "kind": "condition",
+      "origin": "I01_train",
+      "source": "ဝယ်ယူထားတဲ့ လေအေးပေးစက်က အာမခံကာလအတွင်း ဖြစ်ပေမယ့် ပြင်ပထိခိုက်မှုကြောင့် ပျက်စီးရင် ပြင်ဆင်ခ ကောက်ခံမှာ ဖြစ်ပါတယ်။",
+      "source_sha256": "f0a5235352297fd95563f8d1d9eac8220b2c4c8935cdc34f34b0a818cdde8df4",
+      "reference_path": "所购空调虽在保修期内，但若因外力撞击导致损坏，仍需收取维修费用。",
+      "contrast_path": "所购空调虽在保修期内，但若因外力撞击导致损坏，无需收取维修费用。",
+      "edit": {
+        "from": "仍需收取维修费用",
+        "to": "无需收取维修费用",
+        "source_fact": "需收费改无需收费"
+      },
+      "prior_role": "protection",
+      "prior_kind": "condition",
+      "prior_edit": {
+        "from": "仍需收取维修费用",
+        "to": "无需收取维修费用",
+        "source_fact": "需收费改无需收费"
+      },
+      "prior_fact_status": "retained",
+      "prior_free_generation_evidence": "实际外力损坏仍收维修费正确"
+    }
+  ],
+  "limits": "16 same historical TRAIN sources. V1 intended labels audited against already existing free-generation receipts before any I23 inference. V2 targets the actual erroneous fact for recovery or retained fact for protection; one omitted prohibition diagnostic separate. Canonical contrasts are source-grounded but not necessarily actual output strings, nor independent gold. 5 recovery each direction, protection 2/3 and zh-my diagnostic1. No native/dev or new inference; no quality claim. V1 preserved.",
+  "predecessor_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
+  "source_evidence": {
+    "i01": "c3faa4110c19885f2151e802ef023cb48254c7e3a624794b3e66583c209eb363",
+    "i10": "3d370c05eaeedfaef525a9af55c4545c5cc0cec268d6eb7f39bf5684e2b0117d",
+    "p0": "b7e4db85cfb6976bc3d30667b8815754f40a0089b4d3658ec841af5853394e51",
+    "readback_job": "job_01M93RDAPA00MKDPFMGEYK07GB"
+  },
+  "expected_counts": {
+    "zh-my/recovery": 5,
+    "zh-my/diagnostic": 1,
+    "zh-my/protection": 2,
+    "my-zh/recovery": 5,
+    "my-zh/protection": 3
+  }
+}
