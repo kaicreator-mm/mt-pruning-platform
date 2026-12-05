@@ -8,6 +8,15 @@
 - [D01–R30 历史回溯](hy-mt3-d01-r30-history.jsonl)：HIST-001–018，18条，覆盖早期原型、真实模型解剖、采样协议、代理搜索失败、指标校准、物理部署、量化与训练、执行恢复。
 - [R27–R32 持续经验记录](hy-mt3-r27-r32.jsonl)：EXP-001 起，持续增量。与历史回溯交叉引用是有意的：同一方法的早期发现与后继验证可以关联，不计为独立重复实验。
 
+## 详细手册（本分支为经验文档的维护入口）
+
+- [01 模型解剖、有效子网络与物理剪枝](handbook/01-architecture-and-pruning.md)
+- [02 计算轨迹、功能定位及最小能力恢复](handbook/02-traces-and-capability-recovery.md)
+- [03 数据、受控训练、量化桥与真实任务评价](handbook/03-training-quantization-and-evaluation.md)
+- [04 实验工程、证据组织与经验迁移](handbook/04-experiment-engineering-and-reuse.md)
+
+独立分支从原研究分支 exact commit fe502034689286595d6dee5881eb958e92ad0d45 建立。实施代码仍以 research/r32-capability-recovery 和原始 Issue 为事实源；经验分支后续只更新文档、索引和必要模板，按实际收据增量同步，不要求合并整条执行分支。当前两份JSONL共37条唯一记录（18历史+19持续），其中有关联/重叠经验，不代表独立实验数。EXP-019 是新语义续写结果及正在执行的训练方案，不是训练终态。详细手册是基于原始记录和研究推导的方法总结，不声称所有旧原始文件已重核。
+
 ## 历史来源导航
 
 | 研究阶段 | 主要事实源 | 应提取的经验 |
