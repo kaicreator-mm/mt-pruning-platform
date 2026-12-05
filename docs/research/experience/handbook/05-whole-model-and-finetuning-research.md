@@ -168,3 +168,22 @@ my-zh decode两个单项teacher KL都低于Fusion，真实native200任务反而F
 下一项已提交的可证伪假设：s214→A的Attention增量是否集中于先前路由和MoE轨迹热点。将192个真实部署Attention目标划分为热点L17–25及L40–47（68张量）与其余31层（124张量），精确复制对应已舍入payload至s214，其他权重保持；复用已有s214与A端点，仅新增24条相同显式路径。组级干预不能证明单层因果或普遍重要性，也不因组的正负结果直接改变剪枝掩码。新层带实际构建和GPU评价尚待终态。
 
 实际路径result SHA 9894cdd2f6aafef73fd6d88710a38ea149ccdf2b2a7b006d34ac00057a59b48a；控制器job_01M92EWQY100GKYGD5JGPM2BY8 exit0；独立文件读回 job_01M92F7APE00WSY0266ZXRJB63 exit0；分项代码 a3dcf3afdc0a5fbae68fe98536085b4520bd74a8、SHA781e4506ef73961bd81543ad462e08a7eb57f4779829a06086d6618628d5f1a8，job_01M92F9VGZ002VHYDA5VA0AJX2 exit0，decomposition SHA c1177457ab0be5bd40e17a8a4670b2f7073dcea1dd92299f33d786582eb811a1。层带代码 e3519879f7f25b4e78aeb1fac343044ce8371dd2、runner 96f46ef23e4ee432cadcf6265de52acf33445ebf；job_01M92FDEEC009EWWCY47VEQEYJ running。无新优化器更新或正式资格。
+
+## 12. 层带干预反例：轨迹热点不等于功能贡献（EXP-033）
+
+两组真实部署权重已构建并核验766张量。hot(L17–25/L40–47)68 Attention张量，other124；文件均11294002976 bytes，SHA分别9fb885c8c94a7a705a192821d1db18cc1a0aaad09a938323e8b4bc570713bfc5、bf27eafb020f46ea3dce0ad2719325aa04854c867587b74909ed211dbc7315ef。实际新增24条相同显式路径，复用0/A，全部SHA读回确认。
+
+| 对照 | s214 | hot | other | full A |
+|---|---:|---:|---:|---:|
+| bulb | -1.059785 | -1.062687 | .443474 | .569110 |
+| year | .428301 | -1.018043 | .040266 | .056779 |
+| quantity | -.596777 | .519985 | .414643 | .151695 |
+| unit | 4.551913 | 4.634419 | 2.991104 | 3.076140 |
+| entity | -.351302 | -.236352 | .443537 | 1.553011 |
+| date | -2.241518 | -1.730257 | -2.186760 | -2.351329 |
+
+灯泡首分歧hot-.092915/other+1.354115/full+1.477785，非热点贡献明显。数字总交互-1.379710，两个单组均好于完整组合。年份总交互+1.462857主要来自EOS+1.377341，去除EOS仅+.085516。实体组合总交互+.994524；单位非热点组削弱正确首分歧。不能把内部变化较大的层视作功能集中区，亦不能认为热点组无用。层带大小不同，固定一个anchor及既有Attention增量，六个开发语义对照并非总体能力或单层/单头归因。保留路径分解与反例。
+
+后继已提交同一native200双向任务的hot/other真实生成（各202请求），复用s214/full A，配对检验及风险语义诊断，避免继续任意细分搜索。实验结果尚未取得，不改掩码、不重训、不晋级。
+
+构建及路径controller job_01M92FDEEC009EWWCY47VEQEYJ exit0 (4m2.254s)，24文件读回job_01M92FNE2800AG7Q8MJBXF1V5F exit0；receipt SHA f210d54df8e9f260c85401fdadb048e838b840e78cf9889540ff214de92a6e87，result SHA c40aac1546356db44e165f069e4f17f9f220f9afd77fa30631122418bdac43ae。native分析代码 df5af3906d8d428c7f6b1fe233d4d023ffd59e63、SHA f62ae819bb0704ba59809ad053a83dd7bd7a09a00400d2501d77ddc3eac3cfa2；runner 0ddde583422ea6eefe258c04e25b917ba17e5a3f，controller job_01M92FS1YV00TQTX43XZ29ZCF1 已提交。
