@@ -8,6 +8,10 @@
 - [D01–R30 历史回溯](hy-mt3-d01-r30-history.jsonl)：HIST-001–018，18条，覆盖早期原型、真实模型解剖、采样协议、代理搜索失败、指标校准、物理部署、量化与训练、执行恢复。
 - [R27–R32 持续经验记录](hy-mt3-r27-r32.jsonl)：EXP-001 起，持续增量。与历史回溯交叉引用是有意的：同一方法的早期发现与后继验证可以关联，不计为独立重复实验。
 
+## 详细经验文档维护分支
+
+已建立 [research/model-pruning-experience](https://github.com/kaicreator-mm/mt-pruning-platform/tree/research/model-pruning-experience/docs/research/experience)，详细四章手册在该分支。此执行分支保留原始简要索引和增量事实记录，详细文档以经验分支为入口；每次新实验终态同步证据、适用边界及决策，不要求反复合并研究代码。当前共37条唯一经验记录（18历史+19持续）。
+
 ## 历史来源导航
 
 | 研究阶段 | 主要事实源 | 应提取的经验 |
