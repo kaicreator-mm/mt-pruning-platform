@@ -387,3 +387,19 @@ controller job_01M92TQYV200EJQJ4ZT1TAFFP5 exit0，32/32 raw SHA，result6ec845a2
 冻结原anchor/role及可信绑定consumer SHA21d18ccc2d086e4a005c4282e7253e76a14d00375aef44e962537309cc29681b。wrapper ffd99bdf6df1fd88a29e042334c57480fdb6cb20 SHA58148b48d52e4f2c1f31e116e12e02d9902c32f45992636ead741b12ccf552f2，语法通过。原native32 paired plan缺source_sha字段，仅在pinned native200逐项ID/source/reference/prompt_ids/direction核对后派生，不改原始计划。CPU consumer job_01M92W2D8900P37Z1BH0AWK7J3已提交，等待原生GPU完整终态；对两种实际输出分别使用同冻结规则及错配负对照，不重复GPU。原生面板曾参与外部设计，不能计新独立来源。
 
 另从冻结dev400排除原216组和train/native200规范化源后，全部21条显式数字来源（6/15，source-only筛选，无按实际错误挑选）。C++39f92b8e299387b0b6407368095df2baf8c88524，observe-only binary9d13fa856335d626b26080dae131828a5b2d277b4c21add0f15017ba7b03b612，runner027efa7cef7d5f3880060312dfec87cf4662d0ff SHA63514c63399f8d676ea06834486ac5e8d34a88b0bb23759a32aa856b63f4f894。plan83556fe9508f4b8fa52ca75b69f4d5954eb1756f35d2aab8dce577875c368672、input6130d02aab7801d1b241dd23deddb6c1437db8c90af13f026a3ba3a9be4f4f89已实际冻结。controller job_01M92VX19S00GDFFYASQ2SXDT5 active，有界等待当前native释放GPU，再按共享lease执行；完成后原consumer实际绑定消费。无新训练、内部补偿或规则调整，数字富集非总体质量。10:29:50Z native50/64，尚无新终态；不提前登记新增事实修复。原14处记录保持不变，K64 Fusion、质量门槛、K48暂停不变。
+
+## 47. 原生跨域L18实际终态及内外共同消费（EXP-073）
+
+job_01M92VBHTE00WBZYX979GY34HN exit0（17m3.830s），64/64 raw SHA；result4093063d59d7c2010dee61e12426fbadbbaea2b338218279ec7b9fb5a2169875。32 native zh-my，observe/L18 chrF++35.085664/35.325839，paired mean+.289540 CI[.016081,.631825]，13 token改变，无截断或route miss。跨域改善明显小于前两批；指标变化部分来自分词/措辞，id418数量级严重错误仍在，id193七次冠军错误仍在。外部CPU job_01M92W2D8900P37Z1BH0AWK7J3 exit0，64实际译文0修改，错源/token/ID各64拒绝，result e470259f26a82c3a5ec155289c4860fd497612789d0900b8a6faf67e8ec53856。同一面板内外贡献分离，不把64次输出当独立64源或零修改当准确率。仍不晋级。
+
+## 48. 新21数字留出冻结外部记忆终态（EXP-074）
+
+job_01M92VX19S00GDFFYASQ2SXDT5 exit0（12m32.729s），21/21 raw SHA，generation result0cd7d9d511f917acff2bfb6a8b6431baf2fa34465cf2278ad352bbb098881982，bound consumer result c33cadaf4af967a4ef755f8aeb1215f281c9293c65546af7f49cea064480147a。所有符合条件的剩余显式数字源6/15；冻结anchor/role。20完整消费、1 length原样回退。zh-my corpus46.548087→48.986927、my-zh29.411270→30.947505；4译文6个源文正确事实编辑，3 anchor及3 role：2622→2026、7→12月、2000→1000公斤、合同有效期2026→2027、2→11月、22→28日。合同编号、出口吨数和专名仍错。错源/token/ID各20拒绝，无观察到实际新增误改；累计20个不同正确编辑，不是总体准确率或完整翻译。数字富集开发源，非独立正式质量，不拟合或部署。
+
+## 49. 数量级显式单位诊断与低样本边界（EXP-075）
+
+代码2d02e2f1ac12558631df22a221c208125cb78345，job_01M92WNCEZ00DKJXJF4FZWAG69 exit0，result3132a84b49d1a4f35ec53452156352e383264bdfac2299f624735496bcf3ec60。Fraction归一显式数字倍率，5 fixtures，train2000明确源倍率4（zh-my1 match，my-zh2 match/1 mismatch），万→သန်း1组、သိန်း→万2组，训练支持过低。315历史输出记录含源重叠；native200 id418两方向均严重数量错误，zh-my重复两侧单位，my-zh显式单位数目不匹配；新native32两臂同例未恢复，不重复计数。仅诊断，无编辑。数学单位换算可确定性知识化，但角色/跨度及符号、复合表达尚不完整，不强制自动修复；不为稀疏覆盖扩大复杂预测。
+
+## 50. 同joint gate的L18 M/D真实拆分（EXP-076）
+
+在原native32中选全部13 token改变来源+3 hash选不变控制，16后验诊断源。固定原侧车、decode observer及joint gate（不是旧reroute专属gate），仅M保留专家混合、仅D被删专家预测，共32新请求加4 observe/joint历史见证=36。代码cc75cfc96d61f530531ab389f9af8b620d32bc82，binary9e6193ab9f78374b64e1eff5980ca6bfd90d1938f4222383ff196ab9844cdacd，runner435e88dcaea388a5f83357d6147c0551671913dd，plan0410b7bf3b1a019c4b2fd3b387dceb0d8d172f0db01bda483c3c35b5a9e957ed，input033551643e96560098e6ab639ef3e13859780b0d5f7752d30b0282c4b76acd89。controller job_01M92WK0ZF00NQFTHNH7A9YJ1M active，上一numeric任务终态后实测5/36，终态未取得。同gate拆分防止错误将gate差异归因D；非总体或独立质量、未晋级。Fusion和门槛不变，K48暂停。
