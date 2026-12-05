@@ -251,7 +251,7 @@
     {
       "id": "I12",
       "priority": "P0",
-      "state": "READY_BOUNDED_RUNTIME_PROBE",
+      "state": "COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE",
       "depends_on": [
         "I11"
       ],
@@ -264,7 +264,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-127–128",
+    "experience": "EXP-129",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -311,7 +311,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I11 actual eight hooked routes and one bounded same-hidden CPU local screen pass; not causal or new quality. I12 ready for actual intervention and new TRAIN source confirmation. Fusion incumbent, I07 blocked, K48 paused. 128 ongoing+18 historical=146; common experience blob842c17f13d312987e57859228e26d721995ce2f7.",
+    "notes": "I12 actual 12 forward terminal with all observation/slot checks passed, both targets positive but fraction below frozen .05. No new source or quality expansion for this configuration, no threshold change. One extra CPU expert evaluation is diagnostic only. Fusion incumbent, I07 blocked, K48 paused. 129 ongoing+18 historical=147, common blob ab0e5504588a870dce863d57b88f98a625c8e8e3.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -674,9 +674,39 @@
       "quality_gate_passed": false
     },
     "I12": {
-      "status": "READY_BOUNDED_RUNTIME_PROBE",
+      "status": "COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE",
       "candidate": "L43:original122",
-      "started": false
+      "started": true,
+      "terminal": true,
+      "cpp_commit": "6543526d2afb96904a6aeac0b9d32a337514fefc",
+      "python_commit": "a5477fc6eaa3f7a977b49dd1e5f989a5ad00c68d",
+      "controller_commit": "9f417d6d8601815ef052a675953aba785e19c699",
+      "binary_sha256": "8c30bfd7e16f5b4389e5ada929c63a4fd1eff2effc35f9deee31ac3d72812759",
+      "sidecar_sha256": "7120613a453ca69a05a952631732fb5c937cf1c8470e2220407857a6dad48bea",
+      "plan_sha256": "79ca1ae852ba30cfcd74e9723d3aace60ffb1c178df1844032fba8ccc364193c",
+      "job": "job_01M93H6W7C00RGDW5XKTV7Z9KE",
+      "exit": 0,
+      "result_sha256": "82f8f2a4d916fd7ee73e689cb6ce03e72f08c7619fac5ff1887dfb838ab595c8",
+      "readback_job": "job_01M93H8QZX00ANQGZB0Y0YR0H5",
+      "actual_forwards": 12,
+      "raw_files": 24,
+      "off_historical_kl_max": 0,
+      "observer_kl_max": 0.00017570296281718472,
+      "slot_matches": 4,
+      "witness_gate": true,
+      "margin_gate": false,
+      "margin_deltas": [
+        0.11155128479,
+        0.04842567443899998,
+        -0.030807495119999473,
+        0.03183841704999946
+      ],
+      "target_min_gain": 0.05,
+      "control_max_drop": 0.25,
+      "new_source_validation": false,
+      "free_generation": false,
+      "model_mutation": false,
+      "extra_cpu_expert_evaluations_per_patched_position": 1
     }
   }
 }
