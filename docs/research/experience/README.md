@@ -10,7 +10,7 @@
 
 ## 详细经验文档维护分支
 
-已建立 [research/model-pruning-experience](https://github.com/kaicreator-mm/mt-pruning-platform/tree/research/model-pruning-experience/docs/research/experience)，详细四章手册在该分支。此执行分支保留原始简要索引和增量事实记录，详细文档以经验分支为入口；每次新实验终态同步证据、适用边界及决策，不要求反复合并研究代码。当前共41条唯一经验记录（18历史+23持续）。
+已建立 [research/model-pruning-experience](https://github.com/kaicreator-mm/mt-pruning-platform/tree/research/model-pruning-experience/docs/research/experience)，详细四章手册在该分支。此执行分支保留原始简要索引和增量事实记录，详细文档以经验分支为入口；每次新实验终态同步证据、适用边界及决策，不要求反复合并研究代码。当前共42条唯一经验记录（18历史+24持续）。
 
 ## 历史来源导航
 
