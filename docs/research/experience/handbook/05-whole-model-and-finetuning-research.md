@@ -103,3 +103,18 @@ KL定义为 KL(p_teacher || p_candidate)，按样本内观测位置平均、再�
 精确复制已舍入F16权重，不再执行浮点增量计算、不重新量化、不修改Router/Routed Experts等430个非目标张量、不重训或恢复optimizer。两组互补，验证766张量布局及全部实际payload来源。固定s214起点下，该设计可以度量组件组改变造成的实际条件效应，而不是把权重范数占比解释成知识占比。对同一指标Y，Attention在FFN关闭时的边际效应Y_A−Y_0，在FFN开启时Y_AF−Y_F；FFN类似；交互对比I=Y_AF−Y_A−Y_F+Y_0。对逐句指标可配对bootstrap；corpus指标的交互与逐句均值交互分开，非线性指标不能解释成线性神经计算分解。分方向、阶段、关键真实语义现象及路由状态报告。
 
 只新运行两个候选native200（404请求）及原12校准源48份on/off轨迹，复用s214/fusion端点和已采集全层数据。任务已实际提交CPU构建及条件式GPU评价。此为特定模型、特定anchor与既有融合增量的机制干预；不证明普遍模块重要性或训练时独立性。研究允许退化，只要能区分假设；候选晋级仍需实际质量与独立门槛。代码[component-intervention.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/79faf1e7ad37b34f0883b1d48fd5ef39d199d5b2/scripts/r32-recovery/component-intervention.py)，[runner](https://github.com/kaicreator-mm/mt-pruning-platform/blob/48c0781236c1556d38ab09343734f21da45ae1c5/scripts/r32-recovery/run-component-intervention.sh)；实际构建已完成06:15:58Z，rc0。两模型均11294002976 bytes；Attention模型192个目标全部改变、574其他张量与s214逐字节相同，FFN模型144目标全部改变、622其他张量与s214相同；全部766张量payload、布局及文件SHA验证通过。receipt SHA54e7f45a2b900bad07139fc8f17642fdf6a8ac356394026ff0ef19fdef475dd4，Attention SHA a7c03fb9217629581c59f01ae492fd1f9d40d035720011a181aa514dc37698c2，FFN SHA a25e442403b4bef8aba3c8605d74969384b625c4ddd40c0ae72ee0e13b2d9b5b。实际native200已开始，06:16:32Z attention 8/202，GPU96%/11295MiB；尚无任务质量或新轨迹终态。
+
+## 8. 组件干预真实任务终态（EXP-029）
+
+实际新增404请求完成，四臂202请求对象完全相等；每臂200唯一、2重复raw token相等；全部request/response/server log SHA核验，复用两个历史端点，无重复基线推理。以下为固定开发面板（非正式独立质量）：
+
+| 方向 | s214（0） | Attention（A） | FFN（F） | Fusion（AF） | corpus交互 |
+|---|---:|---:|---:|---:|---:|
+| zh-my |36.787106|36.955118|36.974223|37.110449|-.031786|
+| my-zh |18.507605|18.697982|18.468096|19.432519|+.774046|
+
+逐句等权交互均值分别+.032108、+.313134，10000次配对bootstrap seed127的95%区间[-.798384,.781003]、[-.610639,1.311015]。单项条件边际的区间均含0。my-zh全融合相对锚点的逐句均值+1.198978，区间[.156617,2.428357]。不能据此断言普遍正协同；也不能因FFN单项corpus变化-.039509就排除其条件贡献。zh-my四臂length finish分别1/1/1/0，只有完整组合消除原截断，语义仍须检查。20个风险样本由交互极端、finish变化、数字flag变化并集选取，不是代表性样本。
+
+复用原则：已有完整增量和锚点时，先按真实部署张量边界做两个互补条件，保持其余payload与运行协议，不重训、不重新量化。非线性任务指标的corpus差中差与逐句不确定性分开，报告条件边际、语义和完成性。固定前缀轨迹可帮助定位候选机制，但其相关差异不等于局部因果。后继按实际48新轨迹和风险语义决定少量高价值局部干预，不直接展开任意权重网格。
+
+实际分析代码commit 5fdfa8d5e9d0bda842ee038cd86a283090a678eb，SHA dd50774439bd277d270b1057650bbde6d8a33f991df403e06a0c49f40942f433；V100主机CPU job_01M92E077M00HG4M2X39ESF61W exit0；factorial-native-result.json SHA c47861421d8685a05742b4514afe9fd7db04da46c16243197fab6ea0e94e6007；factorial-risk-cases.json SHA af1494b81a90b65ffc8ed08c81506505002f6503185b83af2565ef6393fd893c。此记录时48新轨迹尚未终态验证，无新训练及正式资格提升。
