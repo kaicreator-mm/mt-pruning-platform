@@ -165,6 +165,10 @@ I05/I06 两 controller exit0，实际导出各11294002976B/336映射/430未修�
 
 | ID | 优先级 | 状态 | 依赖与范围 |
 | --- | --- | --- | --- |
-| I08 | P0 | RUNNING_BOUNDED_PATH_DIAGNOSTIC | I06负终态→只诊断（不回边、不替代I07）。两个新部署臂各8条原冻结路径；复用teacher/Fusion；累计/均值/first/suffix/EOS与首步NF4桥接对照。 |
+| I08 | P0 | COMPLETE_SCOPED_LOCAL_EFFECT_DIAGNOSIS | I06负终态→只诊断（不回边、不替代I07）。两个新部署臂各8条原冻结路径；复用teacher/Fusion；累计/均值/first/suffix/EOS与首步NF4桥接对照。 |
 
 I08实际controller job_01M935V0ZK0048FHGEHKWP9J2J，plan a2ba8dd484dee2db676687b46dffc44b8dac5bc36bf69602b8f885fd42f990b0，观察1/16 capture，未终态。若局部目标改变但自由生成未改善，仍不晋级；若无明确新证据停止训练配置，不盲增规模。经验两分支共同blob1e3a729d510e7c430ae42b3096399b8ce885fd47，107 ongoing+18 historical=125。
+
+### 波次四 I08 实际终态（EXP-108–109）
+
+I08 controller exit0，16条真实路径，result8595cf6b73df1bc6f9b2d205e8c66289639aafb2e49f8677050bb3bb1681a47b。Fusion/CE/contrast均值margin time .012657/.017134/.011268、fraction .020176/.019869/.024385、action -.930134/-.275209/-.172769、role -.609142/-.160959/-.078474；对比损失3/4局部改善但无任务质量晋级，role累计与均值符号不同。CPU真实checkpoint几何job_01M9368B4G00EP6EVFEND84XT1 exit0，result689bbabd5bf605e6038c71026fa5b4a7d21e015bf6402e1c847cd41076d62d0c；两臂2BA更新cosine .970511，差分范数为CE的24.3252%，未证明因果。下一研究取舍：区分共同与差异更新、保护Fusion原能力，需独立有界假设，不自动扩量。I07保持BLOCKED_QUALITY_GATE，K48暂停。经验127条（109 ongoing+18 historical），双分支共同blob799ab87aa791912a6263f9bf05db14e6904ee71c。
