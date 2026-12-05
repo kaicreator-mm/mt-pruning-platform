@@ -222,7 +222,7 @@
     {
       "id": "I10",
       "priority": "P0",
-      "state": "RETENTION_MATCHED_TRAIN_CONTROLLER_STARTED",
+      "state": "RETENTION_CE_TERMINAL_RETAIN_RUNNING_EVAL_GATED",
       "depends_on": [
         "I09"
       ],
@@ -235,7 +235,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-118–119",
+    "experience": "EXP-120–121",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -282,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I10 actual CE step3 verified; retained path KL becomes nonzero after first update. Matched exporter deployed syntax pass, not executed. Training terminal unknown. Fusion remains, I07 blocked, K48 paused. 119 ongoing +18 historical=137 experience records; common blob6e2325de443944daa2a18bb7a211ee11649faf20.",
+    "notes": "Actual CE terminal 11 steps, retain first step verified. Downstream export/eval and analysis gated controllers started; no new export/quality terminal. Assistant receipt analysis measures pre-update KL not endpoint. 121 ongoing+18 historical=139, common blob3923363855948623546018e11d028e6683561344. Fusion incumbent, I07 blocked, K48 paused.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -408,7 +408,7 @@
       "quality_gates_passed": false
     },
     "I10": {
-      "status": "RETENTION_MATCHED_TRAIN_CONTROLLER_STARTED",
+      "status": "RETENTION_CE_TERMINAL_RETAIN_RUNNING_EVAL_GATED",
       "selection_job": "job_01M939N0B300VWTE36X1P0PE37",
       "panel_sha256": "6d396bad8a871e282780a6dd22d9dfcc070ac997f7e5e2411518307f81482924",
       "probe_job": "job_01M939P4JX00YV2XH94D3XWFFQ",
@@ -467,8 +467,8 @@
       "train_controller_job": "job_01M93DGZS4008T79SHMHDJ62BJ",
       "train_terminal": false,
       "train_steps_verified": {
-        "ce": 3,
-        "retain": null
+        "ce": 11,
+        "retain": 1
       },
       "step_probe_job": "job_01M93DP6B000SDGH1XGXH306AW",
       "ce_step2_retention_kl": [
@@ -479,10 +479,32 @@
         0.0001940248184837401,
         0.0035340923350304365
       ],
-      "ce_peak_allocated_mib": 10932.314453125,
+      "ce_peak_allocated_mib": 11065.88623046875,
       "export_code_commit": "fefc34046e3b3106b47d386ebeff33ccb3bbc37b",
       "export_code_sha256": "8ed79a601b01cd34e43391ee73f439ad9a57db81380876014c85ef7516d897cd",
-      "export_status": "DEPLOYED_SYNTAX_PASS_WAIT_BOTH_TRAIN_TERMINALS"
+      "export_status": "CONTROLLER_STARTED_WAIT_BOTH_TRAIN_TERMINALS",
+      "ce_terminal": true,
+      "ce_result_sha256": "db0e784d35e228b4848c307a7d94174ff1e8b10c86daa5775af456d5e2f4615a",
+      "ce_checkpoint_sha256": "3486cf03b3ec4be0a15bc854f44cf6d8f19681f461e60bc50d40414908b03f66",
+      "ce_changed_adapter_tensors": 672,
+      "ce_peak_reserved_mib": 13996,
+      "ce_step2_11_mean_kl": [
+        0.0005259946512524039,
+        0.0027850996237248184
+      ],
+      "ce_step2_11_max_kl": [
+        0.001158533152192831,
+        0.00543927401304245
+      ],
+      "ce_terminal_probe_job": "job_01M93DY0A600MQ3BNQQZG5Y2A2",
+      "retain_step_probe_job": "job_01M93E11QK00YV3PFFMS09GVD6",
+      "export_eval_controller_commit": "69f9bd3c00064b3ff3cb93a750fde012e98fa526",
+      "export_eval_controller_job": "job_01M93DZM6H00Q6A32CZNK1TAKS",
+      "paired_analysis_commit": "0f840b983b2551cede8facbb0147d7e8552a82c0",
+      "paired_analysis_job": "job_01M93E1VZT00353YZK3DS5V4FM",
+      "native_baseline_raw_verified": 606,
+      "new_evaluation_requests_planned": 440,
+      "eval_terminal": false
     }
   }
 }
