@@ -256,3 +256,7 @@ I22最新租约rc75，实际进程清单确认其他Domain-Harness任务使用mt
 ### EXP-146：I22负载等待及I23完整评分模块合成集成
 
 SSH已恢复，GPU实测0MiB/0%，disk66G free。I22单一合法dispatch job_01M93QGQYZ003GHBWP9GWX9VPA code SHA OK，STEP_BEGIN waiting_for_load；最新probe job_01M93QQZ2V00KP48HB92H16YKP exit0，load1=12.25，服务inactive，无结果；既有lease-step门槛<5.0，I22 LOAD_WAIT_DISPATCHED_NOT_EXECUTED，不重复提交。I23助手环境还原精确Git blob651225e5a5bae0f5754ef5d8c2610665a5dcf534、SHA97d5db94b748299f8a32252d1492c60244a14677613466e84c6dbd277b351963，完整analyze合成64capture/16对/32模型对，6项集成通过，解析概率容差1e-12，实际prefix logits和prompt不匹配均拒绝且不产生结果；test4deafbe16faaa9c99a83d1285ac9f0d762f6fdf2。仅合成analyze，不是实际prepare/tokenizer或GGUF；I23原部署阻塞保留。Fusion保留/I07 blocked/K48暂停。经验164条，共同blob2443887ccb10ab6c2033b6a5cf24e03255c4ae10，DAG无环检查通过。
+
+### EXP-147–148：I22 实际输出头终态及 I23 事实级 V2
+
+I22单一既有job_01M93QGQYZ003GHBWP9GWX9VPA负载4.71准入，exit0；result fb620359bfb3ea6c09a7654ac8d88390d3a20c13baf226ff04774161491dae8f。三模型head/norm原始hash相同，实际on logits重建argmax18/18，最大margin误差.014271、KL.0000544，I21有效5/5通过；原排除:298不恢复资格。原末层hidden接近5/5，RMS归一化后4/5，pair margin接近3/5。I22 COMPLETE_SCOPED_READOUT_BRIDGE_PASS，不将几何接近当作决策充分条件。I23历史真实自由翻译逐事实审计：V1原16对比目标4错误、11已保留、1不确定；原12恢复意图中7个事实已正确。V2保持16源/正确路径/hash不变，9对比调整至实际错误事实，恢复5/5、保护2/3、诊断1/0；manifest b7b02d3c18e4b9cf6767a6c817016a0e81e0dc79，scorer9328db9eb9fef5c38f0e754c8cfcce29a7f55304，score_file原字节一致，V2静态校验通过、未执行prepare/analyze及实际模型。旧部署安全阻塞保留，readback GPU10829MiB/83%、disk66G。I23 FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED。Fusion保留/I07 blocked/K48暂停；经验166条，共同blob e165ae560ff10c4c48f4874ef50a8aaf856fe043，DAG无环检查通过。
