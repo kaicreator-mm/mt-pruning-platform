@@ -459,7 +459,7 @@
     {
       "id": "I27",
       "priority": "P0",
-      "state": "IMPLEMENTED_NOT_EXECUTED_GATEWAY_CONCURRENCY_BLOCKED",
+      "state": "COMPLETE_SCOPED_SIX_EXACT_INCREMENTAL_WITNESSES",
       "depends_on": [
         "I26"
       ],
@@ -2089,7 +2089,7 @@
       }
     },
     "I27": {
-      "status": "IMPLEMENTED_NOT_EXECUTED_GATEWAY_CONCURRENCY_BLOCKED",
+      "status": "COMPLETE_SCOPED_SIX_EXACT_INCREMENTAL_WITNESSES",
       "runtime_readback_job": "job_01M948THAC00CCYZEE158KR95C",
       "runtime_profile_readback_job": "job_01M948V3T000E76S8Q3HC7WZ96",
       "observer_profile": {
@@ -2114,12 +2114,29 @@
       "plan_analysis_commit": "c69a8f0a8018889d60bc4643a8ba6279ec74ef55",
       "py_blob": "727c5b03285094bc8b199d6442d60329ee4bd3c6",
       "expected_witness_paths": 6,
-      "actual_witness_paths": 0,
-      "actual_build": false,
-      "actual_deploy": false,
-      "actual_dispatch": false,
-      "blocker": "Gateway CONCURRENT_JOB_LIMIT 4/4; submission rejected before job start. Do not cancel other tasks. Last earlier resource readback GPU idle; latest GPU state unknown.",
-      "next_action": "When Gateway has a free slot, compile exact C++ against pinned existing runtime and prepare 6 actual original paths. Shared lease admission, serial CE/first full-offload witness, stop at first mismatch; do not rerun I26B. No actual model or training claim before receipts."
+      "actual_witness_paths": 6,
+      "actual_build": true,
+      "actual_deploy": true,
+      "actual_dispatch": true,
+      "blocker": null,
+      "next_action": "Use qualified exact incremental runner for a bounded reciprocal one-token intervention, with in-place decode and strict natural/self-branch controls, never repeat I26B appended-prefill execution. Freeze intervention plan and source lineage before actual execution. No model mutation, native training or promotion.",
+      "exact_witness_paths": 6,
+      "matched_tokens": 1865,
+      "controller_commit": "2fe7abc3446d81132f57ed275fb93425160749d7",
+      "build_attempts": {
+        "first": "job_01M94956SB00QA3TD1XX6RYHKJ",
+        "second": "job_01M9496WVQ00TDKC3EV87YC0KV",
+        "failure": "-llama asks linker for liblama, explicit existing library paths corrected; no library mutation"
+      },
+      "execution_job": "job_01M949841200V8CC1PG0XYAW5Q",
+      "execution_exit": 0,
+      "binary_sha256": "cd967ee22b549fa468c3a49187cc4b8575d57f0c9ac423ff3c4325a9487ffcf8",
+      "plan_sha256": "4a7cd817470bc67267fa4ead47d1af264ef8a4e608b9f9eecbe93f995bd8fac2",
+      "result_sha256": "4ba915b18e6367e7cf6c39b29ee9b24cfcf2892864bd614a6f60e44241162996",
+      "readback_job": "job_01M949A12Z00G7VXKJFRZ6D3YC",
+      "result_commit": "0e7e71257a5c75b4af0be8e0da1f5cb4a60fcb0a",
+      "verified_output_files": 6,
+      "causal_intervention_admitted": false
     }
   }
 }
