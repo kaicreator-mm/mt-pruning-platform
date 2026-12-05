@@ -473,7 +473,7 @@
     {
       "id": "I28",
       "priority": "P0",
-      "state": "ACTUAL_BUILD_PREPARE_COMPLETE_INCREMENTAL_INTERVENTION_DISPATCHED",
+      "state": "COMPLETE_SCOPED_CAUSAL_LOOP_ENTRY_POSITIVE_RECOVERY_CONDITIONAL",
       "depends_on": [
         "I27"
       ],
@@ -2153,7 +2153,7 @@
       "causal_intervention_admitted": false
     },
     "I28": {
-      "status": "ACTUAL_BUILD_PREPARE_COMPLETE_INCREMENTAL_INTERVENTION_DISPATCHED",
+      "status": "COMPLETE_SCOPED_CAUSAL_LOOP_ENTRY_POSITIVE_RECOVERY_CONDITIONAL",
       "cpp_commit": "194fc7be50e2f54ead175d237e00f85f3f9e98a2",
       "cpp_blob": "1eb9650d62545a45f96f697b5e643a397827da9b",
       "py_commit": "11f4accc5dd39726baf64043afcb70117ead69af",
@@ -2166,13 +2166,42 @@
       "binary_sha256": "f6f22abe34ca44618967959e03be883c75f4a64f33fe303c30c98615759dd8ae",
       "plan_sha256": "a5dc298aeece893f0a01476e8a338551d3b773f857f52b6a7488ad55df7865eb",
       "expected_paths": 12,
-      "actual_paths_verified": 0,
+      "actual_paths_verified": 12,
       "training_admitted": false,
       "branch_positions": {
         "direct-dev:zh-my:298": 115,
         "direct-dev:zh-my:866": 67
       },
-      "next_action": "Read existing actual I28 job; verify all natural/self controls and raw hashes, report swap paths and source meaning. No duplicate dispatch."
+      "next_action": "Do not tune on native200 or implement oracle-token policy. Search existing source-distinct historical TRAIN trajectories for comparable recurrent decision failures before any additional GPU or training. If sufficient distinct cases cannot be grounded, close scoped mechanism rather than increase low-frequency cases. Fusion incumbent; K48 paused.",
+      "actual_execution_exit": 0,
+      "actual_controls_pass": 8,
+      "actual_controls_total": 8,
+      "total_generated_tokens": 5735,
+      "raw_trace_files_verified": 12,
+      "actual_result_sha256": "0b8d3bd8df94340bf310da66909f0b6c82c02dda19de31b8a08978134daafbd6",
+      "result_commit": "8579f99bebe1259979359b65eca041a910f9bcfe",
+      "readback_job": "job_01M949N88P00D58ZRBHE0K8AG3",
+      "cross_path_readback_job": "job_01M949P04D008ADG2MJ8XXP318",
+      "results": {
+        "case298": {
+          "ce_natural": "eos305",
+          "ce_swap": "length640_period21",
+          "first_natural": "length640_period18",
+          "first_swap": "length640_period12",
+          "reciprocal_exact": false
+        },
+        "case866": {
+          "ce_natural": "eos215",
+          "ce_swap": "length640_period8",
+          "first_natural": "length640_period8",
+          "first_swap": "eos215",
+          "reciprocal_exact": true,
+          "source_meaning_restored": true
+        }
+      },
+      "causal_entry_supported": true,
+      "recovery_scope": "1/2 exposed cases, no transfer qualification",
+      "promoted": false
     }
   }
 }
