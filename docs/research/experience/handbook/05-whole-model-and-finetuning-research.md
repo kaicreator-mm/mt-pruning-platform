@@ -118,3 +118,20 @@ KL定义为 KL(p_teacher || p_candidate)，按样本内观测位置平均、再�
 复用原则：已有完整增量和锚点时，先按真实部署张量边界做两个互补条件，保持其余payload与运行协议，不重训、不重新量化。非线性任务指标的corpus差中差与逐句不确定性分开，报告条件边际、语义和完成性。固定前缀轨迹可帮助定位候选机制，但其相关差异不等于局部因果。后继按实际48新轨迹和风险语义决定少量高价值局部干预，不直接展开任意权重网格。
 
 实际分析代码commit 5fdfa8d5e9d0bda842ee038cd86a283090a678eb，SHA dd50774439bd277d270b1057650bbde6d8a33f991df403e06a0c49f40942f433；V100主机CPU job_01M92E077M00HG4M2X39ESF61W exit0；factorial-native-result.json SHA c47861421d8685a05742b4514afe9fd7db04da46c16243197fab6ea0e94e6007；factorial-risk-cases.json SHA af1494b81a90b65ffc8ed08c81506505002f6503185b83af2565ef6393fd893c。此记录时48新轨迹尚未终态验证，无新训练及正式资格提升。
+
+## 9. 同前缀组件轨迹与任务指标排序反转（EXP-030）
+
+控制器实际成功退出，48新增轨迹与96历史轨迹共144份解析、计算SHA及历史SHA核对完成。teacher KL（无hook）如下：
+
+| 方向/阶段 | s214 | Attention | FFN | Fusion |
+|---|---:|---:|---:|---:|
+| zh-my prefill |.084825|.086852|.086545|.085638|
+| zh-my decode |.231163|.180830|.213867|.162021|
+| my-zh prefill |1.440700|1.931372|1.470194|2.020175|
+| my-zh decode |.349513|.271189|.273486|.294619|
+
+my-zh decode两个单项teacher KL都低于Fusion，真实native200任务反而Fusion最优。my-zh decode四臂末层teacher相对误差.466614/.558102/.516930/.659595，与s214路由平均重合8/7.604167/7.778369/7.502660。zh-my decode完整组合teacher KL最低、末层误差最高；Attention比FFN引起更大的固定前缀路由变化（与anchor重合7.532801/7.756649，组合7.435284）。四个方向阶段KL描述性交互-.002935/-.001512/+.059309/+.099457。
+
+方法论：实际自由生成任务与固定teacher前缀输出分布及内部状态分别评价。代理指标即使是完整词表KL也可能产生不同候选排序，不宜单独作为目标函数或候选晋级准则。上述轨迹与开发任务来自不同样本集合，不能证明在同一输入上降低KL造成任务恶化；12历史校准输入、chunk末位、8强制token、教师Q4/学生MP及观察器限制仍在。后续以真实语义变化和层级热点定位新假设，必要时同hidden或生成路径干预，而非追求统一内部轨迹。无新增训练。
+
+代码commit fcae46fb1e147d25dc1ec9430d19d010eba4a98c，SHA bf737a38bca691e8454f68d5675b647c783517509429b30a98e7523c9582b69a；GPU controller job_01M92DCZWT00AY6YPHN6MVZSHK exit0（13m4.833s），CPU分析 job_01M92E5DYQ0050R6AM0ZMDW3MS exit0，factorial-trace-result.json SHA fb03a5f80fef5313ea4700ed42546a4cbc9e1284b93b073b0b2571b5b4344942。
