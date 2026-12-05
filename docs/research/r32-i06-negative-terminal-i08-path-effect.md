@@ -41,7 +41,7 @@ Native 同协议峰值 VRAM 均 11297 MiB；Fusion/CE/contrast decode tok/s 112.
 
 从已冻结 I03 的实际 logp 总和与 token 数，重算 I04/I05 使用的 mean suffix logp 差（correct - wrong），并与 I05 首次更新前的两条实际训练路径对照。没有新模型推理；仅 CPU 计算。
 
-| Pair | K128 MP前缀对照（Q4）均值差 | Fusion MP 累计差 | Fusion MP 均值差 | NF4 training step1 均值差 | NF4 - MP |
+| Pair | K128 Q4 同前缀对照均值差 | Fusion MP 累计差 | Fusion MP 均值差 | NF4 training step1 均值差 | NF4 - MP |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | time | +0.557340 | +1.075830 | +0.012657 | n/a | n/a |
 | fraction | +0.119628 | +0.269472 | +0.020176 | +0.034391 | +0.014215 |
