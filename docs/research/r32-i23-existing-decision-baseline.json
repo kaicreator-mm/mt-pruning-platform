@@ -1,0 +1,118 @@
+{
+  "status": "ACTUAL_EXISTING_TRAIN_DECISION_BASELINE_AUDIT",
+  "pins": {
+    "i03": "fc2ba7b5b71a9848b09f0e3b2a294031fd63a77082cd5ae2e0aa4c6737e859f3",
+    "i14": "c4b92a9e94f3b4eea1126898f78b5bd5f7cb8bb473aec665d296d85ad6acd70c"
+  },
+  "i03": [
+    {
+      "id": "gemini-scale01-zh-my-001453",
+      "kind": "time",
+      "teacher": {
+        "first": 17.514616012573242,
+        "sequence": 23.45060851780964,
+        "suffix": 5.93598878928187
+      },
+      "fusion": {
+        "first": 0.10595893859863281,
+        "sequence": 1.0758302058434053,
+        "suffix": 0.9698713513107671
+      },
+      "first_teacher_student_gap": 17.40865707397461,
+      "sequence_teacher_student_gap": 22.374778311966235,
+      "teacher_sign_disagreement": false
+    },
+    {
+      "id": "gemini-scale01-zh-my-000272",
+      "kind": "fraction",
+      "teacher": {
+        "first": 7.620981216430664,
+        "sequence": 8.68656805675252,
+        "suffix": 1.0655934846063317
+      },
+      "fusion": {
+        "first": 0.31685829162597656,
+        "sequence": 0.269471803102153,
+        "suffix": -0.04738657657983936
+      },
+      "first_teacher_student_gap": 7.3041229248046875,
+      "sequence_teacher_student_gap": 8.417096253650367,
+      "teacher_sign_disagreement": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-000252",
+      "kind": "action",
+      "teacher": {
+        "first": 10.75051212310791,
+        "sequence": 14.089381288311952,
+        "suffix": 3.338869124493797
+      },
+      "fusion": {
+        "first": -6.142996788024902,
+        "sequence": -11.989550645890061,
+        "suffix": -5.846553863076489
+      },
+      "first_teacher_student_gap": 16.893508911132812,
+      "sequence_teacher_student_gap": 26.07893193420201,
+      "teacher_sign_disagreement": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-000462",
+      "kind": "role",
+      "teacher": {
+        "first": -8.434293746948242,
+        "sequence": 7.0503893273667,
+        "suffix": 15.484683074145416
+      },
+      "fusion": {
+        "first": -5.232245445251465,
+        "sequence": -4.361445422527052,
+        "suffix": 0.8708003570037643
+      },
+      "first_teacher_student_gap": -3.2020483016967773,
+      "sequence_teacher_student_gap": 11.411834749893753,
+      "teacher_sign_disagreement": true
+    }
+  ],
+  "i14": [
+    {
+      "id": "gemini-scale01-zh-my-000575",
+      "kind": "time",
+      "teacher_margin": 9.00267219543457,
+      "off_margin": 1.9417839050292969,
+      "observer_gate": true
+    },
+    {
+      "id": "gemini-scale01-zh-my-001941",
+      "kind": "fraction",
+      "teacher_margin": 5.350194931030273,
+      "off_margin": 2.0083789825439453,
+      "observer_gate": true
+    },
+    {
+      "id": "gemini-scale01-my-zh-001233",
+      "kind": "time_control",
+      "teacher_margin": 17.311169624328613,
+      "off_margin": 0.37799072265625,
+      "observer_gate": true
+    },
+    {
+      "id": "gemini-scale01-my-zh-001305",
+      "kind": "time_control",
+      "teacher_margin": 12.787826538085938,
+      "off_margin": 1.1810054779052734,
+      "observer_gate": true
+    }
+  ],
+  "aggregate": {
+    "i03_teacher_first_positive": 3,
+    "i03_teacher_sequence_positive": 4,
+    "i03_fusion_first_positive": 2,
+    "i03_fusion_sequence_positive": 2,
+    "i03_teacher_first_vs_sequence_disagreement": 1,
+    "i14_teacher_first_positive": 4,
+    "i14_fusion_first_positive": 4
+  },
+  "decision": "A first-token loss can misclassify a source-supported full path: role teacher first negative, full path positive due suffix. I14 only has first-token metrics; don't label full sequence success. Use source-supported contrast, first/remaining/EOS separately and protection, compare actual full free-run quality. Don't choose optimization from these old cases alone.",
+  "limits": "Existing source-selected historical TRAIN, eight sources, no new inference. Canonical path score not complete semantic accuracy; not independent. I14 full-path evidence unavailable."
+}
