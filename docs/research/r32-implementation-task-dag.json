@@ -455,6 +455,20 @@
       "deliverable": "Actual token replay of five sources across six historical configurations; six exact original-prefix contexts (two sources, first CE-vs-first divergence and one/two loop copies) on Fusion/CE/first; 18 full-logit captures with raw greedy witness qualification",
       "accept": "Verify exact request/response/log/model/tokenizer lineage; same-context next-token comparisons; separately report actual greedy agreement, rank, log probability and margin. Treat mismatched capture witness as hold, no causal or training claim from native200",
       "stop": "No new training, coefficient scan, global decode change or mask search. If context comparison does not establish a reproducible mechanism, close scoped diagnostic without further GPU work; no promotion/K48."
+    },
+    {
+      "id": "I27",
+      "priority": "P0",
+      "state": "IMPLEMENTED_NOT_EXECUTED_GATEWAY_CONCURRENCY_BLOCKED",
+      "depends_on": [
+        "I26"
+      ],
+      "condition": "I26B replay controls fail; actual runtime inspection shows observer partial GPU24/context512/batch32/threads8 vs deployed full offload49/49/context2048/batch512/threads16",
+      "resource": "ASSISTANT_CPU_THEN_SHARED_LEASE_IF_AVAILABLE",
+      "title": "部署配置增量生成轨迹的真实复现资格",
+      "deliverable": "No-observer fresh-context full-offload original-prompt incremental greedy witness; two existing I25 exact models, two recurrent failure sources and one reverse-direction control; per-token expected/actual rank-one identity and margins, stop on first mismatch; original raw lineage",
+      "accept": "Compile against pinned existing runtime, exact original prompts/outputs and hashes, actual model/runtime profile, no forced tokens; compare 6 entire historical paths including EOS/length, report first mismatch rather than claim identical server execution. Fresh context differs from historical server slot/cache; no causal intervention unless exact relevant path witnessed.",
+      "stop": "No repeat of forced-prefill I26B, no weight updates, no parameter sweep. If full profile still differs, diagnose specific execution-context differences from logs before any new GPU probe; no blind rerun. No native training or promotion."
     }
   ],
   "latest_wave": {
@@ -2073,6 +2087,39 @@
         "causal_attribution": "HOLD_REPLAY_CONTROLS_FAILED",
         "new_gpu_retries": 0
       }
+    },
+    "I27": {
+      "status": "IMPLEMENTED_NOT_EXECUTED_GATEWAY_CONCURRENCY_BLOCKED",
+      "runtime_readback_job": "job_01M948THAC00CCYZEE158KR95C",
+      "runtime_profile_readback_job": "job_01M948V3T000E76S8Q3HC7WZ96",
+      "observer_profile": {
+        "gpu_layers": 24,
+        "ctx": 512,
+        "batch": 32,
+        "ubatch": 32,
+        "threads": 8,
+        "source_sha256": "5e99c883f201e47075fff880a8a80b00789d12f34b9e616897e77fefb5f43563"
+      },
+      "deployed_profile": {
+        "gpu_layers_parameter": 99,
+        "offloaded_layers": "49/49",
+        "ctx": 2048,
+        "batch": 512,
+        "ubatch": 512,
+        "threads": 16,
+        "kv_unified": false
+      },
+      "cpp_commit": "b3bebbe6c8a9a1a86346db76d7de7206a80349b7",
+      "cpp_blob": "0ef2e30e2d7c237dbf47790723dd08dccba68835",
+      "plan_analysis_commit": "c69a8f0a8018889d60bc4643a8ba6279ec74ef55",
+      "py_blob": "727c5b03285094bc8b199d6442d60329ee4bd3c6",
+      "expected_witness_paths": 6,
+      "actual_witness_paths": 0,
+      "actual_build": false,
+      "actual_deploy": false,
+      "actual_dispatch": false,
+      "blocker": "Gateway CONCURRENT_JOB_LIMIT 4/4; submission rejected before job start. Do not cancel other tasks. Last earlier resource readback GPU idle; latest GPU state unknown.",
+      "next_action": "When Gateway has a free slot, compile exact C++ against pinned existing runtime and prepare 6 actual original paths. Shared lease admission, serial CE/first full-offload witness, stop at first mismatch; do not rerun I26B. No actual model or training claim before receipts."
     }
   }
 }
