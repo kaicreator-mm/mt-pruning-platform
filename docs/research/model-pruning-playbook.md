@@ -76,6 +76,6 @@ S0–S4 是最低基础；S5–S8 按实际瓶颈选择；S9 是是否推广的�
 - R27 物理裁剪与追踪：[CPU48 与 CUDA36](https://github.com/kaicreator-mm/mt-pruning-platform/issues/22)、[CUDA36 失败与诊断](https://github.com/kaicreator-mm/mt-pruning-platform/issues/23)。CPU 等价成功不意味着 GPU 等价；实际失败保留。
 - R29 动态激活/NF4：[研究 #28](https://github.com/kaicreator-mm/mt-pruning-platform/issues/28)。动态权重 mask 无已测加速且低阈值损害质量；实际训练显存验证优先。
 - R30/R31 数据、训练、部署与解码：[R31 #29](https://github.com/kaicreator-mm/mt-pruning-platform/issues/29)。历史 s214 优于多个新候选；不要把跨实验差异单因归结为外部数据或训练步数。
-- R32 [#30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30)：48条内部校准，32条 teacher cache，12步 CE vs CE+KD 实际导出、路由/专家选择、学生状态低秩补偿、条件式 native adapter、12条学生自生成轨迹。多项机制有效但实际质量未达标；暂缓当前50% KD与首输出补偿的扩大，转向语义错误发生边界。当前质量目标仍为 K64 中→缅≥39.069、缅→中≥21.135 的开发门槛，以及独立正式语义验证。不是其他模型的通用阈值。
+- R32 [#30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30)：48条内部校准，32条 teacher cache，12步 CE vs CE+KD 实际导出、路由/专家选择、学生状态低秩补偿、条件式 native adapter、12条学生自生成轨迹。多项机制有效但实际质量未达标；暂缓当前50% KD与首输出补偿的扩大，转向语义错误发生边界；实际六个已确认的错误中，教师在错误片段前接管恢复6/6目标事实，错误片段后全部保留错误（非随机小样本，不能代表整体纠错率）。当前质量目标仍为 K64 中→缅≥39.069、缅→中≥21.135 的开发门槛，以及独立正式语义验证。不是其他模型的通用阈值。
 
 实践代码：`scripts/r32-recovery/` 的 capture、sparse KD、matched pilot、local oracle、native phase probe、student-prefix 和 semantic-boundary；现有 R27/R29/R30 执行组件按原路径复用。当前脚本中的绝对路径/哈希是具体案例的证据约束，不是通用 SDK 接口；新模型适配时只提取必要公共能力，不提前重构整个项目。
