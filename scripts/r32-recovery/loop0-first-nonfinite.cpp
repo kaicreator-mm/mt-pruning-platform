@@ -48,7 +48,7 @@ int main(int argc,char**argv){
   const float*v=nullptr;int pos=0;int nv=llama_vocab_n_tokens(llama_model_get_vocab(m.get()));
   auto decode=[&](const llama_token*ids,int n){
    auto b=llama_batch_init(n,0,1);b.n_tokens=n;
-   for(int j=0;j<n;++j){b.token[j]=ids[j];b.pos[j]=pos+j;b.n_seq_id[j]=1;b.n_seq_id[j][0]=0;b.logits[j]=1;}
+   for(int j=0;j<n;++j){b.token[j]=ids[j];b.pos[j]=pos+j;b.n_seq_id[j]=1;b.seq_id[j][0]=0;b.logits[j]=1;}
    int rc=llama_decode(ctx.get(),b);llama_batch_free(b);if(rc!=0){out<<"{\"terminal\":\"decode_error\",\"rc\":"<<rc<<"}\n";return false;}
    pos+=n;need(llama_memory_seq_pos_max(llama_get_memory(ctx.get()),0)==pos-1,"KV position");v=llama_get_logits_ith(ctx.get(),n-1);need(v,"logits");
    int bad=0;for(int j=0;j<nv;++j)if(!std::isfinite(v[j]))++bad;
