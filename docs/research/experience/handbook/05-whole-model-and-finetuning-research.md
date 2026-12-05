@@ -89,7 +89,7 @@ KL定义为 KL(p_teacher || p_candidate)，按样本内观测位置平均、再�
 
 证据：whole-model-wave-v1/result.json SHA7f9f6ef551e0a4577421f4717960bd342b65d00eef4009fcac9e97cee6fca515；positions 5e79c0495a999766f5e661c7104091c036680b020ae20675edf1d6a94902c7d8；layers a88b3f2093396e3ada03857f29f52e26fd62cf9ae05defe05a4a48829803e50d。控制器终态rc0，完整120原始文件复核通过。
 
-## 7. 组件干预：Attention 与 FFN 的条件作用及交互（已提交，待终态）
+## 7. 组件干预：Attention 与 FFN 的条件作用及交互（实际构建完成，评价中）
 
 为避免仅从权重能量或跨状态相关性推断模块贡献，复用实际s214与fusion端点，建立互补权重干预。定义A=全部s214部署权重，F=既有完整fusion部署权重，两个新模型仅从F中复制选定目标张量至A，其余字节保留。Attention组192个Q/K/V/O目标；FFN组144个Dense/Shared gate/up/down目标。四条件：
 
@@ -102,4 +102,4 @@ KL定义为 KL(p_teacher || p_candidate)，按样本内观测位置平均、再�
 
 精确复制已舍入F16权重，不再执行浮点增量计算、不重新量化、不修改Router/Routed Experts等430个非目标张量、不重训或恢复optimizer。两组互补，验证766张量布局及全部实际payload来源。固定s214起点下，该设计可以度量组件组改变造成的实际条件效应，而不是把权重范数占比解释成知识占比。对同一指标Y，Attention在FFN关闭时的边际效应Y_A−Y_0，在FFN开启时Y_AF−Y_F；FFN类似；交互对比I=Y_AF−Y_A−Y_F+Y_0。对逐句指标可配对bootstrap；corpus指标的交互与逐句均值交互分开，非线性指标不能解释成线性神经计算分解。分方向、阶段、关键真实语义现象及路由状态报告。
 
-只新运行两个候选native200（404请求）及原12校准源48份on/off轨迹，复用s214/fusion端点和已采集全层数据。任务已实际提交CPU构建及条件式GPU评价。此为特定模型、特定anchor与既有融合增量的机制干预；不证明普遍模块重要性或训练时独立性。研究允许退化，只要能区分假设；候选晋级仍需实际质量与独立门槛。代码[component-intervention.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/79faf1e7ad37b34f0883b1d48fd5ef39d199d5b2/scripts/r32-recovery/component-intervention.py)，[runner](https://github.com/kaicreator-mm/mt-pruning-platform/blob/48c0781236c1556d38ab09343734f21da45ae1c5/scripts/r32-recovery/run-component-intervention.sh)；尚无构建/质量终态。
+只新运行两个候选native200（404请求）及原12校准源48份on/off轨迹，复用s214/fusion端点和已采集全层数据。任务已实际提交CPU构建及条件式GPU评价。此为特定模型、特定anchor与既有融合增量的机制干预；不证明普遍模块重要性或训练时独立性。研究允许退化，只要能区分假设；候选晋级仍需实际质量与独立门槛。代码[component-intervention.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/79faf1e7ad37b34f0883b1d48fd5ef39d199d5b2/scripts/r32-recovery/component-intervention.py)，[runner](https://github.com/kaicreator-mm/mt-pruning-platform/blob/48c0781236c1556d38ab09343734f21da45ae1c5/scripts/r32-recovery/run-component-intervention.sh)；实际构建已完成06:15:58Z，rc0。两模型均11294002976 bytes；Attention模型192个目标全部改变、574其他张量与s214逐字节相同，FFN模型144目标全部改变、622其他张量与s214相同；全部766张量payload、布局及文件SHA验证通过。receipt SHA54e7f45a2b900bad07139fc8f17642fdf6a8ac356394026ff0ef19fdef475dd4，Attention SHA a7c03fb9217629581c59f01ae492fd1f9d40d035720011a181aa514dc37698c2，FFN SHA a25e442403b4bef8aba3c8605d74969384b625c4ddd40c0ae72ee0e13b2d9b5b。实际native200已开始，06:16:32Z attention 8/202，GPU96%/11295MiB；尚无任务质量或新轨迹终态。
