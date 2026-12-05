@@ -32,7 +32,7 @@ I03 的首批可证伪恢复假设是 I04 的输入，不是整个模型知识�
 | I02 | P0 | COMPLETE_SCOPED_BRIDGE | I00 | 可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据 |
 | I03 | P0 | COMPLETE_SCOPED_PATH | I00 | 源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设 |
 | I04 | P0 | COMPLETE_SCOPED_PILOT | I01、I02、I03 | 冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件 |
-| I05 | P0 | RUNNING_MATCHED_PILOT | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
+| I05 | P0 | RUNNING_GRADIENT_COMPOSE_SUCCESSOR | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
 | I06 | P0 | WAIT_DEPS | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
 | I07 | P0 | CONDITIONAL | I06 | 精确候选指纹、原#13保护集/正式双向资格及部署收据 |
 | R01 | P1 | CONDITIONAL | I03 | 单个可证伪专家贡献/组合或功能替代候选及实测边界 |
@@ -150,3 +150,7 @@ I03冻结四语义对照（时间、分数、动作、数量角色），5模型4
 - I04 COMPLETE_SCOPED_PILOT：冻结单一恢复假设 CE vs CE+canonical suffix对比。两臂同Fusion F16目标/NF4专家桥、初始LoRA/优化器、seed127、lr5e-5、11步，每步一行/方向归一化CE，短方向循环2行；前两步共4对，辅助权重0/.25，均值suffix logp包含EOS，softplus(wrong-correct)。串行分图梯度，重复forward不一致即停止；CPU梯度误差0，真实train SHA255a56d11b1bee44b7fc015d682db530cd6e292f14f11a801cf706194b737472、20行/4对验证，trainer语法通过。代码937b5bc、d77acc3、1783044。选择11步、.25及均值路径分数是有界实施取舍，不是已证最优；两臂单变量且同预算，不以训练路径胜负替代真实翻译。
 - I05 RUNNING_MATCHED_PILOT：首轮job_01M933YK8A005A6MJ2JBEAT1N6因CPU版Torch退出1，无arm产物；复用I02 CUDA venv并加torch.version.cuda preflight，controller job_01M9340NDW00KYJB8PH2607PF1，12:49:18Z CE unit实际启动。两臂依次持#27租约，每臂45min，controller7000s；停止非有限、重复forward异常、导出不一致或无真实收益；未宣称有效训练步/终态。后续需确认两臂实际checkpoint、同协议F16 overlay导出、I06双向质量与资源。I07条件、Fusion incumbent及K48暂停不变。
 - 经验EXP-097–100已同步两分支，JSONL共同blob 3d324b84db2e75d88f1848e85e87981307e3f3cc，100持续+18历史=118。保留CPU/CUDA环境误用负记录，实际运行与合成验证区别。
+
+### 波次二后继 EXP-101（覆盖上段的I05运行状态）
+
+v1 corrected controller exit1：真实无梯度/有梯度重复forward分数不一致，第一步optimizer更新前停止；保留plan/journal，无checkpoint。v2不放宽阈值，改为单次grad-enabled forward分别backward，缓存CE与正确路径梯度，以实际两个分数的sigmoid系数合成；含已有CE的CPU梯度等价误差1.4901161193847656e-08，真实20行/4对检查通过。两臂同计划、同修复，11步/arm不变，v2独立输出目录。代码1d70e658、22d56bf、125fb60；controller job_01M9349JDT00Q8162MZM7EWEME 已实际启动，未终态。经验119条（101持续+18历史），双分支JSONL共同blob1c0839e078567b51bd363b1af637d10fe854a68c。I06/I07未达条件，Fusion incumbent，K48暂停。
