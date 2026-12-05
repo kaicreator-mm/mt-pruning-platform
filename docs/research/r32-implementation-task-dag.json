@@ -390,7 +390,7 @@
     {
       "id": "I22",
       "priority": "P0",
-      "state": "READY_RESOURCE_HOLD",
+      "state": "LOAD_WAIT_DISPATCHED_NOT_EXECUTED",
       "depends_on": [
         "I21"
       ],
@@ -415,7 +415,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-145",
+    "experience": "EXP-146",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -462,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I23 actual local copied scorer synthetic 15 checks and static 16-source manifest checks; paired common-prefix logits guard committed. I22/I23 remote unverified, SSH status probe exit255; no dispatch, no model result. Fusion incumbent/I07 blocked/K48 paused. 145 ongoing+18 historical=163; common blob96eacab2c5129f37b367fab83733ab6c3ff08ba2.",
+    "notes": "I22 legitimate dispatch waiting for load, GPU idle but load1=12.25, no execution/result at last observation. I23 exact-module local synthetic analyze 64 captures/16 pairs six integration checks pass. Previous deployment blocker retained. Fusion incumbent/I07 blocked/K48 paused. 146 ongoing+18 historical=164; common blob2443887ccb10ab6c2033b6a5cf24e03255c4ae10.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1151,7 +1151,7 @@
       "unchanged_moe_output_changed_per_valid_case": 34
     },
     "I22": {
-      "status": "READY_RESOURCE_HOLD",
+      "status": "LOAD_WAIT_DISPATCHED_NOT_EXECUTED",
       "code_commit": "b8e27bf736f76e51c7b6d34dd18f2462474e7bd6",
       "code_sha256": "be24290e805357d96fb1046802e568c30bb1d80b4d46d964407e7f16c26c4dfb",
       "deploy_job": "job_01M93NZ4FR00YSPWQG95FKPY3V",
@@ -1165,9 +1165,13 @@
       "terminal": false,
       "latest_refusal_job": "job_01M93PQ3KF0081FMZ2WCFRSATY",
       "resource_diagnostic_job": "job_01M93PR0YX001EHJ7HZWHGV12M",
-      "latest_probe": "job_01M93Q42ZQ00VZ214DMMTB9TAW",
-      "latest_probe_exit": 255,
-      "latest_resource_state": "UNKNOWN_SSH_BANNER_TIMEOUT"
+      "latest_probe": "job_01M93QQZ2V00KP48HB92H16YKP",
+      "latest_probe_exit": 0,
+      "latest_resource_state": "GPU_IDLE_CPU_LOAD_WAIT",
+      "latest_gpu_mib": 0,
+      "latest_load1": 12.25,
+      "dispatch_job": "job_01M93QGQYZ003GHBWP9GWX9VPA",
+      "dispatch_status": "running_waiting_for_load"
     },
     "I23": {
       "status": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
@@ -1190,7 +1194,12 @@
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
       "synthetic_checks": 15,
       "static_manifest_checks": 16,
-      "paired_prefix_logits_guard": true
+      "paired_prefix_logits_guard": true,
+      "exact_module_integration_test_commit": "4deafbe16faaa9c99a83d1285ac9f0d762f6fdf2",
+      "exact_module_integration_checks": 6,
+      "synthetic_captures": 64,
+      "synthetic_source_pairs": 16,
+      "exact_module_sha256": "97d5db94b748299f8a32252d1492c60244a14677613466e84c6dbd277b351963"
     }
   }
 }
