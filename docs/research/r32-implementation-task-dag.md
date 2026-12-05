@@ -29,10 +29,10 @@ I03 的首批可证伪恢复假设是 I04 的输入，不是整个模型知识�
 |---|---|---|---|---|
 | I00 | P0 | COMPLETE_INHERITED | 无 | EXP-089/091原始配对结果、错误类别、历史负结果与冻结基线引用 |
 | I01 | P0 | READY | I00 | 源级教师/学生/筛选目标裁决，冻结train/calibration/dev manifest及风险分层 |
-| I02 | P0 | READY | I00 | 可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据 |
-| I03 | P0 | READY | I00 | 源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设 |
-| I04 | P0 | WAIT_DEPS | I01、I02、I03 | 冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件 |
-| I05 | P0 | WAIT_DEPS | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
+| I02 | P0 | COMPLETE_SCOPED_BRIDGE | I00 | 可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据 |
+| I03 | P0 | COMPLETE_SCOPED_PATH | I00 | 源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设 |
+| I04 | P0 | COMPLETE_SCOPED_PILOT | I01、I02、I03 | 冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件 |
+| I05 | P0 | RUNNING_MATCHED_PILOT | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
 | I06 | P0 | WAIT_DEPS | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
 | I07 | P0 | CONDITIONAL | I06 | 精确候选指纹、原#13保护集/正式双向资格及部署收据 |
 | R01 | P1 | CONDITIONAL | I03 | 单个可证伪专家贡献/组合或功能替代候选及实测边界 |
@@ -142,3 +142,11 @@ I01首批scoped交付：24已取得真实训练源核定，20入选（8 K128实�
 I02实际V100训练桥job_01M932DYYN00V7T9BVQ64HMEND exit0，336真实Fusion F16目标字节核对、9024 routed NF4、10076160 trainable，fresh LoRA/optimizer实际一步更新及checkpoint reload，672更新adapter，peak allocated10568.375MiB。result1ef4de312e9ee898b0d3282d386f1ca334a91415b4a3820d36fca9f9c4d76153。CPU增量导出exit0，336更新430不变，11294002976B，SHA95a75ce724656d7bf013d3bbd7a995743d15f8ba35d19e367fb2b3afb80ff72c，export result19598bbe0d35fff6f7e804768b1bcc63987c77dff4f88ca127b57a4ee94d2ab2。zero arithmetic336数值等价、203 byte equal，no-op须复制原bytes。训练NF4/HF与部署MP仍不同。校准8源20请求已提交job_01M932XPES00SK2CKCDVJ4KD75，plan745cc00108724ddd25035106fff56559b6164fb97aab48a21185575c76e8bd6f，等待I03 GPU释放，未终态。
 
 I03冻结四语义对照（时间、分数、动作、数量角色），5模型40 canonical路径，区分首分歧、suffix/EOS，plan ef9f6fdcb0a70f179aedf094fb857d7c5ba42c56f661de026143280a3b5961ff，controller job_01M932TZHH00K3NQ0X6P3CTXTJ，12:34:15Z实测38/40路径文件，未终态。非因果全图/非独立质量。I04仍WAIT_DEPS；R02不抢占当前P0 GPU；Fusion incumbent/K48 pause不变。经验114条，两分支JSONL blob8d76dfb889193105857bd341377065f142d097c7。
+
+## 6. 实施波次二（EXP-097–100，2026-12-05）
+
+- I02 COMPLETE_SCOPED_BRIDGE：实际校准20请求终态，result SHA 77cb9f4f640c6b78e0cd676782a0631008af9afd198abefea0dcc5ad1d1c683c；Fusion→bridge chrF++ 中→缅38.021758→38.776354，缅→中30.011680不变；同11294002976B/11297MiB峰值。仅机械桥，不是质量晋级。
+- I03 COMPLETE_SCOPED_PATH：40实际路径，result SHA fc2ba7b5b71a9848b09f0e3b2a294031fd63a77082cd5ae2e0aa4c6737e859f3。K128/Fusion累计正确减错误logp：时间23.450609/1.075830、分数8.686568/.269472、动作14.089381/-11.989551、角色7.050389/-4.361445。角色K128首分歧-8.434294、后缀+15.484683；不能只训练首token。4训练源后验对照，非完整语义概率或专家因果图。
+- I04 COMPLETE_SCOPED_PILOT：冻结单一恢复假设 CE vs CE+canonical suffix对比。两臂同Fusion F16目标/NF4专家桥、初始LoRA/优化器、seed127、lr5e-5、11步，每步一行/方向归一化CE，短方向循环2行；前两步共4对，辅助权重0/.25，均值suffix logp包含EOS，softplus(wrong-correct)。串行分图梯度，重复forward不一致即停止；CPU梯度误差0，真实train SHA255a56d11b1bee44b7fc015d682db530cd6e292f14f11a801cf706194b737472、20行/4对验证，trainer语法通过。代码937b5bc、d77acc3、1783044。选择11步、.25及均值路径分数是有界实施取舍，不是已证最优；两臂单变量且同预算，不以训练路径胜负替代真实翻译。
+- I05 RUNNING_MATCHED_PILOT：首轮job_01M933YK8A005A6MJ2JBEAT1N6因CPU版Torch退出1，无arm产物；复用I02 CUDA venv并加torch.version.cuda preflight，controller job_01M9340NDW00KYJB8PH2607PF1，12:49:18Z CE unit实际启动。两臂依次持#27租约，每臂45min，controller7000s；停止非有限、重复forward异常、导出不一致或无真实收益；未宣称有效训练步/终态。后续需确认两臂实际checkpoint、同协议F16 overlay导出、I06双向质量与资源。I07条件、Fusion incumbent及K48暂停不变。
+- 经验EXP-097–100已同步两分支，JSONL共同blob 3d324b84db2e75d88f1848e85e87981307e3f3cc，100持续+18历史=118。保留CPU/CUDA环境误用负记录，实际运行与合成验证区别。
