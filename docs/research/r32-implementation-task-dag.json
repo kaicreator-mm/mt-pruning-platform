@@ -416,7 +416,7 @@
     {
       "id": "I24",
       "priority": "P0",
-      "state": "EXACT_DEPLOYMENT_VERIFIED_ACTUAL_JOB_RUNNING",
+      "state": "COMPLETE_SCOPED_ACTUAL_STUDENT_PREFIX_DIAGNOSTIC",
       "depends_on": [
         "I23"
       ],
@@ -426,6 +426,20 @@
       "deliverable": "10 historical recovery text span proposals, verified original token IDs / boundary, matched student-prefix teacher/Fusion factual span scores, canonical comparator reuse, separate five protection and one diagnostic cases; bounded next training hypothesis only after actual results",
       "accept": "retain 10 original source identities; distinguish 6 canonical contrast rank1 (including 2 positive full-path cases), 4 non-rank1; six provisional fact-span candidates and four prior-error/uncertain holds; verify archived generated token IDs or exact pinned replay; source-grounded correct span, identical verified prefix, no use of corrupted suffix as positive, report first/span likelihood, length and free-generation outcomes separately; protection rows not training or independent gold",
       "stop": "if exact prefix identity or correct target not established hold that row; no new GPU without permitted deployment and shared lease; no training until source and matched objective qualified; no native/dev training, new masks, parameter sweeps or K48"
+    },
+    {
+      "id": "I25",
+      "priority": "P0",
+      "state": "READY_SOURCE_DISTINCT_MATCHED_RECOVERY_DESIGN",
+      "depends_on": [
+        "I24"
+      ],
+      "condition": "Four reproduced greedy failures, three source-correct teacher argmax and one teacher wrong on student prefix; prior I05 contrast and I10 retention negative",
+      "resource": "ASSISTANT_CPU_THEN_SHARED_LEASE_IF_ADMITTED",
+      "title": "真实学生前缀首决策恢复性微调",
+      "deliverable": "Small source-distinct train and held-out facts matched to four witnessed mechanisms; actual student prefixes and teacher qualification; one matched first-decision objective vs CE with same data/init/steps, preservation guard and actual free-generation evaluation; reuse prior training/export implementation when appropriate",
+      "accept": "New training rows source-bound and hash-deduplicated against native200/dev and reserved protection/evaluation; teacher soft labels only when source-correct first argmax qualified, separate source hard target when teacher wrong; do not label mismatched witness as reproduced failure; report actual local decision and free-generation transfer by direction; fixed incumbent and bilateral quality gates; no training until eligible objective/data/bridge ready",
+      "stop": "No duplicate canonical contrast or unchanged retention run, no full-sentence positive from known wrong prefix or suffix; hold if too few distinct qualified facts or no matched objective difference; no mask search or K48 before I07"
     }
   ],
   "latest_wave": {
@@ -1640,7 +1654,7 @@
       "retained_q4_and_teacher_fusion_verified": true
     },
     "I24": {
-      "status": "EXACT_DEPLOYMENT_VERIFIED_ACTUAL_JOB_RUNNING",
+      "status": "COMPLETE_SCOPED_ACTUAL_STUDENT_PREFIX_DIAGNOSTIC",
       "source_i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
       "manifest_commit": "2742e35fa3ecaee315531e38dcfbe740dda78689",
       "manifest_blob": "ee064b853e63517f31dd93b46873096e2c2c8cb4",
@@ -1652,7 +1666,7 @@
         "prior_error_hold": 4
       },
       "token_alignment_verified": true,
-      "new_gpu_captures": 0,
+      "new_gpu_captures": 24,
       "training_admitted": false,
       "token_alignment_commit": "f66affaa05d10fe5ccc2f394c5deccfc7cc879e1",
       "token_alignment_blob": "42c84efcb8a024888307db91bda3edd32827a43a",
@@ -1675,9 +1689,9 @@
       "semantic_review_verified": true,
       "resource_probe": "job_01M941YYAZ00TD68VMKRJCVQPR",
       "latest_gpu_mib": 0,
-      "latest_load1": 12.16,
-      "latest_disk_free_bytes": 150306258944,
-      "next_action": "Observe actual dispatched job terminal receipt; no duplicate dispatch. Preserve 24 raw files and verify result; no training yet.",
+      "latest_load1": 0.29,
+      "latest_disk_free_bytes": 148948291584,
+      "next_action": "I25 targeted first-decision recovery preparation; four witnessed diagnostic rows are mechanism evidence only, not independent evaluation or blanket training admission.",
       "semantic_review_scope": "BUILDER_LOCAL_FACT_DIAGNOSTIC_ONLY_NOT_INDEPENDENT_OR_TRAINING",
       "span_plan_commit": "ceaccde22b5510bcb88b4d7ac3e541cdca7a2910",
       "span_plan_blob": "3216155d71d232df073bfe4bfd142d9e262f7307",
@@ -1708,10 +1722,40 @@
       "deployment_verified": true,
       "deployment_scope": "I24 only; normal Gateway job, exact pinned git blobs, no permission or lease changes",
       "actual_gateway_job": "job_01M9438Y1W00MGQDP8RE5VSWQQ",
-      "actual_gateway_status": "RUNNING_PREPARE_WAITING_FOR_LOAD",
-      "actual_execution_verified": false,
+      "actual_gateway_status": "SUCCEEDED",
+      "actual_execution_verified": true,
       "latest_resource_probe_utc": "2026-12-05T21:57:24Z",
-      "resource_observation": "GPU idle and four locks free; twelve active clang compiler processes, CPU load above existing <5.0 gate. Existing job still running; do not interrupt other workloads, weaken resource gate, or dispatch duplicate. No actual capture evidence yet."
+      "resource_observation": "GPU idle and four locks free; twelve active clang compiler processes, CPU load above existing <5.0 gate. Existing job still running; do not interrupt other workloads, weaken resource gate, or dispatch duplicate. No actual capture evidence yet.",
+      "actual_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
+      "actual_result_commit": "b282fcf3ca0fcb20a553a81398b5cbfc28dcec2a",
+      "actual_result_blob": "405c8080980cd3dc22addec40c9c09f3af4f416e",
+      "actual_plan_sha256": "bebb84cef7e3ab7824988984780d4ca67c420b747f3cfcb6bcde3f8dc808f61b",
+      "actual_inputs_sha256": "0a2b7869b545aa50e5e4be21fbb1e013d168f00b779e4b8f511a473997a8fef6",
+      "route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
+      "actual_counts": {
+        "teacher_span_positive": 6,
+        "teacher_first_positive": 5,
+        "fusion_span_positive": 2,
+        "fusion_first_positive": 1,
+        "fusion_wrong_witness": 4,
+        "teacher_first_decision_candidates": 3,
+        "source_fact_required": 1,
+        "witness_mismatch_hold": 2,
+        "paired_prefix_guards": 12
+      },
+      "readback_job": "job_01M943SVG900MD6326C1HF1RCZ",
+      "output_bytes": 143112307
+    },
+    "I25": {
+      "status": "READY_SOURCE_DISTINCT_MATCHED_RECOVERY_DESIGN",
+      "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
+      "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
+      "prior_negative": [
+        "I05/I06",
+        "I10"
+      ],
+      "training_admitted": false,
+      "actual_training": false
     }
   }
 }
