@@ -261,10 +261,39 @@
       "deliverable": "仅L43 E122固定同预算反事实，真实同prefix observe/swap对照与新TRAIN源证据；仅通过局部logit及控制安全门槛才考虑有界自由生成",
       "accept": "隔离运行时；原模型不改，off/observe等价，固定同权重最弱槽位替换，实际下游logit和语义影响；新源先冻结，不使用native/dev作为训练；局部筛选非交付",
       "stop": "数值/等价失败、无新源或无语义收益停止，不扫专家、不全局删除不同最弱专家、不增加K64生产激活预算；I07门槛不变"
+    },
+    {
+      "id": "I13",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_INTERACTION_PASS",
+      "depends_on": [
+        "I11",
+        "I12"
+      ],
+      "condition": "I12 below gate; I11 evidence of co-selected deleted pair distinct cross-layer hypothesis",
+      "resource": "CPU_AND_MINIMAL_GPU",
+      "title": "L40/E114与L43/E122跨层协同反事实",
+      "deliverable": "共同观察器2x2真实运行时对照、交互量及控制退化",
+      "accept": "历史off和B见证、上游执行一致性、目标joint gain与overbest均>=.05、interaction>=.02、控制drop<=.25",
+      "stop": "无交互停止；局部通过仅准入冻结新源，不改原模型或扩大候选"
+    },
+    {
+      "id": "I14",
+      "priority": "P0",
+      "state": "FROZEN_NEW_SOURCE_REPLICATION_RUNNING",
+      "depends_on": [
+        "I13"
+      ],
+      "condition": "I13 scoped interaction pass; source-only new TRAIN pairs frozen before inference",
+      "resource": "CPU_THEN_MINIMAL_GPU",
+      "title": "跨层专家协同新源复现",
+      "deliverable": "4个新TRAIN来源的真实K128 route、Fusion off与四臂，实际机制和协同结果",
+      "accept": "同I13门槛；目标teacher正确margin>0且两个原专家同位置选中，observer及上游一致性",
+      "stop": "任一目标机制/收益失败或控制不满足停止该组合；不得扫参或事后选择来源；不使用native/dev训练或晋级"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-129",
+    "experience": "EXP-130–131",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -311,7 +340,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I12 actual 12 forward terminal with all observation/slot checks passed, both targets positive but fraction below frozen .05. No new source or quality expansion for this configuration, no threshold change. One extra CPU expert evaluation is diagnostic only. Fusion incumbent, I07 blocked, K48 paused. 129 ongoing+18 historical=147, common blob ab0e5504588a870dce863d57b88f98a625c8e8e3.",
+    "notes": "I13 actual scoped 2x2 interaction pass, two positive target joint effects and controls within bound, all argmax unchanged. I14 source-only frozen four new TRAIN source replication started, no terminal. I12 below gate preserved. Fusion incumbent/I07 blocked/K48 paused. 131 ongoing+18 historical=149; common blob eedde3d783989b379110611e05093f65bb32c366.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -707,6 +736,63 @@
       "free_generation": false,
       "model_mutation": false,
       "extra_cpu_expert_evaluations_per_patched_position": 1
+    },
+    "I13": {
+      "status": "COMPLETE_SCOPED_INTERACTION_PASS",
+      "candidate": [
+        "L40:original114",
+        "L43:original122"
+      ],
+      "cpp_commit": "15258efafd0ce8f658fd755fdef2083db1c6200f",
+      "python_commit": "394faf18c7b740f0a26664ad0b26daba7fd30dac",
+      "controller_commit": "5354fe440f113d3f1f53c972f20f2f2d5540d172",
+      "binary_sha256": "ed6fab348c4b837b52f613c283ebe59155effb3a893a541eac6908c9cddf2a82",
+      "plan_sha256": "9a3655121811e43f5219da588a101d37bd29a54400a24d65da2756cf454fd9bc",
+      "job": "job_01M93J9EP900F8Z7W8WEZRNYG2",
+      "exit": 0,
+      "result_sha256": "e036a135fd827d7a7b3115b9e9f1b99a4024e2f9e36781de0908e2cb5dc7f147",
+      "new_forwards": 16,
+      "raw_files": 32,
+      "witness_gate": true,
+      "interaction_gate": true,
+      "joint_deltas": [
+        0.355398178101,
+        0.159690856934,
+        -0.10993003845,
+        0.06121253967
+      ],
+      "interactions": [
+        0.032587051391,
+        0.038091659546,
+        -0.07390785217,
+        -0.09395313263
+      ],
+      "over_best_single": [
+        0.120349884033,
+        0.063426971436,
+        -0.09951877594,
+        -0.05270290375
+      ],
+      "argmax_changed": 0,
+      "quality_gate_passed": false
+    },
+    "I14": {
+      "status": "FROZEN_NEW_SOURCE_REPLICATION_RUNNING",
+      "started": true,
+      "terminal": false,
+      "source_count": 4,
+      "source_ids": [
+        "gemini-scale01-zh-my-000575",
+        "gemini-scale01-zh-my-001941",
+        "gemini-scale01-my-zh-001233",
+        "gemini-scale01-my-zh-001305"
+      ],
+      "code_commit": "2fbaa53c42962ac4f394a100653b4d8391df6afa",
+      "controller_commit": "58dd7bd1eb7a18ea45968a89a094e2f9bf29f149",
+      "plan_sha256": "249ccb7ff79ea3243fb60dcb993f1eec33e00e87d698e58f4c789f81d8a59104",
+      "job": "job_01M93JHF4000WAR34PTMWN15HM",
+      "unit": "mt-r32-i14-cross-layer-new-source-controller-v1",
+      "expected_forwards": 24
     }
   }
 }
