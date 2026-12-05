@@ -377,3 +377,13 @@ controller job_01M92SM8S8007JMFNFJ90K1HVR exit0(9m1.170s)，50/50 raw SHA，2/2�
 
 controller job_01M92TQYV200EJQJ4ZT1TAFFP5 exit0，32/32 raw SHA，result6ec845a23787d5c08cc4997f6eee71d82b2e30bb47158e3017079b68b9c4cc01。16普通新来源，zh-my observe/L18 chrF++44.540077/46.773979，句均+1.957132 CI[.111386,4.326355]；my-zh observe/L22 33.249888/30.452923，句均-3.691364 CI[-10.068630,.079904]。均无截断及route miss。六条改变译文的builder检查发现最大chrF下降主要是回信/追问表达差异，不等于语义事实严重退化；门把手/水龙头、手机/通话设置错误仍在。中→缅衣物压缩袋、客厅部分改善，专名/术语仍需验证。仅保留zh-my L18研究候选，暂停my-zh L22实际补偿。外部绑定consumer实际两臂32译文0修改，错源/错token/未知ID各32次拒绝，result74d9bcede7d9c4cb64a3077206d3045c3ecb9cfaf32ea1b59b353cbea2b9e281。普通非显式数字样本的非介入证据，不是总体语义精度。
 下一轮只扩中→缅，native200中排除前两批16条已跑zh-my，从84条剩余中选32长度分层来源，64配对请求，冻结L18/gates/observer。runner29472f2bf521425eaac3644c015a8b991b3aa04e，controller job_01M92VBHTE00WBZYX979GY34HN 已提交。既有native开发面板非独立正式测试；K64 Fusion不变，K48暂停。
+
+## 45. 两批方向专属候选累计及源文语义边界（EXP-071）
+
+实际CPU reaggregation job_01M92VZ6VW00C8CNDSV91FAM5H exit0，代码5ed1b02b50024a68be9cadcae930c43c554ed997，result7317a4eda8090bc5bf98c5168b2e5a46d7e1c9c12b25cfc4a02058357bdf0483。EXP-065/069 82个raw文件SHA验证；32源ID与source SHA互斥，16/方向。zh-my observe/L18 corpus47.355142/49.146241，paired mean+1.549465，cohort-stratified CI[.389502,2.920750]，6改善/0退化/10不变；my-zh observe/L22 33.699506/32.456210，mean-1.488525 CI[-4.804299,.601546]，3改善/2退化/11不变。无截断。首批L18房间993→1993仍错（1903）、面积993.2→99.2仍错（94.2），地址错误仍在，冷链温度/周期表达部分改善。累计非独立确认，因为首批用于选层；不是新生成或正式质量。保留L18 zh-my，停止L22当前配置，事实约束单独评价。
+
+## 46. 新数字留出与同原生输出外部消费（EXP-072）
+
+冻结原anchor/role及可信绑定consumer SHA21d18ccc2d086e4a005c4282e7253e76a14d00375aef44e962537309cc29681b。wrapper ffd99bdf6df1fd88a29e042334c57480fdb6cb20 SHA58148b48d52e4f2c1f31e116e12e02d9902c32f45992636ead741b12ccf552f2，语法通过。原native32 paired plan缺source_sha字段，仅在pinned native200逐项ID/source/reference/prompt_ids/direction核对后派生，不改原始计划。CPU consumer job_01M92W2D8900P37Z1BH0AWK7J3已提交，等待原生GPU完整终态；对两种实际输出分别使用同冻结规则及错配负对照，不重复GPU。原生面板曾参与外部设计，不能计新独立来源。
+
+另从冻结dev400排除原216组和train/native200规范化源后，全部21条显式数字来源（6/15，source-only筛选，无按实际错误挑选）。C++39f92b8e299387b0b6407368095df2baf8c88524，observe-only binary9d13fa856335d626b26080dae131828a5b2d277b4c21add0f15017ba7b03b612，runner027efa7cef7d5f3880060312dfec87cf4662d0ff SHA63514c63399f8d676ea06834486ac5e8d34a88b0bb23759a32aa856b63f4f894。plan83556fe9508f4b8fa52ca75b69f4d5954eb1756f35d2aab8dce577875c368672、input6130d02aab7801d1b241dd23deddb6c1437db8c90af13f026a3ba3a9be4f4f89已实际冻结。controller job_01M92VX19S00GDFFYASQ2SXDT5 active，有界等待当前native释放GPU，再按共享lease执行；完成后原consumer实际绑定消费。无新训练、内部补偿或规则调整，数字富集非总体质量。10:29:50Z native50/64，尚无新终态；不提前登记新增事实修复。原14处记录保持不变，K64 Fusion、质量门槛、K48暂停不变。
