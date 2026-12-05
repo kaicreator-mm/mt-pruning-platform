@@ -1,0 +1,1408 @@
+{
+  "audit_sha256": "d5f97202a1102535fd9b9dffa4d8ca7c2861388d5dbf47f788a388ed009853ef",
+  "forced_vs_free": {
+    "diagnostic_only": {
+      "forced_vs_free": {
+        "FORCED_REFERENCE_FREE_DIAGNOSTIC": 1
+      },
+      "teacher_complete_path": {
+        "CONTRAST": 0,
+        "REFERENCE": 1
+      }
+    },
+    "incumbent_protection": {
+      "forced_vs_free": {
+        "FORCED_REFERENCE_FREE_PROTECTION": 5
+      },
+      "teacher_complete_path": {
+        "CONTRAST": 0,
+        "REFERENCE": 5
+      }
+    },
+    "source_target_required": {
+      "forced_vs_free": {
+        "FORCED_CONTRAST_FREE_RECOVERY": 2,
+        "FORCED_REFERENCE_FREE_RECOVERY": 1
+      },
+      "teacher_complete_path": {
+        "CONTRAST": 0,
+        "REFERENCE": 3
+      }
+    },
+    "teacher_fact_candidate": {
+      "forced_vs_free": {
+        "FORCED_CONTRAST_FREE_RECOVERY": 4,
+        "FORCED_REFERENCE_FREE_RECOVERY": 3
+      },
+      "teacher_complete_path": {
+        "CONTRAST": 0,
+        "REFERENCE": 7
+      }
+    }
+  },
+  "groups": {
+    "all": {
+      "fusion": {
+        "eos_positive": 7,
+        "first_positive": 9,
+        "first_sequence_disagree": 3,
+        "mean_positive": 9,
+        "n": 16,
+        "sequence_delta_max": 15.98575357307623,
+        "sequence_delta_min": -13.807156995219424,
+        "sequence_delta_sum": 31.27333989000507,
+        "sequence_positive": 10,
+        "suffix_positive": 7
+      },
+      "n": 16,
+      "teacher": {
+        "eos_positive": 10,
+        "first_positive": 16,
+        "first_sequence_disagree": 0,
+        "mean_positive": 16,
+        "n": 16,
+        "sequence_delta_max": 32.641214313593395,
+        "sequence_delta_min": 3.401128656934251,
+        "sequence_delta_sum": 245.41999733949217,
+        "sequence_positive": 16,
+        "suffix_positive": 14
+      }
+    },
+    "diagnostic_only": {
+      "fusion": {
+        "eos_positive": 0,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 1,
+        "n": 1,
+        "sequence_delta_max": 11.641731343488608,
+        "sequence_delta_min": 11.641731343488608,
+        "sequence_delta_sum": 11.641731343488608,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      },
+      "n": 1,
+      "teacher": {
+        "eos_positive": 0,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 1,
+        "n": 1,
+        "sequence_delta_max": 17.98969568337757,
+        "sequence_delta_min": 17.98969568337757,
+        "sequence_delta_sum": 17.98969568337757,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      }
+    },
+    "incumbent_protection": {
+      "fusion": {
+        "eos_positive": 2,
+        "first_positive": 5,
+        "first_sequence_disagree": 0,
+        "mean_positive": 5,
+        "n": 5,
+        "sequence_delta_max": 15.98575357307623,
+        "sequence_delta_min": 1.954088644211005,
+        "sequence_delta_sum": 41.291849264680486,
+        "sequence_positive": 5,
+        "suffix_positive": 3
+      },
+      "n": 5,
+      "teacher": {
+        "eos_positive": 4,
+        "first_positive": 5,
+        "first_sequence_disagree": 0,
+        "mean_positive": 5,
+        "n": 5,
+        "sequence_delta_max": 27.37620558163061,
+        "sequence_delta_min": 9.784082350074987,
+        "sequence_delta_sum": 91.75470628141971,
+        "sequence_positive": 5,
+        "suffix_positive": 4
+      }
+    },
+    "my-zh": {
+      "fusion": {
+        "eos_positive": 2,
+        "first_positive": 6,
+        "first_sequence_disagree": 1,
+        "mean_positive": 4,
+        "n": 8,
+        "sequence_delta_max": 15.98575357307623,
+        "sequence_delta_min": -7.203169647245774,
+        "sequence_delta_sum": 21.63507089850105,
+        "sequence_positive": 5,
+        "suffix_positive": 3
+      },
+      "n": 8,
+      "teacher": {
+        "eos_positive": 5,
+        "first_positive": 8,
+        "first_sequence_disagree": 0,
+        "mean_positive": 8,
+        "n": 8,
+        "sequence_delta_max": 32.641214313593395,
+        "sequence_delta_min": 3.401128656934251,
+        "sequence_delta_sum": 145.05810160308582,
+        "sequence_positive": 8,
+        "suffix_positive": 6
+      }
+    },
+    "my-zh/diagnostic_only": {
+      "fusion": {
+        "eos_positive": 0,
+        "first_positive": 0,
+        "first_sequence_disagree": 0,
+        "mean_positive": 0,
+        "n": 0,
+        "sequence_delta_max": null,
+        "sequence_delta_min": null,
+        "sequence_delta_sum": 0,
+        "sequence_positive": 0,
+        "suffix_positive": 0
+      },
+      "n": 0,
+      "teacher": {
+        "eos_positive": 0,
+        "first_positive": 0,
+        "first_sequence_disagree": 0,
+        "mean_positive": 0,
+        "n": 0,
+        "sequence_delta_max": null,
+        "sequence_delta_min": null,
+        "sequence_delta_sum": 0,
+        "sequence_positive": 0,
+        "suffix_positive": 0
+      }
+    },
+    "my-zh/incumbent_protection": {
+      "fusion": {
+        "eos_positive": 1,
+        "first_positive": 3,
+        "first_sequence_disagree": 0,
+        "mean_positive": 3,
+        "n": 3,
+        "sequence_delta_max": 15.98575357307623,
+        "sequence_delta_min": 6.838532670128106,
+        "sequence_delta_sum": 31.704838916133703,
+        "sequence_positive": 3,
+        "suffix_positive": 2
+      },
+      "n": 3,
+      "teacher": {
+        "eos_positive": 3,
+        "first_positive": 3,
+        "first_sequence_disagree": 0,
+        "mean_positive": 3,
+        "n": 3,
+        "sequence_delta_max": 27.37620558163061,
+        "sequence_delta_min": 9.784082350074987,
+        "sequence_delta_sum": 58.27832345170518,
+        "sequence_positive": 3,
+        "suffix_positive": 2
+      }
+    },
+    "my-zh/source_target_required": {
+      "fusion": {
+        "eos_positive": 0,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 0,
+        "n": 2,
+        "sequence_delta_max": 0.5631083307715841,
+        "sequence_delta_min": -7.203169647245774,
+        "sequence_delta_sum": -6.64006131647419,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      },
+      "n": 2,
+      "teacher": {
+        "eos_positive": 1,
+        "first_positive": 2,
+        "first_sequence_disagree": 0,
+        "mean_positive": 2,
+        "n": 2,
+        "sequence_delta_max": 12.480458350669686,
+        "sequence_delta_min": 3.401128656934251,
+        "sequence_delta_sum": 15.881587007603937,
+        "sequence_positive": 2,
+        "suffix_positive": 1
+      }
+    },
+    "my-zh/teacher_fact_candidate": {
+      "fusion": {
+        "eos_positive": 1,
+        "first_positive": 2,
+        "first_sequence_disagree": 1,
+        "mean_positive": 1,
+        "n": 3,
+        "sequence_delta_max": 0.25662582128904177,
+        "sequence_delta_min": -2.063247991237704,
+        "sequence_delta_sum": -3.429706701158465,
+        "sequence_positive": 1,
+        "suffix_positive": 0
+      },
+      "n": 3,
+      "teacher": {
+        "eos_positive": 1,
+        "first_positive": 3,
+        "first_sequence_disagree": 0,
+        "mean_positive": 3,
+        "n": 3,
+        "sequence_delta_max": 32.641214313593395,
+        "sequence_delta_min": 16.130577334764354,
+        "sequence_delta_sum": 70.8981911437767,
+        "sequence_positive": 3,
+        "suffix_positive": 3
+      }
+    },
+    "source_target_required": {
+      "fusion": {
+        "eos_positive": 1,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 0,
+        "n": 3,
+        "sequence_delta_max": 0.5631083307715841,
+        "sequence_delta_min": -7.203169647245774,
+        "sequence_delta_sum": -10.273671275482888,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      },
+      "n": 3,
+      "teacher": {
+        "eos_positive": 2,
+        "first_positive": 3,
+        "first_sequence_disagree": 0,
+        "mean_positive": 3,
+        "n": 3,
+        "sequence_delta_max": 12.480458350669686,
+        "sequence_delta_min": 3.401128656934251,
+        "sequence_delta_sum": 25.049097123020893,
+        "sequence_positive": 3,
+        "suffix_positive": 2
+      }
+    },
+    "teacher_fact_candidate": {
+      "fusion": {
+        "eos_positive": 4,
+        "first_positive": 2,
+        "first_sequence_disagree": 3,
+        "mean_positive": 3,
+        "n": 7,
+        "sequence_delta_max": 6.91232422028491,
+        "sequence_delta_min": -13.807156995219424,
+        "sequence_delta_sum": -11.386569442681143,
+        "sequence_positive": 3,
+        "suffix_positive": 2
+      },
+      "n": 7,
+      "teacher": {
+        "eos_positive": 4,
+        "first_positive": 7,
+        "first_sequence_disagree": 0,
+        "mean_positive": 7,
+        "n": 7,
+        "sequence_delta_max": 32.641214313593395,
+        "sequence_delta_min": 3.445660946624047,
+        "sequence_delta_sum": 110.626498251674,
+        "sequence_positive": 7,
+        "suffix_positive": 7
+      }
+    },
+    "zh-my": {
+      "fusion": {
+        "eos_positive": 5,
+        "first_positive": 3,
+        "first_sequence_disagree": 2,
+        "mean_positive": 5,
+        "n": 8,
+        "sequence_delta_max": 11.641731343488608,
+        "sequence_delta_min": -13.807156995219424,
+        "sequence_delta_sum": 9.63826899150402,
+        "sequence_positive": 5,
+        "suffix_positive": 4
+      },
+      "n": 8,
+      "teacher": {
+        "eos_positive": 5,
+        "first_positive": 8,
+        "first_sequence_disagree": 0,
+        "mean_positive": 8,
+        "n": 8,
+        "sequence_delta_max": 17.98969568337757,
+        "sequence_delta_min": 3.445660946624047,
+        "sequence_delta_sum": 100.36189573640635,
+        "sequence_positive": 8,
+        "suffix_positive": 8
+      }
+    },
+    "zh-my/diagnostic_only": {
+      "fusion": {
+        "eos_positive": 0,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 1,
+        "n": 1,
+        "sequence_delta_max": 11.641731343488608,
+        "sequence_delta_min": 11.641731343488608,
+        "sequence_delta_sum": 11.641731343488608,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      },
+      "n": 1,
+      "teacher": {
+        "eos_positive": 0,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 1,
+        "n": 1,
+        "sequence_delta_max": 17.98969568337757,
+        "sequence_delta_min": 17.98969568337757,
+        "sequence_delta_sum": 17.98969568337757,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      }
+    },
+    "zh-my/incumbent_protection": {
+      "fusion": {
+        "eos_positive": 1,
+        "first_positive": 2,
+        "first_sequence_disagree": 0,
+        "mean_positive": 2,
+        "n": 2,
+        "sequence_delta_max": 7.632921704335782,
+        "sequence_delta_min": 1.954088644211005,
+        "sequence_delta_sum": 9.587010348546787,
+        "sequence_positive": 2,
+        "suffix_positive": 1
+      },
+      "n": 2,
+      "teacher": {
+        "eos_positive": 1,
+        "first_positive": 2,
+        "first_sequence_disagree": 0,
+        "mean_positive": 2,
+        "n": 2,
+        "sequence_delta_max": 17.59830462320125,
+        "sequence_delta_min": 15.878078206513282,
+        "sequence_delta_sum": 33.47638282971453,
+        "sequence_positive": 2,
+        "suffix_positive": 2
+      }
+    },
+    "zh-my/source_target_required": {
+      "fusion": {
+        "eos_positive": 1,
+        "first_positive": 0,
+        "first_sequence_disagree": 0,
+        "mean_positive": 0,
+        "n": 1,
+        "sequence_delta_max": -3.633609959008698,
+        "sequence_delta_min": -3.633609959008698,
+        "sequence_delta_sum": -3.633609959008698,
+        "sequence_positive": 0,
+        "suffix_positive": 0
+      },
+      "n": 1,
+      "teacher": {
+        "eos_positive": 1,
+        "first_positive": 1,
+        "first_sequence_disagree": 0,
+        "mean_positive": 1,
+        "n": 1,
+        "sequence_delta_max": 9.167510115416956,
+        "sequence_delta_min": 9.167510115416956,
+        "sequence_delta_sum": 9.167510115416956,
+        "sequence_positive": 1,
+        "suffix_positive": 1
+      }
+    },
+    "zh-my/teacher_fact_candidate": {
+      "fusion": {
+        "eos_positive": 3,
+        "first_positive": 0,
+        "first_sequence_disagree": 2,
+        "mean_positive": 2,
+        "n": 4,
+        "sequence_delta_max": 6.91232422028491,
+        "sequence_delta_min": -13.807156995219424,
+        "sequence_delta_sum": -7.956862741522677,
+        "sequence_positive": 2,
+        "suffix_positive": 2
+      },
+      "n": 4,
+      "teacher": {
+        "eos_positive": 3,
+        "first_positive": 4,
+        "first_sequence_disagree": 0,
+        "mean_positive": 4,
+        "n": 4,
+        "sequence_delta_max": 15.037345291980529,
+        "sequence_delta_min": 3.445660946624047,
+        "sequence_delta_sum": 39.728307107897294,
+        "sequence_positive": 4,
+        "suffix_positive": 4
+      }
+    }
+  },
+  "limits": "16 historical TRAIN development sources with canonical forced paths. Sequence preference carries token length and wording bias. Forced-path preference is a local probability diagnostic, not free-generation quality; historical free outputs are not independent gold. No training admission, mask selection or candidate promotion.",
+  "manifest_sha256": "91b7111ad38fb576229bf015c78db54d2e89ec501289ff712da7f5cb4bc33ede",
+  "prefix_guard_distinct_between_models": 16,
+  "prefix_guard_equal_within_model": 32,
+  "result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
+  "route_counts": {
+    "diagnostic_only": 1,
+    "incumbent_protection": 5,
+    "source_target_required": 3,
+    "teacher_fact_candidate": 7
+  },
+  "rows": [
+    {
+      "delta": {
+        "fusion": {
+          "eos": -5.681400108438539e-08,
+          "first": -1.03271484375,
+          "mean": -0.06873834864825895,
+          "sequence": -1.8404351972439201,
+          "suffix": -0.8077202966799193
+        },
+        "teacher": {
+          "eos": -3.5720594780927482e-06,
+          "first": 8.239123344421387,
+          "mean": 0.41611589919197534,
+          "sequence": 12.085328751450637,
+          "suffix": 3.8462089790887295
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "八分钟改六分钟（实际错误）",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 3,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-zh-my-000159",
+      "kind": "duration",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "41abb7d47104b50f9003f057396b006147148295c47fd6fc1ae544ba15a9a31b",
+          "reference": "41abb7d47104b50f9003f057396b006147148295c47fd6fc1ae544ba15a9a31b"
+        },
+        "teacher": {
+          "contrast": "151f1ba51a6a2a6350f61240f0435a685427bd218be45fae1af2a3f124a20f0a",
+          "reference": "151f1ba51a6a2a6350f61240f0435a685427bd218be45fae1af2a3f124a20f0a"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 13.925763948694557,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 29,
+          "reference": 28
+        },
+        "teacher": {
+          "contrast": 29,
+          "reference": 28
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 7.244244734600756e-07,
+          "first": -3.2313995361328125,
+          "mean": 0.009121834732518708,
+          "sequence": 0.778405230655757,
+          "suffix": 4.009804042364102
+        },
+        "teacher": {
+          "eos": 2.0163901380035367e-08,
+          "first": 4.082075119018555,
+          "mean": 0.10485021921153492,
+          "sequence": 15.037345291980529,
+          "suffix": 10.955270152798072
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "高铁票420元改440元",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 2,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-zh-my-000787",
+      "kind": "amount",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "ea9d68c2f8fff40cc6514146d496be77bcde4fc1dcb680ba9a9f463d3e276be4",
+          "reference": "ea9d68c2f8fff40cc6514146d496be77bcde4fc1dcb680ba9a9f463d3e276be4"
+        },
+        "teacher": {
+          "contrast": "6dc185168c352c08b60bf56d2182a7dbaac2e4023fb0ccdfd4a1113c88a18b60",
+          "reference": "6dc185168c352c08b60bf56d2182a7dbaac2e4023fb0ccdfd4a1113c88a18b60"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 14.258940061324772,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 147,
+          "reference": 149
+        },
+        "teacher": {
+          "contrast": 147,
+          "reference": 149
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 1.0740705365878454e-06,
+          "first": -0.4971752166748046,
+          "mean": 0.07737627326209545,
+          "sequence": 6.91232422028491,
+          "suffix": 7.4094983628891775
+        },
+        "teacher": {
+          "eos": 5.507593608117967e-07,
+          "first": 0.66204833984375,
+          "mean": 0.12191359082698469,
+          "sequence": 9.159972117842077,
+          "suffix": 8.497923227238966
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "刚才改目前",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 2,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-zh-my-001546",
+      "kind": "tense",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "d90332d0e4a2e11828c3776634376083c1fa325ac23b67edc09648f504f2c6bf",
+          "reference": "d90332d0e4a2e11828c3776634376083c1fa325ac23b67edc09648f504f2c6bf"
+        },
+        "teacher": {
+          "contrast": "6119a04c33652ecf0b016fd1e82a994e42454ea5a0e2ff54a218c438c4c4c75f",
+          "reference": "6119a04c33652ecf0b016fd1e82a994e42454ea5a0e2ff54a218c438c4c4c75f"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 2.247647897557167,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 73,
+          "reference": 66
+        },
+        "teacher": {
+          "contrast": 73,
+          "reference": 66
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 3.212253315551909e-08,
+          "first": -6.364288330078125,
+          "mean": -0.15418905207706007,
+          "sequence": -13.807156995219424,
+          "suffix": -7.442868697263831
+        },
+        "teacher": {
+          "eos": 3.390081163562902e-08,
+          "first": 0.8037490844726561,
+          "mean": 0.035699772615020234,
+          "sequence": 3.445660946624047,
+          "suffix": 2.6419118282505787
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "退货改转售",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 3
+        },
+        "teacher": {
+          "contrast": 2,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-zh-my-001370",
+      "kind": "return_exchange",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "c8a09309f3586dd851f1f4e3c7459a9d51b801c824e18b13df6172a6f69b7981",
+          "reference": "c8a09309f3586dd851f1f4e3c7459a9d51b801c824e18b13df6172a6f69b7981"
+        },
+        "teacher": {
+          "contrast": "99bd8ec9a8c42f099971e6910fed3527e63dc2edb53e4206c8fadc3b86f8b575",
+          "reference": "99bd8ec9a8c42f099971e6910fed3527e63dc2edb53e4206c8fadc3b86f8b575"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 17.25281794184347,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 93,
+          "reference": 91
+        },
+        "teacher": {
+          "contrast": 93,
+          "reference": 91
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -5.562367167919312e-07,
+          "first": 6.504922866821289,
+          "mean": 0.10603443095214904,
+          "sequence": 11.641731343488608,
+          "suffix": 5.136809032904026
+        },
+        "teacher": {
+          "eos": -1.0674672034782552e-06,
+          "first": 4.528337478637695,
+          "mean": 0.165925842321061,
+          "sequence": 17.98969568337757,
+          "suffix": 13.461359272207083
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "禁止剃得太贴皮肤改允许",
+      "first_rank": {
+        "fusion": {
+          "contrast": 20,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 12,
+          "reference": 4
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_DIAGNOSTIC",
+      "fusion_free_fact": "uncertain",
+      "id": "gemini-scale01-zh-my-001215",
+      "kind": "prohibition",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "633bbd86cb9d592a1b92085aa0ae1a314dfd2820aee83db6c57b31c97606b444",
+          "reference": "633bbd86cb9d592a1b92085aa0ae1a314dfd2820aee83db6c57b31c97606b444"
+        },
+        "teacher": {
+          "contrast": "478ba6fab788661eafe7b6dda29736491e6988ebe98385ad9faa8cc27e22f109",
+          "reference": "478ba6fab788661eafe7b6dda29736491e6988ebe98385ad9faa8cc27e22f109"
+        }
+      },
+      "role": "diagnostic",
+      "route": "diagnostic_only",
+      "sequence_gap_teacher_minus_fusion": 6.347964339888961,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 105,
+          "reference": 104
+        },
+        "teacher": {
+          "contrast": 105,
+          "reference": 104
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 1.9223551446296525e-08,
+          "first": -1.320028305053711,
+          "mean": -0.09820567456780271,
+          "sequence": -3.633609959008698,
+          "suffix": -2.3135816731785432
+        },
+        "teacher": {
+          "eos": 3.670177524111808e-07,
+          "first": 4.582798004150391,
+          "mean": 0.24777054365991769,
+          "sequence": 9.167510115416956,
+          "suffix": 4.584711744248814
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "针织手套改绷带手套",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 9,
+          "reference": 2
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-zh-my-000807",
+      "kind": "lexical",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "66bafeeb39dc73d3f1fc2a187a13fcaf5b4355f71543e109da1a2ebc0879f5eb",
+          "reference": "66bafeeb39dc73d3f1fc2a187a13fcaf5b4355f71543e109da1a2ebc0879f5eb"
+        },
+        "teacher": {
+          "contrast": "f33e8a2383754bb895a8b6ce6a1b027f2c156903171a0725c5f7f56d1cf40995",
+          "reference": "f33e8a2383754bb895a8b6ce6a1b027f2c156903171a0725c5f7f56d1cf40995"
+        }
+      },
+      "role": "recovery",
+      "route": "source_target_required",
+      "sequence_gap_teacher_minus_fusion": 12.801120074425654,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "partial",
+      "tokens": {
+        "fusion": {
+          "contrast": 37,
+          "reference": 37
+        },
+        "teacher": {
+          "contrast": 37,
+          "reference": 37
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 6.802977056313137e-07,
+          "first": 7.122966766357422,
+          "mean": 0.17750980707757635,
+          "sequence": 7.632921704335782,
+          "suffix": 0.509954257680655
+        },
+        "teacher": {
+          "eos": 2.5051307293923625e-07,
+          "first": 13.955541610717773,
+          "mean": 0.3692576327096112,
+          "sequence": 15.878078206513282,
+          "suffix": 1.9225363452824338
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "85%改80%",
+      "first_rank": {
+        "fusion": {
+          "contrast": 9,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 2,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_PROTECTION",
+      "fusion_free_fact": "retained",
+      "id": "gemini-scale01-zh-my-001662",
+      "kind": "percentage",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "37fa7febb003520cc346708abbaa2ca89c062003cac583ea014de4795cb4b406",
+          "reference": "37fa7febb003520cc346708abbaa2ca89c062003cac583ea014de4795cb4b406"
+        },
+        "teacher": {
+          "contrast": "0b35c00bf8ec3096db58d9ff38f0990419f54d31fd8adfe40780d46e8aa02150",
+          "reference": "0b35c00bf8ec3096db58d9ff38f0990419f54d31fd8adfe40780d46e8aa02150"
+        }
+      },
+      "role": "protection",
+      "route": "incumbent_protection",
+      "sequence_gap_teacher_minus_fusion": 8.2451565021775,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 43,
+          "reference": 43
+        },
+        "teacher": {
+          "contrast": 43,
+          "reference": 43
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -1.7318745364168845e-08,
+          "first": 2.0665664672851562,
+          "mean": 0.012221783593003382,
+          "sequence": 1.954088644211005,
+          "suffix": -0.11247780575540567
+        },
+        "teacher": {
+          "eos": -7.992073095065719e-07,
+          "first": 13.202789306640625,
+          "mean": 0.12852795966668512,
+          "sequence": 17.59830462320125,
+          "suffix": 4.395516115767936
+        }
+      },
+      "direction": "zh-my",
+      "edited_fact": "周二改周三",
+      "first_rank": {
+        "fusion": {
+          "contrast": 4,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 11,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_PROTECTION",
+      "fusion_free_fact": "retained",
+      "id": "gemini-scale01-zh-my-000335",
+      "kind": "weekday",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "898f3a153ddeea64a70cfa405c619b365ba607f436f590298e1faabeb702551e",
+          "reference": "898f3a153ddeea64a70cfa405c619b365ba607f436f590298e1faabeb702551e"
+        },
+        "teacher": {
+          "contrast": "1af8191794737b91ec33f838a9f3a425e0891dd6d56a8c7e7700c9e704a8c902",
+          "reference": "1af8191794737b91ec33f838a9f3a425e0891dd6d56a8c7e7700c9e704a8c902"
+        }
+      },
+      "role": "protection",
+      "route": "incumbent_protection",
+      "sequence_gap_teacher_minus_fusion": 15.644215978990246,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "unknown",
+      "tokens": {
+        "fusion": {
+          "contrast": 128,
+          "reference": 122
+        },
+        "teacher": {
+          "contrast": 128,
+          "reference": 122
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 5.123870852043154e-07,
+          "first": -1.4913482666015625,
+          "mean": -0.343874665206284,
+          "sequence": -2.063247991237704,
+          "suffix": -0.5719002370232271
+        },
+        "teacher": {
+          "eos": 0.00019665705886359375,
+          "first": 23.026832580566406,
+          "mean": 5.440202385598899,
+          "sequence": 32.641214313593395,
+          "suffix": 9.614185075968122
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "11月28日改2月27日",
+      "first_rank": {
+        "fusion": {
+          "contrast": 1,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 13,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-my-zh-000552",
+      "kind": "date",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "f62347e8b57764e074d5a00c82157520f39a22ada48b0098f8ccc00a016333d7",
+          "reference": "f62347e8b57764e074d5a00c82157520f39a22ada48b0098f8ccc00a016333d7"
+        },
+        "teacher": {
+          "contrast": "417edb7e37dfe61ae71985b0baa9bfacc02373598549342416ffac874c0e13d4",
+          "reference": "417edb7e37dfe61ae71985b0baa9bfacc02373598549342416ffac874c0e13d4"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 34.7044623048311,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 6,
+          "reference": 6
+        },
+        "teacher": {
+          "contrast": 6,
+          "reference": 6
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -7.242001568987404e-09,
+          "first": 8.962936878204346,
+          "mean": 0.7400460560774471,
+          "sequence": 8.880552672929365,
+          "suffix": -0.0823841980329787
+        },
+        "teacher": {
+          "eos": 1.2549614599941248e-09,
+          "first": 9.884502410888672,
+          "mean": 0.8153401958395823,
+          "sequence": 9.784082350074987,
+          "suffix": -0.10042006206864595
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "清迈改清莱",
+      "first_rank": {
+        "fusion": {
+          "contrast": 216,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 26,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_PROTECTION",
+      "fusion_free_fact": "retained",
+      "id": "gemini-scale01-my-zh-001851",
+      "kind": "entity",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "1838f6c50f617745142de0508babcf77db40a47c9bd3930b852962a9f627a8b5",
+          "reference": "1838f6c50f617745142de0508babcf77db40a47c9bd3930b852962a9f627a8b5"
+        },
+        "teacher": {
+          "contrast": "2e974a2f3f79ddb3564db93fda5d66ba835f9292420e97d93d94d6346961f8a0",
+          "reference": "2e974a2f3f79ddb3564db93fda5d66ba835f9292420e97d93d94d6346961f8a0"
+        }
+      },
+      "role": "protection",
+      "route": "incumbent_protection",
+      "sequence_gap_teacher_minus_fusion": 0.903529677145622,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "noncanonical",
+      "tokens": {
+        "fusion": {
+          "contrast": 12,
+          "reference": 12
+        },
+        "teacher": {
+          "contrast": 12,
+          "reference": 12
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -5.684078111722361e-07,
+          "first": 0.2847909927368164,
+          "mean": -0.08343111051543795,
+          "sequence": 0.5631083307715841,
+          "suffix": 0.2783179064425738
+        },
+        "teacher": {
+          "eos": 2.243784471112508e-09,
+          "first": 6.231531143188477,
+          "mean": 0.7405894578725061,
+          "sequence": 12.480458350669686,
+          "suffix": 6.248927205237429
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "腊戌改佧佐",
+      "first_rank": {
+        "fusion": {
+          "contrast": 3,
+          "reference": 2
+        },
+        "teacher": {
+          "contrast": 46,
+          "reference": 2
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-my-zh-000851",
+      "kind": "entity",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "75079e5340d2996d19109be3305ff40621202ff6a37629749e0e76e937cf8792",
+          "reference": "75079e5340d2996d19109be3305ff40621202ff6a37629749e0e76e937cf8792"
+        },
+        "teacher": {
+          "contrast": "3d4a5122fe516a1d4ac98abd2e3d7eb27f6f5845461c3f36ca90c08f6dbe6f86",
+          "reference": "3d4a5122fe516a1d4ac98abd2e3d7eb27f6f5845461c3f36ca90c08f6dbe6f86"
+        }
+      },
+      "role": "recovery",
+      "route": "source_target_required",
+      "sequence_gap_teacher_minus_fusion": 11.917350019898102,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "noncanonical",
+      "tokens": {
+        "fusion": {
+          "contrast": 14,
+          "reference": 13
+        },
+        "teacher": {
+          "contrast": 14,
+          "reference": 13
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -1.25966670129127e-08,
+          "first": -2.89093017578125,
+          "mean": -0.5145121176604124,
+          "sequence": -7.203169647245774,
+          "suffix": -4.312239458867856
+        },
+        "teacher": {
+          "eos": -7.063163351844696e-10,
+          "first": 6.541154384613038,
+          "mean": 0.24293776120958932,
+          "sequence": 3.401128656934251,
+          "suffix": -3.140025726972471
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "东吁改南古",
+      "first_rank": {
+        "fusion": {
+          "contrast": 2,
+          "reference": 11
+        },
+        "teacher": {
+          "contrast": 88,
+          "reference": 2
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-my-zh-000398",
+      "kind": "entity",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "0518887e85c5e6220abd7bef36c3e27c532270b70b17b3c90e9acf50efebcd71",
+          "reference": "0518887e85c5e6220abd7bef36c3e27c532270b70b17b3c90e9acf50efebcd71"
+        },
+        "teacher": {
+          "contrast": "aa76f5d6524e683f24e9f55c7551b63483bcfe7812386981c98643d71eb1edcf",
+          "reference": "aa76f5d6524e683f24e9f55c7551b63483bcfe7812386981c98643d71eb1edcf"
+        }
+      },
+      "role": "recovery",
+      "route": "source_target_required",
+      "sequence_gap_teacher_minus_fusion": 10.604298304180025,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "noncanonical",
+      "tokens": {
+        "fusion": {
+          "contrast": 14,
+          "reference": 14
+        },
+        "teacher": {
+          "contrast": 14,
+          "reference": 14
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -8.100303141185075e-08,
+          "first": 0.46333789825439475,
+          "mean": -0.0793476058081356,
+          "sequence": -1.6230845312098028,
+          "suffix": -2.0864223484611655
+        },
+        "teacher": {
+          "eos": -5.360400952765772e-11,
+          "first": 1.7240638732910156,
+          "mean": 2.3173425468685327,
+          "sequence": 16.130577334764354,
+          "suffix": 14.406513461526943
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "罗望子改酸桃",
+      "first_rank": {
+        "fusion": {
+          "contrast": 3,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 2,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_CONTRAST_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-my-zh-000202",
+      "kind": "lexical",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "8cc22bf47350d1047fae1f91e74c159fafa585a9326df0663f4ae534c2d9b0b1",
+          "reference": "8cc22bf47350d1047fae1f91e74c159fafa585a9326df0663f4ae534c2d9b0b1"
+        },
+        "teacher": {
+          "contrast": "e09d0b086c906b5c69fcdeb17948771355053aae4071f7856b9048e097373ce8",
+          "reference": "e09d0b086c906b5c69fcdeb17948771355053aae4071f7856b9048e097373ce8"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 17.753661865974156,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 7,
+          "reference": 8
+        },
+        "teacher": {
+          "contrast": 7,
+          "reference": 8
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -1.256552286788054e-08,
+          "first": 3.468522071838379,
+          "mean": 0.0062591663729034686,
+          "sequence": 0.25662582128904177,
+          "suffix": -3.211896237983808
+        },
+        "teacher": {
+          "eos": -2.9595341420479e-09,
+          "first": 21.031954526901245,
+          "mean": 0.5396682803760722,
+          "sequence": 22.12639949541896,
+          "suffix": 1.0944449714772517
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "改用银行应用的主体误为银行自身",
+      "first_rank": {
+        "fusion": {
+          "contrast": 4,
+          "reference": 3
+        },
+        "teacher": {
+          "contrast": 1455,
+          "reference": 2
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_RECOVERY",
+      "fusion_free_fact": "wrong",
+      "id": "gemini-scale01-my-zh-001643",
+      "kind": "actor",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "d6ce97dc56a94c61103fb84524009ecaf2fc54e252fd2af7e99c23412d3ac0c5",
+          "reference": "d6ce97dc56a94c61103fb84524009ecaf2fc54e252fd2af7e99c23412d3ac0c5"
+        },
+        "teacher": {
+          "contrast": "9558aaa415a645b8bc96713a17375488e934424af68173538005c34857706493",
+          "reference": "9558aaa415a645b8bc96713a17375488e934424af68173538005c34857706493"
+        }
+      },
+      "role": "recovery",
+      "route": "teacher_fact_candidate",
+      "sequence_gap_teacher_minus_fusion": 21.869773674129917,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 41,
+          "reference": 41
+        },
+        "teacher": {
+          "contrast": 41,
+          "reference": 41
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": -4.468748363799987e-09,
+          "first": 6.773090362548828,
+          "mean": 0.7598369633475672,
+          "sequence": 6.838532670128106,
+          "suffix": 0.06544231204802495
+        },
+        "teacher": {
+          "eos": 2.571744428373529e-06,
+          "first": 27.260215759277344,
+          "mean": 3.041800620181179,
+          "sequence": 27.37620558163061,
+          "suffix": 0.11598725060884008
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "7:15改7:50",
+      "first_rank": {
+        "fusion": {
+          "contrast": 32,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 61,
+          "reference": 1
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_PROTECTION",
+      "fusion_free_fact": "retained",
+      "id": "gemini-scale01-my-zh-000082",
+      "kind": "time",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "ce749d6a807e85a1f481a40c46f0151f766cd5fe555ba5ce0664d360d489054a",
+          "reference": "ce749d6a807e85a1f481a40c46f0151f766cd5fe555ba5ce0664d360d489054a"
+        },
+        "teacher": {
+          "contrast": "629cad9d5c1a5598d07d46bafbf1c36f550c911d17433530b0d320d9cb6395dc",
+          "reference": "629cad9d5c1a5598d07d46bafbf1c36f550c911d17433530b0d320d9cb6395dc"
+        }
+      },
+      "role": "protection",
+      "route": "incumbent_protection",
+      "sequence_gap_teacher_minus_fusion": 20.537672911502504,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 9,
+          "reference": 9
+        },
+        "teacher": {
+          "contrast": 9,
+          "reference": 9
+        }
+      }
+    },
+    {
+      "delta": {
+        "fusion": {
+          "eos": 6.523518375086453e-06,
+          "first": 15.057958602905272,
+          "mean": 2.664292262179372,
+          "sequence": 15.98575357307623,
+          "suffix": 0.9277884466525825
+        },
+        "teacher": {
+          "eos": 1.5233654250532573e-05,
+          "first": 19.861261174082756,
+          "mean": 3.519672586666597,
+          "sequence": 21.11803551999958,
+          "suffix": 1.2567591122625759
+        }
+      },
+      "direction": "my-zh",
+      "edited_fact": "需收费改无需收费",
+      "first_rank": {
+        "fusion": {
+          "contrast": 612,
+          "reference": 1
+        },
+        "teacher": {
+          "contrast": 32384,
+          "reference": 8
+        }
+      },
+      "forced_vs_free": "FORCED_REFERENCE_FREE_PROTECTION",
+      "fusion_free_fact": "retained",
+      "id": "gemini-scale01-my-zh-001736",
+      "kind": "condition",
+      "prefix_logits_sha256": {
+        "fusion": {
+          "contrast": "77ad8c2da9e0eb82b7b0663f89b0f3ca48ab2e9dc3358d89bea9bb82671e346d",
+          "reference": "77ad8c2da9e0eb82b7b0663f89b0f3ca48ab2e9dc3358d89bea9bb82671e346d"
+        },
+        "teacher": {
+          "contrast": "baa157828da4e7bdfa2d4c455c28c9dc621fc462cd56d368974761462c9a84ca",
+          "reference": "baa157828da4e7bdfa2d4c455c28c9dc621fc462cd56d368974761462c9a84ca"
+        }
+      },
+      "role": "protection",
+      "route": "incumbent_protection",
+      "sequence_gap_teacher_minus_fusion": 5.132281946923349,
+      "teacher_complete_path": "REFERENCE",
+      "teacher_free_fact": "supported",
+      "tokens": {
+        "fusion": {
+          "contrast": 6,
+          "reference": 6
+        },
+        "teacher": {
+          "contrast": 6,
+          "reference": 6
+        }
+      }
+    }
+  ],
+  "status": "I23_V2_ACTUAL_ROUTE_STRATIFIED_SUMMARY"
+}
