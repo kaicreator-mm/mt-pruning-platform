@@ -463,3 +463,19 @@ job_01M930R8TS00B7PAX8HSYRN1P4 exit0，400实际输出，1200原始SHA、请求b
 ## 65. P0风险分层真实任务诊断终态（EXP-091）
 
 controller job_01M9311W8X003PNCF8G9QQ6YMG exit0，36.753s，24实际Fusion+2逐token一致见证，78新raw SHA，24与历史K128 request SHA一致。native result890f1c314049082cb87a72cd1e931cb95888f6006694f39301b262c06a9baf08；CPU paired job_01M931AQV500QB0QXXF5MYMBQX exit0，result b7e4db85cfb6976bc3d30667b8815754f40a0089b4d3658ec841af5853394e51。历史筛目标下K128/Fusion corpus zh-my51.688862/43.173033，my-zh40.569882/41.008263，两方向均0截断。源文复核：D8714、8分钟、420/1360元、1/4、10点、鹿、长毛狗、退换及前50顾客、罗望子、熨衣等真实词义/数量/时序/角色失败；无风险control亦存在严重错误。my-zh指标略领先不等同事实正确；K128也有地名音译/稻种细节问题。训练split诊断，非独立质量；不重复训练旧CE/KD；后继训练先做源文目标核定、真实Fusion初始化桥、方向归一化和有明确新假设的matched训练，不直接扩大数据步数。P0先行，P1有界，P2暂停。
+
+## 66. I01 scoped pilot 源文目标裁决（EXP-093）
+
+24实际训练源核定20/4 HOLD，8原K128实际目标、12历史筛选目标。zh-my9条1405目标Token（3/6），my-zh11条218Token（5/6）；8校准/16开发，44源组互斥，规范化源及三字gram近重复guard（非语义证明），不访问/使用正式保护集。首次真实native finish=eos与observer stop的schema断言失败，修正ec2281e29aa581dcc3acea41e241645de4868052，job_01M932JX9Q00QTWY38EN39XD7W exit0，result c3faa4110c19885f2151e802ef023cb48254c7e3a624794b3e66583c209eb363。train255a56d11b1bee44b7fc015d682db530cd6e292f14f11a801cf706194b737472，cal9a3657fd95049022a7ee2e199fea96acde423f3ff21e48fb061f2d7248cef75a，dev5faf17bf38f996faf2a3fd4572ed9ea6d8a056373f497cc338018b4749deaf1e。源文决定恢复教师或纠正教师，不以教师身份直接放行；仅有界pilot，非独立人工gold。
+
+## 67. I02 actual Fusion training representation（EXP-094）
+
+job_01M932DYYN00V7T9BVQ64HMEND exit0，61.081s，脚本35e431396e5e35445c569ead87c280e82940c637，result1ef4de312e9ee898b0d3282d386f1ca334a91415b4a3820d36fca9f9c4d76153。exact 336 F16部署目标实际GPU权重hash匹配；9024 routed NF4线性、9649读取项、10076160可训练参数。新B零LoRA/AdamW，两个原冻结行各forward/backward，.5/方向按目标Token CE归一，grad1.513427，99/20目标Token，NLL .429663/2.040699，672 adapter更新，冻结version/grad检查、checkpoint reload一致；peak allocated10568.375MiB、reserved12658MiB。checkpoint9114fc31d473b70ce45ed0f729f801233a629db123863c64aeab1e3f4792f378。此机械步使用原冻结目标，不是I01核定标签恢复训练；HF/NF4与实际MP forward仍不同，不声称端到端等价。
+
+## 68. I02 direct delta overlay export（EXP-095）
+
+job_01M932Q446009S8GFWZFGQZB92 exit0，84.973s，CPU peak11.6G；直接基于Fusion actual F16目标+2 B@A，保留全部未改字节，766元数据匹配、336更新、430 untouched、306527258数值元素改变，输出11294002976B，SHA95a75ce724656d7bf013d3bbd7a995743d15f8ba35d19e367fb2b3afb80ff72c，result19598bbe0d35fff6f7e804768b1bcc63987c77dff4f88ca127b57a4ee94d2ab2。零算术336数值等价、203字节等价；no-op真正保留字节，bit差原因未核定。8校准源Fusion和bridge-step1共20请求（含见证），plan745cc00108724ddd25035106fff56559b6164fb97aab48a21185575c76e8bd6f，controller job_01M932XPES00SK2CKCDVJ4KD75已提交等待I03租约。无native终态/质量。
+
+## 69. I03 first-decision versus path actual probe（EXP-096）
+
+I01核定的四实际训练源：10/11点、1/4/1/2、熨衣/通电、前50位顾客/首位50份礼物。正确完整目标作最小语义替换，统一source+common answer prefix，两canonical路径含EOS，五实际模型teacher/0/A/F/AF共40 off-hook traces；first/suffix/EOS分别logp，组件interaction。prepare job_01M932SF5800CWM80JVVZ8S26Y exit0，plan ef9f6fdcb0a70f179aedf094fb857d7c5ba42c56f661de026143280a3b5961ff。controller job_01M932TZHH00K3NQ0X6P3CTXTJ running，12:30:36Z 12/40 raw，GPU64%5801MiB。局部canonical路径不是实际全错误译文或语义总概率，Q4/MP confound，后验训练源非独立质量。待实际终态再形成I04新假设，R02暂停抢占P0。
