@@ -52,7 +52,7 @@ for q,h,jp,jh in [
  jr={r["id"]:r for r in map(json.loads,jp.read_text().splitlines()) if not r["repeat"]}
  for r in rd(q,h)["rows"]:
   x=jr[r["id"]];assert x["direction"]==r["direction"] and x["model_sha256"]=="de1f3feca6881f5f62c4ede923f8129ca234db7fc2dc1daa5cbe495cf82f599d"
-  if norm(r["source"]) in exclude or r["article"] in groups or x["finish"]!="stop":excluded.append(r["id"]);continue
+  if norm(r["source"]) in exclude or r["article"] in groups or x["finish"]!="eos":excluded.append(r["id"]);continue
   assert r["id"] not in out;out[r["id"]]=x;panel["rows"].append(r)
 assert len(out)>0
 print("ISOLATION",len(out),"excluded",excluded,flush=True)
