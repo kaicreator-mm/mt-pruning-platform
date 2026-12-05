@@ -225,3 +225,9 @@ M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499；M1 
 | 22/my-zh | .301665 | .312030 | .318514 | .318760 |
 
 全部简单预测的分方向组均值未优于zero。历史键虽优于shuffle但不足以补偿，source在zh-my无覆盖、my-zh全覆盖仍明显恶化，joint也未获益。HF局部与GGUF观察聚合相对误差约.105–.108，不宣称部署精确结果。当前不支持静态向量表替代专家。下一步分析残差与当前h、路由选择、被删质量的条件依赖与可预测上限；只有实际证据支持才尝试学习式门控/投影。样本少、方向不均衡、teacher侧h，不否定一般Engram方式。CPU job_01M92J7JTY00K66ECN9SRN03QZ exit0(7.444s)，代码57b02eb8521493130978c4262a9b622b73557678 SHAad1bc591c9a8ce13e5acb8d813bc973732ce1b73eef7c470e41944ba05920ce6，result a4c2456c2a44a5380c60ec90345a96834c2f0521e4b2ce7f7d42c3dc488dc47d。K64先行，K48暂停，未改模型掩码、未新增模型训练。
+
+## 17. 源文检索上下文真实翻译终态（EXP-038）
+
+SSH恢复后，实际提交相关示例和不相关示例各19次请求（17唯一+2重复），历史无示例Fusion复用，原始source/reference保持不变，request/response/server log SHA校验、重复token一致。controller job_01M92K34S8001HCX1WD7WQA9GJ exit0 (1m28.587s)，result SHA c53acd5cb2f1d692dc69e13077c99d30507b9f4474ec7de81c25bed675853464。original/retrieved/control句均chrF++ zh-my33.882800/31.272972/31.018702；my-zh25.718485/19.585372/19.632464。retrieved-original paired mean -2.609828/-6.133113，CI95[-6.840150,1.551525]/[-10.452903,-1.891233]；retrieved-control +.254270/-.047092，CI95[-1.908104,2.546421]/[-5.900488,6.708537]。此选样17条的上下文注入未获益，相关示例未显著优于无关示例。保留不相关上下文对照；不要将额外提示词或token的作用误归因于检索知识。外部后续优先源文对齐词组、局部候选概率补偿，保持原提示结构，不扩简单示例拼接。非独立质量验收，近长度控制并非完全等长，不否定所有外部记忆。
+
+并行内部M2b实际运行：代码 a4eb4b2473e6cb5a478742f86a7dc813182d84c4，SHA3688f75e62a3465e4f0da19d8339587c23fd8181d0bede49336580f0d7b7914e；CPU job_01M92K5CQY001S1HYJ0SVH2TM5 exit0(6.400s)，result SHA65704e6332294057bf416f49246041c5c76adffe2746535cb047cbba63e46873。固定同一原HF FP32局部残差/teacher h/分组，retained route、hidden、joint、conditional history核对照，固定rank8、ridge，组外fit四折标定每方向[0,1]缩放门控；以保留MoE输出范数作预测尺度。另有仅用于表示上限的holdout目标投影oracle。详细指标读取job_01M92K71CZ007X6DWEWZV1R8NV exit255 SSH banner timeout，journal读取job_01M92K84Q300E8Z0CFJ7HMST3Z timed_out，尚无M2b分项判断。无需重跑已经完成的M2b，恢复连接后读回实际result并同步。最近成功观测07:55:06Z GPU0%0MiB，两路线均终态。K64 incumbent不变，K48暂停。
