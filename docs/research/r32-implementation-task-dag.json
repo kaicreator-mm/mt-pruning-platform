@@ -99,7 +99,7 @@
     {
       "id": "I05",
       "priority": "P0",
-      "state": "RUNNING_GRADIENT_COMPOSE_SUCCESSOR",
+      "state": "TRAINING_TERMINAL_EXPORT_RUNNING",
       "depends_on": [
         "I04"
       ],
@@ -112,7 +112,7 @@
     {
       "id": "I06",
       "priority": "P0",
-      "state": "WAIT_DEPS",
+      "state": "WAIT_EXPORT_GATED_CONTROLLER_STARTED",
       "depends_on": [
         "I05"
       ],
@@ -193,7 +193,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-097–101",
+    "experience": "EXP-102–104",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -221,13 +221,33 @@
       "synthetic_gradient_error": 1.4901161193847656e-8
     },
     "I05": {
-      "status": "RUNNING_GRADIENT_COMPOSE_SUCCESSOR",
+      "status": "TRAINING_TERMINAL_EXPORT_RUNNING",
       "failed_start": "job_01M933YK8A005A6MJ2JBEAT1N6",
       "failed_guard": "job_01M9340NDW00KYJB8PH2607PF1",
       "failure": "non-deterministic repeated path; before first optimizer step, no checkpoint",
       "successor": "job_01M9349JDT00Q8162MZM7EWEME",
-      "terminal": false
+      "terminal": false,
+      "training_terminal": true,
+      "training_exit": 0,
+      "steps_per_arm": 11,
+      "peak_allocated_mib": 11065.88623046875,
+      "peak_reserved_mib": 13902,
+      "ce_result_sha256": "e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a",
+      "contrast_result_sha256": "7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c",
+      "export_controller": "job_01M934Q7BV00PCNEGT674CW15Q"
     },
-    "notes": "I02/I03 scoped terminal; I05 v1 failed real repeat-forward guard before update. V2 actual controller started; no confirmed training step or terminal. I06 waits both actual checkpoints/exports; no K48."
+    "notes": "I05 both 11-step training arms exited 0; actual checkpoints reload; first export started. I06 gated native/dev evaluation and paired analysis dispatched, not yet actual evaluation results. I07 and K48 unchanged.",
+    "I06": {
+      "status": "WAIT_EXPORT_GATED_CONTROLLER_STARTED",
+      "native_panel": "native200, reuse verified historical Fusion, two new arms",
+      "dev_panel": "16 disjoint pilot sources, three arms",
+      "baseline_raw_files_verified": 606,
+      "baseline_chrf_pp": {
+        "zh_my": 37.11044949691679,
+        "my_zh": 19.43251940126127
+      },
+      "paired_analysis_controller": "job_01M934VPMZ007ZJB3BKVXC3MNY",
+      "terminal": false
+    }
   }
 }
