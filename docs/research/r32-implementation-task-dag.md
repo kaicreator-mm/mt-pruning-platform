@@ -196,3 +196,7 @@ I10实际16个TRAIN源、18请求终态，7 RETAIN/9 HOLD（3/4条，537/72 toke
 ### I10 后继：EXP-118–119（覆盖旧预检待执行状态）
 
 独立新模型实际replay终态已核验，7/7 Top32 rankwise match=1，KL/gradient norm=0；609 tokens、peak allocated10816.627MiB/reserved13358MiB、optimizer_steps0。result 3a9ffa53bdfeb6ec08b8e9c29206821f3ac04c827e533c8dc1906868b48c229c。冻结11步源级排程，20恢复+7保留源、每方向每步各1源，保留token537/72分别归一；schedule file ff106c1ba89c4f39636b0bd60b27c01c575b3ed234adedc2ab2d3fdf80ad579a。实施单一匹配假设：CE vs CE+1.0 coarse top32+tail KL，同Fusion/seed127/AdamW lr5e−5/11步/arm，控制臂亦执行零权重KL反传。单位权重是有界实施选择，不是最优结论。助手CPU合成梯度误差0/8.84756e−8。trainer 15efa3770d4b8f65e8777d20dcd772e92a94fd8b，部署语法通过；controller 39f78ce345de4bc5661157d622d8e25c7d44db93，job_01M93DGZS4008T79SHMHDJ62BJ 实际启动，训练终态及更新步未确认。两臂完成后导出并按原合同评测；Fusion incumbent、I07 blocked、K48暂停。双分支经验共同blob6e2325de443944daa2a18bb7a211ee11649faf20，119持续+18历史=137。
+
+### I10 后继 EXP-120–121
+
+CE 实际11/11步终态，672 adapter tensors更新、checkpoint reload、peak allocated11065.886MiB/reserved13996MiB，result db0e784d35e228b4848c307a7d94174ff1e8b10c86daa5775af456d5e2f4615a。retain第一步实机核验与CE首步NLL/KL/grad匹配，尚未终态。助手环境复算CE step2–11保留路径KL均值中→缅.00052599465/缅→中.00278509962，均10/10正；仅有限源的更新前轨迹，不是终态KL或翻译质量。导出/评价controller69f9bd3/job_01M93DZM6H00Q6A32CZNK1TAKS、配对分析0f840b9/job_01M93E1VZT00353YZK3DS5V4FM已实际启动并受终态产物约束。native baseline实核606 raw，复算37.110449/19.432519；两新臂440请求计划，复用历史两panel Fusion。尚无新导出或翻译终态。Fusion、I07及K48状态不变。双分支经验共同blob3923363855948623546018e11d028e6683561344，共139条。
