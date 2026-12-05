@@ -415,7 +415,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-149",
+    "experience": "EXP-150",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -462,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "Actual historical teacher fact eligibility audit of I23 V2 complete. 7 supported recovery candidates/3 source-target-required/5 protection/1 diagnostic. No new inference; I23 V2 real execution still blocked. Latest GPU idle load1=12.67. Fusion incumbent/I07 blocked/K48 paused. 149 ongoing+18 historical=167; common blob50b2614aa03f0b4d5bca2a676662a4db90ebd50c.",
+    "notes": "I23 single pinned controller committed and exact local syntax pass. Read-only host inventory identifies active parallel clang build as source of high load. No new deployment or actual inference; I23 blocked. Fusion incumbent/I07 blocked/K48 paused. 150 ongoing+18 historical=168; common blob91725ff4d52d73a51462be4a7b5ba1b9b5826fb0.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1201,7 +1201,7 @@
       "fusion_old_sequence_positive": 2,
       "deployment_verified": false,
       "actual_execution": false,
-      "blocker": "Prior deployment safety refusal retained; shared load12.67>5.0 at last probe; local exact tokenizer unavailable",
+      "blocker": "Previous deployment safety refusal retained; current load12.03>5.0; controller committed, awaiting authorized deployment",
       "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
       "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
@@ -1240,10 +1240,17 @@
         "incumbent_protection": 5,
         "diagnostic_only": 1
       },
-      "latest_resource_probe": "job_01M93SF7E2007EV8WN3QMYBR83",
+      "latest_resource_probe": "job_01M93STMR500NEGBW9D8FC67EV",
       "latest_gpu_mib": 0,
       "latest_gpu_util": 0,
-      "latest_load1": 12.67
+      "latest_load1": 12.03,
+      "controller_commit": "b1fdd743af08ef10ac5ac614645db994ae5e91e6",
+      "controller_blob": "504194fc6eb735478a2e4865a2aa28cc0f7bab27",
+      "controller_sha256": "f43e29c659a5fbf8a4a996288d6269b7ea626ac08ab44ee0d119c4881e4cbdbf",
+      "controller_syntax_pass": true,
+      "controller_runtime_verified": false,
+      "logical_cpu_count": 16,
+      "resource_observation": "11 running clang processes plus make; 59GiB available; CPU/IO PSI zero at sample"
     }
   }
 }
