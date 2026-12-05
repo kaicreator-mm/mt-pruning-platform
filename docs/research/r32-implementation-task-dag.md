@@ -216,3 +216,7 @@ I11 P0 使用I03四TRAIN共享prefix，新增8个hook轨迹，controller exit0�
 ### EXP-129：I12 实际单位置运行时干预终态
 
 12次实际forward/24 raw，controller job_01M93H6W7C00RGDW5XKTV7Z9KE exit0，result82f8f2a4d916fd7ee73e689cb6ce03e72f08c7619fac5ff1887dfb838ab595c8；历史off KL=0四源，observer KL最大.000175703，4/4槽位一致，真实加权输出重建误差<=6.854e-8。实际observe→swap margin增量time+.111551、fraction+.048426、action控制-.030807、role控制+.031838，全部argmax不变。两目标正向但fraction未达冻结.05；witness gate true/margin gate false，I12 COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE。保留局部因果证据，不修改门槛，不进行该配置新源/free-generation扩量。探针原8项均计算，另CPU计算E122，不能当作生产8-call优化。原模型未改。初次编译链接失败后采用已存在版本库显式链接成功，无系统改动。Fusion保留/I07 blocked/K48暂停，经验147条，共同blob ab0e5504588a870dce863d57b88f98a625c8e8e3。
+
+### EXP-130–131：I13 跨层协同与 I14 新源复现
+
+I13实际16次forward/32 raw，controller job_01M93J9EP900F8Z7W8WEZRNYG2 exit0，result e036a135fd827d7a7b3115b9e9f1b99a4024e2f9e36781de0908e2cb5dc7f147。L40原E114/L43原E122两目标同位置共激活。共同观察器四臂time A/B/AB +.235048/+.087763/+.355398，fraction +.096264/+.025335/+.159691；交互+.032587/+.038092，联合超过最佳单臂+.120350/+.063427；controls joint-.109930/+.061213，负交互-.073908/-.093953。历史off/B/上游一致性通过，argmax均不变。I13 COMPLETE_SCOPED_INTERACTION_PASS；保留I12原负门槛。I14 FROZEN_NEW_SOURCE_REPLICATION_RUNNING，四个新TRAIN ID 000575/001941/001233/001305（前两zh-my，后两my-zh）；source-only冻结plan249ccb7ff79ea3243fb60dcb993f1eec33e00e87d698e58f4c789f81d8a59104，controller job_01M93JHF4000WAR34PTMWN15HM已启动，24预期forward，无终态。目标teacher正确margin>0及共激活、同I13门槛；不按输出事后选择，失败停止组合。四源非独立gold，不宣称质量或8-call部署。Fusion保留，I07 blocked，K48暂停。DAG无环/唯一性通过，经验149条，双分支共同blob eedde3d783989b379110611e05093f65bb32c366。
