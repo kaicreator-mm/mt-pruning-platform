@@ -208,7 +208,7 @@
     {
       "id": "I09",
       "priority": "P0",
-      "state": "EXPORT_COMPLETE_NATIVE_RUNNING",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I08"
       ],
@@ -218,10 +218,24 @@
       "deliverable": "W0+(Δcontrast−ΔCE)固定单位系数GGUF，复用W0、W0+C、W0+C+D；新增native200 202请求、dev16 18请求、8冻结训练路径，四臂配对任务/路径和交互诊断",
       "accept": "两臂checkpoint及计划、同一锚点、672父模型目标重构SHA、336目标/430未修改张量及全部非目标字节校验；同协议四臂结果、两方向独立分数、真实完整性、局部路径及资源；既有质量门槛不变",
       "stop": "仅新增一个固定候选，不扫系数/层/rank、不再训练。D是训练更新差异而非独立因果梯度，四臂交互为描述性。质量不满足则保留Fusion；不得进入I07或K48。"
+    },
+    {
+      "id": "I10",
+      "priority": "P0",
+      "state": "RETENTION_MANIFEST_FROZEN_CPU_LOSS_PASS_GPU_PREFLIGHT_BLOCKED_SSH",
+      "depends_on": [
+        "I09"
+      ],
+      "condition": "I09 negative actual terminal; explicit preservation of source-adequate incumbent behavior, not another coefficient scan",
+      "resource": "ASSISTANT_CPU_AND_TRAIN_SOURCE_CPU_THEN_V100_PREFLIGHT",
+      "title": "原有能力保护数据与同训练表示分布保持机制",
+      "deliverable": "新TRAIN源真实Fusion输出与保守源级筛选、冻结保留manifest、top32+补集KL实现/CPU数学测试、真实同表示参考cache及反传预检收据",
+      "accept": "源组/近重复隔离，native/dev不作训练；7条冻结保留路径，方向/源归一化，明确coarse KL非full KL；实际V100缓存、有限梯度、受控非零梯度、冻结参数、cache reload和显存；不更新optimizer",
+      "stop": "SSH或租约不满足则停止启动，不抢占不盲重试；实机预检不通过先定位，不开始训练；后继matched训练须另固定一个权重与同预算，不扫参，不晋级K48"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-110–111",
+    "experience": "EXP-112–115",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -268,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I09 one fixed candidate actual CPU export complete; native200 running, dev16 and 8 paths gated; analyzer deployed after concurrency cap released. No current quality result or promotion. EXP-110–111 synced, 129 cumulative. I07 blocked and K48 paused.",
+    "notes": "I09 actual negative terminal, no promotion. I10 16 source probe actual exit0,7 builder-screened paths frozen, CPU coarse-KL test passed; actual GPU preflight launch blocked by transport. Current GPU state unknown. No new training. I07 blocked, K48 paused. 133 cumulative experience.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -345,7 +359,7 @@
       "difference_to_ce": 0.243252397
     },
     "I09": {
-      "status": "EXPORT_COMPLETE_NATIVE_RUNNING",
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "formula": "W0 + (Δcontrast - ΔCE), one F16 rounding",
       "new_candidates": 1,
       "new_requests": 220,
@@ -358,7 +372,7 @@
       "analysis_code": "7cf31ef3959e675126e75c5c39423b5197c821f2",
       "analysis_deployment": "DEPLOYED_AND_GATED_CONTROLLER_STARTED",
       "local_synthetic_identity_max_error": 9.5367431640625e-7,
-      "terminal": false,
+      "terminal": true,
       "export_result_sha256": "2a28d1b043d5486236c8a42099eba6d0d3bc6be446fb1bb83c170ebec2a8b1e5",
       "output_sha256": "bcc7dcab76a1eb7f111deacc6dd127be50e5abc49647dadd0bf81407028e7788",
       "output_bytes": 11294002976,
@@ -369,7 +383,59 @@
       "analysis_sha256": "88763162827668aa66910318c972a4708077be372c904e576f548e7339606903",
       "analysis_job": "job_01M937126K00EKMMJW3FA095QB",
       "gpu_lease_initial_rc": 75,
-      "gpu_lease_retry": "acquired; actual native evaluation running"
+      "gpu_lease_retry": "acquired; actual native evaluation running",
+      "controller_exit": 0,
+      "analysis_exit": 0,
+      "paired_result_sha256": "4e281247d2b41102aab3a096177d430af0ab47b975c080a59b55fbd9f9ac51e3",
+      "native_result_sha256": "a39bc8eb97d6aebb488acbcd2c60de24f505241638cdd8564642f5cb73e69f79",
+      "dev_result_sha256": "ac2b92896d7c3d33d0f8f7a4112188025251f7932cc5a4062a9ff7746701d5b1",
+      "verified_raw_files": 2640,
+      "native_difference": [
+        37.00812363434546,
+        19.21726458053733
+      ],
+      "dev_difference": [
+        39.55306434899731,
+        42.23770682957672
+      ],
+      "new_length_id": "direct-dev:zh-my:298",
+      "path_mean_difference": [
+        0.025620957,
+        0.017275199,
+        -0.916074048,
+        -0.579020551
+      ],
+      "quality_gates_passed": false
+    },
+    "I10": {
+      "status": "RETENTION_MANIFEST_FROZEN_CPU_LOSS_PASS_GPU_PREFLIGHT_BLOCKED_SSH",
+      "selection_job": "job_01M939N0B300VWTE36X1P0PE37",
+      "panel_sha256": "6d396bad8a871e282780a6dd22d9dfcc070ac997f7e5e2411518307f81482924",
+      "probe_job": "job_01M939P4JX00YV2XH94D3XWFFQ",
+      "probe_result_sha256": "95b38d9579f7f49a20873d65472c8a68da18184cbd9a6047ed57a78179f891a7",
+      "review_job": "job_01M939VHAX00JG5HXX251XV6KQ",
+      "review_result_sha256": "3d370c05eaeedfaef525a9af55c4545c5cc0cec268d6eb7f39bf5684e2b0117d",
+      "retain_sha256": "8cfedd02adc736e16faac191a7639b86a6e3871f4fd04e44a14458c899f325fd",
+      "retain": 7,
+      "hold": 9,
+      "direction_rows": [
+        3,
+        4
+      ],
+      "direction_tokens": [
+        537,
+        72
+      ],
+      "cpu_loss_commit": "3cce50a58dcb396a356c34dd25f22e04df949353",
+      "cpu_loss_error": 3.725290298461914e-8,
+      "cpu_gradient_error": 5.960464477539063e-8,
+      "bridge_commit": "9da663501d8b12213d09e06f1c7e9a80d619d2c4",
+      "controller_commit": "668eb077d4aebb7a1cfb154d1e9493b9dec14fa5",
+      "failed_launch": "job_01M939YYMS007HAF5GMDGAPNP2",
+      "failed_status_probe": "job_01M939ZJBE00JVRJ9BEWHP9652",
+      "failure": "SSH banner exchange timeout exit255; no confirmed controller deployment/service start; model execution not assessed",
+      "terminal": false,
+      "optimizer_updates": 0
     }
   }
 }
