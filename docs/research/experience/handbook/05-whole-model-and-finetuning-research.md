@@ -419,3 +419,7 @@ job_01M92WK0ZF00NQFTHNH7A9YJ1M exit0，36/36 raw SHA、4/4历史见证逐token�
 ## 54. Loop Transformer 渐进研发（EXP-080）
 
 实际HYV3配置48层（1 dense+47 MoE）、d2048、8 routed+1 shared、32 Q/4 KV head dim128。实际hy-v3.cpp SHA7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2，job_01M92XJ3BN007Z58XEJYWZ6RKA读回。Attention残差后、RMSNorm/MoE+shared、残差及cvec，适合作为无KV子模块递归假设；L18不是已证实最优循环层。研究2502.05171、2511.07384、2605.23872、2605.07721仅支持研究方向，其他模型与任务不能外推。独立源生成器0e792086369eae38d9d393d9381d307f05cb8474，专项计划ebca203a220f0e206254cef3dd952db8f95f4a37。Loop-0固定off=x+F(x)、scale=x+1.25F(x)、loop=x1+.25F(x1)，x1=x+F(x)，重算RMSNorm/router/专家及共享FFN，cvec一次，gamma未拟合；先验证实际off token等价、图容量、内存与延迟，再小双向panel，不盲扫层或步数。不触碰Attention/KV，无新增参数但增加计算，非完整Loop Transformer。生成部署尝试被Gateway 4/4拒绝，未实际生成/编译/执行。Loop-1完整block需独立逻辑KV及RoPE验证，理论F16 GQA单额外层2048B/token；Loop-2有证据才小量递归蒸馏及matched训练对照，Loop-3动态halting、Loop-4替代物理层条件后继。原Fusion、门槛及K48暂停不变。
+
+## 55. M-only连接恢复与真实Loop源生成（EXP-081）
+
+首次M-only job_01M92XXMG600NX7WYRYTYG6V4Z exit255 SSH banner timeout；只读job_01M92Y38ES00MAT9EZZH1Y1MPM确认runner/plan不存在、unit inactive、GPU0 MiB后重提job_01M92Y3YT80032CK62V66B1GJS，实际plan及6/36 raw已生成，尚无终态。Loop独立源码生成job_01M92Y4Q7V00S20XADA3SAGNNR exit0，generator784c4b16f59a6573d5214dce1e7b7612a815aa96419a20f9efa6673b705c767c，source7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2，generated25ed6690418383f7e8b052ab27ee9075f6dab6cedaf52b1a3b789802a1576109。Python语法及真实源生成通过；C++ syntax尝试因compile_commands无独立hy-v3.cpp条目在编译前退出，未执行编译器。后续隔离实际目标构建，不改active runtime；不将生成当编译、推理或质量证据。
