@@ -222,7 +222,7 @@
     {
       "id": "I10",
       "priority": "P0",
-      "state": "RETENTION_MANIFEST_FROZEN_CPU_LOSS_PASS_GPU_PREFLIGHT_BLOCKED_SSH",
+      "state": "RETENTION_GPU_PREFLIGHT_PASS_REPLAY_PENDING",
       "depends_on": [
         "I09"
       ],
@@ -235,7 +235,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-112–115",
+    "experience": "EXP-116–117",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -282,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I09 actual negative terminal, no promotion. I10 16 source probe actual exit0,7 builder-screened paths frozen, CPU coarse-KL test passed; actual GPU preflight launch blocked by transport. Current GPU state unknown. No new training. I07 blocked, K48 paused. 133 cumulative experience.",
+    "notes": "I10 prior SSH blocker resolved; actual same-graph cache/backward preflight success. Independent fresh-model replay pending before matched CE vs CE+retention. I06/I09 negative, original Fusion remains. Stale duplicate 9-step wave stopped, not active evidence (EXP-116). Current ongoing JSONL117 + historical18 =135 records.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -408,7 +408,7 @@
       "quality_gates_passed": false
     },
     "I10": {
-      "status": "RETENTION_MANIFEST_FROZEN_CPU_LOSS_PASS_GPU_PREFLIGHT_BLOCKED_SSH",
+      "status": "RETENTION_GPU_PREFLIGHT_PASS_REPLAY_PENDING",
       "selection_job": "job_01M939N0B300VWTE36X1P0PE37",
       "panel_sha256": "6d396bad8a871e282780a6dd22d9dfcc070ac997f7e5e2411518307f81482924",
       "probe_job": "job_01M939P4JX00YV2XH94D3XWFFQ",
@@ -435,7 +435,21 @@
       "failed_status_probe": "job_01M939ZJBE00JVRJ9BEWHP9652",
       "failure": "SSH banner exchange timeout exit255; no confirmed controller deployment/service start; model execution not assessed",
       "terminal": false,
-      "optimizer_updates": 0
+      "optimizer_updates": 0,
+      "preflight_job": "job_01M93BHWQK0035P5KAE9M9J9RY",
+      "preflight_exit": 0,
+      "preflight_result_sha256": "0b54327bcf52aca66b6cae4d261222651eaf87203faf90878d63fd5bec8da9e9",
+      "preflight_plan_sha256": "f07181b3877d89c12fd69b75277f21a468a7cf2a0ac307c0c05b847a95061f5b",
+      "reference_cache_sha256": "1a02c4394a09a06236d2d4ac7f5aa48dcd9d33e42dbfd3f6a032f48330cd08a1",
+      "cache_bytes": 241276,
+      "reference_tokens": 609,
+      "zero_kl_paths": 7,
+      "zero_grad_paths": 7,
+      "perturbed_kl": 0.001081446884199977,
+      "perturbed_grad_norm": 0.04264175891876221,
+      "peak_allocated_mib": 10816.62744140625,
+      "peak_reserved_mib": 13358,
+      "preflight_terminal": true
     }
   }
 }
