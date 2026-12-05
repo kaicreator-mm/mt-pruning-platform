@@ -37,7 +37,8 @@ def prepare(manifest):
   key=hashlib.sha256(np.asarray(prompt,dtype="<i4").tobytes()).hexdigest();assert key not in prefixes;prefixes.add(key)
   for label,seq in (("reference",aa),("contrast",bb)):
    rows.append(dict(id=q["id"],direction=q["direction"],role=q["role"],kind=q["kind"],label=label,prompt=prompt,forced=seq[n:]+[120025],prefix_sha256=key))
- assert len(rows)==32
+ assert len(rows)==32 and len(ids)==16 and len(prefixes)==16
+ assert all(sum(r["direction"]==d and r["role"]==role and r["label"]=="reference" for r in rows)==n for d in ("zh-my","my-zh") for role,n in (("recovery",6),("protection",2)))
  O.mkdir(mode=0o700)
  with (O/"inputs.txt").open("x") as f:
   f.write(str(len(rows))+"\n")
@@ -45,16 +46,18 @@ def prepare(manifest):
  print("PLAN",put(O/"plan.json",dict(rows=rows,manifest_sha256=sha(manifest),inputs_sha256=sha(O/"inputs.txt"),models=MODELS,limits=p["limits"])),flush=True)
 def score_file(f,q,width):
  b=f.read_bytes();n=len(q["prompt"]);k=len(q["forced"]);assert struct.unpack_from("<6i",b)==(0x52333231,120832,n,n+k,width,0)
- off=24;pos=0;lp=[];ranks=[]
+ off=24;pos=0;lp=[];ranks=[];prefix_digest=hashlib.sha256()
  while True:
   a,=struct.unpack_from("<i",b,off);off+=4
   if a==-1:break
   c,nt=struct.unpack_from("<2i",b,off);off+=8;assert a==pos and nt==0 and c==(min(32,n-pos) if pos<n else 1);pos+=c
-  v=np.frombuffer(b,dtype="<f4",count=120832,offset=off).astype(np.float64);off+=120832*4;assert np.isfinite(v).all()
+  v=np.frombuffer(b,dtype="<f4",count=120832,offset=off).astype(np.float64)
+  if pos<=n:prefix_digest.update(b[off:off+120832*4])
+  off+=120832*4;assert np.isfinite(v).all()
   if n<=pos<n+k:
    t=q["forced"][pos-n];z=v-v.max();lp.append(float(z[t]-np.log(np.exp(z).sum())));ranks.append(int((v>v[t]).sum())+1)
  assert off==len(b) and pos==n+k and len(lp)==k
- return dict(first=lp[0],suffix=sum(lp[1:-1]),eos=lp[-1],sequence=sum(lp),mean=sum(lp)/k,tokens=k,first_rank=ranks[0])
+ return dict(first=lp[0],suffix=sum(lp[1:-1]),eos=lp[-1],sequence=sum(lp),mean=sum(lp)/k,tokens=k,first_rank=ranks[0],prefix_logits_sha256=prefix_digest.hexdigest())
 def analyze():
  p=rd(O/"plan.json");assert sha(O/"inputs.txt")==p["inputs_sha256"];files={};rows=[]
  for i in range(0,len(p["rows"]),2):
@@ -64,7 +67,8 @@ def analyze():
    ss=[]
    for j,q in ((i,a),(i+1,b)):
     f=O/arm/f"{j}-0.bin";files[str(f.relative_to(O))]=sha(f);ss.append(score_file(f,q,width))
-   u,v=ss;result[arm]=dict(reference=u,contrast=v,delta={k:u[k]-v[k] for k in ("first","suffix","eos","sequence","mean")})
+   u,v=ss;assert u["prefix_logits_sha256"]==v["prefix_logits_sha256"],(a["id"],arm,"paired causal prefix logits mismatch")
+   result[arm]=dict(reference=u,contrast=v,delta={k:u[k]-v[k] for k in ("first","suffix","eos","sequence","mean")})
    d=result[arm]["delta"];assert abs(d["sequence"]-d["first"]-d["suffix"]-d["eos"])<1e-8
   rows.append(dict(id=a["id"],direction=a["direction"],role=a["role"],kind=a["kind"],arms=result))
  assert len(files)==64
