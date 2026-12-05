@@ -372,3 +372,8 @@ controller job_01M92SM8S8007JMFNFJ90K1HVR exit0(9m1.170s)，50/50 raw SHA，2/2�
 ## 43. 方向专属层固定复现（EXP-068）
 
 中→缅仅L18、缅→中仅L22，冻结原sidecar及gates，另16个普通长度分层dev源（8/方向，无显式数字），排除原160+40源组、train/native200规范化源。每源新同observer基线+选定层，32实际请求。C++ b4e41a1b5e7a1a6997e82f17ebb2a99bfd95b325，binary e4ea4cd793b678ad5f700a854eae337b643b6ea2c0d47194b6779713648ad92b，runner26b6e43b117e73716fe9aeec4127f5d350e665a0，plan80a1804ccaa18959044a94a98914b89923663c45b04a98c661dba35359f61df7，input91588c3013666a34527cda9d8896bd4f6d9debe7eee044724c06f6dc08719ace。controller job_01M92TQYV200EJQJ4ZT1TAFFP5 active；前4次MT_PROCS_ACTIVE租约拒绝、第五次进入实际运行，至少12/32 raw；不绕过锁，终态待取得。新源复现用于判断选择后稳定性和外部非数字场景误改；不重新拟合或晋级。
+
+## 44. 方向专属复现终态与分方向决策（EXP-069/070）
+
+controller job_01M92TQYV200EJQJ4ZT1TAFFP5 exit0，32/32 raw SHA，result6ec845a23787d5c08cc4997f6eee71d82b2e30bb47158e3017079b68b9c4cc01。16普通新来源，zh-my observe/L18 chrF++44.540077/46.773979，句均+1.957132 CI[.111386,4.326355]；my-zh observe/L22 33.249888/30.452923，句均-3.691364 CI[-10.068630,.079904]。均无截断及route miss。六条改变译文的builder检查发现最大chrF下降主要是回信/追问表达差异，不等于语义事实严重退化；门把手/水龙头、手机/通话设置错误仍在。中→缅衣物压缩袋、客厅部分改善，专名/术语仍需验证。仅保留zh-my L18研究候选，暂停my-zh L22实际补偿。外部绑定consumer实际两臂32译文0修改，错源/错token/未知ID各32次拒绝，result74d9bcede7d9c4cb64a3077206d3045c3ecb9cfaf32ea1b59b353cbea2b9e281。普通非显式数字样本的非介入证据，不是总体语义精度。
+下一轮只扩中→缅，native200中排除前两批16条已跑zh-my，从84条剩余中选32长度分层来源，64配对请求，冻结L18/gates/observer。runner29472f2bf521425eaac3644c015a8b991b3aa04e，controller job_01M92VBHTE00WBZYX979GY34HN 已提交。既有native开发面板非独立正式测试；K64 Fusion不变，K48暂停。
