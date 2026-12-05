@@ -459,3 +459,7 @@ job_01M930R8TS00B7PAX8HSYRN1P4 exit0，400实际输出，1200原始SHA、请求b
 ## 64. 训练资产审计及下一批真实P0（EXP-090）
 
 冻结train2000双向各1000、目标Token163512/22089（7.40倍），K128选目标91/1，Gemini605/790，术语实体风险98/120、数量标识217/112、逻辑397/401。标签重叠、非gold；句数不能代替方向梯度分母。既有CE/CE+KD native32.817904/31.629962、17.841233/17.677835（KD实际任务退化）；boundary加权CE vs CE +.03455/-.264379不稳定；两训练起点非Fusion，不能作普遍结论。复用10个历史K128 journals共4000实际输出，24训练split源按冻结risk/长度分层（每方向术语/数量/逻辑/control各3），排除237原组及规范化dev/native源，24组，72原始SHA和prompt核对；panel ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441。Fusion-only26实际请求（含2见证）eval plan3e92e774afe531f2d44e4d056f4f734e060fceca7fa9ff4137964bc3ae1b4524，controller job_01M9311W8X003PNCF8G9QQ6YMG running。无新训练或独立资格；先源文三方比较再选择新matched训练，明确Fusion初始化桥（GGUF非NF4/optimizer checkpoint）。
+
+## 65. P0风险分层真实任务诊断终态（EXP-091）
+
+controller job_01M9311W8X003PNCF8G9QQ6YMG exit0，36.753s，24实际Fusion+2逐token一致见证，78新raw SHA，24与历史K128 request SHA一致。native result890f1c314049082cb87a72cd1e931cb95888f6006694f39301b262c06a9baf08；CPU paired job_01M931AQV500QB0QXXF5MYMBQX exit0，result b7e4db85cfb6976bc3d30667b8815754f40a0089b4d3658ec841af5853394e51。历史筛目标下K128/Fusion corpus zh-my51.688862/43.173033，my-zh40.569882/41.008263，两方向均0截断。源文复核：D8714、8分钟、420/1360元、1/4、10点、鹿、长毛狗、退换及前50顾客、罗望子、熨衣等真实词义/数量/时序/角色失败；无风险control亦存在严重错误。my-zh指标略领先不等同事实正确；K128也有地名音译/稻种细节问题。训练split诊断，非独立质量；不重复训练旧CE/KD；后继训练先做源文目标核定、真实Fusion初始化桥、方向归一化和有明确新假设的matched训练，不直接扩大数据步数。P0先行，P1有界，P2暂停。
