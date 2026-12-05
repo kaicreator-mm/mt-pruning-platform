@@ -177,6 +177,8 @@ I08 controller exit0，16条真实路径，result8595cf6b73df1bc6f9b2d205e8c6628
 
 | ID | 优先级 | 状态 | 依赖与范围 |
 | --- | --- | --- | --- |
-| I09 | P0 | RUNNING_FIXED_DIFFERENCE_INTERVENTION | I08实际终态；W0+(Δcontrast−ΔCE)，固定系数1，复用W0/W0+C/W0+C+D，新增唯一第四格，不训练。 |
+| I09 | P0 | EXPORT_COMPLETE_NATIVE_RUNNING | I08实际终态；W0+(Δcontrast−ΔCE)，固定系数1，复用W0/W0+C/W0+C+D，新增唯一第四格，不训练。 |
 
 前置真实证据：I06两臂负终态、I08局部3/4改善与更新cosine .970511。助手CPU合成矩阵验证：float32预舍入C+(T−C)=T误差9.536743e−7，差分低秩拼接等价，F16结果有限。导出代码0b3e248，固定父checkpoint/训练计划/锚点，重构原两部署模型672目标hash，校验336修改目标/430未修改tensor及非目标原字节。controller2f6d466、job_01M936V6M700VD3P8KESJ64NG3已启动，检查时未取得导出或推理终态。只新增native200 202请求、dev16 18请求和8原冻结路径，复用全部三个历史臂，不扫参数。四臂配对分析代码7cf31ef已提交；Gateway 4/4并发上限拒绝分析脚本部署（未启动），待空闲槽位再部署，不抢占其他项目。D只是两个训练更新的差异，非因果梯度分解；四臂交互为描述性，不能替代任务质量。I07仍阻塞，K48暂停。
+
+**实际增量终态：** CPU导出13:40:17Z rc0，重构672父目标，336目标/430未改，262913113数值变化，11294002976B，model bcc7dcab76a1eb7f111deacc6dd127be50e5abc49647dadd0bf81407028e7788，receipt 2a28d1b043d5486236c8a42099eba6d0d3bc6be446fb1bb83c170ebec2a8b1e5。首次GPU租约rc75（其他任务），13:41:11Z再获准，native200执行中。分析脚本并发限制已解除，job_01M9370F1600RC96H6RHHNYRP6 exit0；gated controller job_01M937126K00EKMMJW3FA095QB已启动。所有质量结果待实际终态，I07/K48不变。经验129条（111持续+18历史），双分支共同blob0d1f42cab2a35ea016ebf0c6e24bea16266278cc。
