@@ -36,3 +36,7 @@ Freeze incumbent; loop-1 identity/one-pass path retained. Prefer very small per-
 ## Relation to parallel external memory
 
 External anchored and deterministic role facts are not looped model weights. Evaluate source-bound corrections independently from recurrence and routing; preserve raw outputs; use actual output replays when possible. Quantity/contract role EXP-078 design evidence only, not added to frozen consumer without new-source validation. Focus common explicit facts, no wide low-support grammar expansion.
+
+## Actual progress successor EXP-081
+
+Initial M-only dispatch failed at SSH banner, verified no remote plan or runner, safely retried job_01M92Y3YT80032CK62V66B1GJS, observed6/36 raw. Loop-0 actual source generation completed job_01M92Y4Q7V00S20XADA3SAGNNR exit0, source7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2 → isolated generated25ed6690418383f7e8b052ab27ee9075f6dab6cedaf52b1a3b789802a1576109. Generator Python syntax passed. C++ syntax attempt stopped before compiler because compile_commands has no standalone hy-v3.cpp entry; actual isolated target build and graph/token equivalence remain pending. Active runtime unchanged.
