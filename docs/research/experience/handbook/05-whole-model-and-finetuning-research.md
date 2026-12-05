@@ -254,3 +254,30 @@ fit rank64能量.868878/.867188，但holdout oracle空间仍小，只有22/zh-my
 ## 20. 外部完整Unicode词组局部补偿（EXP-041）
 
 冻结train2000建立source Unicode gram与完整Unicode目标历史的句级关联，support>=3、P>=.75、lift>=2，固定top8候选且p>=.01、模型top1<=.65且候选不同，boost ln1.5；复用64真实logit traces SHA，804位置，原提示不变。matched association zh-my17/512、my-zh7/292；gate0/1；unrelated association13/2、gate0/0。两方向argmax均未变化。zh-my NLL/KL不变，my-zh NLL1.574883→1.573933、KL .686537→.685587。单个门控不能支持实际质量。句级共现非真正词对齐，不扩大阈值或无约束表，下一步优先双语对齐的词/短语级记忆。代码bca42cdfa772583e7445f5e17489cd34416dff7f SHA11375ab5026ab4927da7f9ed9aed7f7049a32d4d526de0c00706afb0cd7c0f9b，job_01M92KQY3100FZH9BXV788JYAR exit0(14.365s)，result d41219c747fbcc1289ebf56616eba8de75c849017b86bd53cc47f970c3eb9331。固定前缀，不宣称真实翻译提升、专家转换或正式资格。
+
+## 21. 源文双向对齐与外部短语记忆（EXP-042/045）
+
+冻结train2000/dev400，源文组隔离。以Unicode grapheme非词单位，双向IBM1+固定对角先验6轮，mutual anchor grow-diag抽取一致短语，长度<=6，support>=3/dominance>=.6/source coverage>=.25。实际合格key538/318（zh-my/my-zh），源文选出的候选参考出现1087/1556 (69.86%)/492/849(57.95%)，同方向不相关源文346/1556(22.24%)/46/849(5.42%)；目标unit覆盖1613/15555、607/6611。参考出现非词义对齐gold，不代表实际翻译收益。代码1ab88112174312daf4fdec005e17452868e1c517，job_01M92MN4ZK006BT6VF2H2BJB17 exit0，result0cde56ddd38cc845e9d8d14380270b458a5c0e5965622d169cfcbd2fffe39c61，lexicon ad294bd878069388ca637e3a8448cf6598f1bf6a59cbe131232e48a37b10dd99。
+
+实际完整grapheme续接回放（同804位置/64已验logit trace）首次漏struct import失败，修复edbc1b947e12a7233da42fe0c2cd66ca37d896d8/job_01M92MTCA300TZE4FEXGBYNBPY exit0，result a01a30e1f38ffd34c4fb1d96e61ab2dc7ffb477afd86c6c2428d317f28039ac3。matched prefix/candidate/gate zh-my10/0/0，my-zh7/5/1。进一步利用训练对齐真实target span和tokenizer offset边界，2000/2000目标encode/decode完全一致；raw序列至少3训练句支持，已出现prefix须含完整字母，允许后继partial byte。中→缅4664对齐出现/1196精确token边界，132/538 key可实现154变体；缅→中2408/1148、162/318 key、162变体。raw matched prefix/candidate/gate20/18/0、5/5/1，控制5/5/0、0/0/0。均无argmax改变；my-zh NLL1.574883→1.573933，zh-my不变。代码b12177c3a1bd72082ad718c459fb85033aad0fb8，job_01M92N3GEY00S0WKSKXW3Q84ND exit0，result1aeabe682c1ca28bb9022e5ace41c5b1e7e2e62a5eaa1521515ba616bb54de45，token-lexicon07b974b0b7e93a93667402d3bf20e0483800a2d7d105c89de815a4e2fd56f710。词组相关性→模型需介入位置→实际自由生成应分别验证。保留词表，后继研究短语起始/完整序列，不重复相同续接回放或放宽gate。原模型不变。
+
+## 22. 实际Fusion学生侧扩大源文（EXP-043）
+
+三批64/64/32完成；controller job_01M92M6GE800TB0S4384ZGWQR1 exit0(10m18.621s)，160轨迹、754 HF张量内容哈希，1439位置/层，1151 fit/288 holdout，128 train/32 dev隔离源。capture ea20bd1502fe6ebbd9e0e4b0592f189eb4b3afd6ef2d56055e7cef34acf5b6b2，result24ba1756d828c3b9b4fdd1da4d6269829c3c26894394bb5e4ff5f4836524cd17。L18 zh-my/my-zh zero .332589/.489995、rank64 gated .337229/.484271、basis64 oracle .309774/.445799、deleted-only oracle .195592/.243227；L22 zero .301419/.433222、gated .302232/.430888、basis64 oracle .282307/.403799、deleted-only .185577/.251012。fit rank64能量.485803/.452693，较小样本下降，heldout仅my-zh微改善。HF/实际GGUF retained差约.104–.108。应按被删专家输出与保留路由项分离学习，而非公共低秩扩展；局部oracle非可部署预测或质量验收。
+
+## 23. 原始Router命名空间与专家专属记忆（EXP-044）
+
+原128 router的top8保留专家在同HF h下为K64 top8子集。精确M为保留专家重加权，D按被删专家ID+方向建均值、N-gram(不足回退mean)及rank16 hidden预测，原路由加权、retained norm尺度、fit-only四折门控。实际16隔离源组/方向，配对组bootstrap10k。
+
+| 层/方向 | zero | reroute gated | mean+M gated | ngram+M gated | rank16+M gated |
+|---|---:|---:|---:|---:|---:|
+|18/zh-my|.332589|.269059|.253457|.248955|.228143|
+|18/my-zh|.489995|.433143|.414309|.414164|.395838|
+|22/zh-my|.301419|.239819|.224076|.217424|.199295|
+|22/my-zh|.433222|.362933|.348278|.348829|.332381|
+
+ngram+M相对M配对均值-.020105/-.018979/-.022395/-.014104，CI均<0；相比mean仅zh-my额外收益-.004502/-.006653 CI<0，my-zh CI跨0。rank16+M相对M四组-.040916/-.037305/-.040524/-.030553，CI均<0。Ngram支持调用90/14/92/13，非纯ngram的联合收益。按专家命名空间分离预测有效；保留仅reroute和mean对照以区分贡献。代码bc8ee6af40fce193b3e63dca9b2e49a4e0b19bc7，job_01M92N05EQ003CP81P7EPK6X64 exit0，result1c579a1913cf60afa53a4beee3455626aa3945df176e3d2056ed55ea370a106b，increment23fbc648d485fcd22817bf49a13872af32f23028cb9a125117006984fe5d55ce。原HF局部参考、非自由生成、不能据此进一步剪枝。
+
+## 24. 从局部预测导出实际运行侧车（EXP-046）
+
+fit-only primal W,V、原router/bias/keep map和fit gate实际导出。L18 69 records 16008808B，L22 71 records 16320128B，共32328936B；与既有dual heldout预测相对误差最大差5.751e-10/5.183e-10。manifest dbd4d332e159688cb734508dcceba94ec4643eb182692d4a1c8bfeaf2828d0e6；export baf924d21e8da470a5741cf3b432be41f4e03460，job_01M92N9PWW000RDT4GN3KH1ZVB exit0。C++隔离hook真实读取ffn_norm/topk/weights/weighted/out，校验聚合；精度导致原router保留expert不在实际top8则skip；M真实重权、D rank16、F32后端写入读回，off/observe/reroute/joint同4源固定前缀。代码4da8a052c18f9d428da0cc8d7d22955e35f07e8f，初次链接flag失败job_01M92NDKG7001XF1R44520ME75，明确libllama.so路径重编译job_01M92NEMZR00PM6KQP62ECZCYA exit0，binary73df71ebe612aabfea9e6ef41fd8c6ec3ce4f3c1c5502d18fcb2f51e72fed8b2；runner c792d206325c6c407e08ff92a453f6ff56afb4d1，controller job_01M92NGGT6007TSNGMXZWJTW8M submitted。未取得runtime终态，先证实实际logit传播，后自由翻译/性能。不改GGUF或专家mask，K48暂停。
