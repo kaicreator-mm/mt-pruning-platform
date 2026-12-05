@@ -65,7 +65,19 @@ R32第一波12训练源，zh-my首次历史token偏离前/后KL .041024/.437193�
 
 另外，语义片段权重的影响取决于实际 Token 数及每批归一化，而非名义倍数。对某方向某批的 N 个目标 token，其中 f 个被赋权 w，原始目标片段系数总量 f/N，加权后 w*f/(N+(w-1)*f)。应报告实际逐步系数占比及其平均，另报全局 pooled token exposure fraction（两者不一定相同）；系数占比不是测得的梯度贡献。对各组相同 batch/order 的 pre-update loss、focus CE、梯度裁剪与真实部署分别解释。
 
-R32 本轮新增 [boundary-fact-probe.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/32eebc0840e0ea88e77ab0eb1f9bca7a3318be2d/scripts/r32-recovery/boundary-fact-probe.py)：计划 8 已训练目标、6 fit-disjoint 历史错误样本，复用两批原 K64 自由生成 journal，对两新模型各14个唯一请求及2个重复（合计32），另行输出训练日志对齐和真实系数占比分析。代码已提交，尚未在 V100 实际执行，不能当作诊断结果。2026-12-05T04:59:27Z 实际普通 CE MP 导出完成（11294002976 bytes，430 untouched，336 F16 targets，relative RMS .000472235），加权模型导出已启动，native200 尚无终态。远程账户4/4并发任务槽阻断新命令提交；保留正在执行的任务，不重复训练或抢占其他项目。待真实输出产生后再追加证据与结论。
+R32 本轮新增 [boundary-fact-probe.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/32eebc0840e0ea88e77ab0eb1f9bca7a3318be2d/scripts/r32-recovery/boundary-fact-probe.py)：计划 8 已训练目标、6 fit-disjoint 历史错误样本，复用两批原 K64 自由生成 journal，对两新模型各14个唯一请求及2个重复（合计32），另行输出训练日志对齐和真实系数占比分析。2026-12-05 已实际准备14条诊断样本，核对两组12步完整日志和训练计划，得到 EXP-021。两组混合精度模型均已导出（11294002976 bytes、430 unchanged、336 F16 targets；普通CE LoRA RMS .000472235，加权CE .000470019），native200实际开始05:06:26Z。32次补充自由生成任务已条件式提交，在native200完成且释放共享GPU后执行；尚无任务质量终态。
+
+实际系数与训练损失分析（两方向各自归一化，最后一轮pre-update数据）：
+
+| 指标 | zh-my CE | zh-my weighted | my-zh CE | my-zh weighted |
+|---|---:|---:|---:|---:|
+| 全部token暴露次数（两组相同） |3152|3152|464|464|
+| focus token暴露次数 |348|348|32|32|
+| 每步归一化focus系数占比均值 |.115895|.276157|.072213|.186660|
+| 最后一轮focus CE |.601470|.562507|4.456311|3.718510|
+| 最后一轮全响应CE |.211426|.213556|1.074510|1.034566|
+
+两组preclip梯度范数中位数1.170367/1.790661，12/12步均触发clip=1；因此权重不是实际更新幅度的等比例乘数。全局pooled占比（普通/加权）zh-my .110406/.271310、my-zh .068966/.181818，与每步平均不同。记录实际系数、训练loss和clip可以诊断目标是否被优化，但仍需真实生成及语义验证。新实验日志摘要 aee42dfa6e99be870a38c345bf46f898103484134a430043dc0dd57d78424e18；诊断计划400612806bbc76ca6a3e469a4c9a8f7903d62cd4922f41b383f64b8df8d5729a。原Gateway任务槽阻塞已经解除（不取消其他任务），不重复原训练或基线。
 
 ## 5. 真实质量、指标与解码
 
