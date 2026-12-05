@@ -153,7 +153,7 @@
     {
       "id": "R02",
       "priority": "P1",
-      "state": "READY_BOUNDED",
+      "state": "SLOT_LOCALIZED_HOLD_NO_JUSTIFIED_MODEL_FIX",
       "depends_on": [
         "I00"
       ],
@@ -222,7 +222,7 @@
     {
       "id": "I10",
       "priority": "P0",
-      "state": "RETENTION_TRAIN_AND_EXPORT_COMPLETE_NATIVE_RUNNING",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I09"
       ],
@@ -235,7 +235,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-122–123",
+    "experience": "EXP-124–126",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -282,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "Both actual I10 training and export terminals. Paired KL reductions limited to retained training paths; source sensitivity heterogeneous. CE export byte-identical to historical I05 CE; existing evaluation running, do not restart; post-export exact identity dedup required in future. Native CE 104 journal rows, no translation terminal. 123 ongoing +18 historical=141, common experience blob374e63791b276a8f10c20ff3704653a5e04f4e63. Fusion incumbent, I07 blocked, K48 paused.",
+    "notes": "I10 actual negative terminal, severe source-level regressions confirmed. Fusion remains, I07 blocked, K48 paused. Read-only dedup preflight actual same-host CE 220/220 exact outputs and requests, distinct models refused. R02 slot localized, no justified model fix, no panel. 126 ongoing+18 historical=144, common experience blob b88cd5198bf35750cf94aa078c2f04f187356d9f.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -408,7 +408,7 @@
       "quality_gates_passed": false
     },
     "I10": {
-      "status": "RETENTION_TRAIN_AND_EXPORT_COMPLETE_NATIVE_RUNNING",
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "selection_job": "job_01M939N0B300VWTE36X1P0PE37",
       "panel_sha256": "6d396bad8a871e282780a6dd22d9dfcc070ac997f7e5e2411518307f81482924",
       "probe_job": "job_01M939P4JX00YV2XH94D3XWFFQ",
@@ -434,7 +434,7 @@
       "failed_launch": "job_01M939YYMS007HAF5GMDGAPNP2",
       "failed_status_probe": "job_01M939ZJBE00JVRJ9BEWHP9652",
       "failure": "SSH banner exchange timeout exit255; no confirmed controller deployment/service start; model execution not assessed",
-      "terminal": false,
+      "terminal": true,
       "optimizer_updates": 0,
       "preflight_job": "job_01M93BHWQK0035P5KAE9M9J9RY",
       "preflight_exit": 0,
@@ -504,7 +504,7 @@
       "paired_analysis_job": "job_01M93E1VZT00353YZK3DS5V4FM",
       "native_baseline_raw_verified": 606,
       "new_evaluation_requests_planned": 440,
-      "eval_terminal": false,
+      "eval_terminal": true,
       "train_exit": 0,
       "retain_terminal": true,
       "retain_result_sha256": "a4ba9b48708da11884c1c4c259c55b9ee624ace526b31732a820e0c2af7923e9",
@@ -530,7 +530,85 @@
       "native_plan_sha256": "d757e38780c0144d87efa3fe394c9e75ae663fc5e452477c1ad643e3c869d2e8",
       "dev_plan_sha256": "ad320927cfab4ce7e379442c13b6cae58ecfecc80e0d60e29a82c9c6950b8b4c",
       "native_ce_journal_rows_verified": 104,
-      "progress_probe_job": "job_01M93EMT4B00REY278HE5YGK09"
+      "progress_probe_job": "job_01M93EMT4B00REY278HE5YGK09",
+      "eval_exit": 0,
+      "analysis_exit": 0,
+      "paired_result_sha256": "ff834e3a2b36728fdfbc214e41b6fdf6df8389bb4ebe936fb03061c408764125",
+      "native_result_sha256": "070d8ef7df0bb9c3d92cb90fc7081d4d26c14e0d67c8a4ca51e5c59c7ae4c0cf",
+      "dev_result_sha256": "27f70990a03de0523d3893dc55f52860b3f17b931dc5403a3edd0b93637c8b97",
+      "verified_raw_files": 1980,
+      "new_requests": 440,
+      "native": {
+        "fusion": [
+          37.11044949691679,
+          19.43251940126127
+        ],
+        "ce": [
+          36.81218245277278,
+          19.315331140690443
+        ],
+        "retain": [
+          36.667524706599366,
+          19.402285614553357
+        ]
+      },
+      "dev16": {
+        "fusion": [
+          40.124077446609974,
+          41.511500574594514
+        ],
+        "ce": [
+          39.91895689214464,
+          42.00411004993018
+        ],
+        "retain": [
+          40.38677671598138,
+          41.55562288671767
+        ]
+      },
+      "retain_ce_native_paired_ci95": [
+        [
+          -0.5710520901210709,
+          0.31091172447794524
+        ],
+        [
+          -0.1181269262168934,
+          0.31622695144413804
+        ]
+      ],
+      "semantic_regression_ids": [
+        "direct-dev:zh-my:298",
+        "direct-dev:zh-my:33",
+        "direct-dev:my-zh:703"
+      ],
+      "quality_gates_passed": false,
+      "retain_native_decode_tok_s": 110.03952683328978,
+      "retain_native_vram_mib": 11297,
+      "reuse_guard_commit": "a18ed6ab8c231cf3e8521d1e5e8201d96350f195",
+      "reuse_guard_job": "job_01M93FED5200E663R78YFE46YJ",
+      "reuse_guard_actual_exact_requests": 220,
+      "reuse_guard_actual_exact_outputs": 220,
+      "reuse_guard_raw_verified": 1320,
+      "reuse_guard_distinct_models_refused": 2
+    },
+    "R02": {
+      "status": "SLOT_LOCALIZED_HOLD_NO_JUSTIFIED_MODEL_FIX",
+      "job": "job_01M93F6AMK00J9Q8AFBWAQZ26R",
+      "exit": 0,
+      "diagnostic_terminal": "nonfinite_prefix",
+      "trace_sha256": "c15489677bf39d850bfa7d1e4206efb6c42c02443c6f28522e21defa2824c347",
+      "log_sha256": "4d9ee1da5e5b754582d0c4b22f4354c65323565f974aba1a76776306983f29d1",
+      "layer": 18,
+      "pass": 2,
+      "token_zero_based": 31,
+      "slot_zero_based": 6,
+      "local_expert": 24,
+      "first_bad_observed": "ffn_moe_gate-18",
+      "first_bad_count": 216,
+      "weight_probe_job": "job_01M93FBXKF009AHGM3VVBR81M7",
+      "finite_dequant_matrices": 9,
+      "model_fix": false,
+      "quality_eval": false
     }
   }
 }
