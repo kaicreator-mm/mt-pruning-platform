@@ -220,3 +220,7 @@ I11 P0 使用I03四TRAIN共享prefix，新增8个hook轨迹，controller exit0�
 ### EXP-130–131：I13 跨层协同与 I14 新源复现
 
 I13实际16次forward/32 raw，controller job_01M93J9EP900F8Z7W8WEZRNYG2 exit0，result e036a135fd827d7a7b3115b9e9f1b99a4024e2f9e36781de0908e2cb5dc7f147。L40原E114/L43原E122两目标同位置共激活。共同观察器四臂time A/B/AB +.235048/+.087763/+.355398，fraction +.096264/+.025335/+.159691；交互+.032587/+.038092，联合超过最佳单臂+.120350/+.063427；controls joint-.109930/+.061213，负交互-.073908/-.093953。历史off/B/上游一致性通过，argmax均不变。I13 COMPLETE_SCOPED_INTERACTION_PASS；保留I12原负门槛。I14 FROZEN_NEW_SOURCE_REPLICATION_RUNNING，四个新TRAIN ID 000575/001941/001233/001305（前两zh-my，后两my-zh）；source-only冻结plan249ccb7ff79ea3243fb60dcb993f1eec33e00e87d698e58f4c789f81d8a59104，controller job_01M93JHF4000WAR34PTMWN15HM已启动，24预期forward，无终态。目标teacher正确margin>0及共激活、同I13门槛；不按输出事后选择，失败停止组合。四源非独立gold，不宣称质量或8-call部署。Fusion保留，I07 blocked，K48暂停。DAG无环/唯一性通过，经验149条，双分支共同blob eedde3d783989b379110611e05093f65bb32c366。
+
+### EXP-132：I14 新源实际负终态
+
+controller exit0，24实际forward/40raw，result c4b92a9e94f3b4eea1126898f78b5bd5f7cb8bb473aec665d296d85ad6acd70c。两目标分别：time K128共激活/正确margin9.002672，联合-.137749、交互+.083323、低于最佳单臂-.072008；fraction K128两专家均未激活、margin5.350195，联合-.010727、交互-.005083；controls joint+.177132/-.020748，均过门槛。全部observer/upstream通过，witness true/replication false。I14 COMPLETE_NEGATIVE_NO_PROMOTION，停止当前组合，不扩大候选或free-generation、不修改原模型。保留I13局部证据，正交互不等于正收益，共激活不是恢复触发器。Fusion保留/I07 blocked/K48暂停。经验150条，双分支共同blob22e899ea54679335c69d9f5a7cdf9e7f471b2858。
