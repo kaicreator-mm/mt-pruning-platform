@@ -1,0 +1,201 @@
+{
+  "status": "ACTUAL_I21_ASSISTANT_PAIRED_LAYER_SUMMARY",
+  "source_result_sha256": "70eff2bb97bd1de367e676e5b0f46b488349568a5a1e10feddefeb69a49bd82f",
+  "witnesses": 5,
+  "all_server_greedy_match": true,
+  "excluded": [
+    {
+      "id": "direct-dev:zh-my:298",
+      "observer": {
+        "fusion": {
+          "argmax_match": false,
+          "kl": 0.000986384933404999
+        },
+        "teacher": {
+          "argmax_match": true,
+          "kl": 0.00010627119922190353
+        },
+        "three": {
+          "argmax_match": true,
+          "kl": 0.0010988768466925502
+        }
+      }
+    }
+  ],
+  "valid_rows": [
+    {
+      "id": "direct-dev:zh-my:33",
+      "kind": "year_regression",
+      "first_changed_lout": 11,
+      "pre11_max_lout": 0,
+      "changed_layer_moe_deltas": [
+        0.09098248250297647,
+        -0.2999259973178504,
+        -0.10044434554649095
+      ],
+      "unmodified_moe_changed_count": 34,
+      "moe_closer_layers": 29,
+      "final_state_change": -0.0829992747203927,
+      "final_state_distances": [
+        1.009093806348499,
+        0.9260945316281064
+      ],
+      "teacher_kl_change": 0.8007626580269933,
+      "teacher_kl": [
+        0.5477123947889584,
+        1.3484750528159517
+      ],
+      "pair_margin": [
+        1.2616691589355469,
+        -0.8366813659667969,
+        18.814899444580078
+      ],
+      "pair_margin_distance": [
+        17.55323028564453,
+        19.651580810546875
+      ]
+    },
+    {
+      "id": "direct-dev:zh-my:370",
+      "kind": "repeat_truncate",
+      "first_changed_lout": 11,
+      "pre11_max_lout": 0,
+      "changed_layer_moe_deltas": [
+        -0.34275559728202654,
+        -0.02289401615935499,
+        -0.1060721927524213
+      ],
+      "unmodified_moe_changed_count": 34,
+      "moe_closer_layers": 25,
+      "final_state_change": -0.012960412843004088,
+      "final_state_distances": [
+        0.7969351372550949,
+        0.7839747244120908
+      ],
+      "teacher_kl_change": 0.8857675465243724,
+      "teacher_kl": [
+        0.4162058509048034,
+        1.3019733974291758
+      ],
+      "pair_margin": [
+        0.5204391479492188,
+        -1.3088817596435547,
+        2.7086448669433594
+      ],
+      "pair_margin_distance": [
+        2.1882057189941406,
+        4.017526626586914
+      ]
+    },
+    {
+      "id": "direct-dev:zh-my:993",
+      "kind": "winter_semantic_improvement",
+      "first_changed_lout": 12,
+      "pre11_max_lout": 0,
+      "changed_layer_moe_deltas": [
+        0,
+        -0.5811382916666874,
+        -0.6461460578696481
+      ],
+      "unmodified_moe_changed_count": 34,
+      "moe_closer_layers": 28,
+      "final_state_change": -0.4798977915749997,
+      "final_state_distances": [
+        0.9870040755045967,
+        0.507106283929597
+      ],
+      "teacher_kl_change": -1.0734224614401715,
+      "teacher_kl": [
+        1.074636165170409,
+        0.001213703730237446
+      ],
+      "pair_margin": [
+        0.4009532928466797,
+        -7.951938629150391,
+        -10.264312744140625
+      ],
+      "pair_margin_distance": [
+        10.665266036987305,
+        2.3123741149902344
+      ]
+    },
+    {
+      "id": "direct-dev:my-zh:158",
+      "kind": "partial_numeric_improvement",
+      "first_changed_lout": 11,
+      "pre11_max_lout": 0,
+      "changed_layer_moe_deltas": [
+        0.08166879380491832,
+        -0.06606102038021688,
+        -0.049790235102356806
+      ],
+      "unmodified_moe_changed_count": 34,
+      "moe_closer_layers": 22,
+      "final_state_change": -0.037226677073358805,
+      "final_state_distances": [
+        1.0369239377402166,
+        0.9996972606668578
+      ],
+      "teacher_kl_change": -1.064748587355648,
+      "teacher_kl": [
+        1.5201143915905455,
+        0.45536580423489764
+      ],
+      "pair_margin": [
+        0.9168529510498047,
+        -1.3543777465820312,
+        -19.76633071899414
+      ],
+      "pair_margin_distance": [
+        20.683183670043945,
+        18.41195297241211
+      ]
+    },
+    {
+      "id": "direct-dev:my-zh:703",
+      "kind": "same_semantics_control",
+      "first_changed_lout": 11,
+      "pre11_max_lout": 0,
+      "changed_layer_moe_deltas": [
+        0.319609922387058,
+        0.009241231482321366,
+        -0.10384486331928133
+      ],
+      "unmodified_moe_changed_count": 34,
+      "moe_closer_layers": 11,
+      "final_state_change": -0.017842681380454195,
+      "final_state_distances": [
+        0.9322431486690997,
+        0.9144004672886455
+      ],
+      "teacher_kl_change": -0.10561094530934051,
+      "teacher_kl": [
+        0.3050736379995421,
+        0.19946269269020162
+      ],
+      "pair_margin": [
+        0.09720802307128906,
+        -0.5207653045654297,
+        -1.155599594116211
+      ],
+      "pair_margin_distance": [
+        1.2528076171875,
+        0.6348342895507812
+      ]
+    }
+  ],
+  "aggregate": {
+    "final_hidden_closer": 5,
+    "output_kl_closer": 3,
+    "pair_margin_closer": 3,
+    "mean_final_distance": [
+      0.9524400211035013,
+      0.8262546535850595
+    ],
+    "mean_teacher_kl": [
+      0.7727484880908516,
+      0.6612981301800929
+    ]
+  },
+  "limits": "Five posthoc valid native witnesses, no inference rerun. First change and unmodified layer differences are propagation observations, not causal layer attribution. Pair token difference may precede semantic error. No selection or training from native."
+}
