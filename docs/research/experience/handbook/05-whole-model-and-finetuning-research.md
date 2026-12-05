@@ -135,3 +135,17 @@ my-zh decode两个单项teacher KL都低于Fusion，真实native200任务反而F
 方法论：实际自由生成任务与固定teacher前缀输出分布及内部状态分别评价。代理指标即使是完整词表KL也可能产生不同候选排序，不宜单独作为目标函数或候选晋级准则。上述轨迹与开发任务来自不同样本集合，不能证明在同一输入上降低KL造成任务恶化；12历史校准输入、chunk末位、8强制token、教师Q4/学生MP及观察器限制仍在。后续以真实语义变化和层级热点定位新假设，必要时同hidden或生成路径干预，而非追求统一内部轨迹。无新增训练。
 
 代码commit fcae46fb1e147d25dc1ec9430d19d010eba4a98c，SHA bf737a38bca691e8454f68d5675b647c783517509429b30a98e7523c9582b69a；GPU controller job_01M92DCZWT00AY6YPHN6MVZSHK exit0（13m4.833s），CPU分析 job_01M92E5DYQ0050R6AM0ZMDW3MS exit0，factorial-trace-result.json SHA fb03a5f80fef5313ea4700ed42546a4cbc9e1284b93b073b0b2571b5b4344942。
+
+## 10. 源文语义交互与最小事实对照（EXP-031）
+
+实际复核20个由四臂句级分数、数字flag、finish变化选出的风险case。每条绑定源文和四臂输出SHA，非代表性或独立母语评审。AF相对anchor的builder分类：5改善、3改善但残余、3混合、1退化、其余8核心保持或仍有共同错误。不要把计数解释为总体错误率。
+
+- my-zh363：A/AF把子弹恢复为灯泡，F与anchor仍错误；my-zh378三种干预均恢复1610和月相，不能归为某一组件专属能力。
+- my-zh102：A/AF恢复104500，却将桶误为立方米，AF又增加水；数值正确与事实正确分开。
+- my-zh35四臂均把探照灯误译篝火；my-zh527四臂均将6月28日误为22日。共同残余表明仅复用这一融合增量不足。
+- zh-my298只有AF恢复完整结束，但新增昨天；zh-my706 AF遗漏陡峭；zh-my816 AF恢复数十（中文源），参考12与源冲突；my-zh703四至六正确但数字flag误报。
+- zh-my363所有臂核心语义正确，AF口语化导致明显负句级交互。高低交互不一定代表功能变化。
+
+以6个实际语义现象准备12条最小对照：灯泡/子弹、1610/1910、104500/104000桶、桶/立方米水、探照灯/篝火、6月28/22日。同源原始prompt，原tokenizer精确编码，最长共同token前缀，剩余文本最小差异及EOS。四臂各12条，使用既有no-hook probe。比较显式路径logP差和条件交互；这是部分人工构造响应，不是完整语义概率或独立任务，不能用开发题训练。不同token长度、后续词、EOS和partial-offload都可能影响分数，后续分析须保留边界。不要把单个token偏好直接等同事实正确。此阶段仅实际准备和提交，结果尚待终态。
+
+实际代码 67badc10255ab2bd10cabacc7fcec8858da9f319，SHA 7bd6f13669637ec7a5307419a12b611eef21617ebda3111e134013d76ca27f35；准备job_01M92EVBJ500EN40HJ6T58D6ZC exit0；review SHA be9d388faa9b0f161f31b18dfd381c1ef12cc9476ba0138c25872f6bc9185cfd，plan SHA 31214079abc6f7b5a3e695bf149c7736cde37f2f37482fab4ace8d2ec65ecd46，inputs SHA 01d5ddea93ecb221520a816ab3085a326de9b279275de46cf11417c8e4d7493d。
