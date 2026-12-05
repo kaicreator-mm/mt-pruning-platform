@@ -430,7 +430,7 @@
     {
       "id": "I25",
       "priority": "P0",
-      "state": "READY_SOURCE_DISTINCT_MATCHED_RECOVERY_DESIGN",
+      "state": "ACTUAL_SOURCE_DISTINCT_SCREEN_COMPLETE_SPAN_ALIGNMENT_PENDING",
       "depends_on": [
         "I24"
       ],
@@ -1747,7 +1747,7 @@
       "output_bytes": 143112307
     },
     "I25": {
-      "status": "READY_SOURCE_DISTINCT_MATCHED_RECOVERY_DESIGN",
+      "status": "ACTUAL_SOURCE_DISTINCT_SCREEN_COMPLETE_SPAN_ALIGNMENT_PENDING",
       "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
       "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
       "prior_negative": [
@@ -1755,7 +1755,41 @@
         "I10"
       ],
       "training_admitted": false,
-      "actual_training": false
+      "actual_training": false,
+      "prepare_commit": "4805345ad57ed2358f4d5143d8900190406edbe3",
+      "source_panel_sha256": "c0636200e680cf618cd13024cfc9b641065b61ee226853e64ee7573213a555d0",
+      "source_receipt_commit": "754514980c34a0f316c4c72cf0f66fd23cd4a6dd",
+      "source_prepare_job": "job_01M944DM6600BGGR6Y5E64B9P9",
+      "source_readback_job": "job_01M944G7WZ00BP58N4SDVAVSR7",
+      "source_count": 24,
+      "source_direction_counts": [
+        12,
+        12
+      ],
+      "max_protected_trigram_jaccard": 0.3394495412844037,
+      "prior_panel_pins": 15,
+      "actual_screen_job": "job_01M944FF6G009C5J3N14Q4PW6X",
+      "actual_screen_exit": 0,
+      "actual_screen_requests": 26,
+      "actual_screen_sources": 24,
+      "actual_raw_verified_files": 72,
+      "actual_screen_result_sha256": "08dd9d5d0346d1d9b8024cdeabd173d1a5e1a15ed65047af9097f560d326f339",
+      "actual_screen_runs_sha256": "01c26501c7d30d80bffd31ee9ad0bd3f4e940c7392f3e02d4bd689cc8e58c5cd",
+      "actual_screen_plan_sha256": "f242073523abf22c9817fa93b771fcf10221fb62a06a8c3dc0e2444535d648c6",
+      "actual_screen_readback_job": "job_01M944HMEK00P0NHTQE57YXWWT",
+      "screen_review_commit": "ee4fc4b19e46e357742c830aecbee9c55af47d03",
+      "review_counts": {
+        "provisional_error_spans": 8,
+        "retained_local_facts": 9,
+        "hold": 7
+      },
+      "provisional_by_direction": [
+        4,
+        4
+      ],
+      "token_alignment_verified": false,
+      "teacher_context_qualified": false,
+      "next_action": "Verify original generated token boundaries for eight provisional spans (4/4), qualify teacher at the actual student prefix and greedy witness; use nine retained local facts as possible regression controls after review, not independent gold. Hold seven ambiguous/other/prior-error rows. No blanket label or training admission."
     }
   }
 }
