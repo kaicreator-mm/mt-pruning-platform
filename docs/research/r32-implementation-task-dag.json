@@ -410,12 +410,12 @@
       "resource": "ASSISTANT_THEN_SHARED_GPU_LEASE",
       "title": "双向源级完整语义路径与能力保护基线",
       "deliverable": "16个源文最小对比，双向各6恢复/2保护意图，实际teacher/Fusion各32路径，first/suffix/EOS/sequence/mean分解",
-      "accept": "实际源和hash、tokenizer往返、因果前缀唯一性及64实际采集完整；每方向和角色分别记录，不以canonical概率替代真实语义",
+      "accept": "实际源和hash、tokenizer往返、因果前缀唯一性及64实际采集完整；每方向和角色分别记录，不以canonical概率替代真实语义；每模型正反路径共同前缀所有捕获logits字节一致，若不一致停止该配对解释。",
       "stop": "仅历史TRAIN开发基线，不作独立测试、native训练或候选晋级；部署/资源阻塞时保留未执行状态"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-143–144",
+    "experience": "EXP-145",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -462,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I22 resource hold retained, actual process inventory identifies other Domain-Harness workload in MT venv. I23 actual old TRAIN path baseline confirms first vs full discrepancy, 16-source balanced manifest and scorer committed, not deployed/run. No new GPU inference. Fusion incumbent/I07 blocked/K48 paused. 144 ongoing+18 historical=162; common blob07143eed1252817f2b7d79637fd6fbedfb12ed7a.",
+    "notes": "I23 actual local copied scorer synthetic 15 checks and static 16-source manifest checks; paired common-prefix logits guard committed. I22/I23 remote unverified, SSH status probe exit255; no dispatch, no model result. Fusion incumbent/I07 blocked/K48 paused. 145 ongoing+18 historical=163; common blob96eacab2c5129f37b367fab83733ab6c3ff08ba2.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1164,14 +1164,17 @@
       "actual_execution": false,
       "terminal": false,
       "latest_refusal_job": "job_01M93PQ3KF0081FMZ2WCFRSATY",
-      "resource_diagnostic_job": "job_01M93PR0YX001EHJ7HZWHGV12M"
+      "resource_diagnostic_job": "job_01M93PR0YX001EHJ7HZWHGV12M",
+      "latest_probe": "job_01M93Q42ZQ00VZ214DMMTB9TAW",
+      "latest_probe_exit": 255,
+      "latest_resource_state": "UNKNOWN_SSH_BANNER_TIMEOUT"
     },
     "I23": {
       "status": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
       "existing_baseline_commit": "ba5770ae70a245175b8126f5b92b4b097191bbcf",
       "source_manifest_commit": "c7bfff3115a06ad1a4a24c49f8ddaf8ccbf52fb6",
       "source_manifest_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
-      "scorer_commit": "c850eca8bb890ef2fb05ffccb9b74444ef598610",
+      "scorer_commit": "78c10640b2875872ee87d9ee649a5f8afa9c7771",
       "sources": 16,
       "expected_paths_per_model": 32,
       "expected_captures": 64,
@@ -1181,7 +1184,13 @@
       "fusion_old_sequence_positive": 2,
       "deployment_verified": false,
       "actual_execution": false,
-      "blocker": "Deployment request blocked by safety check; shared resource admission also unavailable"
+      "blocker": "Deployment request blocked by safety check; shared resource admission also unavailable",
+      "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
+      "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
+      "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
+      "synthetic_checks": 15,
+      "static_manifest_checks": 16,
+      "paired_prefix_logits_guard": true
     }
   }
 }
