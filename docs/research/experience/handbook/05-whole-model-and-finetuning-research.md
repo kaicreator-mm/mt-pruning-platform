@@ -403,3 +403,19 @@ job_01M92VX19S00GDFFYASQ2SXDT5 exit0（12m32.729s），21/21 raw SHA，generatio
 ## 50. 同joint gate的L18 M/D真实拆分（EXP-076）
 
 在原native32中选全部13 token改变来源+3 hash选不变控制，16后验诊断源。固定原侧车、decode observer及joint gate（不是旧reroute专属gate），仅M保留专家混合、仅D被删专家预测，共32新请求加4 observe/joint历史见证=36。代码cc75cfc96d61f530531ab389f9af8b620d32bc82，binary9e6193ab9f78374b64e1eff5980ca6bfd90d1938f4222383ff196ab9844cdacd，runner435e88dcaea388a5f83357d6147c0551671913dd，plan0410b7bf3b1a019c4b2fd3b387dceb0d8d172f0db01bda483c3c35b5a9e957ed，input033551643e96560098e6ab639ef3e13859780b0d5f7752d30b0282c4b76acd89。controller job_01M92WK0ZF00NQFTHNH7A9YJ1M active，上一numeric任务终态后实测5/36，终态未取得。同gate拆分防止错误将gate差异归因D；非总体或独立质量、未晋级。Fusion和门槛不变，K48暂停。
+
+## 51. L18 同gate M/D 实际终态（EXP-077）
+
+job_01M92WK0ZF00NQFTHNH7A9YJ1M exit0，36/36 raw SHA、4/4历史见证逐token一致，result64c9f1eafb9fe8807a63a1cc26b0e71ce76849e5c8736eb24e28315159665934。16后验诊断源，observe/M+D/M/D corpus33.686094/34.159168/34.241747/33.676119，M-observe paired+.645736 CI[-.034706,1.490516]，D-observe+.102851 CI[-.191656,.359269]，joint-M-.066656 CI[-.695283,.386385]。M/D各7改变、joint13，无截断。选择更简单M-only作为新源确认候选，暂停扩大D；不以未显著差异证明D无用，不声称已经减包（当前仍加载完整sidecar），不晋级。
+
+## 52. 常用数量及合同编号角色（EXP-078）
+
+脚本bf7117a8bda9d5b397dc53486667ffddc35b9bcd，job_01M92XHDJ800PR71WBE440A387 exit0，result ee4cca8cb392b186dbf3a27efaf408eeab6869b6c5737bd4bfdb385ba59fe60d。272已暴露输出、7机制fixture，显式唯一同单位kg/tonne/m2/ft2用Decimal及目标数字script；合同明确角色、前两段和尾段长度一致。新规则在旧组合后新增海产品200→320吨、合同CT-2026-102→CT-2026-108、玉米200→120吨，均直接源文核实；numeric21 my-zh15语料chrF++30.947505→31.766867，其余0新改，错源0新改。累计20冻结组合+3本轮设计=23个不同正确事实，设计暴露不算独立确认；新规则不合入冻结consumer，角色范围/复合数词及量纲歧义仍需新来源验证。
+
+## 53. M-only 固定新源确认（EXP-079）
+
+编译首次被Gateway并发4/4拒绝；后继job_01M92XPWY600DYDJMQWKXTPZG4 exit0，代码07e6c88b2e6300a348e07f0f19c4a7627a3115de，binary2c8eaa6991c7c0fdc774f84835ab0a3d85632a00a21c3f22a52d9c3f5e7f661b。runner cd5c258e3d68785dbef053c1e71074929f193a79，controller job_01M92XXMG600NX7WYRYTYG6V4Z已提交。排除48已用native zh-my，余52选16长度分层来源，另2历史M/observe见证；36请求，固定原joint gate，不改权重。尚无新完整结果，非独立资格；先确认再裁剪sidecar，保留共享GPU租约。
+
+## 54. Loop Transformer 渐进研发（EXP-080）
+
+实际HYV3配置48层（1 dense+47 MoE）、d2048、8 routed+1 shared、32 Q/4 KV head dim128。实际hy-v3.cpp SHA7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2，job_01M92XJ3BN007Z58XEJYWZ6RKA读回。Attention残差后、RMSNorm/MoE+shared、残差及cvec，适合作为无KV子模块递归假设；L18不是已证实最优循环层。研究2502.05171、2511.07384、2605.23872、2605.07721仅支持研究方向，其他模型与任务不能外推。独立源生成器0e792086369eae38d9d393d9381d307f05cb8474，专项计划ebca203a220f0e206254cef3dd952db8f95f4a37。Loop-0固定off=x+F(x)、scale=x+1.25F(x)、loop=x1+.25F(x1)，x1=x+F(x)，重算RMSNorm/router/专家及共享FFN，cvec一次，gamma未拟合；先验证实际off token等价、图容量、内存与延迟，再小双向panel，不盲扫层或步数。不触碰Attention/KV，无新增参数但增加计算，非完整Loop Transformer。生成部署尝试被Gateway 4/4拒绝，未实际生成/编译/执行。Loop-1完整block需独立逻辑KV及RoPE验证，理论F16 GQA单额外层2048B/token；Loop-2有证据才小量递归蒸馏及matched训练对照，Loop-3动态halting、Loop-4替代物理层条件后继。原Fusion、门槛及K48暂停不变。
