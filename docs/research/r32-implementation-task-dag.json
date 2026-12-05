@@ -430,7 +430,7 @@
     {
       "id": "I25",
       "priority": "P0",
-      "state": "ACTUAL_SOURCE_DISTINCT_SCREEN_COMPLETE_SPAN_ALIGNMENT_PENDING",
+      "state": "ACTUAL_CONTEXT_COMPLETE_MATCHED_FIRST_TRAIN_DISPATCHED_BRIDGE_GATE",
       "depends_on": [
         "I24"
       ],
@@ -1747,7 +1747,7 @@
       "output_bytes": 143112307
     },
     "I25": {
-      "status": "ACTUAL_SOURCE_DISTINCT_SCREEN_COMPLETE_SPAN_ALIGNMENT_PENDING",
+      "status": "ACTUAL_CONTEXT_COMPLETE_MATCHED_FIRST_TRAIN_DISPATCHED_BRIDGE_GATE",
       "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
       "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
       "prior_negative": [
@@ -1787,9 +1787,50 @@
         4,
         4
       ],
-      "token_alignment_verified": false,
-      "teacher_context_qualified": false,
-      "next_action": "Verify original generated token boundaries for eight provisional spans (4/4), qualify teacher at the actual student prefix and greedy witness; use nine retained local facts as possible regression controls after review, not independent gold. Hold seven ambiguous/other/prior-error rows. No blanket label or training admission."
+      "token_alignment_verified": true,
+      "teacher_context_qualified": true,
+      "next_action": "Read actual bridge preflight and terminal checkpoints of existing CE/first job. Both arms require >=2 negative pair margins per direction before updates; no duplicate dispatch. After terminal, export only valid matched checkpoints and assess local decisions and actual free generation against fixed Fusion and CE, I24 targeted replay + retained I25 facts + native200/dev16. No promotion without quality gates.",
+      "context_plan_commit": "27868a2bc0a042a3bd1bcbd57cec69c10cf5f2fa",
+      "context_plan_blob": "289d298b0ffd876b0634a31b27291f69b3e6c5f0",
+      "alignment_job": "job_01M944V5XK00NWY9ZQKM6HTHYZ",
+      "alignment_count": 8,
+      "expanded_boundary_count": 1,
+      "context_scorer_commit": "6372e8a578e9452223fdf1570a2e91f28ff2b71e",
+      "context_controller_commit": "8b8ad9fc82a569470d883b6c0c2c4565fa346873",
+      "context_gateway_job": "job_01M944Y8C5008YA2JPP1GYT9KY",
+      "context_gateway_transport_exit": 255,
+      "context_remote_units_exit": 0,
+      "context_remote_terminal_readback": "job_01M945FZ1E007PS7NARGYEM285",
+      "context_result_readback": "job_01M945GCCV00GFAMG90F2EBPD6",
+      "actual_context_result_sha256": "c1ad9d4225760c6bbd11343f70b43b0d9616973f1060b5472431ecf2a54bdd49",
+      "actual_context_plan_sha256": "4b268dcddd1d4cb6b360cf3c6a21e5c2381cea9b00a6aadb70100ec486834a9e",
+      "actual_context_result_commit": "7203376a491927570ec4373ca345334c06815813",
+      "actual_context_raw_files": 32,
+      "context_routing_commit": "25c35323e3f198333d8a0573491943cc86c0061d",
+      "historical_teacher_readback_job": "job_01M945HVPJ00WG18HK5KGF4P7J",
+      "context_counts": {
+        "teacher_span_positive": 8,
+        "teacher_first_positive": 6,
+        "fusion_first_positive": 0,
+        "fusion_span_positive": 2,
+        "fusion_witness": 7,
+        "teacher_soft": 3,
+        "source_hard": 4,
+        "hold": 1
+      },
+      "matched_prepare_commit": "720ef182283c89aff0e2fba4d12ea38d879d1630",
+      "matched_prepare_job": "job_01M945R58100M6JTWHECZSDHY7",
+      "matched_input_sha256": "1eebdae078842c9280834aa05e8f4a55f0b2d7d6f48fdc1ef898c832aef496f4",
+      "matched_sources": 7,
+      "matched_steps_per_arm": 8,
+      "matched_teacher_vectors": 3,
+      "matched_trainer_commit": "fe7930a61b83164fc6a06d37cd66fadcfd0c6671",
+      "matched_trainer_blob": "5903e16691bd64dada532970c05a7c454585e306",
+      "matched_loss_cpu_test_job": "job_01M945W2PZ00VBH75GW41TFP9J",
+      "matched_loss_gradient_test_pass": true,
+      "training_dispatch_job": "job_01M945XZXT00VNKN2JV0RH7YMH",
+      "bridge_gate_pending": true,
+      "training_dispatch_state": "CE_STAGE_STARTED_LOAD_OK"
     }
   }
 }
