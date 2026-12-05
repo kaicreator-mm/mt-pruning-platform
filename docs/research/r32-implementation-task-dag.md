@@ -32,8 +32,8 @@ I03 的首批可证伪恢复假设是 I04 的输入，不是整个模型知识�
 | I02 | P0 | COMPLETE_SCOPED_BRIDGE | I00 | 可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据 |
 | I03 | P0 | COMPLETE_SCOPED_PATH | I00 | 源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设 |
 | I04 | P0 | COMPLETE_SCOPED_PILOT | I01、I02、I03 | 冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件 |
-| I05 | P0 | RUNNING_GRADIENT_COMPOSE_SUCCESSOR | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
-| I06 | P0 | WAIT_DEPS | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
+| I05 | P0 | TRAINING_TERMINAL_EXPORT_RUNNING | I04 | 两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest |
+| I06 | P0 | WAIT_EXPORT_GATED_CONTROLLER_STARTED | I05 | 两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择 |
 | I07 | P0 | CONDITIONAL | I06 | 精确候选指纹、原#13保护集/正式双向资格及部署收据 |
 | R01 | P1 | CONDITIONAL | I03 | 单个可证伪专家贡献/组合或功能替代候选及实测边界 |
 | R02 | P1 | READY_BOUNDED | I00 | 具体专家槽位/激活/量化或图复用定位、一次有依据修复的off/scale/loop实际结果，或停止收据 |
@@ -154,3 +154,7 @@ I03冻结四语义对照（时间、分数、动作、数量角色），5模型4
 ### 波次二后继 EXP-101（覆盖上段的I05运行状态）
 
 v1 corrected controller exit1：真实无梯度/有梯度重复forward分数不一致，第一步optimizer更新前停止；保留plan/journal，无checkpoint。v2不放宽阈值，改为单次grad-enabled forward分别backward，缓存CE与正确路径梯度，以实际两个分数的sigmoid系数合成；含已有CE的CPU梯度等价误差1.4901161193847656e-08，真实20行/4对检查通过。两臂同计划、同修复，11步/arm不变，v2独立输出目录。代码1d70e658、22d56bf、125fb60；controller job_01M9349JDT00Q8162MZM7EWEME 已实际启动，未终态。经验119条（101持续+18历史），双分支JSONL共同blob1c0839e078567b51bd363b1af637d10fe854a68c。I06/I07未达条件，Fusion incumbent，K48暂停。
+
+### 波次三 EXP-102–104
+
+I05两臂实际训练终态：controller job_01M9349JDT00Q8162MZM7EWEME exit0，11/11步各臂、672 adapter tensors更新、各checkpoint reload；CE/contrast峰值allocated均11065.886MiB、reserved均13902MiB。result e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a / 7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c。工程可行性成立，质量待证。I05导出controller job_01M934Q7BV00PCNEGT674CW15Q已启动，13:04:09Z CE CPU export开始；同Fusion锚点F16 overlay、配对plan/terminal检查、336映射/430未修改tensor校验。两臂实际导出后按共享GPU租约执行native200两新臂、dev16三臂。I06配对分析代码d40f569，历史Fusion 606 raw SHA实检，复算chrF++37.1104494969/19.4325194013，无length finish；新结果未终态。配对分析controller job_01M934VPMZ007ZJB3BKVXC3MNY受两panel终态约束。两分支共同经验JSONL blob f18cc2741348e668fb322047a68c592bebb6ff16，122条（104持续+18历史）。I07不变；K48暂停。
