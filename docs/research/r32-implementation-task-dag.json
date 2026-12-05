@@ -444,7 +444,7 @@
     {
       "id": "I26",
       "priority": "P0",
-      "state": "ACTUAL_LOOP_CONTEXT_COMPLETE_BRANCH_COUNTERFACTUAL_DISPATCHED",
+      "state": "COMPLETE_SCOPED_REPEAT_CONTEXT_POSITIVE_BRANCH_CAUSAL_HOLD",
       "depends_on": [
         "I25",
         "I21"
@@ -1985,7 +1985,7 @@
       "incumbent": "Fusion"
     },
     "I26": {
-      "status": "ACTUAL_LOOP_CONTEXT_COMPLETE_BRANCH_COUNTERFACTUAL_DISPATCHED",
+      "status": "COMPLETE_SCOPED_REPEAT_CONTEXT_POSITIVE_BRANCH_CAUSAL_HOLD",
       "historical_commit": "20aebb1c471ff63af4a3a9ad5d99eae3c25f66e5",
       "historical_job": "job_01M947W2FK00HT8FF9SVM1VEJ4",
       "historical_sources": 5,
@@ -2021,7 +2021,7 @@
       "expected_new_captures": 18,
       "actual_new_captures_verified": 18,
       "training_admitted": false,
-      "next_action": "Read existing branch-swap terminal. Require exact natural and forced self-branch replay of historical continuation (prefix for length case). Compare swapped suffix completion and repetition, not suffix chrF. If controls fail, hold causal claim; no extra GPU work unless a distinct supported mechanism remains. Preserve both I25 exports during I26B.",
+      "next_action": "I26 terminal scoped state-conditioned repeat preference evidence; reciprocal single-token causality held because neither source has valid replay controls. Do not repeat forced-prefill experiment or use native200 training. Before any further generation-trajectory intervention, require exact incremental execution witness and a concrete common mechanism, preferably using existing artifacts. I07 blocked, R01/R03 conditional, R02 held, R04 deferred.",
       "context_terminal": true,
       "context_exit": 0,
       "context_result_sha256": "50d414876eb3a6981f113a7ccb97cf6a90d0b8e2ae6b45746084e2d8c3e05fd7",
@@ -2054,7 +2054,24 @@
         "job": "job_01M948AKYF00TMMJ0XW6KJ35AM",
         "planned_requests": 14,
         "actual_prepare_exit": 0,
-        "actual_execution_verified": false
+        "actual_execution_verified": true,
+        "actual_requests": 14,
+        "gpu_exit": 0,
+        "original_analysis_exit": 1,
+        "analysis_failure": "raw versus journal leading whitespace; raw token IDs match",
+        "repair_commit": "be0e2db279620382d02592633b70f12a65a825cf",
+        "repair_job": "job_01M948JRRY00XFP6QFH6RBNW74",
+        "repair_exit": 0,
+        "result_sha256": "63061a532a7fe967408c55afd58c674e794378824bee56b7c923d92c26b0299f",
+        "result_commit": "bb5f17495eff74573e79d797b7418445436871cb",
+        "readback_job": "job_01M948KB4H0099072PA72CY1KM",
+        "verified_raw_files": 42,
+        "combined_controls_pass": 0,
+        "combined_controls_total": 4,
+        "individual_controls_pass": 3,
+        "individual_controls_total": 8,
+        "causal_attribution": "HOLD_REPLAY_CONTROLS_FAILED",
+        "new_gpu_retries": 0
       }
     }
   }
