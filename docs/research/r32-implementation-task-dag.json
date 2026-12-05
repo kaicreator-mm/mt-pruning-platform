@@ -232,10 +232,39 @@
       "deliverable": "新TRAIN源真实Fusion输出与保守源级筛选、冻结保留manifest、top32+补集KL实现/CPU数学测试、真实同表示参考cache及反传预检收据",
       "accept": "源组/近重复隔离，native/dev不作训练；7条冻结保留路径，方向/源归一化，明确coarse KL非full KL；实际V100缓存、有限梯度、受控非零梯度、冻结参数、cache reload和显存；不更新optimizer",
       "stop": "SSH或租约不满足则停止启动，不抢占不盲重试；实机预检不通过先定位，不开始训练；后继matched训练须另固定一个权重与同预算，不扫参，不晋级K48"
+    },
+    {
+      "id": "I11",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_LOCAL_SCREEN",
+      "depends_on": [
+        "I03",
+        "I10"
+      ],
+      "condition": "I10 negative terminal; I03 source-confirmed distinct semantic margins permit targeted route capture instead of another loss sweep",
+      "resource": "CPU_AND_MINIMAL_GPU",
+      "title": "关键语义决策与被删专家局部贡献定位",
+      "deliverable": "四TRAIN首分歧真实路由、原始专家ID和off logits匹配；单L43:E122同实际student h局部替换",
+      "accept": "8真实新增hook轨迹；原模型及mask hash、旧off logits、同前缀；明确teacher错误控制；局部CPU重建双臂<=0.15、两见证改善且两控制增幅<=.05",
+      "stop": "仅局部筛选；不凭局部误差自动改mask、扩大训练或晋级"
+    },
+    {
+      "id": "I12",
+      "priority": "P0",
+      "state": "READY_BOUNDED_RUNTIME_PROBE",
+      "depends_on": [
+        "I11"
+      ],
+      "condition": "I11 scoped same-hidden local pass with concrete L43 original E122; source confirmation and actual intervention required",
+      "resource": "CPU_THEN_MINIMAL_GPU",
+      "title": "L43单专家受控运行时反事实与新源验证",
+      "deliverable": "仅L43 E122固定同预算反事实，真实同prefix observe/swap对照与新TRAIN源证据；仅通过局部logit及控制安全门槛才考虑有界自由生成",
+      "accept": "隔离运行时；原模型不改，off/observe等价，固定同权重最弱槽位替换，实际下游logit和语义影响；新源先冻结，不使用native/dev作为训练；局部筛选非交付",
+      "stop": "数值/等价失败、无新源或无语义收益停止，不扫专家、不全局删除不同最弱专家、不增加K64生产激活预算；I07门槛不变"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-124–126",
+    "experience": "EXP-127–128",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -282,7 +311,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I10 actual negative terminal, severe source-level regressions confirmed. Fusion remains, I07 blocked, K48 paused. Read-only dedup preflight actual same-host CE 220/220 exact outputs and requests, distinct models refused. R02 slot localized, no justified model fix, no panel. 126 ongoing+18 historical=144, common experience blob b88cd5198bf35750cf94aa078c2f04f187356d9f.",
+    "notes": "I11 actual eight hooked routes and one bounded same-hidden CPU local screen pass; not causal or new quality. I12 ready for actual intervention and new TRAIN source confirmation. Fusion incumbent, I07 blocked, K48 paused. 128 ongoing+18 historical=146; common experience blob842c17f13d312987e57859228e26d721995ce2f7.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -609,6 +638,45 @@
       "finite_dequant_matrices": 9,
       "model_fix": false,
       "quality_eval": false
+    },
+    "I11": {
+      "status": "COMPLETE_SCOPED_LOCAL_SCREEN",
+      "route_code_commit": "a507e6bac7a4d947d53603aceabbbb83f908877f",
+      "controller_commit": "df1cf2f49118c460f79d6a634943bb056ef012a6",
+      "plan_sha256": "98b55a2337b5dc39d1c27f408235760196e4e84634abb989f48418172c1867a2",
+      "controller_job": "job_01M93GFXK800VHYE7PKT852N2Q",
+      "controller_exit": 0,
+      "route_result_sha256": "62b2286021fbd89ca570fb2982b55f8dd1dd70dcde576b35a93ff362cffed40a",
+      "new_captures": 8,
+      "first_divergence_layer_rows": 188,
+      "earlier_rows": 799,
+      "on_off_argmax_match": 8,
+      "teacher_positive_cases": 3,
+      "teacher_negative_control_cases": 1,
+      "layer43_first3_mean_removed_mass": 0.33080797039030907,
+      "layer43_first3_minus_earlier": 0.21763421221872595,
+      "candidate": "L43:original122",
+      "same_hidden_code_commit": "85d0a7e02d1cd1c65e2127025dff6f9515b6029a",
+      "same_hidden_job": "job_01M93GQEAT0081A6NR2ZJB4VVT",
+      "same_hidden_exit": 0,
+      "same_hidden_result_sha256": "dad02f68f2ab9aeb7adfc83f1c3190d26eb47ae202b36c8efd40bdacf6de5395",
+      "raw_expert_hashes": 129,
+      "reconstruction_gate": true,
+      "local_screen_pass": true,
+      "local_deltas": [
+        -0.04637237680756462,
+        -0.032367244871305545,
+        0.0004951875734305888,
+        -0.00729418390362338
+      ],
+      "runtime_intervention": false,
+      "new_source_validation": false,
+      "quality_gate_passed": false
+    },
+    "I12": {
+      "status": "READY_BOUNDED_RUNTIME_PROBE",
+      "candidate": "L43:original122",
+      "started": false
     }
   }
 }
