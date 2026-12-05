@@ -430,7 +430,7 @@
     {
       "id": "I25",
       "priority": "P0",
-      "state": "ACTUAL_MATCHED_TRAIN_AND_EXPORT_COMPLETE_EVALUATION_DISPATCHED",
+      "state": "ACTUAL_TARGETED_LOCAL_RECOVERY_POSITIVE_TRANSFER_UNPROVEN_NATIVE_PENDING",
       "depends_on": [
         "I24"
       ],
@@ -1747,7 +1747,7 @@
       "output_bytes": 143112307
     },
     "I25": {
-      "status": "ACTUAL_MATCHED_TRAIN_AND_EXPORT_COMPLETE_EVALUATION_DISPATCHED",
+      "status": "ACTUAL_TARGETED_LOCAL_RECOVERY_POSITIVE_TRANSFER_UNPROVEN_NATIVE_PENDING",
       "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
       "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
       "prior_negative": [
@@ -1789,7 +1789,7 @@
       ],
       "token_alignment_verified": true,
       "teacher_context_qualified": true,
-      "next_action": "Read existing evaluation job terminal receipts; compare targeted fit7/held recovery4/held retention9, dev16/native200, exact historical Fusion baseline. No duplicate dispatch, no promotion before bilateral gates and actual semantic review.",
+      "next_action": "Wait for existing native200 and paired analyzer terminal receipts (no duplicate dispatch). Review actual bilingual quality and retention; targeted fit gain5/7 vs2/7, no confirmed held transfer (3 failures/1 hold), retained8/9 both. Do not expand training or promote based on fit/Dev16 alone.",
       "context_plan_commit": "27868a2bc0a042a3bd1bcbd57cec69c10cf5f2fa",
       "context_plan_blob": "289d298b0ffd876b0634a31b27291f69b3e6c5f0",
       "alignment_job": "job_01M944V5XK00NWY9ZQKM6HTHYZ",
@@ -1864,7 +1864,47 @@
       "ce_model_sha256": "be7c36121e09c44f6cd1c68b24ff15ecb41b6acfb9a60eefda358b0968bc6bf7",
       "first_model_sha256": "a63326b07758ee4bdca6944e10ce0776908c3dd1d5d9ba06a721ae8d89eb3e11",
       "evaluation_job": "job_01M946STJ7002J6A9278WFBSC0",
-      "evaluation_state": "DISPATCHED_TARGETED20_PLAN_LOAD_OK"
+      "evaluation_state": "TARGETED20_DEV16_SUCCEEDED_NATIVE200_RUNNING",
+      "targeted_result_sha256": "9ee5c5bc708ef7352639f869485e73adeeff33bf04f441e9ae72fa0b88c6aa03",
+      "dev_result_sha256": "944210271527f492f1d3a674ac732fca46e12218080cdb2b476a02eea30ed544",
+      "targeted_readback_job": "job_01M9470CZN00KKVSJVZ97XE7ME",
+      "targeted_local_review_commit": "0f507e985646b8d2d279ebed84b445da4c0e3fc2",
+      "targeted_verified_new_raw_files": 132,
+      "targeted_local_counts": {
+        "fit": {
+          "fusion": 0,
+          "ce": 2,
+          "first": 5,
+          "n": 7
+        },
+        "held_recovery": {
+          "ce_confirmed": 0,
+          "first_confirmed": 0,
+          "hold_each": 1,
+          "n": 4
+        },
+        "held_retention": {
+          "fusion": 9,
+          "ce": 8,
+          "first": 8,
+          "n": 9
+        }
+      },
+      "dev16_corpus_chrf_pp": {
+        "fusion": [
+          40.124077,
+          41.511501
+        ],
+        "ce": [
+          38.03504051925904,
+          40.106582235562314
+        ],
+        "first": [
+          37.84082997934878,
+          42.73233147460977
+        ]
+      },
+      "targeted_critical_regression": "my-zh-000753 62500 correct in Fusion (Burmese digits) -> 60000 both arms"
     }
   }
 }
