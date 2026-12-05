@@ -222,7 +222,7 @@
     {
       "id": "I10",
       "priority": "P0",
-      "state": "RETENTION_GPU_PREFLIGHT_PASS_REPLAY_PENDING",
+      "state": "RETENTION_MATCHED_TRAIN_CONTROLLER_STARTED",
       "depends_on": [
         "I09"
       ],
@@ -235,7 +235,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-116–117",
+    "experience": "EXP-118–119",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -282,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I10 prior SSH blocker resolved; actual same-graph cache/backward preflight success. Independent fresh-model replay pending before matched CE vs CE+retention. I06/I09 negative, original Fusion remains. Stale duplicate 9-step wave stopped, not active evidence (EXP-116). Current ongoing JSONL117 + historical18 =135 records.",
+    "notes": "I10 independent fresh-model cache replay verified, frozen schedule read back, fixed matched train controller actually started. Optimizer updates of new arms not yet confirmed; I06/I09 negative, Fusion remains, I07 blocked, K48 paused. 119 ongoing + 18 historical =137 experience records; common blob 6e2325de443944daa2a18bb7a211ee11649faf20.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -408,7 +408,7 @@
       "quality_gates_passed": false
     },
     "I10": {
-      "status": "RETENTION_GPU_PREFLIGHT_PASS_REPLAY_PENDING",
+      "status": "RETENTION_MATCHED_TRAIN_CONTROLLER_STARTED",
       "selection_job": "job_01M939N0B300VWTE36X1P0PE37",
       "panel_sha256": "6d396bad8a871e282780a6dd22d9dfcc070ac997f7e5e2411518307f81482924",
       "probe_job": "job_01M939P4JX00YV2XH94D3XWFFQ",
@@ -449,7 +449,24 @@
       "perturbed_grad_norm": 0.04264175891876221,
       "peak_allocated_mib": 10816.62744140625,
       "peak_reserved_mib": 13358,
-      "preflight_terminal": true
+      "preflight_terminal": true,
+      "replay_terminal": true,
+      "replay_result_sha256": "3a9ffa53bdfeb6ec08b8e9c29206821f3ac04c827e533c8dc1906868b48c229c",
+      "replay_zero_kl_paths": 7,
+      "replay_zero_grad_paths": 7,
+      "replay_rankwise_top32_match": 1,
+      "schedule_file_sha256": "ff106c1ba89c4f39636b0bd60b27c01c575b3ed234adedc2ab2d3fdf80ad579a",
+      "matched_steps_per_arm": 11,
+      "retention_weights": [
+        0,
+        1
+      ],
+      "trainer_commit": "15efa3770d4b8f65e8777d20dcd772e92a94fd8b",
+      "trainer_sha256": "7e853cabfa673a649c5b458abd0de3d917eb328e5626c8ad8577ef55d69f3a2a",
+      "train_controller_commit": "39f78ce345de4bc5661157d622d8e25c7d44db93",
+      "train_controller_job": "job_01M93DGZS4008T79SHMHDJ62BJ",
+      "train_terminal": false,
+      "train_steps_verified": null
     }
   }
 }
