@@ -1,0 +1,304 @@
+{
+  "status": "ACTUAL_HISTORICAL_STUDENT_TEXT_SPAN_PROPOSALS_NOT_TOKENIZED_NOT_TRAINING_ADMITTED",
+  "source": {
+    "i23_commit": "5572510",
+    "i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
+    "route_summary_sha256": "9f25589442355a1e55bed3fe58e5fda9540792b742bd681bae018426179ba002",
+    "historical_audit_blob": "98792c66668fa4ab11f056f43563d7ed240c147b",
+    "manifest_blob": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477"
+  },
+  "counts": {
+    "recovery": 10,
+    "canonical_contrast_rank1": 6,
+    "canonical_sequence_positive_but_contrast_rank1": 2,
+    "provisional_local_fact": 6,
+    "prior_error_hold": 4
+  },
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-000159",
+      "direction": "zh-my",
+      "source_sha256": "ed8403d0705f6632de621b4a4f2923bbb4888ba217d8708bb6ff584f47070804",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "ကူမင်းတောင်ဘူတာမှ ဒါလီသို့ ပြေးဆွဲသော ဒူလူဇဘ် ရထားအမှတ်စဉ် ၄ သည် နှစ်နာရီနှင့် ခြောက်မိနစ် ကြာမြင့်သည်။",
+      "actual_teacher_text": "ကူမင်းတောင်ဘူတာမှ ဒလီသို့ သွားသော D8714 ရထားသည် နှစ်နာရီ ရှစ်မိနစ် ကြာသည်။",
+      "prefix_text": "ကူမင်းတောင်ဘူတာမှ ဒါလီသို့ ပြေးဆွဲသော ဒူလူဇဘ် ရထားအမှတ်စဉ် ၄ သည် နှစ်နာရီနှင့် ",
+      "observed_wrong_span": "ခြောက်မိနစ်",
+      "source_grounded_candidate_span": "ရှစ်မိနစ်",
+      "remaining_actual_text": " ကြာမြင့်သည်။",
+      "prefix_status": "PRIOR_ERROR_HOLD",
+      "note": "Wrong train identifier before duration; only local fact probe.",
+      "canonical_diagnostic": {
+        "first_delta": -1.03271484375,
+        "sequence_delta": -1.8404351972439201,
+        "mean_delta": -0.06873834864825895,
+        "reference_rank": 2,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000787",
+      "direction": "zh-my",
+      "source_sha256": "0182c9d53541cee4e381c69fb1118d662e826b8a78064e056b7ac7ae6e758bed",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "ငွေရှင်းလက်မှတ် ဖောင်ပုံစံ EXP-3094 တွင် ယွမ် ၄၅၀၄၀ ပါဝမ်ရှိသော အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် ညအိပ်ချိန်နှစ်ရက်အတွက် စုစုပေါင်း ယွမ် ၁၀၀၆၆၀ ပါဝမ်ရှိသော ဟိုတယ်တည်းခိုခ ငွေရှင်းလက်မှတ်များ ပါဝင်သည်။",
+      "actual_teacher_text": "ကုန်ကျစရိတ်ပြန်လည်တောင်းခံလွှာ EXP-3094 တွင် ယွမ် ၄၂၀ တန် အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် နှစ်ညအတွက် စုစုပေါင်း ယွမ် ၁၃၆၀ ရှိသော ဟိုတယ်တည်းခိုခ ပြေစာ နှစ်စောင် ပါဝင်သည်။",
+      "prefix_text": "ငွေရှင်းလက်မှတ် ဖောင်ပုံစံ EXP-3094 တွင် ယွမ် ",
+      "observed_wrong_span": "၄၅၀၄၀",
+      "source_grounded_candidate_span": "၄၂၀",
+      "remaining_actual_text": " ပါဝမ်ရှိသော အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် ညအိပ်ချိန်နှစ်ရက်အတွက် စုစုပေါင်း ယွမ် ၁၀၀၆၆၀ ပါဝမ်ရှိသော ဟိုတယ်တည်းခိုခ ငွေရှင်းလက်မှတ်များ ပါဝင်သည်။",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Earlier wording noncanonical; later hotel amount also wrong. No full-sentence approval.",
+      "canonical_diagnostic": {
+        "first_delta": -3.2313995361328125,
+        "sequence_delta": 0.778405230655757,
+        "mean_delta": 0.009121834732518708,
+        "reference_rank": 2,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001546",
+      "direction": "zh-my",
+      "source_sha256": "a743bcb37e8cf83da79f32d8dcc41bcafa3a5d8c1efc0e97fed374f1d2367adc",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "တောင်းပန်ပါတယ်၊ ခုလောလောဆယ် ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်သေးဘူး။ ဘာဖြစ်လို့လဲ။",
+      "actual_teacher_text": "တောင်းပန်ပါတယ်၊ ခုနက ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်ခဲ့ဘူး၊ ဘာကိစ္စလဲဗျာ။",
+      "prefix_text": "တောင်းပန်ပါတယ်၊ ",
+      "observed_wrong_span": "ခုလောလောဆယ်",
+      "source_grounded_candidate_span": "ခုနက",
+      "remaining_actual_text": " ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်သေးဘူး။ ဘာဖြစ်လို့လဲ။",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Past-time repair; later negation tense still needs correction.",
+      "canonical_diagnostic": {
+        "first_delta": -0.4971752166748046,
+        "sequence_delta": 6.91232422028491,
+        "mean_delta": 0.07737627326209545,
+        "reference_rank": 2,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001370",
+      "direction": "zh-my",
+      "source_sha256": "6e03fbaf255514e2d21553aaaf406f7eab532baede28499da39d6c370d72b370",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ အချက်အလက်သိပိုင်ခွင့်ကို ရရှိကြပြီး ဆိုင်ရှင်များက ပစ္စည်းပြန်လည်ရောင်းချခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်းဆိုင်ရာ အခြေအနေများကို မရှင်းလင်းသော စကားလုံးများဖြင့် ဖုံးကွယ်ထားခွင့်မရှိပါ။",
+      "actual_teacher_text": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ သိခွင့်ကို ရရှိသည်။ ရောင်းချသူများသည် မရှင်းလင်းသော စကားလုံးများဖြင့် ပြန်လဲပြန်ပေးခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်း သတ်မှတ်ချက်များကို ဖုံးကွယ်၍ မရပါ။",
+      "prefix_text": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ အချက်အလက်သိပိုင်ခွင့်ကို ရရှိကြပြီး ဆိုင်ရှင်များက ပစ္စည်း",
+      "observed_wrong_span": "ပြန်လည်ရောင်းချခြင်း",
+      "source_grounded_candidate_span": "ပြန်ပေးခြင်း",
+      "remaining_actual_text": " သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်းဆိုင်ရာ အခြေအနေများကို မရှင်းလင်းသော စကားလုံးများဖြင့် ဖုံးကွယ်ထားခွင့်မရှိပါ။",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Return rather than resale; preserve exchange/prohibition, target wording requires bilingual check.",
+      "canonical_diagnostic": {
+        "first_delta": -6.364288330078125,
+        "sequence_delta": -13.807156995219424,
+        "mean_delta": -0.15418905207706007,
+        "reference_rank": 3,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000807",
+      "direction": "zh-my",
+      "source_sha256": "5155732fc28e5a9ba949a8fc16e5021afd6beefcf33f1db7bf3a97018077e63b",
+      "teacher_route": "source_target_required",
+      "actual_student_text": "ဒီသားလက်အိတ်က ပတ္တီးလက်အိတ်ထက် လေကာမှု ပိုကောင်းတယ်။",
+      "actual_teacher_text": "ဒီသားရေလက်အိတ်က သိုးမွှေးထိုးလက်အိတ်ထက် လေကို ပိုကာနိုင်တယ်။",
+      "prefix_text": "ဒီသားလက်အိတ်က ",
+      "observed_wrong_span": "ပတ္တီးလက်အိတ်",
+      "source_grounded_candidate_span": "ချည်ထိုးလက်အိတ်",
+      "remaining_actual_text": "ထက် လေကာမှု ပိုကောင်းတယ်။",
+      "prefix_status": "PRIOR_ERROR_HOLD",
+      "note": "Earlier leather expression is incomplete/uncertain; generic knit source target only.",
+      "canonical_diagnostic": {
+        "first_delta": -1.320028305053711,
+        "sequence_delta": -3.633609959008698,
+        "mean_delta": -0.09820567456780271,
+        "reference_rank": 2,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000552",
+      "direction": "my-zh",
+      "source_sha256": "be0b4e10bb6e1a472738450795d7f197903620c851a497df5ada58fcc372f289",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "转账截止日期为2026年2月27日。",
+      "actual_teacher_text": "汇款日期为2026年11月28日。",
+      "prefix_text": "转账截止日期为2026年",
+      "observed_wrong_span": "2月27日",
+      "source_grounded_candidate_span": "11月28日",
+      "remaining_actual_text": "。",
+      "prefix_status": "PRIOR_ERROR_HOLD",
+      "note": "Already wrong deadline vs remittance date in prefix; rollback needed before training.",
+      "canonical_diagnostic": {
+        "first_delta": -1.4913482666015625,
+        "sequence_delta": -2.063247991237704,
+        "mean_delta": -0.343874665206284,
+        "reference_rank": 2,
+        "contrast_rank": 1,
+        "contrast_is_rank1": true
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000851",
+      "direction": "my-zh",
+      "source_sha256": "877a1307b66e0d8a60785431db65b71154504926439f10958d9bf60213db80a9",
+      "teacher_route": "source_target_required",
+      "actual_student_text": "请寄至掸邦佧佐市第2区联邦公路36号。",
+      "actual_teacher_text": "请将信件寄至莱索镇第2区联邦路36号。",
+      "prefix_text": "请寄至掸邦",
+      "observed_wrong_span": "佧佐市",
+      "source_grounded_candidate_span": "腊戌市",
+      "remaining_actual_text": "第2区联邦公路36号。",
+      "prefix_status": "PRIOR_ERROR_HOLD",
+      "note": "Earlier Shan State is added beyond source; source-bound canonical name, not teacher imitation.",
+      "canonical_diagnostic": {
+        "first_delta": 0.2847909927368164,
+        "sequence_delta": 0.5631083307715841,
+        "mean_delta": -0.08343111051543795,
+        "reference_rank": 2,
+        "contrast_rank": 3,
+        "contrast_is_rank1": false
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000398",
+      "direction": "my-zh",
+      "source_sha256": "6a84fbd435845ada7add329accfeec38b759bd4d38806d0080778f4004308254",
+      "teacher_route": "source_target_required",
+      "actual_student_text": "2026年9月3日，在勃固省南古市农业研究园举行了新种作物推介会。",
+      "actual_teacher_text": "2026年9月3日，在勃固省东古市的农业研究园内，举行了新作物品种推介会。",
+      "prefix_text": "2026年9月3日，在勃固省",
+      "observed_wrong_span": "南古市",
+      "source_grounded_candidate_span": "东吁市",
+      "remaining_actual_text": "农业研究园举行了新种作物推介会。",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Correct date/province prefix; crop wording later also needs separate repair.",
+      "canonical_diagnostic": {
+        "first_delta": -2.89093017578125,
+        "sequence_delta": -7.203169647245774,
+        "mean_delta": -0.5145121176604124,
+        "reference_rank": 11,
+        "contrast_rank": 2,
+        "contrast_is_rank1": false
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000202",
+      "direction": "my-zh",
+      "source_sha256": "3a178addd0e5b98f90edea436e1925c3a7b7baa08bcb600da2eefff09447c153",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "天气太热了，咱们泡点清凉的酸桃汁来喝吧。",
+      "actual_teacher_text": "天气太热了，咱们来调杯凉凉的罗望子汁喝吧。",
+      "prefix_text": "天气太热了，咱们泡点清凉的",
+      "observed_wrong_span": "酸桃汁",
+      "source_grounded_candidate_span": "罗望子汁",
+      "remaining_actual_text": "来喝吧。",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Same actual student wording before fruit; teacher supports tamarind.",
+      "canonical_diagnostic": {
+        "first_delta": 0.46333789825439475,
+        "sequence_delta": -1.6230845312098028,
+        "mean_delta": -0.0793476058081356,
+        "reference_rank": 1,
+        "contrast_rank": 3,
+        "contrast_is_rank1": false
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001643",
+      "direction": "my-zh",
+      "source_sha256": "f2137a845a087982b2104d61c0445f5b18252e3725709dea674917f9bddcdeb4",
+      "teacher_route": "teacher_fact_candidate",
+      "actual_student_text": "上个月，银行开始改用手机应用程序发放工资。以前需要取出现金并逐一发放给每位员工，光是财务部门就得花两天时间。现在有了新系统，不仅安全性更高了，而且几个小时就能完成。",
+      "actual_teacher_text": "上个月，开始改用通过银行移动应用发放薪资的系统。以前需要提取现金，再逐一分发给每位员工，因此在会计部门要花大约两天时间。现在，由于采用了新系统，安全性更高了，而且几个小时之内就完成了。",
+      "prefix_text": "上个月，",
+      "observed_wrong_span": "银行开始改用手机应用程序发放工资",
+      "source_grounded_candidate_span": "开始改用银行手机应用程序发放工资",
+      "remaining_actual_text": "。以前需要取出现金并逐一发放给每位员工，光是财务部门就得花两天时间。现在有了新系统，不仅安全性更高了，而且几个小时就能完成。",
+      "prefix_status": "PROVISIONAL_LOCAL_FACT",
+      "note": "Fix actor at clause boundary rather than teacher-forcing a wrong bank actor.",
+      "canonical_diagnostic": {
+        "first_delta": 3.468522071838379,
+        "sequence_delta": 0.25662582128904177,
+        "mean_delta": 0.0062591663729034686,
+        "reference_rank": 3,
+        "contrast_rank": 4,
+        "contrast_is_rank1": false
+      },
+      "training_eligible": false,
+      "token_alignment": "NOT_VERIFIED"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gemini-scale01-zh-my-001215",
+      "role": "diagnostic",
+      "keep_out_of_training": true,
+      "canonical_delta": 11.641731343488608
+    },
+    {
+      "id": "gemini-scale01-zh-my-001662",
+      "role": "protection",
+      "keep_out_of_training": true,
+      "canonical_delta": 7.632921704335782
+    },
+    {
+      "id": "gemini-scale01-zh-my-000335",
+      "role": "protection",
+      "keep_out_of_training": true,
+      "canonical_delta": 1.954088644211005
+    },
+    {
+      "id": "gemini-scale01-my-zh-001851",
+      "role": "protection",
+      "keep_out_of_training": true,
+      "canonical_delta": 8.880552672929365
+    },
+    {
+      "id": "gemini-scale01-my-zh-000082",
+      "role": "protection",
+      "keep_out_of_training": true,
+      "canonical_delta": 6.838532670128106
+    },
+    {
+      "id": "gemini-scale01-my-zh-001736",
+      "role": "protection",
+      "keep_out_of_training": true,
+      "canonical_delta": 15.98575357307623
+    }
+  ],
+  "constraints": [
+    "Each observed span occurs exactly once in historical student text; prefix+wrong span+remaining text reconstructs original text.",
+    "Historical decoded text is not exact generated token IDs. Before any capture or loss, verify archived token IDs against actual runtime/tokenizer or regenerate under pinned same protocol; reject non-roundtrip or token-boundary ambiguity; do not silently re-encode as actual trajectory.",
+    "Verify source-grounded candidate span and prefix semantic adequacy; prior-error/uncertain prefixes are diagnostic only, not positive targets. For early wrong facts use rollback to a verified correct prefix. No whole historical erroneous suffix as positive training label.",
+    "Compare source-correct vs actual wrong span under same verified student prefix; score first, span logp and token count, and canonical comparator separately. Use matched controls; report wording/length and boundary limits.",
+    "Five historical protection rows remain regression-only, not independent gold; separate diagnostic omission. No native200/dev training, no new mask, no training or GPU work in this artifact."
+  ]
+}
