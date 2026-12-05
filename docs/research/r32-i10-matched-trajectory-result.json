@@ -1,0 +1,280 @@
+{
+  "status": "ACTUAL_I10_MATCHED_TRAIN_TRAJECTORY_NOT_QUALITY",
+  "source_job": "job_01M93EJJ9P00P2DKNBQZR67J1W",
+  "receipt_sha256": {
+    "ce": "db0e784d35e228b4848c307a7d94174ff1e8b10c86daa5775af456d5e2f4615a",
+    "retain": "a4ba9b48708da11884c1c4c259c55b9ee624ace526b31732a820e0c2af7923e9"
+  },
+  "first_step_identical": true,
+  "directions": {
+    "zh-my": {
+      "visit_mean_ce": 0.0005259946512524039,
+      "visit_mean_retain": 0.0004545156582025811,
+      "visit_relative_change": -0.1358930036258541,
+      "source_mean_ce": 0.0005469269340715577,
+      "source_mean_retain": 0.0004602381563422063,
+      "source_relative_change": -0.1585015700068072,
+      "source_improved": 1,
+      "mean_recovery_nll_delta": -0.0015614472329616546,
+      "source_rows": [
+        {
+          "id": "gemini-scale01-zh-my-000428",
+          "visits": 4,
+          "ce": 0.0003376041058800183,
+          "retain": 0.00040301317494595423
+        },
+        {
+          "id": "gemini-scale01-zh-my-000557",
+          "visits": 3,
+          "ce": 0.000348783554121231,
+          "retain": 0.00036062727061410743
+        },
+        {
+          "id": "gemini-scale01-zh-my-000335",
+          "visits": 3,
+          "ce": 0.0009543931422134241,
+          "retain": 0.0006170740234665573
+        }
+      ],
+      "leave_one_out": [
+        {
+          "omitted": "gemini-scale01-zh-my-000428",
+          "delta": -0.0001627377011269952
+        },
+        {
+          "omitted": "gemini-scale01-zh-my-000557",
+          "delta": -0.00013595502484046545
+        },
+        {
+          "omitted": "gemini-scale01-zh-my-000335",
+          "delta": 0.00003862639277940616
+        }
+      ],
+      "paired_steps": [
+        {
+          "step": 2,
+          "id": "gemini-scale01-zh-my-000428",
+          "ce": 0.00018054532120004296,
+          "retain": 0.00018054532120004296,
+          "nll_ce": 0.27464985847473145,
+          "nll_retain": 0.27464985847473145
+        },
+        {
+          "step": 3,
+          "id": "gemini-scale01-zh-my-000557",
+          "ce": 0.0001940248184837401,
+          "retain": 0.00031364199821837246,
+          "nll_ce": 0.3023790419101715,
+          "nll_retain": 0.3016630709171295
+        },
+        {
+          "step": 4,
+          "id": "gemini-scale01-zh-my-000335",
+          "ce": 0.0010272350627928972,
+          "retain": 0.0007251989445649087,
+          "nll_ce": 0.3322373926639557,
+          "nll_retain": 0.32850077748298645
+        },
+        {
+          "step": 5,
+          "id": "gemini-scale01-zh-my-000428",
+          "ce": 0.00035038188798353076,
+          "retain": 0.00047983022523112595,
+          "nll_ce": 0.14222311973571777,
+          "nll_retain": 0.14187398552894592
+        },
+        {
+          "step": 6,
+          "id": "gemini-scale01-zh-my-000557",
+          "ce": 0.0004419577307999134,
+          "retain": 0.000353201205143705,
+          "nll_ce": 0.12454923987388611,
+          "nll_retain": 0.1227525845170021
+        },
+        {
+          "step": 7,
+          "id": "gemini-scale01-zh-my-000335",
+          "ce": 0.001158533152192831,
+          "retain": 0.0007232401985675097,
+          "nll_ce": 0.1805763840675354,
+          "nll_retain": 0.17999571561813354
+        },
+        {
+          "step": 8,
+          "id": "gemini-scale01-zh-my-000428",
+          "ce": 0.00037058451562188566,
+          "retain": 0.00039330520667135715,
+          "nll_ce": 0.40085268020629883,
+          "nll_retain": 0.39285731315612793
+        },
+        {
+          "step": 9,
+          "id": "gemini-scale01-zh-my-000557",
+          "ce": 0.0004103681130800396,
+          "retain": 0.0004150386084802449,
+          "nll_ce": 0.4369308054447174,
+          "nll_retain": 0.43775373697280884
+        },
+        {
+          "step": 10,
+          "id": "gemini-scale01-zh-my-000335",
+          "ce": 0.0006774112116545439,
+          "retain": 0.0004027829272672534,
+          "nll_ce": 0.1426289975643158,
+          "nll_retain": 0.14340195059776306
+        },
+        {
+          "step": 11,
+          "id": "gemini-scale01-zh-my-000428",
+          "ce": 0.0004489046987146139,
+          "retain": 0.0005583719466812909,
+          "nll_ce": 0.2550487816333771,
+          "nll_retain": 0.25301283597946167
+        }
+      ]
+    },
+    "my-zh": {
+      "visit_mean_ce": 0.0027850996237248184,
+      "visit_mean_retain": 0.0024546711822040377,
+      "visit_relative_change": -0.11864151598242023,
+      "source_mean_ce": 0.0027800906633880613,
+      "source_mean_retain": 0.0023705203251059475,
+      "source_relative_change": -0.14732265521980337,
+      "source_improved": 3,
+      "mean_recovery_nll_delta": 0.004471912980079651,
+      "source_rows": [
+        {
+          "id": "gemini-scale01-my-zh-000403",
+          "visits": 3,
+          "ce": 0.0010196741592759888,
+          "retain": 0.0016864017428209384
+        },
+        {
+          "id": "gemini-scale01-my-zh-001121",
+          "visits": 3,
+          "ce": 0.004590596770867705,
+          "retain": 0.0038961474783718586
+        },
+        {
+          "id": "gemini-scale01-my-zh-001132",
+          "visits": 2,
+          "ce": 0.0018514679395593703,
+          "retain": 0.0011441755923442543
+        },
+        {
+          "id": "gemini-scale01-my-zh-000171",
+          "visits": 2,
+          "ce": 0.0036586237838491797,
+          "retain": 0.0027553564868867397
+        }
+      ],
+      "leave_one_out": [
+        {
+          "omitted": "gemini-scale01-my-zh-000403",
+          "delta": -0.0007683363122244676
+        },
+        {
+          "omitted": "gemini-scale01-my-zh-001121",
+          "delta": -0.0003146106868775355
+        },
+        {
+          "omitted": "gemini-scale01-my-zh-001132",
+          "delta": -0.00031032966863777907
+        },
+        {
+          "omitted": "gemini-scale01-my-zh-000171",
+          "delta": -0.00024500468538867106
+        }
+      ],
+      "paired_steps": [
+        {
+          "step": 2,
+          "id": "gemini-scale01-my-zh-000403",
+          "ce": 0.0012638606131076813,
+          "retain": 0.0012638606131076813,
+          "nll_ce": 0.6859501600265503,
+          "nll_retain": 0.6859501600265503
+        },
+        {
+          "step": 3,
+          "id": "gemini-scale01-my-zh-001121",
+          "ce": 0.0035340923350304365,
+          "retain": 0.0034165848046541214,
+          "nll_ce": 0.4596737027168274,
+          "nll_retain": 0.445436954498291
+        },
+        {
+          "step": 4,
+          "id": "gemini-scale01-my-zh-001132",
+          "ce": 0.0020118614193052053,
+          "retain": 0.0007868338143453002,
+          "nll_ce": 0.6435790657997131,
+          "nll_retain": 0.6528229713439941
+        },
+        {
+          "step": 5,
+          "id": "gemini-scale01-my-zh-000171",
+          "ce": 0.0033671048004180193,
+          "retain": 0.002383758779615164,
+          "nll_ce": 1.895751714706421,
+          "nll_retain": 1.9112075567245483
+        },
+        {
+          "step": 6,
+          "id": "gemini-scale01-my-zh-000403",
+          "ce": 0.0006210292922332883,
+          "retain": 0.002589212264865637,
+          "nll_ce": 0.32117316126823425,
+          "nll_retain": 0.3377375900745392
+        },
+        {
+          "step": 7,
+          "id": "gemini-scale01-my-zh-001121",
+          "ce": 0.00479842396453023,
+          "retain": 0.004284048452973366,
+          "nll_ce": 1.37942636013031,
+          "nll_retain": 1.3761950731277466
+        },
+        {
+          "step": 8,
+          "id": "gemini-scale01-my-zh-001132",
+          "ce": 0.0016910744598135352,
+          "retain": 0.0015015173703432083,
+          "nll_ce": 1.6299171447753906,
+          "nll_retain": 1.635906457901001
+        },
+        {
+          "step": 9,
+          "id": "gemini-scale01-my-zh-000171",
+          "ce": 0.00395014276728034,
+          "retain": 0.0031269541941583157,
+          "nll_ce": 0.3160324692726135,
+          "nll_retain": 0.3146122992038727
+        },
+        {
+          "step": 10,
+          "id": "gemini-scale01-my-zh-000403",
+          "ce": 0.0011741325724869967,
+          "retain": 0.0012061323504894972,
+          "nll_ce": 1.0311068296432495,
+          "nll_retain": 1.0482783317565918
+        },
+        {
+          "step": 11,
+          "id": "gemini-scale01-my-zh-001121",
+          "ce": 0.00543927401304245,
+          "retain": 0.003987809177488089,
+          "nll_ce": 0.9400428533554077,
+          "nll_retain": 0.9392251968383789
+        }
+      ]
+    }
+  },
+  "limits": "Step 2–11 pre-update KL, only 7 retained training sources, correlated repeated visits; not endpoint KL, inference quality, or significance. Leave-one-source-out is sensitivity only. No new GPU work.",
+  "export_identity": {
+    "ce_output_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
+    "historical_i05_ce_output_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
+    "retain_output_sha256": "fb08bed0c1512eb9b22d9f433e090093359cacd6f58bfa5c93a62fa23ccf5c66",
+    "decision": "CE deployment is byte-identical to I05. Already-running frozen evaluation left intact; future plans deduplicate exact model+panel+runtime+request fingerprints before dispatch."
+  }
+}
