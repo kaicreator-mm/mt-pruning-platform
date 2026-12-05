@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "project": "mt-pruning-platform",
+  "scope": "R32 implementation successor",
+  "issue": 30,
+  "date": "2026-12-05",
+  "status": "ACTIVE_IMPLEMENTATION_PLAN_NOT_EXECUTION",
+  "incumbent": {
+    "name": "K64 Fusion",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "native200": {
+      "zh_my": 37.110449,
+      "my_zh": 19.432519
+    }
+  },
+  "existing_development_gates": {
+    "zh_my": 39.069,
+    "my_zh": 21.135,
+    "formal_independent_issue": 13
+  },
+  "inherit": [
+    "EXP-001–091",
+    "R32 original T01–T08 research DAG",
+    "P0 actual native and train source diagnostics"
+  ],
+  "execution": {
+    "gpu": "shared V100 existing #27 lease; single bounded GPU wave; CPU analysis parallel",
+    "priority": "P0 before P1; suggested 70/30 effort not hard quota; P2 paused",
+    "conditional_dependencies": "A dependency must have a valid deliverable; conditions must be explicitly evidenced. HOLD/negative terminals do not silently satisfy positive gates. P1 tasks not hard prerequisites for I07.",
+    "experience": "Every terminal, negative result and decision updates common JSONL on both branches, handbook when transferable; not a separate blocking node.",
+    "iteration": "DAG stays acyclic. If an arm fails, retain incumbent and append a distinct bounded successor wave only for new falsifiable evidence; no blind loops."
+  },
+  "tasks": [
+    {
+      "id": "I00",
+      "priority": "P0",
+      "state": "COMPLETE_INHERITED",
+      "depends_on": [],
+      "resource": "CPU_REUSE",
+      "title": "已有研究证据与实际能力缺口",
+      "deliverable": "EXP-089/091原始配对结果、错误类别、历史负结果与冻结基线引用",
+      "accept": "继承400 native输出/1200 raw SHA、24训练源+2见证实际终态；无需重复",
+      "stop": "只补确实缺失或不兼容证据"
+    },
+    {
+      "id": "I01",
+      "priority": "P0",
+      "state": "READY",
+      "depends_on": [
+        "I00"
+      ],
+      "resource": "CPU",
+      "title": "源文核定、教师目标与训练数据",
+      "deliverable": "源级教师/学生/筛选目标裁决，冻结train/calibration/dev manifest及风险分层",
+      "accept": "词义/术语、数量关系、时序/主体/否定等常见错误有源文支持；区分恢复原教师与纠正原教师；源组/近重复隔离，明确方向Token及目标分母；保护集/native200不得作标签",
+      "stop": "只核定足够支持一个新假设的样本；不确定目标HOLD，不重生成全部4000教师输出"
+    },
+    {
+      "id": "I02",
+      "priority": "P0",
+      "state": "READY",
+      "depends_on": [
+        "I00"
+      ],
+      "resource": "CPU_THEN_GPU_MINIMAL",
+      "title": "Fusion训练初始化与量化桥",
+      "deliverable": "可重建训练起点、权重/adapter/量化清单、真实forward/backward及导出对照收据",
+      "accept": "复用s214/s250/base的真实ΔW合成，明确训练表示与部署F16修改张量/MP专家差异；检查受影响权重、干净optimizer、每步zero_grad、方向loss实际分母、V100显存、重新导出后与对应部署anchor的小真实等价/差异",
+      "stop": "不可把GGUF当optimizer checkpoint；不能复现Fusion时不得假称等价，先评估明确的替代训练anchor及真实对照；影响交付则保留Fusion并暂停训练"
+    },
+    {
+      "id": "I03",
+      "priority": "P0",
+      "state": "READY",
+      "depends_on": [
+        "I00"
+      ],
+      "resource": "CPU_THEN_GPU_MINIMAL",
+      "title": "全模型功能与微调机制的任务驱动定位",
+      "deliverable": "源文错误→首个语义分歧→logit/隐藏/route→组件与ΔW因果候选表，最多1–2个可证伪恢复假设",
+      "accept": "优先复用五模型轨迹、实际Attention/FFN消融和学生自生成证据；区分词法/分词、上下文Attention/KV、norm/residual、shared/routed FFN/router、head及传播误差；同prefix或同hidden反事实，必要时最小补采",
+      "stop": "首批只分析高价值常见机制；不要求全48层/全部专家逐一归因；其他全模型研究持续但不阻塞I04"
+    },
+    {
+      "id": "I04",
+      "priority": "P0",
+      "state": "WAIT_DEPS",
+      "depends_on": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "resource": "CPU",
+      "title": "单一新恢复假设及matched训练实现",
+      "deliverable": "冻结方案、训练代码、loss/梯度测试、配对训练计划、资源上限和可证伪停止条件",
+      "accept": "选择一个有源证据的新变量；例如正确/错误语义路径对比（若证据支持），不重复旧KD或边界加权CE；同训练anchor、数据/目标、batch/顺序、预算、方向权重、优化器、导出和评估，仅研究变量不同；训练目标/局部指标与自由生成分别评价",
+      "stop": "无新假设或无可靠训练起点/目标则HOLD；不做盲目LR/rank/层数扫参"
+    },
+    {
+      "id": "I05",
+      "priority": "P0",
+      "state": "WAIT_DEPS",
+      "depends_on": [
+        "I04"
+      ],
+      "resource": "V100_SERIAL",
+      "title": "实际微调、导出与匹配对照",
+      "deliverable": "两臂实际checkpoint、日志、梯度及参数更新、可重载部署GGUF、终态及manifest",
+      "accept": "先实测forward/backward、有效loss与梯度、实际显存、checkpoint reload和export；固定小预算匹配CE/control及新机制；同mask/tokenizer/运行协议，记录FP/NF4/MP差异；复用有效旧基线但不冒充matched对照",
+      "stop": "非有限/内存超限/梯度异常/导出不可核对立即停止；不以无效训练强行占GPU"
+    },
+    {
+      "id": "I06",
+      "priority": "P0",
+      "state": "WAIT_DEPS",
+      "depends_on": [
+        "I05"
+      ],
+      "resource": "V100_SERIAL_THEN_CPU",
+      "title": "双向真实任务质量与资源评价",
+      "deliverable": "两臂及Fusion原始实际输出、固定开发评测/新源诊断、逐句/语义/资源报告及候选选择",
+      "accept": "native200同协议双向分别报告、源文严重错误/完整性及新源对照；实测体积/PP/TG/RAM/VRAM；保持Fusion强基线；研究门槛39.069/21.135及#30原语义约束不降低",
+      "stop": "无真实任务收益则停该训练配置并记录机制认识；可证伪新假设另建有界迭代而非回边；不将开发集当独立资格"
+    },
+    {
+      "id": "I07",
+      "priority": "P0",
+      "state": "CONDITIONAL",
+      "depends_on": [
+        "I06"
+      ],
+      "condition": "I06 candidate meets both existing development thresholds and semantic/resource conditions",
+      "resource": "EXISTING_INDEPENDENT_ACCEPTANCE",
+      "title": "K64晋级与独立正式验收",
+      "deliverable": "精确候选指纹、原#13保护集/正式双向资格及部署收据",
+      "accept": "仅在双向研究门槛及原有严重语义/资源约束满足后进入既定独立正式资格；使用原合同，不另增审核层",
+      "stop": "未满足门槛或独立资格不通过保持Fusion，不晋级/不启动K48"
+    },
+    {
+      "id": "R01",
+      "priority": "P1",
+      "state": "CONDITIONAL",
+      "depends_on": [
+        "I03"
+      ],
+      "condition": "I03 identifies a different concrete expert-function loss mechanism",
+      "resource": "CPU_THEN_GPU_MINIMAL",
+      "title": "专家组合及功能替代",
+      "deliverable": "单个可证伪专家贡献/组合或功能替代候选及实测边界",
+      "accept": "同hidden与真实学生状态，受控有限干预，新源确认；记录保留/删除专家与跨层互补证据",
+      "stop": "M-only负复现已终止当前配置，不继续旧gate/rank/D扩大；无具体新机制不启动"
+    },
+    {
+      "id": "R02",
+      "priority": "P1",
+      "state": "READY_BOUNDED",
+      "depends_on": [
+        "I00"
+      ],
+      "resource": "CPU_THEN_GPU_MINIMAL",
+      "title": "Loop-0数值正确性与固定循环可行性",
+      "deliverable": "具体专家槽位/激活/量化或图复用定位、一次有依据修复的off/scale/loop实际结果，或停止收据",
+      "accept": "复用隔离Unity库、off等价和首次非有限追踪；先最小32token槽位定位，修复须有明确机制；off等价且loop无非有限后才运行已冻结16源双向三臂，比较质量/成本",
+      "stop": "只允许有界定位及一次有依据修复；无新证据或失败则暂停；不扫gamma/层/次数，不自动完整block/动态loop/层裁剪"
+    },
+    {
+      "id": "R03",
+      "priority": "P1",
+      "state": "CONDITIONAL",
+      "depends_on": [
+        "I01"
+      ],
+      "condition": "common source-grounded external facts have sufficient new-source support",
+      "resource": "CPU_REPLAY_FIRST",
+      "title": "外部条件记忆及确定性事实知识",
+      "deliverable": "冻结规则/学习记忆的真实新源验证及独立外部消费结果",
+      "accept": "保留20冻结+3设计的已有正确事实和范围回退；仅按常用角色和新源覆盖决定扩展，源绑定、错源/非介入对照、语义和开销；不混淆神经恢复",
+      "stop": "低覆盖19/2400的新增角色不扩建；无新源支持不启动，不覆盖原输出或提前发布"
+    },
+    {
+      "id": "R04",
+      "priority": "P2",
+      "state": "DEFERRED",
+      "depends_on": [
+        "I07"
+      ],
+      "condition": "K64 independent qualification passed; each submechanism has its own evidence and admission",
+      "resource": "NO_NEW_GPU_UNTIL_CONDITION",
+      "title": "后续压缩和效率优化",
+      "deliverable": "独立后继任务设计：K48/K32、动态专家/循环、推测解码或物理层替换",
+      "accept": "仅按各自质量/资源及机制前提另行准入；完整block recurrence还需KV/RoPE，动态循环需固定循环收益",
+      "stop": "当前不实施；不将不同优化强绑定或假设添加循环即节省参数"
+    }
+  ]
+}
