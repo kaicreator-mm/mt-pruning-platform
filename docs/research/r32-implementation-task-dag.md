@@ -134,3 +134,11 @@ I03 的首批可证伪恢复假设是 I04 的输入，不是整个模型知识�
 5. P1：只有新具体证据或剩余有界Loop验证才投入；不延伸低覆盖外部规则或已负复现的M-only配置。P2当前暂停。
 
 本DAG由执行者根据用户要求和最新证据拆分。节点数量、单个新机制对照及建议资源比例是实施取舍，不改变用户既有研究和交付目标。
+
+## 5. 实施波次一实际进展（EXP-093–096）
+
+I01首批scoped交付：24已取得真实训练源核定，20入选（8 K128实际/12筛选目标）、4 HOLD，9/11双向行及1405/218目标Token；冻结8校准/16开发，44源组互斥，有限近重复guard。result c3faa4110c19885f2151e802ef023cb48254c7e3a624794b3e66583c209eb363。非独立人工gold，仅供有界pilot。
+
+I02实际V100训练桥job_01M932DYYN00V7T9BVQ64HMEND exit0，336真实Fusion F16目标字节核对、9024 routed NF4、10076160 trainable，fresh LoRA/optimizer实际一步更新及checkpoint reload，672更新adapter，peak allocated10568.375MiB。result1ef4de312e9ee898b0d3282d386f1ca334a91415b4a3820d36fca9f9c4d76153。CPU增量导出exit0，336更新430不变，11294002976B，SHA95a75ce724656d7bf013d3bbd7a995743d15f8ba35d19e367fb2b3afb80ff72c，export result19598bbe0d35fff6f7e804768b1bcc63987c77dff4f88ca127b57a4ee94d2ab2。zero arithmetic336数值等价、203 byte equal，no-op须复制原bytes。训练NF4/HF与部署MP仍不同。校准8源20请求已提交job_01M932XPES00SK2CKCDVJ4KD75，plan745cc00108724ddd25035106fff56559b6164fb97aab48a21185575c76e8bd6f，等待I03 GPU释放，未终态。
+
+I03冻结四语义对照（时间、分数、动作、数量角色），5模型40 canonical路径，区分首分歧、suffix/EOS，plan ef9f6fdcb0a70f179aedf094fb857d7c5ba42c56f661de026143280a3b5961ff，controller job_01M932TZHH00K3NQ0X6P3CTXTJ，12:34:15Z实测38/40路径文件，未终态。非因果全图/非独立质量。I04仍WAIT_DEPS；R02不抢占当前P0 GPU；Fusion incumbent/K48 pause不变。经验114条，两分支JSONL blob8d76dfb889193105857bd341377065f142d097c7。
