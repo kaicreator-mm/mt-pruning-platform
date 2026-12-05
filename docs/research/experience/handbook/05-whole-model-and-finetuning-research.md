@@ -423,3 +423,23 @@ job_01M92WK0ZF00NQFTHNH7A9YJ1M exit0，36/36 raw SHA、4/4历史见证逐token�
 ## 55. M-only连接恢复与真实Loop源生成（EXP-081）
 
 首次M-only job_01M92XXMG600NX7WYRYTYG6V4Z exit255 SSH banner timeout；只读job_01M92Y38ES00MAT9EZZH1Y1MPM确认runner/plan不存在、unit inactive、GPU0 MiB后重提job_01M92Y3YT80032CK62V66B1GJS，实际plan及6/36 raw已生成，尚无终态。Loop独立源码生成job_01M92Y4Q7V00S20XADA3SAGNNR exit0，generator784c4b16f59a6573d5214dce1e7b7612a815aa96419a20f9efa6673b705c767c，source7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2，generated25ed6690418383f7e8b052ab27ee9075f6dab6cedaf52b1a3b789802a1576109。Python语法及真实源生成通过；C++ syntax尝试因compile_commands无独立hy-v3.cpp条目在编译前退出，未执行编译器。后续隔离实际目标构建，不改active runtime；不将生成当编译、推理或质量证据。
+
+## 56. M-only固定新源负终态（EXP-082）
+
+job_01M92Y3YT80032CK62V66B1GJS exit0（9m54.483s），36/36 raw SHA、4/4 token见证exact，result7ef647bf255db7ca3f81483575aa28368c7bea7d8cab457fb6b5e742fc14a0e5。16新native zh-my，observe/M-only chrF++39.800745/39.499591，paired mean-.366858 CI[-.852643,-.018072]；6 token改变，5句级下降、1微增，无length/route miss。M-only后验优势未复现，停止扩大当前配置/门控搜索。联合候选历史正证据仍保留但未晋级；当前二进制仍加载完整sidecar。非独立总体质量。
+
+## 57. 实际隔离Unity构建（EXP-083）
+
+真实CMake UNITY_BUILD ON、hy-v3.cpp位于unity_4_cxx.cxx（16模型），unity SHA f66de020ce74b174d47efd210faf55c3d347faa038d642c56e4447b9640fff0d。脚本ca4c3ed6c10177c2ebf78f0e9b2fe4b7b6b2a69f，job_01M92YPBV1006WGCT68NHV1KC5 exit0，CPUQuota100%/Nice10，5.153s。仅复制unity替换HyV3 include、实际flags重新编译该object，并用ninja -t commands只读链接清单重链独立lib。44原对象及4后端库SHA不变、原lib8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110不变。隔离lib6dfc190b266499c8c52528a472a2eb11b1b2e2503236b9b6409aa7e9bceda6bd，object b0a82516317962f10813a8821bae5460d6e7984dab1356d65a30b8dbee735886，result c391b0c4d3b6eb36216e204e44afe6bbaf78d147b1d13cf927f85a065ff91c0b。构建终态非数值或质量资格；原运行时未改。
+
+## 58. 外部数量/合同角色覆盖与范围回退（EXP-084）
+
+审计job_01M92YX2SE00KBREF9AEPKV976 exit0，result254ab3d219a7375252fa2639b46ddd964351228c9bd5673527b84fb073c4f8ce。2400冻结配对train2000/dev400明确唯一角色分别12（3/9）及7（3/4），合计19/.79%；配对target0修改，新规范化dev源候选仅1条。不是独立gold或准确率。旧规则100至200吨错误截为200，缅语120到200错误截为120。v2 f624ae49d29f0c3b1269a89a5b533ee16fde9d33，job_01M92Z2DYW004FXAFFCS8Y72SK exit0，10机制fixtures及272已暴露输出回放，result0d572ea13d2e36e3e6691651903626e05bc2688c7bef93a05e7fff36ae0e5345，保留三处既有正确编辑，numeric15 my-zh30.947505→31.766867，其他0新编辑。源/目标任一显式数值范围时数量回退，合同独立；整句保守可能过拒绝日期/编号连字符，接受覆盖代价。不合入冻结consumer；23不同事实观察（20冻结+3新设计）未增加，低支持不扩大。
+
+## 59. Loop-0真实见证与非有限终态（EXP-085）
+
+实际driver c63fbbfa778fd9bc71338ed4a1bd4429373cff93，binary4a614c429dd597083690bbc64a68409ed721b13a43fe552aae068adeba0b26f8，dladdr检查真实加载lib，no-hook原greedy、24 GPU layers、ctx2048、batch32、F16 KV、MTP/cache off，每步KV及全logits finite检查。固定计划20875e121bec003ec67885b58fcf7d9ac040dd75e14d8113a9efdfd25a35a266，16新dev源排除237原组，2历史witness优先。controller job_01M92Z0YR80064HG44XP3N8MP3 exit1（49.377s），原库off和isolated off均2/2逐token一致，scale完成2/2，loop首源nonfinite logits、0完整loop输出，panel未启动。witness result fea1cb89eb358f4800de9596624b3835e72a07f82bf896b0b96390d14bd9a960，loop log3dd51b2420737bcfe94d273058b392752e2fdd4cf8c64b003158963da3666718。graph nodes3334→3377，CUDA0 compute buffer82.50→174.75MiB（非总显存）；两off采样peak5863MiB。关闭路径等价不代表开启有效，停止panel、不调gamma掩盖数值问题，原库不改。
+
+## 60. 有界首非有限值诊断（EXP-086）
+
+同首历史见证，off GPU/loop GPU/loop CPU三臂，仅prefill及最多4生成token，沿L18 ffn_inp/norm/router/topk/weights/down/MoE/shared/FFN/residual与全部l_out记录nonfinite/RMS/maxabs，重复name按序号区分。首编译因n_seq_id字段笔误失败，修正44ed3137d81efdcb45819cc0f03ef26ecef70ea3后实际编译exit0，binary640e7bd9e2519ffe85bdfc4750fd0086cb32039ce35f337625f2b78adff9fc8c。runner5c79d82a117c7999edc577b6d97c01a2b97763e9，controller job_01M92ZAP1R00XQSG4QYYVZK3BX active，尚无终态。observer可能改变scheduler，必须保留no-hook失败，不能将hook正常当修复。单源backend差异用于定位非根因或质量证明。
