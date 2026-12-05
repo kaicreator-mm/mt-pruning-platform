@@ -231,3 +231,26 @@ M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499；M1 
 SSH恢复后，实际提交相关示例和不相关示例各19次请求（17唯一+2重复），历史无示例Fusion复用，原始source/reference保持不变，request/response/server log SHA校验、重复token一致。controller job_01M92K34S8001HCX1WD7WQA9GJ exit0 (1m28.587s)，result SHA c53acd5cb2f1d692dc69e13077c99d30507b9f4474ec7de81c25bed675853464。original/retrieved/control句均chrF++ zh-my33.882800/31.272972/31.018702；my-zh25.718485/19.585372/19.632464。retrieved-original paired mean -2.609828/-6.133113，CI95[-6.840150,1.551525]/[-10.452903,-1.891233]；retrieved-control +.254270/-.047092，CI95[-1.908104,2.546421]/[-5.900488,6.708537]。此选样17条的上下文注入未获益，相关示例未显著优于无关示例。保留不相关上下文对照；不要将额外提示词或token的作用误归因于检索知识。外部后续优先源文对齐词组、局部候选概率补偿，保持原提示结构，不扩简单示例拼接。非独立质量验收，近长度控制并非完全等长，不否定所有外部记忆。
 
 并行内部M2b实际运行：代码 a4eb4b2473e6cb5a478742f86a7dc813182d84c4，SHA3688f75e62a3465e4f0da19d8339587c23fd8181d0bede49336580f0d7b7914e；CPU job_01M92K5CQY001S1HYJ0SVH2TM5 exit0(6.400s)，result SHA65704e6332294057bf416f49246041c5c76adffe2746535cb047cbba63e46873。固定同一原HF FP32局部残差/teacher h/分组，retained route、hidden、joint、conditional history核对照，固定rank8、ridge，组外fit四折标定每方向[0,1]缩放门控；以保留MoE输出范数作预测尺度。另有仅用于表示上限的holdout目标投影oracle。详细指标读取job_01M92K71CZ007X6DWEWZV1R8NV exit255 SSH banner timeout，journal读取job_01M92K84Q300E8Z0CFJ7HMST3Z timed_out，尚无M2b分项判断。无需重跑已经完成的M2b，恢复连接后读回实际result并同步。最近成功观测07:55:06Z GPU0%0MiB，两路线均终态。K64 incumbent不变，K48暂停。
+
+## 18. 条件记忆门控终态与表示上限（EXP-039）
+
+M2b结果读回SHA65704e6332294057bf416f49246041c5c76adffe2746535cb047cbba63e46873，job_01M92KHTCD0048CGDKADDHEN7G exit0；不重复计算。L18中→缅/缅→中zero .247637/.319272，conditional .270629/.342701，gated .249384/.327058，rank8 oracle .245100/.315072；L22 zero .305179/.301665，conditional .322132/.314649，gated .305326/.301945，oracle .302665/.300479。全部简单条件预测和gate组均值未优于zero。gate降低损害，不等于恢复能力；训练rank8能量 .280814/.452871，holdout目标知情投影改善小。必须区分表示上限和可预测性。
+
+## 19. 学生侧同h残差结构（EXP-040）
+
+复用46实际base K64 trace，414位置/层，原22 fit/22 holdout组，原HF FP32同学生h重算。将R=MoE128(h)-MoE64(h)精确分解为遗漏专家加权输出D与保留专家混合变化M。比较fit rank64、gate和目标知情oracle：
+
+| 层/方向 | zero | rank64 gated | rank64 oracle | deleted-only oracle | reroute-only oracle |
+|---|---:|---:|---:|---:|---:|
+| 18/zh-my | .209584 | .212206 | .201252 | .123042 | .168456 |
+| 18/my-zh | .329774 | .335309 | .317290 | .186845 | .272957 |
+| 22/zh-my | .286276 | .285070 | .268004 | .174742 | .230943 |
+| 22/my-zh | .301964 | .305156 | .291917 | .184332 | .241037 |
+
+fit rank64能量.868878/.867188，但holdout oracle空间仍小，只有22/zh-my门控微改善，不支持普遍恢复。精确D oracle空间明显，D/M近正交（平均cos-.008至-.027），不是可部署预测。HF retained vs GGUF差.104–.107。代码5d00c162bb435178e56820efa48daaf455ea7d2e SHA110a34b10bf136a8ec009dc783d1f02bcacf295f4fc11e47447d0d65e957cbee，job_01M92KN2E400FC9P22NGJ9SMGA exit0，result da4969d8065171c259b1b857748b4d219b49e753f19fe8a2b7a3e8ee8ad2f53d。非Fusion状态、非实际翻译。
+
+后继扩大源文多样性而非盲目扩大rank：实际Fusion on-hook capture 128冻结train源、32隔离dev源，前至多8 reference tokens，1439位置，原K64/128 HF局部结构对照，固定rank64及fit-only gate。prepare fea273ed9fdfa41d0c292c611b9926dd85437438 SHA f054959106cdb45910c7c641fcb19a37f82f0a79162bed0b1b1433a58fee2091，job_01M92KVNDD00ZPRTSZGW77XCXD exit0，plan f6e71f9a6a82244389dae870df279f4b3e22b011f4b150bceaf40a018b6bcf87，input6a537e64db5afe42cf183199118e37c27814c680567e89bfbfd9ea21d0f4a8ad。analyzer0ad1456c1125dda6c32b08051cc78bd9136eb50c SHA3bb84cfc4aadddc761391976936f34559231c6611296cfd9663a97e160d21884，py_compile exit0。runner77d4c9ccfe0643e00132c542ead7fe23a93fb479；job_01M92KZ4BC0089MC6ZDAPDC18E submitted，未获得终态。没有更新Fusion权重。
+
+## 20. 外部完整Unicode词组局部补偿（EXP-041）
+
+冻结train2000建立source Unicode gram与完整Unicode目标历史的句级关联，support>=3、P>=.75、lift>=2，固定top8候选且p>=.01、模型top1<=.65且候选不同，boost ln1.5；复用64真实logit traces SHA，804位置，原提示不变。matched association zh-my17/512、my-zh7/292；gate0/1；unrelated association13/2、gate0/0。两方向argmax均未变化。zh-my NLL/KL不变，my-zh NLL1.574883→1.573933、KL .686537→.685587。单个门控不能支持实际质量。句级共现非真正词对齐，不扩大阈值或无约束表，下一步优先双语对齐的词/短语级记忆。代码bca42cdfa772583e7445f5e17489cd34416dff7f SHA11375ab5026ab4927da7f9ed9aed7f7049a32d4d526de0c00706afb0cd7c0f9b，job_01M92KQY3100FZH9BXV788JYAR exit0(14.365s)，result d41219c747fbcc1289ebf56616eba8de75c849017b86bd53cc47f970c3eb9331。固定前缀，不宣称真实翻译提升、专家转换或正式资格。
