@@ -99,7 +99,7 @@
     {
       "id": "I05",
       "priority": "P0",
-      "state": "RUNNING_MATCHED_PILOT",
+      "state": "RUNNING_GRADIENT_COMPOSE_SUCCESSOR",
       "depends_on": [
         "I04"
       ],
@@ -193,7 +193,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-097–100",
+    "experience": "EXP-097–101",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -216,14 +216,18 @@
       "auxiliary_weight": [
         0,
         0.25
-      ]
+      ],
+      "gradient_compose_commit": "1d70e6582ab6b67f9be62e97b07287e60f2e46e2",
+      "synthetic_gradient_error": 1.4901161193847656e-8
     },
     "I05": {
-      "status": "RUNNING_MATCHED_PILOT",
+      "status": "RUNNING_GRADIENT_COMPOSE_SUCCESSOR",
       "failed_start": "job_01M933YK8A005A6MJ2JBEAT1N6",
-      "corrected_controller": "job_01M9340NDW00KYJB8PH2607PF1",
+      "failed_guard": "job_01M9340NDW00KYJB8PH2607PF1",
+      "failure": "non-deterministic repeated path; before first optimizer step, no checkpoint",
+      "successor": "job_01M9349JDT00Q8162MZM7EWEME",
       "terminal": false
     },
-    "notes": "Scoped pilot, no independent quality; corrected CE unit observed started, not confirmed optimizer step; I06 waits actual checkpoints/export; no K48 promotion."
+    "notes": "I02/I03 scoped terminal; I05 v1 failed real repeat-forward guard before update. V2 actual controller started; no confirmed training step or terminal. I06 waits both actual checkpoints/exports; no K48."
   }
 }
