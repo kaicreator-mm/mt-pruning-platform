@@ -319,10 +319,64 @@
       "deliverable": "L3/L43固定状态仿射上限、源组fit/holdout线性补偿及精确前缀重复/指标审计",
       "accept": "两层decision holdout平均剩余比例<=.85且每源<=1.05；真实路由及输出重建<=.15；不调整已冻结门槛",
       "stop": "负结果停止当前补偿，不导出权重或增加GPU评价；记录近零分母及共同prefix影响"
+    },
+    {
+      "id": "I17",
+      "priority": "P0",
+      "state": "COMPLETE_VARIABLE_PROXY_BELOW_GATE",
+      "depends_on": [
+        "I16"
+      ],
+      "condition": "Fixed total expert slots; compare uniform reranking and variable capacity on actual student states",
+      "resource": "CPU_ONLY",
+      "title": "固定总容量非均匀分配与均匀重选",
+      "deliverable": "47层128历史训练来源、96/32源隔离、前缀去重、路由覆盖代理",
+      "accept": "非均匀相对同排名均匀方案双向各>=.01且不低于incumbent；实际受限路由桥接",
+      "stop": "未达增量门槛停止非均匀架构；仅有独立功能证据才准入均匀候选"
+    },
+    {
+      "id": "I18",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_FUNCTIONAL_PASS",
+      "depends_on": [
+        "I17"
+      ],
+      "condition": "Uniform mask strong proxy; one fit-only top-gain layer per fixed depth band",
+      "resource": "CPU_ONLY",
+      "title": "三层均匀重选实际同状态功能验证",
+      "deliverable": "L11/32/41留出32源864状态实际GGUF输出",
+      "accept": "六层方向组合局部误差降低>=10%且>=12/16源改善；重建误差<=.15",
+      "stop": "仅准入固定三层，不整体替换1127槽位"
+    },
+    {
+      "id": "I19",
+      "priority": "P0",
+      "state": "COMPLETE_PHYSICAL_CANDIDATE",
+      "depends_on": [
+        "I18"
+      ],
+      "resource": "CPU_ONLY",
+      "title": "三层同容量物理K64候选",
+      "deliverable": "88槽位、15张量修改，751不变，等尺寸GGUF及原始ID mask",
+      "accept": "全文件与逐张量hash、形状类型偏移、未修改字节验证",
+      "stop": "不直接质量晋级"
+    },
+    {
+      "id": "I20",
+      "priority": "P0",
+      "state": "ACTUAL_EVALUATION_RUNNING",
+      "depends_on": [
+        "I19"
+      ],
+      "resource": "GPU_SHARED_LEASE",
+      "title": "三层物理候选真实翻译与配对评价",
+      "deliverable": "dev16/native200固定候选真实输出与历史精确Fusion配对、双向质量/语义/资源",
+      "accept": "native双方向原有I07门槛，严重语义退化检查；正式独立#13资格仍另行",
+      "stop": "先取得实际terminal与精确配对，不扫候选、不修改门槛、不晋级K48"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-134–135",
+    "experience": "EXP-136–138",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -369,7 +423,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I16 negative retained compensation screen; affine capacity limited at decision positions, fit improvement not replicated. Actual prefix overlap 4/21 per layer and near-zero denominator audit, absolute distinct-prefix L3 small gain/L43 worse. Future protocols dedup causal prefixes and report absolute output-normalized perturbation; no deployment. Fusion incumbent/I07 blocked/K48 paused. 135 ongoing+18 historical=153; common blob31cc2002ba1e9aa457a8da0bc7385365bf0d8889.",
+    "notes": "I17 nonuniform below gate; I18 three-layer uniform functional pass; I19 actual physical K64 verified; I20 fixed candidate evaluation running, no terminal quality yet. Fusion incumbent/I07 blocked/K48 paused. 138 ongoing+18 historical=156; common blob8ce0e046bf8942e0c37175ab6dfe7ba208e401d2.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -945,6 +999,68 @@
       "local_screen_pass": false,
       "new_gpu_inference": 0,
       "model_mutation": false,
+      "quality_gate_passed": false
+    },
+    "I17": {
+      "status": "COMPLETE_VARIABLE_PROXY_BELOW_GATE",
+      "cpu_job": "job_01M93MABH900EYW20MDZWVEE38",
+      "exit": 0,
+      "result_sha256": "67b9935e7b9e7db9f0aab59e4a9124b118cef4d70d3aa02351c29963dbfd75de",
+      "positions": 1151,
+      "fit_positions": 863,
+      "holdout_positions": 288,
+      "route_match": 54097,
+      "route_total": 54097,
+      "duplicates": 0,
+      "budget": 3008,
+      "holdout": {
+        "zh_my": [
+          0.7986528589216834,
+          0.9247591653114942,
+          0.9272839073193574
+        ],
+        "my_zh": [
+          0.7600323120660498,
+          0.9127525902511751,
+          0.9228703785678327
+        ]
+      },
+      "proxy_gate": false,
+      "uniform_changed_slots": 1127
+    },
+    "I18": {
+      "status": "COMPLETE_SCOPED_FUNCTIONAL_PASS",
+      "cpu_job": "job_01M93MEZ6V00YX9DF2ZBZY4GF5",
+      "exit": 0,
+      "result_sha256": "6be51907d92ee968879ee5b6c38bfaf46b0ebe531dc074b110e8adb56937780f",
+      "layers": [
+        11,
+        32,
+        41
+      ],
+      "states": 864,
+      "weight_hashes": 1599,
+      "reconstruction_max": 0.0238169928062763,
+      "functional_screen_pass": true
+    },
+    "I19": {
+      "status": "COMPLETE_PHYSICAL_CANDIDATE",
+      "cpu_job": "job_01M93MPCM600SZQ9R1ZQSPFEZ8",
+      "exit": 0,
+      "receipt_sha256": "3c6fd0473cb6f1e3c5105baf911a07dd36adc3a9d15fe8aa390d5c880f1e95ab",
+      "model_sha256": "45bebc988d1918a99aa78d8ae9b9be50b52411d48c942673d648717e7f1f685e",
+      "mask_sha256": "305df2a6793d9f2fa51069b468fb5de5d008cba358c5869c1cd18a375f146d87",
+      "bytes": 11294002976,
+      "changed_slots": 88,
+      "patched_tensors": 15,
+      "untouched_tensors": 751
+    },
+    "I20": {
+      "status": "ACTUAL_EVALUATION_RUNNING",
+      "job": "job_01M93MV1R700G22AZN58DW4EHG",
+      "unit": "mt-r32-i20-three-layer-eval-controller-v1",
+      "expected_requests": 220,
+      "terminal": false,
       "quality_gate_passed": false
     }
   }
