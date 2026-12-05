@@ -1,0 +1,100 @@
+{
+  "files": {
+    "ce/0.json": "eec3ece3d3693e1472cb275fa98a7999f848d22bdc05b814c6159bc36ef32253",
+    "ce/1.json": "0b3e7c05411e2fc20651eef96dfe3c2ff6a87089f509a1ac8cee2f166a7d8bda",
+    "ce/2.json": "be332f643aa910be147506e389508f1a76d42e8a57487fe2c0e11dc0d5340dcc",
+    "first/0.json": "24e509d89f75befb96b80220f39fdc82608ef8956a55988c144ed9fa5f64a2f0",
+    "first/1.json": "3df558f089ce849b5d6014653255ff7658b1071811860c9264566dfb55a764b1",
+    "first/2.json": "9cc4190e306c1a572f52a81c670817b0ffaf530d661e8d6247cb6504b9515384"
+  },
+  "limits": "New fresh context direct llama API, not identical to historical server slot/cache/sampler. Full offload and batch profile matched; no causal conclusion without exact witness. Native data diagnostic only.",
+  "plan_sha256": "4a7cd817470bc67267fa4ead47d1af264ef8a4e608b9f9eecbe93f995bd8fac2",
+  "rows": [
+    {
+      "arm": "ce",
+      "exact": true,
+      "expected_count": 305,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 68,
+      "history_tokens_cached": 372,
+      "id": "direct-dev:zh-my:298",
+      "matched": 305
+    },
+    {
+      "arm": "ce",
+      "exact": true,
+      "expected_count": 215,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 55,
+      "history_tokens_cached": 269,
+      "id": "direct-dev:zh-my:866",
+      "matched": 215
+    },
+    {
+      "arm": "ce",
+      "exact": true,
+      "expected_count": 33,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 296,
+      "history_tokens_cached": 328,
+      "id": "direct-dev:my-zh:703",
+      "matched": 33
+    },
+    {
+      "arm": "first",
+      "exact": true,
+      "expected_count": 640,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 68,
+      "history_tokens_cached": 707,
+      "id": "direct-dev:zh-my:298",
+      "matched": 640
+    },
+    {
+      "arm": "first",
+      "exact": true,
+      "expected_count": 640,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 55,
+      "history_tokens_cached": 694,
+      "id": "direct-dev:zh-my:866",
+      "matched": 640
+    },
+    {
+      "arm": "first",
+      "exact": true,
+      "expected_count": 32,
+      "first_mismatch": null,
+      "history_cache_prompt": false,
+      "history_prompt_n": 296,
+      "history_tokens_cached": 327,
+      "id": "direct-dev:my-zh:703",
+      "matched": 32
+    }
+  ],
+  "status": "I27_ACTUAL_INCREMENTAL_WITNESS",
+  "source_result_sha256": "4ba915b18e6367e7cf6c39b29ee9b24cfcf2892864bd614a6f60e44241162996",
+  "binary_sha256": "cd967ee22b549fa468c3a49187cc4b8575d57f0c9ac423ff3c4325a9487ffcf8",
+  "execution_job": "job_01M949841200V8CC1PG0XYAW5Q",
+  "readback_job": "job_01M949A12Z00G7VXKJFRZ6D3YC",
+  "matched_total": 1865,
+  "resource_after": {
+    "time": "2026-12-05T23:40:59Z",
+    "lease": null,
+    "locks_all_free": 1,
+    "locks": "FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock",
+    "gpu_used_mib": 0,
+    "gpu_util_pct": 0,
+    "gpu_compute_apps": 0,
+    "mt_active_units": "",
+    "mt_procs": 0,
+    "load1": 0.53,
+    "free_bytes": 125287022592
+  },
+  "decision": "Scoped six-path exact incremental witness. Relevant original paths reproducible; single-token intervention not yet executed. No claim of general numerical equivalence."
+}
