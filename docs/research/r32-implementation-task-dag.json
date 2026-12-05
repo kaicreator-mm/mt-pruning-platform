@@ -444,7 +444,7 @@
     {
       "id": "I26",
       "priority": "P0",
-      "state": "ACTUAL_HISTORICAL_REPLAY_COMPLETE_CONTEXT_CAPTURE_DISPATCHED",
+      "state": "ACTUAL_LOOP_CONTEXT_COMPLETE_BRANCH_COUNTERFACTUAL_DISPATCHED",
       "depends_on": [
         "I25",
         "I21"
@@ -1985,7 +1985,7 @@
       "incumbent": "Fusion"
     },
     "I26": {
-      "status": "ACTUAL_HISTORICAL_REPLAY_COMPLETE_CONTEXT_CAPTURE_DISPATCHED",
+      "status": "ACTUAL_LOOP_CONTEXT_COMPLETE_BRANCH_COUNTERFACTUAL_DISPATCHED",
       "historical_commit": "20aebb1c471ff63af4a3a9ad5d99eae3c25f66e5",
       "historical_job": "job_01M947W2FK00HT8FF9SVM1VEJ4",
       "historical_sources": 5,
@@ -2019,9 +2019,43 @@
       "controller_commit": "ec524d3298f3f9271e508676cd00100689209321",
       "gateway_job": "job_01M947ZDSC00ZYAMR8MPQWS2XY",
       "expected_new_captures": 18,
-      "actual_new_captures_verified": 0,
+      "actual_new_captures_verified": 18,
       "training_admitted": false,
-      "next_action": "Read current job actual terminal and score per-context witness; no duplicate dispatch. Keep I25 CE/first exports while dependent diagnostic active."
+      "next_action": "Read existing branch-swap terminal. Require exact natural and forced self-branch replay of historical continuation (prefix for length case). Compare swapped suffix completion and repetition, not suffix chrF. If controls fail, hold causal claim; no extra GPU work unless a distinct supported mechanism remains. Preserve both I25 exports during I26B.",
+      "context_terminal": true,
+      "context_exit": 0,
+      "context_result_sha256": "50d414876eb3a6981f113a7ccb97cf6a90d0b8e2ae6b45746084e2d8c3e05fd7",
+      "context_plan_sha256": "a8b66f9a8144300751f2269a84e5a589868894e324026cfd5f1145f71ac53ef5",
+      "context_readback_job": "job_01M9486TFH00N71SFTB4Y3NYV3",
+      "context_result_commit": "8f894b226569a79afe9a5e7a0d525f4511dc3b84",
+      "actual_greedy_witness": {
+        "first": "6/6",
+        "ce": "2/2",
+        "fusion": "0/1; :298 excluded"
+      },
+      "entry_pair_margins": {
+        "case298": {
+          "ce": -0.1499500274658203,
+          "first": 0.06747245788574219
+        },
+        "case866": {
+          "ce": -0.3001384735107422,
+          "first": 0.9089889526367188
+        }
+      },
+      "repeat_boundary_rank1": "12/12 across three models and four contexts",
+      "repeat_boundary_probability_range": [
+        0.9688531118042376,
+        0.9999456026715633
+      ],
+      "branch_counterfactual": {
+        "scope": "Two actual native failure sources, one-token swap, same CE and first models; natural and forced self-branch controls; no parameter or decoding-policy change, no quality promotion or native training",
+        "code_commit": "6b3339e96a3254f167116226fd6b42e46af439d7",
+        "job": "job_01M948AKYF00TMMJ0XW6KJ35AM",
+        "planned_requests": 14,
+        "actual_prepare_exit": 0,
+        "actual_execution_verified": false
+      }
     }
   }
 }
