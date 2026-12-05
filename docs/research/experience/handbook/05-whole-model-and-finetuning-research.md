@@ -443,3 +443,19 @@ job_01M92Y3YT80032CK62V66B1GJS exit0（9m54.483s），36/36 raw SHA、4/4 token�
 ## 60. 有界首非有限值诊断（EXP-086）
 
 同首历史见证，off GPU/loop GPU/loop CPU三臂，仅prefill及最多4生成token，沿L18 ffn_inp/norm/router/topk/weights/down/MoE/shared/FFN/residual与全部l_out记录nonfinite/RMS/maxabs，重复name按序号区分。首编译因n_seq_id字段笔误失败，修正44ed3137d81efdcb45819cc0f03ef26ecef70ea3后实际编译exit0，binary640e7bd9e2519ffe85bdfc4750fd0086cb32039ce35f337625f2b78adff9fc8c。runner5c79d82a117c7999edc577b6d97c01a2b97763e9，controller job_01M92ZAP1R00XQSG4QYYVZK3BX active，尚无终态。observer可能改变scheduler，必须保留no-hook失败，不能将hook正常当修复。单源backend差异用于定位非根因或质量证明。
+
+## 61. Loop-0首非有限值实际终态（EXP-087）
+
+job_01M92ZAP1R00XQSG4QYYVZK3BX exit0，6/6 trace/log SHA，result b4f5aedc3e0b53384ae5cafe58a9a40ac48b3080a228a6acf9b085dfe7a932b1。off-gpu finite pos52，loop GPU24/CPU0均first batch pos32，第二次ffn_moe_down-18 seq34共524288元素中2048非有限；首次FFN、第二次norm/router/topk/weights与shared FFN正常，L18 residual2048非有限，L19全65536非有限，logits全120832非有限。L18 partial offload本身为host侧，不能简单归因CUDA或排除共享CPU/量化/调度。具体slot诊断首次job_01M92ZR0Z200HZSP1FXY8QM0QH exit1无trace；实际根因及修复未取得。保留no-hook失败，控制P1定位预算，不扫层或gamma。
+
+## 62. 研究优先级重排（EXP-088）
+
+Owner要求先排序再推进，#30正文第6节及专项优先级c180a88e0f996c9ef3a4110e524e14658e2f0f7b已固化：P0实际K64双向缺口/恢复性蒸馏和全模型功能/微调机制；P1专家组合、循环权重复用、外部记忆有界并行；P2动态、进一步物理裁剪暂停。P0约70/P1约30为执行者建议非硬配额。Fusion距native研究门槛1.958551/1.702481，正式质量不变。允许受控研究退化，不能无限扩大局部机制或低覆盖规则。每波以任务瓶颈和可证伪假设驱动，复用有效历史证据。
+
+## 63. P0真实K128/Fusion任务缺口（EXP-089）
+
+job_01M930R8TS00B7PAX8HSYRN1P4 exit0，400实际输出，1200原始SHA、请求body与prompt exact，result1ef2522aeb3ed023abd08bcc702801cebfa5bfedfcec7660599f27f5ff3fb10a。zh-my teacher/Fusion40.069283/37.110449，句均差2.815360 CI[1.777275,3.886398]，teacher领先>5/差<=5/Fusion领先>5=32/61/7；my-zh22.135310/19.432519，3.339203 CI[1.500151,5.294282]，33/55/12。均0 length。12后验builder源文复核揭示术语/上下文关系与数量级是主要观察到的真实损失，光子/Partizan/住宿等分数差含措辞，my-zh21源参考疑似异常HOLD。详见执行分支r32-p0-task-gap-and-training.md 09cb93c757c5cb8ff1aff745d7f2b68cb67b960c。部分既有案例重复，82/418为双向共享语义，非独立质量或错误率；teacher Q4与Fusion MP精度差，不能纯归因剪枝。
+
+## 64. 训练资产审计及下一批真实P0（EXP-090）
+
+冻结train2000双向各1000、目标Token163512/22089（7.40倍），K128选目标91/1，Gemini605/790，术语实体风险98/120、数量标识217/112、逻辑397/401。标签重叠、非gold；句数不能代替方向梯度分母。既有CE/CE+KD native32.817904/31.629962、17.841233/17.677835（KD实际任务退化）；boundary加权CE vs CE +.03455/-.264379不稳定；两训练起点非Fusion，不能作普遍结论。复用10个历史K128 journals共4000实际输出，24训练split源按冻结risk/长度分层（每方向术语/数量/逻辑/control各3），排除237原组及规范化dev/native源，24组，72原始SHA和prompt核对；panel ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441。Fusion-only26实际请求（含2见证）eval plan3e92e774afe531f2d44e4d056f4f734e060fceca7fa9ff4137964bc3ae1b4524，controller job_01M9311W8X003PNCF8G9QQ6YMG running。无新训练或独立资格；先源文三方比较再选择新matched训练，明确Fusion初始化桥（GGUF非NF4/optimizer checkpoint）。
