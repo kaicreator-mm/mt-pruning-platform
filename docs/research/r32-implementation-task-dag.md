@@ -200,3 +200,7 @@ I10实际16个TRAIN源、18请求终态，7 RETAIN/9 HOLD（3/4条，537/72 toke
 ### I10 后继 EXP-120–121
 
 CE 实际11/11步终态，672 adapter tensors更新、checkpoint reload、peak allocated11065.886MiB/reserved13996MiB，result db0e784d35e228b4848c307a7d94174ff1e8b10c86daa5775af456d5e2f4615a。retain第一步实机核验与CE首步NLL/KL/grad匹配，尚未终态。助手环境复算CE step2–11保留路径KL均值中→缅.00052599465/缅→中.00278509962，均10/10正；仅有限源的更新前轨迹，不是终态KL或翻译质量。导出/评价controller69f9bd3/job_01M93DZM6H00Q6A32CZNK1TAKS、配对分析0f840b9/job_01M93E1VZT00353YZK3DS5V4FM已实际启动并受终态产物约束。native baseline实核606 raw，复算37.110449/19.432519；两新臂440请求计划，复用历史两panel Fusion。尚无新导出或翻译终态。Fusion、I07及K48状态不变。双分支经验共同blob3923363855948623546018e11d028e6683561344，共139条。
+
+### I10 后继 EXP-122–123
+
+两臂实际训练controller exit0，均11步/672 adapter张量更新，peak allocated11065.886MiB/reserved13996MiB。retain result a4ba9b48708da11884c1c4c259c55b9ee624ace526b31732a820e0c2af7923e9。助手环境配对分析实际收据：step2–11 KL访问均值降低13.59%/11.86%，源等权降低15.85%/14.73%，改善源1/3与3/4；中→缅排除000335后均值改善消失，缅→中逐个排除仍改善。首步相同，非终态KL或任务质量。[实际配对结果](r32-i10-matched-trajectory-result.json)。两臂导出终态均11294002976B、336目标/430未改；CE模型a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028与I05 CE字节完全相同，retain fb08bed0c1512eb9b22d9f433e090093359cacd6f58bfa5c93a62fa23ccf5c66。此次重复CE评价已运行不打断；后继在实际导出后、推理提交前按model/panel/runtime/request精确指纹去重。native CE已104 journal rows，GPU11297MiB/96%，未确认质量终态。Fusion保留，I07/K48不变；经验141条，双分支共同blob374e63791b276a8f10c20ff3704653a5e04f4e63。
