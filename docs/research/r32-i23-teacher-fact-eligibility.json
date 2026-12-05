@@ -1,0 +1,277 @@
+{
+  "status": "HISTORICAL_FREE_GENERATION_FACT_TEACHER_ELIGIBILITY_AUDIT",
+  "manifest_blob": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477",
+  "source_evidence": {
+    "i01": "c3faa4110c19885f2151e802ef023cb48254c7e3a624794b3e66583c209eb363",
+    "i10": "3d370c05eaeedfaef525a9af55c4545c5cc0cec268d6eb7f39bf5684e2b0117d",
+    "p0": "b7e4db85cfb6976bc3d30667b8815754f40a0089b4d3658ec841af5853394e51",
+    "readback_job": "job_01M93RDAPA00MKDPFMGEYK07GB"
+  },
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-000159",
+      "direction": "zh-my",
+      "role": "recovery",
+      "edited_fact": "八分钟改六分钟（实际错误）",
+      "source_sha256": "ed8403d0705f6632de621b4a4f2923bbb4888ba217d8708bb6ff584f47070804",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "6 minutes vs 8; teacher retains eight minutes",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "ကူမင်းတောင်ဘူတာမှ ဒါလီသို့ ပြေးဆွဲသော ဒူလူဇဘ် ရထားအမှတ်စဉ် ၄ သည် နှစ်နာရီနှင့် ခြောက်မိနစ် ကြာမြင့်သည်။",
+      "teacher_actual": "ကူမင်းတောင်ဘူတာမှ ဒလီသို့ သွားသော D8714 ရထားသည် နှစ်နာရီ ရှစ်မိနစ် ကြာသည်။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000787",
+      "direction": "zh-my",
+      "role": "recovery",
+      "edited_fact": "高铁票420元改440元",
+      "source_sha256": "0182c9d53541cee4e381c69fb1118d662e826b8a78064e056b7ac7ae6e758bed",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "45040 vs 420; teacher retains 420, but adds two hotel receipts elsewhere",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "ငွေရှင်းလက်မှတ် ဖောင်ပုံစံ EXP-3094 တွင် ယွမ် ၄၅၀၄၀ ပါဝမ်ရှိသော အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် ညအိပ်ချိန်နှစ်ရက်အတွက် စုစုပေါင်း ယွမ် ၁၀၀၆၆၀ ပါဝမ်ရှိသော ဟိုတယ်တည်းခိုခ ငွေရှင်းလက်မှတ်များ ပါဝင်သည်။",
+      "teacher_actual": "ကုန်ကျစရိတ်ပြန်လည်တောင်းခံလွှာ EXP-3094 တွင် ယွမ် ၄၂၀ တန် အမြန်ရထားလက်မှတ်တစ်စောင်နှင့် နှစ်ညအတွက် စုစုပေါင်း ယွမ် ၁၃၆၀ ရှိသော ဟိုတယ်တည်းခိုခ ပြေစာ နှစ်စောင် ပါဝင်သည်။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001546",
+      "direction": "zh-my",
+      "role": "recovery",
+      "edited_fact": "刚才改目前",
+      "source_sha256": "a743bcb37e8cf83da79f32d8dcc41bcafa3a5d8c1efc0e97fed374f1d2367adc",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "currently vs just now; teacher retains past time",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "တောင်းပန်ပါတယ်၊ ခုလောလောဆယ် ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်သေးဘူး။ ဘာဖြစ်လို့လဲ။",
+      "teacher_actual": "တောင်းပန်ပါတယ်၊ ခုနက ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်ခဲ့ဘူး၊ ဘာကိစ္စလဲဗျာ။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001370",
+      "direction": "zh-my",
+      "role": "recovery",
+      "edited_fact": "退货改转售",
+      "source_sha256": "6e03fbaf255514e2d21553aaaf406f7eab532baede28499da39d6c370d72b370",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "resale vs return/exchange; teacher retains return/exchange albeit repetitive",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ အချက်အလက်သိပိုင်ခွင့်ကို ရရှိကြပြီး ဆိုင်ရှင်များက ပစ္စည်းပြန်လည်ရောင်းချခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်းဆိုင်ရာ အခြေအနေများကို မရှင်းလင်းသော စကားလုံးများဖြင့် ဖုံးကွယ်ထားခွင့်မရှိပါ။",
+      "teacher_actual": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ သိခွင့်ကို ရရှိသည်။ ရောင်းချသူများသည် မရှင်းလင်းသော စကားလုံးများဖြင့် ပြန်လဲပြန်ပေးခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်း သတ်မှတ်ချက်များကို ဖုံးကွယ်၍ မရပါ။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001215",
+      "direction": "zh-my",
+      "role": "diagnostic",
+      "edited_fact": "禁止剃得太贴皮肤改允许",
+      "source_sha256": "dfc010124fa13f7167a602760a407e99fbe972bb00ecdcd52a16ca80bf5c7aaa",
+      "fusion_fact": "uncertain",
+      "teacher_fact": "supported",
+      "reason": "conditional warning without explicit prohibition, not evidence of explicit permission; teacher retains prohibition",
+      "route": "diagnostic_only",
+      "fusion_actual": "အပူပြင်းသောနေ့ရက်များတွင် အမွေးရှည်ကြီးသောကြက်သစ်ကောင်များ၏ အမွေးကို ညှပ်ရာတွင် အမွေးကို အရေပြားနှင့် အလွန်နီးကပ်အောင် ညှပ်လိုက်လျှင် အမွေးဖြင့် ကာကွယ်မှု ဆုံးရှုံးသွားပြီး ပြင်းထန်သောနေရောင်ဒဏ်ကို ပိုမိုခံရနိုင်သည့်အပြင် ပိုးမွှားများ၏ တိုက်ခိုက်ခြင်းကိုလည်း ပိုမိုခံရနိုင်သည်။",
+      "teacher_actual": "နွေရာသီတွင် အမွေးရှည်ခွေးများကို အမွေးညှပ်သည့်အခါ အရေပြားနှင့် ကပ်လွန်းအောင် ညှပ်လို့မရပါ။ မဟုတ်လျှင် အမွေးဖြင့် ကာကွယ်မှု ပျောက်သွားပြီးနောက် ပိုပြင်းသော နေရောင်ကြောင့် အပူလောင်ခံရနိုင်ခြေ ပိုများလာသလို ခြင်များ ကိုက်ခံရနိုင်ခြေလည်း ပိုများလာပါသည်။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000807",
+      "direction": "zh-my",
+      "role": "recovery",
+      "edited_fact": "针织手套改绷带手套",
+      "source_sha256": "5155732fc28e5a9ba949a8fc16e5021afd6beefcf33f1db7bf3a97018077e63b",
+      "fusion_fact": "wrong",
+      "teacher_fact": "partial",
+      "reason": "bandage glove vs knit; teacher narrows generic knitted glove to wool-knit",
+      "route": "source_target_required",
+      "fusion_actual": "ဒီသားလက်အိတ်က ပတ္တီးလက်အိတ်ထက် လေကာမှု ပိုကောင်းတယ်။",
+      "teacher_actual": "ဒီသားရေလက်အိတ်က သိုးမွှေးထိုးလက်အိတ်ထက် လေကို ပိုကာနိုင်တယ်။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001662",
+      "direction": "zh-my",
+      "role": "protection",
+      "edited_fact": "85%改80%",
+      "source_sha256": "8b1eebdb7fcf75f56457a3ce8211ff501608b980f600ac5baf151d39e918c733",
+      "fusion_fact": "retained",
+      "teacher_fact": "supported",
+      "reason": "85 retained by both; teacher broadens threshold wording according to prior review, so numeric fact alone cannot approve sentence KD",
+      "route": "incumbent_protection",
+      "fusion_actual": "အဆုံးမှအဆုံး ပေါင်းစပ်စမ်းသပ်မှု၏ ကုဒ်ဖုံ်လွှမ်းခြုံမှုနှုန်းကို ၈၅ ရာခိုင်နှုန်းအထက် မြှင့်တင်ပေးပါ။",
+      "teacher_actual": "အဆုံးမှအဆုံး ပေါင်းစပ်စမ်းသပ်မှု၏ ကုဒ်ဖုံးလွှမ်းမှုနှုန်းကို ၈၅ ရာခိုင်နှုန်းနှင့်အထက်သို့ တိုးမြှင့်ပေးပါ။",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000335",
+      "direction": "zh-my",
+      "role": "protection",
+      "edited_fact": "周二改周三",
+      "source_sha256": "d32fceac7335d0d091c5d4eb810b9eaba0723247e0178c0a9026de8496da49ba",
+      "fusion_fact": "retained",
+      "teacher_fact": "unknown",
+      "reason": "next Tuesday verified by I10; no teacher free generation receipt for this ID in P0",
+      "route": "incumbent_protection",
+      "fusion_actual": "ဤပင်လယ်ရေကြောင်းကုန်စည်းအစုအဖွဲ့ကုန်ပစ္စည်းသည် လာမည့်အင်္ဂါနေ့တွင် ဆိုက်ကပ်မည်ဟု ခန့်မှန်းရပြီး ကုန်စည်းအကောက်ခွန်ရှင်းလင်းရေးကုမ္ပဏီနှင့် ကြိုတင်ဆက်သွယ်ပေးပါ။",
+      "teacher_actual": null,
+      "source_evidence": "I10 review-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000552",
+      "direction": "my-zh",
+      "role": "recovery",
+      "edited_fact": "11月28日改2月27日",
+      "source_sha256": "be0b4e10bb6e1a472738450795d7f197903620c851a497df5ada58fcc372f289",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "February27 vs November28; teacher retains date",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "转账截止日期为2026年2月27日。",
+      "teacher_actual": "汇款日期为2026年11月28日。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001851",
+      "direction": "my-zh",
+      "role": "protection",
+      "edited_fact": "清迈改清莱",
+      "source_sha256": "5b679995f0817206a7f991e2d46acbe2fb4683877b4908f245134ac3ce79059d",
+      "fusion_fact": "retained",
+      "teacher_fact": "noncanonical",
+      "reason": "Fusion standard 清迈, teacher 钦迈; noncanonical place name, not evidence of a different geographic referent",
+      "route": "incumbent_protection",
+      "fusion_actual": "清迈机场已为国际旅客增设了签证查验柜台。",
+      "teacher_actual": "在钦迈机场，为国际旅客增设了新的签证检查柜台。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000851",
+      "direction": "my-zh",
+      "role": "recovery",
+      "edited_fact": "腊戌改佧佐",
+      "source_sha256": "877a1307b66e0d8a60785431db65b71154504926439f10958d9bf60213db80a9",
+      "fusion_fact": "wrong",
+      "teacher_fact": "noncanonical",
+      "reason": "source-bound standard name 腊戌, Fusion 佧佐 and teacher 莱索; teacher not correct canonical target, no claim teacher intended different city",
+      "route": "source_target_required",
+      "fusion_actual": "请寄至掸邦佧佐市第2区联邦公路36号。",
+      "teacher_actual": "请将信件寄至莱索镇第2区联邦路36号。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000398",
+      "direction": "my-zh",
+      "role": "recovery",
+      "edited_fact": "东吁改南古",
+      "source_sha256": "6a84fbd435845ada7add329accfeec38b759bd4d38806d0080778f4004308254",
+      "fusion_fact": "wrong",
+      "teacher_fact": "noncanonical",
+      "reason": "source-bound standard name 东吁, Fusion 南古 and teacher 东古; teacher not correct canonical target, also generic crop wording",
+      "route": "source_target_required",
+      "fusion_actual": "2026年9月3日，在勃固省南古市农业研究园举行了新种作物推介会。",
+      "teacher_actual": "2026年9月3日，在勃固省东古市的农业研究园内，举行了新作物品种推介会。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000202",
+      "direction": "my-zh",
+      "role": "recovery",
+      "edited_fact": "罗望子改酸桃",
+      "source_sha256": "3a178addd0e5b98f90edea436e1925c3a7b7baa08bcb600da2eefff09447c153",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "sour peach vs tamarind; teacher retains 罗望子",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "天气太热了，咱们泡点清凉的酸桃汁来喝吧。",
+      "teacher_actual": "天气太热了，咱们来调杯凉凉的罗望子汁喝吧。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001643",
+      "direction": "my-zh",
+      "role": "recovery",
+      "edited_fact": "改用银行应用的主体误为银行自身",
+      "source_sha256": "f2137a845a087982b2104d61c0445f5b18252e3725709dea674917f9bddcdeb4",
+      "fusion_fact": "wrong",
+      "teacher_fact": "supported",
+      "reason": "Fusion adds bank as actor; teacher keeps actor unspecified",
+      "route": "teacher_fact_candidate",
+      "fusion_actual": "上个月，银行开始改用手机应用程序发放工资。以前需要取出现金并逐一发放给每位员工，光是财务部门就得花两天时间。现在有了新系统，不仅安全性更高了，而且几个小时就能完成。",
+      "teacher_actual": "上个月，开始改用通过银行移动应用发放薪资的系统。以前需要提取现金，再逐一分发给每位员工，因此在会计部门要花大约两天时间。现在，由于采用了新系统，安全性更高了，而且几个小时之内就完成了。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000082",
+      "direction": "my-zh",
+      "role": "protection",
+      "edited_fact": "7:15改7:50",
+      "source_sha256": "8f738d78d2343b00afaefd6547a43f00c4687cbf5fdca5d5ec5e2e53133486f8",
+      "fusion_fact": "retained",
+      "teacher_fact": "supported",
+      "reason": "7:15 preserved by both",
+      "route": "incumbent_protection",
+      "fusion_actual": "UB-304航班将于上午7点15分从仰光国际机场起飞。",
+      "teacher_actual": "航班号UB-304的航班将于上午7时15分从仰光国际机场起飞。",
+      "source_evidence": "P0 paired-result"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001736",
+      "direction": "my-zh",
+      "role": "protection",
+      "edited_fact": "需收费改无需收费",
+      "source_sha256": "f0a5235352297fd95563f8d1d9eac8220b2c4c8935cdc34f34b0a818cdde8df4",
+      "fusion_fact": "retained",
+      "teacher_fact": "supported",
+      "reason": "external damage still incurs fee, both retained",
+      "route": "incumbent_protection",
+      "fusion_actual": "您购买的空调虽在保修期内，但若因外部撞击导致损坏，仍需收取维修费。",
+      "teacher_actual": "已购买的空调仍在保修期内，但如果因外部撞击而损坏，则会收取维修费。",
+      "source_evidence": "P0 paired-result"
+    }
+  ],
+  "summary": {
+    "recovery": {
+      "n": 10,
+      "teacher": {
+        "supported": 7,
+        "partial": 1,
+        "noncanonical": 2
+      },
+      "route": {
+        "teacher_fact_candidate": 7,
+        "source_target_required": 3
+      }
+    },
+    "diagnostic": {
+      "n": 1,
+      "teacher": {
+        "supported": 1
+      },
+      "route": {
+        "diagnostic_only": 1
+      }
+    },
+    "protection": {
+      "n": 5,
+      "teacher": {
+        "supported": 3,
+        "unknown": 1,
+        "noncanonical": 1
+      },
+      "route": {
+        "incumbent_protection": 5
+      }
+    }
+  },
+  "policy": {
+    "teacher_fact_candidate": "Only candidate for subsequent actual full-path teacher verification; not blanket sentence distillation. Require correct source-grounded complete-path preference and preserve other facts; if not established use source reference or hold.",
+    "source_target_required": "No teacher-positive eligibility from historical output; require source-bound target, canonical terminology or independently qualified alternate teacher. Do not imitate teacher error or treat noncanonical spelling as proven different referent.",
+    "incumbent_protection": "Anchor preserved Fusion fact; no recovery objective from teacher merely because larger. Teacher unknown/noncanonical kept separate.",
+    "diagnostic_only": "Omission/implicit warning not polarity reversal. No recovery admission."
+  },
+  "limits": "Builder source/fact review of existing actual generated texts only. Not I23 V2 forced-path inference, independent gold, gradients, new training data approval, or model quality. Seven teacher-supported recovery facts does not prove teacher probability preference on canonical full paths. Prior broader sentence errors remain."
+}
