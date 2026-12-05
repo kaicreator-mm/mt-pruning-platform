@@ -199,3 +199,29 @@ hot/other新增404请求终态exit0，复用s214/full Attention历史404，四�
 实际冻结train2000/dev400，ID/article/source SHA互斥，非EOS位置zh-my32607/my-zh4128。全局target历史1–3 token门控命中18821/259，top1 13621/110；源文2–4 gram近邻条件门控命中656/91，top1 347/51。source条件支持较低；缅语byte-fallback可能夸大短token覆盖，不能当词义覆盖率。固定support>=3、max>=.5，不调开发集门控。32条分层dev（16/direction）804 target positions，固定概率mix .15，K128与Fusion no-hook实际logit试验已提交，结果待终态。无需训练或改掩码。现有语料为risk-selected实验标签，不是独立gold。详见[独立方案](https://github.com/kaicreator-mm/mt-pruning-platform/blob/research/r32-capability-recovery/docs/research/r32-ngram-conditional-memory.md)及Engram [arXiv:2601.07372](https://arxiv.org/abs/2601.07372)、kNN-MT [arXiv:2010.00710](https://arxiv.org/abs/2010.00710)。
 
 M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499；M1 plan d143d052eb6f191d4eff05b2a290b127d12975ae5763a13687d312750a53bddc，input9e9116cc37962d1b1949a3c3e9215ebe47feb314d44cf48699dcc316cee72edb；CPU prep job_01M92GPCPG00CZNX1S81AF7WPZ exit0，GPU controller job_01M92GQV7900HTC72S7359QZ1M submitted. K64优先，K48暂停，正式质量门槛不变。
+
+## 15. 外部N-gram概率补偿终态（EXP-036）
+
+实际64条无hook轨迹全部读回SHA验证，804位置，32个既有冻结dev源。固定.15混合：
+
+| 方向 | baseline/global/source NLL | baseline/global/source teacher KL | global/source门控位置 |
+|---|---|---|---|
+| zh-my | .484018/.507757/.483967 | .254162/.283201/.254285 | 304/5 of512 |
+| my-zh | 1.574883/1.577742/1.573421 | .686537/.688470/.684735 | 19/8 of292 |
+
+全局混合双向NLL、KL变差；source仅13/804介入，不支持稳定质量结论。短Token覆盖高不说明模型本身缺失的词义或事实已补偿。源文约束更符合MT，但近邻支持不足。不要盲目增加表规模或调.15系数追开发指标。controller job_01M92GQV7900HTC72S7359QZ1M exit0(5m5.965s)，64文件读回 job_01M92J3D5700WJP742N8MTJCMD exit0，result SHA b6e7df3f3500961686abd41ab0056a8ad8d41fd1c381f8700d36cf64a741c3dc。固定正确前缀及Q4/MP差异，非自由生成或专家转换。
+
+后继外部M3a：源文Unicode字符2–4 gram加权Jaccard（非byte token），仅从冻结train2000检索，源文选择，不读取参考答案作选择。选出17个native200有可用近邻和匹配无共同gram控制例的样本（11/6），相同原始源文与Fusion，相关示例、同方向近长度不相关示例、历史无示例三臂。筛选只针对暴露开发集，样本少，检索阈值未放宽；这属于上下文记忆，不是内部概率混合。准备代码 c195e9c161633bc36a024a827bc8354407980253 SHA78c9f3865d24fcafe0571c328b95fdcaeaaae9fd2db4748897bd18a643fd3ca1，CPU job_01M92JD12A00PCWEX0PM8TNWTC exit0，selection88cc8715b1c035e4865783df9040af2565a3cd94ef6deaf725ce102547352864，retrieved panel66e75c6a1394e2d2d7aa5b8c27fa6a1a409ecab7fc3e2aa4323a984e05e2e479，control panel427ea20efaa93d8133dc28e17695014358500652f3514c5c494b9f6e81f94545。分析cb39ec83a4f198310fc0d692f01ed2e6915438e1、runner2120eaa8a9b42295ae121529c3249a467402fc62已提交GitHub；部署时22022 SSH banner超时（job_01M92JFKDP009CV9CSXK9H9YC8、retry job_01M92JGG4900W6BD8GBMRGD76K均exit255），新GPU任务尚未启动。
+
+## 16. 被剪专家同隐藏状态残差记忆化终态（EXP-037）
+
+实际复用46历史teacher trace，逐源索引分组，同索引反向归同组；22 fit组198位置、22 holdout组216位置（中→缅81、缅→中135）。L18、L22各414位置，原HF FP32 router/expert对相同h重算MoE128与MoE64，含重路由和权重归一化，不跨模型hidden直接相减。46输入trace SHA、712源张量内容SHA。训练组建立静态历史键、源检索、joint；比较zero、方向均值、rank8 hidden、shuffle。holdout结果：
+
+| 层/方向 | zero | ngram | shuffle | rank8 |
+|---|---:|---:|---:|---:|
+| 18/zh-my | .247637 | .290136 | .296644 | .269237 |
+| 18/my-zh | .319272 | .323909 | .334454 | .336754 |
+| 22/zh-my | .305179 | .332651 | .357334 | .315902 |
+| 22/my-zh | .301665 | .312030 | .318514 | .318760 |
+
+全部简单预测的分方向组均值未优于zero。历史键虽优于shuffle但不足以补偿，source在zh-my无覆盖、my-zh全覆盖仍明显恶化，joint也未获益。HF局部与GGUF观察聚合相对误差约.105–.108，不宣称部署精确结果。当前不支持静态向量表替代专家。下一步分析残差与当前h、路由选择、被删质量的条件依赖与可预测上限；只有实际证据支持才尝试学习式门控/投影。样本少、方向不均衡、teacher侧h，不否定一般Engram方式。CPU job_01M92J7JTY00K66ECN9SRN03QZ exit0(7.444s)，代码57b02eb8521493130978c4262a9b622b73557678 SHAad1bc591c9a8ce13e5acb8d813bc973732ce1b73eef7c470e41944ba05920ce6，result a4c2456c2a44a5380c60ec90345a96834c2f0521e4b2ce7f7d42c3dc488dc47d。K64先行，K48暂停，未改模型掩码、未新增模型训练。
