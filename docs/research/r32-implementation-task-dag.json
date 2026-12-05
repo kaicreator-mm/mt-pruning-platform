@@ -204,10 +204,24 @@
       "deliverable": "四组原冻结训练源同前缀两新部署臂16条路径，复用I03原teacher/Fusion，累计及均值margin、first/suffix/EOS、NF4首步同anchor有限对照",
       "accept": "实际核验模型和路径身份、完整16条捕获，区分辅助目标是否转移到部署与自由生成负结果",
       "stop": "不以四训练源代替泛化；无具体新机制停止该配置，不自动增加训练预算；若需要新的训练表示检查另行有界准入"
+    },
+    {
+      "id": "I09",
+      "priority": "P0",
+      "state": "RUNNING_FIXED_DIFFERENCE_INTERVENTION",
+      "depends_on": [
+        "I08"
+      ],
+      "condition": "I08 shows partial local objective effect and highly aligned paired updates; test a single missing weight-intervention cell, not a new training run",
+      "resource": "CPU_EXPORT_THEN_V100_SERIAL_THEN_CPU",
+      "title": "差分更新独立作用与既有能力保护",
+      "deliverable": "W0+(Δcontrast−ΔCE)固定单位系数GGUF，复用W0、W0+C、W0+C+D；新增native200 202请求、dev16 18请求、8冻结训练路径，四臂配对任务/路径和交互诊断",
+      "accept": "两臂checkpoint及计划、同一锚点、672父模型目标重构SHA、336目标/430未修改张量及全部非目标字节校验；同协议四臂结果、两方向独立分数、真实完整性、局部路径及资源；既有质量门槛不变",
+      "stop": "仅新增一个固定候选，不扫系数/层/rank、不再训练。D是训练更新差异而非独立因果梯度，四臂交互为描述性。质量不满足则保留Fusion；不得进入I07或K48。"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-105–109",
+    "experience": "EXP-110–111",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -254,7 +268,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I06 actual negative terminal and I08 scoped mechanism terminal. Contrast locally improves 3/4 training pairs over CE but no task gain; update geometry highly aligned, no causal claim. Keep Fusion, I07 blocked, no blind scale-up. Next bounded hypothesis must separate common vs differential update or protect incumbent behavior; no new training automatically. 127 cumulative experience.",
+    "notes": "I09 one fixed missing factorial cell implemented and controller started; no export/quality terminal verified yet. Analysis code committed, deployment temporarily rejected by gateway concurrency cap; do not cancel other tasks. I07 remains blocked and K48 paused.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -329,6 +343,22 @@
       ],
       "delta_cosine": 0.970510772,
       "difference_to_ce": 0.243252397
+    },
+    "I09": {
+      "status": "RUNNING_FIXED_DIFFERENCE_INTERVENTION",
+      "formula": "W0 + (Δcontrast - ΔCE), one F16 rounding",
+      "new_candidates": 1,
+      "new_requests": 220,
+      "new_paths": 8,
+      "export_code": "0b3e248995ebbe967000ec2e06238486b84979be",
+      "export_code_sha256": "9f30313c3b781367c978479fd59caf4573fec7b3e0e05870c7616e4174fa148e",
+      "controller_code": "2f6d46603b88f933020c07db4ec8f9f8cc673127",
+      "controller_job": "job_01M936V6M700VD3P8KESJ64NG3",
+      "controller_sha256": "80b2d793b048157a21b85e8168837e1c78fcdcd5450a641367a15420adc2b4a3",
+      "analysis_code": "7cf31ef3959e675126e75c5c39423b5197c821f2",
+      "analysis_deployment": "GATEWAY_CONCURRENT_JOB_LIMIT_NOT_STARTED",
+      "local_synthetic_identity_max_error": 9.5367431640625e-7,
+      "terminal": false
     }
   }
 }
