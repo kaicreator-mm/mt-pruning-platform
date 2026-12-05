@@ -2,7 +2,7 @@
 
 状态：持续积累的研究方法与经验，不是新模型发布合同，也不是对所有模型已验证的算法。  
 范围：从原始模型到满足目标任务的最小可部署模型；MoE 是当前实践重点，dense 模型可复用其中的任务评价、证据采集、损失定位和恢复性训练方法。  
-首个案例：Hy-MT3-30B-A3B，R27–R32，2026-12-05。证据记录：[hy-mt3-r27-r32.jsonl](experience/hy-mt3-r27-r32.jsonl)。项目目标及历史记录见 [#1](https://github.com/kaicreator-mm/mt-pruning-platform/issues/1)、[#29](https://github.com/kaicreator-mm/mt-pruning-platform/issues/29)、[#30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30)。
+首个案例：Hy-MT3-30B-A3B，从 D01 原型、R1–R26 到 R27–R32，2026-12-05。统一入口：[经验资产索引](experience/README.md)。历史证据：[D01–R30 历史回溯](experience/hy-mt3-d01-r30-history.jsonl)；持续证据：[R27–R32](experience/hy-mt3-r27-r32.jsonl)。项目目标及历史记录见 [#1](https://github.com/kaicreator-mm/mt-pruning-platform/issues/1)、[#29](https://github.com/kaicreator-mm/mt-pruning-platform/issues/29)、[#30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30)。
 
 ## 1. 核心原则
 
@@ -72,6 +72,8 @@ S0–S4 是最低基础；S5–S8 按实际瓶颈选择；S9 是是否推广的�
 4. 每次完成有意义实验，把实际结果、适用条件、失败边界、下一决策回传。新模型若与旧经验矛盾，保留两者与差异条件，不把经验库当静态规则集。
 
 ## 6. Hy-MT3 案例索引（截至当前 R32，尚非质量达标）
+
+早期 D01–R26 的实际方法与负结果已单独回溯（HIST-001–014）：真实 attention Q/K/V/O 维度、断点校准统计、有效 sampler 检验、GPU 代理排名可靠性、固定 Fit 预算、真实 native 任务研究及语言感知评价。R29/R30 packed MoE NF4 与低秩增量在重新量化中的损失也已补录（HIST-015–018）。具体历史阶段和证据见统一索引，不重复执行历史实验。
 
 - R27 物理裁剪与追踪：[CPU48 与 CUDA36](https://github.com/kaicreator-mm/mt-pruning-platform/issues/22)、[CUDA36 失败与诊断](https://github.com/kaicreator-mm/mt-pruning-platform/issues/23)。CPU 等价成功不意味着 GPU 等价；实际失败保留。
 - R29 动态激活/NF4：[研究 #28](https://github.com/kaicreator-mm/mt-pruning-platform/issues/28)。动态权重 mask 无已测加速且低阈值损害质量；实际训练显存验证优先。
