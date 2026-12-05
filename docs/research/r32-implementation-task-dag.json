@@ -377,7 +377,7 @@
     {
       "id": "I21",
       "priority": "P0",
-      "state": "ACTUAL_TRAJECTORY_DIAGNOSTIC_RUNNING",
+      "state": "COMPLETE_SCOPED_TRAJECTORY_DIAGNOSIS",
       "depends_on": [
         "I20"
       ],
@@ -386,10 +386,23 @@
       "deliverable": "六条真实生成见证，三模型同因果前缀 off/on、实际greedy token见证、48层状态与logit差异",
       "accept": "两K64原server下一token argmax复现，三模型off/on argmax一致且KL<=.01；只解释通过的见证",
       "stop": "见证失败保留差异，不盲重试；不使用native训练/选mask，不将跨状态距离当因果或质量"
+    },
+    {
+      "id": "I22",
+      "priority": "P0",
+      "state": "READY_RESOURCE_HOLD",
+      "depends_on": [
+        "I21"
+      ],
+      "resource": "CPU_SHARED_LEASE",
+      "title": "最终归一化与输出头决策桥接",
+      "deliverable": "复用I21最后层实际状态、RMS norm、实际GGUF输出头投影与捕获logits误差",
+      "accept": "仅I21有效见证；实际on logits KL<=.01、pair margin绝对误差<=.25及argmax一致，报告有效范围",
+      "stop": "资源拒绝时不绕过租约；重建失败不宣称readout归因；不以native诊断选mask/训练，不增加GPU实验"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-139–140",
+    "experience": "EXP-141–142",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -436,7 +449,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I20 exact paired actual negative, 220 requests/1320 raw, severe source-confirmed regressions; I21 six shared-prefix diagnostics running. Fusion incumbent/I07 blocked/K48 paused. 140 ongoing+18 historical=158; common blob2e89383eef960928e8a24f73091e6a23fdb0a181.",
+    "notes": "I21 actual 36 captures, 5/6 valid, final hidden closer5/5 but actual teacher KL/pair margin closer3/5. I22 implemented/deployed, blocked shared CPU lease, no execution. Fusion incumbent/I07 blocked/K48 paused. 142 ongoing+18 historical=160; common blob55c7896ac044eae974ec89b49ab71e8c636a89ee.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1104,11 +1117,38 @@
       "confirmed_new_year_error": true
     },
     "I21": {
-      "status": "ACTUAL_TRAJECTORY_DIAGNOSTIC_RUNNING",
+      "status": "COMPLETE_SCOPED_TRAJECTORY_DIAGNOSIS",
       "job": "job_01M93NDDAP00HVT2824W2CK16E",
       "unit": "mt-r32-i21-trajectory-bridge-controller-v1",
       "plan_sha256": "ce52eb3a1877229f75218c5fc67c693a79cfab357944712d9224b34c8b166440",
       "expected_captures": 36,
+      "terminal": true,
+      "exit": 0,
+      "actual_captures": 36,
+      "result_sha256": "70eff2bb97bd1de367e676e5b0f46b488349568a5a1e10feddefeb69a49bd82f",
+      "server_greedy_witnesses": 12,
+      "valid_cases": 5,
+      "excluded_cases": [
+        "direct-dev:zh-my:298"
+      ],
+      "summary_commit": "d3ed8f4412ab9a4ef160fb676146c8f653d539d6",
+      "final_hidden_closer": 5,
+      "teacher_kl_closer": 3,
+      "pair_margin_closer": 3,
+      "unchanged_moe_output_changed_per_valid_case": 34
+    },
+    "I22": {
+      "status": "READY_RESOURCE_HOLD",
+      "code_commit": "b8e27bf736f76e51c7b6d34dd18f2462474e7bd6",
+      "code_sha256": "be24290e805357d96fb1046802e568c30bb1d80b4d46d964407e7f16c26c4dfb",
+      "deploy_job": "job_01M93NZ4FR00YSPWQG95FKPY3V",
+      "dispatch_failure": "job_01M93NZN9V00D8XWDY0PCFS7DH",
+      "refused_jobs": [
+        "job_01M93P15F100W0GVHBMGANZRS8",
+        "job_01M93P3D9Q00QZW53QBFW7AKJ5"
+      ],
+      "resource_reason": "MT_PROCS_ACTIVE n=1, holder mt-r30-zcode, rc75",
+      "actual_execution": false,
       "terminal": false
     }
   }
