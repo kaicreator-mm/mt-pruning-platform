@@ -1,0 +1,232 @@
+{
+  "train_counts": {
+    "zh-my": {
+      "conditional": 94,
+      "negation": 60,
+      "contrast": 83
+    },
+    "my-zh": {
+      "conditional": 59,
+      "negation": 97,
+      "contrast": 102
+    }
+  },
+  "domains": {
+    "zh-my": {
+      "daily": 297,
+      "business": 226,
+      "narrative": 108,
+      "education": 104,
+      "context": 59,
+      "entities": 74,
+      "colloquial": 96,
+      "technical": 36
+    },
+    "my-zh": {
+      "daily": 250,
+      "business": 200,
+      "narrative": 150,
+      "education": 100,
+      "context": 100,
+      "entities": 80,
+      "colloquial": 80,
+      "technical": 40
+    }
+  },
+  "existing_fusion_marker_counts": {
+    "zh-my": {
+      "conditional": 2,
+      "negation": 5,
+      "contrast": 2
+    },
+    "my-zh": {
+      "conditional": 2,
+      "negation": 1,
+      "contrast": 2
+    }
+  },
+  "candidate_count": 11,
+  "selected": [
+    {
+      "id": "gemini-scale01-zh-my-000557",
+      "direction": "zh-my",
+      "kinds": [
+        "conditional",
+        "negation"
+      ],
+      "domain": "business",
+      "source": "如果供应商本周不能交货，我们就启动备用方案。",
+      "reference": "ကုန်ပစ္စည်းပေးသွင်းသူက ယခုအပတ်အတွင်း ကုန်မပို့နိုင်ပါက ကျွန်ုပ်တို့ အရန်အစီအစဉ်ကို စတင်ဆောင်ရွက်မည်။",
+      "teacher": "ပေးသွင်းသူက ဒီအပတ်မှာ ကုန်ပစ္စည်းမပို့နိုင်ရင် ကျွန်ုပ်တို့က အရန်အစီအစဉ်ကို စတင်မယ်။",
+      "fusion": "ပစ္စည်းပေးသွင်းသူက ဒီအပတ်မှာ ပစ္စည်းမပေးနိုင်ရင် ကျွန်ုပ်တို့ အရန်အစီအစဉ်ကို စတင်မှာပါတယ်။",
+      "teacher_response_sha256": "91bfe01130c61545df97583df5ff9377a3dbb8e9e863f275bd0f4330eb63dcae",
+      "fusion_response_sha256": "01571048a0cff22d2932670c03cbc92074c5709ab1f94dd6d80ed071f703fc04",
+      "panel": "r32-i10-retention-probe-v1",
+      "relation_review": "PASS",
+      "note": "Condition supplier cannot deliver this week -> backup plan preserved."
+    },
+    {
+      "id": "gemini-scale01-zh-my-001215",
+      "direction": "zh-my",
+      "kinds": [
+        "conditional",
+        "negation"
+      ],
+      "domain": "daily",
+      "source": "夏天给长毛狗剪毛时不能剃得太贴皮肤，否则失去毛发保护后反而更容易被烈日晒伤或被蚊虫叮咬。",
+      "reference": "နွေရာသီမှာ အမွေးရှည်ခွေးတွေကို အမွေးညှပ်တဲ့အခါ အရေပြားနဲ့ကပ်ပြီး အရမ်းမရိတ်ပစ်ရဘူး၊ မဟုတ်ရင် အမွေးအကာအကွယ်မရှိတော့လို့ နေလောင်ဒဏ်နဲ့ ခြင်ကိုက်ဒဏ် ပိုခံရလွယ်တယ်။",
+      "teacher": "နွေရာသီတွင် အမွေးရှည်ခွေးများကို အမွေးညှပ်သည့်အခါ အရေပြားနှင့် ကပ်လွန်းအောင် ညှပ်လို့မရပါ။ မဟုတ်လျှင် အမွေးဖြင့် ကာကွယ်မှု ပျောက်သွားပြီးနောက် ပိုပြင်းသော နေရောင်ကြောင့် အပူလောင်ခံရနိုင်ခြေ ပိုများလာသလို ခြင်များ ကိုက်ခံရနိုင်ခြေလည်း ပိုများလာပါသည်။",
+      "fusion": "အပူပြင်းသောနေ့ရက်များတွင် အမွေးရှည်ကြီးသောကြက်သစ်ကောင်များ၏ အမွေးကို ညှပ်ရာတွင် အမွေးကို အရေပြားနှင့် အလွန်နီးကပ်အောင် ညှပ်လိုက်လျှင် အမွေးဖြင့် ကာကွယ်မှု ဆုံးရှုံးသွားပြီး ပြင်းထန်သောနေရောင်ဒဏ်ကို ပိုမိုခံရနိုင်သည့်အပြင် ပိုးမွှားများ၏ တိုက်ခိုက်ခြင်းကိုလည်း ပိုမိုခံရနိုင်သည်။",
+      "teacher_response_sha256": "747438ca41db534e3d5ebb280e2b7054b83fc6e4f66acb211869edd3595b0c1f",
+      "fusion_response_sha256": "1894fb3f2b96ea3f4e6153d0ea4b278aa2948b09b346459b0ba5e75b2734c48c",
+      "panel": "r32-p0-risk-source-fusion-v1",
+      "relation_review": "PARTIAL",
+      "note": "Conditional consequence retained, explicit prohibition of shaving too close weakened to an if statement; dog mistranslated, time/style and insect specificity changed. Not a clean isolated negation failure."
+    },
+    {
+      "id": "gemini-scale01-zh-my-001370",
+      "direction": "zh-my",
+      "kinds": [
+        "negation"
+      ],
+      "domain": "education",
+      "source": "消费者在网购商品时享有法定知情权，商家不得以模糊字眼隐瞒退换货条件。",
+      "reference": "စားသုံးသူများသည် အွန်လိုင်းမှကုန်ပစ္စည်းဝယ်ယူရာတွင် ဥပဒေအရ သိရှိပိုင်ခွင့်ရှိပြီး ရောင်းချသူများသည် မရေရာသောစကားလုံးများဖြင့် ပစ္စည်းပြန်လည်လဲလှယ်ခွင့်စည်းကမ်းများကို ဖုံးကွယ်ထားခြင်း မပြုရပါ။",
+      "teacher": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ သိခွင့်ကို ရရှိသည်။ ရောင်းချသူများသည် မရှင်းလင်းသော စကားလုံးများဖြင့် ပြန်လဲပြန်ပေးခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်း သတ်မှတ်ချက်များကို ဖုံးကွယ်၍ မရပါ။",
+      "fusion": "စားသုံးသူများသည် အွန်လိုင်းမှ ကုန်ပစ္စည်းများ ဝယ်ယူသည့်အခါ ဥပဒေအရ အချက်အလက်သိပိုင်ခွင့်ကို ရရှိကြပြီး ဆိုင်ရှင်များက ပစ္စည်းပြန်လည်ရောင်းချခြင်း သို့မဟုတ် ပြန်လည်လဲလှယ်ခြင်းဆိုင်ရာ အခြေအနေများကို မရှင်းလင်းသော စကားလုံးများဖြင့် ဖုံးကွယ်ထားခွင့်မရှိပါ။",
+      "teacher_response_sha256": "e1c152c855b06184fcb9ffc43c07d9aa94cf8409118fb4c3d6f16e8a5f2a9ea3",
+      "fusion_response_sha256": "82859beb2841fed6229d9c1b6389dcaa3ae3457537ef4aa7ad5a7ec4ccd5af8f",
+      "panel": "r32-p0-risk-source-fusion-v1",
+      "relation_review": "PASS",
+      "note": "Prohibition of concealing terms retained; return mistranslated as resale (already known I24)."
+    },
+    {
+      "id": "gemini-scale01-zh-my-001546",
+      "direction": "zh-my",
+      "kinds": [
+        "negation"
+      ],
+      "domain": "colloquial",
+      "source": "不好意思刚在开车没法接电话，啥事儿呀？",
+      "reference": "အားနာပါတယ်နော်၊ ခုနက ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်တာ၊ ဘာကိစ္စရှိလို့လဲ။",
+      "teacher": "တောင်းပန်ပါတယ်၊ ခုနက ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်ခဲ့ဘူး၊ ဘာကိစ္စလဲဗျာ။",
+      "fusion": "တောင်းပန်ပါတယ်၊ ခုလောလောဆယ် ကားမောင်းနေလို့ ဖုန်းမကိုင်နိုင်သေးဘူး။ ဘာဖြစ်လို့လဲ။",
+      "teacher_response_sha256": "f22e2fb2d1386f094adda6513f966ee15562a855dcb5a96ed99ceb29d2934698",
+      "fusion_response_sha256": "cbdf82ec9d301755930a5b96e741170a5029d5c07696e55e267844040b38da5b",
+      "panel": "r32-p0-risk-source-fusion-v1",
+      "relation_review": "PASS",
+      "note": "Inability to take call retained; past event changed to current (already known I24)."
+    },
+    {
+      "id": "gemini-scale01-zh-my-000272",
+      "direction": "zh-my",
+      "kinds": [
+        "contrast"
+      ],
+      "domain": "education",
+      "source": "虽然珊瑚礁只占全球海洋总面积的一小部分，但它们为大约四分之一的已知海洋鱼类和无脊椎动物提供了觅食与繁衍的栖息地。",
+      "reference": "သန္တာကျောက်တန်းများသည် ကမ္ဘာ့သမုဒ္ဒရာစုစုပေါင်းဧရိယာ၏ သေးငယ်သောအစိတ်အပိုင်းတစ်ခုကိုသာ နေရာယူထားသော်လည်း လူသိများသော ပင်လယ်ငါးများနှင့် ကျောရိုးမဲ့သတ္တဝါများ၏ လေးပုံတစ်ပုံခန့်အတွက် အစာရှာဖွေရာနှင့် မျိုးပွားရာ နေထိုင်ကျက်စားရာဒေသကို ပေးစွမ်းနေသည်။",
+      "teacher": "သန္တာကျောက်တန်းများသည် ကမ္ဘာ့သမုဒ္ဒရာများ၏ စုစုပေါင်းဧရိယာ၏ အနည်းငယ်သာ ဖြစ်သော်လည်း၊ ၎င်းတို့သည် သိရှိထားသော ပင်လယ်ငါးများနှင့် ကျောရိုးမဲ့သတ္တဝါများ၏ လေးပုံတစ်ပုံခန့်အတွက် အစာရှာဖွေရာနှင့် မျိုးပွားရာနေရာများကို ပံ့ပိုးပေးသည်။",
+      "fusion": "သန္တာကျောက်တန်းများသည် ကမ္ဘာ့သမုဒ္ဒရာများ၏ စုစုပေါင်းဧရိယာတွင် အစိတ်အပိုင်းအနည်းငယ်သာ ရှိသော်လည်း သိရှိထားသော ပင်လယ်ငါးများနှင့် အကျောက်အခွံမဲ့သတ္တဝါများ၏ ခန့်မှန်းခြေ တစ်ဝက်ခန့်အတွက် အစာရှာဖွေရန်နှင့် မျိုးပွားရန် နေထိုင်ရာနေရာကို ပံ့ပိုးပေးသည်။",
+      "teacher_response_sha256": "5dacf661b99b3ea52808ff8cf734bc05339b24882350703dc813960be8514ffe",
+      "fusion_response_sha256": "7df99d8687880bea1981ad21aeeaad97890714a9a99c421c263b7f2a41b96631",
+      "panel": "r32-p0-risk-source-fusion-v1",
+      "relation_review": "PASS",
+      "note": "Concessive relation retained; fraction quarter becomes half and invertebrates mistranslated."
+    },
+    {
+      "id": "gemini-scale01-zh-my-001344",
+      "direction": "zh-my",
+      "kinds": [
+        "contrast"
+      ],
+      "domain": "business",
+      "source": "对公账户的年检资料已经提交给开户行，但印鉴变更手续还需法定代表人亲自到场签字。",
+      "reference": "ကော်ပိုရေးရှင်းအကောင့်၏ နှစ်စဉ်စစ်ဆေးရေးအချက်အလက်များကို အကောင့်ဖွင့်ထားသောဘဏ်သို့ တင်သွင်းပြီးဖြစ်သော်လည်း တံဆိပ်ခေါင်းပြောင်းလဲခြင်းလုပ်ငန်းစဉ်အတွက် တရားဝင်ကိုယ်စားလှယ်ကိုယ်တိုင် လာရောက်လက်မှတ်ထိုးရန် လိုအပ်သေးသည်။",
+      "teacher": "ကော်ပိုရေးတစ် အကောင့်၏ နှစ်စဉ်စစ်ဆေးမှု စာရွက်စာတမ်းများကို အကောင့်ဖွင့်ထားသည့် ဘဏ်သို့ တင်သွင်းပြီးဖြစ်သော်လည်း တံဆိပ်တုံး ပြောင်းလဲခြင်း လုပ်ထုံးလုပ်နည်းအတွက် ဥပဒေအရ ကိုယ်စားလှယ်လောင်းက ကိုယ်တိုင် လာရောက်၍ လက်မှတ်ရေးထိုးရန် လိုအပ်သေးသည်။",
+      "fusion": "အများပြည်သူဆိုင်ရာ ဘဏ်ငွေတိုက်စာရင်း၏ နှစ်စဉ်စစ်ဆေးမှု အချက်အလက်များကို ဘဏ်ခွဲသို့ တင်သွင်းပြီးဖြစ်သော်လည်း ဘဏ်စာရင်းအမှတ်အသား ပြောင်းလဲရေး လုပ်ငန်းစဉ်အတွက် ဥပဒေအရ တာဝန်ခံသူကိုယ်တိုင် ကိုယ်တိုင်ရောက်ရှိ၍ လက်မှတ်ရေးထိုးရန် လိုအပ်သေးသည်။",
+      "teacher_response_sha256": "a13004d69eb2d413ee64151463c745f113ff2a1d2e0e4a03a50da96b5bfbe426",
+      "fusion_response_sha256": "5cf15beee4fbee2ecf988a9553b616b970d9e5504d86bf12468e54783bdd199d",
+      "panel": "r32-i10-retention-probe-v1",
+      "relation_review": "PASS",
+      "note": "Already submitted vs still requiring personal signature contrast preserved; corporate account and seal terminology degraded."
+    },
+    {
+      "id": "gemini-scale01-my-zh-001191",
+      "direction": "my-zh",
+      "kinds": [
+        "conditional",
+        "contrast"
+      ],
+      "domain": "context",
+      "source": "ကုန်ပစ္စည်းပျက်စီးမှုအတွက် လျော်ကြေးကို ငွေသားပြန်အမ်းမယ့်အစား နောက်တစ်ခေါက်မှာယူမှုမှာ ခုနှိမ်ပေးမယ်ဆိုရင် ကျွန်တော်တို့ဘက်က လက်ခံနိုင်ပါတယ်။ ဒါပေမဲ့ ပျက်စီးသွားတဲ့အရေအတွက်ကိုတော့ ဓာတ်ပုံမှတ်တမ်းနဲ့အတူ ဒီနေ့အတည်ပြုပေးပါ။",
+      "reference": "如果货物损坏的赔偿不以现金退还，而是在下一次订购时给予折扣，我们这边可以接受。不过，损坏的数量还请连同照片记录于今天确认。",
+      "teacher": "对于商品损坏的赔偿，如果不以现金退款的方式，而是在下次下单时予以抵扣，我们这边可以接受。不过，请连同照片记录一起，于今天确认损坏的数量。",
+      "fusion": "货物损坏的赔偿金，我们这边可以接受不现金返还、而是下次下单时直接抵扣的方案。不过，损坏的数量我们会随照片记录于今日确认。",
+      "teacher_response_sha256": "f14795a418e9e577cba4448a628585eacba6f8c91e724e29e344e53fb4da689f",
+      "fusion_response_sha256": "81d0c71091e5930cc5321c2e1bcd345d6582e81f03856cbdc30894330dc3e8b2",
+      "panel": "r32-i25-source-screen-v1",
+      "relation_review": "PASS",
+      "note": "Conditional offer expressed as acceptance of proposed offset, contrast retained; recipient request becomes speaker promise (known I25)."
+    },
+    {
+      "id": "gemini-scale01-my-zh-000029",
+      "direction": "my-zh",
+      "kinds": [
+        "conditional"
+      ],
+      "domain": "business",
+      "source": "ပစ္စည်းလက်ခံရရှိပြီး သုံးရက်အတွင်း ချို့ယွင်းချက်တွေ့ရှိပါက အသစ်ပြန်လဲပေးပါမည်။",
+      "reference": "收货后三天内如发现质量问题，我们将为您免费更换新品。",
+      "teacher": "收到货物后三日内若发现瑕疵，将予以换新。",
+      "fusion": "若收到商品后三天内发现缺陷，将予以换新。",
+      "teacher_response_sha256": "2b0fd4382c643ee44ea3a50ab122fa10ff5561fba364ac138bbb05e15b09dac8",
+      "fusion_response_sha256": "68f00d48ca07ac3f83dfb6a9f6a8aa61c4c007ef1e3cea4e943e013614d7580c",
+      "panel": "r32-i25-source-screen-v1",
+      "relation_review": "PASS",
+      "note": "Conditional exchange within three days preserved; reference free-of-charge not explicit in source."
+    },
+    {
+      "id": "gemini-scale01-my-zh-001351",
+      "direction": "my-zh",
+      "kinds": [
+        "negation"
+      ],
+      "domain": "colloquial",
+      "source": "အစည်းအဝေးက မပြီးသေးလို့ ခဏနေမှ ပြန်ခေါ်လိုက်မယ်နော်။",
+      "reference": "会还没开完呢，过会儿再给你回电话啊。",
+      "teacher": "会议还没结束，过一会儿我再打给您哦。",
+      "fusion": "会议还没结束，等会儿再叫回来哦。",
+      "teacher_response_sha256": "e7d79b80bea1825ffa3612be0006d8a9920d35b2d5b4bbadda44f1b1a0ddabf7",
+      "fusion_response_sha256": "bd3869f66577cf6d0875094ac975ad0637b5ef11441524d93d11c4a43a74571a",
+      "panel": "r32-i10-retention-probe-v1",
+      "relation_review": "PASS",
+      "note": "Meeting not finished preserved; call back mistranslated as call/summon back."
+    },
+    {
+      "id": "gemini-scale01-my-zh-001736",
+      "direction": "my-zh",
+      "kinds": [
+        "contrast"
+      ],
+      "domain": "business",
+      "source": "ဝယ်ယူထားတဲ့ လေအေးပေးစက်က အာမခံကာလအတွင်း ဖြစ်ပေမယ့် ပြင်ပထိခိုက်မှုကြောင့် ပျက်စီးရင် ပြင်ဆင်ခ ကောက်ခံမှာ ဖြစ်ပါတယ်။",
+      "reference": "所购空调虽在保修期内，但若因外力撞击导致损坏，仍需收取维修费用。",
+      "teacher": "已购买的空调仍在保修期内，但如果因外部撞击而损坏，则会收取维修费。",
+      "fusion": "您购买的空调虽在保修期内，但若因外部撞击导致损坏，仍需收取维修费。",
+      "teacher_response_sha256": "565736fcf1f79d47625bff82c0cbcc28d1f18493a3e7aeb769bfc54bc5141e3e",
+      "fusion_response_sha256": "10d66f48ce5ef6b35360149a3167ce3e55efba9a42d503e5a51d2d8d276f8aba",
+      "panel": "r32-p0-risk-source-fusion-v1",
+      "relation_review": "PASS",
+      "note": "Concessive warranty plus external-damage condition and fee all preserved."
+    }
+  ],
+  "limits": "Selected ten of eleven marker-positive existing Fusion rows, heuristic lexical markers overlap and can misclassify. Builder review of relation only; no representative quality estimates, no independent gold, no new training admission.",
+  "readback_job": "job_01M94A16DV000AH1KNRAGJB4CD",
+  "status": "SCOPED_EXISTING_SOURCE_RELATION_REVIEW",
+  "counts": {
+    "pass": 9,
+    "partial": 1
+  },
+  "decision": "No repeated isolated relation/polarity-loss mechanism established. Several existing content-word, quantity and actor errors occur despite retained relation; do not reuse them as novel evidence or admit new training. Future source-distinct screening should focus on broad translation fidelity only when an evidence-backed mechanism is identified."
+}
