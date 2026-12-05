@@ -37,14 +37,14 @@ from sacrebleu.metrics import CHRF
 lex=rd(A/"lexicon.json","689675361ed8b0d1ce43ca9a5fd1f2134e164797e6c0189e709f8a4d9fe33be5")
 diag=rd(A/"result.json","5fe49fcff3cc7894c4277f4695f3d5739f69d7afc94c619b8d10d3c9e51cd4f9")
 # Actual new heldout Fusion student rollout outputs, not fit or witness rows.
-Q=D/"ngram-student-rollout-v1";p=rd(Q/"plan.json","152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9");cap=rd(Q/"result.json");assert cap["plan_sha256"]==sha(Q/"plan.json") and cap["witness_exact"]
+Q=D/"ngram-student-rollout-v1";p=rd(Q/"plan.json","152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9");cap=rd(Q/"result.json","ae34947ee8c677dffc864c017225ab81047c7d69502e30855b63265d9a44fe09");assert cap["plan_sha256"]==sha(Q/"plan.json") and cap["witness_exact"]
 for k,h in cap["files"].items():assert sha(Q/k)==h
 F=R/"r31-scale-training-v1/risk-frozen-v1/dataset-frozen";trp=F/"train-lineage.jsonl";assert sha(trp)=="81f4a7503bad0b80395b5ee9c108a11c95d5232bf6cebd5ad998de641d608018"
 train=[json.loads(s) for s in trp.read_text().splitlines()]
 dev=rd(R/"r31-k64-small-v1/flores-zhmy200.json","2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63")["rows"]
 norm=lambda s:regex.sub(r"[\p{Z}\p{P}\p{C}]","",U.normalize("NFKC",s)).casefold()
 exclude={norm(r["source"]) for r in train+dev};groups={r["article"] for r in train}
-held=[r for r in cap["rows"] if r["split"]=="holdout"];assert len(held)==16
+held=[dict(r,direction={0:"zh-my",1:"my-zh"}[r["direction"]]) for r in cap["rows"] if r["split"]=="holdout"];assert len(held)==16
 assert all(norm(r["source"]) not in exclude and r["group"] not in groups for r in held)
 panel={"rows":[r for r in held if r["finish"]=="stop"]};out={r["id"]:r for r in panel["rows"]}
 print("ISOLATION",len(out),"excluded",[r["id"] for r in held if r["finish"]!="stop"],flush=True)
