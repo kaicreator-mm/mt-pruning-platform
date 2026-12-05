@@ -3,9 +3,12 @@ Matched CE vs 0.5 CE + 0.5 KD on identical frozen parameters and real candidate 
 """
 import pathlib as P,json,hashlib,sys,math,collections as C,importlib.util,fcntl,time
 R=P.Path.home()/".cache/mt-pruning";D=R/"r32-capability-recovery-v2";W=D/"teacher-cache-v1"
-RUN="r32-kd-backward-v1";BASE=R/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py"
+RUN="r32-kd-backward-v2";BASE=R/"r29-k64-qlora-feas-v1/nf4-feasibility-v3.py"
 def sha(p):
-    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+    return h.hexdigest()
 def read(p):return json.loads(p.read_text())
 def check(p,h):assert sha(p)==h,str(p)
 def load(p,name):
@@ -49,7 +52,7 @@ import torch.nn.functional as F
 assert torch.cuda.is_available() and torch.cuda.get_device_capability()==(7,0) and "sm_70" in torch.cuda.get_arch_list()
 torch.set_num_threads(4);torch.manual_seed(127);torch.cuda.manual_seed_all(127)
 m=load(BASE,"r32base");kd=load(D/"sparse_kd.py","r32kd");reader=m.Reader()
-O=D/"kd-backward-v1";O.mkdir(mode=0o700)
+O=D/"kd-backward-v2";O.mkdir(mode=0o700)
 try:
     model=m.Model(reader);iv=m.inventory(model)
     assert iv["routed_quantized_linear"]==9024 and len(reader.used)==9649
