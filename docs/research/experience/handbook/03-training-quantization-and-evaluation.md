@@ -98,6 +98,23 @@ R32 本轮新增 [boundary-fact-probe.py](https://github.com/kaicreator-mm/mt-pr
 
 证据：native200 3f9e5b9d1418413cff167f60e7ddefdab54c1853e5530085ebcff9b755516f1a；配对分析 8d6db827b2f041dacde68fb01e620f06c39493cb58881697691ee69532ea8f94；14样本诊断 d8a6810322c34ef243ca7f317c4dabc0bc7c81d4b936b7f78cfa13e50dad30d9；新margin plan98506c50b00d52bdea261408ff2c51678216fc77a475a84803a103cc1ed6b6c3。原始记录见[R32 #30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30)。
 
+### 4.3 目标路径决策差距与多分词路径（EXP-023）
+
+实际三K64 MP模型无hook fixed-prefix probe完成，8训练目标、24原始trace文件、95个位置。逐样本原始自由生成与确切目标token对齐，采用同一partial-offload探针；不是直接复现all-GPU native部署计算图。目标token margin = logit(target) - max_j logit(j)，rank=1+高于target的logit数量；NLL取相同给定正确prefix的目标概率。对于free-generation首次token分歧，同时记录当时实际竞争token及其与probe argmax是否一致。切勿从corrected-prefix的后续高概率推出学生实际能走到这些位置。
+
+|方向|focus positions|base NLL/rank1数|CE NLL/rank1数|weighted NLL/rank1数|
+|---|---:|---:|---:|---:|
+|zh-my|87|.671634/70|.611519/71|.602135/73|
+|my-zh|8|4.717678/2|4.223157/2|3.759787/2|
+
+三模型的八条首次分歧位置完全一致，正确目标token均未成为top1。首次分歧margin均值 -5.334153/-4.899588/-4.561745。实际竞争token复现8/8、7/8、7/8，明确保留两个运行时replay不一致。189的rank392→289→262、margin -10.2327→-8.2248→-7.5660；单token360 rank590→428→312、margin -9.7084→-9.0774→-8.3627；66 margin -2.6652→-2.0831→-1.8104；18与19的margin -1.0726→-1.2722→-1.3412反而变差。当前更新确实改善若干目标概率，但不能说已恢复正确生成决策。
+
+真正的语义错误不是某一个token的不同。实际360目标使用单token，错误输出320由3/2/0三个token组成，首个3也是合法360路径前缀；缅语首差异还可能落在未完整解码的UTF8字节片段。用源文确定完整语义，允许多种合法分词或同义改写。对于数字，可枚举ASCII数字串的所有存在于词表的数字only切分，在相同前缀、相同非数字后缀token下计算每条路径sum(logp)，再对明确互异的候选路径logsumexp。此结果只是所枚举路径的部分概率质量，不能称数字语义的全概率：跨数字边界合并token、空格、其他数字形式或合法改写仍可能存在。
+
+已实际准备4例(189 vs 1/61,66 vs 6/60,360 vs 320,18 vs 19)共24条显式路径并提交K128 Q4和三K64 MP探针。需检验共享prefix计算一致性、每条路径完整性及对照结果后再决定是否需要更强更新或语义路径级目标，不预先认定新方法有效。教师与学生精度混杂仍须保留。14样本逐项builder源文评价已保存，非正式人工金标。
+
+证据：margin result 6fa8aa8b45245d262dbe62f84189b0765b61a0ddfb02c8de5c4feb9cd2865f9b；source fact review 7e782b9a9881d37eac2b5d5f57e90617b214949c52101b872ac901264f46f4ca；numeric-path plan 9e14407870c9d0c00bcc17e5e77a6597a8da663c393d8b2710dc6b77d2893b5d。
+
 ## 5. 真实质量、指标与解码
 
 每项报告实际自由生成，固定原始模型/精度/协议/manifest。原始metric较高为好时 delta=candidate−baseline，允许下降g则delta≥−g，且必须完整覆盖所有方向/ID。历史错误符号接受任意下降、all()在空集合返回真，必须先验证完整性（HIST-002）。避免平均分掩盖最重要任务。
