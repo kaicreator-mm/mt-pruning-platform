@@ -403,7 +403,7 @@
     {
       "id": "I23",
       "priority": "P0",
-      "state": "FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED",
+      "state": "COMPLETE_SCOPED_FACT_ALIGNED_DECISION_PATH_BASELINE_V2",
       "depends_on": [
         "I21"
       ],
@@ -415,7 +415,7 @@
     }
   ],
   "latest_wave": {
-    "experience": "EXP-150",
+    "experience": "EXP-155",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -1187,7 +1187,7 @@
       "latest_gpu_util": 83
     },
     "I23": {
-      "status": "FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED",
+      "status": "COMPLETE_SCOPED_FACT_ALIGNED_DECISION_PATH_BASELINE_V2",
       "existing_baseline_commit": "ba5770ae70a245175b8126f5b92b4b097191bbcf",
       "source_manifest_commit": "c7bfff3115a06ad1a4a24c49f8ddaf8ccbf52fb6",
       "source_manifest_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
@@ -1199,9 +1199,9 @@
       "teacher_old_sequence_positive": 4,
       "fusion_old_first_positive": 2,
       "fusion_old_sequence_positive": 2,
-      "deployment_verified": false,
-      "actual_execution": false,
-      "blocker": "UNRESOLVED_TOOL_DEPLOYMENT_REFUSAL: EXP-143–144 reports a safety refusal before confirmed dispatch; original rejection text/code and remediation are not present in retrieved records. Gateway history inspection (two pages, 200 jobs around relevant time) found no matching I23 deployment job. No evidence of a server-side permission denial or user-authorization deficit; Owner requested resolution. Latest verified host state load0.36, GPU0MiB, locks free, 149575270400 bytes free. Do not bypass refusal or mark resolved absent explicit clearance.",
+      "deployment_verified": true,
+      "actual_execution": true,
+      "blocker": "RESOLVED_NORMAL_ROUTE: the prior UNRESOLVED_TOOL_DEPLOYMENT_REFUSAL was a pre-dispatch tool refusal inside an earlier session; no server-side permission denial exists. Clearance is the Owner-dispatched I23 task instructing deployment and real capture after eligibility verification. Direct SSH read-only verification found all four locks free, no holder, GPU idle and every admission condition satisfied. No permission, resource threshold or lease rule was modified; the original refusal text stays unrecoverable.",
       "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
       "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
@@ -1240,32 +1240,374 @@
         "incumbent_protection": 5,
         "diagnostic_only": 1
       },
-      "latest_resource_probe": "job_01M93WM5QX00YCFDV99W1YNQHD",
+      "latest_resource_probe": "local_agent_ssh_readonly_2026-12-05T20:40:04Z",
       "latest_gpu_mib": 0,
       "latest_gpu_util": 0,
-      "latest_load1": 0.36,
+      "latest_load1": 2.12,
       "controller_commit": "b1fdd743af08ef10ac5ac614645db994ae5e91e6",
       "controller_blob": "504194fc6eb735478a2e4865a2aa28cc0f7bab27",
       "controller_sha256": "f43e29c659a5fbf8a4a996288d6269b7ea626ac08ab44ee0d119c4881e4cbdbf",
       "controller_syntax_pass": true,
-      "controller_runtime_verified": false,
+      "controller_runtime_verified": true,
       "logical_cpu_count": 16,
-      "resource_observation": "GPU idle, all shared locks free, 149575270400 bytes available at last verified probe",
+      "resource_observation": "After terminal: GPU 0MiB/0%, four units inactive/success with tree terminated, lease released, 154930249728 bytes free.",
       "v2_integration_scope": "SYNTHETIC_ANALYZE_ONLY",
       "v2_integration_test_commit": "9ef9ada3252455c3460cea030becb7f7015b5794",
       "v2_integration_checks": 7,
       "v2_exact_source_sha256": "4488e469e3144c835cb8ae2e3ae7d1510ff8a368363da43ca5ee0f0936d5056d",
       "blocker_diagnosis": {
-        "status": "ORIGINAL_REFUSAL_REASON_UNVERIFIED",
+        "status": "RESOLVED_BY_EXPLICIT_OWNER_DISPATCH_AND_ACTUAL_EXECUTION",
         "historical_comment": 7443062529,
         "owner_requested_resolution": true,
         "history_pages": 2,
         "matching_deployment_job": false,
         "documented_remediation_available": false,
         "resource_probe": "job_01M93WM5QX00YCFDV99W1YNQHD",
-        "deployment_verified": false,
-        "actual_execution": false
-      }
+        "deployment_verified": true,
+        "actual_execution": true,
+        "original_refusal_text_recoverable": false,
+        "server_side_permission_denial": false,
+        "clearance_source": "Owner-dispatched I23 task brief (verify eligibility, then deploy pinned V2 assets and capture 64 real trajectories)",
+        "lease_rules_modified": false,
+        "permissions_modified": false,
+        "thresholds_modified": false
+      },
+      "deployment": {
+        "method": "exact git blob bytes from the object store (Windows worktree is CRLF), transferred with tar --keep-old-files under umask 077; nothing overwritten",
+        "target_dir": "~cc/.cache/mt-pruning/r32-capability-recovery-v2",
+        "files": {
+          "i23-decision-path-v2.py": {
+            "git_blob": "8239a2f5f42ebc0e511e8c7bae2a868527af83c9",
+            "sha256": "4488e469e3144c835cb8ae2e3ae7d1510ff8a368363da43ca5ee0f0936d5056d"
+          },
+          "i23-decision-source-manifest-v2.json": {
+            "git_blob": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477",
+            "sha256": "91b7111ad38fb576229bf015c78db54d2e89ec501289ff712da7f5cb4bc33ede"
+          },
+          "run-i23-decision-path-v2.sh": {
+            "git_blob": "504194fc6eb735478a2e4865a2aa28cc0f7bab27",
+            "sha256": "f43e29c659a5fbf8a4a996288d6269b7ea626ac08ab44ee0d119c4881e4cbdbf"
+          }
+        },
+        "prepare_dry_run": {
+          "scope": "exact committed prepare() with output redirected to a scratch dir that was removed; real output dir untouched",
+          "plan_sha256": "fd668dcb8f959a94603b1cbb454144ae62a10b736e39646e68f468bc6fc21a11",
+          "rows": 32,
+          "unique_prefixes": 16,
+          "matched_real_prepare": true
+        }
+      },
+      "execution": {
+        "controller": "scripts/r32-recovery/run-i23-decision-path-v2.sh unchanged at the pinned blob",
+        "launched_utc": "2026-12-05T20:32:43Z",
+        "pid": 699107,
+        "launch_mode": "nohup+setsid plain process with pidfile; every stage ran under the existing lease-step; no retry, no gate change",
+        "controller_log_sha256": "0f43c8962008bb81babbe17c80c8029bc953d00253d519c63fcb30d7518332e9",
+        "controller_log_lines": 84,
+        "lease_refusals": 0,
+        "stages": {
+          "prepare": {
+            "kind": "cpu",
+            "acquire_utc": "2026-12-05T20:32:43Z",
+            "max_minutes": 15,
+            "admitted_load1": 0.0,
+            "gpu_used_mib_at_admit": 0,
+            "release_utc": "2026-12-05T20:33:05Z",
+            "rc": 0,
+            "result": "success",
+            "tree_terminated": true,
+            "wall_ms": 21944,
+            "cpu_sec": 20.19,
+            "host_memory_peak_bytes": 2334715904
+          },
+          "teacher": {
+            "kind": "gpu",
+            "acquire_utc": "2026-12-05T20:33:05Z",
+            "max_minutes": 25,
+            "admitted_load1": 0.29,
+            "gpu_used_mib_at_admit": 0,
+            "release_utc": "2026-12-05T20:35:53Z",
+            "rc": 0,
+            "result": "success",
+            "tree_terminated": true,
+            "wall_ms": 168095,
+            "cpu_sec": 947.077,
+            "host_memory_peak_bytes": 1212588032
+          },
+          "fusion": {
+            "kind": "gpu",
+            "acquire_utc": "2026-12-05T20:35:54Z",
+            "max_minutes": 25,
+            "admitted_load1": 4.08,
+            "gpu_used_mib_at_admit": 0,
+            "release_utc": "2026-12-05T20:39:18Z",
+            "rc": 0,
+            "result": "success",
+            "tree_terminated": true,
+            "wall_ms": 203466,
+            "cpu_sec": 1305.858,
+            "host_memory_peak_bytes": 1239556096
+          },
+          "analyze": {
+            "kind": "cpu",
+            "acquire_utc": "2026-12-05T20:39:19Z",
+            "max_minutes": 15,
+            "admitted_load1": 4.62,
+            "gpu_used_mib_at_admit": 0,
+            "release_utc": "2026-12-05T20:39:24Z",
+            "rc": 0,
+            "result": "success",
+            "tree_terminated": true,
+            "wall_ms": 4790,
+            "cpu_sec": 3.755,
+            "host_memory_peak_bytes": 116838400
+          }
+        }
+      },
+      "result": {
+        "result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
+        "plan_sha256": "fd668dcb8f959a94603b1cbb454144ae62a10b736e39646e68f468bc6fc21a11",
+        "inputs_sha256": "3191d75c772d357088517603689e10188983b5468e1c836ce3ca9d6eb64d16b7",
+        "sha_lists": {
+          "prepare": "703fb1246d1a4140d93ec7dfe262225b1ffe45f7a273efa9fdb009bd3ce31ffb",
+          "teacher": "1c6e4d70449b09af32c34aacfe302cd94ef254ad1b84a2b8c14bdc6d6b917b15",
+          "fusion": "b585e575fb1a2e8c17d7c0856775c5278d500942e172e4651e37683c08ceaa5d"
+        },
+        "raw_files": 64,
+        "teacher_files": 32,
+        "fusion_files": 32,
+        "source_pairs": 16,
+        "raw_bytes": 1623057512,
+        "output_bytes": 1623247686,
+        "decode_steps_per_model": 1679,
+        "forced_tokens_per_model": 1513,
+        "max_path_tokens": 413,
+        "committed": {
+          "result": {
+            "path": "docs/research/r32-i23-actual-result-v2.json",
+            "sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb"
+          },
+          "readback": {
+            "path": "docs/research/r32-i23-actual-readback-v2.json",
+            "sha256": "fcab9d0d5fd735a92cc6192f34e58f5d278a2b2722978a60d68b6a2a3e171dd5"
+          },
+          "route_summary": {
+            "path": "docs/research/r32-i23-actual-route-summary-v2.json",
+            "sha256": "9f25589442355a1e55bed3fe58e5fda9540792b742bd681bae018426179ba002"
+          }
+        },
+        "scripts": {
+          "route_summary": {
+            "path": "scripts/r32-recovery/i23-v2-route-summary.py",
+            "sha256": "0888d969801123f77bd95e9fa018e61b7b8844a415f1a17b20d796384c8348d6"
+          },
+          "independent_readback": {
+            "path": "scripts/r32-recovery/i23-v2-independent-readback.py",
+            "sha256": "e00c9c1c57e1ac74ba2f9324c4e625f27309535246419840865989789d71144d"
+          }
+        },
+        "prefix_guard": {
+          "equal_within_model_pairs": 32,
+          "distinct_between_models": 16,
+          "independent_logp_comparisons": 128,
+          "max_abs_logp_error": 3.060968701272017e-15
+        },
+        "teacher": {
+          "all": {
+            "n": 16,
+            "first_positive": 16,
+            "suffix_positive": 14,
+            "sequence_positive": 16,
+            "mean_positive": 16,
+            "first_sequence_disagree": 0
+          },
+          "zh_my": {
+            "n": 8,
+            "first_positive": 8,
+            "suffix_positive": 8,
+            "sequence_positive": 8,
+            "mean_positive": 8,
+            "first_sequence_disagree": 0
+          },
+          "my_zh": {
+            "n": 8,
+            "first_positive": 8,
+            "suffix_positive": 6,
+            "sequence_positive": 8,
+            "mean_positive": 8,
+            "first_sequence_disagree": 0
+          },
+          "sequence_min": 3.401128656934251,
+          "sequence_max": 32.641214313593395
+        },
+        "fusion": {
+          "all": {
+            "n": 16,
+            "first_positive": 9,
+            "suffix_positive": 7,
+            "sequence_positive": 10,
+            "mean_positive": 9,
+            "first_sequence_disagree": 3
+          },
+          "zh_my": {
+            "n": 8,
+            "first_positive": 3,
+            "suffix_positive": 4,
+            "sequence_positive": 5,
+            "mean_positive": 5,
+            "first_sequence_disagree": 2
+          },
+          "my_zh": {
+            "n": 8,
+            "first_positive": 6,
+            "suffix_positive": 3,
+            "sequence_positive": 5,
+            "mean_positive": 4,
+            "first_sequence_disagree": 1
+          },
+          "recovery_rows": {
+            "first_positive": 3,
+            "sequence_positive": 4
+          }
+        },
+        "routes": {
+          "teacher_fact_candidate": {
+            "teacher": {
+              "n": 7,
+              "first_positive": 7,
+              "suffix_positive": 7,
+              "sequence_positive": 7,
+              "mean_positive": 7,
+              "first_sequence_disagree": 0
+            },
+            "fusion": {
+              "n": 7,
+              "first_positive": 2,
+              "suffix_positive": 2,
+              "sequence_positive": 3,
+              "mean_positive": 3,
+              "first_sequence_disagree": 3
+            },
+            "forced_vs_free": {
+              "FORCED_CONTRAST_FREE_RECOVERY": 4,
+              "FORCED_REFERENCE_FREE_RECOVERY": 3
+            },
+            "teacher_complete_path": {
+              "CONTRAST": 0,
+              "REFERENCE": 7
+            }
+          },
+          "source_target_required": {
+            "teacher": {
+              "n": 3,
+              "first_positive": 3,
+              "suffix_positive": 2,
+              "sequence_positive": 3,
+              "mean_positive": 3,
+              "first_sequence_disagree": 0
+            },
+            "fusion": {
+              "n": 3,
+              "first_positive": 1,
+              "suffix_positive": 1,
+              "sequence_positive": 1,
+              "mean_positive": 0,
+              "first_sequence_disagree": 0
+            },
+            "forced_vs_free": {
+              "FORCED_CONTRAST_FREE_RECOVERY": 2,
+              "FORCED_REFERENCE_FREE_RECOVERY": 1
+            },
+            "teacher_complete_path": {
+              "CONTRAST": 0,
+              "REFERENCE": 3
+            }
+          },
+          "incumbent_protection": {
+            "teacher": {
+              "n": 5,
+              "first_positive": 5,
+              "suffix_positive": 4,
+              "sequence_positive": 5,
+              "mean_positive": 5,
+              "first_sequence_disagree": 0
+            },
+            "fusion": {
+              "n": 5,
+              "first_positive": 5,
+              "suffix_positive": 3,
+              "sequence_positive": 5,
+              "mean_positive": 5,
+              "first_sequence_disagree": 0
+            },
+            "forced_vs_free": {
+              "FORCED_REFERENCE_FREE_PROTECTION": 5
+            },
+            "teacher_complete_path": {
+              "CONTRAST": 0,
+              "REFERENCE": 5
+            }
+          },
+          "diagnostic_only": {
+            "teacher": {
+              "n": 1,
+              "first_positive": 1,
+              "suffix_positive": 1,
+              "sequence_positive": 1,
+              "mean_positive": 1,
+              "first_sequence_disagree": 0
+            },
+            "fusion": {
+              "n": 1,
+              "first_positive": 1,
+              "suffix_positive": 1,
+              "sequence_positive": 1,
+              "mean_positive": 1,
+              "first_sequence_disagree": 0
+            },
+            "forced_vs_free": {
+              "FORCED_REFERENCE_FREE_DIAGNOSTIC": 1
+            },
+            "teacher_complete_path": {
+              "CONTRAST": 0,
+              "REFERENCE": 1
+            }
+          }
+        },
+        "fusion_reference_preferred_recovery_ids": [
+          "-my-zh-000851",
+          "-my-zh-001643",
+          "-zh-my-000787",
+          "-zh-my-001546"
+        ],
+        "fusion_contrast_preferred_recovery_ids": [
+          "-my-zh-000202",
+          "-my-zh-000398",
+          "-my-zh-000552",
+          "-zh-my-000159",
+          "-zh-my-000807",
+          "-zh-my-001370"
+        ],
+        "max_abs_eos_delta": 0.00019665705886359375
+      },
+      "resource_usage": {
+        "gpu_peak_mib": 9181,
+        "gpu_peak_util_pct": 75,
+        "gpu_sampling": "1 s interval, 375 samples, 2026-12-05T20:33:06Z to 2026-12-05T20:39:17Z",
+        "wall_total_sec": 398,
+        "cpu_time_total_sec": 2276.88,
+        "host_memory_peak_bytes": 2334715904,
+        "disk_free_before_bytes": 156637790208,
+        "disk_free_after_bytes": 154930249728,
+        "output_bytes": 1623247686
+      },
+      "cleanup": {
+        "status": "NOTHING_TO_RECLAIM_FROM_THIS_RUN",
+        "retained": "64 raw captures, plan, inputs, three hash lists, result, controller log and the three deployed pins are evidence or rebuild inputs",
+        "scratch_dryrun_dir_removed": true,
+        "other_candidates": "unchanged since EXP-154: remaining large FP16 files are protected or have unverified dependencies, so nothing else was deleted"
+      },
+      "limits": "16 historical TRAIN development sources with canonical forced paths. Sequence preference carries token length and wording bias; EOS deltas are numerically negligible. Forced-path preference is a local probability diagnostic and differs from free-generation outcome in 4 of 10 recovery sources. Historical free outputs are not independent gold. No training admission, mask selection, candidate promotion or quality claim; native200/dev untouched."
     },
     "artifact_cleanup": {
       "status": "COMPLETE_VERIFIED",
