@@ -172,3 +172,11 @@ I08实际controller job_01M935V0ZK0048FHGEHKWP9J2J，plan a2ba8dd484dee2db676687
 ### 波次四 I08 实际终态（EXP-108–109）
 
 I08 controller exit0，16条真实路径，result8595cf6b73df1bc6f9b2d205e8c66289639aafb2e49f8677050bb3bb1681a47b。Fusion/CE/contrast均值margin time .012657/.017134/.011268、fraction .020176/.019869/.024385、action -.930134/-.275209/-.172769、role -.609142/-.160959/-.078474；对比损失3/4局部改善但无任务质量晋级，role累计与均值符号不同。CPU真实checkpoint几何job_01M9368B4G00EP6EVFEND84XT1 exit0，result689bbabd5bf605e6038c71026fa5b4a7d21e015bf6402e1c847cd41076d62d0c；两臂2BA更新cosine .970511，差分范数为CE的24.3252%，未证明因果。下一研究取舍：区分共同与差异更新、保护Fusion原能力，需独立有界假设，不自动扩量。I07保持BLOCKED_QUALITY_GATE，K48暂停。经验127条（109 ongoing+18 historical），双分支共同blob799ab87aa791912a6263f9bf05db14e6904ee71c。
+
+### 波次五 I09：单一差分更新干预（EXP-110–111）
+
+| ID | 优先级 | 状态 | 依赖与范围 |
+| --- | --- | --- | --- |
+| I09 | P0 | RUNNING_FIXED_DIFFERENCE_INTERVENTION | I08实际终态；W0+(Δcontrast−ΔCE)，固定系数1，复用W0/W0+C/W0+C+D，新增唯一第四格，不训练。 |
+
+前置真实证据：I06两臂负终态、I08局部3/4改善与更新cosine .970511。助手CPU合成矩阵验证：float32预舍入C+(T−C)=T误差9.536743e−7，差分低秩拼接等价，F16结果有限。导出代码0b3e248，固定父checkpoint/训练计划/锚点，重构原两部署模型672目标hash，校验336修改目标/430未修改tensor及非目标原字节。controller2f6d466、job_01M936V6M700VD3P8KESJ64NG3已启动，检查时未取得导出或推理终态。只新增native200 202请求、dev16 18请求和8原冻结路径，复用全部三个历史臂，不扫参数。四臂配对分析代码7cf31ef已提交；Gateway 4/4并发上限拒绝分析脚本部署（未启动），待空闲槽位再部署，不抢占其他项目。D只是两个训练更新的差异，非因果梯度分解；四臂交互为描述性，不能替代任务质量。I07仍阻塞，K48暂停。
