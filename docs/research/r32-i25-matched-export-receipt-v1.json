@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_I25_MATCHED_EXPORT_COMPLETE_NOT_QUALITY",
+  "job": "job_01M946KY5Q00S9Y03AVNPH016W",
+  "readback": "job_01M946TAWW00NMS3MYQ03FQ2TV",
+  "arms": {
+    "ce": {
+      "anchor_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "arm": "ce",
+      "changed_elements": 731474662,
+      "checkpoint_sha256": "b995dc6b05b0513c3a375df695e519af0adad7b7a46befe991c9784a88deabee",
+      "limits": "Export overlays actual updated adapters onto exact Fusion F16 targets, all other bytes copied. NF4 training vs MP inference not equivalent. No-op copies original anchor. Actual load/generation next, not quality.",
+      "output_bytes": 11294002976,
+      "output_sha256": "be7c36121e09c44f6cd1c68b24ff15ecb41b6acfb9a60eefda358b0968bc6bf7",
+      "status": "ACTUAL_I25_MATCHED_ARM_EXPORT",
+      "targets": 336,
+      "training_result_sha256": "ce3dc70253c194f53c4c4895a9d0a8b03774fc9b38053306f711b8964bebfb04",
+      "untouched": 430,
+      "zero_arithmetic_byte_equal": 203
+    },
+    "first": {
+      "anchor_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "arm": "first",
+      "changed_elements": 730619326,
+      "checkpoint_sha256": "42fd45a7d19c591601949749b643320f2a66f07ff0594c5756dc4bf891f1280b",
+      "limits": "Export overlays actual updated adapters onto exact Fusion F16 targets, all other bytes copied. NF4 training vs MP inference not equivalent. No-op copies original anchor. Actual load/generation next, not quality.",
+      "output_bytes": 11294002976,
+      "output_sha256": "a63326b07758ee4bdca6944e10ce0776908c3dd1d5d9ba06a721ae8d89eb3e11",
+      "status": "ACTUAL_I25_MATCHED_ARM_EXPORT",
+      "targets": 336,
+      "training_result_sha256": "2938fc99b937581e523aedde63039734e7ad727557c7ee016b708f985c0702da",
+      "untouched": 430,
+      "zero_arithmetic_byte_equal": 203
+    }
+  },
+  "export_result_sha256": {
+    "ce": "3ae21d2e51bc1aa3813188a22fe11a9981220c375036cbb3e551573f8baa3981",
+    "first": "b634c6689aa3da2e0f79914aeede90369ee8e33c756a9465c2801dc8f23ebf01"
+  },
+  "evaluation_job": "job_01M946STJ7002J6A9278WFBSC0",
+  "limits": "Two actual exports, original 430 non-target tensors bytewise retained. No translation quality claim."
+}
