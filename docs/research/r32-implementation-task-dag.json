@@ -390,7 +390,7 @@
     {
       "id": "I22",
       "priority": "P0",
-      "state": "LOAD_WAIT_DISPATCHED_NOT_EXECUTED",
+      "state": "COMPLETE_SCOPED_READOUT_BRIDGE_PASS",
       "depends_on": [
         "I21"
       ],
@@ -403,19 +403,19 @@
     {
       "id": "I23",
       "priority": "P0",
-      "state": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
+      "state": "FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED",
       "depends_on": [
         "I21"
       ],
       "resource": "ASSISTANT_THEN_SHARED_GPU_LEASE",
       "title": "双向源级完整语义路径与能力保护基线",
-      "deliverable": "16个源文最小对比，双向各6恢复/2保护意图，实际teacher/Fusion各32路径，first/suffix/EOS/sequence/mean分解",
-      "accept": "实际源和hash、tokenizer往返、因果前缀唯一性及64实际采集完整；每方向和角色分别记录，不以canonical概率替代真实语义；每模型正反路径共同前缀所有捕获logits字节一致，若不一致停止该配对解释。",
+      "deliverable": "16 historical TRAIN sources, V2 fact-aligned 5 recovery per direction, protection zh-my2/my-zh3, diagnostic zh-my1; 64 actual captures, complete decision paths and source-level protection",
+      "accept": "V2 pinned source and reference lineage, tokenizer roundtrip, unique decision prefix, actual paired common-prefix logits equality; exact role counts, all64 captures, separate first/suffix/EOS/sequence/mean; no semantic claim from canonical probability alone",
       "stop": "仅历史TRAIN开发基线，不作独立测试、native训练或候选晋级；部署/资源阻塞时保留未执行状态"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-146",
+    "experience": "EXP-147–148",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -462,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I22 legitimate dispatch waiting for load, GPU idle but load1=12.25, no execution/result at last observation. I23 exact-module local synthetic analyze 64 captures/16 pairs six integration checks pass. Previous deployment blocker retained. Fusion incumbent/I07 blocked/K48 paused. 146 ongoing+18 historical=164; common blob2443887ccb10ab6c2033b6a5cf24e03255c4ae10.",
+    "notes": "I22 actual CPU readout terminal pass, 18/18 argmax, five valid cases; same head/norm, normalized geometry not sufficient. I23 V2 historical actual fact audit and 9 contrast revisions, 10 recovery/5 protection/1 diagnostic, static only. GPU busy at readback. Fusion incumbent/I07 blocked/K48 paused. 148 ongoing+18 historical=166; common blob e165ae560ff10c4c48f4874ef50a8aaf856fe043.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1151,7 +1151,7 @@
       "unchanged_moe_output_changed_per_valid_case": 34
     },
     "I22": {
-      "status": "LOAD_WAIT_DISPATCHED_NOT_EXECUTED",
+      "status": "COMPLETE_SCOPED_READOUT_BRIDGE_PASS",
       "code_commit": "b8e27bf736f76e51c7b6d34dd18f2462474e7bd6",
       "code_sha256": "be24290e805357d96fb1046802e568c30bb1d80b4d46d964407e7f16c26c4dfb",
       "deploy_job": "job_01M93NZ4FR00YSPWQG95FKPY3V",
@@ -1161,20 +1161,33 @@
         "job_01M93P3D9Q00QZW53QBFW7AKJ5"
       ],
       "resource_reason": "MT_PROCS_ACTIVE n=1, other Domain-Harness workload using mt-pruning venv, rc75",
-      "actual_execution": false,
-      "terminal": false,
+      "actual_execution": true,
+      "terminal": true,
       "latest_refusal_job": "job_01M93PQ3KF0081FMZ2WCFRSATY",
       "resource_diagnostic_job": "job_01M93PR0YX001EHJ7HZWHGV12M",
       "latest_probe": "job_01M93QQZ2V00KP48HB92H16YKP",
       "latest_probe_exit": 0,
-      "latest_resource_state": "GPU_IDLE_CPU_LOAD_WAIT",
-      "latest_gpu_mib": 0,
-      "latest_load1": 12.25,
+      "latest_resource_state": "GPU_BUSY_AT_READBACK",
+      "latest_gpu_mib": 10829,
+      "latest_load1": 9.18,
       "dispatch_job": "job_01M93QGQYZ003GHBWP9GWX9VPA",
-      "dispatch_status": "running_waiting_for_load"
+      "dispatch_status": "succeeded",
+      "exit": 0,
+      "load_at_admission": 4.71,
+      "result_sha256": "fb620359bfb3ea6c09a7654ac8d88390d3a20c13baf226ff04774161491dae8f",
+      "readback_job": "job_01M93RAP8500JJQG3Q8DHXPV92",
+      "valid_cases": 5,
+      "all_argmax_matches": 18,
+      "max_margin_error": 0.014270782470703125,
+      "max_kl": 0.000054399896890689,
+      "head_identity": true,
+      "norm_identity": true,
+      "normalized_hidden_closer": 4,
+      "pair_margin_closer": 3,
+      "latest_gpu_util": 83
     },
     "I23": {
-      "status": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
+      "status": "FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED",
       "existing_baseline_commit": "ba5770ae70a245175b8126f5b92b4b097191bbcf",
       "source_manifest_commit": "c7bfff3115a06ad1a4a24c49f8ddaf8ccbf52fb6",
       "source_manifest_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
@@ -1188,7 +1201,7 @@
       "fusion_old_sequence_positive": 2,
       "deployment_verified": false,
       "actual_execution": false,
-      "blocker": "Deployment request blocked by safety check; shared resource admission also unavailable",
+      "blocker": "Previous deployment safety refusal retained; current GPU busy at readback, V2 not deployed or executed",
       "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
       "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
@@ -1199,7 +1212,27 @@
       "exact_module_integration_checks": 6,
       "synthetic_captures": 64,
       "synthetic_source_pairs": 16,
-      "exact_module_sha256": "97d5db94b748299f8a32252d1492c60244a14677613466e84c6dbd277b351963"
+      "exact_module_sha256": "97d5db94b748299f8a32252d1492c60244a14677613466e84c6dbd277b351963",
+      "v2_manifest_commit": "b7b02d3c18e4b9cf6767a6c817016a0e81e0dc79",
+      "v2_manifest_blob": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477",
+      "v2_scorer_commit": "9328db9eb9fef5c38f0e754c8cfcce29a7f55304",
+      "v2_scorer_blob": "8239a2f5f42ebc0e511e8c7bae2a868527af83c9",
+      "actual_historical_fact_audit": {
+        "wrong": 4,
+        "retained": 11,
+        "uncertain": 1
+      },
+      "v2_revised_contrasts": 9,
+      "v2_role_counts": {
+        "zh-my/recovery": 5,
+        "zh-my/protection": 2,
+        "zh-my/diagnostic": 1,
+        "my-zh/recovery": 5,
+        "my-zh/protection": 3
+      },
+      "v2_score_function_byte_identity": true,
+      "v2_integration_executed": false,
+      "summary_commit": "3626bf697831cdc7c634fccc15a081d5901c8557"
     }
   }
 }
