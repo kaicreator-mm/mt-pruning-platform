@@ -282,7 +282,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I10 independent fresh-model cache replay verified, frozen schedule read back, fixed matched train controller actually started. Optimizer updates of new arms not yet confirmed; I06/I09 negative, Fusion remains, I07 blocked, K48 paused. 119 ongoing + 18 historical =137 experience records; common blob 6e2325de443944daa2a18bb7a211ee11649faf20.",
+    "notes": "I10 actual CE step3 verified; retained path KL becomes nonzero after first update. Matched exporter deployed syntax pass, not executed. Training terminal unknown. Fusion remains, I07 blocked, K48 paused. 119 ongoing +18 historical=137 experience records; common blob6e2325de443944daa2a18bb7a211ee11649faf20.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -466,7 +466,23 @@
       "train_controller_commit": "39f78ce345de4bc5661157d622d8e25c7d44db93",
       "train_controller_job": "job_01M93DGZS4008T79SHMHDJ62BJ",
       "train_terminal": false,
-      "train_steps_verified": null
+      "train_steps_verified": {
+        "ce": 3,
+        "retain": null
+      },
+      "step_probe_job": "job_01M93DP6B000SDGH1XGXH306AW",
+      "ce_step2_retention_kl": [
+        0.00018054532120004296,
+        0.0012638606131076813
+      ],
+      "ce_step3_retention_kl": [
+        0.0001940248184837401,
+        0.0035340923350304365
+      ],
+      "ce_peak_allocated_mib": 10932.314453125,
+      "export_code_commit": "fefc34046e3b3106b47d386ebeff33ccb3bbc37b",
+      "export_code_sha256": "8ed79a601b01cd34e43391ee73f439ad9a57db81380876014c85ef7516d897cd",
+      "export_status": "DEPLOYED_SYNTAX_PASS_WAIT_BOTH_TRAIN_TERMINALS"
     }
   }
 }
