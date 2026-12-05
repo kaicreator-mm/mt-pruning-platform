@@ -228,3 +228,7 @@ controller exit0，24实际forward/40raw，result c4b92a9e94f3b4eea1126898f78b5b
 ### EXP-133：I15 同实际学生状态贡献分解
 
 新增4 Fusion hook轨迹实际完成，复用12条，8 TRAIN源×L3/5/40/43=32状态；CPU job_01M93K2GH000A9NF3KQYGD5CQ4 exit0，result0cafa05fe25e4985a7826c5850e2ad5fe6466332fc24fddac48c81c25b7b14be，16 trace/971权重hash。T-A=D+(T-D-C)+(C-S)+(S-A)。teacher router重建32/32，双方最大输出重建误差.021117/.022392，observer KL max.005537；实际受限route set32/32一致，助手环境按原专家ID比对366/366实际使用矩阵raw SHA一致。route/representation项最大相对范数1.275e-7/5.069e-7。选择/复现组删除项精确oracle剩余误差比.528329/.545798，重分配项.869664/.834010；删除项更优16/16和14/16；同状态full route与teacher实际状态route重合6.5625/6.1875 of8。I15 COMPLETE_SCOPED_COMPONENT_DIAGNOSIS，定位局部缺失贡献+重分配，不宣称全模型或语义因果，不准入oracle作为部署候选。后继需fit/holdout源组隔离的功能替代证据，不继续扫固定专家。Fusion保留/I07 blocked/K48暂停。DAG无环检查通过，经验151条，共同blob8f9065b0c4b34c8ad9f179db4d19453b802263dc。
+
+### EXP-134–135：I16 保留专家功能补偿负终态
+
+CPU job_01M93KMF5100HVSSNYD3ZD0HK7 exit0，result b7475200021e685c5ac2cd2f0619ce016a0326e5df33961f71f8b3a645c7b776，复用16轨迹、84层状态/904权重hash，重建门槛通过。L3/L43关键决策位置任意有符号固定总权重仿射oracle剩余.959271/.962866；现有专家激活down-proj ridge fit剩余.098892/.101429，holdout .972782/1.007355，未过.85门槛。I16 COMPLETE_NEGATIVE_NO_PROMOTION，不导出或扩大。后验绝对归一化误差decision .689264→.671105/1.651427→1.650505；每层21 holdout有4个与fit真实prefix完全相同，decision无重复；排除重复后17状态源等权 .520780→.504726/.893202→.897154。L43近零baseline造成巨比例，实际扰动.002257–.032524，不能宣称整体爆炸。未来冻结prefix去重、绝对误差及保护状态，不事后改门槛。Fusion保留/I07 blocked/K48暂停。经验153条，共同blob31cc2002ba1e9aa457a8da0bc7385365bf0d8889，DAG无环检查通过。
