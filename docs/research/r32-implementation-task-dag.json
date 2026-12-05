@@ -416,7 +416,7 @@
     {
       "id": "I24",
       "priority": "P0",
-      "state": "SCOPED_SPAN_PLAN_AND_SCORER_READY_NOT_EXECUTED",
+      "state": "EXACT_DEPLOYMENT_VERIFIED_ACTUAL_JOB_RUNNING",
       "depends_on": [
         "I23"
       ],
@@ -1640,7 +1640,7 @@
       "retained_q4_and_teacher_fusion_verified": true
     },
     "I24": {
-      "status": "SCOPED_SPAN_PLAN_AND_SCORER_READY_NOT_EXECUTED",
+      "status": "EXACT_DEPLOYMENT_VERIFIED_ACTUAL_JOB_RUNNING",
       "source_i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
       "manifest_commit": "2742e35fa3ecaee315531e38dcfbe740dda78689",
       "manifest_blob": "ee064b853e63517f31dd93b46873096e2c2c8cb4",
@@ -1677,7 +1677,7 @@
       "latest_gpu_mib": 0,
       "latest_load1": 0.23,
       "latest_disk_free_bytes": 154911830016,
-      "next_action": "Actual authorized capture using six frozen rows, two spans per model, 24 files. Compare exact same-prefix scores and original greedy wrong token argmax witness. No artificial EOS, no training yet.",
+      "next_action": "Observe actual dispatched job terminal receipt; no duplicate dispatch. Preserve 24 raw files and verify result; no training yet.",
       "semantic_review_scope": "BUILDER_LOCAL_FACT_DIAGNOSTIC_ONLY_NOT_INDEPENDENT_OR_TRAINING",
       "span_plan_commit": "ceaccde22b5510bcb88b4d7ac3e541cdca7a2910",
       "span_plan_blob": "3216155d71d232df073bfe4bfd142d9e262f7307",
@@ -1700,7 +1700,16 @@
         "prefix_mismatch_rejected": true,
         "missing_capture_rejected": true
       },
-      "latest_resource_probe": "job_01M942D1CC001YK7C9266J9A7X"
+      "latest_resource_probe": "job_01M942D1CC001YK7C9266J9A7X",
+      "controller_commit": "ae14837ae2da6567e7e1957e49a0c3f6eb983ac6",
+      "controller_blob": "63c3a4995a3188eb697f25dcc3791f9c4bf2d87e",
+      "controller_syntax_pass": true,
+      "scorer_ast_pass": true,
+      "deployment_verified": true,
+      "deployment_scope": "I24 only; normal Gateway job, exact pinned git blobs, no permission or lease changes",
+      "actual_gateway_job": "job_01M9438Y1W00MGQDP8RE5VSWQQ",
+      "actual_gateway_status": "RUNNING_PREPARE_WAITING_FOR_LOAD",
+      "actual_execution_verified": false
     }
   }
 }
