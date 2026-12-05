@@ -53,7 +53,7 @@ for r in p["rows"]:
  target=r["teacher_k128"] if code=="T" else r["reference"] if code=="R" else None
  review=dict(id=r["id"],direction=r["direction"],group=r["group"],source_sha256=v["source_sha256"],decision=code,kind=kind,reason=reason,target=target)
  if target is not None:
-  assert code!="T" or r["teacher_k128_finish"]=="stop"
+  assert code!="T" or r["teacher_k128_finish"]=="eos"
   near=max(similarity(r["source"],s) for s in protected)
   assert near<.8,(r["id"],near)
   ids=tok.encode(target,add_special_tokens=False).ids;assert tok.decode(ids)==target
