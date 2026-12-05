@@ -1,0 +1,45 @@
+# R32 — Hy-MT3 conditional N-gram memory and expert-function transfer
+
+Status: research proposal + executed frozen-corpus coverage pilot; actual logit pilot dispatched. K64 first; no change to quality gate or mask. K48 remains paused. Current incumbent full fusion.
+
+## 1. Distinguish three mechanisms
+
+- **Drafting**: existing pinned llama.cpp docs expose ngram-simple/map/cache/mod. A draft is verified by main model. It can reduce decoding cost, not independently recover removed knowledge. Exact token equivalence and throughput must be measured on deployed build, not inferred from docs.
+- **External bilingual memory**: source token n-gram retrieval, direction-specific target continuation distribution, optional source-aligned phrase candidates. Fuse with K64 output probabilities under confidence gate, default miss is identical K64. This changes predictions and must qualify on actual held-out translation.
+- **Internal conditional memory**: learned sparse hash/dictionary embeddings and gated residual injection. Inspired by DeepSeek Engram; not drop-in compatible with Hy-MT3. HF/GGUF/llama.cpp graph changes and training/export needed. A table alone is not an expert conversion.
+
+References: [Engram paper](https://arxiv.org/abs/2601.07372), [official implementation](https://github.com/deepseek-ai/Engram), [Hy-MT3](https://github.com/Tencent-Hunyuan/Hy-MT3), [kNN-MT](https://arxiv.org/abs/2010.00710), [discrete translation lexicons](https://aclanthology.org/D16-1162/), [llama.cpp speculative decoding](https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md). These precedents support the mechanisms, not evidence that existing Hy-MT3 weights can be exactly mapped or that a new hybrid improves this project.
+
+## 2. Transfer eligibility and target
+
+Low activation is a sampling statistic, not a proof of dispensability or static knowledge. Rank with per-direction/phase routing, selected mass, weighted output magnitude, exact interventions and task harm; classify:
+1. redundant/near-zero task impact: delete, no memory required;
+2. repeated context-predictable lexical or phrase function: candidate for memory;
+3. low frequency but dynamic/critical semantic function: retain or recover by neural distillation; do not replace merely because rare;
+4. context-dependent combinations: retain neural fallback; a short n-gram may not encode distant source roles, negation, ambiguity, morphology or dates/units.
+
+At each candidate layer use the *same hidden input h*: R(h)=MoE128(h)-MoE64(h), including rerouting and renormalization, not just dropped expert weights. A train-only table maps causally available keys to residual values or a low-dimensional basis. Evaluate on disjoint sources. Cross-model hidden difference alone is confounded by changed preceding layers and precision. Compare zero residual, direction mean, shuffled keys, n-gram-only, source-conditioned keys, oracle or low-rank baseline. Use existing local same-hidden HF machinery; record HF-vs-GGUF precision gap. No claim of expert-specific transfer until directly measured on held-out same-hidden outcomes.
+
+Proposed internal branch: r_l = g_l(h, source_summary, confidence) * U_l e_l(key); h'_l = h_l + r_l. Source n-gram keys can be pre-indexed at prefill; decode keys include direction and previous target tokens, plus source-aligned retrieval/attention context. Use no future target tokens. Hash collisions, low support and ambiguity must gate to zero. A small learned projection/gate and table can be trained with backbone frozen, using local residual fit plus teacher-logit and task objective; later only limited joint recovery if evidence warrants it. Train/test separation by source group, not individual token.
+
+Storage example, not measured: 100k entries x128 Q8 elements =12.8 MB raw payload; 1M x256 Q8 =256 MB raw payload; keys/index/scales/projection extra. CPU RAM/mmap possible but random access and CPU/GPU transfer latency must be measured. Lookup is conditional memory, not automatically a reduction in total bytes or latency; compare full package and real throughput. Start with two layers max, e.g. L18/L22 from earlier actual diagnostics, add another only if new evidence supports. No wholesale table replacement or universal expert label.
+
+## 3. Actual first pilot, M0/M1
+
+Use exact existing R31 risk-frozen admitted data: train2000 (1000/direction) and dev400 (200/direction), independent of train by exact ID/article/source SHA. Risk-selected teacher labels, not gold or independent task validation. Manifest b5930713047cc7799d2e914d5d1939dac2e72898b5430f1d445f17639d639a6d, admission 5510169a59d5748bbd08639d6b3e6fa567da6c2471897bedce9deb03091656c2.
+
+Train-only global target history 1–3 tokens (orders2–4); source-conditioned version retrieves up to8 train sources via weighted Jaccard over source token 2–4 grams (>=2 shared and >=.05 similarity). Both choose longest history with >=3 observations and max probability>=.5; no gate search. Exclude EOS in coverage. Actual offline:
+| Direction | Positions | Global gate | Global top1 on gate | Source gate | Source top1 on gate |
+|---|---:|---:|---:|---:|---:|
+| zh-my | 32607 | 18821 | 13621 | 656 | 347 |
+| my-zh | 4128 | 259 | 110 | 91 | 51 |
+
+Global distinct context keys 8031/42696, context-token entries 29513/58511; source postings 51800/348283. Burmese byte-fallback can inflate exact short-token coverage; no claim of word/phrase semantic coverage. Small source-retrieval pool may have limited support. No actual model-quality gain yet.
+
+M1 fixed-prefix pilot prepared: 32 length-stratified dev rows, 16/direction, first <=32 gold target tokens, 804 total positions. Capture exact teacher K128 Q4 and incumbent K64 Fusion no-hook partial offload. Offline probability mixture p=(1-.15)p_K64+.15p_mem only on gate; compare NLL, KL(teacher||hybrid), target argmax, teacher argmax. No runtime integration, no optimizer, no free-generation. Source conditioning is a comparison, not assumed superior. If favorable, next actual free-generation gated injection against same incumbent and separate fresh evaluation, with factual semantic review, no native200 training. If weak, investigate word/phrase-aware segmentation or source alignment only from measured failures, not broad hyperparameter search.
+
+M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499; M1 plan d143d052eb6f191d4eff05b2a290b127d12975ae5763a13687d312750a53bddc, input 9e9116cc37962d1b1949a3c3e9215ebe47feb314d44cf48699dcc316cee72edb. Script e63f6368b5477c6db938a085d03e99bcd698d961 SHA7ae5e1e7f698a2c59956c96d294b9dc228600bc6926383998a5f4927c7a1d97c; CPU prep job_01M92GPCPG00CZNX1S81AF7WPZ exit0. Runner commit 0fa24b09f36af1c82d8ccc518bcd03d04bbaee65, controller job_01M92GQV7900HTC72S7359QZ1M submitted, terminal pending.
+
+## 4. Bounded roadmap
+
+M0 actual coverage complete; M1 measured probability interpolation running; M2 bounded same-hidden residual predictability (existing actual calibration traces, train/test by source, use 2 candidate layers, compare shuffled/mean/zero and oracle); M3 only if evidence supports, implement gated memory in runtime, test actual generation and deployment cost; M4 only if actual native/task gains, learn internal memory/gate, compare K64 hybrid with incumbent and exact K128. Do not promote K48 or remove additional experts based on proxy results. K64 quality and unchanged gates remain the main line.
