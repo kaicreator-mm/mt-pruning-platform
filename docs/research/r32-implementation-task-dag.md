@@ -212,3 +212,7 @@ I10 两controller实际exit0，440新请求/1980 raw SHA。native Fusion/CE/reta
 ### EXP-127–128：I11 → I12
 
 I11 P0 使用I03四TRAIN共享prefix，新增8个hook轨迹，controller exit0，result62b2286021fbd89ca570fb2982b55f8dd1dd70dcde576b35a93ff362cffed40a，188个首分歧逐层/799个早期记录，8/8 on/off argmax一致。teacher自身role首token错误排除于正缺口；其余三源L43被删mass均值.330808，相对早期+.217634。原E122在time/fraction占.242938/.056086。单候选同实际student h CPU局部反事实，job_01M93GQEAT0081A6NR2ZJB4VVT exit0/result dad02f68f2ab9aeb7adfc83f1c3190d26eb47ae202b36c8efd40bdacf6de5395，129矩阵hash，双方重建误差1.01–1.14%；固定teacher route参考误差time .472061→.425688，fraction .253696→.221329，action控制+.000495，role控制-.007294；local_screen_pass true。I11 COMPLETE_SCOPED_LOCAL_SCREEN；I12 READY_BOUNDED_RUNTIME_PROBE（依赖I11），同预算单专家实际运行时反事实、off/observe等价、同prefix实际下游logit、新TRAIN源验证；未启动。两见证替换最弱专家不同（58/119），禁止直接全局物理淘汰；无新源或实际收益停止。非交付资格。DAG唯一性与无环检查通过。Fusion保留，I07 blocked，K48暂停；经验146条，共同blob842c17f13d312987e57859228e26d721995ce2f7。
+
+### EXP-129：I12 实际单位置运行时干预终态
+
+12次实际forward/24 raw，controller job_01M93H6W7C00RGDW5XKTV7Z9KE exit0，result82f8f2a4d916fd7ee73e689cb6ce03e72f08c7619fac5ff1887dfb838ab595c8；历史off KL=0四源，observer KL最大.000175703，4/4槽位一致，真实加权输出重建误差<=6.854e-8。实际observe→swap margin增量time+.111551、fraction+.048426、action控制-.030807、role控制+.031838，全部argmax不变。两目标正向但fraction未达冻结.05；witness gate true/margin gate false，I12 COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE。保留局部因果证据，不修改门槛，不进行该配置新源/free-generation扩量。探针原8项均计算，另CPU计算E122，不能当作生产8-call优化。原模型未改。初次编译链接失败后采用已存在版本库显式链接成功，无系统改动。Fusion保留/I07 blocked/K48暂停，经验147条，共同blob ab0e5504588a870dce863d57b88f98a625c8e8e3。
