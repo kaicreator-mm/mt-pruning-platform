@@ -410,12 +410,12 @@
       "resource": "ASSISTANT_THEN_SHARED_GPU_LEASE",
       "title": "双向源级完整语义路径与能力保护基线",
       "deliverable": "16 historical TRAIN sources, V2 fact-aligned 5 recovery per direction, protection zh-my2/my-zh3, diagnostic zh-my1; 64 actual captures, complete decision paths and source-level protection",
-      "accept": "V2 pinned source and reference lineage, tokenizer roundtrip, unique decision prefix, actual paired common-prefix logits equality; exact role counts, all64 captures, separate first/suffix/EOS/sequence/mean; no semantic claim from canonical probability alone",
+      "accept": "V2 pinned source and reference lineage, tokenizer roundtrip, unique decision prefix, actual paired common-prefix logits equality; exact role counts, all64 captures, separate first/suffix/EOS/sequence/mean; no semantic claim from canonical probability alone；按实际历史逐事实教师资格分层，7个教师支持仅为待真实完整路径核验候选、3个需源目标、5个保护、1个诊断，不把句级教师正确性等同全路径资格。",
       "stop": "仅历史TRAIN开发基线，不作独立测试、native训练或候选晋级；部署/资源阻塞时保留未执行状态"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-147–148",
+    "experience": "EXP-149",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -462,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I22 actual CPU readout terminal pass, 18/18 argmax, five valid cases; same head/norm, normalized geometry not sufficient. I23 V2 historical actual fact audit and 9 contrast revisions, 10 recovery/5 protection/1 diagnostic, static only. GPU busy at readback. Fusion incumbent/I07 blocked/K48 paused. 148 ongoing+18 historical=166; common blob e165ae560ff10c4c48f4874ef50a8aaf856fe043.",
+    "notes": "Actual historical teacher fact eligibility audit of I23 V2 complete. 7 supported recovery candidates/3 source-target-required/5 protection/1 diagnostic. No new inference; I23 V2 real execution still blocked. Latest GPU idle load1=12.67. Fusion incumbent/I07 blocked/K48 paused. 149 ongoing+18 historical=167; common blob50b2614aa03f0b4d5bca2a676662a4db90ebd50c.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1201,7 +1201,7 @@
       "fusion_old_sequence_positive": 2,
       "deployment_verified": false,
       "actual_execution": false,
-      "blocker": "Previous deployment safety refusal retained; current GPU busy at readback, V2 not deployed or executed",
+      "blocker": "Prior deployment safety refusal retained; shared load12.67>5.0 at last probe; local exact tokenizer unavailable",
       "scorer_blob": "651225e5a5bae0f5754ef5d8c2610665a5dcf534",
       "synthetic_test_commit": "52cedafc391de5b20097e6f8c9d97d81f89ce865",
       "synthetic_receipt_commit": "60657399ef98bd9ea54c5d7affc84c2e36e60d38",
@@ -1232,7 +1232,18 @@
       },
       "v2_score_function_byte_identity": true,
       "v2_integration_executed": false,
-      "summary_commit": "3626bf697831cdc7c634fccc15a081d5901c8557"
+      "summary_commit": "3626bf697831cdc7c634fccc15a081d5901c8557",
+      "teacher_fact_audit_commit": "87d50cbdfa4de61f6ae38ae344f2e164415a0087",
+      "historical_fact_eligibility": {
+        "teacher_supported_recovery": 7,
+        "source_target_required": 3,
+        "incumbent_protection": 5,
+        "diagnostic_only": 1
+      },
+      "latest_resource_probe": "job_01M93SF7E2007EV8WN3QMYBR83",
+      "latest_gpu_mib": 0,
+      "latest_gpu_util": 0,
+      "latest_load1": 12.67
     }
   }
 }
