@@ -430,7 +430,7 @@
     {
       "id": "I25",
       "priority": "P0",
-      "state": "ACTUAL_CONTEXT_COMPLETE_MATCHED_FIRST_TRAIN_DISPATCHED_BRIDGE_GATE",
+      "state": "ACTUAL_MATCHED_TRAIN_COMPLETE_EXPORT_IN_PROGRESS",
       "depends_on": [
         "I24"
       ],
@@ -1747,15 +1747,15 @@
       "output_bytes": 143112307
     },
     "I25": {
-      "status": "ACTUAL_CONTEXT_COMPLETE_MATCHED_FIRST_TRAIN_DISPATCHED_BRIDGE_GATE",
+      "status": "ACTUAL_MATCHED_TRAIN_COMPLETE_EXPORT_IN_PROGRESS",
       "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
       "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
       "prior_negative": [
         "I05/I06",
         "I10"
       ],
-      "training_admitted": false,
-      "actual_training": false,
+      "training_admitted": true,
+      "actual_training": true,
       "prepare_commit": "4805345ad57ed2358f4d5143d8900190406edbe3",
       "source_panel_sha256": "c0636200e680cf618cd13024cfc9b641065b61ee226853e64ee7573213a555d0",
       "source_receipt_commit": "754514980c34a0f316c4c72cf0f66fd23cd4a6dd",
@@ -1789,7 +1789,7 @@
       ],
       "token_alignment_verified": true,
       "teacher_context_qualified": true,
-      "next_action": "Read actual bridge preflight and terminal checkpoints of existing CE/first job. Both arms require >=2 negative pair margins per direction before updates; no duplicate dispatch. After terminal, export only valid matched checkpoints and assess local decisions and actual free generation against fixed Fusion and CE, I24 targeted replay + retained I25 facts + native200/dev16. No promotion without quality gates.",
+      "next_action": "Read existing export job terminal receipts; verify both exact exported models before starting the deployed targeted20/dev16/native200 comparison. Baseline reuse, split-specific source semantic review; no promotion until actual quality.",
       "context_plan_commit": "27868a2bc0a042a3bd1bcbd57cec69c10cf5f2fa",
       "context_plan_blob": "289d298b0ffd876b0634a31b27291f69b3e6c5f0",
       "alignment_job": "job_01M944V5XK00NWY9ZQKM6HTHYZ",
@@ -1829,8 +1829,36 @@
       "matched_loss_cpu_test_job": "job_01M945W2PZ00VBH75GW41TFP9J",
       "matched_loss_gradient_test_pass": true,
       "training_dispatch_job": "job_01M945XZXT00VNKN2JV0RH7YMH",
-      "bridge_gate_pending": true,
-      "training_dispatch_state": "CE_STAGE_STARTED_LOAD_OK"
+      "bridge_gate_pending": false,
+      "training_dispatch_state": "SUCCEEDED_BOTH_ARMS",
+      "bridge_same_negative_count": 5,
+      "bridge_negative_by_direction": [
+        2,
+        3
+      ],
+      "actual_training_steps": {
+        "ce": 8,
+        "first": 8
+      },
+      "training_result_commit": "25036073762684f7cf6c811849dc0c1511a905b7",
+      "training_readback_job": "job_01M946K0SM00Z45P205QEQ5S1B",
+      "ce_result_sha256": "ce3dc70253c194f53c4c4895a9d0a8b03774fc9b38053306f711b8964bebfb04",
+      "first_result_sha256": "2938fc99b937581e523aedde63039734e7ad727557c7ee016b708f985c0702da",
+      "ce_checkpoint_sha256": "b995dc6b05b0513c3a375df695e519af0adad7b7a46befe991c9784a88deabee",
+      "first_checkpoint_sha256": "42fd45a7d19c591601949749b643320f2a66f07ff0594c5756dc4bf891f1280b",
+      "peak_reserved_mib": 13748,
+      "changed_adapter_tensors_per_arm": 672,
+      "export_commit": "48a05b54f1f712c6c5ccdfb76f1d461bc65756ad",
+      "targeted_prepare_commit": "5b1304a04bfacb84f1420c9e66503adc171caa5d",
+      "targeted_panel_sha256": "07df31129aca6ae88dcc90c644ee36334cc28f6da542d49f1d6697ca335cdb45",
+      "targeted_baseline_sha256": "de09bd177cfbddd538db29a0f00b2d8979baeb967b1067d4884ab68f7aa9d045",
+      "export_job": "job_01M946KY5Q00S9Y03AVNPH016W",
+      "ce_export_result_sha256": "3ae21d2e51bc1aa3813188a22fe11a9981220c375036cbb3e551573f8baa3981",
+      "export_state": "CE_SUCCEEDED_FIRST_RUNNING",
+      "eval_analysis_commit": "771e30f98f210ffbd819034e8730ba34341ab850",
+      "eval_controller_commit": "82b71c547e3f841f70b4f6275ccb9a6f0729f4f3",
+      "eval_deploy_job": "job_01M946QA77005S29C5BRZF1AEQ",
+      "actual_quality": false
     }
   }
 }
