@@ -290,10 +290,25 @@
       "deliverable": "4个新TRAIN来源的真实K128 route、Fusion off与四臂，实际机制和协同结果",
       "accept": "同I13门槛；目标teacher正确margin>0且两个原专家同位置选中，observer及上游一致性",
       "stop": "任一目标机制/收益失败或控制不满足停止该组合；不得扫参或事后选择来源；不使用native/dev训练或晋级"
+    },
+    {
+      "id": "I15",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_COMPONENT_DIAGNOSIS",
+      "depends_on": [
+        "I11",
+        "I14"
+      ],
+      "condition": "I14 negative terminal, distinct same-state functional decomposition rather than further fixed-pair sweep",
+      "resource": "MINIMAL_GPU_CAPTURE_AND_CPU",
+      "title": "实际学生同状态专家功能贡献分解",
+      "deliverable": "8 TRAIN来源4层32状态，T-A=D+M+R+P；实际路由和输出重建、矩阵身份及分组证据",
+      "accept": "教师路由重建、双方输出重建<=.15、观察等价；精确分解与实际权重hash，区分选择与复现来源",
+      "stop": "仅局部oracle诊断；不据此修改原模型、认定通用专家功能或晋级"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-130–132",
+    "experience": "EXP-133",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -340,7 +355,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I13 scoped interaction pass retained, I14 frozen new-source actual negative terminal. Co-selected time target joint effect negative despite positive interaction; fraction lacks co-selection; controls pass. Stop fixed pair, no further scan or quality promotion. Fusion incumbent/I07 blocked/K48 paused. 132 ongoing+18 historical=150; common blob22e899ea54679335c69d9f5a7cdf9e7f471b2858.",
+    "notes": "I15 actual scoped same-state decomposition terminal; 366/366 active aligned matrix hashes equal, 32/32 restricted/actual route sets equal, deleted contribution and redistribution dominate. No deployable candidate from target-informed oracle. Fusion incumbent/I07 blocked/K48 paused. 133 ongoing+18 historical=151; common blob8f9065b0c4b34c8ad9f179db4d19453b802263dc.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -823,6 +838,49 @@
       ],
       "free_generation": false,
       "model_mutation": false
+    },
+    "I15": {
+      "status": "COMPLETE_SCOPED_COMPONENT_DIAGNOSIS",
+      "capture_job": "job_01M93JZNJ000GT737ZVWG3EE4N",
+      "capture_exit": 0,
+      "new_captures": 4,
+      "reused_captures": 12,
+      "cpu_job": "job_01M93K2GH000A9NF3KQYGD5CQ4",
+      "cpu_exit": 0,
+      "code_commit": "fdc920871eaf682d5948d209edf3e8cdd5ccc20f",
+      "result_sha256": "0cafa05fe25e4985a7826c5850e2ad5fe6466332fc24fddac48c81c25b7b14be",
+      "summary_commit": "559341c26b161fd5adc6218795b59edc4caf9208",
+      "sources": 8,
+      "layers": [
+        3,
+        5,
+        40,
+        43
+      ],
+      "layer_positions": 32,
+      "trace_files": 16,
+      "weight_hashes": 971,
+      "reconstruction_gate": true,
+      "teacher_router_bridge_pass": 32,
+      "aligned_active_matrix_hash_match": 366,
+      "aligned_active_matrix_count": 366,
+      "restricted_route_set_match": 32,
+      "max_route_norm": 1.2747163666285802e-7,
+      "max_representation_norm": 5.068796159341809e-7,
+      "deleted_oracle_remaining": [
+        0.5283286187188945,
+        0.5457983348490141
+      ],
+      "redistribution_oracle_remaining": [
+        0.869664078786447,
+        0.8340103878135706
+      ],
+      "deleted_better_count": [
+        16,
+        14
+      ],
+      "new_candidate_admitted": false,
+      "quality_gate_passed": false
     }
   }
 }
