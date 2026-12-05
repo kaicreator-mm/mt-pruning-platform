@@ -1,0 +1,144 @@
+{
+  "status": "ACTUAL_I22_READOUT_AND_I23_FACT_ALIGNMENT",
+  "i22": {
+    "result_sha256": "fb620359bfb3ea6c09a7654ac8d88390d3a20c13baf226ff04774161491dae8f",
+    "readout_valid": 5,
+    "head_identity": true,
+    "norm_identity": true,
+    "all_argmax": 18,
+    "max_margin_error": 0.014270782470703125,
+    "max_kl": 0.000054399896890689,
+    "valid_raw_closer": 5,
+    "valid_norm_closer": 4,
+    "valid_pair_closer": 3,
+    "rows": [
+      {
+        "id": "direct-dev:zh-my:33",
+        "kind": "year_regression",
+        "norm_dist": {
+          "fusion": 0.8466142585252907,
+          "three": 0.8705234225458091
+        },
+        "raw_dist": {
+          "fusion": 1.009093806348499,
+          "three": 0.9260945316281064
+        },
+        "pair_error": {
+          "fusion": 17.53175163269043,
+          "three": 19.606895446777344
+        },
+        "actual_margin": {
+          "fusion": 1.1938228607177734,
+          "teacher": 18.73025894165039,
+          "three": -0.8719635009765625
+        }
+      },
+      {
+        "id": "direct-dev:zh-my:370",
+        "kind": "repeat_truncate",
+        "norm_dist": {
+          "fusion": 0.7387080906228778,
+          "three": 0.7036977944381156
+        },
+        "raw_dist": {
+          "fusion": 0.7969351372550949,
+          "three": 0.7839747244120908
+        },
+        "pair_error": {
+          "fusion": 2.0548038482666016,
+          "three": 4.04913330078125
+        },
+        "actual_margin": {
+          "fusion": 0.5749740600585938,
+          "teacher": 2.652811050415039,
+          "three": -1.4008369445800781
+        }
+      },
+      {
+        "id": "direct-dev:zh-my:993",
+        "kind": "winter_semantic_improvement",
+        "norm_dist": {
+          "fusion": 0.9171166349868444,
+          "three": 0.4842004891424144
+        },
+        "raw_dist": {
+          "fusion": 0.9870040755045967,
+          "three": 0.507106283929597
+        },
+        "pair_error": {
+          "fusion": 10.778726577758789,
+          "three": 2.3278560638427734
+        },
+        "actual_margin": {
+          "fusion": 0.38930320739746094,
+          "teacher": -10.38528823852539,
+          "three": -8.054924011230469
+        }
+      },
+      {
+        "id": "direct-dev:my-zh:158",
+        "kind": "partial_numeric_improvement",
+        "norm_dist": {
+          "fusion": 0.9150326365918865,
+          "three": 0.864733746839943
+        },
+        "raw_dist": {
+          "fusion": 1.0369239377402166,
+          "three": 0.9996972606668578
+        },
+        "pair_error": {
+          "fusion": 20.64209747314453,
+          "three": 18.432666778564453
+        },
+        "actual_margin": {
+          "fusion": 0.9286651611328125,
+          "teacher": -19.727631092071533,
+          "three": -1.278432846069336
+        }
+      },
+      {
+        "id": "direct-dev:my-zh:703",
+        "kind": "same_semantics_control",
+        "norm_dist": {
+          "fusion": 0.6838306721212003,
+          "three": 0.678074259714687
+        },
+        "raw_dist": {
+          "fusion": 0.9322431486690997,
+          "three": 0.9144004672886455
+        },
+        "pair_error": {
+          "fusion": 1.1819095611572266,
+          "three": 0.5771369934082031
+        },
+        "actual_margin": {
+          "fusion": 0.12033271789550781,
+          "teacher": -1.076639175415039,
+          "three": -0.501068115234375
+        }
+      }
+    ]
+  },
+  "i23": {
+    "manifest_v1_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
+    "manifest_v2_blob": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477",
+    "scorer_v2_blob": "8239a2f5f42ebc0e511e8c7bae2a868527af83c9",
+    "same_scoring_function_bytes": true,
+    "same_sources_references": 16,
+    "prior_fact_status": {
+      "wrong": 4,
+      "retained": 11,
+      "uncertain": 1
+    },
+    "revised_contrasts": 9,
+    "role_counts": {
+      "zh-my/recovery": 5,
+      "zh-my/diagnostic": 1,
+      "zh-my/protection": 2,
+      "my-zh/recovery": 5,
+      "my-zh/protection": 3
+    },
+    "actual_model_execution": false
+  },
+  "limits": "Readout uses actual captured I21 states, FP32 dequantized CPU projection. No new generation or causal layer attribution. I23 V2 static consistency only; existing score_file unchanged but V2 prepare/analyze not executed. Historical free generation supports source/fact alignment, not independent test."
+}
