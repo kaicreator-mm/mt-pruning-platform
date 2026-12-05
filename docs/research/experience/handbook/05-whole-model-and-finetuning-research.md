@@ -62,3 +62,44 @@ E. 每次有意义结果同步经验分支：可复用操作、证据、错误�
 全模型对照已实际准备12个历史校准来源，每方向6个按prompt长度分层。复用K128/base的48份已有on/off轨迹，新增s214/s250/fusion共72份；固定prompt及前8个历史教师Token、同capture-wave及runtime。无hook logits比较teacher KL、base KL及argmax；有hook采全48层ffn_norm、l_out和47层MoE聚合与原始专家ID映射后的选择重合。按方向及prefill/decode分组、每样本等权；观察器开关分别计差。现有trace还不能直接说明Q/K/V/O内部各自贡献或shared分支的局部损失；后继需按实际差异选择必要hook与same-hidden干预，不能把全层观测误作全机制已研究透。
 
 计划SHA13f8eb0cc4e0f3522fe4c783c65dbff616979546e3270ee219998147b3fb4fcc，原有trace和runtime identities已绑定。第一次controller在模型加载前因Python argv切片错误退出，零新增GPU轨迹；已仅修复参数解析并重新提交，未重复旧评价。实际轨迹结果尚待终态；不要把启动当完成。
+
+## 6. 全层轨迹实际终态：冻结专家不等于冻结功能（EXP-028）
+
+2026-12-05，实际72份新增trace及48份历史trace共120文件已逐一读取与哈希验证。原始校准12样本、两方向各6，prefill只观测每32-token chunk末位（zh-my13/my-zh43位置），decode各48位置（每样本8个固定历史teacher token），不是完整全token或自由生成轨迹。相同capture-wave与partial-offload runtime；无hook分布与有hook内部张量分别分析。
+
+| 方向/阶段 | base teacher KL | s214 | s250 | fusion |
+|---|---:|---:|---:|---:|
+| zh-my prefill | .179617 | .084825 | .101433 | .085638 |
+| zh-my decode | .328259 | .231163 | .169493 | .162021 |
+| my-zh prefill | .898452 | 1.440700 | 3.624596 | 2.020175 |
+| my-zh decode | .383744 | .349513 | .562032 | .294619 |
+
+KL定义为 KL(p_teacher || p_candidate)，按样本内观测位置平均、再按方向等样本权重。不能把prefill中间块与末个prompt位置混为同一个语义决策；当前先作为分组观测。
+
+| 方向/阶段 | s214与base top8平均重合 | s250 | fusion | K128与base重合 |
+|---|---:|---:|---:|---:|
+| zh-my prefill |7.374704|7.395390|7.244681|6.101655|
+| zh-my decode |7.148050|7.080674|6.935727|5.579344|
+| my-zh prefill |6.855741|6.526089|6.635427|5.522160|
+| my-zh decode |7.337766|7.116135|7.172872|6.071809|
+
+平均重合在47个MoE层上计算，按原始专家ID映射，非紧凑ID比较。四个方向阶段，三种微调模型与教师的平均路由重合都低于base。末层l_out相对教师误差也都高于base。例：zh-my decode末层relative L2 base .566192、s214 .640227、s250 .894292、fusion .778229；同期fusion teacher KL却从base .328259降至.162021。my-zh prefill s250在L45与base平均重合5.3487，L42 MoE聚合相对base差1.024；zh-my decode fusion在L22重合6.5208，L18/19 MoE聚合差.5627/.5509。
+
+观察支持：Attention、Dense FFN、Shared FFN的更新可以改变Router输入及专家计算，即使430非目标权重不变。内部状态/路由与教师的距离下降不是能力恢复的必要实测条件；替代路径可能有价值，但现有证据并未证明特定路径的功能等价或因果贡献。直接把route matching、hidden MSE当目标可能约束可用替代路径；应通过任务、输出语义和实际干预分别评价。尤其区分同hidden下的局部组件差与跨状态累积传播误差。K128 Q4/学生MP精度混杂仍保留。观察器对logits有小幅影响：例如my-zh prefill base与fusion平均hook KL .008945/.009961；其余结论不把hook logits当无hook分布。
+
+证据：whole-model-wave-v1/result.json SHA7f9f6ef551e0a4577421f4717960bd342b65d00eef4009fcac9e97cee6fca515；positions 5e79c0495a999766f5e661c7104091c036680b020ae20675edf1d6a94902c7d8；layers a88b3f2093396e3ada03857f29f52e26fd62cf9ae05defe05a4a48829803e50d。控制器终态rc0，完整120原始文件复核通过。
+
+## 7. 组件干预：Attention 与 FFN 的条件作用及交互（已提交，待终态）
+
+为避免仅从权重能量或跨状态相关性推断模块贡献，复用实际s214与fusion端点，建立互补权重干预。定义A=全部s214部署权重，F=既有完整fusion部署权重，两个新模型仅从F中复制选定目标张量至A，其余字节保留。Attention组192个Q/K/V/O目标；FFN组144个Dense/Shared gate/up/down目标。四条件：
+
+| 条件 | Attention增量 | FFN增量 |
+|---|---|---|
+| s214 | 关 | 关 |
+| attention | 开 | 关 |
+| ffn | 关 | 开 |
+| fusion | 开 | 开 |
+
+精确复制已舍入F16权重，不再执行浮点增量计算、不重新量化、不修改Router/Routed Experts等430个非目标张量、不重训或恢复optimizer。两组互补，验证766张量布局及全部实际payload来源。固定s214起点下，该设计可以度量组件组改变造成的实际条件效应，而不是把权重范数占比解释成知识占比。对同一指标Y，Attention在FFN关闭时的边际效应Y_A−Y_0，在FFN开启时Y_AF−Y_F；FFN类似；交互对比I=Y_AF−Y_A−Y_F+Y_0。对逐句指标可配对bootstrap；corpus指标的交互与逐句均值交互分开，非线性指标不能解释成线性神经计算分解。分方向、阶段、关键真实语义现象及路由状态报告。
+
+只新运行两个候选native200（404请求）及原12校准源48份on/off轨迹，复用s214/fusion端点和已采集全层数据。任务已实际提交CPU构建及条件式GPU评价。此为特定模型、特定anchor与既有融合增量的机制干预；不证明普遍模块重要性或训练时独立性。研究允许退化，只要能区分假设；候选晋级仍需实际质量与独立门槛。代码[component-intervention.py](https://github.com/kaicreator-mm/mt-pruning-platform/blob/79faf1e7ad37b34f0883b1d48fd5ef39d199d5b2/scripts/r32-recovery/component-intervention.py)，[runner](https://github.com/kaicreator-mm/mt-pruning-platform/blob/48c0781236c1556d38ab09343734f21da45ae1c5/scripts/r32-recovery/run-component-intervention.sh)；尚无构建/质量终态。
