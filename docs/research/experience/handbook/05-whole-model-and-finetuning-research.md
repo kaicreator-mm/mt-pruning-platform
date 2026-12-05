@@ -187,3 +187,15 @@ my-zh decode两个单项teacher KL都低于Fusion，真实native200任务反而F
 后继已提交同一native200双向任务的hot/other真实生成（各202请求），复用s214/full A，配对检验及风险语义诊断，避免继续任意细分搜索。实验结果尚未取得，不改掩码、不重训、不晋级。
 
 构建及路径controller job_01M92FDEEC009EWWCY47VEQEYJ exit0 (4m2.254s)，24文件读回job_01M92FNE2800AG7Q8MJBXF1V5F exit0；receipt SHA f210d54df8e9f260c85401fdadb048e838b840e78cf9889540ff214de92a6e87，result SHA c40aac1546356db44e165f069e4f17f9f220f9afd77fa30631122418bdac43ae。native分析代码 df5af3906d8d428c7f6b1fe233d4d023ffd59e63、SHA f62ae819bb0704ba59809ad053a83dd7bd7a09a00400d2501d77ddc3eac3cfa2；runner 0ddde583422ea6eefe258c04e25b917ba17e5a3f，controller job_01M92FS1YV00TQTX43XZ29ZCF1 已提交。
+
+## 13. Attention层带实际翻译终态（EXP-034）
+
+hot/other新增404请求终态exit0，复用s214/full Attention历史404，四臂202请求对象逐项相同、每臂200唯一+2一致重复、request/response/server log SHA验证。chrF++ 0/hot/other/full：zh-my 36.787106/37.068381/36.799392/36.955118；my-zh 18.507605/18.469028/18.359646/18.697982。配对句级交互均值-.229600/-.010061，CI95[-.811527,.317389]/[-.896041,.854351]，全单项条件边际CI跨0。四臂中→缅各1条length、缅→中各0。现有Fusion 37.110449/19.432519保持综合候选。层带任务不支持继续盲目细分；20风险case仅筛选未做新语义复核。任务非独立资格。controller job_01M92FS1YV00TQTX43XZ29ZCF1 exit0 (8m29.132s)，native result2949db4337e70e18a497a33af531d7b57cb3d225650610409716a5dc8c791bf3，factorial result9c4f4dfa56ec97db1b618d03118cee7aa4efebc9f270ee90f96b14de43581a55。
+
+## 14. 条件记忆与低活跃专家功能迁移（EXP-035）
+
+区别推测解码、外部源文条件双语查表、Engram式内部学习记忆。低活跃≠静态可迁移；冗余可删，稳定词组功能可研究查表，长程/动态组合功能保留神经计算。真正迁移目标应为相同h的MoE128(h)-MoE64(h)（包含重新选专家、重新归一化），而非跨模型hidden直接相减或把权重当词典。分离源文组，比较zero/mean/shuffle/低秩/查表与oracle，衡量局部预测误差及真实任务；因果可用键，未见/歧义/低支持回退。先外部概率补偿，再决定两层以内内部残差与门控。CPU mmap/低比特表需计算全包大小及传输延迟。
+
+实际冻结train2000/dev400，ID/article/source SHA互斥，非EOS位置zh-my32607/my-zh4128。全局target历史1–3 token门控命中18821/259，top1 13621/110；源文2–4 gram近邻条件门控命中656/91，top1 347/51。source条件支持较低；缅语byte-fallback可能夸大短token覆盖，不能当词义覆盖率。固定support>=3、max>=.5，不调开发集门控。32条分层dev（16/direction）804 target positions，固定概率mix .15，K128与Fusion no-hook实际logit试验已提交，结果待终态。无需训练或改掩码。现有语料为risk-selected实验标签，不是独立gold。详见[独立方案](https://github.com/kaicreator-mm/mt-pruning-platform/blob/research/r32-capability-recovery/docs/research/r32-ngram-conditional-memory.md)及Engram [arXiv:2601.07372](https://arxiv.org/abs/2601.07372)、kNN-MT [arXiv:2010.00710](https://arxiv.org/abs/2010.00710)。
+
+M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499；M1 plan d143d052eb6f191d4eff05b2a290b127d12975ae5763a13687d312750a53bddc，input9e9116cc37962d1b1949a3c3e9215ebe47feb314d44cf48699dcc316cee72edb；CPU prep job_01M92GPCPG00CZNX1S81AF7WPZ exit0，GPU controller job_01M92GQV7900HTC72S7359QZ1M submitted. K64优先，K48暂停，正式质量门槛不变。
