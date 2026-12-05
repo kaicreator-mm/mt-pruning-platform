@@ -332,3 +332,15 @@ V100 controller job_01M92NGGT6007TSNGMXZWJTW8M exit0(54.026s)，4隔离dev源、
 ## 33. 同observer阶段补偿终态（EXP-058）
 
 实际controller job_01M92QS9AD00YVGEZ9W36TEYFA exit0(4m57.451s)，readback job_01M92R9SZG009MRZKZC6DMX5T1 exit0，20/20原始文件SHA通过，4/4历史模式见证exact token。plan bc40fe1b7c7cd2dd792b5e5d079b69284c12d156593c65bc995f4b4895acbefc，result bb0479376c498449ddf543876dfa1f1c833c7c05eaeae1efeeda2b8c73183def。8诊断源4/方向，off/observe/joint/prefill-only/decode-only句均zh-my40.297718/37.463330/39.339198/38.101535/37.904859，my-zh14.660790/14.660790/15.819210/15.989122/16.759638。zh-my off无截断，其余各1，my-zh均0。方向阶段响应不同但后验选择样本不能用于总体质量。保留全部证据，不晋级，另一个去掉prefill观察的实验与本实验互补，不重复运行、不抢占共享GPU。K64 incumbent及正式门槛不变。
+
+## 34. 去除Prefill观察后的真实控制终态（EXP-059）
+
+controller job_01M92QTB8B00V24GJ8TG4BK9HQ exit0 (10m56.184s)，result116e6021c3790216acec5716cc9fe1c7b925f43d952bf91959322c1b883817fa；32/32新增raw SHA核验，16/16 decode-only observe与历史off逐token一致。off/full-observe/full-joint/decode-observe/decode-joint corpus zh-my34.539656/32.348170/30.850492/34.539656/33.156291、my-zh15.908345/15.943668/15.482759/15.908345/15.943668。decode-joint相对decode-observe配对句均-1.667850/+.055203，CI[-4.734647,.250894]/[0,.165608]。去除prefill读写后长度截断消失，不等于联合补偿有效；route_miss0。仅在这16源及同runtime验证observer等价。复用旧固定参考前缀holdout按phase分析：L18首输出zero0/.012728，decode .374163/.549653、joint .256661/.444345；L22首输出zero .147255/.192395、joint .047296/.104132，decode zero .320689/.463325、joint .218294/.360912。首输出与decode有不同局部损失，不从参考前缀局部指标直接推断实际质量。后继采集真实学生自生成状态。
+
+## 35. 冻结数字锚点的跨来源验证（EXP-060）
+
+沿用训练词表689675361ed8b0d1ce43ca9a5fd1f2134e164797e6c0189e709f8a4d9fe33be5及规则，无重新拟合。复用两批36个ALT实际base K64译文，精确规范化源及article与记忆train和native200互斥；排除1条length。首次job_01M92RQFCT00QHMPWHBP0JWT2H exit1，实际journal标签eos而非stop；修正a9a763ff62007bbb3e6692ed598226e2e490751a，job_01M92RW6BF008A737KHGWGXKSZ exit0。35条(17/18)，新增1处1日→6日 (t:SNT.82106.8945，源10月6日星期六)，月份与星期仍错。chrF++31.136722→31.178135/14.561608不变；无关source控制0编辑；result b43ed0ef21dc5c3083bf6b9af59a1d96618a8ffee7d8e27f4b9ccf74b9d81fbe。与原5处不同，共6处不同事实修复，非全句恢复或通用精度。ALT历史来源非新独立正式测试，后继真实新dev源验证。日期是复合事实，不孤立把数字正确视为整组正确。
+
+## 36. 真实学生自生成状态采集（EXP-061）
+
+不再默认参考前缀足以表达实际生成状态。C++2a971c9bcd888c9d38cc68390ae82b913e98e510，binary9ccad72832d489d2ced2933840ff1d907c426b0e04fd8cfe726ef9efcf51e4e5，runner bf93e17df438ab1ea947be531b893a985d4f7547。冻结24新fit源（12/方向、33 token采集预算）、16新dev留出（8/方向、12显式数字源、完整生成）、2历史token见证，共42请求。真实greedy无参考prefix、仅decode观察，记录前32个已生成token状态L18/L22 h、实际MoE输出/紧凑ID/权重/加权专家向量，排除原160源组和native200规范化源。plan152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9，input db31fbb28e483c26424e981bb2f3c23c8bbf33622d3c357bc35a9081ec6587f6，controller job_01M92RZ3HD00RXJ8QXJ8AZW5TT active，09:39:23Z 29/42、5871MiB。终态待取得。后继analyze-ngram-student-rollout.py commit4f04030ad76389684a00df314b41920f78d9dfbd，冻结旧sidecar、真实GGUF retained outputs、HF同hidden目标，分开M/D并仅fit两项正则标量，留出评价，不将局部HF参考当量化teacher。开发样本数字富集非总体；同一批完整留出译文供外部记忆验证。无新权重或mask，K48暂停。
