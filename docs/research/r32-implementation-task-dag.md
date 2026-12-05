@@ -192,3 +192,7 @@ I09两controller exit0，220新请求/8路径、2640 raw SHA，paired结果4e281
 | I10 | P0 | RETENTION_MANIFEST_FROZEN_CPU_LOSS_PASS_GPU_PREFLIGHT_BLOCKED_SSH | I09负终态；真实Fusion输出源级筛选，同训练表示top32+tail分布保护，实际cache/反传预检，无optimizer更新。 |
 
 I10实际16个TRAIN源、18请求终态，7 RETAIN/9 HOLD（3/4条，537/72 tokens），54 raw SHA复核，review3d370c05eaeedfaef525a9af55c4545c5cc0cec268d6eb7f39bf5684e2b0117d、manifest8cfedd02adc736e16faac191a7639b86a6e3871f4fd04e44a14458c899f325fd。助手CPU实际loss/gradient误差3.7253e−8/5.9605e−8，同分布loss0、极端值有限。bridge代码9da6635及源码部署/语法通过；launch job_01M939YYMS007HAF5GMDGAPNP2、status probe job_01M939ZJBE00JVRJ9BEWHP9652均exit255（SSH banner超时），未确认远端controller或计算启动，当前GPU状态未知。后继先核对连接及实际状态；不重复部署/不抢占。原Fusion保留，I07/K48不变。两分支共同经验blob017298d40cb0d58d0d3ef2823fa99fd4cfa356aa，共133（115持续+18历史）。
+
+### I10 后继：EXP-118–119（覆盖旧预检待执行状态）
+
+独立新模型实际replay终态已核验，7/7 Top32 rankwise match=1，KL/gradient norm=0；609 tokens、peak allocated10816.627MiB/reserved13358MiB、optimizer_steps0。result 3a9ffa53bdfeb6ec08b8e9c29206821f3ac04c827e533c8dc1906868b48c229c。冻结11步源级排程，20恢复+7保留源、每方向每步各1源，保留token537/72分别归一；schedule file ff106c1ba89c4f39636b0bd60b27c01c575b3ed234adedc2ab2d3fdf80ad579a。实施单一匹配假设：CE vs CE+1.0 coarse top32+tail KL，同Fusion/seed127/AdamW lr5e−5/11步/arm，控制臂亦执行零权重KL反传。单位权重是有界实施选择，不是最优结论。助手CPU合成梯度误差0/8.84756e−8。trainer 15efa3770d4b8f65e8777d20dcd772e92a94fd8b，部署语法通过；controller 39f78ce345de4bc5661157d622d8e25c7d44db93，job_01M93DGZS4008T79SHMHDJ62BJ 实际启动，训练终态及更新步未确认。两臂完成后导出并按原合同评测；Fusion incumbent、I07 blocked、K48暂停。双分支经验共同blob6e2325de443944daa2a18bb7a211ee11649faf20，119持续+18历史=137。
