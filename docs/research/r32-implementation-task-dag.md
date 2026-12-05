@@ -264,3 +264,7 @@ I22单一既有job_01M93QGQYZ003GHBWP9GWX9VPA负载4.71准入，exit0；result f
 ### EXP-149：I23 V2 实际历史教师事实资格
 
 只读最新probe job_01M93SF7E2007EV8WN3QMYBR83 exit0，GPU0MiB/0%、load1=12.67（既有门槛<5）、disk66G free，未见I23实机产物。复用已固定实际P0 15条双模型生成及I10 1条Fusion保留记录，16源逐事实核验commit87d50cbdfa4de61f6ae38ae344f2e164415a0087。10恢复中教师支持7、部分1（针织泛化为羊毛针织）、非规范地名2；后3条不直接用教师作为正确目标。5保护事实教师同样保留3、非规范1、无输出1；1不确定诊断不作极性反转。教师局部事实正确不意味着全句正确或完整路径偏好；7条仅待真实路径核验，3条源目标必要，5保护，1诊断。V2原16源/正确路径及分组保持不变；无新推理、训练或部署，旧安全阻塞保留，本地精确tokenizer不可用。I23 FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED，后续先取得允许的实际部署与真实64采集，不扩大辅助工作。Fusion保留/I07 blocked/K48暂停；经验167条，共同blob50b2614aa03f0b4d5bca2a676662a4db90ebd50c，DAG无环检查通过。
+
+### EXP-150：I23 V2 固定执行入口与主机负载定位
+
+最新只读probe job_01M93SSS5K00JMAZ01DQT4JVGJ/job_01M93STMR500NEGBW9D8FC67EV exit0：GPU0MiB/0%，16逻辑CPU、load1=12.03、11个运行clang及make、可用RAM59GiB、CPU/IO PSI采样0、未见D状态，磁盘66G free。并行编译解释当前负载，不中断、不修改<5负载门槛。固定controller b1fdd743af08ef10ac5ac614645db994ae5e91e6，blob504194fc6eb735478a2e4865a2aa28cc0f7bab27，SHA f43e29c659a5fbf8a4a996288d6269b7ea626ac08ab44ee0d119c4881e4cbdbf，本地精确blob、bash -n及两个内嵌Python AST检查通过。仅供获准部署后执行，固定manifest/scorer/runtime/model/lease指纹，CPU prepare→teacher32/Fusion32串行GPU→CPU analyze，实际64 raw/16源门槛，不自动重试或清理；未部署、未运行，原部署安全拒绝保留。I23 FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED，Fusion保留/I07 blocked/K48暂停。经验168条，共同blob91725ff4d52d73a51462be4a7b5ba1b9b5826fb0，DAG无环检查通过。
