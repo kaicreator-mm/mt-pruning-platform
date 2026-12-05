@@ -399,10 +399,23 @@
       "deliverable": "复用I21最后层实际状态、RMS norm、实际GGUF输出头投影与捕获logits误差",
       "accept": "仅I21有效见证；实际on logits KL<=.01、pair margin绝对误差<=.25及argmax一致，报告有效范围",
       "stop": "资源拒绝时不绕过租约；重建失败不宣称readout归因；不以native诊断选mask/训练，不增加GPU实验"
+    },
+    {
+      "id": "I23",
+      "priority": "P0",
+      "state": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
+      "depends_on": [
+        "I21"
+      ],
+      "resource": "ASSISTANT_THEN_SHARED_GPU_LEASE",
+      "title": "双向源级完整语义路径与能力保护基线",
+      "deliverable": "16个源文最小对比，双向各6恢复/2保护意图，实际teacher/Fusion各32路径，first/suffix/EOS/sequence/mean分解",
+      "accept": "实际源和hash、tokenizer往返、因果前缀唯一性及64实际采集完整；每方向和角色分别记录，不以canonical概率替代真实语义",
+      "stop": "仅历史TRAIN开发基线，不作独立测试、native训练或候选晋级；部署/资源阻塞时保留未执行状态"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-141–142",
+    "experience": "EXP-143–144",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -449,7 +462,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I21 actual 36 captures, 5/6 valid, final hidden closer5/5 but actual teacher KL/pair margin closer3/5. I22 implemented/deployed, blocked shared CPU lease, no execution. Fusion incumbent/I07 blocked/K48 paused. 142 ongoing+18 historical=160; common blob55c7896ac044eae974ec89b49ab71e8c636a89ee.",
+    "notes": "I22 resource hold retained, actual process inventory identifies other Domain-Harness workload in MT venv. I23 actual old TRAIN path baseline confirms first vs full discrepancy, 16-source balanced manifest and scorer committed, not deployed/run. No new GPU inference. Fusion incumbent/I07 blocked/K48 paused. 144 ongoing+18 historical=162; common blob07143eed1252817f2b7d79637fd6fbedfb12ed7a.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -1147,9 +1160,28 @@
         "job_01M93P15F100W0GVHBMGANZRS8",
         "job_01M93P3D9Q00QZW53QBFW7AKJ5"
       ],
-      "resource_reason": "MT_PROCS_ACTIVE n=1, holder mt-r30-zcode, rc75",
+      "resource_reason": "MT_PROCS_ACTIVE n=1, other Domain-Harness workload using mt-pruning venv, rc75",
       "actual_execution": false,
-      "terminal": false
+      "terminal": false,
+      "latest_refusal_job": "job_01M93PQ3KF0081FMZ2WCFRSATY",
+      "resource_diagnostic_job": "job_01M93PR0YX001EHJ7HZWHGV12M"
+    },
+    "I23": {
+      "status": "MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED",
+      "existing_baseline_commit": "ba5770ae70a245175b8126f5b92b4b097191bbcf",
+      "source_manifest_commit": "c7bfff3115a06ad1a4a24c49f8ddaf8ccbf52fb6",
+      "source_manifest_blob": "decee4f5673c654b5106fb6a66433c110bcda226",
+      "scorer_commit": "c850eca8bb890ef2fb05ffccb9b74444ef598610",
+      "sources": 16,
+      "expected_paths_per_model": 32,
+      "expected_captures": 64,
+      "teacher_old_first_positive": 3,
+      "teacher_old_sequence_positive": 4,
+      "fusion_old_first_positive": 2,
+      "fusion_old_sequence_positive": 2,
+      "deployment_verified": false,
+      "actual_execution": false,
+      "blocker": "Deployment request blocked by safety check; shared resource admission also unavailable"
     }
   }
 }
