@@ -21,7 +21,7 @@ def rd(p,h=None):
 def save(p,x):
  with p.open("x") as f:json.dump(x,f,sort_keys=True,indent=2,allow_nan=False)
  return sha(p)
-p=rd(O/"plan.json","152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9");cap=rd(O/"result.json")
+p=rd(O/"plan.json","152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9");cap=rd(O/"result.json","ae34947ee8c677dffc864c017225ab81047c7d69502e30855b63265d9a44fe09")
 assert cap["plan_sha256"]==sha(O/"plan.json") and cap["witness_exact"] and len(cap["rows"])==40 and len(cap["files"])==84
 for k,v in cap["files"].items():assert sha(O/k)==v
 orig=rd(D/"ngram-shadow-route-v1/result.json","1c579a1913cf60afa53a4beee3455626aa3945df176e3d2056ed55ea370a106b");oldhash=orig["tensor_hashes"]
@@ -42,7 +42,8 @@ def side(l):
  assert o==len(b) and np.array_equal(keep,np.asarray(mask[str(l)]))
  return keep,router,bias,g,experts
 rows=[]
-for r in cap["rows"]:
+for r0 in cap["rows"]:
+ r=dict(r0,direction={0:"zh-my",1:"my-zh"}[r0["direction"]])
  assert r["split"] in ("fit","holdout")
  b=(O/r["trace_file"]).read_bytes();d=0 if r["direction"]=="zh-my" else 1
  assert struct.unpack_from("<3I",b)==(0x52333431,d,len(r["prompt_ids"]));o=12
