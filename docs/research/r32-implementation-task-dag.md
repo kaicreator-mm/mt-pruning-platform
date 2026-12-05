@@ -260,3 +260,7 @@ SSH已恢复，GPU实测0MiB/0%，disk66G free。I22单一合法dispatch job_01M
 ### EXP-147–148：I22 实际输出头终态及 I23 事实级 V2
 
 I22单一既有job_01M93QGQYZ003GHBWP9GWX9VPA负载4.71准入，exit0；result fb620359bfb3ea6c09a7654ac8d88390d3a20c13baf226ff04774161491dae8f。三模型head/norm原始hash相同，实际on logits重建argmax18/18，最大margin误差.014271、KL.0000544，I21有效5/5通过；原排除:298不恢复资格。原末层hidden接近5/5，RMS归一化后4/5，pair margin接近3/5。I22 COMPLETE_SCOPED_READOUT_BRIDGE_PASS，不将几何接近当作决策充分条件。I23历史真实自由翻译逐事实审计：V1原16对比目标4错误、11已保留、1不确定；原12恢复意图中7个事实已正确。V2保持16源/正确路径/hash不变，9对比调整至实际错误事实，恢复5/5、保护2/3、诊断1/0；manifest b7b02d3c18e4b9cf6767a6c817016a0e81e0dc79，scorer9328db9eb9fef5c38f0e754c8cfcce29a7f55304，score_file原字节一致，V2静态校验通过、未执行prepare/analyze及实际模型。旧部署安全阻塞保留，readback GPU10829MiB/83%、disk66G。I23 FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED。Fusion保留/I07 blocked/K48暂停；经验166条，共同blob e165ae560ff10c4c48f4874ef50a8aaf856fe043，DAG无环检查通过。
+
+### EXP-149：I23 V2 实际历史教师事实资格
+
+只读最新probe job_01M93SF7E2007EV8WN3QMYBR83 exit0，GPU0MiB/0%、load1=12.67（既有门槛<5）、disk66G free，未见I23实机产物。复用已固定实际P0 15条双模型生成及I10 1条Fusion保留记录，16源逐事实核验commit87d50cbdfa4de61f6ae38ae344f2e164415a0087。10恢复中教师支持7、部分1（针织泛化为羊毛针织）、非规范地名2；后3条不直接用教师作为正确目标。5保护事实教师同样保留3、非规范1、无输出1；1不确定诊断不作极性反转。教师局部事实正确不意味着全句正确或完整路径偏好；7条仅待真实路径核验，3条源目标必要，5保护，1诊断。V2原16源/正确路径及分组保持不变；无新推理、训练或部署，旧安全阻塞保留，本地精确tokenizer不可用。I23 FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED，后续先取得允许的实际部署与真实64采集，不扩大辅助工作。Fusion保留/I07 blocked/K48暂停；经验167条，共同blob50b2614aa03f0b4d5bca2a676662a4db90ebd50c，DAG无环检查通过。
