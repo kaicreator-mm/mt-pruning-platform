@@ -1,0 +1,259 @@
+{
+  "status": "ACTUAL_TRAIN_EXISTING_TRACE_CENSUS_ALL_TOKEN_LENGTHS",
+  "models": {
+    "teacher": {
+      "unique": 2000,
+      "duplicates": 0,
+      "verified_raw_files": 0,
+      "directions": {
+        "zh-my": {
+          "prompt": {
+            "n": 1000,
+            "min": 42,
+            "median": 54,
+            "p90": 66,
+            "max": 87,
+            "ge128": 0,
+            "ge256": 0
+          },
+          "generated": {
+            "n": 1000,
+            "min": 48,
+            "median": 155,
+            "p90": 288,
+            "max": 502,
+            "ge128": 619,
+            "ge256": 186
+          }
+        },
+        "my-zh": {
+          "prompt": {
+            "n": 1000,
+            "min": 77,
+            "median": 154,
+            "p90": 366,
+            "max": 459,
+            "ge128": 628,
+            "ge256": 165
+          },
+          "generated": {
+            "n": 1000,
+            "min": 6,
+            "median": 18,
+            "p90": 49,
+            "max": 76,
+            "ge128": 0,
+            "ge256": 0
+          }
+        }
+      }
+    },
+    "fusion": {
+      "unique": 64,
+      "duplicates": 0,
+      "verified_raw_files": 192,
+      "directions": {
+        "zh-my": {
+          "prompt": {
+            "n": 32,
+            "min": 44,
+            "median": 53.5,
+            "p90": 65,
+            "max": 66,
+            "ge128": 0,
+            "ge256": 0
+          },
+          "generated": {
+            "n": 32,
+            "min": 63,
+            "median": 182.5,
+            "p90": 288,
+            "max": 320,
+            "ge128": 21,
+            "ge256": 7
+          }
+        },
+        "my-zh": {
+          "prompt": {
+            "n": 32,
+            "min": 95,
+            "median": 153,
+            "p90": 198,
+            "max": 371,
+            "ge128": 21,
+            "ge256": 3
+          },
+          "generated": {
+            "n": 32,
+            "min": 9,
+            "median": 17.5,
+            "p90": 34,
+            "max": 46,
+            "ge128": 0,
+            "ge256": 0
+          }
+        }
+      }
+    },
+    "ce": {
+      "unique": 20,
+      "duplicates": 0,
+      "verified_raw_files": 60,
+      "directions": {
+        "zh-my": {
+          "prompt": {
+            "n": 9,
+            "min": 44,
+            "median": 54,
+            "p90": 63,
+            "max": 63,
+            "ge128": 0,
+            "ge256": 0
+          },
+          "generated": {
+            "n": 9,
+            "min": 74,
+            "median": 186,
+            "p90": 302,
+            "max": 302,
+            "ge128": 6,
+            "ge256": 2
+          }
+        },
+        "my-zh": {
+          "prompt": {
+            "n": 11,
+            "min": 103,
+            "median": 167,
+            "p90": 322,
+            "max": 371,
+            "ge128": 8,
+            "ge256": 3
+          },
+          "generated": {
+            "n": 11,
+            "min": 10,
+            "median": 21,
+            "p90": 37,
+            "max": 46,
+            "ge128": 0,
+            "ge256": 0
+          }
+        }
+      }
+    },
+    "first": {
+      "unique": 20,
+      "duplicates": 0,
+      "verified_raw_files": 60,
+      "directions": {
+        "zh-my": {
+          "prompt": {
+            "n": 9,
+            "min": 44,
+            "median": 54,
+            "p90": 63,
+            "max": 63,
+            "ge128": 0,
+            "ge256": 0
+          },
+          "generated": {
+            "n": 9,
+            "min": 77,
+            "median": 211,
+            "p90": 296,
+            "max": 296,
+            "ge128": 6,
+            "ge256": 2
+          }
+        },
+        "my-zh": {
+          "prompt": {
+            "n": 11,
+            "min": 103,
+            "median": 167,
+            "p90": 322,
+            "max": 371,
+            "ge128": 8,
+            "ge256": 3
+          },
+          "generated": {
+            "n": 11,
+            "min": 10,
+            "median": 21,
+            "p90": 38,
+            "max": 46,
+            "ge128": 0,
+            "ge256": 0
+          }
+        }
+      }
+    }
+  },
+  "journal_pins": {
+    "r31-wave01-k128-b01/K128_Q4/runs.jsonl": "1b2829fd3f41f278c38a05deba213846a8bf5d5b5605b3e9dd6c06a27781c485",
+    "r31-wave01-k128-b02/K128_Q4/runs.jsonl": "fe651ba5ddce78aecc822e1c8db44dfb902df1e73907ef841e309cc4f0cbe0d2",
+    "r31-wave01-k128-b03/K128_Q4/runs.jsonl": "2a83d2939f28ff7893136b63edf20c6d6b609b5e4f86fe51a0788129702561b5",
+    "r31-wave01-k128-b04/K128_Q4/runs.jsonl": "b74f7a17fcb9917e3a7bb9dbba0b6ae2596d79cf5e391b539cb03e153d3e9e7c",
+    "r31-wave01-k128-b05/K128_Q4/runs.jsonl": "37e1f49abf1598f5ec30a149c4663f2c060a7ff3af2dd03e5311318596e6627b",
+    "r31-wave01-k128-b06/K128_Q4/runs.jsonl": "46cd2f70b66159ea19e3cf2d38f252bdfa6cce24eeb97ff9952cdb223ed60b39",
+    "r31-wave01-k128-b07/K128_Q4/runs.jsonl": "fd8e1347f70da56b6fa94de3eec79d3f566bdf119ac25eb262603fb606d52fc6",
+    "r31-wave01-k128-b08/K128_Q4/runs.jsonl": "c0093c0398cbf7b51a76513b0892e6afb00498146e6838d21b5a68f18f8be28e",
+    "r31-wave01-k128-b09/K128_Q4/runs.jsonl": "8d5e5a4c0362a871f6bee4b01cb47ad76bf3dc9a203db201db764da1279e8d42",
+    "r31-wave01-k128-b10/K128_Q4/runs.jsonl": "fd473353ff47ac07400b6687d3d49b35f88333dbef9dfbd49d305d52d8d9ea04",
+    "r32-i10-retention-probe-v1/fusion/runs.jsonl": "6a1877486e8cf48922a53fdf8d6b0110ebe967c4d1f60c0720804e3247254586",
+    "r32-i25-source-screen-v1/fusion/runs.jsonl": "01c26501c7d30d80bffd31ee9ad0bd3f4e940c7392f3e02d4bd689cc8e58c5cd",
+    "r32-p0-risk-source-fusion-v1/fusion/runs.jsonl": "f7621472aac0efb7f123af3e6b62dde9f7c80ed86fbc989b45c401916843c22d",
+    "r32-i25-first-targeted20-v1/ce/runs.jsonl": "b09c4ccbf13705bd7f65431eedb9678019182d32f8a611cf53ace6f24406bd5c",
+    "r32-i25-first-targeted20-v1/first/runs.jsonl": "118ee539d7a2c0ec6077bdb3fc1ef507d25fc189c26297bddde5bc68e90bbf8f"
+  },
+  "failures": [],
+  "native_fusion_description_only": {
+    "zh-my": {
+      "prompt": {
+        "n": 100,
+        "min": 45,
+        "median": 58,
+        "p90": 74,
+        "max": 98,
+        "ge128": 0,
+        "ge256": 0
+      },
+      "generated": {
+        "n": 100,
+        "min": 68,
+        "median": 183,
+        "p90": 297,
+        "max": 486,
+        "ge128": 79,
+        "ge256": 17
+      }
+    },
+    "my-zh": {
+      "prompt": {
+        "n": 100,
+        "min": 110,
+        "median": 209,
+        "p90": 297,
+        "max": 423,
+        "ge128": 94,
+        "ge256": 23
+      },
+      "generated": {
+        "n": 100,
+        "min": 8,
+        "median": 23,
+        "p90": 35,
+        "max": 66,
+        "ge128": 0,
+        "ge256": 0
+      }
+    }
+  },
+  "limits": "All unique existing TRAIN raw token sequences scanned for consecutive periodic blocks period<=32, >=4 copies, covered>=64; teacher journal-level only, K64 student raw files verified. Selected K64 panels not representative population. Native length distributions descriptive only; no candidate selection from native.",
+  "census_job": "job_01M949YAHH0075RPDKWEMXSASG",
+  "initial_discovery_job": "job_01M949WHBR00Y22E731GFTPGYB",
+  "decision": "NO_SOURCE_DISTINCT_LOOP_TRAINING_ADMISSION",
+  "scope": "2104 model-source sequences, not 2104 independent sources; K64 104 across selected historical panels and overlapping model inputs. No population incidence claim; selected K64 sample small. All lengths scanned in final pass.",
+  "next": "Prioritize common translation quality gaps; do not expand loop-only GPU sampling or tune on Native200."
+}
