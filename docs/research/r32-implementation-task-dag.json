@@ -208,7 +208,7 @@
     {
       "id": "I09",
       "priority": "P0",
-      "state": "RUNNING_FIXED_DIFFERENCE_INTERVENTION",
+      "state": "EXPORT_COMPLETE_NATIVE_RUNNING",
       "depends_on": [
         "I08"
       ],
@@ -268,7 +268,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I09 one fixed missing factorial cell implemented and controller started; no export/quality terminal verified yet. Analysis code committed, deployment temporarily rejected by gateway concurrency cap; do not cancel other tasks. I07 remains blocked and K48 paused.",
+    "notes": "I09 one fixed candidate actual CPU export complete; native200 running, dev16 and 8 paths gated; analyzer deployed after concurrency cap released. No current quality result or promotion. EXP-110–111 synced, 129 cumulative. I07 blocked and K48 paused.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -345,7 +345,7 @@
       "difference_to_ce": 0.243252397
     },
     "I09": {
-      "status": "RUNNING_FIXED_DIFFERENCE_INTERVENTION",
+      "status": "EXPORT_COMPLETE_NATIVE_RUNNING",
       "formula": "W0 + (Δcontrast - ΔCE), one F16 rounding",
       "new_candidates": 1,
       "new_requests": 220,
@@ -356,9 +356,20 @@
       "controller_job": "job_01M936V6M700VD3P8KESJ64NG3",
       "controller_sha256": "80b2d793b048157a21b85e8168837e1c78fcdcd5450a641367a15420adc2b4a3",
       "analysis_code": "7cf31ef3959e675126e75c5c39423b5197c821f2",
-      "analysis_deployment": "GATEWAY_CONCURRENT_JOB_LIMIT_NOT_STARTED",
+      "analysis_deployment": "DEPLOYED_AND_GATED_CONTROLLER_STARTED",
       "local_synthetic_identity_max_error": 9.5367431640625e-7,
-      "terminal": false
+      "terminal": false,
+      "export_result_sha256": "2a28d1b043d5486236c8a42099eba6d0d3bc6be446fb1bb83c170ebec2a8b1e5",
+      "output_sha256": "bcc7dcab76a1eb7f111deacc6dd127be50e5abc49647dadd0bf81407028e7788",
+      "output_bytes": 11294002976,
+      "changed_elements": 262913113,
+      "reconstructed_parent_targets": 672,
+      "native_plan_sha256": "3c6c99d6d705d275036dec69a780a44759423d8378a5e1c4e548128fce013bd6",
+      "dev_plan_sha256": "bc018425d0fa10192ba76ebc457acaa24758278f631552b5016840dd847d8d62",
+      "analysis_sha256": "88763162827668aa66910318c972a4708077be372c904e576f548e7339606903",
+      "analysis_job": "job_01M937126K00EKMMJW3FA095QB",
+      "gpu_lease_initial_rc": 75,
+      "gpu_lease_retry": "acquired; actual native evaluation running"
     }
   }
 }
