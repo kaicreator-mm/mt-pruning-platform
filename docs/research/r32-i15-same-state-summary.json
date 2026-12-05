@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL_I15_SAME_STATE_COMPONENT_DECOMPOSITION_SCOPED",
+  "result_sha256": "0cafa05fe25e4985a7826c5850e2ad5fe6466332fc24fddac48c81c25b7b14be",
+  "source_jobs": [
+    "job_01M93K2GH000A9NF3KQYGD5CQ4",
+    "job_01M93K59TF001KJT4JWMQYT31F",
+    "job_01M93K64QW00SXWRDMN0G6VH85"
+  ],
+  "source_groups": 8,
+  "layer_positions": 32,
+  "layers": [
+    3,
+    5,
+    40,
+    43
+  ],
+  "trace_files": 16,
+  "weight_hashes": 971,
+  "reconstruction_gate": true,
+  "teacher_router_bridge_pass": 32,
+  "teacher_reconstruction_max": 0.021117440780790014,
+  "student_reconstruction_max": 0.022391979506856056,
+  "observer_kl_max": 0.005536748162707571,
+  "aligned_active_expert_matrices": {
+    "total": 366,
+    "exact": 366,
+    "by_layer": {
+      "3": 105,
+      "5": 111,
+      "40": 75,
+      "43": 75
+    }
+  },
+  "restricted_teacher_actual_student_route_sets_equal": 32,
+  "max_actual_route_norm": 1.2747163666285802e-7,
+  "max_retained_representation_norm": 5.068796159341809e-7,
+  "groups": {
+    "selection": {
+      "deleted_oracle_remaining": 0.5283286187188945,
+      "redistribution_oracle_remaining": 0.869664078786447,
+      "deleted_better_count": 16,
+      "mean_teacher_hidden_route_overlap": 6.5625,
+      "mean_cancellation": 1.3979932634719383
+    },
+    "replication": {
+      "deleted_oracle_remaining": 0.5457983348490141,
+      "redistribution_oracle_remaining": 0.8340103878135706,
+      "deleted_better_count": 14,
+      "mean_teacher_hidden_route_overlap": 6.1875,
+      "mean_cancellation": 1.3798091090546554
+    }
+  },
+  "decision": "Same-state restricted teacher and actual student routed FFN agree within CPU numerical noise on these 32 states. Prioritize functional substitution of missing expert contribution plus redistribution, not router correction or presumed retained expert weight corruption. No new candidate intervention admitted by this diagnostic alone.",
+  "limits": "Four fixed layers, eight previously used TRAIN sources; active matrices only, not all Fusion weights. Exact component oracle uses target and is not deployable. No new source generalization or translation quality claim. Other modules and upstream hidden states can differ."
+}
