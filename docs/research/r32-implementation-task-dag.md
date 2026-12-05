@@ -248,3 +248,7 @@ I21 controller exit0，36实际capture，result70eff2bb97bd1de367e676e5b0f46b488
 ### EXP-143–144：I22共享资源阻塞核实及I23源级完整路径基线
 
 I22最新租约rc75，实际进程清单确认其他Domain-Harness任务使用mt-pruning venv触发MT_PROCS_ACTIVE；不终止进程、不改规则，未执行。I23助手环境复用I03四完整路径及I14四首token实际结果，summary ba5770ae70a245175b8126f5b92b4b097191bbcf。I03 teacher首token正确偏好3/4、完整4/4，Fusion2/4两者；数量角色teacher首-8.434294、suffix+15.484683、总+7.050389，不能将首token视为完整语义标签。I14仅首token双方4/4，不推断完整路径。基于I01/I10已记录TRAIN源冻结16条新对比开发清单（双向各6恢复/2保护意图），manifest c7bfff3115a06ad1a4a24c49f8ddaf8ccbf52fb6，scorer c850eca8bb890ef2fb05ffccb9b74444ef598610。部署请求被安全检查拦截，无远端部署/运行确认；I23 MANIFEST_AND_SCORER_COMMITTED_NOT_EXECUTED，后续64预期实际采集，须先通过source/token/prefix核对和合法租约。历史TRAIN非独立测试，canonical路径评分不替代真实翻译。Fusion保留/I07 blocked/K48暂停。经验162条，共同blob07143eed1252817f2b7d79637fd6fbedfb12ed7a，DAG无环检查通过。
+
+### EXP-145：I23本地评分测试与配对前缀证据补强
+
+最新只读状态probe job_01M93Q42ZQ00VZ214DMMTB9TAW exit255 SSH banner timeout，资源状态未知，不重复提交。I23原score_file可分别接受相同prompt却不同实际logits的两份capture；已增加共同前缀每个prefill chunk endpoint logits SHA256字节一致硬门槛及方向/角色计数，scorer78c10640b2875872ee87d9ee649a5f8afa9c7771。助手环境复制评分函数15项合成检查通过（9评分、4损坏拒绝、2前缀哈希检查，解析概率容差1e-12），可复用test52cedafc391de5b20097e6f8c9d97d81f89ce865，receipt60657399ef98bd9ea54c5d7affc84c2e36e60d38；16源静态ID/声明hash/字面修改核对通过。不是完整仓库模块端到端测试、实际tokenizer或模型结果。I22保持历史资源等待，最新状态未知；I23仍未部署/执行，原安全检查阻塞保留。不绕过、不调整证据门槛。Fusion保留/I07 blocked/K48暂停。经验163条，双分支共同blob96eacab2c5129f37b367fab83733ab6c3ff08ba2，DAG无环检查通过。
