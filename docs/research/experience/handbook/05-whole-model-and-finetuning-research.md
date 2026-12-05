@@ -344,3 +344,15 @@ controller job_01M92QTB8B00V24GJ8TG4BK9HQ exit0 (10m56.184s)，result116e6021c37
 ## 36. 真实学生自生成状态采集（EXP-061）
 
 不再默认参考前缀足以表达实际生成状态。C++2a971c9bcd888c9d38cc68390ae82b913e98e510，binary9ccad72832d489d2ced2933840ff1d907c426b0e04fd8cfe726ef9efcf51e4e5，runner bf93e17df438ab1ea947be531b893a985d4f7547。冻结24新fit源（12/方向、33 token采集预算）、16新dev留出（8/方向、12显式数字源、完整生成）、2历史token见证，共42请求。真实greedy无参考prefix、仅decode观察，记录前32个已生成token状态L18/L22 h、实际MoE输出/紧凑ID/权重/加权专家向量，排除原160源组和native200规范化源。plan152cec1c86e84ff89eaac68d92ab8b1363508dd9acf1d782775877cb674888f9，input db31fbb28e483c26424e981bb2f3c23c8bbf33622d3c357bc35a9081ec6587f6，controller job_01M92RZ3HD00RXJ8QXJ8AZW5TT active，09:39:23Z 29/42、5871MiB。终态待取得。后继analyze-ngram-student-rollout.py commit4f04030ad76389684a00df314b41920f78d9dfbd，冻结旧sidecar、真实GGUF retained outputs、HF同hidden目标，分开M/D并仅fit两项正则标量，留出评价，不将局部HF参考当量化teacher。开发样本数字富集非总体；同一批完整留出译文供外部记忆验证。无新权重或mask，K48暂停。
+
+## 37. 实际自生成状态局部恢复终态（EXP-062）
+
+controller job_01M92RZ3HD00RXJ8QXJ8AZW5TT exit0，84/84原始文件SHA读回，2/2历史见证exact，result ae34947ee8c677dffc864c017225ab81047c7d69502e30855b63265d9a44fe09。1018真实decode位置（604 fit/414 holdout），16新holdout全stop。分析首次job_01M92SBBDC00H1072SHP4CCFT0解析方向字段错误exit1，按实际二进制方向码映射并绑定结果SHA，代码8fb45a3301069c6e1d63c0f5ef9cedf153ad406d，job_01M92SE43900231HTAJWBG73D4 exit0，不重跑GPU。局部result03075acb86b9935aaf7d737f6386471a2afa7f34d196af6dbe3886446e97e17b。真实GGUF retained outputs，原HF同hidden full参考。actual zero/prior joint/calibrated: L18 zh-my .521041/.415516/.414845、my-zh .405444/.332065/.331021；L22 zh-my .447890/.352396/.351857、my-zh .450685/.372038/.371778。HF/GGUF retained gap .100606–.107558。旧侧车局部恢复在真实学生状态仍成立，但fit-only两标量校准额外收益极小，不能推断真实生成质量。不要盲目扩大rank或继续调门控，转向层传播/交互诊断。
+
+## 38. 冻结数字记忆的新Fusion来源验证（EXP-063）
+
+16新真实完整生成、8/方向、12显式数字富集；隔离memory fit/native200规范化源及训练组。初次脚本缺result hash参数且需方向码映射，修复4bbcad43403bbe9b725ba0336b980b5ca9a6b954，job_01M92SEEJN00QS3F5JVSDHW3NM exit0，不重跑GPU、不拟合规则。result132d7ab9f4483a5da79261b2c0b3b7cfafc757f0a63ea4cb76b8da998411274c。正确源文修改3处：门牌2000→1200（房号仍错）、54→45、仓库17→27（金额与月份仍错）。chrF++49.961224→50.757254、34.219030→34.757657。无关source控制my-zh发生错误5日→12日，chrF33.281877；必须严格源文绑定和语义角色约束，不将单数字正确视为完整事实。累计原5+ALT1+新3=9处不同事实修改，非总体精度、非独立质量或部署。保留负对照。
+
+## 39. 同observer层选择干预（EXP-064）
+
+固定原侧车、门控、decode-only observer及16新留出源，比较仅L18、仅L22、联合，48新请求+2历史观察见证，共50。不因局部增益盲目增加参数；先查层贡献及交互。C++ cb3ba4a9aeb6c3e7e29e8a3733b28c081ca50550，binary58518d5cba1003666e0c5c79e37cbe5627432d979ec794fc1f50550ab31a1bc8，runner9809c2cb6f0892bbae0345dc91706eda84d6e73b，controller job_01M92SM8S8007JMFNFJ90K1HVR running；尚无终态。历史见证不一致则限制复用；无晋级或K48。
