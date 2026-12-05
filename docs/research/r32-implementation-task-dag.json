@@ -430,7 +430,7 @@
     {
       "id": "I25",
       "priority": "P0",
-      "state": "ACTUAL_TARGETED_LOCAL_RECOVERY_POSITIVE_TRANSFER_UNPROVEN_NATIVE_PENDING",
+      "state": "COMPLETE_SCOPED_LOCAL_RECOVERY_POSITIVE_GLOBAL_NEGATIVE_NO_PROMOTION",
       "depends_on": [
         "I24"
       ],
@@ -1747,7 +1747,7 @@
       "output_bytes": 143112307
     },
     "I25": {
-      "status": "ACTUAL_TARGETED_LOCAL_RECOVERY_POSITIVE_TRANSFER_UNPROVEN_NATIVE_PENDING",
+      "status": "COMPLETE_SCOPED_LOCAL_RECOVERY_POSITIVE_GLOBAL_NEGATIVE_NO_PROMOTION",
       "source_i24_result_sha256": "36f4a94ca25f5785c1c84e26ce1da64beeb7fce7ab7581c808d4165fd9323654",
       "source_route_summary_commit": "e7d4431569efb744526fab40a8ea8bbd00fdbb3c",
       "prior_negative": [
@@ -1789,7 +1789,7 @@
       ],
       "token_alignment_verified": true,
       "teacher_context_qualified": true,
-      "next_action": "Read existing first arm and paired analyzer terminal receipt. Do not rerun CE or Fusion, or promote based on intermediate results. CE shows no meaningful bilateral improvement and actual new numeric fact regressions; review first arm terminal separately.",
+      "next_action": "Close current matched configuration; retain raw evidence, data and checkpoints, no automatic scale-up, coefficient scan or unchanged retention replay. Review existing evidence for a specific different, common recovery mechanism before new GPU work. I07 blocked; R01/R03 conditional, R02 held, R04 deferred. Reclaim only verified unneeded rebuildable exports under section8 once no dependent experiment remains.",
       "context_plan_commit": "27868a2bc0a042a3bd1bcbd57cec69c10cf5f2fa",
       "context_plan_blob": "289d298b0ffd876b0634a31b27291f69b3e6c5f0",
       "alignment_job": "job_01M944V5XK00NWY9ZQKM6HTHYZ",
@@ -1858,13 +1858,13 @@
       "eval_analysis_commit": "771e30f98f210ffbd819034e8730ba34341ab850",
       "eval_controller_commit": "82b71c547e3f841f70b4f6275ccb9a6f0729f4f3",
       "eval_deploy_job": "job_01M946QA77005S29C5BRZF1AEQ",
-      "actual_quality": false,
+      "actual_quality": true,
       "first_export_result_sha256": "b634c6689aa3da2e0f79914aeede90369ee8e33c756a9465c2801dc8f23ebf01",
       "export_receipt_commit": "d99eedf9a02587d9c33a9854c09a8baf2f18bfe9",
       "ce_model_sha256": "be7c36121e09c44f6cd1c68b24ff15ecb41b6acfb9a60eefda358b0968bc6bf7",
       "first_model_sha256": "a63326b07758ee4bdca6944e10ce0776908c3dd1d5d9ba06a721ae8d89eb3e11",
       "evaluation_job": "job_01M946STJ7002J6A9278WFBSC0",
-      "evaluation_state": "TARGETED20_DEV16_AND_NATIVE200_CE_SUCCEEDED_NATIVE200_FIRST_RUNNING",
+      "evaluation_state": "SUCCEEDED_ALL_PANELS_AND_PAIRED_ANALYSIS",
       "targeted_result_sha256": "9ee5c5bc708ef7352639f869485e73adeeff33bf04f441e9ae72fa0b88c6aa03",
       "dev_result_sha256": "944210271527f492f1d3a674ac732fca46e12218080cdb2b476a02eea30ed544",
       "targeted_readback_job": "job_01M9470CZN00KKVSJVZ97XE7ME",
@@ -1919,7 +1919,55 @@
       "native200_ce_new_fact_regressions": [
         "direct-dev:zh-my:33 2009->2099",
         "direct-dev:my-zh:703 4–6->6–5"
-      ]
+      ],
+      "evaluation_terminal": true,
+      "native_result_sha256": "d155b787a293e9040674caef59f1ab94d533343c05158edf17767292a90e895c",
+      "paired_result_sha256": "2e306844b2052a7a081341c88acaabb53312a85f5726b361e9bb228549c0dae1",
+      "final_receipt_commit": "ade23f2397a7cc57be35f20f7c706f6dc554e5af",
+      "terminal_readback_jobs": [
+        "job_01M947H07D007GXNCBR72EZ560",
+        "job_01M947HV9V005X2KMBWW8ENFHA"
+      ],
+      "verified_raw_files": 2174,
+      "native200": {
+        "fusion": [
+          37.11044949691679,
+          19.43251940126127
+        ],
+        "ce": [
+          37.1724971187062,
+          19.320452313481145
+        ],
+        "first": [
+          36.44118583897683,
+          19.464188941052143
+        ]
+      },
+      "first_native_delta_vs_fusion": [
+        -0.66926365793996,
+        0.031669539790873
+      ],
+      "first_native_mean_sentence_ci95": [
+        [
+          -1.2278076777361824,
+          -0.04905294961882329
+        ],
+        [
+          -0.7733146919161165,
+          0.4334285845589996
+        ]
+      ],
+      "first_new_length_ids": [
+        "direct-dev:zh-my:866",
+        "direct-dev:zh-my:298"
+      ],
+      "prior_recurrence": "direct-dev:zh-my:298 also in I09/I10 negative results; no assertion of shared internal mechanism without same-context evidence",
+      "quality_gates_passed": false,
+      "promoted": false,
+      "local_mechanism_supported": true,
+      "transfer_established": false,
+      "retention_pass": false,
+      "incumbent": "Fusion"
     }
   }
 }
