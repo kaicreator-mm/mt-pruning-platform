@@ -305,10 +305,24 @@
       "deliverable": "8 TRAIN来源4层32状态，T-A=D+M+R+P；实际路由和输出重建、矩阵身份及分组证据",
       "accept": "教师路由重建、双方输出重建<=.15、观察等价；精确分解与实际权重hash，区分选择与复现来源",
       "stop": "仅局部oracle诊断；不据此修改原模型、认定通用专家功能或晋级"
+    },
+    {
+      "id": "I16",
+      "priority": "P0",
+      "state": "COMPLETE_NEGATIVE_NO_PROMOTION",
+      "depends_on": [
+        "I15"
+      ],
+      "condition": "I15 same-state missing contribution diagnosis; assess existing retained expert output span and learnable down projection without extra expert activation",
+      "resource": "CPU_ONLY",
+      "title": "保留专家仿射容量与下投影源组补偿",
+      "deliverable": "L3/L43固定状态仿射上限、源组fit/holdout线性补偿及精确前缀重复/指标审计",
+      "accept": "两层decision holdout平均剩余比例<=.85且每源<=1.05；真实路由及输出重建<=.15；不调整已冻结门槛",
+      "stop": "负结果停止当前补偿，不导出权重或增加GPU评价；记录近零分母及共同prefix影响"
     }
   ],
   "latest_wave": {
-    "experience": "EXP-133",
+    "experience": "EXP-134–135",
     "I02": {
       "status": "COMPLETE_SCOPED_BRIDGE",
       "calibration_job": "job_01M932XPES00SK2CKCDVJ4KD75",
@@ -355,7 +369,7 @@
       "ce_model_sha256": "a778e8f97a1d5d79fcf1aaad47d05953fd09e8e34509bca7198476bffe7a6028",
       "contrast_model_sha256": "a18a390e8dcb5397e3aaf72e0f4fcb7fb51dad13436c5554c53803f3bdf8f501"
     },
-    "notes": "I15 actual scoped same-state decomposition terminal; 366/366 active aligned matrix hashes equal, 32/32 restricted/actual route sets equal, deleted contribution and redistribution dominate. No deployable candidate from target-informed oracle. Fusion incumbent/I07 blocked/K48 paused. 133 ongoing+18 historical=151; common blob8f9065b0c4b34c8ad9f179db4d19453b802263dc.",
+    "notes": "I16 negative retained compensation screen; affine capacity limited at decision positions, fit improvement not replicated. Actual prefix overlap 4/21 per layer and near-zero denominator audit, absolute distinct-prefix L3 small gain/L43 worse. Future protocols dedup causal prefixes and report absolute output-normalized perturbation; no deployment. Fusion incumbent/I07 blocked/K48 paused. 135 ongoing+18 historical=153; common blob31cc2002ba1e9aa457a8da0bc7385365bf0d8889.",
     "I06": {
       "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
       "native_panel": "native200, reuse verified historical Fusion, two new arms",
@@ -880,6 +894,57 @@
         14
       ],
       "new_candidate_admitted": false,
+      "quality_gate_passed": false
+    },
+    "I16": {
+      "status": "COMPLETE_NEGATIVE_NO_PROMOTION",
+      "code_commit": "b1dc6a66e5d4d3d242d3e4bb13715241258ac621",
+      "cpu_job": "job_01M93KMF5100HVSSNYD3ZD0HK7",
+      "cpu_exit": 0,
+      "result_sha256": "b7475200021e685c5ac2cd2f0619ce016a0326e5df33961f71f8b3a645c7b776",
+      "layers": [
+        3,
+        43
+      ],
+      "layer_states": 84,
+      "reused_traces": 16,
+      "weight_hashes": 904,
+      "reconstruction_gate": true,
+      "teacher_route_pass": 84,
+      "decision_affine_remaining": [
+        0.9592709889602852,
+        0.9628656024552171
+      ],
+      "decision_fit_ridge_remaining": [
+        0.09889200982596762,
+        0.10142908830498637
+      ],
+      "decision_holdout_ridge_remaining": [
+        0.9727819018668715,
+        1.0073552326682005
+      ],
+      "decision_holdout_absolute_before": [
+        0.689264307587318,
+        1.651426928032568
+      ],
+      "decision_holdout_absolute_after": [
+        0.6711052931521625,
+        1.6505049460620358
+      ],
+      "prefix_overlap_per_layer": 4,
+      "holdout_positions_per_layer": 21,
+      "decision_prefix_overlap": 0,
+      "distinct_prefix_absolute_before": [
+        0.520780244324214,
+        0.8932021675327863
+      ],
+      "distinct_prefix_absolute_after": [
+        0.5047261350055114,
+        0.8971537776046482
+      ],
+      "local_screen_pass": false,
+      "new_gpu_inference": 0,
+      "model_mutation": false,
       "quality_gate_passed": false
     }
   }
