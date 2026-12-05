@@ -1,0 +1,1143 @@
+{
+  "status": "ACTUAL_I25_MATCHED_FINAL_NEGATIVE_NO_PROMOTION",
+  "source_result_sha256": "2e306844b2052a7a081341c88acaabb53312a85f5726b361e9bb228549c0dae1",
+  "native_result_sha256": "d155b787a293e9040674caef59f1ab94d533343c05158edf17767292a90e895c",
+  "evaluation_job": "job_01M946STJ7002J6A9278WFBSC0",
+  "readback_jobs": [
+    "job_01M947H07D007GXNCBR72EZ560",
+    "job_01M947HV9V005X2KMBWW8ENFHA"
+  ],
+  "summary": {
+    "dev": {
+      "my-zh": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 40.106582235562314,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 42.73233147460977,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 41.511500574594514,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": -0.3434435145752106,
+            "paired_sentence_bootstrap_ci95": [
+              -1.785920268129118,
+              1.0459181450210107
+            ],
+            "regressed": 2,
+            "same": 5,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000999",
+              "gemini-scale01-my-zh-001815",
+              "gemini-scale01-my-zh-000326",
+              "gemini-scale01-my-zh-000507"
+            ]
+          },
+          "first-ce": {
+            "improved": 4,
+            "mean_sentence_delta": 3.5603420967934296,
+            "paired_sentence_bootstrap_ci95": [
+              -1.3948532542192758,
+              9.405793682003246
+            ],
+            "regressed": 2,
+            "same": 2,
+            "text_changed": 6,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001815",
+              "gemini-scale01-my-zh-000736",
+              "gemini-scale01-my-zh-000872",
+              "gemini-scale01-my-zh-001053"
+            ]
+          },
+          "first-fusion": {
+            "improved": 3,
+            "mean_sentence_delta": 3.216898582218219,
+            "paired_sentence_bootstrap_ci95": [
+              -1.7939581940430296,
+              9.150762530963963
+            ],
+            "regressed": 2,
+            "same": 3,
+            "text_changed": 5,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001815",
+              "gemini-scale01-my-zh-000999",
+              "gemini-scale01-my-zh-000736",
+              "gemini-scale01-my-zh-000872"
+            ]
+          }
+        },
+        "rows": 8
+      },
+      "zh-my": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 38.03504051925904,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 37.84082997934878,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 40.124077446609974,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 2,
+            "mean_sentence_delta": -1.152907586931064,
+            "paired_sentence_bootstrap_ci95": [
+              -2.7434737441491817,
+              -0.011401276696501265
+            ],
+            "regressed": 5,
+            "same": 1,
+            "text_changed": 7,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000337",
+              "gemini-scale01-zh-my-001521",
+              "gemini-scale01-zh-my-000857",
+              "gemini-scale01-zh-my-001951"
+            ]
+          },
+          "first-ce": {
+            "improved": 4,
+            "mean_sentence_delta": -0.03746439414182001,
+            "paired_sentence_bootstrap_ci95": [
+              -0.801131995835533,
+              0.7497782083430917
+            ],
+            "regressed": 4,
+            "same": 0,
+            "text_changed": 8,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000525",
+              "gemini-scale01-zh-my-001951",
+              "gemini-scale01-zh-my-001261",
+              "gemini-scale01-zh-my-000726"
+            ]
+          },
+          "first-fusion": {
+            "improved": 3,
+            "mean_sentence_delta": -1.1903719810728841,
+            "paired_sentence_bootstrap_ci95": [
+              -2.771283021944336,
+              0.09920445528661104
+            ],
+            "regressed": 5,
+            "same": 0,
+            "text_changed": 8,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000337",
+              "gemini-scale01-zh-my-000525",
+              "gemini-scale01-zh-my-001521",
+              "gemini-scale01-zh-my-001951"
+            ]
+          }
+        },
+        "rows": 8
+      }
+    },
+    "fit": {
+      "my-zh": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 30.755897270940096,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 33.01702237052038,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 23.405825482344877,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 2,
+            "mean_sentence_delta": 6.663678414812544,
+            "paired_sentence_bootstrap_ci95": [
+              -2.679184597287609,
+              22.52392366775708
+            ],
+            "regressed": 2,
+            "same": 0,
+            "text_changed": 4,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001191",
+              "gemini-scale01-my-zh-000657",
+              "gemini-scale01-my-zh-000553",
+              "gemini-scale01-my-zh-000556"
+            ]
+          },
+          "first-ce": {
+            "improved": 2,
+            "mean_sentence_delta": 1.3555592286316482,
+            "paired_sentence_bootstrap_ci95": [
+              -1.0596546310832018,
+              3.7707730883464983
+            ],
+            "regressed": 1,
+            "same": 1,
+            "text_changed": 4,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000553",
+              "gemini-scale01-my-zh-000556",
+              "gemini-scale01-my-zh-000657",
+              "gemini-scale01-my-zh-001191"
+            ]
+          },
+          "first-fusion": {
+            "improved": 2,
+            "mean_sentence_delta": 8.019237643444193,
+            "paired_sentence_bootstrap_ci95": [
+              -0.5102040816326525,
+              23.185636316193218
+            ],
+            "regressed": 1,
+            "same": 1,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000553",
+              "gemini-scale01-my-zh-000657",
+              "gemini-scale01-my-zh-001191",
+              "gemini-scale01-my-zh-000556"
+            ]
+          }
+        },
+        "rows": 4
+      },
+      "zh-my": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 52.76361284803828,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 42.85009406878296,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 49.046167366032726,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": 3.107087041674326,
+            "paired_sentence_bootstrap_ci95": [
+              -0.8573305748180005,
+              10.178591699840979
+            ],
+            "regressed": 1,
+            "same": 1,
+            "text_changed": 2,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000359",
+              "gemini-scale01-zh-my-001355",
+              "gemini-scale01-zh-my-001875"
+            ]
+          },
+          "first-ce": {
+            "improved": 1,
+            "mean_sentence_delta": -8.336757629353572,
+            "paired_sentence_bootstrap_ci95": [
+              -14.430790722946341,
+              0.29657134896019954
+            ],
+            "regressed": 2,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000359",
+              "gemini-scale01-zh-my-001875",
+              "gemini-scale01-zh-my-001355"
+            ]
+          },
+          "first-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": -5.229670587679247,
+            "paired_sentence_bootstrap_ci95": [
+              -15.288121297764341,
+              0.29657134896019954
+            ],
+            "regressed": 2,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000359",
+              "gemini-scale01-zh-my-001875",
+              "gemini-scale01-zh-my-001355"
+            ]
+          }
+        },
+        "rows": 3
+      }
+    },
+    "held_recovery": {
+      "my-zh": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 42.7314828648992,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 42.99552987559246,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 42.7314828648992,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 0,
+            "mean_sentence_delta": 0,
+            "paired_sentence_bootstrap_ci95": [
+              0,
+              0
+            ],
+            "regressed": 0,
+            "same": 1,
+            "text_changed": 0,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001643"
+            ]
+          },
+          "first-ce": {
+            "improved": 1,
+            "mean_sentence_delta": 0.2640470106932611,
+            "paired_sentence_bootstrap_ci95": [
+              0.2640470106932611,
+              0.2640470106932611
+            ],
+            "regressed": 0,
+            "same": 0,
+            "text_changed": 1,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001643"
+            ]
+          },
+          "first-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": 0.2640470106932611,
+            "paired_sentence_bootstrap_ci95": [
+              0.2640470106932611,
+              0.2640470106932611
+            ],
+            "regressed": 0,
+            "same": 0,
+            "text_changed": 1,
+            "worst_ids": [
+              "gemini-scale01-my-zh-001643"
+            ]
+          }
+        },
+        "rows": 1
+      },
+      "zh-my": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 49.73096106356617,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 50.557593058467475,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 49.27874308469325,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": 0.11728093539352831,
+            "paired_sentence_bootstrap_ci95": [
+              -1.7308133264567331,
+              2.082656132637318
+            ],
+            "regressed": 1,
+            "same": 1,
+            "text_changed": 2,
+            "worst_ids": [
+              "gemini-scale01-zh-my-001546",
+              "gemini-scale01-zh-my-001370",
+              "gemini-scale01-zh-my-000787"
+            ]
+          },
+          "first-ce": {
+            "improved": 3,
+            "mean_sentence_delta": 1.2459228842530148,
+            "paired_sentence_bootstrap_ci95": [
+              0.3754332271850558,
+              2.7835382413495964
+            ],
+            "regressed": 0,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000787",
+              "gemini-scale01-zh-my-001370",
+              "gemini-scale01-zh-my-001546"
+            ]
+          },
+          "first-fusion": {
+            "improved": 3,
+            "mean_sentence_delta": 1.363203819646543,
+            "paired_sentence_bootstrap_ci95": [
+              0.578797184224392,
+              2.458089359822374
+            ],
+            "regressed": 0,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-001370",
+              "gemini-scale01-zh-my-001546",
+              "gemini-scale01-zh-my-000787"
+            ]
+          }
+        },
+        "rows": 3
+      }
+    },
+    "held_retention": {
+      "my-zh": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 37.57643697008915,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 37.44225116687369,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 31.382840335689195,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": 3.188926753658007,
+            "paired_sentence_bootstrap_ci95": [
+              0,
+              9.56678026097402
+            ],
+            "regressed": 0,
+            "same": 5,
+            "text_changed": 1,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000021",
+              "gemini-scale01-my-zh-000029",
+              "gemini-scale01-my-zh-000291",
+              "gemini-scale01-my-zh-001547"
+            ]
+          },
+          "first-ce": {
+            "improved": 0,
+            "mean_sentence_delta": -0.0665360345063964,
+            "paired_sentence_bootstrap_ci95": [
+              -0.19960810351918923,
+              0
+            ],
+            "regressed": 1,
+            "same": 5,
+            "text_changed": 1,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000291",
+              "gemini-scale01-my-zh-000021",
+              "gemini-scale01-my-zh-000029",
+              "gemini-scale01-my-zh-000753"
+            ]
+          },
+          "first-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": 3.1223907191516105,
+            "paired_sentence_bootstrap_ci95": [
+              -0.19960810351918923,
+              9.56678026097402
+            ],
+            "regressed": 1,
+            "same": 4,
+            "text_changed": 2,
+            "worst_ids": [
+              "gemini-scale01-my-zh-000291",
+              "gemini-scale01-my-zh-000021",
+              "gemini-scale01-my-zh-000029",
+              "gemini-scale01-my-zh-001547"
+            ]
+          }
+        },
+        "rows": 6
+      },
+      "zh-my": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 38.47610545084284,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 38.72378213016065,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 40.11457613249415,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": -1.5189876263195135,
+            "paired_sentence_bootstrap_ci95": [
+              -2.791950259394909,
+              0.044139351185858544
+            ],
+            "regressed": 2,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-001378",
+              "gemini-scale01-zh-my-000756",
+              "gemini-scale01-zh-my-000131"
+            ]
+          },
+          "first-ce": {
+            "improved": 1,
+            "mean_sentence_delta": 0.18836683384562747,
+            "paired_sentence_bootstrap_ci95": [
+              0,
+              0.5651005015368824
+            ],
+            "regressed": 0,
+            "same": 2,
+            "text_changed": 1,
+            "worst_ids": [
+              "gemini-scale01-zh-my-000131",
+              "gemini-scale01-zh-my-000756",
+              "gemini-scale01-zh-my-001378"
+            ]
+          },
+          "first-fusion": {
+            "improved": 1,
+            "mean_sentence_delta": -1.330620792473886,
+            "paired_sentence_bootstrap_ci95": [
+              -2.2268497578580266,
+              0.044139351185858544
+            ],
+            "regressed": 2,
+            "same": 0,
+            "text_changed": 3,
+            "worst_ids": [
+              "gemini-scale01-zh-my-001378",
+              "gemini-scale01-zh-my-000756",
+              "gemini-scale01-zh-my-000131"
+            ]
+          }
+        },
+        "rows": 3
+      }
+    },
+    "native": {
+      "my-zh": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 19.320452313481145,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 19.464188941052143,
+            "length_finish": 0
+          },
+          "fusion": {
+            "corpus_chrf_pp": 19.43251940126127,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 22,
+            "mean_sentence_delta": -0.23497522309783941,
+            "paired_sentence_bootstrap_ci95": [
+              -0.966313415228137,
+              0.35228928303987245
+            ],
+            "regressed": 21,
+            "same": 57,
+            "text_changed": 46,
+            "worst_ids": [
+              "direct-dev:my-zh:363",
+              "direct-dev:my-zh:703",
+              "direct-dev:my-zh:358",
+              "direct-dev:my-zh:856"
+            ]
+          },
+          "first-ce": {
+            "improved": 21,
+            "mean_sentence_delta": 0.15383373205999779,
+            "paired_sentence_bootstrap_ci95": [
+              -0.2880019789079904,
+              0.5910431422561712
+            ],
+            "regressed": 18,
+            "same": 61,
+            "text_changed": 39,
+            "worst_ids": [
+              "direct-dev:my-zh:934",
+              "direct-dev:my-zh:258",
+              "direct-dev:my-zh:32",
+              "direct-dev:my-zh:102"
+            ]
+          },
+          "first-fusion": {
+            "improved": 16,
+            "mean_sentence_delta": -0.08114149103784164,
+            "paired_sentence_bootstrap_ci95": [
+              -0.7733146919161165,
+              0.4334285845589996
+            ],
+            "regressed": 15,
+            "same": 69,
+            "text_changed": 37,
+            "worst_ids": [
+              "direct-dev:my-zh:363",
+              "direct-dev:my-zh:856",
+              "direct-dev:my-zh:358",
+              "direct-dev:my-zh:805"
+            ]
+          }
+        },
+        "rows": 100
+      },
+      "zh-my": {
+        "arms": {
+          "ce": {
+            "corpus_chrf_pp": 37.1724971187062,
+            "length_finish": 0
+          },
+          "first": {
+            "corpus_chrf_pp": 36.44118583897683,
+            "length_finish": 2
+          },
+          "fusion": {
+            "corpus_chrf_pp": 37.11044949691679,
+            "length_finish": 0
+          }
+        },
+        "comparisons": {
+          "ce-fusion": {
+            "improved": 25,
+            "mean_sentence_delta": 0.047420417700305216,
+            "paired_sentence_bootstrap_ci95": [
+              -0.36297383809473727,
+              0.5268183257188683
+            ],
+            "regressed": 25,
+            "same": 50,
+            "text_changed": 50,
+            "worst_ids": [
+              "direct-dev:zh-my:33",
+              "direct-dev:zh-my:170",
+              "direct-dev:zh-my:331",
+              "direct-dev:zh-my:436"
+            ]
+          },
+          "first-ce": {
+            "improved": 31,
+            "mean_sentence_delta": -0.629211115773414,
+            "paired_sentence_bootstrap_ci95": [
+              -1.4073005973635289,
+              0.005062060555080477
+            ],
+            "regressed": 27,
+            "same": 42,
+            "text_changed": 58,
+            "worst_ids": [
+              "direct-dev:zh-my:363",
+              "direct-dev:zh-my:866",
+              "direct-dev:zh-my:457",
+              "direct-dev:zh-my:795"
+            ]
+          },
+          "first-fusion": {
+            "improved": 24,
+            "mean_sentence_delta": -0.5817906980731089,
+            "paired_sentence_bootstrap_ci95": [
+              -1.2278076777361824,
+              -0.04905294961882329
+            ],
+            "regressed": 27,
+            "same": 49,
+            "text_changed": 51,
+            "worst_ids": [
+              "direct-dev:zh-my:866",
+              "direct-dev:zh-my:457",
+              "direct-dev:zh-my:795",
+              "direct-dev:zh-my:363"
+            ]
+          }
+        },
+        "rows": 100
+      }
+    }
+  },
+  "raw_count": 2174,
+  "resources": {
+    "dev": {
+      "ce": {
+        "decode_tok_s": 112.42277300578317,
+        "journal_sha256": "a0240f66ad65758017dbf9c30d1639f6ce31c0e0456f1f66484ce15ca2c3ee8d",
+        "model_sha256": "be7c36121e09c44f6cd1c68b24ff15ecb41b6acfb9a60eefda358b0968bc6bf7",
+        "output_tokens": 1788,
+        "vram_peak_mib": 11297
+      },
+      "first": {
+        "decode_tok_s": 112.39890532344893,
+        "journal_sha256": "acf890e79daffe20e42a733966c20f05b63e42a2e15c27363283aad1e99a6bc6",
+        "model_sha256": "a63326b07758ee4bdca6944e10ce0776908c3dd1d5d9ba06a721ae8d89eb3e11",
+        "output_tokens": 1747,
+        "vram_peak_mib": 11297
+      },
+      "fusion": {
+        "decode_tok_s": 112.6684029437897,
+        "journal_sha256": "002007f14f79726ff76aecc861620514a3b8a7605823a06e92bff9c12296ef2c",
+        "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+        "output_tokens": 1745,
+        "vram_peak_mib": 11297
+      }
+    },
+    "native": {
+      "ce": {
+        "decode_tok_s": 112.40362781959566,
+        "journal_sha256": "05b4136a698ac575c29ddeac31821928c8473f437fdfa1cdf1f07409e12d9bd8",
+        "model_sha256": "be7c36121e09c44f6cd1c68b24ff15ecb41b6acfb9a60eefda358b0968bc6bf7",
+        "output_tokens": 22129,
+        "vram_peak_mib": 11297
+      },
+      "first": {
+        "decode_tok_s": 109.7617819774337,
+        "journal_sha256": "75ec6bef4fe14206ed02c1842d86785863387163b141547a3ae60a04c7d8ea8e",
+        "model_sha256": "a63326b07758ee4bdca6944e10ce0776908c3dd1d5d9ba06a721ae8d89eb3e11",
+        "output_tokens": 22828,
+        "vram_peak_mib": 11297
+      },
+      "fusion": {
+        "decode_tok_s": 112.34013977442453,
+        "journal_sha256": "26a3443dca0ef8296d624836f24f59c2630a3c6755945f8d6bd2454259709ba2",
+        "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+        "output_tokens": 22014,
+        "vram_peak_mib": 11297
+      }
+    }
+  },
+  "native_selected_worst": [
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 18.366359521721538,
+          "text": "由于阿隆前面的车都开到安全车下方去加油了，他便超越了那些车，赢得了胜利。",
+          "tokens": 25
+        },
+        "first": {
+          "finish": "eos",
+          "score": 15.973338279640439,
+          "text": "由于阿隆前面的车都开到安全车下方去加油了，他便超越了那些车，取得了胜利。",
+          "tokens": 25
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 17.31345935901442,
+          "text": "由于阿隆·索前方的车辆都开到了安全车下方去加油，他便超越了那些车，赢得了胜利。",
+          "tokens": 27
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:32",
+      "reference": "当位于阿隆索前面的赛车在安全车的引领下进行加油时，他趁机抢先，最终赢得了胜利。",
+      "source": "အလွန်ဆို ၏ရှေ့မှကားများသည် လုံခြုံရေးကားအောက်တွင် ဆီထည့်ရန်သွားခဲ့ကြသောကြောင့်၊ သူသည် ၎င်းတို့ကိုကျော်တက်ကာ အနိုင်ရခဲ့ပါသည်။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 15.15128376370655,
+          "text": "尤其是如果符合保险范围，请考虑在家进行眼部检查。请带好处方，以便提交到其他地方。",
+          "tokens": 24
+        },
+        "first": {
+          "finish": "eos",
+          "score": 13.054428750796315,
+          "text": "尤其是如果符合保险范围，请考虑在家接受眼科检查。请带好处方，以便提交到其他地方。",
+          "tokens": 24
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 15.340268662499026,
+          "text": "尤其是如果符合保险范围的话，请考虑在家进行眼部检查。请带好处方，以便提交到其他地方。",
+          "tokens": 25
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:805",
+      "reference": "可以考虑在本国做眼部检查（尤其是医保可以报销的情况下），然后将处方拿到其他地方去配镜。",
+      "source": "အထူးသဖြင့် အာမခံနှင့်အကျုံးဝင်ပါက အိမ်တွင် မျက်စိစစ်ဆေးမှုကိုရယူရန်စဉ်းစားပါ၊ အခြားတစ်နေရာတွင် တင်ပြရန် ဆေးညွှန်းကို တစ်ပါတည်းယူလာပါ။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 41.89573737120068,
+          "text": "在当局对威胁的可信度尚存不确定性的情况下，马里兰州交通管理局在联邦调查局的敦促下关闭了该设施。",
+          "tokens": 29
+        },
+        "first": {
+          "finish": "eos",
+          "score": 33.75699668112386,
+          "text": "在当局对威胁的可信度尚存不确定性的情况下，马里兰州交通管理局在联邦调查局的敦促下关闭了运营。",
+          "tokens": 28
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 33.75699668112386,
+          "text": "在当局对威胁的可信度尚存不确定性的情况下，马里兰州交通管理局在联邦调查局的敦促下关闭了运营。",
+          "tokens": 28
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:258",
+      "reference": "尽管当局还不确定威胁是否属实，但马里兰运输局在联邦调查局的敦促下关闭了该设施。",
+      "source": "အာဏာပိုင်များအနေဖြင့် ခြိမ်းခြောက်မှုနှင့်ပတ်သက်သော ယုံကြည်လက်ခံနိုင်မှုအပေါ် မသေချာဘဲဖြစ်နေစဉ်တွင်၊ Maryland သယ်ယူပို့ဆောင်ရေးအာဏာပိုင်သည် FBI ၏ဆော်သြမှုကြောင့် လုပ်ငန်းပိတ်သိမ်းမှုကို ပြုလုပ်ခဲ့ပါသည်။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 33.59632466563101,
+          "text": "它们通过发射一个被称为“光子”的小光粒子来实现。",
+          "tokens": 14
+        },
+        "first": {
+          "finish": "eos",
+          "score": 34.10884071545675,
+          "text": "它们通过发射一个被称为“光子”的小光粒子来完成这一过程。",
+          "tokens": 15
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 37.314497867218286,
+          "text": "它们通过发射一个被称为“光子”的小微粒来做到这一点。",
+          "tokens": 15
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:358",
+      "reference": "它们是通过发射一种被称为“光子”的微小光粒子做到这一点的。",
+      "source": "\"သူတို့သည် \"\"ဖိုတွန်\"\"ဟုခေါ်သည့် အလင်းမှုန်မွှားလေးတစ်ခုကို ထုတ်လွှတ်ခြင်းဖြင့် ပြုလုပ်သည်။\""
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 19.15264351354577,
+          "text": "因此需要替换灯泡。替换灯泡时需要小心谨慎。",
+          "tokens": 12
+        },
+        "first": {
+          "finish": "eos",
+          "score": 19.15264351354577,
+          "text": "因此需要替换灯泡。替换灯泡时需要小心谨慎。",
+          "tokens": 12
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 46.409853415050236,
+          "text": "因此需要更换灯泡。更换灯泡时需要小心谨慎。",
+          "tokens": 12
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:363",
+      "reference": "然后需要更换灯泡。更换灯泡时必须小心操作。",
+      "source": "ထို့ကြောင့် မီးသီးကို အစားထိုးရန် လိုအပ်သည်။ မီးသီးကို အစားထိုးရာတွင် ဂရုတစိုက်ရှိရန် လိုအပ်ပါသည်။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 28.77807944845584,
+          "text": "为他人携带物品——尤其是跨越国际边境时，切勿让您的行李完全离开您的视线。",
+          "tokens": 20
+        },
+        "first": {
+          "finish": "eos",
+          "score": 28.77807944845584,
+          "text": "为他人携带物品——尤其是跨越国际边境时，切勿让您的行李完全离开您的视线。",
+          "tokens": 20
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 32.36933648562453,
+          "text": "为他人携带物品——尤其是跨越国际边境时，绝不要让自己的行李离开视线。",
+          "tokens": 18
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:856",
+      "reference": "为他人携带物品——千万不要让行李离开你的视线，尤其是在出入境时。",
+      "source": "အခြားသူများအတွက်သယ်ပေးခြင်း - အထူးသဖြင့် နိုင်ငံတကာနယ်စပ်များကို ဖြတ်ကျော်သည့်အခါတွင် သင်၏အိတ်များကို သင်၏မျက်စိအောက်မှ လုံးဝအပျောက်မခံပါနှင့်။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 15.324833700041884,
+          "text": "在可容纳104,500立方米的储罐下方，另一备用存储区域的容量尚未达到可容纳的水平。",
+          "tokens": 23
+        },
+        "first": {
+          "finish": "eos",
+          "score": 13.138250027484045,
+          "text": "在具备容纳104,500立方米水能力的储罐下方的其他备用存储区域内，容量尚未达到可容纳的水平。",
+          "tokens": 24
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 13.138250027484045,
+          "text": "在具备容纳104,500立方米水能力的储罐下方的其他备用存储区域内，容量尚未达到可容纳的水平。",
+          "tokens": 24
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:102",
+      "reference": "在容积为 104,500 桶的蓄水池的下面，另一个二级防泄漏围护区还没有完全填满。",
+      "source": "စည်ပေါင်း ၁၀၄,၅၀၀ စည်ကို ထိန်းထားနိုင်စွမ်းရှိသည့်တိုင်ကီများ၏အောက်ရှိ အခြားသော အရန်သိုလှောင်မှုဧရိယာတွင် ဆံ့နိုင်သောပမာဏရောက်သည်အထိ မဖြည့်ရသေးပါ။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 23.697343158081637,
+          "text": "关于详细要求，请务必向相关机构以及您希望留学的国家移民管理部门核实清楚。",
+          "tokens": 21
+        },
+        "first": {
+          "finish": "eos",
+          "score": 13.67684444280995,
+          "text": "关于详细要求，请务必向相关机构以及您拟留学国家的相关移民管理部门核实。",
+          "tokens": 20
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 13.67684444280995,
+          "text": "关于详细要求，请务必向相关机构以及您拟留学国家的相关移民管理部门核实。",
+          "tokens": 20
+        }
+      },
+      "direction": "my-zh",
+      "id": "direct-dev:my-zh:934",
+      "reference": "咨询学校及你希望留学的国家的移民局，以了解详细要求。",
+      "source": "အသေးစိတ်လိုအပ်ချက်များအတွက် အဖွဲ့အစည်းနှင့်သာမက သင် စာသင်ကြားလိုသောနိုင်ငံနှင့်ပတ်သက်သည့် လူဝင်မှုကြီးကြပ်ရေးဌာနနှင့်ပါ သေချာအောင်စစ်ဆေးကြည့်ပါ။"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 35.220236409166056,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင် ဒါမှမဟုတ် မရင်းနှီးတဲ့နေရာတစ်ခုကို ခရီးသွားမယ်ဆိုရင် ဖြစ်ပေါ်လာနိုင်တဲ့ ယဉ်ကျေးမှုဆိုင်ရာ ထိတ်လန့်မှုကို ဘယ်တော့မှ လျှော့တွက်မထားပါနဲ့။",
+          "tokens": 215
+        },
+        "first": {
+          "finish": "length",
+          "score": 13.84646753844855,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင် ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါ",
+          "tokens": 640
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 35.15650150455423,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင်၊ ဒါမှမဟုတ် မရင်းနှီးတဲ့နေရာတစ်ခုကို ခရီးသွားမယ်ဆိုရင်တော့ ဖြစ်ပေါ်လာနိုင်တဲ့ ယဉ်ကျေးမှုဆိုင်ရာ ထိတ်လန့်မှုကို ဘယ်တော့မှ လျှော့တွက်မထားပါနဲ့။",
+          "tokens": 220
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:866",
+      "reference": "ဖွံ့ဖြိုးဆဲနိုင်ငံများ - သို့မဟုတ် ကမ္ဘာပေါ်ရှိနေရာအသစ်တခုခုသို့ ပထမဆုံးအကြိမ်ခရီးသွားပါက - ဖြစ်လာနိုင်ခြေရှိသော ယဉ်ကျေးမှုဆိုင်ရာအံ့အားသင့်စရာများကို လျှော့မတွက်ပါနှင့်။",
+      "source": "如果你第一次去发展中国家旅行，或者去一个陌生的地方旅行，千万不要低估可能出现的文化冲击。"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 33.393008977952064,
+          "text": "ထို့နောက် မီးသီးကို လဲလှယ်ရန် လိုအပ်သည်။ မီးသီးလဲလှယ်ရာတွင် သတိထား၍ လုပ်ဆောင်ရမည်။",
+          "tokens": 98
+        },
+        "first": {
+          "finish": "eos",
+          "score": 11.422052892180016,
+          "text": "ပြီးရင် မီးလုံးကို လဲလှယ်ရမယ်။ မီးလုံးလဲလှယ်တဲ့အခါ သတိထားပြီး လုပ်ရမယ်။",
+          "tokens": 93
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 18.478432643789688,
+          "text": "ပြီးရင် မီးသီးကို လဲရမယ်။ မီးသီးလဲတဲ့အခါ သတိထားပြီး လုပ်ရမယ်။",
+          "tokens": 79
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:363",
+      "reference": "ထို့ကြောင့် မီးသီးကို အစားထိုးရန် လိုအပ်သည်။ မီးသီးကို အစားထိုးရာတွင် ဂရုတစိုက်ရှိရန် လိုအပ်ပါသည်။",
+      "source": "然后需要更换灯泡。更换灯泡时必须小心操作。"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 40.77445927105075,
+          "text": "ဖိုကပ်စက်ကဲ့သို့ မှန်ဘီရာခေါင်းလည်များ၏ နောက်ထပ်အားနည်းချက်တစ်ခုမှာ မှန်ဘီရာ၏ အမြင့်ဆုံး ဖိုကပ်အကျယ် (အမြန်နှုန်း) သည် များသောအားဖြင့် သေးငယ်လေ့ရှိခြင်းဖြစ်သည်။",
+          "tokens": 186
+        },
+        "first": {
+          "finish": "eos",
+          "score": 30.837880188952134,
+          "text": "ဖိုကာလက်စပ်ပုံရိပ်ကွင်းရဲ့ နောက်ထပ်အားနည်းချက်တစ်ခုကတော့ ပုံရိပ်ကွင်းရဲ့ အမြင့်ဆုံး ဖိုကာအကျယ် (အမြန်နှုန်း) ဟာ များသောအားဖြင့် သေးငယ်တာပါပဲ။",
+          "tokens": 168
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 41.385494079643294,
+          "text": "ဖိုကပ်စက်ကဲ့သို့ မှန်ဘီရာခေါင်းကို ပြောင်းလဲထားခြင်း၏ နောက်ထပ်အားနည်းချက်တစ်ခုမှာ မှန်ဘီရာ၏ အမြင့်ဆုံး ဖိုကပ်အကျယ် (အမြန်နှုန်း) သည် များသောအားဖြင့် သေးငယ်နေခြင်းဖြစ်သည်။",
+          "tokens": 193
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:457",
+      "reference": "ချုံ့နိုင်ချဲ့နိုင်သောမှန်ဘီလူးများ၏ အခြားအားနည်းချက်တချက်မှာ မှန်ဘီလူး၏ အမြင့်ဆုံးအလင်းဝင်ပေါက် (အမြန်နှုန်း) လျော့နည်းသွားခြင်းဖြစ်သည်။",
+      "source": "变焦镜头的另一个缺点是镜头的最大光圈（速度）通常较小。"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 68.08208362621353,
+          "text": "တိုင်ပင်မေးမြန်းရန်၊ ခွင့်ပြုချက်ရယူရန်နှင့် တောင်းဆိုမှုများ ပြုလုပ်ရန်အတွက် ၎တို့သည် အာမခံကုမ္ပဏီ၏ အီးမေးလ်လိပ်စာနှင့် နိုင်ငံတကာ ဖုန်းနံပါတ်ကို ပြသရန် လိုအပ်သည်။",
+          "tokens": 191
+        },
+        "first": {
+          "finish": "eos",
+          "score": 60.57790104364295,
+          "text": "တိုင်ပင်မေးမြန်းရန်၊ ခွင့်ပြုချက်ရယူရန်နှင့် တောင်းဆိုမှုများပြုလုပ်ရန်အတွက် ၎တို့သည် အာမခံကုမ္ပဏီ၏ အီးမေးလ်လိပ်စာနှင့် နိုင်ငံတကာဖုန်းနံပါတ်ကို ပြသရန် လိုအပ်သည်။",
+          "tokens": 189
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 67.90540296544421,
+          "text": "တိုင်ပင်ဆွေးနွေးရန်၊ ခွင့်ပြုချက်ရယူရန်နှင့် တောင်းဆိုမှုများ ပြုလုပ်ရန်အတွက် ၎တို့သည် အာမခံကုမ္ပဏီ၏ အီးမေးလ်လိပ်စာနှင့် နိုင်ငံတကာ ဖုန်းနံပါတ်ကို ပြသရန် လိုအပ်သည်။",
+          "tokens": 193
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:795",
+      "reference": "၎င်းတို့က အကြံဉာဏ်/ခွင့်ပြုချက်များနှင့် တောင်းဆိုမှုများ ပြုလုပ်ခြင်းအတွက် အာမခံသူ၏ အီးမေးလ်လိပ်စာနှင့် နိုင်ငံတကာ ဖုန်းနံပါတ်ကို ပြသရန် လိုအပ်သည်။",
+      "source": "为了咨询、授权和索赔，他们需要出示保险公司的邮箱地址和国际电话号码。"
+    }
+  ],
+  "length_regressions": [
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 35.220236409166056,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင် ဒါမှမဟုတ် မရင်းနှီးတဲ့နေရာတစ်ခုကို ခရီးသွားမယ်ဆိုရင် ဖြစ်ပေါ်လာနိုင်တဲ့ ယဉ်ကျေးမှုဆိုင်ရာ ထိတ်လန့်မှုကို ဘယ်တော့မှ လျှော့တွက်မထားပါနဲ့။",
+          "tokens": 215
+        },
+        "first": {
+          "finish": "length",
+          "score": 13.84646753844855,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင် ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါမှာ ဒါ",
+          "tokens": 640
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 35.15650150455423,
+          "text": "ဖွံ့ဖြိုးဆဲနိုင်ငံတစ်ခုသို့ ပထမဆုံးခရီးသွားမယ်ဆိုရင်၊ ဒါမှမဟုတ် မရင်းနှီးတဲ့နေရာတစ်ခုကို ခရီးသွားမယ်ဆိုရင်တော့ ဖြစ်ပေါ်လာနိုင်တဲ့ ယဉ်ကျေးမှုဆိုင်ရာ ထိတ်လန့်မှုကို ဘယ်တော့မှ လျှော့တွက်မထားပါနဲ့။",
+          "tokens": 220
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:866",
+      "reference": "ဖွံ့ဖြိုးဆဲနိုင်ငံများ - သို့မဟုတ် ကမ္ဘာပေါ်ရှိနေရာအသစ်တခုခုသို့ ပထမဆုံးအကြိမ်ခရီးသွားပါက - ဖြစ်လာနိုင်ခြေရှိသော ယဉ်ကျေးမှုဆိုင်ရာအံ့အားသင့်စရာများကို လျှော့မတွက်ပါနှင့်။",
+      "source": "如果你第一次去发展中国家旅行，或者去一个陌生的地方旅行，千万不要低估可能出现的文化冲击。"
+    },
+    {
+      "arms": {
+        "ce": {
+          "finish": "eos",
+          "score": 30.76478072372343,
+          "text": "ဤဥပဒေပြုလွှတ်တော်အစည်းအဝေးတွင် ပြင်ဆင်ချက်တစ်ခု ပြုလုပ်ခဲ့သည်။ ရှေးဦးစွာ အောက်လွှတ်တော်က ထိုစာသားအတွင်းရှိ ဒုတိယဝါကျကို ဖျက်ပစ်ခဲ့ပြီး နောက်ပိုင်းတွင် အထက်လွှတ်တော်က မနေ့က တနင်္လာနေ့က ထိုနည်းအတိုင်း ဆောင်ရွက်ကာ ၎င်းကို အတည်းအခိုင်ဖြတ် အတည်းအခိုင်ဖြတ်ခွင့်ပြုခဲ့သည်။",
+          "tokens": 305
+        },
+        "first": {
+          "finish": "length",
+          "score": 23.85196591635326,
+          "text": "ဤဥပဒေပြုလွှတ်တော်အစည်းအဝေးတွင် ပြင်ဆင်ချက်တစ်ခု ပြုလုပ်ခဲ့သည်။ ရှေးဦးစွာ အောက်လွှတ်တော်က ထိုစာသားထဲမှ ဒုတိယဝါကျကို ဖျက်ပစ်ခဲ့ပြီး၊ ထို့နောက် အထက်လွှတ်တော်က မနေ့က တနင်္လာနေ့တွင် ထိုနည်းအတိုင်း ပြုလုပ်ကာ အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည်းအဝါကျကို အတည",
+          "tokens": 640
+        },
+        "fusion": {
+          "finish": "eos",
+          "score": 30.578192222313383,
+          "text": "ဤဥပဒေပြုလွှတ်တော်အစည်းအဝေးတွင် ပြင်ဆင်ချက်တစ်ခု ပြုလုပ်ခဲ့သည်။ ရှေးဦးစွာ အောက်လွှတ်တော်က ထိုစာသားအတွင်းရှိ ဒုတိယဝါကျကို ဖျက်ပစ်ခဲ့ပြီး နောက်ပိုင်းတွင် အထက်လွှတ်တော်က မနေ့က တနင်္လာနေ့က ထိုနည်းအတိုင်း ဆောင်ရွက်ကာ ၎င်းကို အတည်ဖြတ်သန်းခွင့် ရရှိအောင် ပြုလုပ်ခဲ့သည်။",
+          "tokens": 306
+        }
+      },
+      "direction": "zh-my",
+      "id": "direct-dev:zh-my:298",
+      "reference": "ဒုတိယမြောက် စာကြောင်းကို အိမ်ဖြူတော် ကိုယ်စားလှယ်များက အရင်ဆုံး ဖျက်လိုက်ပြီး အထက်လွှတ်တော်က တနင်္လာနေ့တွင် အလားတူပုံစံကို ခွင့်ပြု ပေးခဲ့ပြီးချိန်တွင် ဤဥပဒေပြဠာန်းရေး၌ ပြောင်းလဲမှုဖြစ်ပေါ်ခဲ့သည်။",
+      "source": "本次的立法会议进行了一处修改，先是众议院删除了其中的第二句话语，随后参议院在周一如法炮制，使其获准通过。"
+    }
+  ],
+  "resource_after": {
+    "time": "2026-12-05T23:10:19Z",
+    "lease": null,
+    "locks_all_free": 1,
+    "locks": "FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock",
+    "gpu_used_mib": 0,
+    "gpu_util_pct": 0,
+    "gpu_compute_apps": 0,
+    "mt_active_units": "",
+    "mt_procs": 0,
+    "load1": 0.37,
+    "free_bytes": 125403516928
+  },
+  "targeted_local_review_commit": "0f507e985646b8d2d279ebed84b445da4c0e3fc2",
+  "verdict": {
+    "fit": "first5/7 vs CE2/7; scoped local mechanism positive",
+    "transfer": "both 0/4 confirmed; 1 hold",
+    "retention": "both8/9 vs Fusion9/9; new numeric error",
+    "global": "both below incumbent quality gate; first zh-my regresses .6693 and two repetition truncations at640 tokens",
+    "selection": "retain exact Fusion incumbent; neither CE nor first is promoted; no unchanged pilot scale-up"
+  },
+  "limits": "Exposed research panels and builder source-local review; not independent release qualification. Paired bootstrap covers mean sentence score, not corpus score; no population claims."
+}
