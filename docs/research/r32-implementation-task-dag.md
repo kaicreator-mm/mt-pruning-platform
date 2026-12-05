@@ -224,3 +224,7 @@ I13实际16次forward/32 raw，controller job_01M93J9EP900F8Z7W8WEZRNYG2 exit0�
 ### EXP-132：I14 新源实际负终态
 
 controller exit0，24实际forward/40raw，result c4b92a9e94f3b4eea1126898f78b5bd5f7cb8bb473aec665d296d85ad6acd70c。两目标分别：time K128共激活/正确margin9.002672，联合-.137749、交互+.083323、低于最佳单臂-.072008；fraction K128两专家均未激活、margin5.350195，联合-.010727、交互-.005083；controls joint+.177132/-.020748，均过门槛。全部observer/upstream通过，witness true/replication false。I14 COMPLETE_NEGATIVE_NO_PROMOTION，停止当前组合，不扩大候选或free-generation、不修改原模型。保留I13局部证据，正交互不等于正收益，共激活不是恢复触发器。Fusion保留/I07 blocked/K48暂停。经验150条，双分支共同blob22e899ea54679335c69d9f5a7cdf9e7f471b2858。
+
+### EXP-133：I15 同实际学生状态贡献分解
+
+新增4 Fusion hook轨迹实际完成，复用12条，8 TRAIN源×L3/5/40/43=32状态；CPU job_01M93K2GH000A9NF3KQYGD5CQ4 exit0，result0cafa05fe25e4985a7826c5850e2ad5fe6466332fc24fddac48c81c25b7b14be，16 trace/971权重hash。T-A=D+(T-D-C)+(C-S)+(S-A)。teacher router重建32/32，双方最大输出重建误差.021117/.022392，observer KL max.005537；实际受限route set32/32一致，助手环境按原专家ID比对366/366实际使用矩阵raw SHA一致。route/representation项最大相对范数1.275e-7/5.069e-7。选择/复现组删除项精确oracle剩余误差比.528329/.545798，重分配项.869664/.834010；删除项更优16/16和14/16；同状态full route与teacher实际状态route重合6.5625/6.1875 of8。I15 COMPLETE_SCOPED_COMPONENT_DIAGNOSIS，定位局部缺失贡献+重分配，不宣称全模型或语义因果，不准入oracle作为部署候选。后继需fit/holdout源组隔离的功能替代证据，不继续扫固定专家。Fusion保留/I07 blocked/K48暂停。DAG无环检查通过，经验151条，共同blob8f9065b0c4b34c8ad9f179db4d19453b802263dc。
