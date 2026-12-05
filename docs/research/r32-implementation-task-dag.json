@@ -416,7 +416,7 @@
     {
       "id": "I24",
       "priority": "P0",
-      "state": "HISTORICAL_SPANS_COMMITTED_TOKEN_ALIGNMENT_PENDING",
+      "state": "ORIGINAL_TOKEN_ALIGNMENT_VERIFIED_SEMANTIC_REVIEW_PENDING",
       "depends_on": [
         "I23"
       ],
@@ -1640,7 +1640,7 @@
       "retained_q4_and_teacher_fusion_verified": true
     },
     "I24": {
-      "status": "HISTORICAL_SPANS_COMMITTED_TOKEN_ALIGNMENT_PENDING",
+      "status": "ORIGINAL_TOKEN_ALIGNMENT_VERIFIED_SEMANTIC_REVIEW_PENDING",
       "source_i23_result_sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb",
       "manifest_commit": "2742e35fa3ecaee315531e38dcfbe740dda78689",
       "manifest_blob": "ee064b853e63517f31dd93b46873096e2c2c8cb4",
@@ -1651,9 +1651,33 @@
         "provisional_local_fact": 6,
         "prior_error_hold": 4
       },
-      "token_alignment_verified": false,
+      "token_alignment_verified": true,
       "new_gpu_captures": 0,
-      "training_admitted": false
+      "training_admitted": false,
+      "token_alignment_commit": "f66affaa05d10fe5ccc2f394c5deccfc7cc879e1",
+      "token_alignment_blob": "42c84efcb8a024888307db91bda3edd32827a43a",
+      "token_alignment_counts": {
+        "raw_response_verified": 10,
+        "exact_literal_boundary": 6,
+        "bounded_expanded_boundary": 4,
+        "token_aligned": 10,
+        "provisional_local": 6,
+        "semantic_prior_error_hold": 4,
+        "provisional_by_direction": {
+          "zh_my": 3,
+          "my_zh": 3
+        },
+        "planned_capture_pairs_after_semantic_review": 12,
+        "planned_raw_files_after_semantic_review": 24
+      },
+      "exact_boundary_job": "job_01M942221D00MRJ122B0HCHQ3E",
+      "bounded_boundary_job": "job_01M9423MS900ZQNFZEM4MEGMHX",
+      "semantic_review_verified": false,
+      "resource_probe": "job_01M941YYAZ00TD68VMKRJCVQPR",
+      "latest_gpu_mib": 0,
+      "latest_load1": 0.23,
+      "latest_disk_free_bytes": 154911830016,
+      "next_action": "Verify six local source-grounded spans and the adequate scope of generated prefixes; use the exact original decision-prefix token IDs, two paths per source and model, 24 captures if all six pass. No EOS in mid-sentence span; no deployment unless permitted, no new training or quality claim."
     }
   }
 }
