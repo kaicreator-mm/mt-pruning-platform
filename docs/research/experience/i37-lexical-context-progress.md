@@ -1,0 +1,15 @@
+# I37 / EXP-186 — lexical access versus context integration
+
+I36 terminal negative, no repeat of its loss sweep. I31 source representation evidence positive only in scoped digit normalization; not proof of neural capability recovery. Choose a distinct diagnostic for recurring nonnumeric lexical/compositional errors, especially zh-my. Question: can the exact model translate a constituent in isolation but fail to preserve it in its original context? Compare actual K128 and Fusion outputs in both conditions. A lexical error in isolation and in context suggests constituent access/representation limitation; isolated pass/context fail suggests context-sensitive integration; teacher failure prevents attributing the same error exclusively to pruning. These are diagnostic classifications, not causal attribution to particular weights or layers. Context can also disambiguate; isolated fail/context pass is a distinct outcome, not a defect necessarily. Phrase is NOT semantically equivalent to the full sentence; no full sentence reference reuse or corpus metric claim. Source-grounded local term semantics and collateral full-context facts reviewed separately. No automatic postprocessing, retraining, or promotion.
+
+Six frozen ordinary TRAIN source cases, selected from source-only census before new outputs:
+- 000029 无理由退货
+- 000238 电子发票
+- 001644 出口信用保险
+- 000041 入职培训
+- 000218 空调过滤网
+- 000938 冷链配送
+
+Prior exact base IDs and source hashes excluded, 116 TRAIN IDs from 55 pinned R32 journals. Frozen TRAIN lineage, tokenizer and I33 runtime plan verified; exact original prompt round-trip and replacement limited to source span. K64 Fusion full offload, K128 teacher n_cpu_moe14 as prior admitted profile; placement differs, teacher not gold. 12 distinct input variants, 26 total requests including two repeats, no native/dev data. Implementation commit 4c767737a0c52f359ff0d6cac4f62f9bdc86184f, deployed SHA256 38e9d7177b94b3bd6e0ab3ac66a8424b1819529135a9a7812a03b8614cf30d27; actual syntax validation and prepare rc0 job_01M94FZDB000WHE423R6RD7SS5. Panel3711fb4f795c081eb2b52603be80a0562ba5f923ec6ec732d2ecae0e49f553f3, contract f36b9df409d3399c52d9f2c991d568aeed4827d70e0ff1f915e42ac375224bf1, plan0e01fe938a7153f9d466cb26948259d364ed20d3462110765695f72fcbd1620b. Actual readback job_01M94G01M7005AEK6QRF7VXYG8: first Fusion request EOS, 113.84tok/s, GPU11293MiB lease active at01:37:52Z, free104252014592 bytes. Full inference and raw evidence analysis in same job, terminal pending. No output quality or training admission claimed.
+
+Methodological decision: examine common lexical constituents before additional adaptation. If contextual failures appear only for Fusion with clear isolated and teacher contextual successes, consider narrow follow-up on source representation/integration with actual evidence; if lexical errors shared by teacher or no repeatable source-specific gap, do not expand this mechanism. Six selected TRAIN sources cannot prove frequency or independent generalization. I07 blocked, K48 paused, no deletion.
