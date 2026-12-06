@@ -703,6 +703,34 @@
       "deliverable": "Four source-grounded cases, exact target prefix and two fixed paths crossed with two source forms and two models; 32 actual capture files, first/tail/EOS/sequence/mean log probability and source-interaction contrast",
       "accept": "Exact I38 raw token and EOS lineage, valid Unicode common prefix before local edit, identical targets across source variants, exact paired causal-prefix logits within each model and source; local fact labels not full sentence gold, report conditional scores separately from free generation",
       "stop": "No new training, mutation, promotion, or repeat wording sweep. If no informative source-conditioned effects stop; otherwise trace relevant source/context propagation only after actual evidence. Preserve Fusion, no K48."
+    },
+    {
+      "id": "I44",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_CORRECTED_TOKEN_INTERACTION_NO_CAUSAL_ADMISSION",
+      "depends_on": [
+        "I43"
+      ],
+      "resource": "CPU_EXISTING_CAPTURE_REUSE",
+      "title": "实际语义分歧与逐Token源文交互贡献",
+      "deliverable": "Four actual source pairs, first distinct token margins, conserved signed local interactions, corrected shared-prefix cancellation",
+      "accept": "Exact I43 raw capture hashes and per-token scores, shared prefix cancellation, paired distinct alternatives combined, no alignment after divergent history, report conditional vs natural separately",
+      "stop": "No causal or training admission based on concentration alone"
+    },
+    {
+      "id": "I45",
+      "priority": "P0",
+      "state": "ACTUAL_EXACT_SEMANTIC_STATE_CAPTURE_RUNNING",
+      "depends_on": [
+        "I44",
+        "I43",
+        "I27"
+      ],
+      "resource": "CPU_PREPARE_SHARED_GPU_MISSING_ON_CAPTURE_ONLY",
+      "title": "真实语义分歧位置的跨层状态传播观察",
+      "deliverable": "8 source variants,16 missing teacher/Fusion on captures, reused I43 off logits and valid observer controls, all48 layer residual/FFN differences",
+      "accept": "Preserve original prefill and incremental steps, source/target lineage, exact off margin, KL<=.01/argmax match/margin error<=.25, interpret valid pairs only; source length/position differences recorded",
+      "stop": "No direct attention or expert causal inference from layer distance; no model mutation, training, K48 or promotion."
     }
   ],
   "latest_wave": {
@@ -3207,6 +3235,71 @@
       },
       "first_scored_token_delta_zero": true,
       "terminal_receipt": "257aa0f76882a76cd21163cc64fccfc34f396aac"
+    },
+    "I44": {
+      "status": "COMPLETE_SCOPED_CORRECTED_TOKEN_INTERACTION_NO_CAUSAL_ADMISSION",
+      "code_commit": "9d3faa9fd3a09149c933b3922bcfee58ae872d8a",
+      "execution_job": "job_01M950TZK200TP2NQ47889ARX7",
+      "execution_exit": 0,
+      "readback_job": "job_01M950VVCP00M3ZSGPTP61ZZ81",
+      "result_sha256": "cef9ea14fd5ecf3dabc4f6e2b55891456d83237c2dc92b8d1c84c50de8c10af3",
+      "verified_raw_files": 32,
+      "first_distinct_offsets": [
+        1,
+        2,
+        10,
+        17
+      ],
+      "fusion_distinct_margins": [
+        [
+          -3.0598506927490234,
+          1.2239437103271484
+        ],
+        [
+          -2.837797164916992,
+          2.3410720825195312
+        ],
+        [
+          -1.6155433654785156,
+          -0.7800235748291016
+        ],
+        [
+          2.677215576171875,
+          1.4571456909179688
+        ]
+      ],
+      "corrected_top3_absolute_share": [
+        0.7201038466220682,
+        0.6253552243379306,
+        0.9987475217764753,
+        0.7980356645219522
+      ],
+      "correction_commit": "bfaad7b4833b00eb42be9911f169b3d2a747c73f",
+      "local_helper_tests": 5,
+      "test_commit": "9cf883781b276248f3ae5d161c838946ca9b55a9",
+      "receipt": "78cf440a95b39a396936f78fe8d1d50c7a9dd3db",
+      "training_admitted": false,
+      "promoted": false
+    },
+    "I45": {
+      "status": "ACTUAL_EXACT_SEMANTIC_STATE_CAPTURE_RUNNING",
+      "prepare_commit": "bfaad7b4833b00eb42be9911f169b3d2a747c73f",
+      "analyze_commit": "7301b261adefa2b55d80e88bfb81effc5048cf67",
+      "controller_commit": "5c8efd486517e23f1ad5ae0d9329411cb4bfdf9a",
+      "execution_job": "job_01M951204300DQT2SY0BH8WMM8",
+      "prepare_exit": 0,
+      "plan_sha256": "3d79fd7900ce8015174a8ceed2cacf8dd6ed0ee1e81c9971b8455b66c2bd4e63",
+      "inputs_sha256": "00d9e5523097a4a175dabd88517bb5cc99e21b3ef452ce5875a6a83c7f2c10d9",
+      "expected_capture_files": 16,
+      "readback_job": "job_01M9512QGQ009GBWZMDDV480F8",
+      "resource_observed_gpu_mib": 9199,
+      "resource_observed_gpu_util_pct": 36,
+      "resource_observed_free_bytes": 99556732928,
+      "resource_observation_utc": "2026-12-06T06:36:27Z",
+      "receipt": "78cf440a95b39a396936f78fe8d1d50c7a9dd3db",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual terminal, validate original I43 decision logits and observer controls; compare valid same-model source-form residual/FFN changes without causal attribution."
     }
   }
 }
