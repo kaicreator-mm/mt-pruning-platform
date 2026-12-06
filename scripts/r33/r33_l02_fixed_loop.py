@@ -76,7 +76,7 @@ def main():
     for d in ('zh-my','my-zh'):
         a=[r for r in rows if r['direction']==d];z={}
         for label in ARMS:
-            v=[r['arms'][label] for r in a];z[label]=dict(chrf=metric.corpus_score([x['text'] for x in v],[[r['reference']] for r in a]).score,length=sum(x['finish']=='length' for x in v),decode_tok_s=sum(len(x['raw_tokens'])-1 for x in v)*1000/sum(x['decode_ms'] for x in v),prefill_ms=sum(x['prefill_ms'] for x in v),changed_vs_k8=sum(x['raw_tokens']!=r['arms']['k8_once']['raw_tokens'] for r,x in zip(a,v)))
+            v=[r['arms'][label] for r in a];z[label]=dict(chrf=metric.corpus_score([x['text'] for x in v],[[r['reference'] for r in a]]).score,length=sum(x['finish']=='length' for x in v),decode_tok_s=sum(len(x['raw_tokens'])-1 for x in v)*1000/sum(x['decode_ms'] for x in v),prefill_ms=sum(x['prefill_ms'] for x in v),changed_vs_k8=sum(x['raw_tokens']!=r['arms']['k8_once']['raw_tokens'] for r,x in zip(a,v)))
         ix=np.random.default_rng(127).integers(0,8,(10000,8));comp={}
         for u,v in [('k4_once','k8_once'),('k4_loop_l18','k8_once'),('k4_loop_l18','k4_once')]:
             delta=np.array([r['arms'][u]['sentence_chrf']-r['arms'][v]['sentence_chrf'] for r in a]);comp[u+'-'+v]=dict(mean=float(delta.mean()),ci95=np.quantile(delta[ix].mean(1),[.025,.975]).tolist())
