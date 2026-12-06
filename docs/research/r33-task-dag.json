@@ -48,7 +48,7 @@
       "other_efficiency": 5
     },
     "scheduler": "GPU single bounded wave per shared #27 lease, yield to audio-kg queued work; CPU/assistant environment parallel, aliyun-sg jump/temporary build only; persistent evidence on source host/GitHub. When no credible GPU candidate do CPU work rather than fake utilization.",
-    "dependencies": "depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive. F01 and X01 use explicit per-candidate ANY conditional dependencies; register exact source artifact and status; G01/G02 per same candidate, H01 only same passed candidate. N04 reads N03 actual disposition before admission, E02 conditional D03 dependency, H01 conditional N05/L03/L04. These additional edges must remain acyclic; N05 pre-H01 only for K64-bound work, K48 moves to H02.",
+    "dependencies": "depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive; N03 terminal disposition is an input, not automatic N04 promotion. F01 and X01 use explicit per-candidate ANY conditional dependencies on earlier-wave valid deliverables; register exact source artifact and status. G01/G02 per same candidate, H01 only same passed candidate. E02 conditional D03 dependency. N05 only K64-bound; any K48 memory compression belongs to H02 successor. L03/L04 depend on H01. Never add a backward edge; earlier candidate batches are frozen inputs.",
     "batch": "At most 2 new physical candidates per wave, exact matched baseline, freeze inputs before real runs; append new candidate-wave ID for new falsifiable mechanism, no back-edge. Do not require all branches or full expert map to finish before candidate acceptance.",
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
@@ -231,7 +231,7 @@
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "恢复性蒸馏与训练策略",
-      "deliverable": "在已选物理候选或现有Fusion上做一个有区分力的matched CE/KD/局部信号对照，按需要消费E02",
+      "deliverable": "在已选物理候选或现有Fusion上做一个有区分力的matched CE/KD/局部信号对照，按需要消费E02；若使用新物理模型，只消费已完成的早期候选批次，不依赖本批F01输出",
       "accept": "同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑",
       "stop": "质量或保护失败则关闭该配置；不自动扩大数据或步数",
       "condition": "选定新假设，所需数据已实际准入；若依赖E02必须先完成E02",
@@ -284,14 +284,15 @@
       "id": "N04",
       "priority": "P1",
       "depends_on": [
-        "N02"
+        "N02",
+        "N03"
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "轻量内部Engram式模块",
       "deliverable": "小型条件向量查找与上下文门控/融合；off等价、分词/哈希冲突、容量和可训练/可导出原型",
       "accept": "原生runtime可支持；冻结底座、matched对照、实际内存/速度/质量；静态表不等于原论文完整架构",
       "stop": "不默认可替代专家；只做一个可行性原型",
-      "condition": "N02覆盖支持内部记忆，且外部N03结果已读；N03失败须区分检索/融合机制，不能自动晋级",
+      "condition": "N02覆盖支持内部记忆；N03实际终态已读（可为负结果，但须有不同机制证据，不能自动晋级）",
       "state": "PENDING"
     },
     {
@@ -305,7 +306,7 @@
       "deliverable": "记忆off/on × 原容量/减少容量的匹配对照；报告总权重+记忆字节、驻留与质量",
       "accept": "先证明内部模块独立实际收益，独立双向保持、端到端成本；K48及更小仍须H01/K64正式资格",
       "stop": "未通过不继续压缩，不把CPU内存迁移当总体参数减少",
-      "condition": "N04实际质量通过，且候选仍在K64主线边界；若为K48须H01通过",
+      "condition": "N04独立实际质量通过；本节点只验证K64范围内候选，不得启动K48；K48或更小的记忆联合压缩归H02后继",
       "state": "PENDING"
     },
     {
@@ -354,7 +355,8 @@
       "id": "L03",
       "priority": "P2",
       "depends_on": [
-        "L02"
+        "L02",
+        "H01"
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "循环替代独立层参数",
@@ -368,7 +370,8 @@
       "id": "L04",
       "priority": "P2",
       "depends_on": [
-        "L02"
+        "L02",
+        "H01"
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "动态循环深度",
