@@ -745,6 +745,21 @@
       "deliverable": "Six observer-valid model/source pairs,12 actual pair readouts,48-layer signed residual increments, MoE projection and non-MoE remainder, separate normalization and sum conservation",
       "accept": "Exact capture/model pins, pair head and RMS norm lineage, actual on margin error<=.25, exact additive conservation; no full-vocabulary or causal claim, exclude invalid observer pairs",
       "stop": "No mutation/training/promotion from directional projection. Next at most bounded reciprocal actual semantic decision intervention in late band, retain self and correct controls; no layer sweep."
+    },
+    {
+      "id": "I47",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_RECIPROCAL_TOKEN_CAUSAL_POSITIVE_CONTROL_GATE_FAIL",
+      "depends_on": [
+        "I46",
+        "I45",
+        "I27"
+      ],
+      "resource": "CPU_PREPARE_SHARED_GPU_FIXED_L41_RECIPROCAL",
+      "title": "L41真实语义分歧状态双向干预及保留能力对照",
+      "deliverable": "Three valid source pairs,24 analyzed forwards, reciprocal target effects, self/observer controls, exact-profile remediation if needed and retained margin protection",
+      "accept": "Exact original incremental schedule, historical KL<=.0001, observer KL<=.01 margin error<=.25, self KL<=.0001 margin<=.05 and exact argmax; recipient mismatch<=.03 and exact writes; reciprocal target gain>=.5, retained positive margin/argmax and drop<=.25. No gate change.",
+      "stop": "Scoped causal token evidence only; retained gate failed, no broad full-state or coefficient sweep, no mask/training/promotion. Distinct direction-specific selectivity requires source-distinct evidence and protected ordinary cases."
     }
   ],
   "latest_wave": {
@@ -3364,7 +3379,86 @@
       "receipt": "ee80a74f513395327d4eb090da7cc36a5184e26e",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "One bounded reciprocal late-band actual semantic distinct decision intervention with exact original schedule/self/observer/retained controls; no layer sweep or production claims. Earlier state may mediate late output; projection is not causal. Preserve Fusion."
+      "next_action": "One bounded reciprocal late-band actual semantic distinct decision intervention with exact original schedule/self/observer/retained controls; no layer sweep or production claims. Earlier state may mediate late output; projection is not causal. Preserve Fusion.",
+      "local_helper_tests_pass": 5,
+      "formal_tests_pass": 5,
+      "formal_tests_commit": "d20f60878d7b37d4565e4c7d63d27fbecabd673d",
+      "formal_tests_job": "job_01M952FAW200EKFTW64VFEK64P"
+    },
+    "I47": {
+      "status": "COMPLETE_SCOPED_RECIPROCAL_TOKEN_CAUSAL_POSITIVE_CONTROL_GATE_FAIL",
+      "cpp_commit": "286fdc6103c4db541090278c677dbd8ceac750da",
+      "python_commit": "9c75e3d63c78ccdfc47c24bf9ec604e4c39ca1d2",
+      "controller_commit": "1e56407c9ecbdcc00dca3ee7ba3b21222ee93d07",
+      "v1_job": "job_01M951ZNWX00HNV87AR4EYQMS4",
+      "v1_exit": 1,
+      "v1_failure": "third recipient 000141/context read-only observation recorded state mismatch",
+      "v1_partial_readback": "job_01M9523CCA008QD60WXT6WE88B",
+      "v1_plan_sha256": "cea5d4f1225789e3b01aa614472cb863da63c5280e42638d6293c371038656e8",
+      "v1_valid_first_pair": true,
+      "v2_cpp_commit": "c6ff04136d36b28f132a5592000b6a97b2ceb398",
+      "v2_python_commit": "d656e08e768dac684d111b54310e71bf9b08f2fa",
+      "v2_controller_commit": "72b8e52d326e8f818a4acc66697e55813720a6a2",
+      "execution_job": "job_01M95281QD00AX62SSP3GAGGEP",
+      "execution_exit": 0,
+      "compile_exit": 0,
+      "prepare_exit": 0,
+      "capture_exit": 0,
+      "qualification_exit": 0,
+      "transfer_exit": 0,
+      "analysis_exit": 0,
+      "qualification_readback_job": "job_01M952ACE800WZDNV7YGKFSBWR",
+      "qualification_sha256": "d5c227fadc9c77f3a4e294e18dd3f9fe68dce7a6914fb55811a13633c483ca98",
+      "fresh_vectors_sha256": "4532b65d730c82081a462ff5d6e8ca19c132d486ef30312baf8908d5e6e83f87",
+      "old_profile_mismatch_max": 0.0320554513399,
+      "unchanged_recipient_gate": 0.03,
+      "new_profile_recipient_mismatch": 0,
+      "result_sha256": "4cddc6867dd6717a66c36277c3e90ef19a19b49d06680e8ca5f04ab5a618f540",
+      "readback_job": "job_01M952CQJH00MZAP05CGVSF9EA",
+      "actual_analyzed_forwards": 24,
+      "combined_raw_files": 48,
+      "qualification_files": 20,
+      "distinct_rehashed_files": 52,
+      "witness_pass": 6,
+      "all_baseline_observe_self_kl_zero": true,
+      "target_argmax_flips": 4,
+      "target_direction_pass": 4,
+      "retained_argmax_preserved": 2,
+      "retained_margin_pass": 1,
+      "margin_pairs": [
+        [
+          -3.05985069275,
+          0.945516586304
+        ],
+        [
+          1.22394371033,
+          -2.46654891968
+        ],
+        [
+          -2.83779716492,
+          1.54756164551
+        ],
+        [
+          2.34107208252,
+          -1.84199905396
+        ],
+        [
+          2.67721557617,
+          1.29117012024
+        ],
+        [
+          1.45714569092,
+          2.88982772827
+        ]
+      ],
+      "mechanism_gate": false,
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 98893508608,
+      "resource_observation_utc": "2026-12-06T06:58:24Z",
+      "receipt": "266eec0b6eb85be7c79dcbed204d52246b3af6ca",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "No repeat whole-state sweep. Investigate distinct direction-specific selectivity vs nonspecific transfer with source-distinct evidence and protected ordinary cases; reuse I46 evidence, no training until downstream benefit and retention jointly pass. Preserve Fusion/I07 blocked/K48 paused."
     }
   }
 }
