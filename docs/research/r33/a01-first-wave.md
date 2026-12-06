@@ -1,0 +1,40 @@
+# R33 first implementation wave — A01/B01/E01/N01
+
+Owner-approved R33 exact JSON blob b8f3c8214cf715fa390bf69780cd20f12861698a. No new model training or promotion.
+
+## A01 — completed scoped evidence integration
+
+Actual indexed 234 unique numbered entries (EXP-001–234), including 230 preexisting JSONL entries and four source-linked summaries restored from original #30 comments EXP-151–154 (7443933089,7444002105,7444126810,7444316261). Original missing JSONL bytes not recovered; no reconstruction as exact originals. Both ledger mirrors content blob 0c7d81176316678e21a9a66b165dac078d9a5886 before new records. Index `a01-evidence-index.json` commit b1029d03ebc7a0d4e580b3e1aa748b2c10c829da / blob b89aa33b3242a0169f037a8eead903cee57f0980 contains all 234 evidence records, original R32 nodes and 67 latest-wave entries (including metadata), exact recorded references and limits. This is evidence integration, not another exhaustive raw-file review.
+
+I55 actual 11-model,200-source paired history: K128 40.069283/22.135310; robust64 Q4 31.531350/16.652295; primary64 Q4 33.373957/19.140292; early64 Q4 33.949568/18.372016; robust64 MP31.393046/17.438383; s214 MP36.787106/18.507605; s250 MP30.919566/19.519417; Fusion37.110449/19.432519; three64 MP36.720576/19.102750; existing K96 swap Q4 39.276071/20.840967 and distill96 MP39.357406/20.865896 (no new K96 work). No K64 new promotion. I56 full Primary transfer same32 scoped panel Fusion41.77543/27.937383 vs Primary-Fusion45.580474/33.820340, collateral2F/3H; I57 further collateral fail. I17 variable mask proxy negative and above-64 historical proposal not current scope; I20 local functional pass did not produce deployed quality. I59/I64 same one-pass CE both failed gates, I65 early-layer update direction mismatch descriptive only; R02 second-loop nonfinite, marker I50/I51 failed retention. Preserve the two anchors and exact prior hashes in the index.
+
+Actionable priorities: (1) B01–B03 combine actual source/phase/router weights, deleted expert component contribution and cross-layer evidence; C01 requires new complement-vs-retention hypothesis using actual source-grounded classes and fit-only evidence, not global frequency or rerun I20/Primary transfer. (2) E01 quantify actual data/teacher/risk/length imbalance; D01 must select a concrete, deployable component and explicit matched training signal, not conclude early layers causal. (3) N01/N02 reuse existing 856-entry experimental phrase table and prior memory results; avoid repeated hard markers and low-coverage role rules. (4) N06 efficiency and L01 repair independent, conditional; no GPU work just for utilization. Existing quality/retention/#13, per-layer64, K48 pause unchanged.
+
+## Actual implementation
+
+Code b148e69334a7529b15909f66b2e0f9654796df66, blob8c53fa7f367db55e1d1bd7bed363b3ee893cac88; tests corrected commit1cda4c6aeaa91d5fa699638169485887ae4f93fd blob a66e30dc357c0c440825abb54096122ee96f6dbd. First test job_01M963PCGD005QGJ9DD9HRMWEC failed before execution: test incorrectly assumed removing whitespace between ASCII word and numeric token preserved units; corrected fixture to preserve historical grapheme/ASCII unit semantics, closed fixture DB. No production importer change. Corrected actual deployed exact git blobs, 3/3 tests passed and all three independent shared CPU lease stages rc0, job_01M963R8D100WTKESYHD7ASEXZ. Readback job_01M963S1RC00Y0MYD3V8KP1ZB3 rc0. SSH banner timeouts on two read-only probes recovered; no rule bypass. V100 GPU0MiB/0%, disk285843509248 bytes available,81% used at readback. Outputs persistent `~/.cache/mt-pruning/r33-evidence-v1/`; no model weights duplicated or deleted.
+
+### E01 actual data audit
+
+Result 16528f3daff5b2797c23da9a97a2f3a64a188ad844a06d0e21b1f251a693a1d0. Exact manifest b5930713047cc7799d2e914d5d1939dac2e72898b5430f1d445f17639d639a6d and all four frozen files match size/SHA. 2000 train,400 dev; exact lineage/input token identity and text SHA for 2400; all 4000 external source IDs read and matched for selected rows,2287 exact selected external targets,113 K128-selected targets not in four-external table (not separately reaudited K128 target source here); unmatched0. Normalized exact train/dev source overlap0, article overlap0, exact train/native200 source overlap0. Does not establish near-duplicate or independent #13 isolation; no protected data accessed.
+
+| Split/direction | rows | target tokens | mean | quantity/ID risk | term/entity risk | long risk |
+|---|---:|---:|---:|---:|---:|---:|
+| train zh-my | 1000 | 163512 | 163.512 | 217 | 98 | 3 |
+| train my-zh | 1000 | 22089 | 22.089 | 112 | 120 | 159 |
+| dev zh-my | 200 | 32807 | 164.035 | 39 | 18 | 1 |
+| dev my-zh | 200 | 4328 | 21.640 | 23 | 23 | 27 |
+
+Train K128 targets 91 zh-my vs1 my-zh, Gemini605/790, DeepSeek130/195, ChatGPT116/5, Qwen4-Max58/9. Prior semantic evidence kinds and domains recorded. Target-token ratio7.402, sentence count balanced but supervision exposure and prior teacher selection differ; does not prove cause since historical matched training used per-example/direction normalization. Historical LLM/diagnostic target review not gold. E02 should identify meaningful concept/role coverage deficits rather than blindly increasing quantity; before new training audit actual K128/external correctness on priority common source categories and preserve held source groups.
+
+### B01 actual SQLite index
+
+Result022d4e1384ec927fd3787c6bccd658d1ea221d9e58c39a482f7abe0daed677e9; SQLite ffdc9f8d6f82d6256877d1d1b6ce11c91b0f62aab551222c3c664d99489e0e8f. 160 exact raw capture files hashed against existing capture-complete receipt,128 train/32 dev; 432776 train and108288 dev actual Fusion original-ID routing rows across47 MoE layers, plus15792 I11 comparative selected-route rows with unknown weights explicitly NULL (556856 total). 4114 distinct (layer,original expert) keys across indexed models (not total expert count);64 actual same-state component rows and82 I40 deleted-expert contributions. SQLite integrity_check OK. Final prefill and forced decode distinguished, same-state component group norms not attributed to individual experts. Source hash and split identity preserved. No R27 broader raw trace import yet; scoped reusable incremental B01. B02/B03 consume index, prioritize source-level independent evidence and actual functional contributions; raw data remains in historical source.
+
+### N01 actual phrase/route association
+
+Result b81ae22a586b58f5416552bf74b91dc74355f525e06382b060fcc941cf1ac91a; SQLite d68bfdc38358d3897807bca4fdf6ea5eb229b96ebfb0429df72c63bdf6d46ed2. Existing exact 856-entry grapheme statistical aligned table; 156/160 captured sources with one or more hits;1,068,811 source-level association rows. Corpus source hit coverage: train zh-my998/1000 (9038 phrase-source pairs),my-zh951/1000 (5801); dev zh-my199/200 (1753),my-zh190/200 (1096). SQLite integrity OK. This is source-level co-occurrence and not token alignment or expert knowledge ownership. Grapheme units not linguistic Burmese words; high match coverage is not semantic correctness or useful memory coverage. N02 must quantify phrase conflicts, source binding, support and prospective target occurrence separately, distinguish prior rule-based/external/neural routes. No N03 live intervention yet.
+
+## Methodology
+
+Evidence integration can recover missing index entries from immutable original comments with provenance and explicitly mark summary-only recovery. A reusable relational evidence asset allows later model selection without repeating inference; maintain distinct observation/causal levels, actual original IDs, source and phase, missing weights. Source-level phrase association is a candidate generator, not validated translation knowledge. Sentence balance, token exposure, teacher origin and semantic coverage are separate axes. Unit tests plus actual pinned dataset/trace import; retain negative test and correct fixture without altering production semantics. GPU idle while CPU evidence task ran; new GPU candidates still require distinct evidence, not blind repetition.
