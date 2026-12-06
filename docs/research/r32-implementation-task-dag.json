@@ -4248,6 +4248,115 @@
       "resource_gpu_mib": 0,
       "resource_free_bytes": 44814962688,
       "regression_extension_dispatched": false
+    },
+    "I60": {
+      "status": "COMPLETE_SCOPED_STORED_WEIGHT_FORWARD_BACKWARD_PASS_FULL_MODEL_BRIDGE_ADMITTED",
+      "code_commit": "944786ab3daf4beb8a958beeef82a8509c035e71",
+      "test_commit": "f17346994de6d5d1361bbc0c2ca5c94f1d4b6787",
+      "tests_pass": 5,
+      "tests_job": "job_01M95W64GE00DKE31N3X4QMCR0",
+      "inventory_job": "job_01M95W3QS700374YKMYM5474PK",
+      "failed_inventory_job": "job_01M95W2T2800EAVA6DGDJ1C1PF",
+      "actual_commit": "db405f691c846e5c5634f256d4d5de1ad664115f",
+      "actual_job": "job_01M95W8RCN00BSKDM7XNP61ASG",
+      "exit": 0,
+      "result_sha256": "ef9a2a7c908f858556df715204db850d049a26b6feaa3c06377822522aa0fcb7",
+      "readback_job": "job_01M95WBESE00B60ZWHK9WHZGZQ",
+      "matrix_cases": 26,
+      "expert_matrices": 24,
+      "canonical_max_abs": 0,
+      "forward_equal": 26,
+      "backward_equal": 26,
+      "routed_types": {
+        "Q4_K": 118,
+        "Q6_K": 23
+      },
+      "expert_forward_relative_medians": {
+        "Q4_K": 0.1165475845336914,
+        "Q6_K": 0.09343886375427246
+      },
+      "receipt": "3a5f1366a10b14693adcf72c1a6848ff3f8c734b",
+      "optimizer_updates": 0,
+      "promoted": false,
+      "next_action": "I61 full exact stored weight zero-update bridge, not I17 failed variable-width proxy."
+    },
+    "I61": {
+      "status": "COMPLETE_SCOPED_FULL_WEIGHT_BRIDGE_FORWARD_PASS_MATCHED_NF4_COMPARISON_REQUIRED",
+      "model_commit": "d17f7ac9f441ad9f11cb034d408e808807f03ec3",
+      "test_commit": "719a95a03f2879023b70f3afc5bb04c786295e51",
+      "driver_commit": "d315df586efc9ca9bfa0eb828da5fc37c49a14a5",
+      "controller_commit": "2dc9fc2f8e6f93e68bc7de07d9bd0a64f4daee88",
+      "actual_job": "job_01M95WKF0M00CTWYY9NP8MZW35",
+      "exit": 0,
+      "tests_pass": 4,
+      "plan_sha256": "0e8d756270df702d331351cc78d3dc67e272d7eb479f433aa07a804188193fa8",
+      "result_sha256": "9d8faa6137c1275972520957a0f7f2fda4251821b78e3c47d0e732498e6cea5c",
+      "readback_job": "job_01M95WQ812002BFDTKGF8FD1RD",
+      "verified_raw_files": 20,
+      "stored_tensors": 766,
+      "stored_payload_bytes": 11288874752,
+      "first_token_matches": 4,
+      "top32_overlap": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "kl": [
+        0.000001694984856572801,
+        0.000003423741455294888,
+        0.009989991138959351,
+        0.0005227054854679671
+      ],
+      "peak_reserved_mib": 11004,
+      "receipt": "5c3c3a64fc55871a49a330528e22db2f883c9513",
+      "optimizer_updates": 0,
+      "promoted": false,
+      "next_action": "I62 exact NF4 zero-update matched comparison."
+    },
+    "I62": {
+      "status": "COMPLETE_SCOPED_STORED_WEIGHT_BRIDGE_CLOSER_ON_ALL_FOUR_PROMPTS",
+      "code_commit": "6f731efb1753cfeb0fc45d9e36a84339c25beee5",
+      "actual_job": "job_01M95WSVGS00Z721WHGM56WZHF",
+      "exit": 0,
+      "result_sha256": "f7726044b65d90bb22e667f40dc702537d53eb6c8496f61c76dae33347f6c91d",
+      "readback_job": "job_01M95WW2CH00E9ZTYA4BV9GPJA",
+      "verified_new_files": 4,
+      "prior_files_revalidated": 20,
+      "first_token_matches": {
+        "nf4": 4,
+        "gguf": 4
+      },
+      "closer_kl_cases": 4,
+      "top32_total": {
+        "nf4": 114,
+        "gguf": 124
+      },
+      "kl_nf4": [
+        0.000014380644366082708,
+        0.00004868760404916579,
+        0.03295343176145466,
+        0.0011428488992563674
+      ],
+      "kl_gguf": [
+        0.0000016949848565727942,
+        0.0000034237414552948743,
+        0.009989991138959356,
+        0.000522705485467968
+      ],
+      "peak_reserved_mib": {
+        "nf4": 12290,
+        "gguf": 11004
+      },
+      "receipt": "41f3e8179b6f45168b8de0fd0e4be8263a20b1c5",
+      "resource_observed_utc": "2026-12-06T14:42:08Z",
+      "resource_gpu_mib": 0,
+      "resource_free_bytes": 42756329472,
+      "optimizer_updates": 0,
+      "quality_gate_pass": false,
+      "native200_dispatched": false,
+      "promoted": false,
+      "next_action": "Fixed meaningful later content-token prefixes on existing actual I58 journals, matched native and both zero-update bridges; actual whole-model no-optimizer backward on fixed fit examples with frozen buffer identity, finite gradients and resource checks. Only if supported separately admit matched training same existing data/schedule, no automatic optimizer or tuning, no native200 or promotion. Preserve Fusion/Primary-Fusion, I07 blocked/K48 paused."
     }
   }
 }
