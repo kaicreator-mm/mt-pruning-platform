@@ -539,6 +539,20 @@
       "deliverable": "Four historical TRAIN source pairs, final verbal suffix contrast only, exact teacher/Fusion matched profile; 18 actual requests including repeats; classify speech act separately from numeric and lexical fidelity",
       "accept": "Source-grounded roles fixed before results; exact prompt roundtrip, no semantic reference reuse for altered source; verify full requests, model identities, outputs and repeat witnesses. Report teacher failures independently, no attribution to pruning without matched evidence.",
       "stop": "Diagnostic only, no new training or generalized recovery claim from exposed four sources. If teacher also fails, treat as shared limitation. If teacher passes and Fusion fails, investigate source-distinct common mechanism before new training; no coefficient or mask sweeps."
+    },
+    {
+      "id": "I33",
+      "priority": "P0",
+      "state": "ACTUAL_PREPARED_GPU_RUNNING",
+      "depends_on": [
+        "I32"
+      ],
+      "condition": "I32 teacher-relative speech-act gap; test source-distinct transfer on ordinary sentences before further recovery training",
+      "resource": "CPU_PREPARE_THEN_SHARED_GPU_PAIRED",
+      "title": "新来源语气与动作状态最小语义对照验证",
+      "deliverable": "Six fixed TRAIN source pairs, 12 prompts, 26 actual requests planned including repeats; source and prompt identities frozen before output review",
+      "accept": "Exclude prior base IDs and matching source hashes; compare source-grounded roles and non-role facts independently; verify exact requests, runtime profiles, raw hashes and repeats; no teacher-as-gold or pruning-only attribution",
+      "stop": "No new training or promotion before actual terminal evidence and source-grounded review; if no transfer stop speech-act extension."
     }
   ],
   "latest_wave": {
@@ -2466,6 +2480,27 @@
         "future": 11,
         "past": 5
       }
+    },
+    "I33": {
+      "status": "ACTUAL_PREPARED_GPU_RUNNING",
+      "code_commit": "15167a731ecdf35c1ad9abd5c69975cf143342ce",
+      "census_job": "job_01M94BW9XD00G967V1Z56R2XNP",
+      "prior_train_ids": 76,
+      "prior_journals": 47,
+      "prepare_job": "job_01M94BZ9SR006XWJMW17FTNF4B",
+      "prepare_exit": 0,
+      "plan_sha256": "4addd3bdfa05320f0761be0bfe8681b39f29d243d5b9353997becb27e16298c5",
+      "panel_sha256": "0fbaff0d19d4e8bec1633d2899e5121491153e71cf8e57a51a797f8eb3055c65",
+      "contract_sha256": "3932aae310a87a5be2d883c2cc73292b5a5be697e26fc53ece5e9ef3a0f554ab",
+      "expected_sources": 6,
+      "expected_requests": 26,
+      "gateway_job": "job_01M94BZXFM00YMJKTDZPH9K8ED",
+      "teacher_n_cpu_moe": 14,
+      "fusion_n_cpu_moe": 0,
+      "training_admitted": false,
+      "promoted": false,
+      "experience_commit": "506212e8e63be8f2e24934f7fbce97a37e91c03a",
+      "next_action": "Read terminal receipt; source-grounded role and fact review; only advance recovery if transfer is supported."
     }
   }
 }
