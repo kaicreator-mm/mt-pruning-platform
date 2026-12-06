@@ -3,6 +3,7 @@ import struct
 import hashlib,json,sys
 import numpy as np
 import r33_c01_complement as c
+from r33_loop_budget_core import split_budget, proxy_gate
 b=c.base
 L=(18,)
 OUT=c.O/'loop-budget-replay-v1'
@@ -39,7 +40,10 @@ def main():
     for d in ('zh-my','my-zh'):
         v=sorted((x for x in p['rows'] if x['split']=='fit' and x['direction']==d),key=lambda x:hashlib.sha256(('r33-c01-fit-127:'+x['id']).encode()).hexdigest())
         assert len(v)==64;picked.update(x['id'] for x in v[:16])
-    assert not picked&{x['id'] for x in q['rows']}
+    assert len(picked)==32 and not picked&{x['id'] for x in q['rows']}
+    assert len(q['rows'])==20 and len({x['id'] for x in q['rows']})==20
+    assert sum(x['fusion']=='P' for x in q['rows'])==8
+    assert not {x['id'] for x in p['rows']}&{x['id'] for x in q['rows']}
     meta=[];states=[];raw={}
     def read(f,x,split,h,verdict=None):
         assert b.sha(f)==h;raw[str(f.relative_to(c.R))]=h
@@ -52,6 +56,7 @@ def main():
         f=c.A/'fusion'/f'{i}-1.bin';read(f,x,'fit' if x['split']=='fit' else 'dev',comp['files'][str(f.relative_to(c.D))]['sha256'])
     for i,x in enumerate(q['rows']):
         f=c.N/'fusion'/f'{i}-1.bin';read(f,x,'outcome',n['files'][f'fusion/{i}-1.bin']['sha256'],x['fusion'])
+    assert len(raw)==84 and len(meta)==len(states)==252
     t={a:{v.name:v for v in gguf.GGUFReader(f).tensors} for a,f in [('fusion',c.FUSION),('teacher',c.TEACHER)]}
     l=18;k=str(l);pre=f'blk.{l}.'
     def dq(a,name,i=None):
@@ -94,11 +99,9 @@ def main():
     old=d4+.25*(routed('fusion',x2,j4,u4)+shared('fusion',x2))
     # One distinct fixed candidate: preserve original top8 mixture mass, split four
     # + four without duplication, half shared contribution each, state updated.
-    d1=routed('fusion',X,ids[:,:4],w[:,:4])+.5*s0
-    xx=norm(h0+d1)
-    cand=d1+routed('fusion',xx,ids[:,4:],w[:,4:])+.5*shared('fusion',xx)
+    cand,control=split_budget(h0,X,ids,w,
+        lambda x,i,v:routed('fusion',x,i,v),lambda x:shared('fusion',x),norm)
     # Exact same-state split reconstruction control, not a candidate.
-    control=routed('fusion',X,ids[:,:4],w[:,:4])+routed('fusion',X,ids[:,4:],w[:,4:])+s0
     assert float(rel(base8,control).max())<1e-5
     arms={'top8':base8,'top4':d4,'old_loop':old,'split_budget':cand}
     err={a:rel(target,y) for a,y in arms.items()}
@@ -106,8 +109,11 @@ def main():
     for a,s in summary.items():
         assert set(s['dev'])=={'zh-my','my-zh'} and all(q['n']==16 for q in s['dev'].values()) and s['outcome']['my-zh']['n']==20
     comp={s:c.summary(err['old_loop'],err['split_budget'],meta,s) for s in ('fit','dev','outcome')}
+    pm=[dict(m,split='protect' if m['split']=='outcome' and m['verdict']=='P' else 'other') for m in meta]
+    protected=c.summary(err['top8'],err['split_budget'],pm,'protect')
+    passed=proxy_gate(summary['split_budget']['dev'],protected)
     # This is posthoc historical evidence; a local screen cannot admit a deployment.
-    result=dict(status='ACTUAL_SCOPED_LOCAL_LOOP_BUDGET_REPLAY',raw_hashes=raw,positions=len(meta),layer=18,bridge_max=float(bridge.max()),inferred_norm_relative_max=float(nerr.max()),split_control_max=float(rel(base8,control).max()),summary_vs_top8=summary,split_vs_old_loop=comp,limits='Posthoc existing historical states, same-state teacher aggregate residual proxy; inferred residual with norm check, not native recurrence. All other layers frozen, 8 distinct calls at L18, no compute reduction at that layer. No candidate admission or new inference.')
+    result=dict(status='ACTUAL_SCOPED_LOCAL_LOOP_BUDGET_REPLAY',raw_hashes=raw,positions=len(meta),layer=18,bridge_max=float(bridge.max()),inferred_norm_relative_max=float(nerr.max()),split_control_max=float(rel(base8,control).max()),summary_vs_top8=summary,split_vs_old_loop=comp,protected_vs_top8=protected,local_proxy_gate_passed=passed,admitted_for_gpu=False,limits='Posthoc existing historical states, same-state teacher aggregate residual proxy; inferred residual with norm check, not native recurrence. All other layers frozen, 8 distinct calls at L18, no compute reduction at that layer. No candidate admission or new inference.')
     OUT.mkdir(mode=0o700);h=b.dump(OUT/'result.json',result)
     print('RESULT',h,json.dumps({k:v for k,v in result.items() if k!='raw_hashes'}),flush=True)
 if __name__=='__main__':
