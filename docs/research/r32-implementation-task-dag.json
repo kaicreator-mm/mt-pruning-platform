@@ -671,6 +671,22 @@
       "deliverable": "Actual C++ runtime intervention, one target and seven controls,24 forwards/48 raw files, verified sidecar/slot/observer/argmax, frozen margin gate",
       "accept": "Exact natural off historical KL<=.0001, observer KL<=.01 and margin abs<=.25, exact weakest slot and weight, target margin delta>=.05, seven controls drop<=.25 and argmax preserved; no semantic claim on local margin.",
       "stop": "Below frozen target gate and unchanged argmax: no repeat, coefficient sweep or model mutation; no free generation or promotion, preserve Fusion, no K48."
+    },
+    {
+      "id": "I42",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_JOINT_ORACLE_BELOW_GATE_NO_PROMOTION",
+      "depends_on": [
+        "I41",
+        "I40",
+        "I16"
+      ],
+      "condition": "I41 fixed-weight replacement negative; distinguish deleted-only and full same-state local output correction before approximation",
+      "resource": "CPU_PINNED_VECTOR_PREPARE_SHARED_GPU_LOCAL_ORACLE",
+      "title": "L30缺失输出与重分配联合补偿的实际运行时机制验证",
+      "deliverable": "8 exact source-bound states, two targets/six controls, four arms and32 actual forwards/64 verified raw files, state/writeback and actual margin gates",
+      "accept": "Exact I39/I40 source/model/matrix pins; hidden/output mismatch<=.02, target mismatch<=.05, patch norm<=2; historical KL<=.0001, observer<=.01 and margin abs<=.25, each target gain>=.05, six controls preserve argmax/drop<=.25. Not semantic promotion.",
+      "stop": "Both arms below frozen gates and no argmax change, no fitting this local correction or repeat expert/coefficient sweeps. Preserve Fusion, no K48. Next distinct evidence must address semantic span/source propagation, not just first branch token."
     }
   ],
   "latest_wave": {
@@ -3043,6 +3059,60 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Close this slot-policy probe; no posthoc threshold lowering or repeated single expert sweep. Consider only distinct jointly lost/redistributed functional approximation with actual natural decision evidence; no causal semantic claim, I07 blocked/K48 paused."
+    },
+    "I42": {
+      "status": "COMPLETE_SCOPED_JOINT_ORACLE_BELOW_GATE_NO_PROMOTION",
+      "prepare_commit": "1c54e68ee871622c5d40c72c35a7bd99e1a29011",
+      "cpp_commit": "198f5c539889cf186c7656ab0846475a797f71b7",
+      "analyze_commit": "c78d825057eece85a48e3297528cea8c062c3f2c",
+      "controller_commit": "6537f5c152767ca04e646889e38b3c1ac753605f",
+      "binary_sha256": "301724845cd8f5004aa859f00505a0d0ea8b1ccfabfd2c7401183aa7ea260e8f",
+      "execution_job": "job_01M94Z9DX500640JDNST5TTY8Z",
+      "compile_exit": 0,
+      "prepare_exit": 0,
+      "execution_exit": 0,
+      "analysis_exit": 0,
+      "plan_sha256": "d5d0099b5d6ea09fb637ddf20d4178b9a184a868f87656e47e9a9ea1027c7059",
+      "vectors_sha256": "efe93e5b93ce4023f19103b97ed41d0fdfcf0fba4cd6e311e5c78d517c09d4b4",
+      "inputs_sha256": "74f8c3dda0734c7346eb1f4d4b83e0739a14e476de45eea351bd9da6012917a8",
+      "actual_forwards": 32,
+      "actual_injections": 16,
+      "verified_raw_files": 64,
+      "readback_job": "job_01M94ZFCDD00H1JGTSSZ0NRAP4",
+      "result_sha256": "74a9d50fb8308accfa2e46ed0bc96141cf24e6302959750c8be08edf45bc948b",
+      "witness_gate": true,
+      "witnesses": 8,
+      "max_historical_kl": 0,
+      "max_observer_kl": 0,
+      "max_hidden_relative": 0.00560602843684,
+      "max_output_relative": 0.0153156768989,
+      "max_target_relative": 0.0155875069222,
+      "target_deltas": {
+        "deleted_only": [
+          -0.02062797546,
+          0.59957122803
+        ],
+        "joint": [
+          -0.03391647339,
+          0.37819099426
+        ]
+      },
+      "control_pass": {
+        "deleted_only": 6,
+        "joint": 6
+      },
+      "arm_gates": {
+        "deleted_only": false,
+        "joint": false
+      },
+      "argmax_changes": 0,
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 101098106880,
+      "resource_observation_utc": "2026-12-06T06:07:26Z",
+      "terminal_receipt": "52cca7cefb9032b7703c3280e0f424b1699bd523",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Close selected L30 one-position oracle mechanism. Do not fit or sweep tested local correction. Next distinct mechanism: source-grounded semantic span decision and earliest source/context propagation, reuse existing evidence; first token proxy not semantic boundary. Preserve Fusion, I07 blocked/K48 paused."
     }
   }
 }
