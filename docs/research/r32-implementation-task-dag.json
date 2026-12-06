@@ -4398,7 +4398,7 @@
       "resource_free_bytes": 42737795072
     },
     "I64": {
-      "status": "RUNNING_ACTUAL_MATCHED_STORED_TRAINING_AND_GATED_TERMINAL_CONTROLLER",
+      "status": "COMPLETE_SCOPED_MATCHED_STORED_CE_PARTIAL_RECOVERY_COLLATERAL_FAIL_NO_PROMOTION",
       "code_commit": "a56baadfeda008adc352aecc00cbf3d2031e1ec6",
       "actual_job": "job_01M95XVVNQ00ABJKDVCQP1TYTD",
       "plan_sha256": "752658abcf4ddbe8e5b9fcb644cb79c8ab1f8a9974456770ce330fce77952581",
@@ -4407,11 +4407,11 @@
       "target_hash_matches": 336,
       "route_hash_matches": 94,
       "frozen_buffers": 766,
-      "observed_updates": 3,
+      "observed_updates": 18,
       "total_updates": 18,
-      "observed_rows": 12,
+      "observed_rows": 72,
       "total_rows": 72,
-      "peak_reserved_mib": 11722,
+      "peak_reserved_mib": 13884,
       "export_commit": "a1c0261861ca31cf22de4e504879581bd7efb384",
       "eval_commit": "a258b334bdaeec8af74e59c57f5c01d07f404091",
       "gate_commit": "9b3ea75fda9fb7023608b95d84e22d17c06f03cf",
@@ -4424,7 +4424,63 @@
       "resource_free_bytes": 42408988672,
       "receipt": "561c0f624094cae2dc26ed14662a189fd3ae6cb1",
       "promoted": false,
-      "next_action": "Read existing terminal job and fixed40 artifacts, perform source-fact/collateral review with exact I59 comparison; no automatic promotion or native200."
+      "next_action": "Close tested direct CE bridge comparison; I65 exact checkpoint update geometry.",
+      "training_result_sha256": "1464a6097371c2bce5fed54e0e71e7302dd3f34af8c3513027e73406957633b0",
+      "checkpoint_sha256": "5b71da5659a4694c377aea08e9b10c3579f590b3b4c589e11abbe431dfd7d402",
+      "export_result_sha256": "59c1c77c39640073cb3afc1ddad5d299b0332a20eb524525aa39a3e84d49e2c4",
+      "model_sha256": "9dbb2225e7b2a35cbec3567cc6d211e25626d1ec885195b8038d53a6de841455",
+      "paired_result_sha256": "f694c16247fab5c61782eb0449e3793b041167b1799b92d01d496b8de1cdaa00",
+      "semantic_gate_sha256": "27658a4910a4c5e79647fa95ab3d727f28b9c4e987c215eea0b90862a3a19b91",
+      "semantic_gate_admitted": false,
+      "held_recovery": {
+        "zh-my": [
+          1,
+          4
+        ],
+        "my-zh": [
+          0,
+          6
+        ]
+      },
+      "reclaim": {
+        "status": "COMPLETE",
+        "job": "job_01M95Z0PE600P77EHKJPN09GYX",
+        "result_sha256": "d77d0083b8a72b9c139da7a3443344d148218a69116b5559806a1bd3f5934d5e",
+        "files": 9,
+        "allocated_bytes": 254002360320,
+        "available_bytes": 286683930624
+      },
+      "terminal_receipt": "1a61b95a30f2b04fc7e7d3aa38fd72d74b8ce646"
+    },
+    "I65": {
+      "status": "COMPLETE_SCOPED_MATCHED_UPDATE_GEOMETRY_DIRECTION_ASYMMETRY",
+      "code_commit": "13d9863122c0188d71576400f88885ade4556fa3",
+      "tests_commit": "11e8b998a4655c036f51a366443da9be80e3ba6c",
+      "tests_pass": 3,
+      "actual_job": "job_01M960FK2M000J66FHRS37H9XZ",
+      "result_sha256": "4a7ce17e9928acd9d756ff8730b50aba9ea396818201b3cb31f55e5b5b215eed",
+      "modules": 336,
+      "rows": 72,
+      "cosine": 0.8628076307800562,
+      "norm_ratio": 0.993514550707388,
+      "relative_difference": 0.5221563857548771,
+      "layer_band_cosine": [
+        0.7778009276315214,
+        0.8804791593634892,
+        0.9229918195572202
+      ],
+      "same_outputs": {
+        "zh-my": [
+          6,
+          20
+        ],
+        "my-zh": [
+          17,
+          20
+        ]
+      },
+      "receipt": "1a61b95a30f2b04fc7e7d3aa38fd72d74b8ce646",
+      "next_action": "Reuse existing I55–I59 actual expert/trajectory evidence and I65 direction asymmetry to identify distinct practical capacity or supervision intervention with prospective benefit. No blind sweep, unchanged CE scale-up, native200 or promotion. K64 first; preserve Fusion/Primary-Fusion; I07 blocked/K48 paused."
     }
   }
 }
