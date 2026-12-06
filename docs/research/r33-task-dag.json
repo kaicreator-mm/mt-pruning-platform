@@ -53,7 +53,7 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [],
-    "no_claim": "L01 scoped partial GPU numerical repair passed; no quality/efficiency or universal backend claim. L02 actual controller running, no terminal. Fusion incumbent; H01 blocked/H02 deferred."
+    "no_claim": "L02 actual 48 requests and corrected full corpus metrics, partial recovery vs k4 but both directions below k8 and source fact protection fail; L01 numerical pass remains. No new quality model."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -347,7 +347,7 @@
       "accept": "L01数值通过；固定循环收益、保留、实际PP/TG/显存和专家调用；不声称top4×2等价top8",
       "stop": "无质量/成本收益停止，不自动扩展动态循环",
       "condition": "L01正向通过",
-      "state": "ACTIVE_ACTUAL_FIXED_THREE_ARM_EVAL"
+      "state": "COMPLETE_SCOPED_ACTUAL_PARTIAL_RECOVERY_QUALITY_NEGATIVE"
     },
     {
       "id": "L03",
@@ -1013,7 +1013,7 @@
       "L02": {
         "code_commit": "2f9342c8eb8a37f1b4dec6f60bb63c01fb2c7522",
         "actual_job": "job_01M96ED7B900XQW5YA2MJFQKW2",
-        "status": "RUNNING_NO_TERMINAL",
+        "status": "COMPLETE_ACTUAL_NEGATIVE_CORRECTED_METRICS",
         "panel_sources": 16,
         "planned_requests": 48,
         "arms": [
@@ -1024,6 +1024,65 @@
         "scope": "global active cap4; one extra L18 FFN pass only, not all-layer loop; same K64 physical model"
       },
       "next": "Read existing L02 controller; verify dispatch and paired raw output terminal, source semantics and actual costs. No duplicate run, L03/L04 deferred, no H01 without quality."
+    },
+    "wave11": {
+      "status": "L02_COMPLETE_SCOPED_ACTUAL_NEGATIVE",
+      "receipt": "d19451b1000ae409a2d1a961c00868f754c64b80",
+      "job": "job_01M96ED7B900XQW5YA2MJFQKW2",
+      "readback_job": "job_01M96F6ACE00HP6RND8Q4SQ6T0",
+      "raw_result_sha256": "b15299f0e514f7a9050026bc6e5d6f0caf31a6cdf9e969700b0276c341fcfbbd",
+      "metric_correction_job": "job_01M96F7R2Y008YZT686Y6XBYA7",
+      "metric_correction_sha256": "9dcaf2d08c365ede3e065fa780e491303a7fcd0e77101bd1592d5839f589ad2c",
+      "metric_bug": "legacy corpus reference streams misoriented; first row only, invalid, preserved",
+      "requests": 48,
+      "raw_verified": 57,
+      "eos": 48,
+      "L18_slots": [
+        256,
+        128,
+        256
+      ],
+      "chrf": {
+        "zh_my": [
+          48.43033563370202,
+          40.6193893015149,
+          41.60648829009496
+        ],
+        "my_zh": [
+          27.82974049786411,
+          25.071641408520044,
+          26.563781548490205
+        ]
+      },
+      "decode_tok_s": {
+        "zh_my": [
+          13.773760806118114,
+          15.93770568800484,
+          15.778392621104254
+        ],
+        "my_zh": [
+          13.661648378303529,
+          15.86465962138098,
+          15.723039409517511
+        ]
+      },
+      "wall_seconds": [
+        164.45400710697868,
+        146.1135536969814,
+        154.21762032900006
+      ],
+      "sampled_peak_mib": [
+        5873,
+        5871,
+        5965
+      ],
+      "semantic_blockers": [
+        "000139 yuan->dollar",
+        "000463 order->large object",
+        "001629 auditor->finance department in loop"
+      ],
+      "admitted": false,
+      "next": "D02 only targeted new expert parameter repair hypothesis distinct from I16 affine weighting, using existing source-separated actual traces; no GPU until specific held evidence. N03/N04 held; H01 blocked H02/L03/L04 deferred."
     }
   }
 }
