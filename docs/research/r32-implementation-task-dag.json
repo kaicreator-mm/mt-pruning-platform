@@ -687,6 +687,22 @@
       "deliverable": "8 exact source-bound states, two targets/six controls, four arms and32 actual forwards/64 verified raw files, state/writeback and actual margin gates",
       "accept": "Exact I39/I40 source/model/matrix pins; hidden/output mismatch<=.02, target mismatch<=.05, patch norm<=2; historical KL<=.0001, observer<=.01 and margin abs<=.25, each target gain>=.05, six controls preserve argmax/drop<=.25. Not semantic promotion.",
       "stop": "Both arms below frozen gates and no argmax change, no fitting this local correction or repeat expert/coefficient sweeps. Preserve Fusion, no K48. Next distinct evidence must address semantic span/source propagation, not just first branch token."
+    },
+    {
+      "id": "I43",
+      "priority": "P0",
+      "state": "ACTUAL_CROSSED_SEMANTIC_PATH_CAPTURE_RUNNING",
+      "depends_on": [
+        "I42",
+        "I38",
+        "I24"
+      ],
+      "condition": "I42 first-branch token oracle negative, I38 actual source-form effects; compare identical local fact target paths under two source forms instead of unrelated earliest token divergence",
+      "resource": "CPU_PREPARE_SHARED_GPU_FORCED_PATH_CAPTURE",
+      "title": "源文表达与完整局部事实语义路径的交叉条件偏好分析",
+      "deliverable": "Four source-grounded cases, exact target prefix and two fixed paths crossed with two source forms and two models; 32 actual capture files, first/tail/EOS/sequence/mean log probability and source-interaction contrast",
+      "accept": "Exact I38 raw token and EOS lineage, valid Unicode common prefix before local edit, identical targets across source variants, exact paired causal-prefix logits within each model and source; local fact labels not full sentence gold, report conditional scores separately from free generation",
+      "stop": "No new training, mutation, promotion, or repeat wording sweep. If no informative source-conditioned effects stop; otherwise trace relevant source/context propagation only after actual evidence. Preserve Fusion, no K48."
     }
   ],
   "latest_wave": {
@@ -3113,6 +3129,37 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Close selected L30 one-position oracle mechanism. Do not fit or sweep tested local correction. Next distinct mechanism: source-grounded semantic span decision and earliest source/context propagation, reuse existing evidence; first token proxy not semantic boundary. Preserve Fusion, I07 blocked/K48 paused."
+    },
+    "I43": {
+      "status": "ACTUAL_CROSSED_SEMANTIC_PATH_CAPTURE_RUNNING",
+      "code_commit": "1f6da50553a09effe9b47a285fc785595b5a025b",
+      "code_sha256": "e0464e1e5381711dd4bd30214b473be20e98c1045fa8a2bd3e91c8343cf607b8",
+      "controller_commit": "2206110f3f71f109a80bbb4ddc8eb97c823f2903",
+      "controller_sha256": "3d0e933aca6b38650ccbfc0a29be6b2d7df2f4b7e94f1787a0593355e0d657a3",
+      "execution_job": "job_01M94ZTWEV000RX88ZRMRTX1G9",
+      "prepare_exit": 0,
+      "source_result_sha256": "2b5dd75d521a57cba45937a0dca63d9b812881eba619a78ff328ef413a12a553",
+      "plan_sha256": "e944310526a7f902beb27520d622e4ff3ec28f7dece337f6b2fbadc834898142",
+      "inputs_sha256": "ece435225362af9b8c7e98c24789a5ef6625e8093787a11ffc0a472a001ec1de",
+      "verified_source_raw_files": 39,
+      "source_cases": 4,
+      "target_prefix_lengths": [
+        104,
+        240,
+        101,
+        39
+      ],
+      "expected_paths_per_model": 16,
+      "expected_capture_files": 32,
+      "readback_job": "job_01M94ZVPWA00VKTXHC242S6J85",
+      "resource_observed_gpu_mib": 9179,
+      "resource_observed_gpu_util_pct": 64,
+      "resource_observed_free_bytes": 101055389696,
+      "resource_observation_utc": "2026-12-06T06:15:06Z",
+      "progress_receipt": "d7319f4b0e512662c6cea8d9da1a22aad055601b",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual terminal, verify 32 raw captures and common prefix logits, compare fixed correct/contrast path source-interaction and separate first/tail/EOS/mean. No semantic recovery claim or training from conditional scores alone."
     }
   }
 }
