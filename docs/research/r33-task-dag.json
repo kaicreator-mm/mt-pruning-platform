@@ -53,9 +53,9 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "E02"
+      "D03"
     ],
-    "no_claim": "E02 coverage, native diagnostic and provisional supplement actual; target/fact review pending transport recovery, no new training or promotion."
+    "no_claim": "E02 scoped data admission actual. D03 GPU anchor forward running, no optimizer terminal, export or model quality claim."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -177,7 +177,7 @@
       "accept": "证据支持具体组件和机制；方向独立、保护能力；不据前15层相关性直接定因",
       "stop": "无具体机制不启动泛CE或相同训练配置",
       "condition": "",
-      "state": "COMPLETE_SCOPED_HYPOTHESIS_NO_TRAIN_ADMISSION"
+      "state": "COMPLETE_SCOPED_D03_FACT_OBJECTIVE_SELECTED_D02_HOLD"
     },
     {
       "id": "D02",
@@ -220,7 +220,7 @@
       "accept": "相对E01可解释的覆盖增量，目标语义核定与训练预算匹配，保留反例",
       "stop": "不扩大低频case或无依据扩充数量",
       "condition": "E01证明存在具体覆盖缺口",
-      "state": "ACTIVE_ACTUAL_COVERAGE_AND_BASELINE_COMPLETE_TARGET_FACT_REVIEW_PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL_TARGET_AND_TOKEN_ADMISSION"
     },
     {
       "id": "D03",
@@ -235,7 +235,7 @@
       "accept": "同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑",
       "stop": "质量或保护失败则关闭该配置；不自动扩大数据或步数",
       "condition": "选定新假设，所需数据已实际准入；若依赖E02必须先完成E02",
-      "state": "HOLD_DISTINCT_TRAINING_ADMISSION"
+      "state": "RUNNING_MATCHED_FACT_POSITION_AND_CE_OPTIMIZER"
     },
     {
       "id": "N01",
@@ -741,7 +741,7 @@
           "sources": 32,
           "requests": 68,
           "actual_gpu_seconds": 100,
-          "fact_review": "PENDING_OUTPUT_READBACK_SSH_BANNER_TIMEOUT",
+          "fact_review": "COMPLETE_SCOPED_BUILDER",
           "failed_readback_jobs": [
             "job_01M969AA6000X5EV2SY2DZJSFQ",
             "job_01M969B3TZ002CR81B8P4N52R7"
@@ -756,10 +756,80 @@
           "groups": 24,
           "source_overlap": 0,
           "max_trigram_jaccard": 0.23178807947019867,
-          "admitted": false
+          "admitted": false,
+          "admitted_scope": "20 tokenized scoped;10 selected,4 held"
         }
       },
       "next": "Read stored actual paired outputs, source-target fact review and exact-token admission, matched protection and distinct downstream hypothesis for D03. No duplicate inference, no blind training."
+    },
+    "wave06": {
+      "status": "ACTUAL_E02_COMPLETE_D03_GPU_RUNNING",
+      "receipt": "31d9b276601baaeb3a77b7a8ec1df4fce2f56170",
+      "E02": {
+        "readback_job": "job_01M96A671K00197NYSQAPPTT88",
+        "fact_review_commit": "24cd91fee1fa4453dcffc9c3690fe116c7317b3d",
+        "fusion": {
+          "P": [
+            3,
+            7
+          ],
+          "F": [
+            11,
+            6
+          ],
+          "H": [
+            2,
+            3
+          ]
+        },
+        "primary": {
+          "P": [
+            8,
+            10
+          ],
+          "F": [
+            4,
+            3
+          ],
+          "H": [
+            4,
+            3
+          ]
+        },
+        "supplement_review_commit": "a31b85ad6d0ad7bb5e114bd29442ad673a035581",
+        "supplement_tokenization_sha256": "206c6cf8156404c1d647f1cd15701e8b564ea2de1faf1062ccc2b20c59fdca58",
+        "supplement_scoped": 20,
+        "supplement_held": 4,
+        "selected_supplement": 10,
+        "prepare_job": "job_01M96AQ9CP00KVNA310P7GJ12A",
+        "prepare_tests": 2,
+        "plan_sha256": "9a4f28ae04b32674e2a163af0ff04ac1858794e09128da7022ae92138b88da1e",
+        "rows": 26,
+        "fit": 20,
+        "replay": 6,
+        "response_tokens": 2216,
+        "fact_positions": 352,
+        "max_sequence": 458
+      },
+      "D03": {
+        "job": "job_01M96ATH3100HPP13DG1CCY9D2",
+        "status": "ACTUAL_GPU_LEASE_AND_ANCHOR_FORWARD_RUNNING",
+        "readback_job": "job_01M96AXXKQ003BTW88JT82QREJ",
+        "arms": [
+          "ce",
+          "fact"
+        ],
+        "steps_per_arm": 7,
+        "model": "Fusion",
+        "objective": "matched full CE vs fact span CE + nonspan coarse KL; identical correct native replay",
+        "tests": 2,
+        "export": {
+          "status": "PREPARED_NOT_EXECUTED",
+          "commit": "ad3cdba2f9320f9fdd6e484ede36aba6ace1e538",
+          "tests": 2
+        }
+      },
+      "next": "Read actual D03 two-arm terminal. Gated exact physical export and actual fixed40/dev32 paired translation and retention; no duplicate training or native200 before quality. H01 blocked H02 deferred."
     }
   }
 }
