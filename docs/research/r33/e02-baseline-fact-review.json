@@ -1,0 +1,445 @@
+{
+  "status": "BUILDER_SCOPED_E02_ACTUAL_FACT_AND_TARGET_SELECTION",
+  "paired_sha256": "4ca685712a3154802f06531554276cdf64d59f9de13078380f74bf8ad2bb6f15",
+  "readback_job": "job_01M96A671K00197NYSQAPPTT88",
+  "tally": {
+    "zh-my": {
+      "fusion": {
+        "P": 3,
+        "F": 11,
+        "H": 2
+      },
+      "primary": {
+        "P": 8,
+        "F": 4,
+        "H": 4
+      },
+      "fit": 5,
+      "replay": 3
+    },
+    "my-zh": {
+      "fusion": {
+        "P": 7,
+        "F": 6,
+        "H": 3
+      },
+      "primary": {
+        "P": 10,
+        "F": 3,
+        "H": 3
+      },
+      "fit": 5,
+      "replay": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-000323",
+      "direction": "zh-my",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "香菜、两天、黄叶、湿厨房纸；两者均错食材和纸；PF恢复两天",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001235",
+      "direction": "zh-my",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "一年、最近两次考核均良好以上；Fusion遗漏两次",
+      "role": "fit",
+      "spans": [
+        "နောက်ဆုံးနှစ်ကြိမ်"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001624",
+      "direction": "zh-my",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "周日傍晚拥堵、周日15点前离开；Fusion变周一并缺具体时间",
+      "role": "fit",
+      "spans": [
+        "တနင်္ဂနွေနေ့",
+        "၃ နာရီမတိုင်ခင်"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000008",
+      "direction": "zh-my",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "8%与插座；Fusion7%，PF8%但仍为充电器而非插座",
+      "role": "fit",
+      "spans": [
+        "8%",
+        "ပလပ်ပေါက်"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001644",
+      "direction": "zh-my",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "H",
+      "fact": "海外账期订单及出口信用保险；Fusion订单错，PF信用保险表述不确定",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000035",
+      "direction": "zh-my",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "H",
+      "fact": "增值税专用发票、付款前、税号；Fusion VAT缺失，PF专用票表述不确定",
+      "role": "fit",
+      "spans": [
+        "တန်ဖိုးမြှင့်အခွန် အထူးပြေစာ"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001640",
+      "direction": "zh-my",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "附件与正文不一致，以双方最新签署书面函为准；Fusion附件表述损坏",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000251",
+      "direction": "zh-my",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "空调遥控器、询问放置地点",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001425",
+      "direction": "zh-my",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "H",
+      "primary_fusion": "H",
+      "fact": "无需换新锁保持，但锁芯及润滑剂术语不确定",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001219",
+      "direction": "zh-my",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "排气扇、配电箱照明总闸；两者术语损坏，参考也有表述疑虑",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001022",
+      "direction": "zh-my",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "柜门铰链下垂、十字螺丝刀、调节螺丝；术语损坏",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001752",
+      "direction": "zh-my",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "退潮、贝壳、浮木；Fusion浮木缺木",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001665",
+      "direction": "zh-my",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "按输入长度分桶、动态拼批、显存利用率；Fusion显存变存储数据",
+      "role": "fit",
+      "spans": [
+        "ဂရပ်ဖစ်မှတ်ဉာဏ်"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001866",
+      "direction": "zh-my",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "不是抄答案，而记录思维偏差步骤",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000754",
+      "direction": "zh-my",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "H",
+      "primary_fusion": "H",
+      "fact": "2号冷库停机保养保留，下午/傍晚表述不确定",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001853",
+      "direction": "zh-my",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "晨光穿云、远方雪峰淡金色",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000553",
+      "direction": "my-zh",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "人民币1850元；Fusion16500，PF1750",
+      "role": "fit",
+      "spans": [
+        "1,850"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001836",
+      "direction": "my-zh",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "H",
+      "primary_fusion": "H",
+      "fact": "明天下午2点上门查洗衣机漏水；中午两点表述不自然，核心数值保留",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001690",
+      "direction": "my-zh",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "供货合同SP-2026-642，1月1日生效；Fusion进口合同",
+      "role": "fit",
+      "spans": [
+        "供货合同"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000961",
+      "direction": "my-zh",
+      "category": "numeric",
+      "source_sha256": null,
+      "fusion": "H",
+      "primary_fusion": "H",
+      "fact": "德穆/塔穆地名译名不核定，14→22小时、暴雨塌方保留",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001165",
+      "direction": "my-zh",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "离线备份与主网隔离，三个月一次恢复测试；Fusion每月",
+      "role": "fit",
+      "spans": [
+        "每季度"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000858",
+      "direction": "my-zh",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "空调太冷，请调高",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001041",
+      "direction": "my-zh",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "关闭所有电灯和空调；电灯错为电源",
+      "role": "fit",
+      "spans": [
+        "电灯"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001832",
+      "direction": "my-zh",
+      "category": "term",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "购买凭证遗失无法保修",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001632",
+      "direction": "my-zh",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "有缺陷产品隔离在受限区域",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001726",
+      "direction": "my-zh",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "边贸许可证明天中午前提交",
+      "role": "replay",
+      "spans": [],
+      "target_note": "actual Fusion output preserves named facts; use exact baseline output for preservation"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000980",
+      "direction": "my-zh",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "P",
+      "fact": "伊洛瓦底江、花生与绿豆；Fusion河名和绿豆错误",
+      "role": "fit",
+      "spans": [
+        "伊洛瓦底江",
+        "绿豆"
+      ],
+      "target_note": "selected reference explicitly preserves listed correction span; scoped builder fact review"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000053",
+      "direction": "my-zh",
+      "category": "relation",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "太阳能照明后夜间更安全",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000634",
+      "direction": "my-zh",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "电脑库存与实际库存相差约12",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000275",
+      "direction": "my-zh",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "F",
+      "primary_fusion": "F",
+      "fact": "节日、免费热粉丝汤；两者食物严重错误；参考节日译名待核",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001976",
+      "direction": "my-zh",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "P",
+      "primary_fusion": "P",
+      "fact": "落叶厨余肥料、减垃圾、补养分、降化肥依赖",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001461",
+      "direction": "my-zh",
+      "category": "ordinary",
+      "source_sha256": null,
+      "fusion": "H",
+      "primary_fusion": "H",
+      "fact": "带轻伤打至最后一分；人名音译不确定",
+      "role": "hold",
+      "spans": [],
+      "target_note": "not selected; no target admission"
+    }
+  ],
+  "limits": "Named fact review, not exhaustive semantic gold; F definite material error, H uncertainty, P named fact preserved. Selected existing references have scoped correction-span support; replay exact actual Fusion outputs. All TRAIN only; no independent product quality claim."
+}
