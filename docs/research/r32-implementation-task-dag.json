@@ -585,7 +585,7 @@
     {
       "id": "I36",
       "priority": "P0",
-      "state": "ACTUAL_BASELINE_AND_MATCHED_TRAINING_RUNNING_PENDING_TERMINAL",
+      "state": "ACTUAL_MATCHED_TRAINING_TERMINAL_EXPORT_AND_SCOPED_EVAL_RUNNING",
       "depends_on": [
         "I35"
       ],
@@ -2609,7 +2609,7 @@
       "next_action": "Implement matched CE/source-conditioned role recovery plus bilateral independent replay and retained controls; no exposed targets, no repeated first-divergent weighting."
     },
     "I36": {
-      "status": "ACTUAL_BASELINE_AND_MATCHED_TRAINING_RUNNING_PENDING_TERMINAL",
+      "status": "ACTUAL_MATCHED_TRAINING_TERMINAL_EXPORT_AND_SCOPED_EVAL_RUNNING",
       "prepare_commit": "20f1845dcc1834bc90b85e2263e97f9693e07782",
       "prepare_job": "job_01M94DB7E800GRYJD1QBHEJJ3E",
       "input_sha256": "1f5103269f00306a08986612c5b6b6ac61222d2234566d12105809bbe30e6864",
@@ -2629,19 +2629,19 @@
       "initial_failed_job": "job_01M94DKDSR00WC8KWWHBRMCNFX",
       "training_job": "job_01M94DMSJ1007G4ZWRT9ATN47P",
       "planned_steps_per_arm": 9,
-      "optimizer_terminal_verified": false,
+      "optimizer_terminal_verified": true,
       "export_commit": "1ad4f078275d919c0f0289428b2fe74b4bb643df",
       "eval_controller_commit": "7aefcb56e2478b0317f16934c2469f016e50d291",
       "progress_receipt": "e050c7d79b6fe770f26a9a316f9cf3603cf211bc",
       "promoted": false,
-      "next_action": "Collect actual contrast terminal, then both byte-preserving exports and scoped inference. Broad evaluator/controller deployed/tested; reuse exact historical baselines, dispatch only scope-admitted arms. No new baseline generation or duplicate training.",
+      "next_action": "Both optimizer terminals verified; CE export rc0 and receipt checked; contrast CPU export and subsequent prospective/historical actual GPU inference + paired evidence running in job_01M94F1576000BG7RNY16Z087A. Read terminal, do not redispatch, source review and conditional broad eval.",
       "ce_bridge_gate_pass": true,
       "ce_bridge_nonpositive_failure_bases": 2,
       "ce_steps_observed": 9,
       "ce_peak_reserved_mib_observed": 13704,
-      "resource_observed_gpu_mib": 13797,
-      "resource_observed_free_bytes": 126994378752,
-      "resource_observation_utc": "2026-12-06T01:12:47Z",
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 114862571520,
+      "resource_observation_utc": "2026-12-06T01:22:47Z",
       "ce_terminal_verified": true,
       "ce_result_sha256": "d53a124d7f59b6d74538068f7433810ade61d6b56aed633428220e2851ab832c",
       "ce_checkpoint_sha256": "c2a57bf2871d7870326bd20dcf3fd95f7cb7f88ecc561fd1d53d2cb997574480",
@@ -2656,9 +2656,9 @@
       "deployment_job": "job_01M94E6MZY001SM1W850M83FAG",
       "ce_readback_job": "job_01M94E73D7009V9MAH10WKMD5Q",
       "bridge_readback_job": "job_01M94E7ZPB00VECHAVC50GCZ1X",
-      "progress_receipt_latest": "4d8d38c2514a250bc35ae104ff2ac256143b1863",
-      "contrast_steps_observed": 5,
-      "contrast_peak_reserved_mib_observed": 13406,
+      "progress_receipt_latest": "b55d0cb4e201ab2fe1eb6b60e92a164311067c2a",
+      "contrast_steps_observed": 9,
+      "contrast_peak_reserved_mib_observed": 13704,
       "contrast_live_readback_job": "job_01M94EHZXB00APWSW0HRF215QB",
       "broad_eval_commit": "3c7858a18da40268288a928f3dc2802757583f59",
       "broad_controller_commit": "e0c8d85936b386dd71b6d1699b81e4c08f3f16bd",
@@ -2668,7 +2668,18 @@
       "broad_baseline_readback_job": "job_01M94EHKD400P1KZAE533DR3F3",
       "broad_baseline_verified_raw_files": 660,
       "scoped_baseline_readback_job": "job_01M94EJV0100N8X5DHT8ESZ2WM",
-      "scoped_baseline_verified_raw_files": 200
+      "scoped_baseline_verified_raw_files": 200,
+      "contrast_terminal_verified": true,
+      "contrast_result_sha256": "91f8426bb0a732601fd7acf154b37acfeafa456ac3577b355d41aa18e81815d9",
+      "contrast_checkpoint_sha256": "183758451b4c2999980fe4b1cedd11d28e95bce18f3b7193c7454fcbd79df0c8",
+      "contrast_changed_adapter_tensors": 672,
+      "matched_initial_target_hashes_verified": true,
+      "training_step_readback_job": "job_01M94F1G4F00KZ3SDXTY3QQMKS",
+      "export_eval_job": "job_01M94F1576000BG7RNY16Z087A",
+      "ce_export_terminal_verified": true,
+      "ce_export_result_sha256": "c9d1fd882f85630db46191ca5699493ef3988702e0cdf030f4407b1ced39bb46",
+      "ce_export_model_sha256": "983a4756fb1efe89aa116e546fa3a74be58816cce393fc6bb29d4e72cebbc3ab",
+      "ce_export_readback_job": "job_01M94F4CYZ000TQ9JEG43G2JQ4"
     }
   }
 }
