@@ -645,7 +645,7 @@
     {
       "id": "I40",
       "priority": "P0",
-      "state": "ACTUAL_SAME_STATE_EXPERT_COMPONENT_CPU_RUNNING",
+      "state": "COMPLETE_SCOPED_COMPONENT_RECONSTRUCTION_POSITIVE_LOCAL_ONLY",
       "depends_on": [
         "I39",
         "I15"
@@ -656,6 +656,21 @@
       "deliverable": "Eight real states at four fixed layers3/15/30/33, 32 reconstructed local output comparisons, four discrepancy components, individual deleted expert weighted vectors and local oracle remaining discrepancy",
       "accept": "Exact model/mask/capture hashes, observer and natural token witness, original expert IDs; teacher router match and teacher/student reconstruction error <=.15; decomposition identity; all eight states including controls at each layer. Local oracle not causal semantics.",
       "stop": "No inference intervention, mask or weight change from local oracle alone. Only consider bounded causal test if actual verified evidence supports specific nonredundant contribution. No K48 or promotion."
+    },
+    {
+      "id": "I41",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE_NO_PROMOTION",
+      "depends_on": [
+        "I40",
+        "I12"
+      ],
+      "condition": "I40 exact local reconstruction, L30 E5 large additive local discrepancy reduction in 000128 context; bounded causal probe distinct from prior L43 case",
+      "resource": "CPU_COMPILE_PREPARE_SHARED_GPU_FIXED_POSITION",
+      "title": "L30 原始专家5同预算权重单位置运行时替换验证",
+      "deliverable": "Actual C++ runtime intervention, one target and seven controls,24 forwards/48 raw files, verified sidecar/slot/observer/argmax, frozen margin gate",
+      "accept": "Exact natural off historical KL<=.0001, observer KL<=.01 and margin abs<=.25, exact weakest slot and weight, target margin delta>=.05, seven controls drop<=.25 and argmax preserved; no semantic claim on local margin.",
+      "stop": "Below frozen target gate and unchanged argmax: no repeat, coefficient sweep or model mutation; no free generation or promotion, preserve Fusion, no K48."
     }
   ],
   "latest_wave": {
@@ -2940,7 +2955,7 @@
       "terminal_receipt": "edd9553a136d3d3c1b5fefdc519d19f2d76bca7a"
     },
     "I40": {
-      "status": "ACTUAL_SAME_STATE_EXPERT_COMPONENT_CPU_RUNNING",
+      "status": "COMPLETE_SCOPED_COMPONENT_RECONSTRUCTION_POSITIVE_LOCAL_ONLY",
       "code_commit": "f5fc72886c38fc21205cece69244951ed470c2a2",
       "code_sha256": "3c738cac67a4653d0360249af723ce6d17f52e9761d1e8288270139e5efc9a11",
       "execution_job": "job_01M94Y84BD00JX1W6T015Y6RSR",
@@ -2961,7 +2976,73 @@
       "progress_receipt": "edd9553a136d3d3c1b5fefdc519d19f2d76bca7a",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual CPU terminal, verify reconstruction and component/expert contributions across controls; no causal claim or redundant GPU capture."
+      "next_action": "I41 actual single-position L30 E5 fixed-weight runtime probe, not additive oracle or semantic promotion.",
+      "execution_exit": 0,
+      "actual_layer_states": 32,
+      "verified_raw_files": 32,
+      "weight_hashes": 686,
+      "teacher_route_bridge_pass": 32,
+      "reconstruction_gate": true,
+      "max_teacher_relative_reconstruction": 0.01858777602641837,
+      "max_student_relative_reconstruction": 0.019150668828589068,
+      "terminal_readback_job": "job_01M94YGAJR00QCZSBTJKX8SKSH",
+      "result_sha256": "ccc41919644649081b73187fe49ebae1d0b50033ab9761ddb423ff62a44f3a9a",
+      "near_zero_ratio_excluded": "L33/000128/context total error8.739848975958247e-8",
+      "candidate_local_oracle": {
+        "layer": 30,
+        "original_expert": 5,
+        "source": "000128/context",
+        "remaining_ratio": 0.42083030590693254
+      },
+      "terminal_receipt": "def05161c827044066ac2bb276aaae6c19297643"
+    },
+    "I41": {
+      "status": "COMPLETE_SCOPED_RUNTIME_EFFECT_BELOW_GATE_NO_PROMOTION",
+      "cpp_commit": "06dd0cb8327d1c30dfa6b0aace7732957b2203be",
+      "python_commit": "c2b146b3809f98ba00d5f2b16120d845c5662e30",
+      "controller_commit": "03520c6d04d98999a69b867d2015c2afcce2e51e",
+      "binary_sha256": "cd7cdb74c2eb072bc629eb4006443fce492d706d7d2eaf27615d044eabee8603",
+      "execution_job": "job_01M94YQQ2C004YT4M52S86Q739",
+      "compile_exit": 0,
+      "prepare_exit": 0,
+      "execution_exit": 0,
+      "analysis_exit": 0,
+      "plan_sha256": "47b52e22360a3c40529f8ce39303f473aecd9dee769319dd4607498de815ca28",
+      "sidecar_sha256": "0fdff0363f17a7996253497cdc1790968d09c72137ff8879822ac18e639fcbb3",
+      "inputs_sha256": "c4077c030181247d7192b700af559004749cd212a19ae3843c32dca103cac208",
+      "actual_forwards": 24,
+      "verified_raw_files": 48,
+      "readback_job": "job_01M94YVG6R00AQPXHKSHAGCJW9",
+      "result_sha256": "8cd3e2dddcdf9eb54db65d8fb34030ed056a48b2a4b65569c9a9bba72f45006b",
+      "candidate": "L30:original5",
+      "target": "000128/context",
+      "witness_gate": true,
+      "slot_gate": 8,
+      "max_historical_kl": 0,
+      "max_observer_kl": 0.0014969232468877401,
+      "target_margin_before": -3.1656703949,
+      "target_margin_after": -3.11728668213,
+      "target_delta": 0.048383712769999754,
+      "target_gate": 0.05,
+      "control_deltas": [
+        0.11191177368,
+        0.01518440246,
+        0.00232505799,
+        -0.038379669189,
+        -0.11268043518,
+        0.07166862488,
+        -0.12574958801
+      ],
+      "control_pass": 7,
+      "local_margin_gate": false,
+      "argmax_changes": 0,
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 101264232448,
+      "resource_observation_utc": "2026-12-06T05:57:08Z",
+      "terminal_receipt": "def05161c827044066ac2bb276aaae6c19297643",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Close this slot-policy probe; no posthoc threshold lowering or repeated single expert sweep. Consider only distinct jointly lost/redistributed functional approximation with actual natural decision evidence; no causal semantic claim, I07 blocked/K48 paused."
     }
   }
 }
