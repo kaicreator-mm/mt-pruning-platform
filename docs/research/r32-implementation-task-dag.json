@@ -2634,7 +2634,14 @@
       "eval_controller_commit": "7aefcb56e2478b0317f16934c2469f016e50d291",
       "progress_receipt": "e050c7d79b6fe770f26a9a316f9cf3603cf211bc",
       "promoted": false,
-      "next_action": "Check actual bridge and optimizer terminal receipts; if both pass execute prepared CPU exports and held/retention evaluations, then conditionally native/dev. No duplicate dispatch."
+      "next_action": "CE actual bridge PASS and two optimizer steps observed; collect both terminal receipts before export, no duplicate dispatch. Staged held/retention validation, then conditional native/dev.",
+      "ce_bridge_gate_pass": true,
+      "ce_bridge_nonpositive_failure_bases": 2,
+      "ce_steps_observed": 2,
+      "ce_peak_reserved_mib_observed": 12942,
+      "resource_observed_gpu_mib": 13333,
+      "resource_observed_free_bytes": 128844361728,
+      "resource_observation_utc": "2026-12-06T01:00:36Z"
     }
   }
 }
