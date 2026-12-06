@@ -51,7 +51,7 @@ def prepare():
   else:
    if expected is not None:assert ids+[120025]==expected
    ix,ranges=span_indices(target,offsets,spans);assert len(ix)<len(ids)
-  assert not set(ids)&set(tok.all_special_ids) and all(0<=k<120832 for k in p+ids) and 0<len(p)<len(p)+len(ids)+1<=384
+  assert not set(ids)&set(tok.all_special_ids) and all(0<=k<120832 for k in p+ids) and 0<len(p)<len(p)+len(ids)+1<=512
   return dict(id=id,direction=d,article=group,source=source,target=target,source_sha256=base.textsha(source),target_sha256=base.textsha(target),role=role,origin=origin,input_ids=p+ids+[120025],response_start=len(p),fact_positions=ix,spans=ranges)
  for v in verdict['rows']:
   if v['role']=='hold':continue
@@ -68,7 +68,7 @@ def prepare():
   if v['verdict']!='P_SCOPED_FACT':hold.append(x['id']);continue
   target=v['target_override'] or x['target'];p=prompt(x['direction'],x['source'])
   # All twenty scoped targets tokenized, only fixed ten selected enter this pilot.
-  enc=tok(target,add_special_tokens=False)['input_ids'];assert canonical(tok.decode(enc,skip_special_tokens=False,clean_up_tokenization_spaces=False))==canonical(target) and not set(enc)&set(tok.all_special_ids) and len(p)+len(enc)+1<=384
+  enc=tok(target,add_special_tokens=False)['input_ids'];assert canonical(tok.decode(enc,skip_special_tokens=False,clean_up_tokenization_spaces=False))==canonical(target) and not set(enc)&set(tok.all_special_ids) and len(p)+len(enc)+1<=512
   admitted.append(dict(id=x['id'],direction=x['direction'],category=x['category'],source_sha256=base.textsha(x['source']),target_sha256=base.textsha(target),target_tokens=len(enc)+1,selected=v['selected'],target_override=v['target_override']))
   if v['selected']:rows.append(row(x['id'],x['direction'],x['article'],x['source'],target,p,'fit',v['spans'],'new_scoped_supplement'))
  assert len(admitted)==20 and len(hold)==4
@@ -95,7 +95,7 @@ def prepare():
   schedule.append(dict(step=i+1,ids=[x['id'] for x in batch],weights=[1/len(batch)]*len(batch)))
  assert all(not v for v in buckets.values()) and len({i for s in schedule for i in s['ids']})==26
  T.mkdir(mode=0o700)
- result=dict(status='ADMITTED_SCOPED_D03_FACT_POSITION_MATCHED_PILOT',anchor_sha256=ANCHOR,mask_sha256=MASK,paired_sha256=PAIR,verdict_sha256=base.sha(O/'baseline-fact-review.json'),supplement_review_sha256=base.sha(O/'supplement-review.json'),supplement_check_sha256=base.sha(O/'supplement-check.json'),rows=rows,schedule=schedule,steps=7,seed=127,lr=5e-5,arms=['ce','fact'],objective={'ce_fit':'full response CE','fact_fit':'0.5 full CE + 0.5 named-fact span CE + 0.25 anchor coarsened KL at non-fact positions','both_replay':'0.25 CE on actual correct native tokens + anchor coarsened KL','anchor':'same frozen Fusion initial model, top32+remainder mass, teacher-forced same prefix, no K128 logits or claimed exact full-vocab KL'},scope='Scoped builder fact-reviewed existing TRAIN and assistant-authored supplement, not gold. 20 fit + 6 actual correct replay. One pass, matched seed/schedule/optimizer/representation. No held or dev labels. New objective distinct from I36 crossed-source loss and I59/I64 full CE; local learning not promotion.')
+ result=dict(status='ADMITTED_SCOPED_D03_FACT_POSITION_MATCHED_PILOT',anchor_sha256=ANCHOR,mask_sha256=MASK,paired_sha256=PAIR,verdict_sha256=base.sha(O/'baseline-fact-review.json'),supplement_review_sha256=base.sha(O/'supplement-review.json'),supplement_check_sha256=base.sha(O/'supplement-check.json'),rows=rows,schedule=schedule,steps=7,seed=127,lr=5e-5,arms=['ce','fact'],objective={'ce_fit':'full response CE','fact_fit':'0.5 full CE + 0.5 named-fact span CE + 0.25 anchor coarsened KL at non-fact positions','both_replay':'0.25 CE on actual correct native tokens + anchor coarsened KL','anchor':'same frozen Fusion initial model, top32+remainder mass, teacher-forced same prefix, no K128 logits or claimed exact full-vocab KL'},max_sequence=512,scope='Scoped builder fact-reviewed existing TRAIN and assistant-authored supplement, not gold. 20 fit + 6 actual correct replay. One pass, matched seed/schedule/optimizer/representation. No held or dev labels. New objective distinct from I36 crossed-source loss and I59/I64 full CE; local learning not promotion.')
  print('PLAN',base.dump(T/'training-plan.json',result),'ROWS',len(rows),'TARGET_TOKENS',sum(len(x['input_ids'])-x['response_start'] for x in rows),'FACT_TOKENS',sum(len(x['fact_positions']) for x in rows),flush=True)
  print('SUPPLEMENT',base.dump(T/'supplement-tokenization.json',dict(status='ACTUAL_SCOPED_SUPPLEMENT_TOKENIZATION',admitted=admitted,held=hold,limits='20 scoped checked and tokenized, 10 fixed selected. Four technical terms held. No gold claim.')),flush=True)
 if __name__=='__main__':prepare()
