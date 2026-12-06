@@ -4134,7 +4134,7 @@
       "next_action": "I59 existing direct Primary actual training; frozen source facts and retention; no automatic scale-up."
     },
     "I59": {
-      "status": "RUNNING_ACTUAL_PRIMARY_RUNTIME_PASS_6_OF_18",
+      "status": "COMPLETE_SCOPED_DIRECT_PRIMARY_TRAINING_POSITIVE_PARTIAL_RECOVERY_COLLATERAL_FAIL_NO_PROMOTION",
       "trainer_commit": "a65387cef685b71f71294d65dd3e4983a9153a0f",
       "controller_commit": "a1050433d5560d30b9c098bb1046dc629507cec2",
       "execution_job": "job_01M95R30VA00QECNWV26EKJCWA",
@@ -4149,8 +4149,8 @@
       "trainable_adapter_tensors": 672,
       "trainable_parameters": 10076160,
       "planned_updates": 18,
-      "observed_updates": 6,
-      "observed_unique_rows": 24,
+      "observed_updates": 18,
+      "observed_unique_rows": 72,
       "observed_utc": "2026-12-06T13:23:05Z",
       "observed_peak_reserved_mib": 13504,
       "observed_gpu_mib": 13895,
@@ -4158,12 +4158,96 @@
       "observed_job": "job_01M95RB96Z00W3MDW1P1W83XQH",
       "contract_commit": "0f508d66d292d75da718f2805bcccae66bb5cfe5",
       "receipt": "babba1ca8b0044c3fa228356ec10101f8203c29a",
-      "optimizer_terminal_verified": false,
-      "export_terminal_verified": false,
+      "optimizer_terminal_verified": true,
+      "export_terminal_verified": true,
       "quality_gate_pass": false,
       "native200_dispatched": false,
       "promoted": false,
-      "next_action": "Read existing job terminal, no duplicate. On success verify exact terminal checkpoint and export from unchanged Primary-Fusion (336 targets/430 unchanged), then actual fixed40 source-grounded held and collateral retention gate against both actual baselines. Conditional distinct I56/I57 regression review only after pass; no automatic native200 or promotion. If failed, stop tested configuration, preserve Fusion/K48 paused/I07 blocked."
+      "next_action": "Close tested one-pass CE configuration; retain exact direct candidate as negative evidence, Primary-Fusion research anchor only, product Fusion preserved. Reuse I55–I59 actual results and prior mechanisms to identify a distinct practical expert-capacity or training/deployment bridge intervention with concrete evidence before new GPU use. No automatic extra steps, LR/mask sweep or exposed-token diagnostic without deployment benefit. NF4 not proven cause. No I56/I57 extension or native200, K48 paused/I07 blocked.",
+      "training_exit": 0,
+      "training_result_sha256": "5d7e19882235ffcdda0c9a9ea4f4d4301f2fd64634ea06e5022065589ba20d56",
+      "checkpoint_sha256": "7950a7534e9ee3f2d5e8b6122291281652341c2a8074ba4613790a65dd574d34",
+      "steps_sha256": "fec937e081678800f7ecb2a43ec37d9d45a6a17a263cba7c6abdae638b0f4400",
+      "changed_adapters": 672,
+      "training_peak_reserved_mib": 14436,
+      "training_readback_job": "job_01M95RS9FZ007BRHA1EVDP1TNE",
+      "export_commit": "57099fba1a2860c6b31f6492d4b9e94d2cd3800c",
+      "first_export_job": "job_01M95RRK4100M2R1F2DM0PVQTX",
+      "first_export_exit": 1,
+      "first_export_failure": "FP16 signed-zero no-op byte discrepancy; empty failed artifact archived",
+      "signed_zero_probe": "job_01M95RTXPS00PYMFQZSRRHWNVX",
+      "signed_zero_count": 294,
+      "signed_zero_tensors": 133,
+      "corrected_export_commit": "bcb9f685c6b3e4dbe746f28bf63a2668e5343c1c",
+      "terminal_controller_commit": "b493c1243c9fa790ab57e1270ac81bddd1d514d2",
+      "terminal_job": "job_01M95RX7KY00BVRR16KKY15NXF",
+      "terminal_exit": 0,
+      "export_tests_pass": 8,
+      "export_sha256": "5d4f93579008bef16b584fb9139faaa74b474cbd890b91614d825c3b3a8f84d3",
+      "model_sha256": "318069d0ef1ad40048f162744e05d802179c9d8520219a5c43f10124bc1fa830",
+      "model_bytes": 11294002976,
+      "changed_targets": 336,
+      "unchanged_tensors": 430,
+      "changed_elements": 809044799,
+      "eval_plan_sha256": "33f3095c4cff63dd76055e24428a8e0f194c28d8b1fc604d3e46639aabf93438",
+      "eval_terminal_verified": true,
+      "eval_new_unique": 40,
+      "eval_requests": 42,
+      "eval_result_sha256": "7e5f2a456399ab798e5e756aafb79d2fbe30ae5dc70fd2769311f7b76768429a",
+      "paired_result_sha256": "d593724fb03b28ee6f58632950ae6e3a9a6a108f80c6cafcb6de1f6a18f035ae",
+      "readback_job": "job_01M95S2VEE00REFV4H3WFHY97N",
+      "verified_raw_files": 498,
+      "eos": 40,
+      "exact_unchanged_outputs": 13,
+      "held_recovered": {
+        "zh_my": 1,
+        "my_zh": 0
+      },
+      "primary_retained": 17,
+      "primary_known_pass": 19,
+      "fusion_retained": 11,
+      "fusion_known_pass": 13,
+      "collateral_primary": {
+        "F": 3,
+        "H": 4
+      },
+      "collateral_fusion": {
+        "F": 2,
+        "H": 4
+      },
+      "scores": {
+        "held": {
+          "primary_fusion": [
+            48.10585842415738,
+            31.887784149597042
+          ],
+          "primary_direct": [
+            48.915230880596354,
+            31.428007426342685
+          ]
+        },
+        "retention": {
+          "primary_fusion": [
+            38.50511226835536,
+            32.93011789761697
+          ],
+          "primary_direct": [
+            42.9643633224876,
+            34.88317910085919
+          ]
+        }
+      },
+      "verdict_commit": "6c23d3a98b77bc0fbffd7199d26e152455f0f0e1",
+      "gate_commit": "b2b9a25737fb5a96288d238e3d4717ea0243388c",
+      "gate_local_tests_pass": 6,
+      "gate_remote_tests_pass": 6,
+      "gate_job": "job_01M95S6XHZ009TJJGQV8PYCWXW",
+      "gate_sha256": "5c645c20ca7a1c90c87e963644c70b5dc4f67dc7cfdc7b666f3030487edbc860",
+      "terminal_receipt": "42824b8295fcf6328f60f21ca0b06b0e20d3e8f8",
+      "resource_observed_utc": "2026-12-06T13:35:58Z",
+      "resource_gpu_mib": 0,
+      "resource_free_bytes": 44814962688,
+      "regression_extension_dispatched": false
     }
   }
 }
