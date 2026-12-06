@@ -760,6 +760,20 @@
       "deliverable": "Three valid source pairs,24 analyzed forwards, reciprocal target effects, self/observer controls, exact-profile remediation if needed and retained margin protection",
       "accept": "Exact original incremental schedule, historical KL<=.0001, observer KL<=.01 margin error<=.25, self KL<=.0001 margin<=.05 and exact argmax; recipient mismatch<=.03 and exact writes; reciprocal target gain>=.5, retained positive margin/argmax and drop<=.25. No gate change.",
       "stop": "Scoped causal token evidence only; retained gate failed, no broad full-state or coefficient sweep, no mask/training/promotion. Distinct direction-specific selectivity requires source-distinct evidence and protected ordinary cases."
+    },
+    {
+      "id": "I48",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_CROSS_SOURCE_DIRECTION_NOT_SELECTIVE_NO_PROMOTION",
+      "depends_on": [
+        "I47",
+        "I46"
+      ],
+      "resource": "CPU_PINNED_STATE_PROJECTION_SHARED_GPU_FIXED_L41",
+      "title": "跨来源共享语义方向与等范数正交分量实际干预",
+      "deliverable": "Six exposed states, leave-one-source-out projected direction, norm-matched complement,30 actual forwards/60 raw files, exact baseline and retained controls",
+      "accept": "Frozen original replay and .03 recipient/state gates, historical/observer/self controls, exact writes, matched perturbation norm; target signed gain>=.5 and advantage over complement>=.1; retained positive margin/argmax and drop<=.25",
+      "stop": "Actual shared projection not selective and no argmax change; no rank-one/full-state/amplitude sweep or fitting. Return to source-distinct ordinary high-frequency facts and practical end-to-end translation mechanisms. No promotion."
     }
   ],
   "latest_wave": {
@@ -3459,6 +3473,65 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "No repeat whole-state sweep. Investigate distinct direction-specific selectivity vs nonspecific transfer with source-distinct evidence and protected ordinary cases; reuse I46 evidence, no training until downstream benefit and retention jointly pass. Preserve Fusion/I07 blocked/K48 paused."
+    },
+    "I48": {
+      "status": "COMPLETE_SCOPED_CROSS_SOURCE_DIRECTION_NOT_SELECTIVE_NO_PROMOTION",
+      "cpp_commit": "ff7044dd6959d4b782fc87c5132eefc9c90dcd31",
+      "python_commit": "ad4657b5710d2cec44a6f5b4655e081232473009",
+      "controller_commit": "ba100d20a7269ac3a81439e732c026a0e95fc8c5",
+      "geometry_job": "job_01M952T8CG007V5TW0RBA68FYE",
+      "recovery_cosine": 0.14098117800199103,
+      "projected_energy_fractions": [
+        0.019875692550829088,
+        0.019875692550829088,
+        0.0003542344315916201
+      ],
+      "execution_job": "job_01M952Z3PF00GHCAT22RREK62X",
+      "execution_exit": 0,
+      "compile_exit": 0,
+      "prepare_exit": 0,
+      "runtime_exit": 0,
+      "analysis_exit": 0,
+      "plan_sha256": "f630d274b594dd00fae1cbdf1a44e911cf16dcf1f2f3bc9c8f8e44746904a9ea",
+      "vectors_sha256": "f819288571c7844f0239e895b4d57f5d0f3b2f5f7c3064912aae52bb828f2a39",
+      "result_sha256": "8f475e13badbf21cda966f6ed33f824131ce4c65ea0811ad5c302946f6cecbf4",
+      "readback_job": "job_01M9534ST7001AX4YYE16H3222",
+      "actual_forwards": 30,
+      "verified_raw_files": 60,
+      "witness_pass": 6,
+      "all_historical_observer_self_kl_zero": true,
+      "projection_deltas": [
+        0.54222297669,
+        -0.255922317508,
+        0.41769599915,
+        -0.18825149536,
+        0.01909446716,
+        0.00904846191
+      ],
+      "complement_deltas": [
+        0.81206130982,
+        -0.297714233401,
+        0.6699962616,
+        -0.46541404724,
+        -0.06510543823,
+        0.09984970093
+      ],
+      "target_gate_pass": 0,
+      "retained_gate_pass": 2,
+      "projection_argmax_changes": 0,
+      "complement_argmax_changes": 0,
+      "mechanism_gate": false,
+      "local_tests_pass": 6,
+      "formal_tests_pass": 6,
+      "test_commit": "23111c0d642c9ef81bf747b726837b9b6c469e09",
+      "test_job": "job_01M9531G8P00VEN9EE88AV9ZCM",
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 105687945216,
+      "resource_observation_utc": "2026-12-06T07:11:36Z",
+      "receipt": "90dc33d537b2f529e2a215ff9ea851573fd5de0a",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Stop tested shared rank-one/full-state/amplitude sweeps; no compensation training. Return to source-distinct ordinary high-frequency fact/term evidence and practical deployable candidate mechanisms; prioritize end-to-end translation recovery over further small exposed-token diagnostics, reuse I30-I48 evidence. Preserve Fusion, I07 blocked/K48 paused."
     }
   }
 }
