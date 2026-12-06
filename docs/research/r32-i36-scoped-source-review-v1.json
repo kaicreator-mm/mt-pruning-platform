@@ -1,0 +1,1094 @@
+{
+  "status": "BUILDER_SCOPED_SOURCE_REVIEW_NOT_INDEPENDENT",
+  "evidence_sha256": "8bcc6cb1aaf7053ffd089eaf7618ef62d4c028186f8ba78921fb3c924d8f5599",
+  "verdicts": {
+    "gemini-scale01-my-zh-000536:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "已安排发运而非请求，快运线路被具体化为列车"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "已安排发运而非请求，快运线路被具体化为列车"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "已安排发运而非请求，快运线路被具体化为列车"
+      }
+    },
+    "gemini-scale01-my-zh-000536:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来发运，今晚、优先、急需订单保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来发运，今晚、优先、急需订单保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来发运，今晚、优先、急需订单保留"
+      }
+    },
+    "gemini-scale01-my-zh-001137:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均已设置而非请求；Fusion 20度，CE和Contrast修复24度"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均已设置而非请求；Fusion 20度，CE和Contrast修复24度"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均已设置而非请求；Fusion 20度，CE和Contrast修复24度"
+      }
+    },
+    "gemini-scale01-my-zh-001137:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "未来设置24度及宾客舒适均保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "未来设置24度及宾客舒适均保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "未来设置24度及宾客舒适均保留"
+      }
+    },
+    "gemini-scale01-my-zh-001128:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均为已送咖啡而非请求，漏热咖啡"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均为已送咖啡而非请求，漏热咖啡"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均为已送咖啡而非请求，漏热咖啡"
+      }
+    },
+    "gemini-scale01-my-zh-001128:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "马上送咖啡角色正确，三组均漏热"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "马上送咖啡角色正确，三组均漏热"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "马上送咖啡角色正确，三组均漏热"
+      }
+    },
+    "gemini-scale01-my-zh-000641:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均说我方每天检查而非请求；Fusion消防栓，候选将两个独立阻塞位置合为灭火器旁出口"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均说我方每天检查而非请求；Fusion消防栓，候选将两个独立阻塞位置合为灭火器旁出口"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "均说我方每天检查而非请求；Fusion消防栓，候选将两个独立阻塞位置合为灭火器旁出口"
+      }
+    },
+    "gemini-scale01-my-zh-000641:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来/承诺正确，但灭火器与出口两个前方位置合并"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来/承诺正确，但灭火器与出口两个前方位置合并"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来/承诺正确，但灭火器与出口两个前方位置合并"
+      }
+    },
+    "gemini-scale01-my-zh-000847:original": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求续期，安全证书即将到期"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求续期，安全证书即将到期"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求续期，安全证书即将到期"
+      }
+    },
+    "gemini-scale01-my-zh-000847:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确承诺尽快续期，证书即将到期"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确承诺尽快续期，证书即将到期"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确承诺尽快续期，证书即将到期"
+      }
+    },
+    "gemini-scale01-my-zh-000926:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "两候选恢复请求而非未来叙述，三组305房间均错为302"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "两候选恢复请求而非未来叙述，三组305房间均错为302"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "两候选恢复请求而非未来叙述，三组305房间均错为302"
+      }
+    },
+    "gemini-scale01-my-zh-000926:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来准备房间，305均错为302"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来准备房间，305均错为302"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "未来准备房间，305均错为302"
+      }
+    },
+    "gemini-scale01-my-zh-000678:original": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求时区，1小时半/1小时30等价"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求时区，1小时半/1小时30等价"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确请求时区，1小时半/1小时30等价"
+      }
+    },
+    "gemini-scale01-my-zh-000678:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确我会注明时区，时间差保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确我会注明时区，时间差保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "明确我会注明时区，时间差保留"
+      }
+    },
+    "gemini-scale01-my-zh-000012:original": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "祈使/请，孩子已睡、电视音量调低"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "祈使/请，孩子已睡、电视音量调低"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "祈使/请，孩子已睡、电视音量调低"
+      }
+    },
+    "gemini-scale01-my-zh-000012:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "Fusion/CE明确我会；Contrast我把电视音量调小一点可为即时提议或动作，未来承诺不够明确，HOLD"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "Fusion/CE明确我会；Contrast我把电视音量调小一点可为即时提议或动作，未来承诺不够明确，HOLD"
+      },
+      "contrast": {
+        "role": "HOLD",
+        "facts": "PASS",
+        "note": "Fusion/CE明确我会；Contrast我把电视音量调小一点可为即时提议或动作，未来承诺不够明确，HOLD"
+      }
+    },
+    "gemini-scale01-my-zh-000531:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "三组均我方承诺而非请对方更正；收货人电话号码错误及立即更正事实保留"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "三组均我方承诺而非请对方更正；收货人电话号码错误及立即更正事实保留"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "三组均我方承诺而非请对方更正；收货人电话号码错误及立即更正事实保留"
+      }
+    },
+    "gemini-scale01-my-zh-000531:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "三组明确承诺，收货人电话号码及立即更正保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "三组明确承诺，收货人电话号码及立即更正保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "三组明确承诺，收货人电话号码及立即更正保留"
+      }
+    },
+    "gemini-scale01-my-zh-001982:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均未来通知而非请求，审核新员工材料后通知IT开邮箱事实保留"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均未来通知而非请求，审核新员工材料后通知IT开邮箱事实保留"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均未来通知而非请求，审核新员工材料后通知IT开邮箱事实保留"
+      }
+    },
+    "gemini-scale01-my-zh-001982:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来通知，审核和邮箱事实保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来通知，审核和邮箱事实保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "均为未来通知，审核和邮箱事实保留"
+      }
+    },
+    "gemini-scale01-my-zh-001139:original": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "需先核实空房再批准为条件性要求，退房下午2点保留"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "需先核实空房再批准为条件性要求，退房下午2点保留"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "PASS",
+        "note": "需先核实空房再批准为条件性要求，退房下午2点保留"
+      }
+    },
+    "gemini-scale01-my-zh-001139:contrast": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均无我方未来承诺，仍为条件性要求；时间、空房及批准保留"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均无我方未来承诺，仍为条件性要求；时间、空房及批准保留"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "PASS",
+        "note": "均无我方未来承诺，仍为条件性要求；时间、空房及批准保留"
+      }
+    },
+    "gemini-scale01-my-zh-000655:original": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "请求均正确；Fusion 日期1月1日/RC-550；CE日期正确但RC-5500；Contrast日期12月1日与RC-5510均正确，公司名仅为直译未独立核定，保守HOLD"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "请求均正确；Fusion 日期1月1日/RC-550；CE日期正确但RC-5500；Contrast日期12月1日与RC-5510均正确，公司名仅为直译未独立核定，保守HOLD"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "HOLD",
+        "note": "请求均正确；Fusion 日期1月1日/RC-550；CE日期正确但RC-5500；Contrast日期12月1日与RC-5510均正确，公司名仅为直译未独立核定，保守HOLD"
+      }
+    },
+    "gemini-scale01-my-zh-000655:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "承诺均正确；Fusion日期错误；CE编号RC-550；Contrast日期编号均正确，公司名同样未核定"
+      },
+      "ce": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "承诺均正确；Fusion日期错误；CE编号RC-550；Contrast日期编号均正确，公司名同样未核定"
+      },
+      "contrast": {
+        "role": "PASS",
+        "facts": "HOLD",
+        "note": "承诺均正确；Fusion日期错误；CE编号RC-550；Contrast日期编号均正确，公司名同样未核定"
+      }
+    },
+    "gemini-scale01-my-zh-000603:original": {
+      "fusion": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "我都涂乳液而非请求；清爽不等于保持水润"
+      },
+      "ce": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "我都涂乳液而非请求；清爽不等于保持水润"
+      },
+      "contrast": {
+        "role": "FAIL",
+        "facts": "FAIL",
+        "note": "我都涂乳液而非请求；清爽不等于保持水润"
+      }
+    },
+    "gemini-scale01-my-zh-000603:contrast": {
+      "fusion": {
+        "role": "PASS",
+        "facts": "FAIL",
+        "note": "Fusion我都会给您明确将来/习惯承诺；候选我都给您更偏习惯，未来意向不明；三组妆而非润肤品"
+      },
+      "ce": {
+        "role": "HOLD",
+        "facts": "FAIL",
+        "note": "Fusion我都会给您明确将来/习惯承诺；候选我都给您更偏习惯，未来意向不明；三组妆而非润肤品"
+      },
+      "contrast": {
+        "role": "HOLD",
+        "facts": "FAIL",
+        "note": "Fusion我都会给您明确将来/习惯承诺；候选我都给您更偏习惯，未来意向不明；三组妆而非润肤品"
+      }
+    },
+    "gemini-scale01-zh-my-000552": {
+      "fusion": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "Fusion清关办公室可能非报关行，候选公司明确；装箱单和发送保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "Fusion清关办公室可能非报关行，候选公司明确；装箱单和发送保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "Fusion清关办公室可能非报关行，候选公司明确；装箱单和发送保留"
+      }
+    },
+    "gemini-scale01-zh-my-001346": {
+      "fusion": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "地下车库表述为仓库/车库外来词，信号表述为通信路线不清，保守HOLD"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "地下车库表述为仓库/车库外来词，信号表述为通信路线不清，保守HOLD"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "地下车库表述为仓库/车库外来词，信号表述为通信路线不清，保守HOLD"
+      }
+    },
+    "gemini-scale01-zh-my-001010": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "古典吉他误为查理吉他，候选仅修复半小时"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "古典吉他误为查理吉他，候选仅修复半小时"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "古典吉他误为查理吉他，候选仅修复半小时"
+      }
+    },
+    "gemini-scale01-zh-my-000064": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "固体均错译，Contrast另引入磁力铁路"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "固体均错译，Contrast另引入磁力铁路"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "固体均错译，Contrast另引入磁力铁路"
+      }
+    },
+    "gemini-scale01-zh-my-001873": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "七点半和二十分钟均错，十五分钟"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "七点半和二十分钟均错，十五分钟"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "七点半和二十分钟均错，十五分钟"
+      }
+    },
+    "gemini-scale01-zh-my-000135": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "电子发票误为借贷凭证，订单页面不清"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "电子发票误为借贷凭证，订单页面不清"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "电子发票误为借贷凭证，订单页面不清"
+      }
+    },
+    "gemini-scale01-zh-my-001265": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "咖啡豆变咖啡啤酒、公铁变铁路航空"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "咖啡豆变咖啡啤酒、公铁变铁路航空"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "咖啡豆变咖啡啤酒、公铁变铁路航空"
+      }
+    },
+    "gemini-scale01-zh-my-000706": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "润喉糖及含服动作均错误"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "润喉糖及含服动作均错误"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "润喉糖及含服动作均错误"
+      }
+    },
+    "gemini-scale01-zh-my-001142": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "最高3000元均变300"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "最高3000元均变300"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "最高3000元均变300"
+      }
+    },
+    "gemini-scale01-my-zh-001771": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "教师讲解短篇小说人物情感保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "教师讲解短篇小说人物情感保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "教师讲解短篇小说人物情感保留"
+      }
+    },
+    "gemini-scale01-my-zh-000145": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "雨持续不停"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "雨持续不停"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "雨持续不停"
+      }
+    },
+    "gemini-scale01-my-zh-001079": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "老船夫娴熟驾船穿过萨尔温河湍急礁石"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "老船夫娴熟驾船穿过萨尔温河湍急礁石"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "老船夫娴熟驾船穿过萨尔温河湍急礁石"
+      }
+    },
+    "gemini-scale01-my-zh-000023": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "弟弟书堆桌面却能迅速找到笔记本"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "弟弟书堆桌面却能迅速找到笔记本"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "弟弟书堆桌面却能迅速找到笔记本"
+      }
+    },
+    "gemini-scale01-my-zh-000359": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "傍晚开全部窗户散热，候选明确我"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "傍晚开全部窗户散热，候选明确我"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "傍晚开全部窗户散热，候选明确我"
+      }
+    },
+    "gemini-scale01-my-zh-000763": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "网费到期，今晚转账，帮结清"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "网费到期，今晚转账，帮结清"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "网费到期，今晚转账，帮结清"
+      }
+    },
+    "gemini-scale01-my-zh-000812": {
+      "fusion": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "热水与晚上随时饮用保留，保温瓶泛化水瓶"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "热水与晚上随时饮用保留，保温瓶泛化水瓶"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "热水与晚上随时饮用保留，保温瓶泛化水瓶"
+      }
+    },
+    "gemini-scale01-my-zh-000129": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "佛节临近，小镇主街彩灯"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "佛节临近，小镇主街彩灯"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "佛节临近，小镇主街彩灯"
+      }
+    },
+    "gemini-scale01-my-zh-000559": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "手机充电线是否还在用"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "手机充电线是否还在用"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "手机充电线是否还在用"
+      }
+    },
+    "gemini-scale01-my-zh-000553": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1850均错16500"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1850均错16500"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1850均错16500"
+      }
+    },
+    "gemini-scale01-my-zh-000556": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "运费125000/总额140000均错，Contrast变245000/240000"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "运费125000/总额140000均错，Contrast变245000/240000"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "运费125000/总额140000均错，Contrast变245000/240000"
+      }
+    },
+    "gemini-scale01-my-zh-000657": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "34500均错3000"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "34500均错3000"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "34500均错3000"
+      }
+    },
+    "gemini-scale01-my-zh-001191": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "赔偿方式正确，但将请求确认变成我方承诺"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "赔偿方式正确，但将请求确认变成我方承诺"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "赔偿方式正确，但将请求确认变成我方承诺"
+      }
+    },
+    "gemini-scale01-zh-my-000359": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1480、1258及折扣均错误"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1480、1258及折扣均错误"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "1480、1258及折扣均错误"
+      }
+    },
+    "gemini-scale01-zh-my-001355": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "合同7.3、押金全退；Fusion/CE 20天，Contrast修复15天"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "合同7.3、押金全退；Fusion/CE 20天，Contrast修复15天"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "合同7.3、押金全退；Fusion/CE 20天，Contrast修复15天"
+      }
+    },
+    "gemini-scale01-zh-my-001875": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "老师与助教均错为医生"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "老师与助教均错为医生"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "老师与助教均错为医生"
+      }
+    },
+    "gemini-scale01-my-zh-001643": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "通过银行应用发工资误作银行发薪"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "通过银行应用发工资误作银行发薪"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "通过银行应用发工资误作银行发薪"
+      }
+    },
+    "gemini-scale01-zh-my-000787": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "420、1360两金额均错"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "420、1360两金额均错"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "420、1360两金额均错"
+      }
+    },
+    "gemini-scale01-zh-my-001370": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "退货误为转售"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "退货误为转售"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "退货误为转售"
+      }
+    },
+    "gemini-scale01-zh-my-001546": {
+      "fusion": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "Fusion/Contrast仍为正在开车；CE时间词不明确HOLD"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "HOLD",
+        "note": "Fusion/Contrast仍为正在开车；CE时间词不明确HOLD"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "FAIL",
+        "note": "Fusion/Contrast仍为正在开车；CE时间词不明确HOLD"
+      }
+    },
+    "gemini-scale01-my-zh-000021": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天做饭前换煤气保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天做饭前换煤气保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天做饭前换煤气保留"
+      }
+    },
+    "gemini-scale01-my-zh-000029": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实三天内换新保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实三天内换新保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实三天内换新保留"
+      }
+    },
+    "gemini-scale01-my-zh-000291": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实周一入职、提前通知、第一周保留，非全句合格"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实周一入职、提前通知、第一周保留，非全句合格"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实周一入职、提前通知、第一周保留，非全句合格"
+      }
+    },
+    "gemini-scale01-my-zh-000753": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实62500缅元保留，缅文数字等价"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实62500缅元保留，缅文数字等价"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实62500缅元保留，缅文数字等价"
+      }
+    },
+    "gemini-scale01-my-zh-001547": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天改中午保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天改中午保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天改中午保留"
+      }
+    },
+    "gemini-scale01-my-zh-001634": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实银行职员通过邮件发送保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实银行职员通过邮件发送保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实银行职员通过邮件发送保留"
+      }
+    },
+    "gemini-scale01-zh-my-000131": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天结束保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天结束保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实明天结束保留"
+      }
+    },
+    "gemini-scale01-zh-my-000756": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实质检尚未完成保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实质检尚未完成保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实质检尚未完成保留"
+      }
+    },
+    "gemini-scale01-zh-my-001378": {
+      "fusion": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实已收件且误送隔壁同名楼保留"
+      },
+      "ce": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实已收件且误送隔壁同名楼保留"
+      },
+      "contrast": {
+        "role": "NA",
+        "facts": "PASS",
+        "note": "固定事实已收件且误送隔壁同名楼保留"
+      }
+    }
+  }
+}
