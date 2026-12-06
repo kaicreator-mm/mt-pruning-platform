@@ -3843,6 +3843,74 @@
       "resource_observed_utc": "2026-12-06T11:52:19Z",
       "resource_gpu_mib": 0,
       "resource_free_bytes": 82714394624
+    },
+    "I55": {
+      "status": "COMPLETE_SCOPED_CAPACITY_EVIDENCE_NEW_FULL_MASK_TRANSFER_HYPOTHESIS",
+      "code_commit": "379eafa4b1d02b5355dad48d7a4fdecfe8aeaaa7",
+      "test_commit": "8645da421ce658380ba8a63496f8e62db767ab0f",
+      "local_helper_tests_pass": 4,
+      "deployed_tests_pass": 4,
+      "failed_dispatch": "job_01M95MVYXS00QANXRH2YYQ1NNT",
+      "failed_probe": "job_01M95MWZHP004M0TH5GF2Z4ZSB",
+      "execution_job": "job_01M95MZJJ000YDE7Q26FRCK2FJ",
+      "execution_exit": 0,
+      "models": 11,
+      "sources": 200,
+      "historical_outputs": 2200,
+      "verified_raw_files": 6600,
+      "verified_pins": 18,
+      "result_sha256": "dcc59576f1c0a909ff3422cc906d1ea4dffad072cf72e895ad21d5d59334de65",
+      "readback_job": "job_01M95N0K5W001E24YGC1M4Y1FW",
+      "scores": {
+        "robust64_q4": [
+          31.53135,
+          16.652295
+        ],
+        "primary64_q4": [
+          33.373957,
+          19.140292
+        ],
+        "early64_q4": [
+          33.949568,
+          18.372016
+        ],
+        "robust64_mp": [
+          31.393046,
+          17.438383
+        ],
+        "s214_mp": [
+          36.787106,
+          18.507605
+        ],
+        "s250_mp": [
+          30.919566,
+          19.519417
+        ],
+        "fusion": [
+          37.110449,
+          19.432519
+        ],
+        "three64_mp": [
+          36.720576,
+          19.10275
+        ],
+        "swap96_q4": [
+          39.276071,
+          20.840967
+        ],
+        "distill96_mp": [
+          39.357406,
+          20.865896
+        ],
+        "teacher128_q4": [
+          40.069283,
+          22.13531
+        ]
+      },
+      "receipt": "2ab008ae7beacafc25c4537f8ad23f0851ab8330",
+      "new_inference": 0,
+      "promoted": false,
+      "next_action": "I56 bounded full fixed Primary mask transfer matched MP, preserving nonrouting Fusion train delta, no new mask search; require exact identity preflight, actual I52 all32 non-native scoped evaluation before any native200. No K48."
     }
   }
 }
