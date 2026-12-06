@@ -53,10 +53,10 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "G01",
-      "G02"
+      "N06",
+      "E02"
     ],
-    "no_claim": "Actual first R33 physical candidate. G01/G02 dispatched after exact lease recovery; no new translation quality or promotion claim."
+    "no_claim": "C01 candidate actual quality gate failed, no native200 or H01; N06 active on incumbent, E02 specific train-only gap verification next."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -135,7 +135,7 @@
       "accept": "使用任务贡献与互补证据而非单一频率；同预算、同量化、同解码；相对既有mask有明确独立假设",
       "stop": "只换少量局部槽位的旧I20路线、旧Primary全转移不直接复跑",
       "condition": "",
-      "state": "COMPLETE_SCOPED_FUNCTIONAL_ADMISSION"
+      "state": "COMPLETE_SCOPED_FUNCTIONAL_POSITIVE_DEPLOYED_NEGATIVE"
     },
     {
       "id": "C02",
@@ -221,7 +221,7 @@
       "accept": "相对E01可解释的覆盖增量，目标语义核定与训练预算匹配，保留反例",
       "stop": "不扩大低频case或无依据扩充数量",
       "condition": "E01证明存在具体覆盖缺口",
-      "state": "CONDITIONAL_HOLD_COVERAGE_EVIDENCE"
+      "state": "READY_SPECIFIC_COMMON_GAP_COVERAGE_CHECK"
     },
     {
       "id": "D03",
@@ -322,7 +322,7 @@
       "accept": "输出token序列与非推测greedy等价；接受率/PP/TG/延迟/显存/短长句实测",
       "stop": "无端到端速度收益或不等价关闭；不当质量恢复",
       "condition": "",
-      "state": "CONDITIONAL"
+      "state": "RUNNING_NATIVE_NGRAM_EQUIVALENCE_SPEED"
     },
     {
       "id": "L01",
@@ -408,7 +408,7 @@
       "accept": "两方向≥39.069/21.135；无实质严重语义/保留退化；native200开发非正式测试；不得用方向平均抵消",
       "stop": "小面板失败只关闭该候选；不重复跑同模型或扩大诊断",
       "condition": "",
-      "state": "RUNNING_FIXED40_DEV32_ACTUAL_EVAL"
+      "state": "COMPLETE_SCOPED_CANDIDATE_REJECTED"
     },
     {
       "id": "G02",
@@ -422,7 +422,7 @@
       "accept": "冻结同一协议、V100 16GiB和现有资源门槛；区分真实物理压缩、外部表和计算增加",
       "stop": "不能在目标硬件运行或明显成本退化则不晋级",
       "condition": "",
-      "state": "RUNNING_SAME_CANDIDATE_RESOURCE_EVAL"
+      "state": "COMPLETE_SCOPED_SAME_CANDIDATE_RUNTIME_FEASIBLE"
     },
     {
       "id": "X01",
@@ -621,13 +621,73 @@
         "initial_job": "job_01M967E4DZ00S2SVCC8TVTB7TM",
         "initial_status": "STARTUP_LEASE_IDENTITY_REFUSAL_NO_INFERENCE",
         "resume_job": "job_01M967JTMA0063368EEG6417DX",
-        "status": "ACTUAL_GPU_LEASE_ACQUIRED",
+        "status": "COMPLETE_ACTUAL_G01_NEGATIVE_G02_SCOPED",
         "fixed_plan_sha256": "f0f24fc0fa676eb5ac60349c7701d96deb57455d37c0b607348f1259491ce23f",
         "dev_plan_sha256": "6bbd62efff6e3af0056910cc0599cd9ff7116c7a36716e2ff01231b05d3b0d4b",
         "dev_panel_sha256": "8e88bb781a86d8d23b2d6f2271cf6999b39071b34cca408af02005aabad7f017",
-        "requests": 144
+        "requests": 144,
+        "paired_sha256": "b0f2aac4e36c0bdf2f28af56700db0a7673bcb6b65017dd45526ef35db1dd0b3",
+        "admitted": false
       },
       "next": "Read actual resumed evaluation terminal; all changed facts and collateral review, resource readback. Only then native200 if small-panel gate passes. No automatic H01. C02/D02 need distinct evidence."
+    },
+    "wave04": {
+      "status": "ACTUAL_C01_QUALITY_NEGATIVE_N06_RUNNING",
+      "receipt": "c7f6834bd1b21828a2b26e55e82ff283e48fca2e",
+      "G01": {
+        "job": "job_01M967JTMA0063368EEG6417DX",
+        "paired_sha256": "b0f2aac4e36c0bdf2f28af56700db0a7673bcb6b65017dd45526ef35db1dd0b3",
+        "fixed_fact_commit": "4ccf5403012cde689d2f081346a4de5fc1ab31cb",
+        "same_pf": 31,
+        "new_held_recovery": [
+          0,
+          0
+        ],
+        "pf_pass": [
+          9,
+          10
+        ],
+        "candidate_pass": [
+          7,
+          10
+        ],
+        "admitted": false,
+        "dev_chrf": {
+          "fusion": [
+            46.990074180333394,
+            31.669417595091083
+          ],
+          "primary": [
+            50.06173247546858,
+            38.3270452837894
+          ],
+          "candidate": [
+            51.19713939973805,
+            37.70264135508053
+          ]
+        },
+        "new_raw_hashes": 432,
+        "prior_raw_hashes": 372
+      },
+      "G02": {
+        "decode_tok_s": [
+          114.10726557225078,
+          114.0487796353553,
+          114.08339054642461
+        ],
+        "vram_mib": 11297,
+        "bytes": 11294002976,
+        "scope": "same candidate actual runtime feasible, no material speed change, not promotion"
+      },
+      "N06": {
+        "job": "job_01M9682XEK00K4E9ZXZYZ9YGZ7",
+        "status": "ACTUAL_GPU_LEASE_ACQUIRED",
+        "plan_sha256": "33e259d147491930ef6331bcbd5c9a4aef7266f26f98392e5bc9b7720b307651",
+        "initial_job": "job_01M9681AZX005SZRCBNCF86H5E",
+        "setting": "ngram-simple N3 M8 minhits1",
+        "requests": 68
+      },
+      "next": "N06 terminal; E02 train-only common facts/terminology coverage and target quality verification before new training. No same swap, blind scale, or native200; H01 blocked H02 deferred."
     }
   }
 }
