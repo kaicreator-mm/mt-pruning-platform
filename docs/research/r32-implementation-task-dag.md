@@ -1,3 +1,5 @@
+> **历史记录：R32 已由 Owner 批准的 [R33 Task DAG](r33-task-dag.md) 取代。** 既有证据及负结果保留；后续执行入口为 R33。R32 exact terminal: a6b1c6232dd161981d1f87a8f9b713fc778b3586。
+
 # R32 后继实施 Task DAG（2026-12-05）
 
 **状态：计划已建立；节点实施须按实际证据更新。** 本文件及[机器可读 DAG](r32-implementation-task-dag.json)（JSON commit 910413a5f1389735fd5597cd39c75d4f036a4394）为 #30 原 T01–T08 研究 DAG 的后继执行层，不重复原任务，不改变正式质量合同。承接 EXP-001–091、[研究优先级](r32-research-priority.md)、[P0实际能力缺口](r32-p0-task-gap-and-training.md)与[Loop方案](r32-loop-transformer-optimization.md)。
