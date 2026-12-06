@@ -53,9 +53,12 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "A01"
+      "B02",
+      "B03",
+      "D01",
+      "N02"
     ],
-    "no_claim": "Design frozen; no R33 new execution or qualification claimed."
+    "no_claim": "First actual CPU implementation wave complete. No new model weights, GPU inference, training or quality promotion."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -77,7 +80,7 @@
       "accept": "逐项区分真实质量、局部代理、负结果、未验证；不重新运行已有结果；给出可操作的优先假设",
       "stop": "没有新证据不重跑历史；缺失明确标注",
       "condition": "",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_ACTUAL"
     },
     {
       "id": "B01",
@@ -91,7 +94,7 @@
       "accept": "索引与真实轨迹及原始ID一致；复用R27/R32；查询可回溯且未知值不填猜测",
       "stop": "不全量重新采集或建设新平台",
       "condition": "",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL"
     },
     {
       "id": "B02",
@@ -105,7 +108,7 @@
       "accept": "区分频率、贡献、同状态干预、实际翻译；多源复现、双向及保留控制；局部相关不当因果",
       "stop": "只补足能改变候选选择的证据，不要求完整6144专家标签",
       "condition": "",
-      "state": "PENDING"
+      "state": "READY"
     },
     {
       "id": "B03",
@@ -119,7 +122,7 @@
       "accept": "基于真实状态、方向、新源和反事实；与I12–I20/I39–I48历史负结果去重",
       "stop": "无新机制不重复固定专家对或小token扫描",
       "condition": "",
-      "state": "PENDING"
+      "state": "READY"
     },
     {
       "id": "C01",
@@ -163,7 +166,7 @@
       "accept": "真实稀疏dispatch、配对翻译与实测速率/显存；不以mask冒充速度",
       "stop": "先证明K64不劣及真实速度收益；不扫旧阈值",
       "condition": "不同于已失败阈值且有可执行的稀疏机制",
-      "state": "PENDING"
+      "state": "CONDITIONAL"
     },
     {
       "id": "D01",
@@ -177,7 +180,7 @@
       "accept": "证据支持具体组件和机制；方向独立、保护能力；不据前15层相关性直接定因",
       "stop": "无具体机制不启动泛CE或相同训练配置",
       "condition": "",
-      "state": "PENDING"
+      "state": "READY"
     },
     {
       "id": "D02",
@@ -206,7 +209,7 @@
       "accept": "源文核定、教师优劣证据；数据角色和源组固定；native200与#13绝不作训练目标",
       "stop": "不重新生成已有有效数据，不因数量假设有效",
       "condition": "",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL"
     },
     {
       "id": "E02",
@@ -220,7 +223,7 @@
       "accept": "相对E01可解释的覆盖增量，目标语义核定与训练预算匹配，保留反例",
       "stop": "不扩大低频case或无依据扩充数量",
       "condition": "E01证明存在具体覆盖缺口",
-      "state": "PENDING"
+      "state": "CONDITIONAL_HOLD_COVERAGE_EVIDENCE"
     },
     {
       "id": "D03",
@@ -249,7 +252,7 @@
       "accept": "已有真实语料与轨迹，方向分开；区分统计关联与因果；允许词边界不确定",
       "stop": "不把高频、路由共现直接当知识归属",
       "condition": "",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL"
     },
     {
       "id": "N02",
@@ -264,7 +267,7 @@
       "accept": "按方向和源组报告实际覆盖、歧义、错误命中及预期成本；训练与开发隔离",
       "stop": "低覆盖或高冲突不强行扩展",
       "condition": "",
-      "state": "PENDING"
+      "state": "READY"
     },
     {
       "id": "N03",
@@ -321,7 +324,7 @@
       "accept": "输出token序列与非推测greedy等价；接受率/PP/TG/延迟/显存/短长句实测",
       "stop": "无端到端速度收益或不等价关闭；不当质量恢复",
       "condition": "",
-      "state": "PENDING"
+      "state": "CONDITIONAL"
     },
     {
       "id": "L01",
@@ -335,7 +338,7 @@
       "accept": "off/单次等价，固定第二次循环全有限；保持原路由、残差/norm、共享专家语义；故障定位与收据",
       "stop": "无具体可修复机制则HOLD，不重复gamma/层/次数扫描",
       "condition": "R02已定位故障，必须新增可证伪修复依据",
-      "state": "PENDING"
+      "state": "CONDITIONAL"
     },
     {
       "id": "L02",
@@ -435,7 +438,7 @@
       "accept": "至少两个机制单独达到各自门槛；明确组合额外成本与回退；不强制Loop/Engram/MoE同时使用",
       "stop": "组合无增益关闭，不进行全组合扫参",
       "condition": "ANY 两个独立正向结果，显式登记依赖；K48边界不变",
-      "state": "PENDING"
+      "state": "CONDITIONAL"
     },
     {
       "id": "H01",
@@ -466,5 +469,51 @@
       "condition": "H01正向通过",
       "state": "DEFERRED"
     }
-  ]
+  ],
+  "results": {
+    "wave01": {
+      "status": "COMPLETE_SCOPED_ACTUAL_A01_B01_E01_N01",
+      "receipt": "83f85844c544e163fbc339c82ab1ee0635bb442c",
+      "actual_job": "job_01M963R8D100WTKESYHD7ASEXZ",
+      "readback_job": "job_01M963S1RC00Y0MYD3V8KP1ZB3",
+      "tests_pass": 3,
+      "failed_test_job": "job_01M963PCGD005QGJ9DD9HRMWEC",
+      "A01": {
+        "evidence_count": 234,
+        "index_blob": "b89aa33b3242a0169f037a8eead903cee57f0980",
+        "restored_summaries": 4
+      },
+      "B01": {
+        "result_sha256": "022d4e1384ec927fd3787c6bccd658d1ea221d9e58c39a482f7abe0daed677e9",
+        "sqlite_sha256": "ffdc9f8d6f82d6256877d1d1b6ce11c91b0f62aab551222c3c664d99489e0e8f",
+        "capture_sources": 160,
+        "route_rows": 556856,
+        "component_rows": 64,
+        "deleted_contributions": 82,
+        "layers": 47,
+        "scope": "incremental historical index, broader R27 raw import not yet done"
+      },
+      "E01": {
+        "result_sha256": "16528f3daff5b2797c23da9a97a2f3a64a188ad844a06d0e21b1f251a693a1d0",
+        "train": 2000,
+        "dev": 400,
+        "external_sources": 4000,
+        "train_target_tokens": {
+          "zh-my": 163512,
+          "my-zh": 22089
+        },
+        "exact_train_dev_overlap": 0,
+        "exact_train_native_overlap": 0
+      },
+      "N01": {
+        "result_sha256": "b81ae22a586b58f5416552bf74b91dc74355f525e06382b060fcc941cf1ac91a",
+        "sqlite_sha256": "d68bfdc38358d3897807bca4fdf6ea5eb229b96ebfb0429df72c63bdf6d46ed2",
+        "lexicon_entries": 856,
+        "association_rows": 1068811,
+        "matched_capture_sources": 156,
+        "scope": "source-level historical association, not semantic gold or expert causality"
+      },
+      "next": "B02/B03/D01/N02 ready. E02 conditional on specific deficit. C01/C02 require functional contribution, N03 requires conflict/context/coverage evidence. No new GPU until justified actual candidate; preserve incumbent, H01 blocked/H02 deferred."
+    }
+  }
 }
