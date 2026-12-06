@@ -55,7 +55,7 @@
     "next_ready": [
       "D03"
     ],
-    "no_claim": "E02 scoped data admission actual. D03 GPU anchor forward running, no optimizer terminal, export or model quality claim."
+    "no_claim": "D03 anchor preflight and 7 CE step receipts; paired optimizer terminal pending; actual conditional continuation waiting, no export/eval claim."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -813,7 +813,7 @@
       },
       "D03": {
         "job": "job_01M96ATH3100HPP13DG1CCY9D2",
-        "status": "ACTUAL_GPU_LEASE_AND_ANCHOR_FORWARD_RUNNING",
+        "status": "ACTUAL_ANCHOR_PREFLIGHT_CE7_RECEIPTS_PAIRED_RUNNING",
         "readback_job": "job_01M96AXXKQ003BTW88JT82QREJ",
         "arms": [
           "ce",
@@ -827,9 +827,48 @@
           "status": "PREPARED_NOT_EXECUTED",
           "commit": "ad3cdba2f9320f9fdd6e484ede36aba6ace1e538",
           "tests": 2
-        }
+        },
+        "preflight_sha256": "f3da1f64cebac8533f33054383958a801a16a61ff77c3b86bc92a66912f494de",
+        "ce_step_receipts": 7,
+        "paired_terminal": false
       },
       "next": "Read actual D03 two-arm terminal. Gated exact physical export and actual fixed40/dev32 paired translation and retention; no duplicate training or native200 before quality. H01 blocked H02 deferred."
+    },
+    "wave07": {
+      "status": "ACTUAL_D03_RUNNING_AND_EVALUATION_CONTINUATION_DISPATCHED",
+      "receipt": "4aaed18da44efbc366a7d4c688c0a92572fc9a38",
+      "training": {
+        "job": "job_01M96ATH3100HPP13DG1CCY9D2",
+        "readback_job": "job_01M96B4XJC00RV3MVHTGBV175Q",
+        "ce_step_receipts": 7,
+        "fact_step_receipts_at_readback": 0,
+        "gpu_used_mib": 12553,
+        "paired_terminal": false
+      },
+      "evaluation": {
+        "gap_panel_sha256": "939699b65c1352c72e3f30bb19898fc936fe31588c23a60664675f5d13140a9a",
+        "gap_job": "job_01M96B7RJJ000E4HTD2N3R4VG2",
+        "eval_tests": 2,
+        "gate_tests": 2,
+        "panels": [
+          40,
+          32,
+          10
+        ],
+        "planned_new_requests": 200,
+        "planned_new_raw_hashes": 600,
+        "prior_raw_hashes": 804,
+        "semantic_gate": "FROZEN_IMPLEMENTED_NOT_EXECUTED"
+      },
+      "continuation": {
+        "job": "job_01M96BCB0K00PND21SM4QTA8KM",
+        "status": "ACTUAL_DEPENDENCY_WAIT_NO_SHARED_LEASE",
+        "controller_commit": "5db3f821a831e5d9041c8b58ce04cf29d133be1e",
+        "initial_dispatch": "REFUSED_ACCOUNT_CONCURRENT_JOB_CAP_NO_JOB_STARTED",
+        "export": "NOT_EXECUTED",
+        "eval": "NOT_EXECUTED"
+      },
+      "next": "Read existing train/continuation terminal; no duplicate dispatch; exact physical candidates and actual source review if valid; no native200/H01 until appropriate gates."
     }
   }
 }
