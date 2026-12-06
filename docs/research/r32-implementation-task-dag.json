@@ -3645,6 +3645,57 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Close I50/I51 marker extension after repetition and semantic retention failure. Return to neural common fact/term gap evidence with teacher-correct vs teacher-error partition, prospective source-disjoint held and retention controls, distinct falsifiable recovery hypothesis before GPU training. No marker or prior failed training sweep; preserve Fusion, I07 blocked, K48 paused."
+    },
+    "I52": {
+      "status": "COMPLETE_SCOPED_NEURAL_FACT_TERM_GAP_INVENTORY_TRAINING_HOLD",
+      "code_commit": "ad0f21fc74bd8aced9f24dee62ff541d24e8d97a",
+      "test_commit": "358a8142fe480136966e78a187ee203ce22b2ddb",
+      "controller_commit": "3b7be3b603be1c3af36e3695b69650c6bf95ace7",
+      "execution_job": "job_01M956T2CE0068E6V5JPVJPYC9",
+      "execution_exit": 0,
+      "deployed_tests_pass": 3,
+      "actual_pairs": 32,
+      "actual_new_forwards": 34,
+      "exact_request_pairs": 32,
+      "verified_raw_files": 198,
+      "prior_pins": 133,
+      "teacher_eos": 32,
+      "fusion_eos": 31,
+      "chrF_pp": {
+        "zh_my": {
+          "teacher": 48.175483190594655,
+          "fusion": 41.77542982650907
+        },
+        "my_zh": {
+          "teacher": 33.19637543227115,
+          "fusion": 27.93738331715336
+        }
+      },
+      "verdicts": {
+        "teacher_positive_student_gap": 12,
+        "both_fail": 4,
+        "both_core_pass": 10,
+        "student_positive_teacher_gap": 1,
+        "hold": 5,
+        "gap_types": {
+          "lexical": 7,
+          "quantity": 3,
+          "relation": 2
+        }
+      },
+      "source_verdict_commit": "c85e2a44ec3329a25fc2926ddeac28bfceb211a6",
+      "coverage_commit": "88d658a07389950733e72fa3275e31a52f5dbf14",
+      "coverage_job": "job_01M9571HDZ00KBX8HTHVBYC740",
+      "coverage_sha256": "05cc40bc7a34c21238eafcf4fa98c6e5cff13ade0f84381607278b0e7aec9eac",
+      "coverage_semantic_admission": false,
+      "peak_vram_mib": 11295,
+      "decode_tok_s": 113.91553331192283,
+      "result_sha256": "1c35728430a85d15d99ede14a6f7ed78df1fb72c39452e42185e37e129279de2",
+      "receipt": "592e39c09542f5da642dd93edb5dd20b237ef251",
+      "readback_job": "job_01M956WQX200F5XW5NMDB4H39M",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Consolidate existing R31 broad teacher/externally screened data into source-grounded common concept groups; distinguish teacher correctness, candidate retrieval vs semantic coverage. Prospective multi-concept cross-context held and unrelated retention evidence before a matched data-composition CE comparison. Current exact-term census insufficient; no training, marker sweep or K48 promotion."
     }
   }
 }
