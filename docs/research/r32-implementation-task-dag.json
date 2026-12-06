@@ -543,14 +543,14 @@
     {
       "id": "I33",
       "priority": "P0",
-      "state": "ACTUAL_PREPARED_GPU_RUNNING",
+      "state": "COMPLETE_SCOPED_SOURCE_DISTINCT_PROSPECTIVE_ROLE_GAP",
       "depends_on": [
         "I32"
       ],
       "condition": "I32 teacher-relative speech-act gap; test source-distinct transfer on ordinary sentences before further recovery training",
       "resource": "CPU_PREPARE_THEN_SHARED_GPU_PAIRED",
       "title": "新来源语气与动作状态最小语义对照验证",
-      "deliverable": "Six fixed TRAIN source pairs, 12 prompts, 26 actual requests planned including repeats; source and prompt identities frozen before output review",
+      "deliverable": "Six source-distinct TRAIN pairs; actual 26 requests and 78 reverified raw files; teacher 6/6 pairs vs Fusion 3/6, prospective 3/3 vs 0/3, completion controls both 3/3.",
       "accept": "Exclude prior base IDs and matching source hashes; compare source-grounded roles and non-role facts independently; verify exact requests, runtime profiles, raw hashes and repeats; no teacher-as-gold or pruning-only attribution",
       "stop": "No new training or promotion before actual terminal evidence and source-grounded review; if no transfer stop speech-act extension."
     }
@@ -2482,7 +2482,7 @@
       }
     },
     "I33": {
-      "status": "ACTUAL_PREPARED_GPU_RUNNING",
+      "status": "COMPLETE_SCOPED_SOURCE_DISTINCT_PROSPECTIVE_ROLE_GAP",
       "code_commit": "15167a731ecdf35c1ad9abd5c69975cf143342ce",
       "census_job": "job_01M94BW9XD00G967V1Z56R2XNP",
       "prior_train_ids": 76,
@@ -2499,8 +2499,36 @@
       "fusion_n_cpu_moe": 0,
       "training_admitted": false,
       "promoted": false,
-      "experience_commit": "506212e8e63be8f2e24934f7fbce97a37e91c03a",
-      "next_action": "Read terminal receipt; source-grounded role and fact review; only advance recovery if transfer is supported."
+      "experience_commit": "2620a002cd28bf66a62af16b7291a1d5d7dbd840",
+      "next_action": "Source-only TRAIN census and teacher-positive supervision availability for prospective request/commitment distinction; consider single matched recovery vs CE only if sufficient unambiguous sources/retention controls, no exposed pairs or repeated failed first-divergent tuning.",
+      "execution_exit": 0,
+      "analysis_exit": 0,
+      "actual_requests": 26,
+      "unique_eos": 24,
+      "verified_raw_files": 78,
+      "repeat_controls_exact": 2,
+      "result_sha256": "6923a5349440e26d9a204c2bfebacdfba786b27e6d163a38cf34157510a2ca54",
+      "readback_job": "job_01M94C2B3C006XECMHXREZJHA3",
+      "receipt_commit": "6383a977a5cb646133efa68eb1a21662cd61fec4",
+      "role_counts": {
+        "teacher": {
+          "correct": 12,
+          "total": 12,
+          "pairs": 6,
+          "requests": 6,
+          "prospective_pairs": 3,
+          "completion_pairs": 3
+        },
+        "fusion": {
+          "correct": 9,
+          "total": 12,
+          "pairs": 3,
+          "requests": 3,
+          "prospective_pairs": 0,
+          "completion_pairs": 3
+        }
+      },
+      "fusion_equal_text_pairs": 3
     }
   }
 }
