@@ -1,0 +1,82 @@
+{
+  "status": "I31_SOURCE_GROUNDED_BUILDER_FACT_CONTRACT_BEFORE_OUTPUT_READBACK",
+  "selection_sha256": "b4530f533ac54d77155e2992144b59839e1cbb4c3b479a20fa9824d70d5838aa",
+  "panel_sha256": "2d2114ff5931f1c2c2dc044d81fd367fbedde22549bfbd4ac20acaa40b795004",
+  "selection_readback_job": "job_01M94AZ4M900MJVQ4DS0NDXN80",
+  "rows": [
+    {
+      "id": "gemini-scale01-my-zh-000650",
+      "stratum": "money",
+      "required_source_facts": "BL-2026-1102；12月15日之前；发票提交/交付义务，不将其理解为15日当天或之后。",
+      "review_note": "发票语境的具体动词可有歧义；仅对明确日期、编号和义务裁决。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001494",
+      "stratum": "money",
+      "required_source_facts": "月租180万缅元（18×10万）；两层商铺；三年租期。",
+      "review_note": "允许180万、1,800,000等精确等值表示。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000755",
+      "stratum": "money",
+      "required_source_facts": "应付总额3,780,000缅元；月结单ST-2026-11；物流公司。",
+      "review_note": "公司译名可合理音译；不能改金额、币种或单号。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001294",
+      "stratum": "money",
+      "required_source_facts": "买方要求收货后60天付款；我方最多30天；14天内付款可获2%折扣。",
+      "review_note": "明确四个数值与各自角色、否定/条件方向。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001685",
+      "stratum": "time",
+      "required_source_facts": "活动日期14日；邀请函误写星期日；实际星期六；行政部门已澄清。",
+      "review_note": "不根据现实日历擅自纠正源文。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000931",
+      "stratum": "time",
+      "required_source_facts": "今天特色海鲜汤可能在晚上7点左右售罄。",
+      "review_note": "保留约数和可能性，不强求译文措辞。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001835",
+      "stratum": "time",
+      "required_source_facts": "事故发生后24小时内；申请车险理赔；同时提交警方记录。",
+      "review_note": "保留起算事件与时限。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000040",
+      "stratum": "time",
+      "required_source_facts": "入住日前48小时内取消酒店预订；扣首晚房费。",
+      "review_note": "不得翻转时间方向或扩大扣费范围。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001592",
+      "stratum": "other",
+      "required_source_facts": "地址门牌25号；甘马育镇区、指定道路；分仓库。",
+      "review_note": "音译合理变体不算数值错误。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001396",
+      "stratum": "other",
+      "required_source_facts": "运输合同TR-905；每个集装箱最多22吨。",
+      "review_note": "保留上限和计量对象。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001493",
+      "stratum": "other",
+      "required_source_facts": "大型蓄水池最多15000加仑水。",
+      "review_note": "允许15,000或1.5万，不能变更加仑量纲。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001026",
+      "stratum": "other",
+      "required_source_facts": "立即将客人行李送往412号房间。",
+      "review_note": "保留房号、动作和紧急性。"
+    }
+  ],
+  "decision_rule": "Per arm: PASS only if all explicit numeric facts/units/roles in scope retained; FAIL if any definite error, HOLD if genuinely ambiguous. Report original-fail to normalized-pass separately from original-pass to normalized-fail; report nonnumeric collateral semantic changes independently. No general promotion from 12 selected TRAIN sources.",
+  "limits": "Source-grounded builder contract, not independent gold. Strata assigned by lexical markers, not semantic classes; money stratum includes invoice deadline. No actual outputs examined in this contract."
+}
