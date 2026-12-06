@@ -629,7 +629,7 @@
     {
       "id": "I39",
       "priority": "P0",
-      "state": "ACTUAL_NATURAL_BRANCH_ROUTE_CAPTURE_RUNNING",
+      "state": "COMPLETE_SCOPED_VALID_BRANCH_ROUTES_NO_CAUSAL_ADMISSION",
       "depends_on": [
         "I38",
         "I11",
@@ -641,6 +641,21 @@
       "deliverable": "Four fresh I38 sources with observed Fusion output branches, eight exact prefixes, 32 teacher/Fusion off/on capture files; actual layer expert IDs, routing overlap, removed mass and observer controls",
       "accept": "Pin I38 raw outputs and common target token prefix, preserve source prompts, verify observer KL <= .01 and off/on argmax match; Fusion off argmax must reproduce actual natural next token. Map student physical IDs to original robust64 IDs, compare all47 MoE layers and positive/negative controls. Teacher receives forced student prefix; first divergence not necessarily term boundary.",
       "stop": "No interpretation of invalid witness pairs, no causal contribution inference from route frequency, no mask or training admission without distinct causal evidence, no K48 or promotion."
+    },
+    {
+      "id": "I40",
+      "priority": "P0",
+      "state": "ACTUAL_SAME_STATE_EXPERT_COMPONENT_CPU_RUNNING",
+      "depends_on": [
+        "I39",
+        "I15"
+      ],
+      "condition": "I39 four valid actual natural branch pairs, removed-mass changes not monotonic with recovery; reuse verified captures",
+      "resource": "CPU_EXACT_GGUF_REUSE_NO_NEW_CAPTURE",
+      "title": "源文表达变化的同隐藏状态专家输出贡献分解",
+      "deliverable": "Eight real states at four fixed layers3/15/30/33, 32 reconstructed local output comparisons, four discrepancy components, individual deleted expert weighted vectors and local oracle remaining discrepancy",
+      "accept": "Exact model/mask/capture hashes, observer and natural token witness, original expert IDs; teacher router match and teacher/student reconstruction error <=.15; decomposition identity; all eight states including controls at each layer. Local oracle not causal semantics.",
+      "stop": "No inference intervention, mask or weight change from local oracle alone. Only consider bounded causal test if actual verified evidence supports specific nonredundant contribution. No K48 or promotion."
     }
   ],
   "latest_wave": {
@@ -2878,7 +2893,7 @@
       "terminal_receipt": "c96a25bbf6ffdb7a8d30a560a0b06340afd1ad1b"
     },
     "I39": {
-      "status": "ACTUAL_NATURAL_BRANCH_ROUTE_CAPTURE_RUNNING",
+      "status": "COMPLETE_SCOPED_VALID_BRANCH_ROUTES_NO_CAUSAL_ADMISSION",
       "code_commit": "45b4f492f11758889c8acbdd17edcf1272a79ef4",
       "code_sha256": "ac0a30182481269ffe16870ab888a9543e190a401f13f97ad3499ed38d02adee",
       "controller_commit": "21a43ab27f1d424fd24855aecfd384532aafc68c",
@@ -2906,7 +2921,47 @@
       "progress_receipt": "c96a25bbf6ffdb7a8d30a560a0b06340afd1ad1b",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual terminal and valid witness pairs, compare mapped expert routes and removed mass across recovered/regression/retained controls. No causal claim or weight update without intervention evidence."
+      "next_action": "I40 same-hidden weighted expert output and reconstruction, not activation-based ranking.",
+      "execution_exit": 0,
+      "actual_capture_files": 32,
+      "verified_raw_files": 32,
+      "valid_pairs": 4,
+      "natural_fusion_witnesses": 8,
+      "observer_controls_pass": 16,
+      "max_observer_kl": 0.004331212490091973,
+      "terminal_readback_job": "job_01M94Y5RCF00TS1HM0V9W82V8C",
+      "result_sha256": "79982e1f1403963d1b5ec5065cd400ba735b26c104c9b21c3a90c8467c0b2893",
+      "mean_removed_mass_delta": [
+        0.006811897754415879,
+        -0.017274019548848187,
+        -0.006656865561355537,
+        0.009718625488763111
+      ],
+      "terminal_receipt": "edd9553a136d3d3c1b5fefdc519d19f2d76bca7a"
+    },
+    "I40": {
+      "status": "ACTUAL_SAME_STATE_EXPERT_COMPONENT_CPU_RUNNING",
+      "code_commit": "f5fc72886c38fc21205cece69244951ed470c2a2",
+      "code_sha256": "3c738cac67a4653d0360249af723ce6d17f52e9761d1e8288270139e5efc9a11",
+      "execution_job": "job_01M94Y84BD00JX1W6T015Y6RSR",
+      "source_result_sha256": "79982e1f1403963d1b5ec5065cd400ba735b26c104c9b21c3a90c8467c0b2893",
+      "layers": [
+        3,
+        15,
+        30,
+        33
+      ],
+      "states": 8,
+      "expected_layer_states": 32,
+      "expected_reused_captures": 32,
+      "cpu_lease_observed_utc": "2026-12-06T05:46:57Z",
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 101297238016,
+      "resource_observation_utc": "2026-12-06T05:46:00Z",
+      "progress_receipt": "edd9553a136d3d3c1b5fefdc519d19f2d76bca7a",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual CPU terminal, verify reconstruction and component/expert contributions across controls; no causal claim or redundant GPU capture."
     }
   }
 }
