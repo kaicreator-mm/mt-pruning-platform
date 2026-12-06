@@ -3558,6 +3558,49 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Source-grounded high-frequency fact/term recovery and retention; historical TRAIN screen only; no further I48 sweep, no automatic training or K48."
+    },
+    "I50": {
+      "status": "COMPLETE_SCOPED_LITERAL_VALUE_RECOVERY_POSITIVE_RETENTION_FAIL_NO_PROMOTION",
+      "code_commit": "6f36261f94291bb4702384fe0a961f59baa4c963",
+      "test_commit": "0ab85aa48a1ccf4866ac3d9d8ae2abf1d2f65419",
+      "controller_commit": "1df6805068f8daed380f85d278ee649a2f86bb9e",
+      "failed_transport_job": "job_01M9548TS300AET4VE3XKAF7B1",
+      "failed_transport_exit": 255,
+      "execution_job": "job_01M954GN9000QXCPBQ3QK0TQPF",
+      "execution_exit": 0,
+      "local_tests_pass": 8,
+      "deployed_tests_pass": 8,
+      "synthetic_roundtrips": 1000,
+      "mutation_rejections": 4000,
+      "plan_sha256": "dbef6ab2629ee292df775e48e882e20cb411c53fbd7c3e8b45b0cb712e0216e0",
+      "actual_pairs": 12,
+      "actual_unique": 24,
+      "actual_requests": 26,
+      "verified_raw_files": 78,
+      "marker_guard_pass": 12,
+      "literal_occurrences": 23,
+      "value_recovery_pairs": 5,
+      "additional_source_only_pairs": 8,
+      "additional_value_recovery_pairs": 4,
+      "observed_collateral_regressions": 1,
+      "chrF_pp": {
+        "zh_my": {
+          "raw": 48.92811613956824,
+          "restored": 44.447598758123846
+        },
+        "my_zh": {
+          "raw": 28.281470179483993,
+          "restored": 29.745149512777292
+        }
+      },
+      "peak_vram_mib": 11293,
+      "decode_tok_s": 114.25896712101625,
+      "result_sha256": "c32118d6d762c736cbb2ebdaa636cedf7dd6c20a088effe2d0ccc156c41cd5f8",
+      "receipt": "c17942a733ba46c6d30618824b19416dabc9ddf1",
+      "readback_job": "job_01M954N9TD00WHHR8RZ7CEA4G8",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "No default marker policy; retention failure. One distinct bounded source-only coverage extension for common attached identifiers/written temporal quantities only with safe coverage and source-distinct retention; otherwise stop marker route. Continue neural high-frequency fact/term recovery, no marker spelling sweep, no K48 promotion."
     }
   }
 }
