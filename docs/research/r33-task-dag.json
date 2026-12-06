@@ -53,7 +53,7 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [],
-    "no_claim": "R33-LA1 active, L05 complete scoped, L06 tested pure CPU math and gate; actual model replay blocked, no new GPU admission. Original L02/D02 terminal negatives retained."
+    "no_claim": "L06 production-format synthetic component integration passed, actual read-only result absent; real model replay remains blocked. No GPU/L07 admission; prior gates unchanged."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -514,7 +514,7 @@
       "accept": "有限值、完整源组与权重指纹；原路由/归一化重建达标；每方向相对Top8局部误差改善>=1%，最差源退化<=5%；保护组不降；同状态拆分等价；成本显式记录。历史代理不能代替真实译文",
       "stop": "重建失败先定位；若明确负结果关闭本配置，不调整gamma/层数/专家强制多样性；执行阻断不当算法失败",
       "condition": "L05存在具体证据；只做一个冻结配置，真实回放仍须正常授权执行",
-      "state": "HOLD_ACTUAL_REPLAY_EXECUTION_BLOCKED_LOCAL_TEST_PASS"
+      "state": "HOLD_ACTUAL_REPLAY_EXECUTION_BLOCKED_LOCAL_INTEGRATION_PASS"
     },
     {
       "id": "L07",
@@ -1253,6 +1253,31 @@
       "actual_replay": "BLOCKED_NO_RESULT",
       "admitted": false,
       "next": "Authorized normal execution of one fixed L06 real replay, no duplicate or bypass; if local proxy passes only consider L07 fresh native panel, otherwise close config. Other branches remain at evidence-gated states."
+    },
+    "wave15": {
+      "status": "L06_LOCAL_CAPTURE_CONTRACT_INTEGRATION_PASS_ACTUAL_RESULT_ABSENT",
+      "receipt": "0d251e6fd876fddcd0583a6a68ee7afc6cfa36ad",
+      "contract_commit": "f209cdb5cff426cd58c6a67f5de3ea4709a99af1",
+      "contract_blob": "92a8c9f390ff20d87079008933f54981730be2ba",
+      "test_commit": "19e3132c90bbef2a9e4e851ed608d2890fd29915",
+      "test_blob": "0d6125ff61309758655d06a0b48ee26613a1d0fa",
+      "replay_commit": "11f0f81ae9fc3555748e11ce016a4f31a36a688a",
+      "replay_blob": "39105dbd6538c618b9fe7333ed2300fd1f310a94",
+      "fixture": {
+        "tensors_per_record": 378,
+        "logit_width": 120832,
+        "hidden_width": 2048,
+        "selected_positions": 3,
+        "rejected_malformed": 13,
+        "core_rc": 0,
+        "integration_rc": 0,
+        "initial_failure": "collinear fixture canceled by RMSNorm; fixture corrected, algorithm unchanged"
+      },
+      "route_weight_bridge_relative_max_limit": 0.02,
+      "read_only_job": "job_01M96H254200KAZ2AZWTJDC8EK",
+      "actual_replay": "NO_EXISTING_L06_RESULT",
+      "admitted": false,
+      "next": "Actual L06 weight replay is the remaining evidence prerequisite; await normal authorized execution availability, do not bypass or substitute more synthetic tests. No L07/GPU without local actual gate and fresh prospective panel."
     }
   },
   "amendment": {
