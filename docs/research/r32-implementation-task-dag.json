@@ -595,6 +595,22 @@
       "deliverable": "9 fit pairs, 4 hold pairs, 18 bilateral replay rows; actual Fusion baseline; matched CE/source-contrast training, terminal checkpoint and scoped held evaluation",
       "accept": "Identical primary data and optimizer schedule; finite exact serial gradients; bridge margin relevance gate, both terminal receipts, held role/fact protection; broader actual bilateral quality only if justified",
       "stop": "Fail closed on gate or training failure; no promotion on fit-only benefit or retention regression; no K48."
+    },
+    {
+      "id": "I37",
+      "priority": "P0",
+      "state": "ACTUAL_FROZEN_LEXICAL_CONTEXT_EVAL_RUNNING",
+      "depends_on": [
+        "I36",
+        "I31",
+        "I33"
+      ],
+      "condition": "I36 bounded negative terminal, I31 scoped source-form evidence and I33 teacher-relative gap; common nonnumeric lexical/context mechanism distinct from previous recovery objective",
+      "resource": "CPU_PREPARE_SHARED_GPU_PAIRED",
+      "title": "词汇成分可访问性与上下文组合保真诊断",
+      "deliverable": "Six source-distinct TRAIN sources, isolated lexical constituent and full contextual source, 26 actual requests including repeats, verified raw evidence and source-level local term classification",
+      "accept": "Source-only selection before outputs, prior base IDs/source hashes excluded, exact original prompt roundtrip, identical model profile across each intervention, same requests across teacher/Fusion; local term semantics and collateral context facts separated; no inherited full-source reference for phrase",
+      "stop": "Diagnostic only; no new training or promotion. If no repeatable teacher-relative context gap, stop mechanism; shared lexical failure not pruning-only; retain Fusion, no K48."
     }
   ],
   "latest_wave": {
@@ -2725,6 +2741,30 @@
       "broad_admission_sha256": "26cc294e4aa012ce93f95848608c9c5fe6e3afe90176047653396fc6f3bd8ed2",
       "broad_admitted_arms": [],
       "broad_gpu_dispatched": false
+    },
+    "I37": {
+      "status": "ACTUAL_FROZEN_LEXICAL_CONTEXT_EVAL_RUNNING",
+      "code_commit": "4c767737a0c52f359ff0d6cac4f62f9bdc86184f",
+      "code_sha256": "38e9d7177b94b3bd6e0ab3ac66a8424b1819529135a9a7812a03b8614cf30d27",
+      "execution_job": "job_01M94FZDB000WHE423R6RD7SS5",
+      "prepare_exit": 0,
+      "readback_job": "job_01M94G01M7005AEK6QRF7VXYG8",
+      "panel_sha256": "3711fb4f795c081eb2b52603be80a0562ba5f923ec6ec732d2ecae0e49f553f3",
+      "contract_sha256": "f36b9df409d3399c52d9f2c991d568aeed4827d70e0ff1f915e42ac375224bf1",
+      "plan_sha256": "0e01fe938a7153f9d466cb26948259d364ed20d3462110765695f72fcbd1620b",
+      "prior_train_ids": 116,
+      "prior_journals": 55,
+      "source_cases": 6,
+      "expected_variants": 12,
+      "expected_requests": 26,
+      "actual_fusion_requests_observed": 1,
+      "resource_observed_gpu_mib": 11293,
+      "resource_observed_free_bytes": 104252014592,
+      "resource_observation_utc": "2026-12-06T01:37:52Z",
+      "progress_receipt": "7e643649bbf8c7bb829dd595538c45b126d8dca3",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual terminal and local term semantic classification in both contexts and both models. No new weights or broad evaluation until distinct evidence."
     }
   }
 }
