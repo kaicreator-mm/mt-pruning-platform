@@ -53,9 +53,9 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "D03"
+      "C02"
     ],
-    "no_claim": "D03 anchor preflight and 7 CE step receipts; paired optimizer terminal pending; actual conditional continuation waiting, no export/eval claim."
+    "no_claim": "D03 matched optimizer, exact physical export and native paired terminal actual; both rejected by sufficient required capability/length gates; no exhaustive semantic pass or native200. C02 source feasibility active, no ragged prototype or GPU candidate yet."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -149,7 +149,7 @@
       "accept": "遵守每层≤64；只有平均K<64才可在此上限内非均匀；I17路由覆盖负结果不重跑；功能/真实任务收益与runtime支持均成立",
       "stop": "平均64且某层>64需Owner明确批准；无收益或不支持停止，不把mask当物理压缩",
       "condition": "",
-      "state": "PENDING"
+      "state": "ACTIVE_ACTUAL_RUNTIME_BOUNDARY_FEASIBILITY"
     },
     {
       "id": "C03",
@@ -235,7 +235,7 @@
       "accept": "同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑",
       "stop": "质量或保护失败则关闭该配置；不自动扩大数据或步数",
       "condition": "选定新假设，所需数据已实际准入；若依赖E02必须先完成E02",
-      "state": "RUNNING_MATCHED_FACT_POSITION_AND_CE_OPTIMIZER"
+      "state": "COMPLETE_SCOPED_MATCHED_ACTUAL_NEGATIVE"
     },
     {
       "id": "N01",
@@ -393,7 +393,7 @@
       "accept": "至少一个候选满足对应来源交付和正向局部证据，准确SHA/实际字节/形状/原始ID/冻结张量/可运行；保留无训练对照",
       "stop": "不等待所有研究分支；失败停止对应批次，不污染Fusion",
       "condition": "ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合",
-      "state": "COMPLETE_FIRST_PHYSICAL_CANDIDATE"
+      "state": "COMPLETE_THREE_PHYSICAL_CANDIDATES_SCOPED"
     },
     {
       "id": "G01",
@@ -407,7 +407,7 @@
       "accept": "两方向≥39.069/21.135；无实质严重语义/保留退化；native200开发非正式测试；不得用方向平均抵消",
       "stop": "小面板失败只关闭该候选；不重复跑同模型或扩大诊断",
       "condition": "",
-      "state": "COMPLETE_SCOPED_CANDIDATE_REJECTED"
+      "state": "COMPLETE_SCOPED_C01_AND_D03_CANDIDATES_REJECTED"
     },
     {
       "id": "G02",
@@ -421,7 +421,7 @@
       "accept": "冻结同一协议、V100 16GiB和现有资源门槛；区分真实物理压缩、外部表和计算增加",
       "stop": "不能在目标硬件运行或明显成本退化则不晋级",
       "condition": "",
-      "state": "COMPLETE_SCOPED_SAME_CANDIDATE_RUNTIME_FEASIBLE"
+      "state": "COMPLETE_SCOPED_C01_D03_RUNTIME_FEASIBLE"
     },
     {
       "id": "X01",
@@ -813,7 +813,7 @@
       },
       "D03": {
         "job": "job_01M96ATH3100HPP13DG1CCY9D2",
-        "status": "ACTUAL_ANCHOR_PREFLIGHT_CE7_RECEIPTS_PAIRED_RUNNING",
+        "status": "COMPLETE_ACTUAL_MATCHED_NEGATIVE",
         "readback_job": "job_01M96AXXKQ003BTW88JT82QREJ",
         "arms": [
           "ce",
@@ -824,18 +824,19 @@
         "objective": "matched full CE vs fact span CE + nonspan coarse KL; identical correct native replay",
         "tests": 2,
         "export": {
-          "status": "PREPARED_NOT_EXECUTED",
-          "commit": "ad3cdba2f9320f9fdd6e484ede36aba6ace1e538",
-          "tests": 2
+          "status": "COMPLETE_ACTUAL_PAIRED",
+          "sha256": "42b3d09e416c45d7c8967d0a1611d6bdd8f707867b57a3554405ed68f7c9c41a"
         },
         "preflight_sha256": "f3da1f64cebac8533f33054383958a801a16a61ff77c3b86bc92a66912f494de",
         "ce_step_receipts": 7,
-        "paired_terminal": false
+        "paired_terminal": false,
+        "training_complete_sha256": "cecfd4efb5d56faeae4bda42183c70113d94e8e1eba87e7937c5aba92659d74f",
+        "quality": "REJECTED_BOTH"
       },
       "next": "Read actual D03 two-arm terminal. Gated exact physical export and actual fixed40/dev32 paired translation and retention; no duplicate training or native200 before quality. H01 blocked H02 deferred."
     },
     "wave07": {
-      "status": "ACTUAL_D03_RUNNING_AND_EVALUATION_CONTINUATION_DISPATCHED",
+      "status": "COMPLETE_ACTUAL_CONTINUATION",
       "receipt": "4aaed18da44efbc366a7d4c688c0a92572fc9a38",
       "training": {
         "job": "job_01M96ATH3100HPP13DG1CCY9D2",
@@ -843,7 +844,8 @@
         "ce_step_receipts": 7,
         "fact_step_receipts_at_readback": 0,
         "gpu_used_mib": 12553,
-        "paired_terminal": false
+        "paired_terminal": true,
+        "fact_step_receipts": 7
       },
       "evaluation": {
         "gap_panel_sha256": "939699b65c1352c72e3f30bb19898fc936fe31588c23a60664675f5d13140a9a",
@@ -862,13 +864,78 @@
       },
       "continuation": {
         "job": "job_01M96BCB0K00PND21SM4QTA8KM",
-        "status": "ACTUAL_DEPENDENCY_WAIT_NO_SHARED_LEASE",
+        "status": "COMPLETE_ACTUAL_RC0",
         "controller_commit": "5db3f821a831e5d9041c8b58ce04cf29d133be1e",
         "initial_dispatch": "REFUSED_ACCOUNT_CONCURRENT_JOB_CAP_NO_JOB_STARTED",
-        "export": "NOT_EXECUTED",
-        "eval": "NOT_EXECUTED"
+        "export": "COMPLETE_ACTUAL",
+        "eval": "COMPLETE_ACTUAL"
       },
       "next": "Read existing train/continuation terminal; no duplicate dispatch; exact physical candidates and actual source review if valid; no native200/H01 until appropriate gates."
+    },
+    "wave08": {
+      "status": "ACTUAL_D03_TERMINAL_NEGATIVE_C02_FEASIBILITY_ENTRY",
+      "receipt": "082e46a7106a410cafab6db39d61b6a6afc036e0",
+      "D03": {
+        "train_job": "job_01M96ATH3100HPP13DG1CCY9D2",
+        "training_sha256": "cecfd4efb5d56faeae4bda42183c70113d94e8e1eba87e7937c5aba92659d74f",
+        "export_sha256": "42b3d09e416c45d7c8967d0a1611d6bdd8f707867b57a3554405ed68f7c9c41a",
+        "arms": {
+          "ce": {
+            "model_sha256": "31f81a7f87336f409116d9bf66a608b5c959e4198507a6e0b0cc7aeef6e757a9",
+            "checkpoint_sha256": "8b3c95dbe4cc04e07efc14d118a592732d2f04e25903f01cac4f40a5538da42a",
+            "peak_reserved_mib": 12160
+          },
+          "fact": {
+            "model_sha256": "5f811e1857d2b1cc581df8e316b4e98746ed28dbbf3b5fea742bd90c923b715f",
+            "checkpoint_sha256": "6e30ff5dc185183d776b06bb542849aa248e39789938e77897676d1c1620d652",
+            "peak_reserved_mib": 12282
+          }
+        },
+        "eval_job": "job_01M96BCB0K00PND21SM4QTA8KM",
+        "paired_sha256": "16608de36e8a7d621e4294ee11b1d7443125363d3648adc938f5cd886ca885ae",
+        "new_requests": 200,
+        "new_raw": 600,
+        "prior_raw": 804,
+        "necessary_gate_commit": "135d1fceb1fac93c5b339f0436f6b764722c2bf0",
+        "exact_anchor_nonpass_blockers": [
+          6,
+          5
+        ],
+        "length_finishes": [
+          2,
+          0
+        ],
+        "dev_chrf": {
+          "fusion": [
+            46.990074180333394,
+            31.669417595091083
+          ],
+          "ce": [
+            45.62393834777845,
+            31.035822317371757
+          ],
+          "fact": [
+            45.432268896694374,
+            31.642923317851253
+          ]
+        },
+        "admitted": [
+          false,
+          false
+        ],
+        "scope": "decisive necessary failure, no full82 semantic gate"
+      },
+      "C02": {
+        "state": "ACTIVE_ACTUAL_RUNTIME_BOUNDARY_FEASIBILITY",
+        "readback_job": "job_01M96CBXWW008W6DM2H4BTXZPQ",
+        "prior_i17_sha256": "67b9935e7b9e7db9f0aab59e4a9124b118cef4d70d3aa02351c29963dbfd75de",
+        "runtime_hyv3_sha256": "7bab12001749fbff698abeefce202b40ebe5b204b7e6ffb828e63212b9fef4a2",
+        "prior_proxy_gate": false,
+        "max_expert_per_layer": 64,
+        "ragged_runtime": "NOT_SUPPORTED_BY_EXISTING_GLOBAL_SHAPE_CONTRACT",
+        "prototype": "NOT_EXECUTED"
+      },
+      "next": "C02 exact byte budget and minimal native shape/runtime feasibility with distinct functional evidence; no old proxy rerun or full engineering before rationale. D02 held, conditional branches unchanged; H01 blocked H02 deferred."
     }
   }
 }
