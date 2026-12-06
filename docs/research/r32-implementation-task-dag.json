@@ -553,6 +553,34 @@
       "deliverable": "Six source-distinct TRAIN pairs; actual 26 requests and 78 reverified raw files; teacher 6/6 pairs vs Fusion 3/6, prospective 3/3 vs 0/3, completion controls both 3/3.",
       "accept": "Exclude prior base IDs and matching source hashes; compare source-grounded roles and non-role facts independently; verify exact requests, runtime profiles, raw hashes and repeats; no teacher-as-gold or pruning-only attribution",
       "stop": "No new training or promotion before actual terminal evidence and source-grounded review; if no transfer stop speech-act extension."
+    },
+    {
+      "id": "I34",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_SUPERVISION_CENSUS_IMBALANCED",
+      "depends_on": [
+        "I33"
+      ],
+      "condition": "Existing K128 prospective supervision availability before weight recovery",
+      "resource": "CPU_HISTORICAL_EVIDENCE",
+      "title": "现有教师监督样本盘点与类别平衡评估",
+      "deliverable": "37 exact historical teacher records, 111 verified raw files; 27 requests, 4 completed, 6 future",
+      "accept": "Exact source and prompt identities, prior base/hash exclusion, role and fact separate",
+      "stop": "Imbalanced natural future pool; build source-paired supervision rather than train directly."
+    },
+    {
+      "id": "I35",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_PAIRED_TEACHER_DATA_CANDIDATES",
+      "depends_on": [
+        "I34"
+      ],
+      "condition": "I34 natural future imbalance",
+      "resource": "CPU_PREPARE_SHARED_GPU_TEACHER_ONLY",
+      "title": "配对语义教师监督生成与保真筛选",
+      "deliverable": "16 fixed source pairs, 17 new teacher requests, 51 raw files, 9 fit candidate pairs and 4 hold pairs",
+      "accept": "Freeze source split before outcomes, exact tokenizer and teacher evidence, exclude uncertain full facts, never train held sources",
+      "stop": "No weight training until matched CE/recovery and bilateral retention replay implemented; no promotion."
     }
   ],
   "latest_wave": {
@@ -2529,6 +2557,42 @@
         }
       },
       "fusion_equal_text_pairs": 3
+    },
+    "I34": {
+      "status": "COMPLETE_SCOPED_SUPERVISION_CENSUS_IMBALANCED",
+      "code_commit": "9f812b774dcd2cbea9a981170ee9dc2c1cdfa253",
+      "execution_job": "job_01M94CBQVG009R1S20WRGX370T",
+      "result_sha256": "574a7d72ed900946664a8769d18beeec2745323d7eb7afea615602f2696742ec",
+      "receipt_commit": "60c5cf5c5012c512354943e22c8af71c0406cf9a",
+      "prior_ids": 82,
+      "teacher_rows": 37,
+      "raw_files": 111,
+      "eligible": {
+        "request": 27,
+        "completed": 4,
+        "future": 6
+      },
+      "new_gpu_requests": 0
+    },
+    "I35": {
+      "status": "COMPLETE_SCOPED_PAIRED_TEACHER_DATA_CANDIDATES",
+      "code_commit": "2db0c861275d312b414147f07130585b17e20292",
+      "prepare_job": "job_01M94CEP1Q00QST9VT121XHWVN",
+      "execution_job": "job_01M94CF8SD00FX9QQASGNNRZEZ",
+      "readback_job": "job_01M94CGSXY00KK4FFB1TNZJP3W",
+      "result_sha256": "2a85bcc692f9e222db4e6847fdb1d385d0a46e922db1c31952440b0fb0673932",
+      "receipt_commit": "3ad220554238d5e3686918ac155089394d682748",
+      "actual_requests": 17,
+      "unique_eos": 16,
+      "raw_files": 51,
+      "fit_candidate_pairs": 9,
+      "fit_hold_pairs": 3,
+      "internal_hold_pairs": 4,
+      "strict_fact_hold_controls": 2,
+      "role_only_hold_controls": 2,
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Implement matched CE/source-conditioned role recovery plus bilateral independent replay and retained controls; no exposed targets, no repeated first-divergent weighting."
     }
   }
 }
