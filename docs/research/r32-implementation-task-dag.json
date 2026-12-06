@@ -720,7 +720,7 @@
     {
       "id": "I45",
       "priority": "P0",
-      "state": "ACTUAL_EXACT_SEMANTIC_STATE_CAPTURE_RUNNING",
+      "state": "COMPLETE_SCOPED_THREE_VALID_PAIRS_ONE_EXCLUDED",
       "depends_on": [
         "I44",
         "I43",
@@ -731,6 +731,20 @@
       "deliverable": "8 source variants,16 missing teacher/Fusion on captures, reused I43 off logits and valid observer controls, all48 layer residual/FFN differences",
       "accept": "Preserve original prefill and incremental steps, source/target lineage, exact off margin, KL<=.01/argmax match/margin error<=.25, interpret valid pairs only; source length/position differences recorded",
       "stop": "No direct attention or expert causal inference from layer distance; no model mutation, training, K48 or promotion."
+    },
+    {
+      "id": "I46",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_SIGNED_DIRECTIONAL_ACCOUNTING_LATE_BAND_HYPOTHESIS",
+      "depends_on": [
+        "I45",
+        "I22"
+      ],
+      "resource": "CPU_REUSE_CAPTURE_EXACT_GGUF_PAIR_ROWS",
+      "title": "实际语义决策方向的跨层有符号残差贡献核算",
+      "deliverable": "Six observer-valid model/source pairs,12 actual pair readouts,48-layer signed residual increments, MoE projection and non-MoE remainder, separate normalization and sum conservation",
+      "accept": "Exact capture/model pins, pair head and RMS norm lineage, actual on margin error<=.25, exact additive conservation; no full-vocabulary or causal claim, exclude invalid observer pairs",
+      "stop": "No mutation/training/promotion from directional projection. Next at most bounded reciprocal actual semantic decision intervention in late band, retain self and correct controls; no layer sweep."
     }
   ],
   "latest_wave": {
@@ -3279,10 +3293,12 @@
       "test_commit": "9cf883781b276248f3ae5d161c838946ca9b55a9",
       "receipt": "78cf440a95b39a396936f78fe8d1d50c7a9dd3db",
       "training_admitted": false,
-      "promoted": false
+      "promoted": false,
+      "deployed_tests_pass": 5,
+      "deployed_tests_job": "job_01M951FFPH00WZKK97JVCN48GD"
     },
     "I45": {
-      "status": "ACTUAL_EXACT_SEMANTIC_STATE_CAPTURE_RUNNING",
+      "status": "COMPLETE_SCOPED_THREE_VALID_PAIRS_ONE_EXCLUDED",
       "prepare_commit": "bfaad7b4833b00eb42be9911f169b3d2a747c73f",
       "analyze_commit": "7301b261adefa2b55d80e88bfb81effc5048cf67",
       "controller_commit": "5c8efd486517e23f1ad5ae0d9329411cb4bfdf9a",
@@ -3299,7 +3315,56 @@
       "receipt": "78cf440a95b39a396936f78fe8d1d50c7a9dd3db",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual terminal, validate original I43 decision logits and observer controls; compare valid same-model source-form residual/FFN changes without causal attribution."
+      "next_action": "I46 use valid states and actual head direction, not geometric distance as quality.",
+      "execution_exit": 0,
+      "teacher_exit": 0,
+      "fusion_exit": 0,
+      "analysis_exit": 0,
+      "actual_capture_files": 16,
+      "verified_raw_files": 16,
+      "result_sha256": "df6e1291e4d1ef694bf64fb8a2a95e05fafe8d9935d98d16b06f96d226a3604e",
+      "terminal_readback_job": "job_01M951BRRC00X22GJHK8DKGE7V",
+      "argmax_matches": 16,
+      "observer_pass": 13,
+      "complete_valid_pairs": 3,
+      "excluded_pair": "000035",
+      "max_observer_kl": 0.010903057790164088,
+      "terminal_receipt": "ee80a74f513395327d4eb090da7cc36a5184e26e"
+    },
+    "I46": {
+      "status": "COMPLETE_SCOPED_SIGNED_DIRECTIONAL_ACCOUNTING_LATE_BAND_HYPOTHESIS",
+      "code_commit": "f76a5abbcdabb068ebae473f2c3cd4564629e68c",
+      "code_sha256": "359eceb9f9e800e19445d9d18ea03f3250f13c6bcf7987a29bd43d088747d83e",
+      "execution_job": "job_01M951FFPH00WZKK97JVCN48GD",
+      "execution_exit": 0,
+      "readback_job": "job_01M951H1J000JP9D31AQGQSMS3",
+      "result_sha256": "fa5dd3cdccd7d3ab979ba60868f8a0d8bf25b034f28bf04b44b20f318d58efff",
+      "verified_raw_files": 16,
+      "valid_model_source_pairs": 6,
+      "actual_pair_readouts": 12,
+      "max_pair_margin_error": 0.020951968878753835,
+      "fusion_l40_47_signed_residual": [
+        3.758749942557434,
+        4.297914781829475,
+        -0.5701495795478202
+      ],
+      "fusion_total_interactions": [
+        4.1697861405606105,
+        5.303098662801436,
+        -1.429520009752926
+      ],
+      "teacher_l40_47_signed_residual": [
+        8.598088804325792,
+        6.231692499995781,
+        -9.161966481654705
+      ],
+      "resource_observed_gpu_mib": 0,
+      "resource_observed_free_bytes": 98950164480,
+      "resource_observation_utc": "2026-12-06T06:44:16Z",
+      "receipt": "ee80a74f513395327d4eb090da7cc36a5184e26e",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "One bounded reciprocal late-band actual semantic distinct decision intervention with exact original schedule/self/observer/retained controls; no layer sweep or production claims. Earlier state may mediate late output; projection is not causal. Preserve Fusion."
     }
   }
 }
