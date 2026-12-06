@@ -53,9 +53,10 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "B02"
+      "G01",
+      "G02"
     ],
-    "no_claim": "Wave02 actual CPU results; B02 outcome-linked capture running, not terminal. No new physical model/training/quality promotion."
+    "no_claim": "Actual first R33 physical candidate. G01/G02 dispatched after exact lease recovery; no new translation quality or promotion claim."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -105,7 +106,7 @@
       "accept": "区分频率、贡献、同状态干预、实际翻译；多源复现、双向及保留控制；局部相关不当因果",
       "stop": "只补足能改变候选选择的证据，不要求完整6144专家标签",
       "condition": "",
-      "state": "RUNNING_OUTCOME_LINKED_FUNCTIONAL_EXTENSION"
+      "state": "COMPLETE_SCOPED_ACTUAL_OUTCOME_LINKED_FUNCTIONAL_EVIDENCE"
     },
     {
       "id": "B03",
@@ -134,7 +135,7 @@
       "accept": "使用任务贡献与互补证据而非单一频率；同预算、同量化、同解码；相对既有mask有明确独立假设",
       "stop": "只换少量局部槽位的旧I20路线、旧Primary全转移不直接复跑",
       "condition": "",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_FUNCTIONAL_ADMISSION"
     },
     {
       "id": "C02",
@@ -393,7 +394,7 @@
       "accept": "至少一个候选满足对应来源交付和正向局部证据，准确SHA/实际字节/形状/原始ID/冻结张量/可运行；保留无训练对照",
       "stop": "不等待所有研究分支；失败停止对应批次，不污染Fusion",
       "condition": "ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合",
-      "state": "PENDING"
+      "state": "COMPLETE_FIRST_PHYSICAL_CANDIDATE"
     },
     {
       "id": "G01",
@@ -407,7 +408,7 @@
       "accept": "两方向≥39.069/21.135；无实质严重语义/保留退化；native200开发非正式测试；不得用方向平均抵消",
       "stop": "小面板失败只关闭该候选；不重复跑同模型或扩大诊断",
       "condition": "",
-      "state": "PENDING"
+      "state": "RUNNING_FIXED40_DEV32_ACTUAL_EVAL"
     },
     {
       "id": "G02",
@@ -421,7 +422,7 @@
       "accept": "冻结同一协议、V100 16GiB和现有资源门槛；区分真实物理压缩、外部表和计算增加",
       "stop": "不能在目标硬件运行或明显成本退化则不晋级",
       "condition": "",
-      "state": "PENDING"
+      "state": "RUNNING_SAME_CANDIDATE_RESOURCE_EVAL"
     },
     {
       "id": "X01",
@@ -525,14 +526,18 @@
         "old_capture_outcome_overlap": 0,
         "extension": {
           "job": "job_01M966F45S00ZBK1BDH1K4Q4PA",
-          "status": "ACTUAL_FUSION_GPU_RUNNING",
+          "status": "COMPLETE_ACTUAL_CAPTURE",
           "plan_sha256": "47c18f66539ce66b1aefe7b0d6e5dd3abbbd57717112b8bada9a3b15fdb000a0",
           "input_sha256": "9b0470dec96e7fdba5de527ab254ff9351d8e7d99de02a35b94c547d9bf963a3",
           "sources": 20,
           "positions_per_model": 347,
           "planned_raw_files": 40,
           "last_files_present_including_active": 6,
-          "readback_job": "job_01M966GNFG003C3APCF46XWR78"
+          "readback_job": "job_01M966GNFG003C3APCF46XWR78",
+          "capture_sha256": "fc39d98b1e0749dfb56d7c1e44f3c7c4472b1205c4ee07d8da8f5e9d2aad45d2",
+          "actual_files": 40,
+          "actual_positions": 694,
+          "actual_bytes": 1467928504
         }
       },
       "B03": {
@@ -567,6 +572,62 @@
         "admitted": false
       },
       "next": "Read active capture terminal. Actual same-state functional/retention-aware screen linked to fixed my-zh outcomes, distinct candidate C01; no arbitrary swap or proxy-only promotion. N03/E02/D02/D03 conditional; H01 blocked,H02 deferred."
+    },
+    "wave03": {
+      "status": "ACTUAL_B02_C01_F01_COMPLETE_G01_G02_RUNNING",
+      "receipt": "76694e7e207e2555bd5e6a14a7fc60f8170e5538",
+      "B02": {
+        "job": "job_01M966F45S00ZBK1BDH1K4Q4PA",
+        "capture_sha256": "fc39d98b1e0749dfb56d7c1e44f3c7c4472b1205c4ee07d8da8f5e9d2aad45d2",
+        "sources": 20,
+        "files": 40,
+        "positions": 694
+      },
+      "C01": {
+        "job": "job_01M9676CGD007HR3J6VPMNQRSK",
+        "result_sha256": "3df5dc6677f84bc193ec169b535023f47f265ee373736d1681d43978edda2ddd",
+        "mask_sha256": "01109fdbc5be76fd52cab8cb64a499f764bf84a16f50232d7be3b6afd27218c4",
+        "tests": 3,
+        "admitted": true,
+        "layers": [
+          3,
+          6,
+          15
+        ],
+        "changed_slots": 1,
+        "swap": {
+          "layer": 15,
+          "remove": 90,
+          "add": 83
+        },
+        "dev_gain": {
+          "zh-my": 0.11821339198884107,
+          "my-zh": 0.15114359871099092
+        },
+        "protected_gain": 0.16447093916673328,
+        "failed_gain": 0.16420587104654172,
+        "scope": "local same-state functional not translation"
+      },
+      "F01": {
+        "job": "job_01M967ATFX0064RFTRDQW3Z1E5",
+        "receipt_sha256": "093d310836ff09c06f895376710fa5fb92af1bdcefeca664dd6ee9bd9b94be26",
+        "model_sha256": "c4b7fa5fb9b72ddfe6213f22cfb2e2045469b86665f00a2df4f0cfa178c15a6c",
+        "bytes": 11294002976,
+        "patched_tensors": 5,
+        "unchanged_tensors": 761,
+        "tests": 2
+      },
+      "G01_G02": {
+        "initial_job": "job_01M967E4DZ00S2SVCC8TVTB7TM",
+        "initial_status": "STARTUP_LEASE_IDENTITY_REFUSAL_NO_INFERENCE",
+        "resume_job": "job_01M967JTMA0063368EEG6417DX",
+        "status": "ACTUAL_GPU_LEASE_ACQUIRED",
+        "fixed_plan_sha256": "f0f24fc0fa676eb5ac60349c7701d96deb57455d37c0b607348f1259491ce23f",
+        "dev_plan_sha256": "6bbd62efff6e3af0056910cc0599cd9ff7116c7a36716e2ff01231b05d3b0d4b",
+        "dev_panel_sha256": "8e88bb781a86d8d23b2d6f2271cf6999b39071b34cca408af02005aabad7f017",
+        "requests": 144
+      },
+      "next": "Read actual resumed evaluation terminal; all changed facts and collateral review, resource readback. Only then native200 if small-panel gate passes. No automatic H01. C02/D02 need distinct evidence."
     }
   }
 }
