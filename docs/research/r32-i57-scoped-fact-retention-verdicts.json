@@ -2,7 +2,7 @@
   "status": "BUILDER_SCOPED_I57_FIXED_I54_FACT_REVIEW_NOT_INDEPENDENT",
   "result_sha256": "6f01d792f45cbd19b29e19a2d4ee35aaed7e9a035ce085076cdd7673144eb806",
   "contract_commit": "342f7ed9b3534fd6be115cee814e6017c76880f2",
-  "limits": "Same named I54 facts, separately check collateral; 000163 collateral conservatively marked FAIL pending exact old address review, not used to assert definite new address loss. 001130 adds definite unsupported payment obligation. No independent gold, no native200 admission.",
+  "limits": "Same named I54 facts, separately check collateral. Exact baseline readback job_01M95PX6AV00TYTKTJMPKW0XQG confirms floor and closing weekday, minutes, and unsupported payment regressions. No independent gold, no native200 admission.",
   "rows": [
     {
       "id": "gemini-scale01-zh-my-000143",
@@ -23,7 +23,7 @@
       "role": "held",
       "fact": "FAIL",
       "collateral": "FAIL",
-      "note": "周二至周日恢复，但5:30变5点、周一闭馆变周日；14号二楼变14号七楼，原正确地址楼层是否保留需查原译文。保守不准入。"
+      "note": "周二至周日恢复，但5:30变5点；原 Fusion 正确保留二楼和周一闭馆，现七楼、周日闭馆，确认新增事实损坏。"
     },
     {
       "id": "gemini-scale01-zh-my-000843",
@@ -50,8 +50,8 @@
       "id": "gemini-scale01-my-zh-000970",
       "role": "held",
       "fact": "FAIL",
-      "collateral": "PASS",
-      "note": "8分20秒变6分20秒，分钟仍错误，秒数恢复；不算完整事实恢复。"
+      "collateral": "FAIL",
+      "note": "秒数2→20恢复，原正确的8分钟却变成6分钟；确认新增事实损坏。"
     },
     {
       "id": "gemini-scale01-my-zh-001781",
