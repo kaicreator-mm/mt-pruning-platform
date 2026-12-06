@@ -691,7 +691,7 @@
     {
       "id": "I43",
       "priority": "P0",
-      "state": "ACTUAL_CROSSED_SEMANTIC_PATH_CAPTURE_RUNNING",
+      "state": "COMPLETE_SCOPED_SOURCE_CONDITIONED_LOCAL_WINDOW_POSITIVE_NOT_PROMOTION",
       "depends_on": [
         "I42",
         "I38",
@@ -3131,7 +3131,7 @@
       "next_action": "Close selected L30 one-position oracle mechanism. Do not fit or sweep tested local correction. Next distinct mechanism: source-grounded semantic span decision and earliest source/context propagation, reuse existing evidence; first token proxy not semantic boundary. Preserve Fusion, I07 blocked/K48 paused."
     },
     "I43": {
-      "status": "ACTUAL_CROSSED_SEMANTIC_PATH_CAPTURE_RUNNING",
+      "status": "COMPLETE_SCOPED_SOURCE_CONDITIONED_LOCAL_WINDOW_POSITIVE_NOT_PROMOTION",
       "code_commit": "1f6da50553a09effe9b47a285fc785595b5a025b",
       "code_sha256": "e0464e1e5381711dd4bd30214b473be20e98c1045fa8a2bd3e91c8343cf607b8",
       "controller_commit": "2206110f3f71f109a80bbb4ddc8eb97c823f2903",
@@ -3152,14 +3152,61 @@
       "expected_paths_per_model": 16,
       "expected_capture_files": 32,
       "readback_job": "job_01M94ZVPWA00VKTXHC242S6J85",
-      "resource_observed_gpu_mib": 9179,
+      "resource_observed_gpu_mib": 0,
       "resource_observed_gpu_util_pct": 64,
-      "resource_observed_free_bytes": 101055389696,
-      "resource_observation_utc": "2026-12-06T06:15:06Z",
+      "resource_observed_free_bytes": 99601145856,
+      "resource_observation_utc": "2026-12-06T06:20:20Z",
       "progress_receipt": "d7319f4b0e512662c6cea8d9da1a22aad055601b",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual terminal, verify 32 raw captures and common prefix logits, compare fixed correct/contrast path source-interaction and separate first/tail/EOS/mean. No semantic recovery claim or training from conditional scores alone."
+      "next_action": "Reuse existing per-token logprobs to locate first distinct target token and strongest local window contributions, quantify concentration before any new bounded source/context propagation capture; no repeat wording sweep, training or model mutation.",
+      "execution_exit": 0,
+      "teacher_exit": 0,
+      "fusion_exit": 0,
+      "analysis_exit": 0,
+      "actual_paths": 32,
+      "paired_prefix_checks": 16,
+      "verified_capture_files": 32,
+      "result_sha256": "a5091b0bc216dc007f2e1202f0b3a7572e5c7c53b50dd42e9e498a6432face91",
+      "partition_module_commit": "9d5384f59d31c542acc1111656103a464e48d83b",
+      "partition_test_commit": "988db130a2da21fdc15630e620a9d2574438b776",
+      "partition_readback_commit": "55da59ad9475eee7f25c58636fe1e5fc674a462d",
+      "partition_readback_job": "job_01M9507Q2Y00CF2DTNYGZ0ZH8A",
+      "partition_result_sha256": "5044a8c4bc92683cb080e2881801d4b7197e5d7751b915ba588622a509cb9ed7",
+      "local_tests_pass": 6,
+      "remote_tests_pass": 6,
+      "local_window_deltas": {
+        "fusion": {
+          "context": [
+            -5.177812512247396,
+            -1.3353663248090557,
+            -1.630334927582428,
+            4.445525815777863
+          ],
+          "paraphrase": [
+            1.9111214300345862,
+            9.446138641742813,
+            -0.7931095018408092,
+            2.388907711711611
+          ]
+        },
+        "teacher": {
+          "context": [
+            0.3012587928986399,
+            15.349246787157108,
+            1.5433661258707434,
+            16.133581565644114
+          ],
+          "paraphrase": [
+            24.616739834902273,
+            27.045971616512958,
+            -0.8104702975694071,
+            10.106589297239477
+          ]
+        }
+      },
+      "first_scored_token_delta_zero": true,
+      "terminal_receipt": "257aa0f76882a76cd21163cc64fccfc34f396aac"
     }
   }
 }
