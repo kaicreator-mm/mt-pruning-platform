@@ -1,0 +1,29 @@
+# I51 / EXP-204 — bounded temporal and transport literal extension
+
+**Disposition: COMPLETE_SCOPED_TEMPORAL_COVERAGE_POSITIVE_RETENTION_FAIL_CLOSE_MARKER_EXTENSION.** I50 found partial value recovery with a collateral unprotected time regression. Test one distinct source-only coverage extension, no marker spelling sweep, no weight mutation.
+
+## Implementation and actual execution
+- Code 0b394bd13986585356dd9f602000244ebd725e57; tests 3b15426b3c1c8e3a9f95cff3367289f4668f90c0; driver 51ece85ac64e64dadf2922ad24d1527318221fe3; controller 98affc28a2e602f0bf6e69a891892618859b845a. Extend only daypart-anchored Chinese clock expressions, explicit duration contexts, and attached uppercase/digit transport identifiers before 航班/次列车/次高铁/次动车. Keep time units/daypart; canonicalize supported Chinese numerals before literal protection; retain exact ordered marker/EOS guard. No Myanmar-source rule changes. Not a universal Chinese numeral parser or fully lossless original surface restoration; unsupported expressions left unchanged. 9 new tests + 8 inherited tests (17/17 deployed; inherited 1000 round trips and 4000 mutation checks). No separate local suite claimed.
+- Freeze original K64 Fusion SHA a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 and runtime. Actual job job_01M956C5MK008HND7D32568Q4A all stages rc0. Panel 17a7021fd9bc2425395d259add041bf094b4eec7c282bdbf81a3832c5939ffa1; pairs b0bf836a5ca516b3bae982475db82067ab3dfa26a4528170a8810189a8d5a250; plan b2454010c2588b25636997193a2abcb7db23859268929950622bbb7bde942f19. In frozen historical 1000 zh-my TRAIN rows, 26 changed by extension within literal-count scope; 18 eligible in source screen before domain cap (selection also observes near-duplicate exclusions). 3 exposed I50 anchors and 6 additional source-only selections, no observed prior R32 free-run ID; not independent test. All 3 original raw outputs match I50 exactly. Actual 9 pairs, 18 unique + 1 repeated witness, 19 source literal occurrences; 8/9 structural guards, 17/19 occurrences restored in guard-passing pairs, 1 length/repetition fallback. Full actual selected output and raw evidence retained. 57/57 raw artifacts rehashed in separate job job_01M956EW7900ZHT82939CCHVAC.
+- Result 15e05cd9464785198d98ed058b13ae15684a4ea3e19bcfd1281483b2fd86f146; raw eval b552fcfeb4d2a6438d562660c4d04ef19f212028e106a9b4300c4600bf2da70b; completion ac9cbdbe6eed73174eb19e1f88b2652514da439cb3b0475e905659be57c70c68; journal fe84517f19e9990563145e1712526899b1d8b0cc7d5f47c88dad227a62d9de2b. Peak11293 MiB, mixed decode113.54883 tok/s, evaluator wall41.236s; not production wrapper latency. GPU released08:10:28Z 0MiB all locks free,105637490688 free bytes. No deletion.
+
+## Preliminary source-grounded review
+| ID | Actual before / after and remaining errors |
+|---|---|
+| 000459 exposed | Adding 18-month marker triggers repetition and length termination; exact raw fallback preserves baseline, does not recover shelf life. |
+| 001655 exposed | 2632→2026 and two years→three years. Authorization terminology remains imperfect. |
+| 000460 exposed | MU2031 and 1:40 pm with minute unit recovered (I50 marked output had 1130). Place-name transcription changes, not full semantic recovery. |
+| 000420 new | Six-thirty clock expression recovered from malformed unit; one-month duration retained; no full-quality claim. |
+| 000263 new | Departure 7→9 p.m.; fare remains badly wrong and changes from one wrong number to another; travel duration still wrong. |
+| 000165 new | 6:15 marker values restored, explicit minute unit omitted, 450km remains 500km. Partial only. |
+| 001624 new | Missing three restored but hour wording weak and Sunday remains Monday. Partial only. |
+| 000771 new | Original correct 6:30 departure degraded to malformed unit and already-departed wording; protected 5 a.m. marker survived. Substantive retention failure. |
+| 000939 new | 3 o'clock unit restored; Thursday remains Monday. Partial only. |
+
+All-cohort chrF++ raw→selected 42.180180→41.091879; 3 exposed 48.017425→42.955460; 6 additional 40.005234→40.231202. These are exploratory corpus scores, digit-script changes can affect them; do not equate marker presence, value recovery, or small score changes with full meaning. Preliminary builder review, not independent human evaluation.
+
+## Decision and reusable methodology
+1. Close I50/I51 current marker extension: one exposed repetition fallback and one new substantive retention regression despite passing structural guard. Limited incremental coverage (26/1000 source rows within scope) cannot justify broader rule growth or another marker syntax sweep. Keep reusable literal code as experimental optional tooling only; no default serving strategy, no promotion.
+2. A source-side transform can alter the decoding distribution before any protected token, leading to repetitions, wrong units, wrong tense or unrelated facts. Explicit literal preservation requires separate semantic attachment and non-target retention gates; fail-closed fallback handles structural failure, not all semantic failure.
+3. Do not automatically grow grammars until all numbers are covered. Use source coverage census, representative high-frequency inputs, fixed matched baseline and meaningful stop rule. Preserve negative evidence and avoid interpreting developer examples as independent test data.
+4. Return to R32 neural capability recovery. Reuse I23–I50 actual fact/term gap evidence and teacher outputs, first separate teacher-correct vs teacher-error and common failure categories; identify a distinct training/selection hypothesis with prospective source-disjoint held and retention controls before admitting any new GPU training. No repeat first-divergent, speech-act contrast, global adapter, rank-one/whole-state, or literal sweep. Fusion preserved, I07 blocked, K48 paused; no model mutation or new release qualification.
