@@ -53,10 +53,9 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "N06",
       "E02"
     ],
-    "no_claim": "C01 candidate actual quality gate failed, no native200 or H01; N06 active on incumbent, E02 specific train-only gap verification next."
+    "no_claim": "C01 quality rejected; N06 fixed native config negative, no default; E02 next train-only coverage."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -322,7 +321,7 @@
       "accept": "输出token序列与非推测greedy等价；接受率/PP/TG/延迟/显存/短长句实测",
       "stop": "无端到端速度收益或不等价关闭；不当质量恢复",
       "condition": "",
-      "state": "RUNNING_NATIVE_NGRAM_EQUIVALENCE_SPEED"
+      "state": "COMPLETE_SCOPED_NEGATIVE_EQUIVALENCE_AND_SPEED"
     },
     {
       "id": "L01",
@@ -632,8 +631,8 @@
       "next": "Read actual resumed evaluation terminal; all changed facts and collateral review, resource readback. Only then native200 if small-panel gate passes. No automatic H01. C02/D02 need distinct evidence."
     },
     "wave04": {
-      "status": "ACTUAL_C01_QUALITY_NEGATIVE_N06_RUNNING",
-      "receipt": "c7f6834bd1b21828a2b26e55e82ff283e48fca2e",
+      "status": "ACTUAL_C01_QUALITY_NEGATIVE_N06_NEGATIVE_TERMINAL",
+      "receipt": "07d7fc9f33fa6a0d0a241afc3e76d566c03b792a",
       "G01": {
         "job": "job_01M967JTMA0063368EEG6417DX",
         "paired_sha256": "b0f2aac4e36c0bdf2f28af56700db0a7673bcb6b65017dd45526ef35db1dd0b3",
@@ -681,13 +680,46 @@
       },
       "N06": {
         "job": "job_01M9682XEK00K4E9ZXZYZ9YGZ7",
-        "status": "ACTUAL_GPU_LEASE_ACQUIRED",
+        "status": "COMPLETE_ACTUAL_NEGATIVE",
         "plan_sha256": "33e259d147491930ef6331bcbd5c9a4aef7266f26f98392e5bc9b7720b307651",
         "initial_job": "job_01M9681AZX005SZRCBNCF86H5E",
         "setting": "ngram-simple N3 M8 minhits1",
-        "requests": 68
+        "requests": 68,
+        "result_sha256": "4a7e6e8e4ecf16fb78c79d24a78c29e4f3fdb7b6d652475935ec38ad46471664",
+        "readback_job": "job_01M9687X1R000Z39E9ZXQ2R6PR",
+        "exact_requests": [
+          27,
+          34
+        ],
+        "exact_unique": [
+          26,
+          32
+        ],
+        "direction_exact": {
+          "zh-my": [
+            10,
+            16
+          ],
+          "my-zh": [
+            16,
+            16
+          ]
+        },
+        "logged_drafts": [
+          192,
+          1891
+        ],
+        "decode_tok_s": [
+          114.02936194458199,
+          104.35970174413754
+        ],
+        "wall_seconds": [
+          34.97521137306467,
+          37.99383310312987
+        ],
+        "admitted": false
       },
-      "next": "N06 terminal; E02 train-only common facts/terminology coverage and target quality verification before new training. No same swap, blind scale, or native200; H01 blocked H02 deferred."
+      "next": "E02 train-only common fact/term coverage and target quality verification before new training. No same-swap/NG sweep, generic CE scale-up or native200."
     }
   }
 }
