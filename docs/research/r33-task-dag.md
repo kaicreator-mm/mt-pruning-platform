@@ -1,0 +1,277 @@
+# R33 Task DAG — Owner approved / active
+
+本文件与 [机器可读 DAG](r33-task-dag.json) 共同作为 #30 唯一当前实施入口。R32 保留为历史证据，不再无依据追加 I66 等局部实验。R33 在现有 monorepo 和现有研究分支内实施，无新平台或额外独立审核层。
+
+## 目标和硬边界
+
+在V100可部署的K64容量范围内，通过专家功能/结构、选择性恢复和条件记忆减少剪枝损失，产出真实质量更好的中缅双向模型；有效再压缩，不以局部诊断或审核次数为目标。
+
+- 冻结原 K128，现任 Fusion（37.110449/19.432519），Primary-Fusion 仅研究锚点；不宣称新模型发布。
+- native200 研究双向门槛 39.069/21.135；严重语义及保留无实质退化；保护集/正式独立 #13 不变。native200 不参与训练。英语仅低成本诊断。
+- 48层（首层dense、47 MoE），top8 为对照；每层至多64路由专家。非均匀等预算对照平均值必须小于64（平均64且上限64只能全部64）；超过64需单独Owner批准。K80/K96不新建、不调参；K48仅在K64正式达标后启动，K32同理。
+- 先减少剪枝造成的能力损失，再根据真实结果做针对性恢复；专家地图按增量证据构建，不要求完整覆盖才生成模型。
+- N-gram统计/外部条件记忆/Engram式内部记忆/推测解码是四类不同机制，分别验证；外部词典不等于Engram，推测解码不承担质量恢复，内部记忆不自动替代专家。Loop首先解决R02数值故障；计算深度增加不自动节省参数或加速。
+
+## 实施 DAG
+
+```mermaid
+flowchart TD
+ A01 --> B01
+ B01 --> B02
+ B01 --> B03
+ B02 --> C01
+ B03 --> C01
+ B02 --> C02
+ B03 --> C02
+ A01 --> D01
+ A01 --> E01
+ E01 --> E02
+ D01 --> D02
+ B02 --> D02
+ D01 --> D03
+ E01 --> D03
+ E02 -.按需.-> D03
+ A01 --> N01
+ N01 --> N02
+ E01 --> N02
+ N02 --> N03
+ N02 --> N04
+ N03 -.读回结果.-> N04
+ N04 --> N05
+ A01 --> N06
+ A01 --> C03
+ A01 --> L01
+ L01 --> L02
+ L02 --> L03
+ L02 --> L04
+ C01 -.候选.-> F01
+ C02 -.候选.-> F01
+ D02 -.候选.-> F01
+ D03 -.候选.-> F01
+ N03 -.候选.-> F01
+ N04 -.候选.-> F01
+ N05 -.K64候选.-> F01
+ L02 -.候选.-> F01
+ X01 -.候选.-> F01
+ F01 --> G01
+ F01 --> G02
+ G01 --> H01
+ G02 --> H01
+ H01 --> H02
+```
+
+F01 是按候选来源独立触发，不是全部分支汇合后的必经大节点。X01 至少两个已证明独立有效的机制才组合，不设置循环依赖。C03/N06 可独立做运行效率对照，不阻塞K64质量晋级。H01/G01/G02同一候选身份。若候选失败保留现任，下一批只能在新的可证伪机制下单独登记。L03/L04必须H01及L02正向；若涉及K48的N05进入H02后继，不回连F01形成循环。
+
+## 任务清单（28节点）
+
+| ID | 优先级 | 依赖 | 任务 | 资源 | 初始状态 |
+|---|---|---|---|---|---|
+| A01 | P0 | — | 历史证据与模型能力缺口整合 | CPU_LOCAL | READY |
+| B01 | P0 | A01 | 专家路由与贡献数据库 | CPU_LOCAL | PENDING |
+| B02 | P0 | B01 | 专家功能与方向性 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| B03 | P0 | B01 | 跨层互补、替代与贡献组合 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| C01 | P0 | B02, B03 | 均匀专家组合优化 | CPU_LOCAL | PENDING |
+| C02 | P0 | B02, B03 | 非均匀专家容量分配 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| C03 | P1 | A01 | 动态专家激活 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| D01 | P0 | A01 | 选择性微调组件与训练信号 | CPU_LOCAL | PENDING |
+| D02 | P0 | D01, B02 | 关键路由专家选择性微调 | CPU_LOCAL_THEN_GPU | PENDING |
+| E01 | P0 | A01 | 现有蒸馏数据质量与覆盖 | CPU_LOCAL | PENDING |
+| E02 | P0 | E01 | 能力缺口驱动的增量训练数据 | CPU_LOCAL | PENDING |
+| D03 | P0 | D01, E01 | 恢复性蒸馏与训练策略 | CPU_LOCAL_THEN_GPU | PENDING |
+| N01 | P0 | A01 | 双语N-gram知识与专家关联 | CPU_LOCAL | PENDING |
+| N02 | P0 | N01, E01 | 知识覆盖与冲突分析 | CPU_LOCAL | PENDING |
+| N03 | P0 | N02 | 外部条件记忆实际翻译验证 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| N04 | P1 | N02 | 轻量内部Engram式模块 | CPU_LOCAL_THEN_GPU | PENDING |
+| N05 | P1 | N04 | Engram与专家容量替代验证 | CPU_LOCAL_THEN_GPU | PENDING |
+| N06 | P1 | A01 | N-gram推测解码 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| L01 | P1 | A01 | Loop数值正确性 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
+| L02 | P1 | L01 | 固定循环能力补偿 | GPU_SHARED_LEASE | PENDING |
+| L03 | P2 | L02 | 循环替代独立层参数 | CPU_LOCAL_THEN_GPU | DEFERRED |
+| L04 | P2 | L02 | 动态循环深度 | CPU_LOCAL_THEN_GPU | DEFERRED |
+| F01 | P0 | A01 | 候选物理模型构建（按独立候选批次） | CPU_LOCAL_THEN_GPU | PENDING |
+| G01 | P0 | F01 | 真实双向翻译质量验证 | GPU_SHARED_LEASE | PENDING |
+| G02 | P0 | F01 | 资源和推理性能验证 | GPU_SHARED_LEASE | PENDING |
+| X01 | P1 | A01 | 已验证机制组合 | CPU_LOCAL_THEN_GPU | PENDING |
+| H01 | P0 | G01, G02 | K64最终晋级与交付 | EXISTING_INDEPENDENT_ACCEPTANCE | BLOCKED_QUALITY_GATE |
+| H02 | P2 | H01 | 进一步压缩K48 | CPU_LOCAL_THEN_GPU | DEFERRED |
+
+## 每项任务实施和停止条件
+
+### A01 历史证据与模型能力缺口整合
+- 交付：R20–R32证据索引、模型指纹/掩码/训练/实际配对结果、方向及常见失败类别；复用EXP-001–233
+- 验收：逐项区分真实质量、局部代理、负结果、未验证；不重新运行已有结果；给出可操作的优先假设
+- 停止：没有新证据不重跑历史；缺失明确标注
+
+### B01 专家路由与贡献数据库
+- 交付：增量SQLite索引及原始文件引用；按模型/层/原始专家ID/方向/prefill或decode/源/位置记录权重、贡献及证据等级
+- 验收：索引与真实轨迹及原始ID一致；复用R27/R32；查询可回溯且未知值不填猜测
+- 停止：不全量重新采集或建设新平台
+
+### B02 专家功能与方向性
+- 交付：以常见数字、实体、术语、语气、关系等真实任务为索引的功能证据图；优先前15层、缅→中及实际弱项
+- 验收：区分频率、贡献、同状态干预、实际翻译；多源复现、双向及保留控制；局部相关不当因果
+- 停止：只补足能改变候选选择的证据，不要求完整6144专家标签
+
+### B03 跨层互补、替代与贡献组合
+- 交付：可复用的互补/冗余关系与同状态输出重建，候选组合证据
+- 验收：基于真实状态、方向、新源和反事实；与I12–I20/I39–I48历史负结果去重
+- 停止：无新机制不重复固定专家对或小token扫描
+
+### C01 均匀专家组合优化
+- 交付：在每层64内生成至多2个新增候选掩码；优先Primary-Fusion优势与Fusion保留能力结合
+- 验收：使用任务贡献与互补证据而非单一频率；同预算、同量化、同解码；相对既有mask有明确独立假设
+- 停止：只换少量局部槽位的旧I20路线、旧Primary全转移不直接复跑
+
+### C02 非均匀专家容量分配
+- 交付：等总实际路由权重字节预算的均匀/非均匀对照，真实可部署ragged候选及单层上限检查
+- 验收：遵守每层≤64；只有平均K<64才可在此上限内非均匀；I17路由覆盖负结果不重跑；功能/真实任务收益与runtime支持均成立
+- 停止：平均64且某层>64需Owner明确批准；无收益或不支持停止，不把mask当物理压缩
+
+### C03 动态专家激活
+- 交付：在同一物理模型上记录实际top-k/dispatch、吞吐与质量；复用既有动态实验
+- 验收：真实稀疏dispatch、配对翻译与实测速率/显存；不以mask冒充速度
+- 停止：先证明K64不劣及真实速度收益；不扫旧阈值
+- 条件：不同于已失败阈值且有可执行的稀疏机制
+
+### D01 选择性微调组件与训练信号
+- 交付：复用I59/I64/I65真实更新与局部贡献，按能力缺口选择最小目标组件和训练信号，明确对照
+- 验收：证据支持具体组件和机制；方向独立、保护能力；不据前15层相关性直接定因
+- 停止：无具体机制不启动泛CE或相同训练配置
+
+### D02 关键路由专家选择性微调
+- 交付：少数保留专家低秩/局部输出或logits蒸馏可部署候选；实际forward/backward/冻结身份/导出
+- 验收：匹配未训练、既有Attention/shared方案与新干预；V100显存可行、实际物理输出及局部收益
+- 停止：与已失败I16补偿区分；无实际质量收益停止
+- 条件：需B02/D01指向具体可调路由专家且部署可行
+
+### E01 现有蒸馏数据质量与覆盖
+- 交付：复用已有4000匹配教师输出、2000训练源及R31数据；方向/概念/领域/教师错误/泄漏分层
+- 验收：源文核定、教师优劣证据；数据角色和源组固定；native200与#13绝不作训练目标
+- 停止：不重新生成已有有效数据，不因数量假设有效
+
+### E02 能力缺口驱动的增量训练数据
+- 交付：只补常用且覆盖不足的能力类别，双向与保护回放，源组隔离
+- 验收：相对E01可解释的覆盖增量，目标语义核定与训练预算匹配，保留反例
+- 停止：不扩大低频case或无依据扩充数量
+- 条件：E01证明存在具体覆盖缺口
+
+### D03 恢复性蒸馏与训练策略
+- 交付：在已选物理候选或现有Fusion上做一个有区分力的matched CE/KD/局部信号对照，按需要消费E02
+- 验收：同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑
+- 停止：质量或保护失败则关闭该配置；不自动扩大数据或步数
+- 条件：选定新假设，所需数据已实际准入；若依赖E02必须先完成E02
+
+### N01 双语N-gram知识与专家关联
+- 交付：源文token/词或字符n-gram、双语短语/术语、实际路由与贡献关系索引；缅语分词/规范化对照
+- 验收：已有真实语料与轨迹，方向分开；区分统计关联与因果；允许词边界不确定
+- 停止：不把高频、路由共现直接当知识归属
+
+### N02 知识覆盖与冲突分析
+- 交付：真实高频词汇、术语、固定表达的覆盖/歧义/冲突/源绑定统计；新源与不命中控制
+- 验收：按方向和源组报告实际覆盖、歧义、错误命中及预期成本；训练与开发隔离
+- 停止：低覆盖或高冲突不强行扩展
+
+### N03 外部条件记忆实际翻译验证
+- 交付：一个源绑定、上下文可拒绝的检索/软引导候选；无记忆/错源/不命中/相关语境对照
+- 验收：真实双向译文的事实恢复及保留，CPU RAM/查询和端到端延迟；记忆不覆盖原输出，无命中回退
+- 停止：I50/I51硬标记失败不重复；无新源收益或退化关闭
+- 条件：N02有常用、高可信且有区别于旧标记的覆盖
+
+### N04 轻量内部Engram式模块
+- 交付：小型条件向量查找与上下文门控/融合；off等价、分词/哈希冲突、容量和可训练/可导出原型
+- 验收：原生runtime可支持；冻结底座、matched对照、实际内存/速度/质量；静态表不等于原论文完整架构
+- 停止：不默认可替代专家；只做一个可行性原型
+- 条件：N02覆盖支持内部记忆，且外部N03结果已读；N03失败须区分检索/融合机制，不能自动晋级
+
+### N05 Engram与专家容量替代验证
+- 交付：记忆off/on × 原容量/减少容量的匹配对照；报告总权重+记忆字节、驻留与质量
+- 验收：先证明内部模块独立实际收益，独立双向保持、端到端成本；K48及更小仍须H01/K64正式资格
+- 停止：未通过不继续压缩，不把CPU内存迁移当总体参数减少
+- 条件：N04实际质量通过，且候选仍在K64主线边界；若为K48须H01通过
+
+### N06 N-gram推测解码
+- 交付：核实现有native runner支持，在冻结模型上做greedy等价及速度对照
+- 验收：输出token序列与非推测greedy等价；接受率/PP/TG/延迟/显存/短长句实测
+- 停止：无端到端速度收益或不等价关闭；不当质量恢复
+
+### L01 Loop数值正确性
+- 交付：复用R02第18层第二次循环非有限、9个有限权重矩阵等证据；只在明确机制下有界修复
+- 验收：off/单次等价，固定第二次循环全有限；保持原路由、残差/norm、共享专家语义；故障定位与收据
+- 停止：无具体可修复机制则HOLD，不重复gamma/层/次数扫描
+- 条件：R02已定位故障，必须新增可证伪修复依据
+
+### L02 固定循环能力补偿
+- 交付：同物理权重的top8×1、top4×1、top4×2匹配真实双向对照；明确实际计算成本
+- 验收：L01数值通过；固定循环收益、保留、实际PP/TG/显存和专家调用；不声称top4×2等价top8
+- 停止：无质量/成本收益停止，不自动扩展动态循环
+- 条件：L01正向通过
+
+### L03 循环替代独立层参数
+- 交付：确有依据时评估权重共享/层替换，先证明KV/RoPE/残差兼容
+- 验收：真实参数减少、质量与端到端成本；单独准入
+- 停止：不默认移除层，不与L02自动绑定
+- 条件：L02实际收益且H01完成，额外结构准入
+
+### L04 动态循环深度
+- 交付：固定循环获益后才构建有界退出策略
+- 验收：固定对照、真实质量/速度、无不受控循环
+- 停止：无固定循环收益不做
+- 条件：L02实际收益且H01完成，独立资源准入
+
+### F01 候选物理模型构建（按独立候选批次）
+- 交付：从C01/C02/D02/D03/N03/N04/N05/L02等已交付的独立候选中逐个构建/注册；每批最多2个新模型
+- 验收：至少一个候选满足对应来源交付和正向局部证据，准确SHA/实际字节/形状/原始ID/冻结张量/可运行；保留无训练对照
+- 停止：不等待所有研究分支；失败停止对应批次，不污染Fusion
+- 条件：ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合
+
+### G01 真实双向翻译质量验证
+- 交付：先源组隔离常用语义与保留小面板，合格才native200；配对源/译文/严重错误/截断/CI
+- 验收：两方向≥39.069/21.135；无实质严重语义/保留退化；native200开发非正式测试；不得用方向平均抵消
+- 停止：小面板失败只关闭该候选；不重复跑同模型或扩大诊断
+
+### G02 资源和推理性能验证
+- 交付：实际模型及外部记忆总字节、GPU/CPU驻留、RAM、PP/TG、首token/端到端、实际expert dispatch
+- 验收：冻结同一协议、V100 16GiB和现有资源门槛；区分真实物理压缩、外部表和计算增加
+- 停止：不能在目标硬件运行或明显成本退化则不晋级
+
+### X01 已验证机制组合
+- 交付：有实际独立收益的机制做最小交互对照，作为新F01候选
+- 验收：至少两个机制单独达到各自门槛；明确组合额外成本与回退；不强制Loop/Engram/MoE同时使用
+- 停止：组合无增益关闭，不进行全组合扫参
+- 条件：ANY 两个独立正向结果，显式登记依赖；K48边界不变
+
+### H01 K64最终晋级与交付
+- 交付：同一exact候选通过双向开发及资源门槛后沿用#13独立正式资格、部署模型清单/收据
+- 验收：G01/G02必须同一模型身份且通过；#13独立语义保护和正式质量合格；对照与回退保留
+- 停止：否则Fusion继续作为研究现任，不发布新候选；不增加审核层
+
+### H02 进一步压缩K48
+- 交付：K64正式达标后单独冻结K48候选、真实物理构建、同标准质量与资源验证
+- 验收：K64正式资格成功；K48两方向不降原门槛并有明确体积/效率收益；K32另行条件准入
+- 停止：当前不启动，不自动跨越K64
+- 条件：H01正向通过
+
+## 继承及负结果保护
+
+- I17 variable width routing proxy below threshold; new objective and actual functional evidence required
+- I20 three-layer local gains failed real native200
+- I50/I51 hard marker injection collateral failure
+- I56/I57 Primary-Fusion scoped improvement but collateral fail
+- I59/I64 same one-pass direct CE failed; I65 early-layer update difference descriptive only
+- R02 second-loop nonfinite: only evidence-based repair
+- ordinary router LoRA, repeated threshold scans and low-value tiny exposed-token sweeps closed
+
+R32 exact terminal commit a6b1c6232dd161981d1f87a8f9b713fc778b3586 / blob fbdd90520e9efad6f233802009e449a91ab5ad67；EXP-001–233有效证据全部继承。保留旧DAG、模型、源/检查点、掩码、代码、日志和原始评价；不把失败变成通过。
+
+## 执行调度
+
+- priority: P0 first, P1 independent bounded opportunistic, P2 deferred; effort guidance not hard quota
+- scheduler: GPU single bounded wave per shared #27 lease, yield to audio-kg queued work; CPU/assistant environment parallel, aliyun-sg jump/temporary build only; persistent evidence on source host/GitHub. When no credible GPU candidate do CPU work rather than fake utilization.
+- dependencies: depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive. F01 and X01 use explicit per-candidate ANY conditional dependencies; register exact source artifact and status; G01/G02 per same candidate, H01 only same passed candidate. N04 reads N03 actual disposition before admission, E02 conditional D03 dependency, H01 conditional N05/L03/L04. These additional edges must remain acyclic; N05 pre-H01 only for K64-bound work, K48 moves to H02.
+- batch: At most 2 new physical candidates per wave, exact matched baseline, freeze inputs before real runs; append new candidate-wave ID for new falsifiable mechanism, no back-edge. Do not require all branches or full expert map to finish before candidate acceptance.
+- evidence: GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.
+- cleanup: Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.
+
+建议研究资源比例：专家与结构40%、N-gram/Engram 20%、微调与数据15%、真实构建评价15%、Loop 5%、其他效率5%。非硬配额，优先满足当前产品瓶颈和实际资源。当前唯一READY为A01，之后B01/E01/D01/N01及具备条件的低成本P1分支并行。真实GPU串行，不为利用率启动无收益实验。
+
+Owner批准R33作为后续实施主线。本次是设计固化，不表示R33新实验已经实施或任何质量门槛已通过。
