@@ -1,4 +1,5 @@
 import unittest
+from random import Random
 from i50_literal_protection import protect,restore
 class Test(unittest.TestCase):
  def test_id_date(self):
@@ -11,4 +12,19 @@ class Test(unittest.TestCase):
  def test_collision(self):
   with self.assertRaises(ValueError):protect('[[N1]]')
  def test_partial_identifier(self):self.assertEqual(protect('AB123 和 3.25%'),('AB123 和 [[N1]]%',['3.25']))
+ def test_malformed_residue(self):
+  for s in ['[[N1]] [[n2]]','[[N1]] [N2]','[[N1]] [[X2]]','[[N1]] [[','[[N1]] ]]']:
+   self.assertIsNone(restore(s,['1'],'zh-my'),s)
+  for s in ['[[n2]]','[N2]','[[X2]]']:
+   with self.assertRaises(ValueError):protect(s)
+ def test_seeded_roundtrip_and_mutations(self):
+  rng=Random(30)
+  spans=['2026','၂၀၂၆','LT-20260815','14.1','07:15','1,480','၃.၂','12/06','3-5','0']
+  contexts=['第{a}条，编号{b}。','မနက် {a} နာရီ၊ အမှတ် {b}။','amount {a}; id {b}','{a} 与 {b} 不同']
+  for _ in range(1000):
+   src=rng.choice(contexts).format(a=rng.choice(spans),b=rng.choice(spans));marked,vals=protect(src)
+   self.assertEqual(len(vals),2)
+   self.assertEqual(restore(marked,vals,'zh-my'),src)
+   for mutated in [marked.replace('[[N1]]','',1),marked.replace('[[N1]]','[[N99]]',1),marked+'[[N1]]',marked.replace('[[N1]]','[[N2]]',1)]:
+    self.assertIsNone(restore(mutated,vals,'zh-my'))
 if __name__=='__main__':unittest.main()
