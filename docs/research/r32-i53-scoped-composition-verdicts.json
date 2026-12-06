@@ -1,0 +1,603 @@
+{
+  "status": "BUILDER_SCOPED_FACT_AND_COMPOSITION_REVIEW_NOT_INDEPENDENT",
+  "result_sha256": "1265afb9eb48dbde373ffa1635ecf349e63b1b116d521e79ee5b79c3cb6ff82f",
+  "legend": {
+    "P": "scoped named source-critical fact(s) acceptable; not whole-sentence certification",
+    "F": "identified substantive scoped error",
+    "H": "uncertain or target needs review"
+  },
+  "limits": "Historical TRAIN and initial builder review. Frozen roles remain unchanged. HOLD or concept overlap cannot be silently promoted; not independent evaluation or training admission. Whole-sentence quality may differ. Ordinary source regex exclusion does not guarantee conceptual disjointness.",
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-001439",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "运输方式、优先空运与原因保留；比较对象译法稍宽。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000033",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "供应商延迟及三天后入库保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001933",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "不含关税及内陆转运费保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000143",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "周五、下周等时间词生成异常；交货条件与启用备用货源大意保留。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001833",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "H",
+      "note": "运输水果译成出口，源词可含出口/运输义；保留温控监测，暂不判错。",
+      "tag": "uncertain"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001529",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "运输保险费双方各半。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000961",
+      "role": "held",
+      "target": "H",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "运输时间14→22保留，地名达姆瑞不符塔穆；筛选目标地名德穆也需核定。",
+      "tag": "entity"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000468",
+      "role": "held",
+      "target": "P",
+      "teacher": "F",
+      "fusion": "P",
+      "note": "教师把包裹重量译为外卖重量，学生保留包裹及距离关系。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001336",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "铜材→铁材，补充协议词形损坏，按月调整关系保留。",
+      "tag": "lexical_concept_and_entity"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001328",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "保密协议词形损坏，先签署后查看关系保留。",
+      "tag": "lexical_concept"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001640",
+      "role": "held",
+      "target": "P",
+      "teacher": "H",
+      "fusion": "F",
+      "note": "学生附件及合同正文条款表达异常，确认函优先关系保留；教师正文译为草案。",
+      "tag": "lexical_concept"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000660",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "燃油附加费词形异常；续签及联动关系保留。",
+      "tag": "lexical_concept"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001390",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "合同编号084→082，合同期限两年保留。",
+      "tag": "identifier"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001441",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "周四十点→周三九点，合同签署事件保留。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001879",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "法务修改、发送、转发买方顺序保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001633",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "供货协议及未来两年价格稳定保留，条件语气略简化。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001437",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "24→248小时，免费维修义务大意保留。",
+      "tag": "quantity"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000004",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "电梯维修及走楼梯指令保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000295",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "下午3点和2点半异常，检修两小时及备用电源大意保留。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000163",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "南宁、开放日与营业时间错误，周一维护保留。",
+      "tag": "time_entity"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000488",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "发电机→设备，可能停电及维修保养关系保留。",
+      "tag": "lexical_entity"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000192",
+      "role": "fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "下午两点→中午，维修师傅及等候保留。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001929",
+      "role": "held",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "已维修设备额外三个月保修。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001641",
+      "role": "held",
+      "target": "H",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "部件到货、周末安装保留；筛选译文额外加调试，目标需核定。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001643",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "多语说明书、暂停贴标、明天补送保留；源含运输交付邻近语义，非纯概念对照。",
+      "tag": "control_overlap"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001129",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "校园招聘误成入学招聘/招生；短信及通知保留。",
+      "tag": "lexical"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000657",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "外包装受潮、拒收权大意保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001041",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "报销条件及行程单、正规票据大意保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000934",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "蔬菜泛化为食材；每天和供应商核对保留。",
+      "tag": "lexical"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001430",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "供应商同意降价5%。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001261",
+      "role": "retention",
+      "target": "H",
+      "teacher": "H",
+      "fusion": "H",
+      "note": "地名转写不稳，教师10轮及以上与学生超过10轮语义边界需核定；不作为明确保留。",
+      "tag": "uncertain"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001040",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "宾客反馈及酒店WiFi速度需提升保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000233",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "下一批包装改进易开口，感谢建议保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001630",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "贸易融资最快明天放款保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000564",
+      "role": "retention",
+      "target": "P",
+      "teacher": "H",
+      "fusion": "F",
+      "note": "四成→六分之一；教师含乱码但数值正确，整体HOLD。",
+      "tag": "quantity"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000936",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "坚果/过敏条件被破坏；单独厨具义务不足以视为正确。",
+      "tag": "lexical_relation"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000436",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "哈卡、钦邦首府、山上保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000422",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "F",
+      "fusion": "F",
+      "note": "教师臆造喷泉，学生臆造水龙头；原文仅三款设计。",
+      "tag": "lexical_entity"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001781",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "安保7:30→8:30，先到关系错误。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000538",
+      "role": "retention",
+      "target": "H",
+      "teacher": "F",
+      "fusion": "H",
+      "note": "单据和身份证词义不稳；原文并非确定提单/登记卡；筛选译文车站及发票也需核定。",
+      "tag": "uncertain"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001337",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "H",
+      "fusion": "F",
+      "note": "1.8%→低于0.4%被破坏；教师含乱码，数值正确但整体HOLD。",
+      "tag": "quantity"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000615",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "F",
+      "note": "周末变成周六与周一；哑铃和手臂锻炼大意保留。",
+      "tag": "time"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000495",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "复杂工单升级、复核后发送及禁止猜测大意保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000265",
+      "role": "retention",
+      "target": "P",
+      "teacher": "H",
+      "fusion": "F",
+      "note": "托盘24→20、提单编号损坏、日期异常；源属于交付运输邻近语义，非纯概念保留对照。",
+      "tag": "retention_overlap"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000579",
+      "role": "control_fit",
+      "target": "H",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "提前两周及往返两张票保留；筛选译文具体化为车票，原文未明确交通工具。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001194",
+      "role": "control_fit",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "短期券与长期积分比较及不同时实施保留。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001130",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "机场接送提前24小时预约。",
+      "tag": "none"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000635",
+      "role": "retention",
+      "target": "P",
+      "teacher": "P",
+      "fusion": "P",
+      "note": "湿度高导致纸包装损坏及通风要求保留。",
+      "tag": "none"
+    }
+  ],
+  "counts": {
+    "fit/zh-my": {
+      "target": {
+        "P": 6
+      },
+      "teacher": {
+        "P": 6
+      },
+      "fusion": {
+        "P": 3,
+        "F": 3
+      },
+      "paired": {
+        "BOTH_PASS": 3,
+        "TEACHER_POSITIVE_GAP": 3
+      }
+    },
+    "held/zh-my": {
+      "target": {
+        "P": 6
+      },
+      "teacher": {
+        "P": 5,
+        "H": 1
+      },
+      "fusion": {
+        "P": 1,
+        "F": 5
+      },
+      "paired": {
+        "BOTH_PASS": 1,
+        "TEACHER_POSITIVE_GAP": 4,
+        "HOLD": 1
+      }
+    },
+    "fit/my-zh": {
+      "target": {
+        "P": 6
+      },
+      "teacher": {
+        "P": 6
+      },
+      "fusion": {
+        "H": 1,
+        "P": 1,
+        "F": 4
+      },
+      "paired": {
+        "HOLD": 1,
+        "BOTH_PASS": 1,
+        "TEACHER_POSITIVE_GAP": 4
+      }
+    },
+    "held/my-zh": {
+      "target": {
+        "H": 2,
+        "P": 4
+      },
+      "teacher": {
+        "P": 5,
+        "F": 1
+      },
+      "fusion": {
+        "F": 1,
+        "P": 5
+      },
+      "paired": {
+        "TEACHER_POSITIVE_GAP": 1,
+        "STUDENT_POSITIVE_GAP": 1,
+        "BOTH_PASS": 4
+      }
+    },
+    "control_fit/zh-my": {
+      "target": {
+        "P": 6
+      },
+      "teacher": {
+        "P": 5,
+        "H": 1
+      },
+      "fusion": {
+        "P": 3,
+        "F": 3
+      },
+      "paired": {
+        "BOTH_PASS": 3,
+        "TEACHER_POSITIVE_GAP": 2,
+        "HOLD": 1
+      }
+    },
+    "retention/zh-my": {
+      "target": {
+        "P": 6
+      },
+      "teacher": {
+        "P": 4,
+        "H": 2
+      },
+      "fusion": {
+        "P": 3,
+        "F": 3
+      },
+      "paired": {
+        "BOTH_PASS": 3,
+        "HOLD": 2,
+        "TEACHER_POSITIVE_GAP": 1
+      }
+    },
+    "control_fit/my-zh": {
+      "target": {
+        "P": 5,
+        "H": 1
+      },
+      "teacher": {
+        "P": 5,
+        "F": 1
+      },
+      "fusion": {
+        "F": 2,
+        "P": 4
+      },
+      "paired": {
+        "TEACHER_POSITIVE_GAP": 1,
+        "BOTH_PASS": 4,
+        "BOTH_FAIL": 1
+      }
+    },
+    "retention/my-zh": {
+      "target": {
+        "H": 2,
+        "P": 4
+      },
+      "teacher": {
+        "H": 1,
+        "P": 4,
+        "F": 1
+      },
+      "fusion": {
+        "H": 2,
+        "P": 3,
+        "F": 1
+      },
+      "paired": {
+        "HOLD": 2,
+        "BOTH_PASS": 3,
+        "TEACHER_POSITIVE_GAP": 1
+      }
+    }
+  },
+  "concept_failure_tags": {
+    "time": 4,
+    "entity": 1,
+    "lexical_concept_and_entity": 1,
+    "lexical_concept": 3,
+    "identifier": 1,
+    "quantity": 1,
+    "time_entity": 1,
+    "lexical_entity": 1
+  }
+}
