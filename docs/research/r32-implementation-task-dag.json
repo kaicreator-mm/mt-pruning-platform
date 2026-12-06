@@ -497,6 +497,20 @@
       "deliverable": "All available frozen TRAIN source-matched teacher and K64 trajectories scanned for length stop and exact long periodicity, source relation coverage and scoped manual review",
       "accept": "Actual journal/model/source lineage, scan all token lengths, raw K64 request/response/log hash and prompt alignment; distinguish overlapping model-source sequences from independent sources; no native training",
       "stop": "No source-distinct repeated failure: close loop-only training admission, no blind GPU expansion. Relation marker review does not establish new isolated mechanism; no new training based on markers alone."
+    },
+    {
+      "id": "I30",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_SOURCE_FORM_EFFECT_MIXED_NO_PROMOTION",
+      "depends_on": [
+        "I29"
+      ],
+      "condition": "Actual retained or failed numerical facts in existing frozen TRAIN trajectories; test equivalent source notation, distinct from target correction and parameter updates",
+      "resource": "CPU_PREPARE_THEN_SHARED_GPU_MINIMAL",
+      "title": "源文等价数字表示与实际数值保真机制诊断",
+      "deliverable": "Eight historical TRAIN sources and ten actual Fusion requests, exact original prompt roundtrip and semantic-equivalent local source changes; paired baseline and new raw receipts; local numeric roles and retained facts adjudicated",
+      "accept": "Same model, existing greedy profile, source value and role preserved; exact original prompt roundtrip; actual full generation, hash-verified request/response/log and repeat witnesses; recover and retain separately; no general policy from selected panel",
+      "stop": "Chinese varied forms show mixed outcomes and regression: stop broad rewrite. Myanmar-digit-to-ASCII conversion may merit one fixed source-distinct paired validation if coverage supports it; no training on native200, no automatic output edits, no model promotion."
     }
   ],
   "latest_wave": {
@@ -2259,6 +2273,69 @@
       "new_relation_training_admitted": false,
       "new_gpu_requests": 0,
       "next_action": "Retain I28 causal diagnostic and I29 negative admission. Do not expand loop-only sampling or relation-only training without new source-grounded common mechanism. Prioritize actual bilingual translation fidelity and remaining quality gap, reusing prior K128/Fusion evidence; new candidate must identify different supported mechanism and source-distinct evidence, not rerun historical negative configs. I07 blocked; R01/R03 conditional, R02 hold, R04 deferred."
+    },
+    "I30": {
+      "status": "COMPLETE_SCOPED_SOURCE_FORM_EFFECT_MIXED_NO_PROMOTION",
+      "code_commit": "ca9f7dc0d9e5da34e684d7cfcd47f0afd8b5342c",
+      "controller_commit": "aaa92e6ed9770cda48b3695dfafe4e77c183e0ce",
+      "execution_job": "job_01M94AFSS400021JZHDY6WF6P5",
+      "execution_exit": 0,
+      "readback_job": "job_01M94AH9P8000HPXA7GP0M740X",
+      "actual_result_commit": "473fd76e6c836cafbce6e309562ddc5f6e6cd41e",
+      "result_sha256": "356f8bf5e0c0e540e21eedf81e905bf02b81fcb2115da9499b8ff037fffe08cc",
+      "panel_sha256": "20f359b420775a720ba7bb905a6755df7ebda67f4abd8ba53c69072c2d767b53",
+      "baseline_sha256": "640e811b9698785cf9ad8d34be3e532d56622c60b4759b79f019391a7d91badf",
+      "eval_result_sha256": "78bdff9c3fddac1ca10c679955f3c3c0b223e7d5f4366bd25263aece1ac96ecb",
+      "actual_sources": 8,
+      "actual_requests": 10,
+      "verified_new_raw_files": 30,
+      "verified_baseline_raw_files": 24,
+      "eos": 8,
+      "source_marker_counts": {
+        "zh_my": {
+          "ascii_digit": 43,
+          "n": 1000
+        },
+        "my_zh": {
+          "ascii_digit": 14,
+          "myanmar_digit": 99,
+          "n": 1000
+        }
+      },
+      "local_fact_counts": {
+        "recovery": [
+          2,
+          5
+        ],
+        "retention": [
+          2,
+          3
+        ],
+        "zh_my": {
+          "recovery": [
+            1,
+            3
+          ],
+          "retention": [
+            0,
+            1
+          ]
+        },
+        "my_zh": {
+          "recovery": [
+            1,
+            2
+          ],
+          "retention": [
+            2,
+            2
+          ]
+        }
+      },
+      "new_regression": "zh-my-001357 3.2 CNY -> dollar/fifty-kyat wording",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Do not expand mixed Chinese rewrite. One bounded source-distinct paired validation of uniform Myanmar digit to ASCII source notation is supported as input-side diagnostic, not neural recovery. Preselect new TRAIN sources without using native failures or new outcomes; require same model/profile, original and normalized actual output, preserve all numeric roles, source meaning and already correct facts. No universal normalization policy or output replacement. Fusion incumbent; I07 blocked."
     }
   }
 }
