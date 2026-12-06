@@ -53,7 +53,7 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [],
-    "no_claim": "L05 actual scoped complete; L06 local implementation/test can proceed, remote replay blocked; no GPU admission. Prior negative results and product gates unchanged."
+    "no_claim": "R33-LA1 active, L05 complete scoped, L06 tested pure CPU math and gate; actual model replay blocked, no new GPU admission. Original L02/D02 terminal negatives retained."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -514,7 +514,7 @@
       "accept": "有限值、完整源组与权重指纹；原路由/归一化重建达标；每方向相对Top8局部误差改善>=1%，最差源退化<=5%；保护组不降；同状态拆分等价；成本显式记录。历史代理不能代替真实译文",
       "stop": "重建失败先定位；若明确负结果关闭本配置，不调整gamma/层数/专家强制多样性；执行阻断不当算法失败",
       "condition": "L05存在具体证据；只做一个冻结配置，真实回放仍须正常授权执行",
-      "state": "ACTIVE_LOCAL_IMPLEMENTATION_TEST_REMOTE_REPLAY_BLOCKED"
+      "state": "HOLD_ACTUAL_REPLAY_EXECUTION_BLOCKED_LOCAL_TEST_PASS"
     },
     {
       "id": "L07",
@@ -1235,6 +1235,24 @@
       "admitted": false,
       "scope": "one L18 first prefill witness; posthoc research, no causal or deployment claim",
       "next": "Bounded CPU replay only through normal authorized execution; no GPU without distinct prospective evidence; L02 negative preserved, L03/L04 and H02 deferred, H01 blocked; no DAG revision."
+    },
+    "wave14": {
+      "status": "R33_LA1_AMENDMENT_COMPLETE_L06_LOCAL_TEST_PASS_ACTUAL_REPLAY_BLOCKED",
+      "receipt": "4fdb45cee707cfc0f2ae6214e7c99ada0f46a2bc",
+      "design_json_commit": "5b8f010ed59b72828286b9e49a8dea0507bea4ef",
+      "design_md_commit": "0cf18d55fa6790e172621901c8b0c9fd7fbcb4ed",
+      "task_count": 33,
+      "existing_states_preserved": 28,
+      "gates_unchanged": true,
+      "core_commit": "e04ee98d7985c56bac331063e0e05069d8a21eba",
+      "core_blob": "8dafd070cd5ddecdb9ebe97e788a89cb462ad764",
+      "core_sha256": "b3401ebc2ef263566467c03d80757070a3b39535ca6c59546523b3f0f8de17b4",
+      "local_test": "rc0 PASS: split identity, mass/IDs, state update, invalid inputs; gate positive, 3 negative, 3 malformed",
+      "replay_commit": "8f6b28d11e9545c11c518a6c2d965edff78d5401",
+      "replay_blob": "dc0b895b7532653d0fa1c94bc86ad07503ec30c4",
+      "actual_replay": "BLOCKED_NO_RESULT",
+      "admitted": false,
+      "next": "Authorized normal execution of one fixed L06 real replay, no duplicate or bypass; if local proxy passes only consider L07 fresh native panel, otherwise close config. Other branches remain at evidence-gated states."
     }
   },
   "amendment": {
