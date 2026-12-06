@@ -581,6 +581,20 @@
       "deliverable": "16 fixed source pairs, 17 new teacher requests, 51 raw files, 9 fit candidate pairs and 4 hold pairs",
       "accept": "Freeze source split before outcomes, exact tokenizer and teacher evidence, exclude uncertain full facts, never train held sources",
       "stop": "No weight training until matched CE/recovery and bilateral retention replay implemented; no promotion."
+    },
+    {
+      "id": "I36",
+      "priority": "P0",
+      "state": "ACTUAL_BASELINE_AND_MATCHED_TRAINING_RUNNING_PENDING_TERMINAL",
+      "depends_on": [
+        "I35"
+      ],
+      "condition": "Actual source-conditioned prospective gap and qualified paired candidate supervision",
+      "resource": "CPU_PREPARE_SHARED_GPU_MATCHED_ARMS",
+      "title": "源文条件对照恢复与双向监督回放实际训练",
+      "deliverable": "9 fit pairs, 4 hold pairs, 18 bilateral replay rows; actual Fusion baseline; matched CE/source-contrast training, terminal checkpoint and scoped held evaluation",
+      "accept": "Identical primary data and optimizer schedule; finite exact serial gradients; bridge margin relevance gate, both terminal receipts, held role/fact protection; broader actual bilateral quality only if justified",
+      "stop": "Fail closed on gate or training failure; no promotion on fit-only benefit or retention regression; no K48."
     }
   ],
   "latest_wave": {
@@ -2593,6 +2607,34 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Implement matched CE/source-conditioned role recovery plus bilateral independent replay and retained controls; no exposed targets, no repeated first-divergent weighting."
+    },
+    "I36": {
+      "status": "ACTUAL_BASELINE_AND_MATCHED_TRAINING_RUNNING_PENDING_TERMINAL",
+      "prepare_commit": "20f1845dcc1834bc90b85e2263e97f9693e07782",
+      "prepare_job": "job_01M94DB7E800GRYJD1QBHEJJ3E",
+      "input_sha256": "1f5103269f00306a08986612c5b6b6ac61222d2234566d12105809bbe30e6864",
+      "baseline_job": "job_01M94DBVWJ0012PS0HCH0NYWKQ",
+      "baseline_readback_job": "job_01M94DE38000VW5CQQKYP6MPQF",
+      "baseline_sha256": "f2c7d63ef1af8ae52447e4258cbf59debd1ae31caac9c6f38a78f93d00ab65ad",
+      "baseline_requests": 46,
+      "baseline_unique_eos": 44,
+      "baseline_raw_files": 138,
+      "fit_pairs": 9,
+      "hold_pairs": 4,
+      "replay_rows": 18,
+      "baseline_fit_role_pairs_correct": 3,
+      "objective_commit": "a882f032a81f2531b12e2644334931b810ae1050",
+      "objective_cpu_test_job": "job_01M94DHZQX004E1E5C31DV28G8",
+      "trainer_commit": "645d95b714c2b2075692e290a809e8d0326ee5c9",
+      "initial_failed_job": "job_01M94DKDSR00WC8KWWHBRMCNFX",
+      "training_job": "job_01M94DMSJ1007G4ZWRT9ATN47P",
+      "planned_steps_per_arm": 9,
+      "optimizer_terminal_verified": false,
+      "export_commit": "1ad4f078275d919c0f0289428b2fe74b4bb643df",
+      "eval_controller_commit": "7aefcb56e2478b0317f16934c2469f016e50d291",
+      "progress_receipt": "e050c7d79b6fe770f26a9a316f9cf3603cf211bc",
+      "promoted": false,
+      "next_action": "Check actual bridge and optimizer terminal receipts; if both pass execute prepared CPU exports and held/retention evaluations, then conditionally native/dev. No duplicate dispatch."
     }
   }
 }
