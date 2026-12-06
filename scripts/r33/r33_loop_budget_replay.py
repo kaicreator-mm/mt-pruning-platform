@@ -1,33 +1,12 @@
 """L02 research followup: budget-preserving complementary FFN local replay, not a native candidate."""
-import struct
 import hashlib,json,sys
 import numpy as np
 import r33_c01_complement as c
 from r33_loop_budget_core import split_budget, proxy_gate
+from r33_loop_replay_contract import read_trace, route_weight_bridge, cost_contract
 b=c.base
 L=(18,)
 OUT=c.O/'loop-budget-replay-v1'
-def trace_with_residual(f,q,layers,selected):
- b=f.read_bytes();n=len(q['prompt_ids']);p=q['prefix'];assert struct.unpack_from('<6i',b)==(0x52333231,120832,n,n+len(p),64,1)
- off=24;pos=0;out=[];loss=[];
- want={f'{tag}-{l}' for l in layers for tag in ('ffn_norm','ffn_moe_out','ffn_moe_topk','ffn_moe_weights_scaled','l_out')}
- while True:
-  a,=struct.unpack_from('<i',b,off);off+=4
-  if a==-1:break
-  k,nt=struct.unpack_from('<2i',b,off);off+=8;assert a==pos and nt==378 and k==(min(32,n-pos) if pos<n else 1);pos+=k;step=pos-n
-  logits=np.frombuffer(b,dtype='<f4',count=120832,offset=off);off+=120832*4
-  if 0<=step<len(p):
-   assert np.isfinite(logits).all();m=float(logits.max());loss.append(float(np.log(np.exp(logits-m).sum())+m-logits[p[step]]))
-  z={}
-  for _ in range(nt):
-   ln,=struct.unpack_from('<i',b,off);off+=4;tag=b[off:off+ln].decode('ascii');off+=ln;cnt,=struct.unpack_from('<i',b,off);off+=4
-   if step in selected and tag in want:z[tag]=np.frombuffer(b,dtype='<f4',count=cnt,offset=off).copy()
-   off+=4*cnt
-  if step in selected:
-   assert set(z)==want and all(np.isfinite(v).all() for v in z.values())
-   out.append((step,z))
- assert off==len(b) and pos==n+len(p) and len(loss)==len(p) and len(out)==len(selected)
- return out,float(np.mean(loss))
 def main():
     import gguf
     p=b.js(c.A/'plan.json',b.PINS['plan']); comp=b.js(c.A/'capture-complete.json',b.PINS['capture'])
@@ -47,7 +26,7 @@ def main():
     meta=[];states=[];raw={}
     def read(f,x,split,h,verdict=None):
         assert b.sha(f)==h;raw[str(f.relative_to(c.R))]=h
-        z,_=trace_with_residual(f,x,L,c.pos(x))
+        z,_=read_trace(f,x,L,c.pos(x))
         for step,v in z:
             meta.append(dict(id=x['id'],direction=x['direction'],split=split,verdict=verdict,step=step));states.append(v)
     for i,x in enumerate(p['rows']):
@@ -84,7 +63,8 @@ def main():
         return np.linalg.norm(a-b,axis=1)/np.maximum(np.linalg.norm(a,axis=1),1e-30)
     X=np.stack([v['ffn_norm-'+k] for v in states]);obs=np.stack([v['ffn_moe_out-'+k] for v in states]);end=np.stack([v['l_out-'+k] for v in states])
     ids,w=route('fusion',X,8)
-    assert all(set(z)==set(int(e) for e in v['ffn_moe_topk-'+k]) for z,v in zip(ids,states))
+    ci=np.stack([v['ffn_moe_topk-'+k] for v in states]);cw=np.stack([v['ffn_moe_weights_scaled-'+k] for v in states])
+    weight_bridge=route_weight_bridge(ids,w,ci,cw)
     y8=routed('fusion',X,ids,w);s0=shared('fusion',X)
     bridge=rel(obs,y8);assert float(bridge.max())<=.15
     # Residual inferred from captured layer output and observed MoE plus reconstructed shared MLP.
@@ -113,8 +93,9 @@ def main():
     protected=c.summary(err['top8'],err['split_budget'],pm,'protect')
     passed=proxy_gate(summary['split_budget']['dev'],protected)
     # This is posthoc historical evidence; a local screen cannot admit a deployment.
-    result=dict(status='ACTUAL_SCOPED_LOCAL_LOOP_BUDGET_REPLAY',raw_hashes=raw,positions=len(meta),layer=18,bridge_max=float(bridge.max()),inferred_norm_relative_max=float(nerr.max()),split_control_max=float(rel(base8,control).max()),summary_vs_top8=summary,split_vs_old_loop=comp,protected_vs_top8=protected,local_proxy_gate_passed=passed,admitted_for_gpu=False,limits='Posthoc existing historical states, same-state teacher aggregate residual proxy; inferred residual with norm check, not native recurrence. All other layers frozen, 8 distinct calls at L18, no compute reduction at that layer. No candidate admission or new inference.')
+    position_errors=[dict(m,errors={a:float(e[i]) for a,e in err.items()}) for i,m in enumerate(meta)]
+    result=dict(status='ACTUAL_SCOPED_LOCAL_LOOP_BUDGET_REPLAY',raw_hashes=raw,positions=len(meta),layer=18,bridge_max=float(bridge.max()),route_weight_relative_max=weight_bridge,nominal_calls_per_position=cost_contract(),position_errors=position_errors,inferred_norm_relative_max=float(nerr.max()),split_control_max=float(rel(base8,control).max()),summary_vs_top8=summary,split_vs_old_loop=comp,protected_vs_top8=protected,local_proxy_gate_passed=passed,admitted_for_gpu=False,limits='Posthoc existing historical states, same-state teacher aggregate residual proxy; inferred residual with norm check, not native recurrence. All other layers frozen, 8 distinct calls at L18, no compute reduction at that layer. No candidate admission or new inference.')
     OUT.mkdir(mode=0o700);h=b.dump(OUT/'result.json',result)
-    print('RESULT',h,json.dumps({k:v for k,v in result.items() if k!='raw_hashes'}),flush=True)
+    print('RESULT',h,json.dumps({k:v for k,v in result.items() if k not in ('raw_hashes','position_errors')}),flush=True)
 if __name__=='__main__':
     sys.path.insert(0,str(c.R/'r28-flex/llama.cpp/gguf-py'));main()
