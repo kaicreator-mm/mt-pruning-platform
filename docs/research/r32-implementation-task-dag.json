@@ -615,7 +615,7 @@
     {
       "id": "I38",
       "priority": "P0",
-      "state": "ACTUAL_FROZEN_PARAPHRASE_EVAL_RUNNING",
+      "state": "COMPLETE_SCOPED_MIXED_SOURCE_FORM_RECOVERY_NO_DEFAULT_POLICY",
       "depends_on": [
         "I37"
       ],
@@ -625,6 +625,22 @@
       "deliverable": "Two exposed anchor and four fresh TRAIN sources, 12 variants and 26 actual teacher/Fusion requests incl repeats; verified raw evidence and local term/other facts review",
       "accept": "Exact source/prompt lineage, only local source phrase changed with source semantics preserved; compare original vs paraphrase same runtime, verify anchor original against I37; report new sources separately, uncertainty HOLD, no collateral regression",
       "stop": "If benefit only exposed or no fresh supported recovery, stop; diagnostic only, no default rewrite, no training or promotion, no K48."
+    },
+    {
+      "id": "I39",
+      "priority": "P0",
+      "state": "ACTUAL_NATURAL_BRANCH_ROUTE_CAPTURE_RUNNING",
+      "depends_on": [
+        "I38",
+        "I11",
+        "I27"
+      ],
+      "condition": "I38 actual two fresh recovered term cases, collateral regression and retained control; study matched target prefix route differences with observer/natural witness",
+      "resource": "CPU_PREPARE_SHARED_GPU_PAIRED_CAPTURE",
+      "title": "源文等义变化的实际决策分歧与专家路由分析",
+      "deliverable": "Four fresh I38 sources with observed Fusion output branches, eight exact prefixes, 32 teacher/Fusion off/on capture files; actual layer expert IDs, routing overlap, removed mass and observer controls",
+      "accept": "Pin I38 raw outputs and common target token prefix, preserve source prompts, verify observer KL <= .01 and off/on argmax match; Fusion off argmax must reproduce actual natural next token. Map student physical IDs to original robust64 IDs, compare all47 MoE layers and positive/negative controls. Teacher receives forced student prefix; first divergence not necessarily term boundary.",
+      "stop": "No interpretation of invalid witness pairs, no causal contribution inference from route frequency, no mask or training admission without distinct causal evidence, no K48 or promotion."
     }
   ],
   "latest_wave": {
@@ -2812,7 +2828,7 @@
       "terminal_receipt": "fd3522bf6b9fdfab438eb8fcd84bf3f3e3f5079b"
     },
     "I38": {
-      "status": "ACTUAL_FROZEN_PARAPHRASE_EVAL_RUNNING",
+      "status": "COMPLETE_SCOPED_MIXED_SOURCE_FORM_RECOVERY_NO_DEFAULT_POLICY",
       "code_commit": "66644fe1e216c18d5d32b56d8804460c935040c6",
       "code_sha256": "d821d028aede236169cfd2f55f12aa027dca349ed8bf0d75ea58c20ca276b238",
       "execution_job": "job_01M94XBWCA00PSACFRSM32Y0ND",
@@ -2835,7 +2851,62 @@
       "progress_receipt": "fd3522bf6b9fdfab438eb8fcd84bf3f3e3f5079b",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual I38 terminal, verify exact anchor originals and assess source paraphrase fidelity, local facts and collateral facts; distinguish fresh benefit from anchor-only. No default policy or new weights."
+      "next_action": "No general rewrite policy. I39 actual branch route diagnosis for four fresh witnessed cases, not another rewrite sweep.",
+      "execution_exit": 0,
+      "actual_requests": 26,
+      "actual_unique_eos": 24,
+      "verified_raw_files": 78,
+      "terminal_readback_job": "job_01M94XKH29007ZG5T2M8S11JEM",
+      "result_sha256": "2b5dd75d521a57cba45937a0dca63d9b812881eba619a78ff328ef413a12a553",
+      "source_review_commit": "2135dcd78fbcb9f647878730a0521cdb38c83644",
+      "anchor_text_finish_exact": true,
+      "fresh_local_recoveries": 2,
+      "fresh_retained_controls": 1,
+      "fresh_collateral_regressions": 1,
+      "teacher_local_pass_both": 6,
+      "fusion_local_counts": {
+        "original": {
+          "PASS": 1,
+          "FAIL": 5
+        },
+        "paraphrase": {
+          "PASS": 3,
+          "FAIL": 1,
+          "HOLD": 2
+        }
+      },
+      "terminal_receipt": "c96a25bbf6ffdb7a8d30a560a0b06340afd1ad1b"
+    },
+    "I39": {
+      "status": "ACTUAL_NATURAL_BRANCH_ROUTE_CAPTURE_RUNNING",
+      "code_commit": "45b4f492f11758889c8acbdd17edcf1272a79ef4",
+      "code_sha256": "ac0a30182481269ffe16870ab888a9543e190a401f13f97ad3499ed38d02adee",
+      "controller_commit": "21a43ab27f1d424fd24855aecfd384532aafc68c",
+      "controller_sha256": "0072402f6c546cdbfda0af17a08a3f4b3b3154ca46f754996ec7cb16b0a32725",
+      "failed_dispatch_job": "job_01M94XT2Y200TV64VVYDSZJVD8",
+      "failed_dispatch_exit": 2,
+      "failed_dispatch_reason": "shell quoting syntax before computation",
+      "execution_job": "job_01M94XVKF200V01VKCEZWKPJPF",
+      "prepare_exit": 0,
+      "plan_sha256": "283764d58d60c8af558a60074a48368beafab7c0c003fff295428c1874eafd89",
+      "inputs_sha256": "b3fb5850b388ac2d917934499a1c645a944ddccc5ffcb6f4d141b0a8bb1bd297",
+      "readback_job": "job_01M94XWE3W007W9YDHPJN7T3GD",
+      "source_cases": 4,
+      "common_target_prefix_lengths": [
+        97,
+        241,
+        23,
+        18
+      ],
+      "expected_capture_files": 32,
+      "resource_observed_gpu_mib": 9175,
+      "resource_observed_gpu_util_pct": 65,
+      "resource_observed_free_bytes": 101571006464,
+      "resource_observation_utc": "2026-12-06T05:40:35Z",
+      "progress_receipt": "c96a25bbf6ffdb7a8d30a560a0b06340afd1ad1b",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual terminal and valid witness pairs, compare mapped expert routes and removed mass across recovered/regression/retained controls. No causal claim or weight update without intervention evidence."
     }
   }
 }
