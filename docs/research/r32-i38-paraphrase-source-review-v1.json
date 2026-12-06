@@ -1,0 +1,165 @@
+{
+  "status": "ACTUAL_I38_SCOPED_BUILDER_SOURCE_REVIEW_NOT_RELEASE",
+  "result_sha256": "2b5dd75d521a57cba45937a0dca63d9b812881eba619a78ff328ef413a12a553",
+  "readback_job": "job_01M94XKH29007ZG5T2M8S11JEM",
+  "verified_raw_files": 78,
+  "rows": [
+    {
+      "suffix": "000029",
+      "anchor": true,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "FAIL",
+          "HOLD"
+        ],
+        "collateral": [
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Return instead of resale partially recovered, but exact local contract includes seven days; generated replacement character/foreign text corrupts seven-day deadline. No safe recovery."
+    },
+    {
+      "suffix": "000238",
+      "anchor": true,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "FAIL",
+          "HOLD"
+        ],
+        "collateral": [
+          "FAIL",
+          "FAIL"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Loan certificate changes to payment document, not unambiguous invoice; order becomes contract; five PM remains corrupted. New order/contract collateral error."
+    },
+    {
+      "suffix": "000128",
+      "anchor": false,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "FAIL",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Resale changes to sending goods back without reason; seven days after receipt and unopened preserved; request permission preserved."
+    },
+    {
+      "suffix": "000141",
+      "anchor": false,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "FAIL",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Discard rate changes to proportion of goods returned; two months, bundle sales, 18% increase in per-customer amount and decrease preserved at salient-fact level; average price vs order amount wording imperfect."
+    },
+    {
+      "suffix": "000035",
+      "anchor": false,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "FAIL",
+          "FAIL"
+        ],
+        "collateral": [
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Original generic tax receipt lacks specific VAT; paraphrase loan certificate and before borrowing instead of before payment; tax ID/data request preserved, clear collateral regression."
+    },
+    {
+      "suffix": "000329",
+      "anchor": false,
+      "source_equivalent": true,
+      "fusion": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "teacher": {
+        "local": [
+          "PASS",
+          "PASS"
+        ],
+        "collateral": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "note": "Commercial invoice, English, accompany package and origin certificate retained; acceptable paraphrase."
+    }
+  ],
+  "limits": "Selected TRAIN sources, builder source-grounded salient facts, not full translation gold; local intervention mixed, no broad/default rewriting policy or weight recovery. Text/finish exact anchor match, not yet raw-token cross-run match."
+}
