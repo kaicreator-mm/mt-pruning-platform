@@ -3913,7 +3913,7 @@
       "next_action": "I56 bounded full fixed Primary mask transfer matched MP, preserving nonrouting Fusion train delta, no new mask search; require exact identity preflight, actual I52 all32 non-native scoped evaluation before any native200. No K48."
     },
     "I56": {
-      "status": "COMPLETE_EXACT_PHYSICAL_BUILD_FACTORIAL_RUNNING",
+      "status": "COMPLETE_SCOPED_BIDIRECTIONAL_MASK_GAIN_COLLATERAL_HOLD_NO_PROMOTION",
       "builder_commit": "ab102f856763e328c842474683b96a6c306210eb",
       "test_commit": "fee5b6bf4795bd2a1a18865452b509c4d85ec018",
       "deployed_tests_pass": 5,
@@ -3938,9 +3938,9 @@
       "resource_gpu_mib": 0,
       "resource_free_bytes": 60107055104,
       "build_terminal_verified": true,
-      "evaluation_terminal_verified": false,
+      "evaluation_terminal_verified": true,
       "promoted": false,
-      "next_action": "Read existing factorial job terminal and paired-result, no duplicate execution; actual source-grounded review of full fixed I52 panel and mask×training interaction, no automatic native200 or promotion. Preserve Fusion/I07 blocked/K48 paused.",
+      "next_action": "I57 bounded fixed I54 fact and retention check, exact candidate, reuse one overlap, no training or native200; keep collateral hold.",
       "build_exit": 0,
       "preflight_sha256": "6e1436fcf5c52f26a041e30a11ecff06a2a80cf05c4984c828fbf5ed04415792",
       "common_slot_payloads_verified": 12280,
@@ -3954,7 +3954,87 @@
       "build_receipt": "3584368ce162f3cca5f6f1ada71d40d2ecb3cd52",
       "panel_sha256": "7ed4597dda3ca3599334fee93e6b9fa418ee96798e411c2ad285ded1f53c5b6a",
       "eval_plan_sha256": "5ff0007fb3ea52f4d707b54d2e767f058514e6ccc04cc0c4297835c1104da072",
-      "eval_started_utc": "2026-12-06T12:37:00Z"
+      "eval_started_utc": "2026-12-06T12:37:00Z",
+      "evaluation_exit": 0,
+      "actual_new_unique": 96,
+      "actual_requests": 102,
+      "verified_raw_files": 504,
+      "readback_job": "job_01M95PEWE300AQJ4TFQESVCDXK",
+      "paired_result_sha256": "0ce0d7a263cbf7c21f07de986347ec91e6edc471af4724542c1c1a7f9f60f6bc",
+      "eval_result_sha256": "e369eea9a9c380533e748c84b146f15c0e1de4098bd346fea6f41982bcd9df5c",
+      "chrF_pp": {
+        "robust_mp": [
+          37.971875,
+          25.12448
+        ],
+        "primary_mp": [
+          42.649911,
+          27.988218
+        ],
+        "fusion": [
+          41.77543,
+          27.937383
+        ],
+        "primary_fusion": [
+          45.580474,
+          33.82034
+        ],
+        "teacher": [
+          48.175483,
+          33.196375
+        ]
+      },
+      "mask_base_delta": [
+        4.678035,
+        2.863739
+      ],
+      "mask_trained_delta": [
+        3.805044,
+        5.882956
+      ],
+      "interaction": [
+        -0.872991,
+        3.019218
+      ],
+      "eos": {
+        "robust_mp": 30,
+        "primary_mp": 31,
+        "fusion": 31,
+        "primary_fusion": 32
+      },
+      "verdict_commit": "a3d3a1adfd87cbd96698b1f92afb3005b45f9508",
+      "prior_pass_retained": 11,
+      "prior_fail_recovered": 9,
+      "teacher_positive_recovered": 6,
+      "collateral_fail": 2,
+      "collateral_hold": 3,
+      "terminal_receipt": "df2c790a3c12b577d0562e4bd618d576a14aa555",
+      "quality_gate_pass": false,
+      "native200_dispatched": false
+    },
+    "I57": {
+      "status": "COMPLETE_ACTUAL_FIXED_TRANSFER_PENDING_SOURCE_READBACK",
+      "code_commit": "3806d25a380ae1b37bd5ddc6f8d8c7b20d6aa4a8",
+      "controller_commit": "62065a060b0f835eafe0f24b603e77974cc49e44",
+      "execution_job": "job_01M95PN4KK00F6HQ1JKVT09H6M",
+      "execution_exit": 0,
+      "model_sha256": "14cc4dd490da88962e37d6dedce98a51ccc2d66fce17d5ad250e0a7fa5bf520e",
+      "fixed_roles": {
+        "held": 8,
+        "retention": 12
+      },
+      "overlap_reused": 1,
+      "new_unique": 19,
+      "new_requests": 21,
+      "plan_sha256": "80c8403ce1b3e7d4ccccb5bf97c3625ccb10d7f3317643d1599004db79b1c6ec",
+      "result_sha256": "6f01d792f45cbd19b29e19a2d4ee35aaed7e9a035ce085076cdd7673144eb806",
+      "failed_readback_jobs": [
+        "job_01M95PQV0E00RG57N1MYSRGTP1",
+        "job_01M95PRSYG00X5543DS2C6WMZB"
+      ],
+      "native200_dispatched": false,
+      "promoted": false,
+      "next_action": "Read existing result, no new inference; review all 20 against fixed I54 source fact contract; preserve I56 collateral hold."
     }
   }
 }
