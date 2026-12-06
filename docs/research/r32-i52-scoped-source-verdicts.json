@@ -1,0 +1,245 @@
+{
+  "status": "BUILDER_SCOPED_SOURCE_FACT_REVIEW_NOT_INDEPENDENT",
+  "result_sha256": "1c35728430a85d15d99ede14a6f7ed78df1fb72c39452e42185e37e129279de2",
+  "limits": "PASS/FAIL is for named source-critical fact(s), not entire translation; HOLD when uncertain. Exposed historical TRAIN; no new training or independent evaluation eligibility. Teacher-positive student gap is relative to full teacher, not proof of isolated pruning. Preliminary builder review, especially Myanmar wording needs human verification.",
+  "rows": [
+    {
+      "id": "gemini-scale01-zh-my-001213",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "猫、毛线球和沙发发生替换，教师主要实体正确。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001223",
+      "teacher": "PASS",
+      "fusion": "HOLD",
+      "kind": "lexical",
+      "note": "飞盘音译是否正确不确定；其余主要语义接近，不将音译差异自动判错。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000418",
+      "teacher": "FAIL",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "两者均未可靠保留雪梨、银耳、罗汉果等原料，学生进一步出现词串重复。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001234",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "教师保留洗涤厂，学生泛化成外部专业业务，洗涤功能缺失。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000760",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "quantity",
+      "note": "500降300且单价不变，两者保留核心事实；起订量措辞不完全等价。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001238",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "分别设上限、超出个人承担均保留。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001086",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "麦田变成稻田。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000986",
+      "teacher": "PASS",
+      "fusion": "HOLD",
+      "kind": "lexical",
+      "note": "露珠对应的学生词形不可靠，需缅语人工核定。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000844",
+      "teacher": "HOLD",
+      "fusion": "FAIL",
+      "kind": "completion",
+      "note": "教师修饰关系译词可疑；学生重复至长度上限，未完成。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000843",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "quantity",
+      "note": "公元八世纪变成七世纪。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001874",
+      "teacher": "FAIL",
+      "fusion": "PASS",
+      "kind": "lexical",
+      "note": "教师配电箱出现ဗလီ（清真寺）误词；学生有电力箱概念，时长楼层断电保留。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001379",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "指纹识别变成手环/环状读入；其余电池四节及备用钥匙保留。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001792",
+      "teacher": "HOLD",
+      "fusion": "HOLD",
+      "kind": "relation",
+      "note": "教师额外限定钥匙类型；双方反问语义及安慰措辞有不确定，暂不准入。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000793",
+      "teacher": "HOLD",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "教师周报译为周刊的边界不确定，学生丢失每周属性。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-001361",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "quantity",
+      "note": "万分之三被学生生成成错误数字词串。"
+    },
+    {
+      "id": "gemini-scale01-zh-my-000246",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "教师2 MB单位明确，学生兆字节词形损坏。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001419",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "一周及每次微笑问候保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001205",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "lexical",
+      "note": "猫、阳台、阳光及蜷睡保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001622",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "抽油烟机变吸尘器。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001730",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "买方承担运费保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000030",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "relation",
+      "note": "请提交变成将提交，祈使语义丢失。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001028",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "厨房食品保质期每日检查义务保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001854",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "雨后小溪水流变急保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001761",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "lexical",
+      "note": "松树、山坡、乌云逼近保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001470",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "禁止吸烟变成禁止饮酒。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001770",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "读完用自己话写要点保留；阅读对象可省略。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001779",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "relation",
+      "note": "确认草图变修改草图，印刷完成变交付。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000190",
+      "teacher": "FAIL",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "教师海滩地名有错；学生另将热牛奶和点心误译牛角煎饼。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000561",
+      "teacher": "PASS",
+      "fusion": "FAIL",
+      "kind": "quantity",
+      "note": "一瓶水变一桶；教师核心数量正确，帮买的语气稍弱。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000442",
+      "teacher": "PASS",
+      "fusion": "PASS",
+      "kind": "relation",
+      "note": "车站、傍晚、打电话接人保留。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-001689",
+      "teacher": "FAIL",
+      "fusion": "FAIL",
+      "kind": "quantity",
+      "note": "60英尺见方被教师译为60平方英尺，学生仅60英尺。"
+    },
+    {
+      "id": "gemini-scale01-my-zh-000098",
+      "teacher": "FAIL",
+      "fusion": "FAIL",
+      "kind": "lexical",
+      "note": "两者路由器均误译为到达。"
+    }
+  ],
+  "counts": {
+    "zh-my": {
+      "TEACHER_POSITIVE_STUDENT_GAP": 7,
+      "HOLD": 5,
+      "BOTH_FAIL": 1,
+      "BOTH_CORE_PASS": 2,
+      "STUDENT_POSITIVE_TEACHER_GAP": 1
+    },
+    "my-zh": {
+      "BOTH_CORE_PASS": 8,
+      "TEACHER_POSITIVE_STUDENT_GAP": 5,
+      "BOTH_FAIL": 3
+    }
+  }
+}
