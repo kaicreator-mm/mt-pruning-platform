@@ -8,7 +8,7 @@ import numpy as np
 import r33_c01_complement as c
 b=c.base
 L=(6,15)
-OUT=c.O/'c02-capacity-pair-v1'
+OUT=c.O/'c02-capacity-pair-v2'
 def allocation(costs):
     assert set(costs)==set(L) and costs[6]==costs[15]
     return [(60,60),(56,64),(64,56)]
@@ -47,7 +47,8 @@ def main():
             meta.append(dict(id=x['id'],direction=x['direction'],split=split,verdict=verdict,step=step));states.append(v)
     for i,x in enumerate(p['rows']):
         if x['split']=='fit' and x['id'] not in picked:continue
-        f=c.A/'fusion'/f'{i}-1.bin';read(f,x,x['split'],comp['files'][str(f.relative_to(c.D))]['sha256'])
+        assert x['split'] in ('fit','holdout')
+        f=c.A/'fusion'/f'{i}-1.bin';read(f,x,'fit' if x['split']=='fit' else 'dev',comp['files'][str(f.relative_to(c.D))]['sha256'])
     for i,x in enumerate(q['rows']):
         f=c.N/'fusion'/f'{i}-1.bin';read(f,x,'outcome',n['files'][f'fusion/{i}-1.bin']['sha256'],x['fusion'])
     t={a:{v.name:v for v in gguf.GGUFReader(f).tensors} for a,f in [('fusion',c.FUSION),('teacher',c.TEACHER)]}
@@ -93,6 +94,8 @@ def main():
         return max(v),sum(v),a
     rag=min(arms[1:],key=fitkey);u=err(arms[0]);r=err(rag);k=err((64,64))
     dev=c.summary(u,r,meta,'dev');vs64=c.summary(k,r,meta,'dev');out=c.summary(k,r,meta,'outcome')
+    assert set(dev)==set(vs64)=={'zh-my','my-zh'} and all(v['n']==16 for v in dev.values()) and all(v['n']==16 for v in vs64.values())
+    assert set(out)=={'my-zh'} and out['my-zh']['n']==20
     # Conservative rationale for investing in loader work, not deployment admission.
     admitted=all(v['relative_gain']>=.01 and v['max_relative_worsening']<=.05 for v in dev.values()) and all(v['relative_gain']>=-.01 and v['max_relative_worsening']<=.05 for v in vs64.values()) and all(v['relative_gain']>=-.01 and v['max_relative_worsening']<=.05 for v in out.values())
     savings=8*costs[6]
