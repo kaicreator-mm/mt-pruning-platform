@@ -511,6 +511,20 @@
       "deliverable": "Eight historical TRAIN sources and ten actual Fusion requests, exact original prompt roundtrip and semantic-equivalent local source changes; paired baseline and new raw receipts; local numeric roles and retained facts adjudicated",
       "accept": "Same model, existing greedy profile, source value and role preserved; exact original prompt roundtrip; actual full generation, hash-verified request/response/log and repeat witnesses; recover and retain separately; no general policy from selected panel",
       "stop": "Chinese varied forms show mixed outcomes and regression: stop broad rewrite. Myanmar-digit-to-ASCII conversion may merit one fixed source-distinct paired validation if coverage supports it; no training on native200, no automatic output edits, no model promotion."
+    },
+    {
+      "id": "I31",
+      "priority": "P0",
+      "state": "COMPLETE_SCOPED_MYANMAR_DIGIT_INPUT_POSITIVE_OPTIONAL_ONLY",
+      "depends_on": [
+        "I30"
+      ],
+      "condition": "I30 uniform Myanmar digit to ASCII source intervention has scoped positive evidence and 99/1000 marker coverage, source-distinct replication required",
+      "resource": "CPU_FIXED_SOURCE_SELECTION_SHARED_GPU_PAIRED",
+      "title": "新来源缅文数字等价转换与语义保真配对验证",
+      "deliverable": "12 fixed TRAIN sources disjoint from previous R32 evaluation journals, 25 actual requests including one repeat, full numeric role and full source fact adjudication",
+      "accept": "Same exact Fusion/profile, exact original prompt roundtrip, only Myanmar decimal digit codepoint substitution, source-only selection before results, complete raw hashes and paired requests except prompt; separately count recovery, protection, collateral semantics; no general model promotion",
+      "stop": "Positive scoped input representation result is optional preprocessing evidence, not neural recovery or release qualification. No default policy, output rewrite, native training, new weights or repetitive numeric-only expansion."
     }
   ],
   "latest_wave": {
@@ -2336,6 +2350,56 @@
       "training_admitted": false,
       "promoted": false,
       "next_action": "Do not expand mixed Chinese rewrite. One bounded source-distinct paired validation of uniform Myanmar digit to ASCII source notation is supported as input-side diagnostic, not neural recovery. Preselect new TRAIN sources without using native failures or new outcomes; require same model/profile, original and normalized actual output, preserve all numeric roles, source meaning and already correct facts. No universal normalization policy or output replacement. Fusion incumbent; I07 blocked."
+    },
+    "I31": {
+      "status": "COMPLETE_SCOPED_MYANMAR_DIGIT_INPUT_POSITIVE_OPTIONAL_ONLY",
+      "code_commit": "57fc9c24e626466d54bee966cc2736f92705e6e0",
+      "controller_commit": "7d4933462de42b9cdeb749b2c657ffa50695744f",
+      "execution_job": "job_01M94AYFYR00VBERPP2AXNDQ93",
+      "execution_exit": 0,
+      "selection_readback_job": "job_01M94AZ4M900MJVQ4DS0NDXN80",
+      "panel_sha256": "2d2114ff5931f1c2c2dc044d81fd367fbedde22549bfbd4ac20acaa40b795004",
+      "selection_sha256": "b4530f533ac54d77155e2992144b59839e1cbb4c3b479a20fa9824d70d5838aa",
+      "fact_contract_commit": "738feaccf2246336978c821f60501afec420afaf",
+      "readback_job": "job_01M94B0SAX00DTC3JY178Z1GC3",
+      "actual_result_commit": "3af0f18b05b773862d1d6e3790959ef12326de4f",
+      "result_sha256": "beae8b63ec0015b87ab86afa29d113ef6f3d51b8a5258053eb945a99b8982319",
+      "eval_result_sha256": "15361037cf46e83db97169987d11b97d69949cefa0503f66162f50bf200e5bfe",
+      "prior_train_ids_excluded": 64,
+      "marker_sources": 99,
+      "marker_prior_excluded": 8,
+      "candidate_strata": {
+        "money": 21,
+        "time": 27,
+        "other": 43
+      },
+      "actual_sources": 12,
+      "actual_requests": 25,
+      "verified_raw_files": 75,
+      "actual_eos": 24,
+      "exact_repeat": true,
+      "exact_cross_form_outputs": 2,
+      "numeric": {
+        "original_pass": 6,
+        "normalized_pass": 10,
+        "recovered": 4,
+        "retained": 6,
+        "regressed": 0,
+        "persistent_fail": 2
+      },
+      "full_fact": {
+        "original_pass": 3,
+        "normalized_pass": 6,
+        "recovered": 3,
+        "retained": 3,
+        "regressed": 0,
+        "persistent_fail": 5,
+        "hold": 1
+      },
+      "training_admitted": false,
+      "promoted": false,
+      "default_input_policy": false,
+      "next_action": "Retain optional input-representation mechanism with exact scope; do not repeat numeric-only selection or tune native200. For broader neural capability recovery return to common nonnumeric fidelity gaps and distinguish source representation from model function. Any new model change requires source-distinct evidence and distinct falsifiable mechanism; no new weight training admitted. Fusion incumbent; I07 blocked; K48 paused."
     }
   }
 }
