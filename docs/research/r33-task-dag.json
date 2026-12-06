@@ -55,7 +55,7 @@
     "next_ready": [
       "E02"
     ],
-    "no_claim": "C01 quality rejected; N06 fixed native config negative, no default; E02 next train-only coverage."
+    "no_claim": "E02 coverage, native diagnostic and provisional supplement actual; target/fact review pending transport recovery, no new training or promotion."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -220,7 +220,7 @@
       "accept": "相对E01可解释的覆盖增量，目标语义核定与训练预算匹配，保留反例",
       "stop": "不扩大低频case或无依据扩充数量",
       "condition": "E01证明存在具体覆盖缺口",
-      "state": "READY_SPECIFIC_COMMON_GAP_COVERAGE_CHECK"
+      "state": "ACTIVE_ACTUAL_COVERAGE_AND_BASELINE_COMPLETE_TARGET_FACT_REVIEW_PENDING"
     },
     {
       "id": "D03",
@@ -720,6 +720,46 @@
         "admitted": false
       },
       "next": "E02 train-only common fact/term coverage and target quality verification before new training. No same-swap/NG sweep, generic CE scale-up or native200."
+    },
+    "wave05": {
+      "status": "ACTUAL_E02_COVERAGE_BASELINE_TERMINAL_SUPPLEMENT_PROVISIONAL",
+      "receipt": "db484f3a3cecc1098bc88cfd821b4376eafb1784",
+      "E02": {
+        "job": "job_01M9694HFV001R6TVRCEPFBVGA",
+        "tests": 3,
+        "coverage_sha256": "f4e0a0480c0e7807390922d3244448ee09f71831161d1cd28a355a3e3b1275e1",
+        "train_sources": 2000,
+        "eligible": [
+          843,
+          842
+        ],
+        "prior_panel_ids": 379,
+        "baseline": {
+          "panel_sha256": "ba5d3d120d3ae84406f0845c98e4be400c5f93e49caaacf53c11a4b0d744924d",
+          "plan_sha256": "c88652c17d425e17af58b5f258506a58e7d854f22e5d2bf666d858ad8fc149f4",
+          "paired_sha256": "4ca685712a3154802f06531554276cdf64d59f9de13078380f74bf8ad2bb6f15",
+          "sources": 32,
+          "requests": 68,
+          "actual_gpu_seconds": 100,
+          "fact_review": "PENDING_OUTPUT_READBACK_SSH_BANNER_TIMEOUT",
+          "failed_readback_jobs": [
+            "job_01M969AA6000X5EV2SY2DZJSFQ",
+            "job_01M969B3TZ002CR81B8P4N52R7"
+          ]
+        },
+        "supplement": {
+          "commit": "eec116e811093165428114c1b505c41bb4a0656d",
+          "sha256": "8b5c804cf9369d24c4a78676c8209e11dd0b2ebce4e92dc200f149e756b7327c",
+          "check_sha256": "44e94f4ed7b510152c65fd99a3e2e99193714f66323b146789e1072a76976570",
+          "check_job": "job_01M9699FAS00SJPXRPVJ1MY7SW",
+          "rows": 24,
+          "groups": 24,
+          "source_overlap": 0,
+          "max_trigram_jaccard": 0.23178807947019867,
+          "admitted": false
+        }
+      },
+      "next": "Read stored actual paired outputs, source-target fact review and exact-token admission, matched protection and distinct downstream hypothesis for D03. No duplicate inference, no blind training."
     }
   }
 }
