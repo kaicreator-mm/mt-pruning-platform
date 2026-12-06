@@ -53,12 +53,9 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "B02",
-      "B03",
-      "D01",
-      "N02"
+      "B02"
     ],
-    "no_claim": "First actual CPU implementation wave complete. No new model weights, GPU inference, training or quality promotion."
+    "no_claim": "Wave02 actual CPU results; B02 outcome-linked capture running, not terminal. No new physical model/training/quality promotion."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -108,7 +105,7 @@
       "accept": "区分频率、贡献、同状态干预、实际翻译；多源复现、双向及保留控制；局部相关不当因果",
       "stop": "只补足能改变候选选择的证据，不要求完整6144专家标签",
       "condition": "",
-      "state": "READY"
+      "state": "RUNNING_OUTCOME_LINKED_FUNCTIONAL_EXTENSION"
     },
     {
       "id": "B03",
@@ -122,7 +119,7 @@
       "accept": "基于真实状态、方向、新源和反事实；与I12–I20/I39–I48历史负结果去重",
       "stop": "无新机制不重复固定专家对或小token扫描",
       "condition": "",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_ASSOCIATION_NO_CAUSAL_REPLACEMENT"
     },
     {
       "id": "C01",
@@ -180,7 +177,7 @@
       "accept": "证据支持具体组件和机制；方向独立、保护能力；不据前15层相关性直接定因",
       "stop": "无具体机制不启动泛CE或相同训练配置",
       "condition": "",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_HYPOTHESIS_NO_TRAIN_ADMISSION"
     },
     {
       "id": "D02",
@@ -195,7 +192,7 @@
       "accept": "匹配未训练、既有Attention/shared方案与新干预；V100显存可行、实际物理输出及局部收益",
       "stop": "与已失败I16补偿区分；无实际质量收益停止",
       "condition": "需B02/D01指向具体可调路由专家且部署可行",
-      "state": "PENDING"
+      "state": "HOLD_SPECIFIC_EXPERT_EVIDENCE"
     },
     {
       "id": "E01",
@@ -238,7 +235,7 @@
       "accept": "同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑",
       "stop": "质量或保护失败则关闭该配置；不自动扩大数据或步数",
       "condition": "选定新假设，所需数据已实际准入；若依赖E02必须先完成E02",
-      "state": "PENDING"
+      "state": "HOLD_DISTINCT_TRAINING_ADMISSION"
     },
     {
       "id": "N01",
@@ -267,7 +264,7 @@
       "accept": "按方向和源组报告实际覆盖、歧义、错误命中及预期成本；训练与开发隔离",
       "stop": "低覆盖或高冲突不强行扩展",
       "condition": "",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_NEGATIVE_SCREEN"
     },
     {
       "id": "N03",
@@ -281,7 +278,7 @@
       "accept": "真实双向译文的事实恢复及保留，CPU RAM/查询和端到端延迟；记忆不覆盖原输出，无命中回退",
       "stop": "I50/I51硬标记失败不重复；无新源收益或退化关闭",
       "condition": "N02有常用、高可信且有区别于旧标记的覆盖",
-      "state": "PENDING"
+      "state": "HOLD_SOURCE_BOUND_SEMANTIC_COVERAGE"
     },
     {
       "id": "N04",
@@ -296,7 +293,7 @@
       "accept": "原生runtime可支持；冻结底座、matched对照、实际内存/速度/质量；静态表不等于原论文完整架构",
       "stop": "不默认可替代专家；只做一个可行性原型",
       "condition": "N02覆盖支持内部记忆；N03实际终态已读（可为负结果，但须有不同机制证据，不能自动晋级）",
-      "state": "PENDING"
+      "state": "CONDITIONAL_HOLD_DISTINCT_MECHANISM"
     },
     {
       "id": "N05",
@@ -514,6 +511,62 @@
         "scope": "source-level historical association, not semantic gold or expert causality"
       },
       "next": "B02/B03/D01/N02 ready. E02 conditional on specific deficit. C01/C02 require functional contribution, N03 requires conflict/context/coverage evidence. No new GPU until justified actual candidate; preserve incumbent, H01 blocked/H02 deferred."
+    },
+    "wave02": {
+      "status": "ACTUAL_CPU_COMPLETE_B02_GPU_RUNNING",
+      "receipt": "0d68476ece1c301040eade8442a21d3e9132df4b",
+      "cpu_job": "job_01M966869N002Z50FHS9ZF02FN",
+      "tests": 2,
+      "B02": {
+        "result_sha256": "ddf92a09c37d18c3f00693684ff26764009cf40ea5791926093c2af27d4339aa",
+        "primary_replaced_slots": 552,
+        "component_unique_sources": 4,
+        "component_direction": "zh-my",
+        "old_capture_outcome_overlap": 0,
+        "extension": {
+          "job": "job_01M966F45S00ZBK1BDH1K4Q4PA",
+          "status": "ACTUAL_FUSION_GPU_RUNNING",
+          "plan_sha256": "47c18f66539ce66b1aefe7b0d6e5dd3abbbd57717112b8bada9a3b15fdb000a0",
+          "input_sha256": "9b0470dec96e7fdba5de527ab254ff9351d8e7d99de02a35b94c547d9bf963a3",
+          "sources": 20,
+          "positions_per_model": 347,
+          "planned_raw_files": 40,
+          "last_files_present_including_active": 6,
+          "readback_job": "job_01M966GNFG003C3APCF46XWR78"
+        }
+      },
+      "B03": {
+        "result_sha256": "5043cff4dd5f4bf503dd1b86035f2dd08a5b9e99aa7ced60b76233ea454e0227",
+        "fit_pairs": 45,
+        "held_positive_lift": 42,
+        "held_min3_positive": 33,
+        "causal_admitted": false
+      },
+      "N02": {
+        "result_sha256": "1054af85c71706affea561b0b4ca8a33257046cdca10f28c19bc67fcf621d05a",
+        "entries": 12,
+        "dev_matches": [
+          4,
+          15
+        ],
+        "dev_occurrence": [
+          4,
+          14
+        ],
+        "dev_unrelated": [
+          0,
+          3
+        ],
+        "gate": [
+          false,
+          false
+        ]
+      },
+      "D01": {
+        "result_sha256": "a526b1fbd974a3e8a8fe8a618a6fa731c954fa21fed33911b53df21d9224eadc",
+        "admitted": false
+      },
+      "next": "Read active capture terminal. Actual same-state functional/retention-aware screen linked to fixed my-zh outcomes, distinct candidate C01; no arbitrary swap or proxy-only promotion. N03/E02/D02/D03 conditional; H01 blocked,H02 deferred."
     }
   }
 }
