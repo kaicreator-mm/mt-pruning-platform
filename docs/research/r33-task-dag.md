@@ -36,7 +36,7 @@ flowchart TD
  E01 --> N02
  N02 --> N03
  N02 --> N04
- N03 -.读回结果.-> N04
+ N03 --> N04
  N04 --> N05
  A01 --> N06
  A01 --> C03
@@ -58,6 +58,8 @@ flowchart TD
  G01 --> H01
  G02 --> H01
  H01 --> H02
+ H01 --> L03
+ H01 --> L04
 ```
 
 F01 是按候选来源独立触发，不是全部分支汇合后的必经大节点。X01 至少两个已证明独立有效的机制才组合，不设置循环依赖。C03/N06 可独立做运行效率对照，不阻塞K64质量晋级。H01/G01/G02同一候选身份。若候选失败保留现任，下一批只能在新的可证伪机制下单独登记。L03/L04必须H01及L02正向；若涉及K48的N05进入H02后继，不回连F01形成循环。
@@ -81,13 +83,13 @@ F01 是按候选来源独立触发，不是全部分支汇合后的必经大节�
 | N01 | P0 | A01 | 双语N-gram知识与专家关联 | CPU_LOCAL | PENDING |
 | N02 | P0 | N01, E01 | 知识覆盖与冲突分析 | CPU_LOCAL | PENDING |
 | N03 | P0 | N02 | 外部条件记忆实际翻译验证 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
-| N04 | P1 | N02 | 轻量内部Engram式模块 | CPU_LOCAL_THEN_GPU | PENDING |
+| N04 | P1 | N02, N03 | 轻量内部Engram式模块 | CPU_LOCAL_THEN_GPU | PENDING |
 | N05 | P1 | N04 | Engram与专家容量替代验证 | CPU_LOCAL_THEN_GPU | PENDING |
 | N06 | P1 | A01 | N-gram推测解码 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
 | L01 | P1 | A01 | Loop数值正确性 | CPU_LOCAL_THEN_BOUNDED_GPU | PENDING |
 | L02 | P1 | L01 | 固定循环能力补偿 | GPU_SHARED_LEASE | PENDING |
-| L03 | P2 | L02 | 循环替代独立层参数 | CPU_LOCAL_THEN_GPU | DEFERRED |
-| L04 | P2 | L02 | 动态循环深度 | CPU_LOCAL_THEN_GPU | DEFERRED |
+| L03 | P2 | L02, H01 | 循环替代独立层参数 | CPU_LOCAL_THEN_GPU | DEFERRED |
+| L04 | P2 | L02, H01 | 动态循环深度 | CPU_LOCAL_THEN_GPU | DEFERRED |
 | F01 | P0 | A01 | 候选物理模型构建（按独立候选批次） | CPU_LOCAL_THEN_GPU | PENDING |
 | G01 | P0 | F01 | 真实双向翻译质量验证 | GPU_SHARED_LEASE | PENDING |
 | G02 | P0 | F01 | 资源和推理性能验证 | GPU_SHARED_LEASE | PENDING |
@@ -157,7 +159,7 @@ F01 是按候选来源独立触发，不是全部分支汇合后的必经大节�
 
 ### D03 恢复性蒸馏与训练策略
 - 交付：在已选物理候选或现有Fusion上做一个有区分力的matched CE/KD/局部信号对照，按需要消费E02
-- 验收：同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑
+- 验收：同源/方向/步数/预算/量化对照，终态实际翻译；I59/I64负配置不直接重跑；只消费已完成的早期物理候选批次
 - 停止：质量或保护失败则关闭该配置；不自动扩大数据或步数
 - 条件：选定新假设，所需数据已实际准入；若依赖E02必须先完成E02
 
@@ -181,13 +183,13 @@ F01 是按候选来源独立触发，不是全部分支汇合后的必经大节�
 - 交付：小型条件向量查找与上下文门控/融合；off等价、分词/哈希冲突、容量和可训练/可导出原型
 - 验收：原生runtime可支持；冻结底座、matched对照、实际内存/速度/质量；静态表不等于原论文完整架构
 - 停止：不默认可替代专家；只做一个可行性原型
-- 条件：N02覆盖支持内部记忆，且外部N03结果已读；N03失败须区分检索/融合机制，不能自动晋级
+- 条件：N02覆盖支持内部记忆；N03实际终态已读（可为负结果，但须有不同机制证据，不能自动晋级）
 
 ### N05 Engram与专家容量替代验证
 - 交付：记忆off/on × 原容量/减少容量的匹配对照；报告总权重+记忆字节、驻留与质量
 - 验收：先证明内部模块独立实际收益，独立双向保持、端到端成本；K48及更小仍须H01/K64正式资格
 - 停止：未通过不继续压缩，不把CPU内存迁移当总体参数减少
-- 条件：N04实际质量通过，且候选仍在K64主线边界；若为K48须H01通过
+- 条件：N04独立实际质量通过；本节点只验证K64范围内候选，不得启动K48；K48或更小的记忆联合压缩归H02后继
 
 ### N06 N-gram推测解码
 - 交付：核实现有native runner支持，在冻结模型上做greedy等价及速度对照
@@ -267,7 +269,7 @@ R32 exact terminal commit a6b1c6232dd161981d1f87a8f9b713fc778b3586 / blob fbdd90
 
 - priority: P0 first, P1 independent bounded opportunistic, P2 deferred; effort guidance not hard quota
 - scheduler: GPU single bounded wave per shared #27 lease, yield to audio-kg queued work; CPU/assistant environment parallel, aliyun-sg jump/temporary build only; persistent evidence on source host/GitHub. When no credible GPU candidate do CPU work rather than fake utilization.
-- dependencies: depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive. F01 and X01 use explicit per-candidate ANY conditional dependencies; register exact source artifact and status; G01/G02 per same candidate, H01 only same passed candidate. N04 reads N03 actual disposition before admission, E02 conditional D03 dependency, H01 conditional N05/L03/L04. These additional edges must remain acyclic; N05 pre-H01 only for K64-bound work, K48 moves to H02.
+- dependencies: depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive; N03 terminal disposition is an input, not automatic N04 promotion. F01 and X01 use explicit per-candidate ANY conditional dependencies on earlier-wave valid deliverables; register exact source artifact and status. G01/G02 per same candidate, H01 only same passed candidate. E02 conditional D03 dependency. N05 only K64-bound; any K48 memory compression belongs to H02 successor. L03/L04 depend on H01. Never add a backward edge; earlier candidate batches are frozen inputs.
 - batch: At most 2 new physical candidates per wave, exact matched baseline, freeze inputs before real runs; append new candidate-wave ID for new falsifiable mechanism, no back-edge. Do not require all branches or full expert map to finish before candidate acceptance.
 - evidence: GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.
 - cleanup: Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.
