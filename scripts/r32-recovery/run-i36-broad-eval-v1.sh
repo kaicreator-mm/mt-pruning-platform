@@ -16,8 +16,9 @@ check 565ed5a4377e1c9d5595e04485fd9810d050e9ac8668bde3ad9808c798ee20af "$V/make-
 check e4f88f6fbf4f50cb7077b31c841dd58e38fdb468ce5e6304d2425e0632e24522 "$V/evaluate-models.py"
 test ! -e "$W/broad-admission.json"
 bash "$V/lease-step.sh" r32-i36-broad-admit cpu 15 -- /usr/bin/env CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 "$E" -I -B "$A" prepare "$verdict"
-mapfile -t arms < <("$E" -I -B -c 'import json,sys;print("\n".join(json.load(open(sys.argv[1]))["arms"]))' "$W/broad-admission.json")
-if [[ -z "${arms[0]:-}" ]]; then echo "NO_QUALIFIED_ARM_NO_GPU"; exit 0; fi
+selected=$("$E" -I -B -c 'import json,sys;print(" ".join(json.load(open(sys.argv[1]))["arms"]))' "$W/broad-admission.json")
+if [[ -z "$selected" ]]; then echo "NO_QUALIFIED_ARM_NO_GPU"; exit 0; fi
+read -r -a arms <<< "$selected"
 args=()
 for arm in "${arms[@]}"; do
  case "$arm" in ce|contrast) args+=(--model "$arm=$W/$arm/k64-q4mp.gguf");; *) exit 1;; esac
