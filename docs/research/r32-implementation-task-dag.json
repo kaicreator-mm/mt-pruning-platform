@@ -529,7 +529,7 @@
     {
       "id": "I32",
       "priority": "P0",
-      "state": "ACTUAL_SOURCE_CONTRAST_PREPARED_EXECUTION_DISPATCHED",
+      "state": "COMPLETE_SCOPED_TEACHER_SPEECH_ACT_GAP",
       "depends_on": [
         "I31"
       ],
@@ -2416,7 +2416,7 @@
       "next_action": "Retain optional input-representation mechanism with exact scope; do not repeat numeric-only selection or tune native200. For broader neural capability recovery return to common nonnumeric fidelity gaps and distinguish source representation from model function. Any new model change requires source-distinct evidence and distinct falsifiable mechanism; no new weight training admitted. Fusion incumbent; I07 blocked; K48 paused."
     },
     "I32": {
-      "status": "ACTUAL_SOURCE_CONTRAST_PREPARED_EXECUTION_DISPATCHED",
+      "status": "COMPLETE_SCOPED_TEACHER_SPEECH_ACT_GAP",
       "code_commit": "25d1bd1cb0b5c99f5e4fa54c8379be2ebba0c3df",
       "controller_commit": "39d98f3e2d0714e162234ccc8f521c9e472fb1e0",
       "execution_job": "job_01M94BB8NQ00WMC207XNFS11KF",
@@ -2426,9 +2426,46 @@
       "selection_readback_job": "job_01M94BBY1600P9F4SCZM2YZTTD",
       "expected_sources": 4,
       "expected_requests": 18,
-      "actual_requests_verified": 0,
+      "actual_requests_verified": 18,
       "training_admitted": false,
-      "next_action": "Read existing execution terminal; verify raw files and actual original/contrast semantic roles. No duplicate dispatch."
+      "next_action": "Source-distinct fixed speech-act contrast validation before considering any model changes. Use actual teacher and Fusion results; do not equate teacher with gold. Focus source-grounded ordinary requests, completed actions and commitments; assess teacher controls and retained semantics. No generic coefficient or mask sweep. Different placement precludes isolated pruning attribution.",
+      "actual_eos": 16,
+      "verified_raw_files": 54,
+      "initial_execution_exit": 1,
+      "initial_fusion_complete": true,
+      "initial_teacher_error": "CUDA OOM full offload 17254.26 MiB",
+      "teacher_repair_commit": "c08dec5bab7dfa6b2958430b9e20f5262a476e20",
+      "teacher_preflight_failure_job": "job_01M94BGDV6003007E1BW6G975K",
+      "teacher_preflight_failure": "lease unit name mismatch; no inference",
+      "teacher_success_job": "job_01M94BJES8000ZMYF7RXXWKWWZ",
+      "teacher_n_cpu_moe": 14,
+      "fusion_n_cpu_moe": 0,
+      "teacher_execution_exit": 0,
+      "analysis_exit": 0,
+      "actual_result_sha256": "6e43fd29ef5e21d3d2718deba9fd057651e6ab3d97c2cdadd1aceaa84a6f937e",
+      "actual_result_commit": "5954800fa2ab4b7f696ecfa4ebcd8019321fb581",
+      "partial_fusion_receipt_commit": "2782d211d5cd999539d65ee6e235450577ffca8d",
+      "readback_job": "job_01M94BKXP000MCJE4CRR5MWMT8",
+      "role_counts": {
+        "fusion": {
+          "correct": 5,
+          "total": 8,
+          "pairs": 1,
+          "requests": 1
+        },
+        "teacher": {
+          "correct": 8,
+          "total": 8,
+          "pairs": 4,
+          "requests": 4
+        }
+      },
+      "source_marker_counts": {
+        "request": 34,
+        "completed": 2,
+        "future": 11,
+        "past": 5
+      }
     }
   }
 }
