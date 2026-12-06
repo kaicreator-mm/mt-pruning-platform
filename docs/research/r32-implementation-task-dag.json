@@ -599,7 +599,7 @@
     {
       "id": "I37",
       "priority": "P0",
-      "state": "ACTUAL_FROZEN_LEXICAL_CONTEXT_EVAL_RUNNING",
+      "state": "COMPLETE_SCOPED_MIXED_LEXICAL_CONTEXT_GAP_NO_PROMOTION",
       "depends_on": [
         "I36",
         "I31",
@@ -611,6 +611,20 @@
       "deliverable": "Six source-distinct TRAIN sources, isolated lexical constituent and full contextual source, 26 actual requests including repeats, verified raw evidence and source-level local term classification",
       "accept": "Source-only selection before outputs, prior base IDs/source hashes excluded, exact original prompt roundtrip, identical model profile across each intervention, same requests across teacher/Fusion; local term semantics and collateral context facts separated; no inherited full-source reference for phrase",
       "stop": "Diagnostic only; no new training or promotion. If no repeatable teacher-relative context gap, stop mechanism; shared lexical failure not pruning-only; retain Fusion, no K48."
+    },
+    {
+      "id": "I38",
+      "priority": "P0",
+      "state": "ACTUAL_FROZEN_PARAPHRASE_EVAL_RUNNING",
+      "depends_on": [
+        "I37"
+      ],
+      "condition": "I37 actual lexical access/context mixed gap; one clear isolated-pass/context-fail and one both-fail return case; test local full-sentence source representation rather than repeat isolation or training",
+      "resource": "CPU_PREPARE_SHARED_GPU_PAIRED",
+      "title": "完整上下文内词汇等义展开与事实保真诊断",
+      "deliverable": "Two exposed anchor and four fresh TRAIN sources, 12 variants and 26 actual teacher/Fusion requests incl repeats; verified raw evidence and local term/other facts review",
+      "accept": "Exact source/prompt lineage, only local source phrase changed with source semantics preserved; compare original vs paraphrase same runtime, verify anchor original against I37; report new sources separately, uncertainty HOLD, no collateral regression",
+      "stop": "If benefit only exposed or no fresh supported recovery, stop; diagnostic only, no default rewrite, no training or promotion, no K48."
     }
   ],
   "latest_wave": {
@@ -2743,7 +2757,7 @@
       "broad_gpu_dispatched": false
     },
     "I37": {
-      "status": "ACTUAL_FROZEN_LEXICAL_CONTEXT_EVAL_RUNNING",
+      "status": "COMPLETE_SCOPED_MIXED_LEXICAL_CONTEXT_GAP_NO_PROMOTION",
       "code_commit": "4c767737a0c52f359ff0d6cac4f62f9bdc86184f",
       "code_sha256": "38e9d7177b94b3bd6e0ab3ac66a8424b1819529135a9a7812a03b8614cf30d27",
       "execution_job": "job_01M94FZDB000WHE423R6RD7SS5",
@@ -2764,7 +2778,64 @@
       "progress_receipt": "7e643649bbf8c7bb829dd595538c45b126d8dca3",
       "training_admitted": false,
       "promoted": false,
-      "next_action": "Read actual terminal and local term semantic classification in both contexts and both models. No new weights or broad evaluation until distinct evidence."
+      "next_action": "I38 bounded full-context source-term paraphrase with two exposed anchors and four fresh sources, no teacher-as-gold or automatic policy.",
+      "execution_exit": 0,
+      "actual_requests": 26,
+      "actual_unique_eos": 24,
+      "verified_raw_files": 78,
+      "terminal_readback_job": "job_01M94X8J1000A2FQ1CB54V6QAX",
+      "result_sha256": "630fe3cb7ea84c0ffdf9ce7aaa31fe0d1855e6d9d3d8aa928ce4cc0520e1e3f5",
+      "local_review_commit": "3ab2424104b5fb657da5dcb217d7faf529356d7f",
+      "local_term_counts": {
+        "fusion": {
+          "isolated": {
+            "PASS": 3,
+            "FAIL": 1,
+            "HOLD": 2
+          },
+          "context": {
+            "PASS": 2,
+            "FAIL": 3,
+            "HOLD": 1
+          }
+        },
+        "teacher": {
+          "isolated": {
+            "PASS": 6
+          },
+          "context": {
+            "PASS": 6
+          }
+        }
+      },
+      "clear_context_gap_sources": 1,
+      "terminal_receipt": "fd3522bf6b9fdfab438eb8fcd84bf3f3e3f5079b"
+    },
+    "I38": {
+      "status": "ACTUAL_FROZEN_PARAPHRASE_EVAL_RUNNING",
+      "code_commit": "66644fe1e216c18d5d32b56d8804460c935040c6",
+      "code_sha256": "d821d028aede236169cfd2f55f12aa027dca349ed8bf0d75ea58c20ca276b238",
+      "execution_job": "job_01M94XBWCA00PSACFRSM32Y0ND",
+      "prepare_exit": 0,
+      "readback_job": "job_01M94XCFXX00X20S5Q95QYDW75",
+      "panel_sha256": "e2b18dcadbdcefc36034abaf62dbcfd477c7ba6da033546a9b3f792cfaf0c78d",
+      "contract_sha256": "b6da828f879042277f6e890a2e01e83b45605935edc68343e297997398dddb44",
+      "plan_sha256": "bda4daa86414e5cc2d9ffdfc2e982db1322788b8e8eb6509af15e1ab44b08c6a",
+      "prior_train_ids": 122,
+      "prior_journals": 57,
+      "source_cases": 6,
+      "exposed_anchors": 2,
+      "fresh_sources": 4,
+      "expected_variants": 12,
+      "expected_requests": 26,
+      "actual_fusion_requests_observed": 1,
+      "resource_observed_gpu_mib": 11293,
+      "resource_observed_free_bytes": 101570191360,
+      "resource_observation_utc": "2026-12-06T05:31:50Z",
+      "progress_receipt": "fd3522bf6b9fdfab438eb8fcd84bf3f3e3f5079b",
+      "training_admitted": false,
+      "promoted": false,
+      "next_action": "Read actual I38 terminal, verify exact anchor originals and assess source paraphrase fidelity, local facts and collateral facts; distinguish fresh benefit from anchor-only. No default policy or new weights."
     }
   }
 }
