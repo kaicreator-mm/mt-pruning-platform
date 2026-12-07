@@ -3,7 +3,7 @@
   "project": "mt-pruning-platform",
   "revision": "R35",
   "issue": 30,
-  "status": "ACTIVE_OWNER_APPROVED",
+  "status": "TERMINAL_SCOPED_RESEARCH_NO_GO",
   "date": "2026-12-07",
   "branch": "research/r32-capability-recovery",
   "predecessor": {
@@ -142,7 +142,7 @@
       "deliverable": "真实双语训练源完整词义/短语/数字/单位/关系单位；源绑定、消歧、拒绝；以实际训练轨迹和源事实建立替代目标，不使用旧字符表扩大",
       "accept": "fit选择的可迁移单位在dev上覆盖及匹配精确性实测，报告错义/冲突/拒绝；固定一个可被移除的神经功能",
       "stop": "无足够覆盖或无法定义替代功能则保留增强资产、退出压缩",
-      "state": "READY_ACTUAL_SEMANTIC_UNIT_AND_SUBSTITUTION_PROBE"
+      "state": "COMPLETE_SCOPED_NO_GO_TYPED_UNIT_COVERAGE"
     },
     {
       "id": "N02",
@@ -156,7 +156,7 @@
       "deliverable": "上下文gated memory，零输出初始化，源语义单元key/value；训练实际冻结模型状态目标；对比无记忆、打乱/无关、等字节学习对照及移除功能",
       "accept": "实际局部训练，held双向功能重建改善、拒绝/冲突控制及净bytes减少；任何单向严重回退关闭",
       "stop": "不把单纯外部纠错或投机解码当参数替代",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_N01_COVERAGE_FAIL"
     },
     {
       "id": "N03",
@@ -169,7 +169,7 @@
       "deliverable": "真实模型/索引/缓存组合，实际参数减少，端到端检索与翻译",
       "accept": "共同自由生成门槛、索引/adapter/驻留/PP/TG全计入",
       "stop": "无净节省或实际质量不过退出",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_N02_NOT_RUN"
     },
     {
       "id": "W01",
@@ -222,7 +222,7 @@
       "deliverable": "真实同状态donor/recipient功能，Gate/Up联合通道对齐及Down逆排列；与未对齐、随机对照；固定最多一个组",
       "accept": "fit选择、held功能和方向验证；明确原始专家ID与路由语义",
       "stop": "不重复历史局部线性输出或掩码扫参",
-      "state": "READY_ACTUAL_JOINT_CHANNEL_ALIGNMENT_PROBE"
+      "state": "COMPLETE_SCOPED_NO_GO_ALIGNMENT_RELATIVE_GAIN_FAIL"
     },
     {
       "id": "M02",
@@ -236,7 +236,7 @@
       "deliverable": "一组真实F16来源对齐合并/保留专家训练；学生状态上的教师聚合输出与事实目标，匹配未合并/未训练控制",
       "accept": "真实训练、held双向重建、路由/保留事实及相同容量；不增加专家",
       "stop": "未达局部门槛不生成",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_M01_LOCAL_GATE_FAIL"
     },
     {
       "id": "M03",
@@ -249,7 +249,7 @@
       "deliverable": "真实物理模型/原生推理及质量资源",
       "accept": "共同自由生成门槛、每层<=64、精确来源",
       "stop": "失败关闭",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_M02_NOT_RUN"
     },
     {
       "id": "D01",
@@ -265,7 +265,7 @@
       "deliverable": "各路线终态可为PASS/NO_GO/BLOCKED；只选择已有真实正向机制，最多2候选，可0；组合仅2项独立通过",
       "accept": "单路线可直接进入本路线部署测试，不等待其他；组合需新匹配控制",
       "stop": "无通过则有界负终态，不强行组合",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ZERO_CANDIDATES_ALL_ROUTES_TERMINAL"
     },
     {
       "id": "D02",
@@ -278,7 +278,7 @@
       "deliverable": "仅D01准入候选，一个预冻结蒸馏合同，真实可部署文件、来源和等预算控制",
       "accept": "同时检查CE/状态/功能/保护指标；真实体积、资源、量化推理桥",
       "stop": "不重复旧通用CE/KD或调参",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_D01_ZERO_CANDIDATES"
     },
     {
       "id": "D03",
@@ -291,7 +291,7 @@
       "deliverable": "先独立鲜源双向自由生成与事实；再冻结native200及原始匹配资源",
       "accept": "双向非降且至少一向+1才进入native200；正式原39.069/21.135及无新增严重回退",
       "stop": "失败关闭，不自动加轮",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_D02_NOT_RUN"
     },
     {
       "id": "H01",
@@ -304,7 +304,7 @@
       "deliverable": "沿用#13独立保护集、精确模型身份",
       "accept": "原门槛不改",
       "stop": "未过保持Fusion",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_NO_QUALIFIED_CANDIDATE"
     },
     {
       "id": "H02",
@@ -420,6 +420,58 @@
       "new_physical_model": false,
       "new_free_generation": false,
       "next": "N01/M01 independently actual probes; no repeated L/W configuration."
+    },
+    "wave03": {
+      "experiment": "EXP-294",
+      "status": "ACTUAL_N01_M01_TERMINAL_D01_ZERO_CANDIDATES",
+      "contract": "3bbdeed5b309371fc58d5621f70ce63e9a86c6bf",
+      "code": "e4a7bcb571c0c3c4dd890d5c03d74751279646b7",
+      "actual_job": "job_01M9860Z1900E7VNRG4KAZ0AZ8",
+      "actual_rc": 0,
+      "result": "1ec56d2ec9f3a4a8feb963e4b2f6d935266d7f57",
+      "receipt": "20ae654a4fcb19b99da27c2c7b1e37faf7042028",
+      "full_receipt_sha256": "1d7f5ae7f54349e36ba834465cf8688bd7b976d54ec28cd395518aab464f88df",
+      "N01": {
+        "train_rows": 2000,
+        "dev_rows": 400,
+        "admitted_keys": [
+          0,
+          2
+        ],
+        "held_matches": [
+          0,
+          0
+        ],
+        "residual_keys": 0,
+        "local_pass": false
+      },
+      "M01": {
+        "eligible_pairs": 23,
+        "donor": 71,
+        "recipient": 36,
+        "aligned": [
+          0.7944506332278252,
+          0.821491152048111
+        ],
+        "unaligned": [
+          0.8617089558392763,
+          0.8681745156645775
+        ],
+        "random": [
+          0.8628803305327892,
+          0.8649486936628819
+        ],
+        "permutation_error": 5.039839834353188e-7,
+        "local_pass": false
+      },
+      "D01": {
+        "candidates": [],
+        "disposition": "ZERO_CANDIDATES"
+      },
+      "new_model": false,
+      "new_gpu_inference": false,
+      "incumbent_preserved": true,
+      "next": "R35 bounded terminal; no further automatic sweep. Any new distinct research requires new frozen basis."
     }
   }
 }
