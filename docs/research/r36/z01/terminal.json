@@ -1,0 +1,159 @@
+{
+  "schema": "r36/z01/terminal/v1",
+  "status": "TERMINAL_SCOPED_RESEARCH_NO_GO_PENDING_Z01_REVIEW",
+  "integration_base": "4417c2f16deb7bf582f53b2100713e5e4b60c299",
+  "design_head": "28508b0a51884bff82b77162e9c0646c8793696f",
+  "independent_a01_review": "#31/7483758075",
+  "a01_head": "3ad8661f5dcd20092a177d017b91fddd58cf3410",
+  "a01_merge": "4417c2f16deb7bf582f53b2100713e5e4b60c299",
+  "records": [
+    {
+      "task": "A01",
+      "issue": 31,
+      "disposition": "NO_GO",
+      "receipt": 7483819581,
+      "integration_sha": "4417c2f16deb7bf582f53b2100713e5e4b60c299",
+      "blocked_by": []
+    },
+    {
+      "task": "A02",
+      "issue": 32,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483822370,
+      "blocked_by": [
+        31
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "A03",
+      "issue": 33,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483825270,
+      "blocked_by": [
+        31
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B01",
+      "issue": 34,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483828838,
+      "blocked_by": [
+        32,
+        33
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B02",
+      "issue": 35,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483831653,
+      "blocked_by": [
+        34
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B03",
+      "issue": 36,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483835145,
+      "blocked_by": [
+        35
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B04",
+      "issue": 37,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483838231,
+      "blocked_by": [
+        36
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "H01",
+      "issue": 38,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483841600,
+      "blocked_by": [
+        37
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "C01",
+      "issue": 39,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483844868,
+      "blocked_by": [
+        31
+      ],
+      "reason": "A01 NO_GO; frozen R36 C01 cannot restart old route"
+    },
+    {
+      "task": "C02",
+      "issue": 40,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483848305,
+      "blocked_by": [
+        38,
+        39
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "H02",
+      "issue": 41,
+      "disposition": "DEFERRED",
+      "receipt": 7483851318,
+      "blocked_by": [
+        38
+      ],
+      "reason": "H01 not qualified; K48 requires separate Owner/ADS admission"
+    }
+  ],
+  "counts": {
+    "no_go": 1,
+    "skipped_not_admitted": 9,
+    "deferred": 1,
+    "new_gpu_runs": 0,
+    "new_training_runs": 0,
+    "new_candidates": 0
+  },
+  "incumbent": {
+    "name": "K64 Fusion",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "native200": {
+      "zh_my": 37.110449,
+      "my_zh": 19.432519
+    },
+    "qualified": false
+  },
+  "gates": {
+    "native200_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+    "zh_my": 39.069,
+    "my_zh": 21.135,
+    "independent_issue": 13,
+    "resource_issue": 27,
+    "capacity": "48 logical layers, first dense,47 MoE; max64 routed experts/layer; top8 reference; no new K80/K96; frozen K128; K48 only after H01 and separate authorization; K32 after K48",
+    "semantic": "both directions independent, no material severe fact regression or new truncation; English diagnosis only; native200 and #13 never training"
+  },
+  "formal_quality": "NOT_RUN_UNQUALIFIED",
+  "original_ledger_blob": "9837b0f583890b0495dd06fa622eeb84cd00ea2c",
+  "original_ledger_sha256": "3495bb8b90f96e736831794c539acf50c61c85621d596606e43e91e50b760057",
+  "learning_id": "EXP-295",
+  "reopen_conditions": [
+    "new legally admitted source-grounded whole-output distinct witness versus existing suffix/source contrast",
+    "Loop: actual learned cross-round state improvement versus matched single-pass and physical net byte reduction",
+    "Engram: demonstrated semantic coverage and disambiguation/abstention with attributable removed function and net savings",
+    "Width/merge: distinct training-driven mechanism, matched controls and real deployable gain"
+  ],
+  "retention": "Preserve Fusion/K128, historical weights and receipts; no cleanup or deletion performed. Future recovery or new architecture requires separate authority.",
+  "limitations": "A01 read-only archive analysis, no new raw capture/inference; missing full prefix log sum/length and verified complete pair scores; no universal refutation of preference learning. JIT stale 17 count corrected by actual 18/18 independent review. Z01 itself pending independent review and merge; no release."
+}
