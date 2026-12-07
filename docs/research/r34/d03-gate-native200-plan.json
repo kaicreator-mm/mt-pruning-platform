@@ -1,0 +1,36 @@
+{
+  "limitations": "Exposed native200 research gate 39.069/21.135, not independent #13 qualification; source semantic review and actual resource gates required. No tuning.",
+  "max_requests": 202,
+  "models": [
+    {
+      "batch": 512,
+      "binary": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+      "bytes": 11067510560,
+      "ctx": 2048,
+      "env": {},
+      "extra_args": [],
+      "n_cpu_moe": 0,
+      "name": "gate",
+      "path": "/home/cc/.cache/mt-pruning/r34-c04-precision-v1/gate.gguf",
+      "request": {},
+      "sha256": "e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641"
+    }
+  ],
+  "note": "R34 D03 Gate only, dev02 screening passed; source review acff0bfa4fdc23f63bc8aabda61456cbaedddf62. Historical Fusion exact same profile, raw request parity before comparison.",
+  "panel": "/home/cc/.cache/mt-pruning/r31-k64-small-v1/flores-zhmy200.json",
+  "panel_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+  "rows": 200,
+  "run_root": "/home/cc/.cache/mt-pruning/r34-c04-gate-native200-v1",
+  "runtime_hashes": {
+    "libggml-base.so": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+    "libggml-cpu.so": "cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f",
+    "libggml-cuda.so": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+    "libggml.so": "04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072",
+    "libllama-common.so": "577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706",
+    "libllama-server-impl.so": "70daf677dfc2238b9df2b841d1eb6fe541ee86634557b6887cf444fc680719de",
+    "libllama.so": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
+    "libmtmd.so": "177d487a4ecd885aa3d2048d275fef4c867e1073c89bffb07eae7ec914df9fed",
+    "llama-server": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf"
+  },
+  "scope": "R30_GENERIC_PANEL_RESEARCH"
+}
