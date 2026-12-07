@@ -159,7 +159,7 @@
       "deliverable": "提出不同于已失败线性输出/局部KD的知识迁移或合并方案",
       "accept": "固定K64范围，真实参数迁移可实现、对照与预算、可验证功能；逐项去重",
       "stop": "无不同机制/成本不可行则NO_GO",
-      "state": "READY_BOUNDED_DESIGN"
+      "state": "COMPLETE_SCOPED_NO_GO_UNPROVEN_MERGE_FUNCTION_TRANSFER"
     },
     {
       "id": "C02",
@@ -172,7 +172,7 @@
       "deliverable": "基于跨层/跨轮功能相似证据设计物理共享或可迁移状态，等字节/等计算对照",
       "accept": "区分激活稀疏与物理缩小，独立KV/位置/初始化及真实成本；不重复L02/L06/L12",
       "stop": "无替代证据或循环额外成本不值则NO_GO",
-      "state": "READY_BOUNDED_DESIGN"
+      "state": "COMPLETE_SCOPED_NO_GO_NO_EVIDENCED_PHYSICAL_LAYER_PAIR"
     },
     {
       "id": "C03",
@@ -185,7 +185,7 @@
       "deliverable": "源绑定词汇/术语/固定表达或可训练条件记忆，明确Unicode/token语义、检索歧义、拒绝机制",
       "accept": "区分外部规则、内部记忆、推测解码；对比相同预算参数；证明可替代功能而非命中率",
       "stop": "不重复N02/N06/静态残差/已失败侧车，低覆盖则NO_GO",
-      "state": "READY_BOUNDED_DESIGN"
+      "state": "COMPLETE_SCOPED_NO_GO_NO_SAFE_MEMORY_PARAMETER_SUBSTITUTION"
     },
     {
       "id": "C04",
@@ -198,7 +198,7 @@
       "deliverable": "比较不同学生架构、混合精度与FFN维度等等资源选择，审查既有实验与训练预算",
       "accept": "可实现候选、数据/许可/模型身份、真实质量成本比较；超出原容量仅列方案待Owner授权",
       "stop": "不可部署/无法公平评价则NO_GO",
-      "state": "READY_BOUNDED_DESIGN"
+      "state": "COMPLETE_SCOPED_GO_DESIGN_ONLY_EQUAL_BYTE_PRECISION_ALLOCATION"
     },
     {
       "id": "D01",
@@ -214,7 +214,7 @@
       "deliverable": "对四路线GO/NO_GO的终态评估；选最多2条独立高价值路线，每条一项最小可证伪实验",
       "accept": "冻结数据/目标、同资源公平控制、端到端阈值、最大预算与退出条件；可选择0条",
       "stop": "若无可信机制则终止本轮，不新增无依据实验",
-      "state": "CONDITIONAL"
+      "state": "READY_BOUNDED_PORTFOLIO_ADMISSION"
     },
     {
       "id": "D02",
@@ -363,6 +363,38 @@
       "new_inference": false,
       "new_training": false,
       "next": "C01–C04 bounded design dispositions; D01 select max two distinct routes or zero; no automatic GPU admission."
+    },
+    "wave04": {
+      "status": "C01_C02_C03_NO_GO_THIS_WAVE_C04_GO_DESIGN_ONLY",
+      "experiment": "EXP-287",
+      "receipt": "0f6bdee878b7e14fa7e25a65d119b27bc715a7a0",
+      "code": "ea87f8e09dc767c13ab0617de8bbed8ffb110409",
+      "code_blob": "8c69d2de27bdc13a38f558384a1d361fd2d0d2b7",
+      "machine_evidence": "2c0cd39f2e6fd8b8888ed31a74ffd022bf34a463",
+      "actual_job": "job_01M97QR4HV00AVKNYJAHP2XEZM",
+      "source_header_job": "job_01M97QN0CJ00RFXHFE45KAR76W",
+      "q4_exact_sample_slices": 16,
+      "q6_improved_sample_slices": 16,
+      "relative_weight_error_means": [
+        0.07107559265568852,
+        0.017697284230962396
+      ],
+      "sample_attention_q8_error_range": [
+        0.0053358436562120914,
+        0.005693126004189253
+      ],
+      "hypothetical_arm_payload_bytes": 11062382336,
+      "hypothetical_gross_saving_bytes": 226492416,
+      "proposed_arms": [
+        "Q8 attention + Q6 down",
+        "Q8 attention + Q6 gate"
+      ],
+      "max_new_arms": 2,
+      "gpu_used_mib_at_inventory": 0,
+      "new_model": false,
+      "new_inference": false,
+      "new_training": false,
+      "next": "D01 freeze fresh evaluation source roles, exact full provenance and matched resource/semantic gates, choose C04 or zero; no D02 until admitted."
     }
   }
 }
