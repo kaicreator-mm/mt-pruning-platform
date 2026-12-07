@@ -1,7 +1,7 @@
 """Frozen full-block witness, original/off/identity/loop, exact matched GPU placement."""
 import hashlib,json,os,pathlib as P,subprocess,time
 import numpy as np
-R=P.Path.home()/'.cache/mt-pruning'; D=R/'r32-capability-recovery-v2';B=R/'r28-flex/build/bin'; C=R/'r20-r1/conda'; I=R/'r33-evidence-v1/block-loop-runtime-v1'; O=R/'r33-evidence-v1/block-loop-witness-v2'
+R=P.Path.home()/'.cache/mt-pruning'; D=R/'r32-capability-recovery-v2';B=R/'r28-flex/build/bin'; C=R/'r20-r1/conda'; I=R/'r33-evidence-v1/block-loop-runtime-v1'; O=R/'r33-evidence-v1/block-loop-witness-v3'
 M=D/'anchor-fusion-v1/k64-q4mp.gguf'; W=D/'ffn-loop-actual-v1/witness.txt'
 def sha(p):
     h=hashlib.sha256()
@@ -24,7 +24,7 @@ def main():
     src=P.Path(__file__).with_name('r33_block_loop_witness.cpp')
     exe=O/'witness'
     env=dict(os.environ,PATH=str(C/'bin')+':'+os.environ.get('PATH',''),LD_LIBRARY_PATH=str(C/'lib'))
-    cmd=[str(C/'bin/x86_64-conda-linux-gnu-g++'),'-std=c++17','-O2','-I'+str(R/'r28-flex/llama.cpp/include'),'-I'+str(R/'r28-flex/llama.cpp/ggml/include'),str(src),'-L'+str(B),'-lllama','-lggml','-lggml-cpu','-lggml-cuda','-lggml-base','-Wl,-rpath-link,'+str(B),'-ldl','-o',str(exe)]
+    cmd=[str(C/'bin/x86_64-conda-linux-gnu-g++'),'-std=c++17','-O2','-I'+str(R/'r28-flex/llama.cpp/include'),'-I'+str(R/'r28-flex/llama.cpp/ggml/include'),str(src),'-L'+str(B),'-lllama','-lggml','-lggml-cpu','-lggml-cuda','-lggml-base','-Wl,-rpath-link,'+str(B),str(C/'targets/x86_64-linux/lib/stubs/libcuda.so'),'-ldl','-o',str(exe)]
     subprocess.run(cmd,env=env,check=True,timeout=120)
     plan=dict(model=sha(M),input=sha(W),runtime=sha(I/'libllama.so'),runner_source=sha(src),runner=sha(exe),gpu_layers=999,context=2048,batch=32,window=[15,19],carry=.125,exit=.25,scope='2 historical prompts, native numerical and EOS witness only, no prospective quality admission')
     ph=dump(O/'plan.json',plan)
