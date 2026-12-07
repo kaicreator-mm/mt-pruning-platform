@@ -1,0 +1,688 @@
+{
+  "actual_metadata_sha256": "9b1fde95aecf1cf95358305b7b3c6373a84dd4aa8986060eb6be65366c5d578a",
+  "audit_sha256": "b75fa6f81b941526475658aabae4c653568d918db2093f56d9652605627d8958",
+  "counts": {
+    "EXCLUDE_HISTORICAL_HELD_OR_RETENTION": 6,
+    "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY": 7,
+    "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE": 14
+  },
+  "formal_admitted": 0,
+  "limits": [
+    "Conditional training-only retention is not all-history or semantic qualification; permissions and independent custody remain unresolved.",
+    "Diagnostic/uncertain role is quarantined conservatively, not a finding of incorrect source/target. Preserve all historical files.",
+    "No replacement selected: Wave01 specific service permission still unresolved; avoid another speculative schedule. Rebind one eligible exact source set before D02 freeze, including lawful R30/ALT alternative if necessary.",
+    "No private controls or new evaluation content accessed; no GPU, training, changes to original DAG or gates."
+  ],
+  "plan_sha256": "642d28937566703e386f737b019e2b781cd2de8bb3d26120def7e884fb74c81f",
+  "records": [
+    {
+      "direction": "my-zh",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-000063",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "retention",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-000063"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/p0-risk-source-panel-v1/panel.json",
+          "id": "gemini-scale01-my-zh-000462",
+          "identity_fields": [
+            "id",
+            "group"
+          ],
+          "role": null,
+          "sha256": "ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441",
+          "split": "train_diagnostic",
+          "status": null
+        }
+      ],
+      "id": "gemini-scale01-my-zh-000462"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i35-prospective-pairs-v1/panel.json",
+          "id": "gemini-scale01-my-zh-000678",
+          "identity_fields": [
+            "source_id"
+          ],
+          "role": "future",
+          "sha256": "8dea4e1dcddecafcff339c1b0d0afbc1d8e40ce171eab5508492373f865f3e1e",
+          "split": "fit",
+          "status": "I35_TEACHER_SUPERVISION_CANDIDATE_ONLY"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-000678"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-000953",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-000953"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-000957",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-my-zh-000957",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-000957"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-001091",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-my-zh-001091",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-001091"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i35-prospective-pairs-v1/panel.json",
+          "id": "gemini-scale01-my-zh-001104",
+          "identity_fields": [
+            "source_id"
+          ],
+          "role": "future",
+          "sha256": "8dea4e1dcddecafcff339c1b0d0afbc1d8e40ce171eab5508492373f865f3e1e",
+          "split": "fit",
+          "status": "I35_TEACHER_SUPERVISION_CANDIDATE_ONLY"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-001104"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-001163",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-my-zh-001163",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-001163"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i31-myanmar-digit-pair-v1/panel.json",
+          "id": "gemini-scale01-my-zh-001592",
+          "identity_fields": [
+            "source_id"
+          ],
+          "role": null,
+          "sha256": "2d2114ff5931f1c2c2dc044d81fd367fbedde22549bfbd4ac20acaa40b795004",
+          "split": null,
+          "status": "I31_FROZEN_PAIRED_DIAGNOSTIC_ONLY"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-001592"
+    },
+    {
+      "direction": "my-zh",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "my-zh",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-my-zh-001780",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "retention",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-my-zh-001780"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i38-lexical-paraphrase-v1/panel.json",
+          "id": "gemini-scale01-zh-my-000128",
+          "identity_fields": [
+            "source_id"
+          ],
+          "role": null,
+          "sha256": "e2b18dcadbdcefc36034abaf62dbcfd477c7ba6da033546a9b3f792cfaf0c78d",
+          "split": null,
+          "status": "I38_FROZEN_LEXICAL_PARAPHRASE_DIAGNOSTIC"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000128"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i49-ordinary-screen-v2/panel.json",
+          "id": "gemini-scale01-zh-my-000313",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": null,
+          "sha256": "ff394aa4640a65b79a090f26f894ee2da6a494549668d007d0db60307217f0e0",
+          "split": "historical_train_source_screen",
+          "status": "SOURCE_SCREEN_NOT_INDEPENDENT_TEST"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000313"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i25-source-screen-v1/panel.json",
+          "id": "gemini-scale01-zh-my-000585",
+          "identity_fields": [
+            "id",
+            "article",
+            "group"
+          ],
+          "role": null,
+          "sha256": "c0636200e680cf618cd13024cfc9b641065b61ee226853e64ee7573213a555d0",
+          "split": "train_candidate_screen",
+          "status": "I25_SOURCE_DISTINCT_SCREEN_NOT_TRAINING_ADMITTED"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000585"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-000697",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "held",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000697"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-000809",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "retention",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000809"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-000978",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-zh-my-000978",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000978"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i52-neural-gap-v1/panel.json",
+          "id": "gemini-scale01-zh-my-000986",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": null,
+          "sha256": "990a62a594dcf3a861ff40196192fbf01cf89989df5640e17a0a631244e2c298",
+          "split": null,
+          "status": "I52_SOURCE_ONLY_SCREEN_NOT_INDEPENDENT"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i56-primary-transfer-v1/panel.json",
+          "id": "gemini-scale01-zh-my-000986",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": null,
+          "sha256": "7ed4597dda3ca3599334fee93e6b9fa418ee96798e411c2ad285ded1f53c5b6a",
+          "split": null,
+          "status": "I56_FIXED_I52_ALL_32_EXPOSED_RESEARCH"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000986"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/p0-risk-source-panel-v1/panel.json",
+          "id": "gemini-scale01-zh-my-000989",
+          "identity_fields": [
+            "id",
+            "group"
+          ],
+          "role": null,
+          "sha256": "ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441",
+          "split": "train_diagnostic",
+          "status": null
+        }
+      ],
+      "id": "gemini-scale01-zh-my-000989"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-001349",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "replay",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-zh-my-001349",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "replay",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001349"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i52-neural-gap-v1/panel.json",
+          "id": "gemini-scale01-zh-my-001361",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": null,
+          "sha256": "990a62a594dcf3a861ff40196192fbf01cf89989df5640e17a0a631244e2c298",
+          "split": null,
+          "status": "I52_SOURCE_ONLY_SCREEN_NOT_INDEPENDENT"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i56-primary-transfer-v1/panel.json",
+          "id": "gemini-scale01-zh-my-001361",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": null,
+          "sha256": "7ed4597dda3ca3599334fee93e6b9fa418ee96798e411c2ad285ded1f53c5b6a",
+          "split": null,
+          "status": "I56_FIXED_I52_ALL_32_EXPOSED_RESEARCH"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001361"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/p0-risk-source-panel-v1/panel.json",
+          "id": "gemini-scale01-zh-my-001453",
+          "identity_fields": [
+            "id",
+            "group"
+          ],
+          "role": null,
+          "sha256": "ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441",
+          "split": "train_diagnostic",
+          "status": null
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001453"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-001477",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-zh-my-001477",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001477"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/p0-risk-source-panel-v1/panel.json",
+          "id": "gemini-scale01-zh-my-001546",
+          "identity_fields": [
+            "id",
+            "group"
+          ],
+          "role": null,
+          "sha256": "ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441",
+          "split": "train_diagnostic",
+          "status": null
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001546"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "KEEP_CONDITIONAL_HISTORICAL_TRAIN_ONLY",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-001564",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        },
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/training-plan.json",
+          "id": "gemini-scale01-zh-my-001564",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "fit",
+          "sha256": "592708ab97a06cad5b3eb6381396a880653fe62ae55509f2ef7db812a4ef890a",
+          "split": null,
+          "status": "ADMITTED_SCOPED_PRIMARY_DIRECT_MASK_ADAPTATION_PILOT"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001564"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "QUARANTINE_DIAGNOSTIC_OR_UNPROVEN_ROLE",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/p0-risk-source-panel-v1/panel.json",
+          "id": "gemini-scale01-zh-my-001662",
+          "identity_fields": [
+            "id",
+            "group"
+          ],
+          "role": null,
+          "sha256": "ed17889ee94aa1738fcbdd208aa460957ff4cc7ab11d9ffda7c8b344f6788441",
+          "split": "train_diagnostic",
+          "status": null
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001662"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-001764",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "held",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001764"
+    },
+    {
+      "direction": "zh-my",
+      "disposition": "EXCLUDE_HISTORICAL_HELD_OR_RETENTION",
+      "evidence": [
+        {
+          "direction": "zh-my",
+          "file": "r32-capability-recovery-v2/i58-primary-cohort-v1/cohort.json",
+          "id": "gemini-scale01-zh-my-001982",
+          "identity_fields": [
+            "id",
+            "article"
+          ],
+          "role": "held",
+          "sha256": "0228deacaa3e958aad9f7d9751a62f523053716278c550e395578cc08c1329fb",
+          "split": null,
+          "status": "FROZEN_I58_COHORT_PENDING_SOURCE_REVIEW_AND_BASELINE"
+        }
+      ],
+      "id": "gemini-scale01-zh-my-001982"
+    }
+  ],
+  "remaining_conditional_by_direction": {
+    "my-zh": 57,
+    "zh-my": 51
+  },
+  "remaining_count": 108,
+  "removed_by_direction": {
+    "my-zh": 7,
+    "zh-my": 13
+  },
+  "replacement_needed_for_original_64_each": {
+    "my-zh": 7,
+    "zh-my": 13
+  },
+  "schedule_status": "INVALID_FOR_EXECUTION_PENDING_EXACT_REBIND",
+  "status": "ROLE_DELTA_RECONCILED_OLD_PROPOSAL_NOT_EXECUTABLE"
+}
