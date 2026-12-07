@@ -53,7 +53,7 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [],
-    "no_claim": "L06 production-format synthetic component integration passed, actual read-only result absent; real model replay remains blocked. No GPU/L07 admission; prior gates unchanged."
+    "no_claim": "L06 actual replay completed, controller independently recomputed source-level negative. L07/L08 blocked by unmet positive prerequisite, no new GPU candidate; no general impossibility of trained recurrence. Executor local worktree commits not pushed; canonical receipt and ledger synced separately; preserve all original evidence."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -514,7 +514,7 @@
       "accept": "有限值、完整源组与权重指纹；原路由/归一化重建达标；每方向相对Top8局部误差改善>=1%，最差源退化<=5%；保护组不降；同状态拆分等价；成本显式记录。历史代理不能代替真实译文",
       "stop": "重建失败先定位；若明确负结果关闭本配置，不调整gamma/层数/专家强制多样性；执行阻断不当算法失败",
       "condition": "L05存在具体证据；只做一个冻结配置，真实回放仍须正常授权执行",
-      "state": "HOLD_ACTUAL_REPLAY_EXECUTION_BLOCKED_LOCAL_INTEGRATION_PASS"
+      "state": "COMPLETE_SCOPED_ACTUAL_REPLAY_NEGATIVE_LOCAL_PROXY_GATE_FAIL"
     },
     {
       "id": "L07",
@@ -529,7 +529,7 @@
       "accept": "L06正向且有未消费源组；off/单次等价与全有限；同计算预算对照；双向质量与事实保护不退化，具有实质收益；如仅提效须同质量且实测端到端收益",
       "stop": "失败停止此配置；不默认全层Top4，不扫循环系数与层数；不得据局部代理晋级",
       "condition": "L06真实终态正向，冻结新面板和完整运行时身份、#27资源准入",
-      "state": "CONDITIONAL"
+      "state": "BLOCKED_L06_NEGATIVE_LOCAL_PROXY_GATE"
     },
     {
       "id": "L08",
@@ -545,7 +545,7 @@
       "accept": "L07提供具体可训练缺口且数值/运行时可行；真实forward/backward、冻结张量与可导出验证；未消费双向开发集、保护与资源；与原生Loop-trained架构区分",
       "stop": "无具体训练机制或未通过保护/资源停止，不扩充泛CE/步数/层数扫描",
       "condition": "L07运行终态且明确可训练缺口与实际功能信号；非自动晋级，数据角色冻结，native200/#13禁止训练",
-      "state": "CONDITIONAL"
+      "state": "BLOCKED_L07_NOT_ADMITTED"
     },
     {
       "id": "L09",
@@ -1278,6 +1278,66 @@
       "actual_replay": "NO_EXISTING_L06_RESULT",
       "admitted": false,
       "next": "Actual L06 weight replay is the remaining evidence prerequisite; await normal authorized execution availability, do not bypass or substitute more synthetic tests. No L07/GPU without local actual gate and fresh prospective panel."
+    },
+    "wave16": {
+      "status": "COMPLETE_SCOPED_ACTUAL_REPLAY_NEGATIVE_LOCAL_PROXY_GATE_FAIL",
+      "receipt": "f0490d5fc5988c1aefd5bbf5bab8bd4c2876cd9e",
+      "executor_issue_comment": 7465741225,
+      "controller_readback_job": "job_01M9789HQR0034HYBE6P8YVB2F",
+      "actual_code_commit": "11f0f81ae9fc3555748e11ce016a4f31a36a688a",
+      "result_sha256": "d9a3ffb2ec058c40e42be98a3c57f611cc1c3bd8a41ee444b8535a89b52be78b",
+      "result_bytes": 102804,
+      "raw_hash_entries": 84,
+      "positions": 252,
+      "source_groups": 84,
+      "executor_verified_raw_files": 84,
+      "executor_verified_manifests": [
+        160,
+        40
+      ],
+      "bridge": {
+        "route_weight": 4.6289278543554246e-7,
+        "routed_output": 0.02599460445344448,
+        "residual_norm": 2.487568337983248e-7,
+        "split_identity": 1.9799475126092148e-7
+      },
+      "dev_relative_gain": [
+        -0.36135765658012575,
+        -0.1977096794616573
+      ],
+      "dev_worst_worsening": [
+        1.533442985181718,
+        0.5596039258354908
+      ],
+      "dev_improved": [
+        0,
+        0
+      ],
+      "protected_relative_gain": -0.18434971007085754,
+      "protected_worst_worsening": 0.3689041029092702,
+      "protected_improved": 0,
+      "split_vs_old_loop_gain": [
+        0.5186217110623663,
+        0.46475877026301127
+      ],
+      "local_proxy_gate_passed": false,
+      "admitted": false,
+      "executor_reported_state_diagnostic": {
+        "mean_relative_drift": 0.263,
+        "max_relative_drift": 0.466,
+        "second_routed_output_change": 0.374,
+        "second_shared_change": 0.351,
+        "teacher_gap_cosine_median": -0.063,
+        "independently_rerun": false
+      },
+      "executor_local_history": {
+        "branch": "task/mp-r33-la1-l06-zc",
+        "head": "2ea10a0215976e7cf5943e4ebc494536f62f009f",
+        "github_commit_access": "422_NO_COMMIT_FOUND",
+        "merged": false,
+        "reconciliation": "Preserve/publish task branch without rewrite, reconcile executor-only files and EXP-276; canonical DAG now advanced, no blind fast-forward."
+      },
+      "next": "No ready node. Close exact L06 frozen configuration; no sweep. L07/L08 blocked, H01 blocked, L03/L04/L09/H02 deferred. Distinct new hypothesis requires explicit scoped admission and fresh evidence; no automatic native experiment or new training."
     }
   },
   "amendment": {
