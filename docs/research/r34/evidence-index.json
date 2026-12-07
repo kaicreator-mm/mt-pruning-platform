@@ -1,0 +1,3366 @@
+{
+  "schema_version": 1,
+  "source_path": "docs/research/experience/hy-mt3-r27-r32.jsonl",
+  "source_git_blob": "9e9f66b0e00bc07a9840d96c641b73350f7756b7",
+  "record_count": 283,
+  "tag_semantics": "Nonexclusive keyword retrieval hints only. Not causal, outcome, experiment-family, or qualification labels. Use source observation/decision/evidence for scientific classification.",
+  "tag_counts": {
+    "data_quality": 210,
+    "expert_structure": 101,
+    "model_function": 109,
+    "training_distillation": 136,
+    "unclassified": 3,
+    "runtime_resource": 164,
+    "governance": 16,
+    "loop_recurrence": 40,
+    "memory_ngram": 20
+  },
+  "records": [
+    {
+      "id": "EXP-001",
+      "line": 1,
+      "stage": "S0",
+      "evidence_level": "research_contract",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-002",
+      "line": 2,
+      "stage": "S3/S4",
+      "evidence_level": "actual_mechanism",
+      "search_tags": [
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-003",
+      "line": 3,
+      "stage": "S4/S5",
+      "evidence_level": "negative_actual_mechanism",
+      "search_tags": [
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-004",
+      "line": 4,
+      "stage": "S3/S9",
+      "evidence_level": "negative_actual_task",
+      "search_tags": [
+        "expert_structure"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-005",
+      "line": 5,
+      "stage": "S7/S9",
+      "evidence_level": "actual_task_observation",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-006",
+      "line": 6,
+      "stage": "S9",
+      "evidence_level": "actual_task_mixed",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-007",
+      "line": 7,
+      "stage": "S7",
+      "evidence_level": "actual_data_observation",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-008",
+      "line": 8,
+      "stage": "S2/S5",
+      "evidence_level": "actual_mechanism",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-009",
+      "line": 9,
+      "stage": "S5",
+      "evidence_level": "actual_observation",
+      "search_tags": [
+        "model_function"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-010",
+      "line": 10,
+      "stage": "S6/S7",
+      "evidence_level": "actual_mechanism",
+      "search_tags": [
+        "training_distillation"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-011",
+      "line": 11,
+      "stage": "S6",
+      "evidence_level": "controlled_local_negative",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-012",
+      "line": 12,
+      "stage": "S6",
+      "evidence_level": "controlled_local_mixed",
+      "search_tags": [
+        "unclassified"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-013",
+      "line": 13,
+      "stage": "S6/S9",
+      "evidence_level": "actual_intervention_insufficient",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-014",
+      "line": 14,
+      "stage": "S7/S9",
+      "evidence_level": "negative_actual_task",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-015",
+      "line": 15,
+      "stage": "S8",
+      "evidence_level": "actual_observation",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-016",
+      "line": 16,
+      "stage": "S10",
+      "evidence_level": "actual_operational",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-017",
+      "line": 17,
+      "stage": "S8",
+      "evidence_level": "controlled_native_semantic_boundary_intervention",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-018",
+      "line": 18,
+      "stage": "S8",
+      "evidence_level": "actual_task_observation",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-019",
+      "line": 19,
+      "stage": "S8/S7",
+      "evidence_level": "controlled_native_semantic_boundary_intervention",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-020",
+      "line": 20,
+      "stage": "S7",
+      "evidence_level": "actual_optimizer_mechanism_not_task_quality",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-021",
+      "line": 21,
+      "stage": "S7/S9",
+      "evidence_level": "actual_training_log_and_export_observation",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-022",
+      "line": 22,
+      "stage": "S7/S8/S9",
+      "evidence_level": "negative_actual_task_and_fitted_recovery",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-023",
+      "line": 23,
+      "stage": "S5/S6/S7",
+      "evidence_level": "actual_fixed_prefix_deployed_margin_diagnostic",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-024",
+      "line": 24,
+      "stage": "S5/S7/S9",
+      "evidence_level": "actual_enumerated_numeric_path_diagnostic",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-025",
+      "line": 25,
+      "stage": "S6/S9",
+      "evidence_level": "actual_deployment_weight_construction_and_matched_historical_endpoints",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-026",
+      "line": 26,
+      "stage": "S6/S9/S10",
+      "evidence_level": "actual_matched_development_and_weight_analysis",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-027",
+      "line": 27,
+      "stage": "S5/S9",
+      "evidence_level": "actual_selected_source_semantic_review",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-028",
+      "line": 28,
+      "stage": "S5/S6/S9",
+      "evidence_level": "actual_same_prefix_cross_state_observation",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-029",
+      "line": 29,
+      "stage": "S6/S9",
+      "evidence_level": "actual_matched_deployed_component_intervention_development",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-030",
+      "line": 30,
+      "stage": "S5/S6/S9",
+      "evidence_level": "actual_matched_component_trace_observation",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-031",
+      "line": 31,
+      "stage": "S6/S9",
+      "evidence_level": "actual_builder_scoped_source_review_and_prepared_probe",
+      "search_tags": [
+        "loop_recurrence",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-032",
+      "line": 32,
+      "stage": "S6/S9",
+      "evidence_level": "actual_matched_semantic_path_probability_and_decomposition",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-033",
+      "line": 33,
+      "stage": "S6/S9",
+      "evidence_level": "actual_deployed_layer_band_and_matched_path_intervention",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-034",
+      "line": 34,
+      "stage": "S6/S9",
+      "evidence_level": "actual_matched_native_task_factorial",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-035",
+      "line": 35,
+      "stage": "S6/S9",
+      "evidence_level": "actual_train_only_ngram_coverage_and_fixed_prefix_plan",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-036",
+      "line": 36,
+      "stage": "S6/S9",
+      "evidence_level": "actual_fixed_prefix_probability_interpolation_negative",
+      "search_tags": [
+        "memory_ngram",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-037",
+      "line": 37,
+      "stage": "S6/S9",
+      "evidence_level": "actual_group_holdout_residual_prediction_negative",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-038",
+      "line": 38,
+      "stage": "S6/S9",
+      "evidence_level": "actual_matched_native_context_memory_negative",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-039",
+      "line": 39,
+      "stage": "S6/S9",
+      "evidence_level": "actual_group_holdout_conditional_prediction_negative",
+      "search_tags": [
+        "expert_structure",
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-040",
+      "line": 40,
+      "stage": "S6/S9",
+      "evidence_level": "actual_student_hidden_structural_oracles_and_prediction",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-041",
+      "line": 41,
+      "stage": "S6/S9",
+      "evidence_level": "actual_train_only_association_replay_low_coverage",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-042",
+      "line": 42,
+      "stage": "S6/S9",
+      "evidence_level": "actual_train_only_bidirectional_alignment_heldout_occurrence",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-043",
+      "line": 43,
+      "stage": "S6/S9",
+      "evidence_level": "actual_fusion_hidden_residual_structure",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-044",
+      "line": 44,
+      "stage": "S6/S9",
+      "evidence_level": "actual_heldout_shadow_router_local_effects",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-045",
+      "line": 45,
+      "stage": "S6/S9",
+      "evidence_level": "actual_aligned_token_phrase_replay_low_intervention",
+      "search_tags": [
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-046",
+      "line": 46,
+      "stage": "S6/S9",
+      "evidence_level": "actual_compact_sidecar_export_and_runtime_dispatch",
+      "search_tags": [
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-047",
+      "line": 47,
+      "stage": "S6/S9",
+      "evidence_level": "actual_runtime_injection_fixed_prefix_feasibility",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-048",
+      "line": 48,
+      "stage": "S6/S9",
+      "evidence_level": "actual_paired_free_translation_small_positive_pilot",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-049",
+      "line": 49,
+      "stage": "S6/S9",
+      "evidence_level": "actual_causal_start_replay_and_existing_candidate_rerank_negative",
+      "search_tags": [
+        "memory_ngram",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-050",
+      "line": 50,
+      "stage": "S6/S9",
+      "evidence_level": "actual_disjoint_cumulative_free_translation_mixed_negative",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-051",
+      "line": 51,
+      "stage": "S6/S9",
+      "evidence_level": "actual_source_conditioned_deterministic_fact_repair_development",
+      "search_tags": [
+        "memory_ngram",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-052",
+      "line": 52,
+      "stage": "S6/S9",
+      "evidence_level": "actual_cumulative_reanalysis_and_phase_dispatch",
+      "search_tags": [
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-053",
+      "line": 53,
+      "stage": "S6/S9",
+      "evidence_level": "actual_train_only_fact_memory_existing_output_repair",
+      "search_tags": [
+        "memory_ngram",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-054",
+      "line": 54,
+      "stage": "S3/S5/S9",
+      "evidence_level": "historical_receipt_backfill_actual_local_and_native",
+      "search_tags": [
+        "expert_structure",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-055",
+      "line": 55,
+      "stage": "S0/S7",
+      "evidence_level": "historical_receipt_backfill_actual_data_and_scoped_admission",
+      "search_tags": [
+        "data_quality",
+        "governance"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-056",
+      "line": 56,
+      "stage": "S7/S10",
+      "evidence_level": "historical_receipt_backfill_static_defect_and_real_synthetic_mechanism",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-057",
+      "line": 57,
+      "stage": "S7/S9",
+      "evidence_level": "historical_receipt_backfill_actual_matched_weight_decoding",
+      "search_tags": [
+        "training_distillation"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-058",
+      "line": 58,
+      "stage": "S6/S9",
+      "evidence_level": "actual_phase_diagnostic_terminal",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-059",
+      "line": 59,
+      "stage": "S6/S9",
+      "evidence_level": "actual_decode_only_free_translation_control",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-060",
+      "line": 60,
+      "stage": "S6/S9",
+      "evidence_level": "actual_cross_source_existing_output_repair",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-061",
+      "line": 61,
+      "stage": "S5/S6/S9",
+      "evidence_level": "actual_compiled_dispatched_capture_pending",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-062",
+      "line": 62,
+      "stage": "S5/S6/S9",
+      "evidence_level": "actual_on_policy_local_diagnostic_terminal",
+      "search_tags": [
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-063",
+      "line": 63,
+      "stage": "S6/S9",
+      "evidence_level": "actual_new_source_generation_and_frozen_repair",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-064",
+      "line": 64,
+      "stage": "S6/S9",
+      "evidence_level": "actual_compiled_dispatched_layer_comparison_pending",
+      "search_tags": [
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-065",
+      "line": 65,
+      "stage": "S6/S9",
+      "evidence_level": "actual_paired_layer_intervention_terminal",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-066",
+      "line": 66,
+      "stage": "S6/S9",
+      "evidence_level": "actual_exposed_existing_output_role_repair",
+      "search_tags": [
+        "memory_ngram",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-067",
+      "line": 67,
+      "stage": "S6/S9/S10",
+      "evidence_level": "actual_existing_output_consumer_binding_and_mismatch_rejection",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-068",
+      "line": 68,
+      "stage": "S6/S9",
+      "evidence_level": "actual_compiled_dispatched_replication_pending",
+      "search_tags": [
+        "unclassified"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-069",
+      "line": 69,
+      "stage": "S6/S9",
+      "evidence_level": "actual_disjoint_replication_and_bound_consumer",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-070",
+      "line": 70,
+      "stage": "S6/S9",
+      "evidence_level": "actual_dispatched_native_replication_pending",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-071",
+      "line": 71,
+      "stage": "S6/S9",
+      "evidence_level": "actual_existing_disjoint_cohort_reaggregation",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-072",
+      "line": 72,
+      "stage": "S6/S9/S10",
+      "evidence_level": "actual_compiled_and_frozen_plan_dispatch_pending",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-073",
+      "line": 73,
+      "stage": "S6/S9",
+      "evidence_level": "actual_native_development_replication_terminal",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-074",
+      "line": 74,
+      "stage": "S6/S9",
+      "evidence_level": "actual_new_source_generation_frozen_rule_validation",
+      "search_tags": [
+        "data_quality",
+        "governance"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-075",
+      "line": 75,
+      "stage": "S0/S6/S9",
+      "evidence_level": "actual_training_support_and_exposed_output_diagnostic",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-076",
+      "line": 76,
+      "stage": "S6/S9",
+      "evidence_level": "actual_compiled_dispatched_term_diagnostic_pending",
+      "search_tags": [
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-077",
+      "line": 77,
+      "stage": "S6/S9",
+      "evidence_level": "actual_posthoc_term_ablation_terminal",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-078",
+      "line": 78,
+      "stage": "S6/S9",
+      "evidence_level": "actual_exposed_output_design_diagnostic",
+      "search_tags": [
+        "data_quality",
+        "governance"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-079",
+      "line": 79,
+      "stage": "S6/S9/S10",
+      "evidence_level": "actual_compiled_and_dispatched_replication_pending",
+      "search_tags": [
+        "loop_recurrence",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-080",
+      "line": 80,
+      "stage": "S5/S6/S7/S9",
+      "evidence_level": "actual_architecture_readback_literature_design_and_uncompiled_prototype",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-081",
+      "line": 81,
+      "stage": "S6/S10",
+      "evidence_level": "actual_partial_execution_and_generated_graph_uncompiled",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-082",
+      "line": 82,
+      "stage": "S6/S9",
+      "evidence_level": "actual_source_disjoint_development_replication_terminal",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-083",
+      "line": 83,
+      "stage": "S5/S10",
+      "evidence_level": "actual_isolated_runtime_build_terminal",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-084",
+      "line": 84,
+      "stage": "S0/S6/S9",
+      "evidence_level": "actual_paired_data_coverage_and_exposed_output_delta_replay",
+      "search_tags": [
+        "data_quality",
+        "governance"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-085",
+      "line": 85,
+      "stage": "S5/S6/S9/S10",
+      "evidence_level": "actual_witness_equivalence_and_failed_recurrence_execution",
+      "search_tags": [
+        "loop_recurrence",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-086",
+      "line": 86,
+      "stage": "S5/S10",
+      "evidence_level": "actual_compiled_and_dispatched_diagnostic_pending",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-087",
+      "line": 87,
+      "stage": "S5/S10",
+      "evidence_level": "actual_bounded_cpu_gpu_tensor_trace_terminal",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-088",
+      "line": 88,
+      "stage": "S0/S9/S10",
+      "evidence_level": "owner_requested_execution_priority_documented",
+      "search_tags": [
+        "loop_recurrence",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-089",
+      "line": 89,
+      "stage": "S5/S9",
+      "evidence_level": "actual_matched_historical_outputs_and_bounded_builder_semantic_review",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-090",
+      "line": 90,
+      "stage": "S0/S7/S8/S9",
+      "evidence_level": "actual_frozen_lineage_audit_prior_training_terminal_and_new_dispatch_pending",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-091",
+      "line": 91,
+      "stage": "S5/S7/S8/S9",
+      "evidence_level": "actual_matched_train_diagnostic_terminal_and_builder_source_review",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-092",
+      "line": 92,
+      "stage": "S0/S9/S10",
+      "evidence_level": "implementation_plan_documented_and_dependency_structure_validated_not_execution",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-093",
+      "line": 93,
+      "stage": "S0/S7/S8",
+      "evidence_level": "actual_builder_adjudicated_data_artifacts",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-094",
+      "line": 94,
+      "stage": "S7/S8/S10",
+      "evidence_level": "actual_v100_forward_backward_update_reload_terminal",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-095",
+      "line": 95,
+      "stage": "S8/S10",
+      "evidence_level": "actual_cpu_export_terminal_calibration_pending",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-096",
+      "line": 96,
+      "stage": "S5/S7/S9",
+      "evidence_level": "actual_frozen_contrasts_and_partial_gpu_execution_pending",
+      "search_tags": [
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-097",
+      "line": 97,
+      "stage": "S8/S10",
+      "evidence_level": "actual_v100_generation_terminal",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-098",
+      "line": 98,
+      "stage": "S5/S7/S9",
+      "evidence_level": "actual_v100_five_model_40_paths",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-099",
+      "line": 99,
+      "stage": "S8/S9",
+      "evidence_level": "actual_cpu_gradient_and_real_manifest_validation",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-100",
+      "line": 100,
+      "stage": "S8/S10",
+      "evidence_level": "actual_launch_failure_and_corrected_start",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-101",
+      "line": 101,
+      "stage": "S8/S10",
+      "evidence_level": "actual_gpu_guard_failure_cpu_gradient_test_success_successor_dispatched",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-102",
+      "line": 102,
+      "stage": "S8/S9/S10",
+      "evidence_level": "actual_v100_matched_training_terminal",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-103",
+      "line": 103,
+      "stage": "S8/S10",
+      "evidence_level": "actual_code_preflight_and_cpu_export_started",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-104",
+      "line": 104,
+      "stage": "S2/S9/S10",
+      "evidence_level": "actual_cpu_baseline_raw_reverification_new_evaluation_pending",
+      "search_tags": [
+        "training_distillation"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-105",
+      "line": 105,
+      "stage": "S8/S10",
+      "evidence_level": "actual_cpu_export_and_native_reload_terminal",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-106",
+      "line": 106,
+      "stage": "S2/S9/S10",
+      "evidence_level": "actual_native_dev_evaluation_paired_raw_terminal_negative",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-107",
+      "line": 107,
+      "stage": "S5/S8/S9",
+      "evidence_level": "actual_cpu_derived_scores_and_actual_gpu_capture_started",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-108",
+      "line": 108,
+      "stage": "S5/S9",
+      "evidence_level": "actual_gpu_16_paths_terminal",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-109",
+      "line": 109,
+      "stage": "S7/S8/S9",
+      "evidence_level": "actual_checkpoint_and_anchor_cpu_geometry_terminal",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-110",
+      "line": 110,
+      "stage": "S7/S8/S9",
+      "evidence_level": "actual_cpu_export_terminal_and_local_synthetic_algebra_check",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-111",
+      "line": 111,
+      "stage": "S2/S9/S10",
+      "evidence_level": "actual_dispatch_native_gpu_running_analysis_gated",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-112",
+      "line": 112,
+      "stage": "S7/S9/S10",
+      "evidence_level": "actual_native_dev_and_8_paths_four_cell_terminal_negative",
+      "search_tags": [
+        "unclassified"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-113",
+      "line": 113,
+      "stage": "S2/S8/S9",
+      "evidence_level": "actual_train_source_probe_and_builder_screened_manifest",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-114",
+      "line": 114,
+      "stage": "S8/S9",
+      "evidence_level": "actual_local_cpu_synthetic_gradient_and_extreme_logits_test",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-115",
+      "line": 115,
+      "stage": "S8/S10",
+      "evidence_level": "actual_deploy_and_syntax_check_with_failed_transport_launch",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-116",
+      "line": 116,
+      "stage": "S0/S10",
+      "evidence_level": "actual_stale_execution_detected_and_scoped_stop",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-117",
+      "line": 117,
+      "stage": "S8/S10",
+      "evidence_level": "actual_v100_reference_cache_backward_no_optimizer_terminal",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-118",
+      "line": 118,
+      "stage": "S8/S10",
+      "evidence_level": "actual_v100_replay_verified_and_actual_schedule_readback",
+      "search_tags": [
+        "training_distillation"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-119",
+      "line": 119,
+      "stage": "S8/S10",
+      "evidence_level": "actual_code_deployment_controller_started_and_synthetic_cpu_gradient_test",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-120",
+      "line": 120,
+      "stage": "S8/S10",
+      "evidence_level": "actual_v100_ce_terminal_and_assistant_cpu_receipt_analysis",
+      "search_tags": [
+        "training_distillation"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-121",
+      "line": 121,
+      "stage": "S9/S10",
+      "evidence_level": "actual_source_deployment_gated_controllers_started_and_native_baseline_readback",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-122",
+      "line": 122,
+      "stage": "S8/S10",
+      "evidence_level": "actual_v100_both_training_terminals_assistant_cpu_paired_analysis",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-123",
+      "line": 123,
+      "stage": "S9/S10",
+      "evidence_level": "actual_both_exports_verified_native_inference_in_progress",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-124",
+      "line": 124,
+      "stage": "S9/S10",
+      "evidence_level": "actual_v100_paired_translation_terminal_source_semantic_spotcheck",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-125",
+      "line": 125,
+      "stage": "S9/S10",
+      "evidence_level": "actual_cpu_historical_and_duplicate_terminal_validation",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-126",
+      "line": 126,
+      "stage": "S5/S6",
+      "evidence_level": "actual_v100_bounded_probe_and_readonly_cpu_weight_dequantization",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-127",
+      "line": 127,
+      "stage": "S4/S5",
+      "evidence_level": "actual_eight_hooked_v100_captures_and_assistant_cpu_comparison",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-128",
+      "line": 128,
+      "stage": "S5/S6",
+      "evidence_level": "actual_cpu_same_hidden_terminal",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-129",
+      "line": 129,
+      "stage": "S5/S6",
+      "evidence_level": "actual_v100_runtime_counterfactual_terminal",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-130",
+      "line": 130,
+      "stage": "S5/S6",
+      "evidence_level": "actual_v100_factorial_terminal",
+      "search_tags": [
+        "governance"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-131",
+      "line": 131,
+      "stage": "S6",
+      "evidence_level": "actual_manifest_prepared_and_controller_started",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-132",
+      "line": 132,
+      "stage": "S6/S10",
+      "evidence_level": "actual_v100_new_source_factorial_terminal",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-133",
+      "line": 133,
+      "stage": "S4/S5",
+      "evidence_level": "actual_gpu_capture_and_cpu_decomposition_terminal",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-134",
+      "line": 134,
+      "stage": "S5/S6",
+      "evidence_level": "actual_cpu_same_state_fit_holdout_terminal",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-135",
+      "line": 135,
+      "stage": "S6/S10",
+      "evidence_level": "actual_receipt_assistant_cpu_posthoc_metric_diagnostic",
+      "search_tags": [
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-136",
+      "line": 136,
+      "stage": "S4/S5",
+      "evidence_level": "actual_cpu_all_47_layer_route_proxy_terminal",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-137",
+      "line": 137,
+      "stage": "S5/S6",
+      "evidence_level": "actual_same_state_CPU_GGUF_functional_terminal",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-138",
+      "line": 138,
+      "stage": "S6/S7",
+      "evidence_level": "actual_physical_export_terminal_and_real_eval_started",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-139",
+      "line": 139,
+      "stage": "S7/S10",
+      "evidence_level": "actual_v100_220_requests_exact_paired_terminal",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-140",
+      "line": 140,
+      "stage": "S4/S5",
+      "evidence_level": "actual_source_bound_plan_and_gpu_controller_started",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-141",
+      "line": 141,
+      "stage": "S4/S5/S10",
+      "evidence_level": "actual_v100_36_captures_and_assistant_paired_layer_analysis",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-142",
+      "line": 142,
+      "stage": "S5",
+      "evidence_level": "actual_code_deployment_and_resource_admission_refusal_no_execution",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-143",
+      "line": 143,
+      "stage": "S5/S10",
+      "evidence_level": "actual_readonly_process_inventory_and_existing_result_analysis",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-144",
+      "line": 144,
+      "stage": "S4/S5",
+      "evidence_level": "actual_historical_source_manifest_and_committed_code_not_executed",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-145",
+      "line": 145,
+      "stage": "S5/S6",
+      "evidence_level": "actual_assistant_cpu_synthetic_test_and_static_manifest_checks",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-146",
+      "line": 146,
+      "stage": "S5/S6",
+      "evidence_level": "actual_remote_resource_probe_and_local_exact_module_synthetic_integration",
+      "search_tags": [
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-147",
+      "line": 147,
+      "stage": "S5/S10",
+      "evidence_level": "actual_cpu_full_vocabulary_readout_terminal",
+      "search_tags": [
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-148",
+      "line": 148,
+      "stage": "S4/S5",
+      "evidence_level": "actual_historical_free_generation_source_audit_and_static_successor",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-149",
+      "line": 149,
+      "stage": "S4/S5",
+      "evidence_level": "actual_historical_free_generation_fact_audit_no_new_inference",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-150",
+      "line": 150,
+      "stage": "S5/S6",
+      "evidence_level": "actual_readonly_resource_inventory_and_exact_repository_controller_syntax_check",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-151",
+      "line": 151,
+      "stage": "historical storage lifecycle and evidence preservation",
+      "evidence_level": "ACTUAL_READ_ONLY_INVENTORY",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-152",
+      "line": 152,
+      "stage": "historical storage lifecycle and evidence preservation",
+      "evidence_level": "ACTUAL_READ_ONLY_IDENTITY_INSPECTION",
+      "search_tags": [
+        "expert_structure"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-153",
+      "line": 153,
+      "stage": "historical storage lifecycle and evidence preservation",
+      "evidence_level": "ACTUAL_DISPATCH_NOT_COMPLETION",
+      "search_tags": [
+        "governance"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-154",
+      "line": 154,
+      "stage": "historical storage lifecycle and evidence preservation",
+      "evidence_level": "ACTUAL_TERMINAL_AND_READBACK",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-155",
+      "line": 155,
+      "stage": "S5/S6/S10",
+      "evidence_level": "actual_owner_dispatched_deployment_64_real_captures_independent_raw_readback",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-156",
+      "line": 156,
+      "stage": "R32 I24",
+      "evidence_level": "ACTUAL_I23_RESULT_REUSE_AND_DECODED_TEXT_SPAN_CONSTRUCTION",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-157",
+      "line": 157,
+      "stage": "R32 I24",
+      "evidence_level": "ACTUAL_HASH_PINNED_HISTORICAL_RAW_RESPONSE_AND_TOKENIZER_READBACK",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-158",
+      "line": 158,
+      "stage": "R32 I24",
+      "evidence_level": "SOURCE_GROUNDED_BUILDER_REVIEW_AND_EXACT_SCORER_SYNTHETIC_TEST",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-159",
+      "line": 159,
+      "stage": "R32 I24 execution admission",
+      "evidence_level": "ACTUAL_EXACT_DEPLOYMENT_AND_SHARED_RESOURCE_ADMISSION",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "EXP-160",
+      "line": 160,
+      "stage": "R32 I24 terminal / I25",
+      "evidence_level": "ACTUAL_24_REAL_CAPTURES_TERMINAL_AND_EXACT_RESULT_READBACK",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-161",
+      "line": 161,
+      "stage": "R32 I25 source-distinct actual recovery screening",
+      "evidence_level": "ACTUAL_SOURCE_SCREEN_24_REAL_GENERATIONS_RAW_READBACK",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-162",
+      "line": 162,
+      "stage": "R32 I25 source-distinct actual context diagnosis",
+      "evidence_level": "ACTUAL_32_CAPTURES_TERMINAL_HASH_VERIFIED_AFTER_TRANSPORT_LOSS",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-163",
+      "line": 163,
+      "stage": "R32 I25 matched first-decision pilot preparation and dispatch",
+      "evidence_level": "ACTUAL_INPUT_PREP_AND_CPU_GRADIENT_PASS_GPU_JOB_DISPATCHED_NOT_TRAINING_TERMINAL",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-164",
+      "line": 164,
+      "stage": "R32 I25 actual matched training terminal and guarded export",
+      "evidence_level": "ACTUAL_16_OPTIMIZER_UPDATES_AND_CHECKPOINT_READBACK_EXPORT_IN_PROGRESS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-165",
+      "line": 165,
+      "stage": "R32 I25 actual targeted local recovery and retention",
+      "evidence_level": "ACTUAL_TARGETED20_GENERATION_AND_BUILDER_LOCAL_FACT_REVIEW_DEV16_METRICS_NATIVE_PENDING",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-166",
+      "line": 166,
+      "stage": "R32 I25 native200 completed CE arm review",
+      "evidence_level": "ACTUAL_NATIVE200_COMPLETED_CE_ARM_AND_HISTORICAL_BASELINE_HASH_VERIFIED",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-167",
+      "line": 167,
+      "stage": "R32 I25 terminal matched free-generation evaluation and selection",
+      "evidence_level": "ACTUAL_ALL_PANELS_TERMINAL_2174_RAW_FILES_SCOPED_NEGATIVE_QUALITY",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-168",
+      "line": 168,
+      "stage": "R32 I26 recurrent generation stability",
+      "evidence_level": "ACTUAL_HISTORICAL_TOKEN_REPLAY_90_RAW_FILES_NEW_DIAGNOSTIC_DISPATCHED",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-169",
+      "line": 169,
+      "stage": "R32 I26 actual loop-context readout and branch counterfactual",
+      "evidence_level": "ACTUAL_18_CAPTURES_AND_RAW_HASH_READBACK_BRANCH_EXPERIMENT_DISPATCHED",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-170",
+      "line": 170,
+      "stage": "R32 I26B actual branch counterfactual terminal",
+      "evidence_level": "ACTUAL_14_REQUESTS_42_RAW_FILES_REPLAY_CONTROL_NEGATIVE",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-171",
+      "line": 171,
+      "stage": "R32 I27 deployment-profile incremental witness implementation",
+      "evidence_level": "ACTUAL_RUNTIME_SOURCE_AND_LOG_READBACK_CODE_IMPLEMENTED_NOT_BUILT",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-172",
+      "line": 172,
+      "stage": "R32 I27 actual deployment-profile incremental witness",
+      "evidence_level": "ACTUAL_SIX_PATHS_1865_GREEDY_TOKENS_EXACT",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-173",
+      "line": 173,
+      "stage": "R32 I28 actual incremental reciprocal single-token counterfactual",
+      "evidence_level": "ACTUAL_12_PATHS_8_EXACT_CONTROLS_5735_TOKENS_SCOPED_CAUSAL",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-174",
+      "line": 174,
+      "stage": "R32 I29 existing TRAIN source trace census and common relation review",
+      "evidence_level": "ACTUAL_2104_EXISTING_MODEL_SOURCE_SEQUENCES_312_K64_RAW_FILES_AND_SCOPED_SOURCE_REVIEW",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-175",
+      "line": 175,
+      "stage": "R32 I30 equivalent source numeric notation diagnostic",
+      "evidence_level": "ACTUAL_8_SOURCE_VARIANTS_10_REQUESTS_54_RAW_FILES_SCOPED_SEMANTIC_REVIEW",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-176",
+      "line": 176,
+      "stage": "R32 I31 source-distinct paired Myanmar digit conversion",
+      "evidence_level": "ACTUAL_12_SOURCE_PAIRS_25_REQUESTS_75_RAW_FILES_SOURCE_FACT_REVIEW",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-177",
+      "line": 177,
+      "stage": "R32 I32 source-minimal speech-act contrast",
+      "evidence_level": "ACTUAL_18_REQUESTS_54_RAW_FILES_16_ROLE_JUDGMENTS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-178",
+      "line": 178,
+      "stage": "R32 I33 source-distinct speech-act validation",
+      "evidence_level": "ACTUAL_26_REQUESTS_78_RAW_FILES_24_ROLE_JUDGMENTS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-179",
+      "line": 179,
+      "stage": "R32 I34 source-distinct prospective supervision census",
+      "evidence_level": "ACTUAL_37_HISTORICAL_TEACHER_RECORDS_111_RAW_FILES",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-180",
+      "line": 180,
+      "stage": "R32 I35 split-safe paired prospective teacher data",
+      "evidence_level": "ACTUAL_17_NEW_TEACHER_REQUESTS_51_RAW_FILES_16_PAIRS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-181",
+      "line": 181,
+      "stage": "R32 I36 matched source-conditioned prospective recovery",
+      "evidence_level": "ACTUAL_BASELINE_46_REQUESTS_138_RAW_FILES_CPU_GRADIENT_TEST_GPU_DISPATCH_PENDING_TERMINAL",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-182",
+      "line": 182,
+      "stage": "R32 I36 CE terminal and paired evidence screen",
+      "evidence_level": "ACTUAL_CE_9_STEPS_CHECKPOINT_AND_IDENTICAL_BRIDGE_LOCAL_REMOTE_6_TESTS_CONTRAST_PENDING",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-183",
+      "line": 183,
+      "stage": "R32 I36 conditional broad evaluation and historical baseline reuse",
+      "evidence_level": "ACTUAL_BASELINE_READBACK_216_BROAD_64_SCOPED_860_RAW_FILES_5_SYNTHETIC_TESTS_CONTRAST_5_STEPS_OBSERVED",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-184",
+      "line": 184,
+      "stage": "R32 I36 actual matched training terminal and export dispatch",
+      "evidence_level": "ACTUAL_BOTH_TRAIN_TERMINALS_18_TOTAL_UPDATES_CHECKPOINT_HASHES_EXPORT_RUNNING",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-185",
+      "line": 185,
+      "stage": "R32 I36 actual matched deployment and negative scoped terminal",
+      "evidence_level": "ACTUAL_64_INPUT_3_ARM_608_RAW_FILES_SOURCE_REVIEW_NO_BROAD_ADMISSION",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-186",
+      "line": 186,
+      "stage": "R32 I37 lexical access versus contextual integration diagnostic",
+      "evidence_level": "ACTUAL_FROZEN_SOURCE_SELECTION_PREPARE_SUCCESS_FIRST_GPU_EOS_TERMINAL_PENDING",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-187",
+      "line": 187,
+      "stage": "R32 I37 lexical context terminal and I38 full-context source paraphrase",
+      "evidence_level": "ACTUAL_I37_26_REQUESTS_78_RAW_FILES_SCOPED_REVIEW_I38_PREPARE_FIRST_GPU_EOS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-188",
+      "line": 188,
+      "stage": "R32 I38 mixed source-form terminal and I39 observed branch routing",
+      "evidence_level": "ACTUAL_I38_26_REQUESTS_78_RAW_FILES_LOCAL_REVIEW_I39_PREPARE_GPU_CAPTURE_RUNNING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-189",
+      "line": 189,
+      "stage": "R32 I39 observed branch routing terminal and I40 same-hidden expert contribution",
+      "evidence_level": "ACTUAL_32_CAPTURES_4_VALID_PAIRS_16_OBSERVER_CONTROLS_I40_CPU_RUNNING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-190",
+      "line": 190,
+      "stage": "R32 I40 same-state contribution and I41 actual fixed-weight expert swap terminal",
+      "evidence_level": "ACTUAL_32_COMPONENT_STATES_686_WEIGHT_HASHES_24_RUNTIME_FORWARDS_48_FILES_BELOW_GATE",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-191",
+      "line": 191,
+      "stage": "R32 I42 joint local computation oracle versus deleted-only",
+      "evidence_level": "ACTUAL_COMPILE_AND_8_VECTOR_PREPARATION_GPU_RUNTIME_RUNNING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-192",
+      "line": 192,
+      "stage": "R32 I42 actual deleted-only versus joint local oracle terminal",
+      "evidence_level": "ACTUAL_32_FORWARDS_16_INJECTIONS_64_REHASHED_FILES_BOTH_ARMS_BELOW_GATE",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-193",
+      "line": 193,
+      "stage": "R32 I43 semantic local fact paths crossed with source forms",
+      "evidence_level": "ACTUAL_SOURCE_PATH_PREPARE_PASS_GPU_CAPTURE_RUNNING",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-194",
+      "line": 194,
+      "stage": "R32 I43 actual crossed semantic path and local-window terminal",
+      "evidence_level": "ACTUAL_32_CAPTURE_PATHS_16_PREFIX_CHECKS_32_REHASHED_FILES_LOCAL_AND_REMOTE_6_TESTS",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-195",
+      "line": 195,
+      "stage": "R32 I44 corrected token interaction and I45 exact semantic state propagation",
+      "evidence_level": "ACTUAL_I44_TOKEN_ANALYSIS_32_REHASHED_CAPTURES_CORRECTED_PREPARE_I45_GPU_RUNNING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-196",
+      "line": 196,
+      "stage": "R32 I45 actual valid propagation and I46 directional residual accounting",
+      "evidence_level": "ACTUAL_16_REHASHED_CAPTURES_13_OBSERVER_STATES_12_PAIR_READOUTS_5_DEPLOYED_TESTS",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "id": "EXP-197",
+      "line": 197,
+      "stage": "R32 I47 fixed L41 reciprocal state transfer and exact observation profile repair",
+      "evidence_level": "ACTUAL_V1_PARTIAL_RECIPROCAL_FLIPS_AND_STATE_GATE_REFUSAL_V2_EXACT_PROFILE_QUALIFICATION",
+      "search_tags": [
+        "training_distillation",
+        "model_function"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-198",
+      "line": 198,
+      "stage": "R32 I47 actual complete reciprocal causal token effect with retention gate failure",
+      "evidence_level": "ACTUAL_24_ANALYZED_FORWARDS_52_DISTINCT_REHASHED_FILES_6_EXACT_WITNESSES_4_TARGET_FLIPS_CONTROL_GATE_FAIL",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-199",
+      "line": 199,
+      "stage": "R32 I48 cross-source shared direction geometry and matched norm diagnostic",
+      "evidence_level": "ACTUAL_PINNED_STATE_GEOMETRY_AND_RUNTIME_PREPARE_6_LOCAL_AND_DEPLOYED_TESTS",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-200",
+      "line": 200,
+      "stage": "R32 I48 actual cross-source rank-one direction negative terminal",
+      "evidence_level": "ACTUAL_30_FORWARDS_60_REHASHED_FILES_6_WITNESSES_SELECTIVITY_FAIL",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-201",
+      "line": 201,
+      "stage": "R32 I49 source-distinct ordinary bilingual fact/term screen",
+      "evidence_level": "ACTUAL_12_UNIQUE_2_WITNESSES_42_REHASHED_FILES",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-202",
+      "line": 202,
+      "stage": "R32 I50 literal marker mechanism preparation and guard qualification",
+      "evidence_level": "LOCAL_AND_EXACT_DEPLOYED_8_TESTS_SYNTHETIC_1000_ROUNDTRIPS_4000_MUTATIONS",
+      "search_tags": [
+        "model_function"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-203",
+      "line": 203,
+      "stage": "R32 I50 actual paired source literal protection, positive value recovery but retention failure",
+      "evidence_level": "ACTUAL_12_PAIRS_26_FORWARDS_78_REHASHED_FILES",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-204",
+      "line": 204,
+      "stage": "R32 I51 bounded Chinese temporal and transport literal extension actual terminal",
+      "evidence_level": "ACTUAL_9_PAIRS_19_FORWARDS_57_REHASHED_FILES_17_DEPLOYED_TESTS",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-205",
+      "line": 205,
+      "stage": "R32 I52 prospective bilingual teacher/student actual gap screen",
+      "evidence_level": "ACTUAL_32_MATCHED_PAIRS_34_NEW_FORWARDS_198_REHASHED_FILES_3_DEPLOYED_TESTS",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-206",
+      "line": 206,
+      "stage": "R32 I52 actual source concept coverage and training hold",
+      "evidence_level": "ACTUAL_CPU_SOURCE_CENSUS_AND_MANUAL_CONTEXT_TRIAGE",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-207",
+      "line": 207,
+      "stage": "R32 I53 common bilingual concept grouping and fixed composition roles",
+      "evidence_level": "ACTUAL_CPU_BILINGUAL_CONCORDANCE_AND_FIXED_SOURCE_ROLE_MANIFEST",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-208",
+      "line": 208,
+      "stage": "R32 I53 actual concept composition baseline and functional grouping hold",
+      "evidence_level": "ACTUAL_48_MATCHED_PAIRS_50_NEW_FORWARDS_294_REHASHED_FILES_AND_SCOPED_REVIEW",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-209",
+      "line": 209,
+      "stage": "R32 I54 frozen functional composition pilot, actual precision arm terminal; matched run pending",
+      "evidence_level": "ACTUAL_INPUT_REHASH_216_10_DEPLOYED_TESTS_8_PRECISION_OPTIMIZER_UPDATES_PENDING_MATCHED_EVAL",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-210",
+      "line": 210,
+      "stage": "R32 I54 actual matched precision vs ordinary composition training/export/held terminal",
+      "evidence_level": "ACTUAL_MATCHED_16_OPTIMIZER_UPDATES_2_EXPORTS_44_FORWARDS_348_REHASHED_FILES",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-211",
+      "line": 211,
+      "stage": "R32 I54 one-time actual fit-only readback after held failure",
+      "evidence_level": "ACTUAL_16_UNIQUE_OUTPUTS_20_REQUESTS_60_RAW_REHASH",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-212",
+      "line": 212,
+      "stage": "R32 I55 exact historical common-panel capacity and training comparison",
+      "evidence_level": "ACTUAL_HISTORICAL_2200_MATCHED_OUTPUTS_6600_REHASHED_FILES_18_PINS",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-213",
+      "line": 213,
+      "stage": "R32 I56 exact fixed Primary full-mask transfer, actual build in progress",
+      "evidence_level": "ACTUAL_LAYOUT_AND_MASK_PROBES_5_DEPLOYED_TESTS_FAIL_CLOSED_PATH_CORRECTION_RUNNING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-214",
+      "line": 214,
+      "stage": "R32 I56 actual physical Primary transfer terminal, factorial evaluation running",
+      "evidence_level": "ACTUAL_2_DEPLOYABLE_GGUF_BUILDS_12280_SHARED_SLOT_PAYLOAD_CHECKS_RUNNING_EVAL",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-215",
+      "line": 215,
+      "stage": "R32 I56 full fixed Primary mask × nonrouting adaptation actual terminal",
+      "evidence_level": "ACTUAL_96_NEW_UNIQUE_OUTPUTS_102_REQUESTS_504_RAW_REHASH",
+      "search_tags": [
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-216",
+      "line": 216,
+      "stage": "R32 I57 unchanged Primary-Fusion fixed I54 fact and retention terminal",
+      "evidence_level": "ACTUAL_19_NEW_UNIQUE_21_REQUESTS_729_DISTINCT_RAW_REHASH",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-217",
+      "line": 217,
+      "stage": "R32 I58 prospective direct-Primary adaptation data cohort and target admission",
+      "evidence_level": "ACTUAL_2000_ROW_SCREEN_148_PINS_96_SOURCE_TARGET_READBACK_5_TESTS",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-218",
+      "line": 218,
+      "stage": "R32 I58 exact prospective Primary/Fusion baseline",
+      "evidence_level": "ACTUAL_80_NEW_UNIQUE_84_REQUESTS_372_RAW_REHASH",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-219",
+      "line": 219,
+      "stage": "R32 I58 exact Primary-mask CPU bridge and bounded balanced training admission",
+      "evidence_level": "ACTUAL_CPU_94_ROUTE_336_TARGET_9024_KEY_CHECKS_7_TESTS_ADMITTED_PLAN",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-220",
+      "line": 220,
+      "stage": "R32 I59 actual direct Primary-mask adaptation running, runtime identity pass and six optimizer updates",
+      "evidence_level": "ACTUAL_GPU_RUNTIME_IDENTITY_6_OF_18_OPTIMIZER_UPDATES",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-221",
+      "line": 221,
+      "stage": "R32 I59 actual direct Primary-mask optimizer terminal",
+      "evidence_level": "ACTUAL_18_OPTIMIZER_UPDATES_72_DISTINCT_REVIEWED_ROWS_CHECKPOINT_RELOAD",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-222",
+      "line": 222,
+      "stage": "R32 I59 exact deployable export and signed-zero numerical edge correction",
+      "evidence_level": "ACTUAL_EXPORT_FAILURE_DIAGNOSIS_294_SIGNED_ZERO_VALUES_8_TESTS_ACTUAL_PHYSICAL_EXPORT",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-223",
+      "line": 223,
+      "stage": "R32 I59 actual direct Primary fixed40 source recovery and collateral terminal",
+      "evidence_level": "ACTUAL_40_NEW_UNIQUE_42_REQUESTS_498_RAW_REHASH_SOURCE_GATE_6_LOCAL_6_REMOTE_TESTS",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-224",
+      "line": 224,
+      "stage": "R32 I60 actual stored Q4_K/Q6_K frozen linear bridge",
+      "evidence_level": "ACTUAL_26_MATRIX_GPU_DECODE_FORWARD_ADJOINT_5_TESTS",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-225",
+      "line": 225,
+      "stage": "R32 I61 actual full stored GGUF zero-update forward",
+      "evidence_level": "ACTUAL_766_TENSOR_FULL_MODEL_4_NATIVE_LOGIT_WITNESSES_20_REHASH_4_TESTS",
+      "search_tags": [
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-226",
+      "line": 226,
+      "stage": "R32 I62 actual matched zero-update NF4 vs stored-GGUF full-model comparison",
+      "evidence_level": "ACTUAL_MATCHED_FULL_MODEL_FORWARD_4_OF_4_CLOSER_24_RAW_REHASH_CHAIN",
+      "search_tags": [
+        "memory_ngram",
+        "training_distillation",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-227",
+      "line": 227,
+      "stage": "R32 I63 actual stored-GGUF later-prefix and whole-model no-optimizer backward",
+      "evidence_level": "ACTUAL_FULL_MODEL_CONTINUATION_AND_BACKWARD_RC0",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-228",
+      "line": 228,
+      "stage": "R32 I63 actual matched later-prefix NF4 vs stored GGUF terminal",
+      "evidence_level": "ACTUAL_MATCHED_LATER_PREFIX_4_OF_4_CLOSER_AND_12_RAW_REHASH",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-229",
+      "line": 229,
+      "stage": "R32 I64 actual matched stored-weight training running and fixed40 preparation",
+      "evidence_level": "ACTUAL_TRAINING_PREFLIGHT_AND_3_OF_18_UPDATES_NOT_TERMINAL",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-230",
+      "line": 230,
+      "stage": "R32 owner-approved artifact reclamation dispatched after I64",
+      "evidence_level": "ACTUAL_READ_ONLY_INVENTORY_AND_EXACT_DEPLOYMENT_NOT_DELETION",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-231",
+      "line": 231,
+      "stage": "R32 I64 terminal matched stored-weight training, physical export and fixed40 semantic gate",
+      "evidence_level": "ACTUAL_TRAIN_EXPORT_EVAL_AND_SCOPED_BUILDER_GATE",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-232",
+      "line": 232,
+      "stage": "Actual owner-approved FP16 reclamation completed",
+      "evidence_level": "ACTUAL_REMOVAL_TERMINAL_AND_INDEPENDENT_PATH_READBACK",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-233",
+      "line": 233,
+      "stage": "R32 I65 matched terminal update geometry and direction asymmetry",
+      "evidence_level": "ACTUAL_CHECKPOINT_AND_72_ROW_MATCHED_ANALYSIS",
+      "search_tags": [
+        "expert_structure",
+        "model_function"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-234",
+      "line": 234,
+      "stage": "Owner approved R33 candidate-driven DAG freeze",
+      "evidence_level": "OWNER_APPROVED_DESIGN_AND_ACTUAL_DAG_TOPOLOGY_VALIDATION_NOT_EXPERIMENT",
+      "search_tags": [
+        "loop_recurrence",
+        "memory_ngram",
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "governance"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-235",
+      "line": 235,
+      "stage": "R33 A01 actual inherited evidence integration",
+      "evidence_level": "ACTUAL_RECORDED_EVIDENCE_INDEX_NOT_NEW_MODEL_TEST",
+      "search_tags": [
+        "loop_recurrence",
+        "memory_ngram",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-236",
+      "line": 236,
+      "stage": "R33 E01 actual frozen corpus audit",
+      "evidence_level": "ACTUAL_PINNED_CORPUS_READBACK",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-237",
+      "line": 237,
+      "stage": "R33 B01 actual expert routing and functional-evidence SQLite index",
+      "evidence_level": "ACTUAL_PINNED_HISTORICAL_TRACE_IMPORT",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-238",
+      "line": 238,
+      "stage": "R33 N01 actual source N-gram and expert-route association index",
+      "evidence_level": "ACTUAL_STATISTICAL_ASSOCIATION_NOT_CAUSAL",
+      "search_tags": [
+        "memory_ngram",
+        "expert_structure",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-239",
+      "line": 239,
+      "stage": "R33 B02 source-balanced directional expert evidence",
+      "evidence_level": "ACTUAL_HISTORICAL_ROUTE_AND_COMPONENT_READBACK",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "governance"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-240",
+      "line": 240,
+      "stage": "R33 B03 actual adjacent expert association and cross-layer intervention boundary",
+      "evidence_level": "ACTUAL_SOURCE_COOCCURRENCE_PLUS_PRIOR_INTERVENTIONS",
+      "search_tags": [
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-241",
+      "line": 241,
+      "stage": "R33 N02 actual frozen high-confidence phrase screen negative",
+      "evidence_level": "ACTUAL_HELD_REFERENCE_OCCURRENCE_NOT_SEMANTIC_GOLD",
+      "search_tags": [
+        "memory_ngram",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-242",
+      "line": 242,
+      "stage": "R33 D01 selective expert hypothesis scoped no training admission",
+      "evidence_level": "ACTUAL_DIAGNOSTIC_INTEGRATION_AND_HYPOTHESIS_NOT_TRAINING",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-243",
+      "line": 243,
+      "stage": "R33 B02 outcome-linked full my-zh reference capture active",
+      "evidence_level": "ACTUAL_PLAN_AND_GPU_LEASE_RUNNING_NOT_TERMINAL",
+      "search_tags": [
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-244",
+      "line": 244,
+      "stage": "R33 B02 complete actual outcome-linked reference trajectories",
+      "evidence_level": "ACTUAL_GPU_CAPTURE_TERMINAL",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-245",
+      "line": 245,
+      "stage": "R33 C01 actual two-anchor complement candidate functional admission",
+      "evidence_level": "ACTUAL_SAME_STATE_FUNCTIONAL_SCREEN_NOT_TRANSLATION_QUALITY",
+      "search_tags": [
+        "expert_structure",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-246",
+      "line": 246,
+      "stage": "R33 F01 actual first physical complement K64",
+      "evidence_level": "ACTUAL_EXACT_GGUF_EXPORT_TERMINAL",
+      "search_tags": [
+        "expert_structure",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-247",
+      "line": 247,
+      "stage": "R33 G01 frozen panels and exact lease-name startup correction",
+      "evidence_level": "ACTUAL_PREPARE_TERMINAL_AND_GPU_DISPATCH_NOT_QUALITY",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-248",
+      "line": 248,
+      "stage": "R33 actual G01 L15 complement candidate negative semantic terminal",
+      "evidence_level": "ACTUAL_REAL_TRANSLATION_AND_SCOPED_BUILDER_FACT_GATE",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-249",
+      "line": 249,
+      "stage": "R33 G02 actual same candidate resource comparison",
+      "evidence_level": "ACTUAL_MATCHED_NATIVE_RESOURCE_MEASUREMENT",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-250",
+      "line": 250,
+      "stage": "R33 N06 native ngram speculative decoding exact profile dispatch",
+      "evidence_level": "ACTUAL_RUNTIME_CAPABILITY_AND_GPU_LEASE_RUNNING_NOT_TERMINAL",
+      "search_tags": [
+        "memory_ngram",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-251",
+      "line": 251,
+      "stage": "R33 N06 native speculative decoding actual negative terminal",
+      "evidence_level": "ACTUAL_MATCHED_NATIVE_GPU_AND_RAW_TOKEN_EQUIVALENCE",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-252",
+      "line": 252,
+      "stage": "R33 E02 actual train-only common lexical coverage",
+      "evidence_level": "ACTUAL_PINNED_TRAIN_CORPUS_AND_ALTERNATIVE_TARGET_CUE_AUDIT",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-253",
+      "line": 253,
+      "stage": "R33 E02 actual 32-source native diagnostic terminal",
+      "evidence_level": "ACTUAL_NATIVE_GPU_AND_HASHED_PAIRED_OUTPUTS_PENDING_FACT_REVIEW",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-254",
+      "line": 254,
+      "stage": "R33 E02 actual bounded new bilingual supplement and isolation",
+      "evidence_level": "ACTUAL_AUTHORED_PROVISIONAL_DATA_AND_SOURCE_DUPLICATE_CHECK",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-255",
+      "line": 255,
+      "stage": "R33 E02 actual source-grounded fact review and selected native replay",
+      "evidence_level": "ACTUAL_STORED_OUTPUTS_AND_SCOPED_BUILDER_FACT_REVIEW",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-256",
+      "line": 256,
+      "stage": "R33 E02 scoped supplement and exact D03 fact-token admission",
+      "evidence_level": "ACTUAL_TOKENIZER_SOURCE_FACT_ALIGNMENT_AND_PLAN",
+      "search_tags": [
+        "training_distillation",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-257",
+      "line": 257,
+      "stage": "R33 D03 actual matched fact-position self-distillation GPU dispatch",
+      "evidence_level": "ACTUAL_NATIVE_WEIGHT_LOAD_AND_ANCHOR_FORWARD_RUNNING_NOT_OPTIMIZER_TERMINAL",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-258",
+      "line": 258,
+      "stage": "R33 D03 actual anchor preflight and CE optimizer progress",
+      "evidence_level": "ACTUAL_RUNNING_STEP_RECEIPTS_NOT_PAIRED_TERMINAL",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-259",
+      "line": 259,
+      "stage": "R33 D03 actual held-gap panel and paired fact-gate implementation",
+      "evidence_level": "ACTUAL_PANEL_PREPARATION_AND_UNIT_TESTS_NOT_EVALUATION",
+      "search_tags": [
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-260",
+      "line": 260,
+      "stage": "R33 actual bounded D03 continuation controller dispatch",
+      "evidence_level": "ACTUAL_DEPENDENCY_WAIT_NOT_EXPORT_OR_EVAL",
+      "search_tags": [
+        "runtime_resource"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "id": "EXP-261",
+      "line": 261,
+      "stage": "R33 D03 paired actual optimizer and physical export terminal",
+      "evidence_level": "ACTUAL_TRAINING_AND_VERIFIED_PHYSICAL_MODELS",
+      "search_tags": [
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-262",
+      "line": 262,
+      "stage": "R33 D03 native paired quality/resource terminal negative",
+      "evidence_level": "ACTUAL_NATIVE_PAIRED_RAW_READBACK_AND_DECISIVE_NECESSARY_GATE_FAILURE",
+      "search_tags": [
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-263",
+      "line": 263,
+      "stage": "R33 C02 actual prior variable-width and native HY_V3 shape boundary",
+      "evidence_level": "ACTUAL_PINNED_SOURCE_AND_HISTORICAL_RESULT_READBACK_NOT_RAGGED_PROTOTYPE",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-264",
+      "line": 264,
+      "stage": "R33 C02 actual mixed-quantization payload accounting and invalid gate discovery",
+      "evidence_level": "ACTUAL_GGUF_HEADER_AND_CPU_INVALID_RESULT_PRESERVED",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-265",
+      "line": 265,
+      "stage": "R33 C02 corrected equal-byte pair functional screen terminal negative",
+      "evidence_level": "ACTUAL_PINNED_WEIGHT_AND_TRACE_SAME_STATE_CPU_FUNCTIONAL_NEGATIVE",
+      "search_tags": [
+        "expert_structure"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-266",
+      "line": 266,
+      "stage": "R33 L01 actual scheduler source and prior expert-slot causal repair hypothesis",
+      "evidence_level": "ACTUAL_PINNED_SOURCE_AND_SAVED_TRACE_READBACK_HYPOTHESIS_NOT_CAUSAL_PROOF",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "data_quality"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-267",
+      "line": 267,
+      "stage": "R33 L01 isolated repair code/local regression and resource-gated actual execution",
+      "evidence_level": "ACTUAL_STANDALONE_TEST_AND_DISPATCH_NOT_NATIVE_TERMINAL",
+      "search_tags": [
+        "loop_recurrence",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-268",
+      "line": 268,
+      "stage": "R33 L01 actual native numerical repair terminal",
+      "evidence_level": "ACTUAL_ISOLATED_NATIVE_BUILD_AND_GPU_NO_HOOK_WITNESS_POSITIVE_SCOPED",
+      "search_tags": [
+        "loop_recurrence",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-269",
+      "line": 269,
+      "stage": "R33 L02 fixed top-k recurrence actual dispatch",
+      "evidence_level": "ACTUAL_CODE_AND_CONTROLLER_DISPATCH_PENDING_NATIVE_PANEL",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-270",
+      "line": 270,
+      "stage": "R33 L02 actual matched terminal and corpus metric correction",
+      "evidence_level": "ACTUAL_NATIVE_48_REQUESTS_57_HASHES_AND_CPU_RECOMPUTATION",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-271",
+      "line": 271,
+      "stage": "R33 L02 source-bound necessary negative quality gate and actual resource terminal",
+      "evidence_level": "ACTUAL_NATIVE_RAW_SOURCE_REVIEW_SCOPED_NEGATIVE",
+      "search_tags": [
+        "loop_recurrence",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-272",
+      "line": 272,
+      "stage": "R33 D02 actual fit-only rank-one retained expert parameter feasibility",
+      "evidence_level": "ACTUAL_PINNED_WEIGHT_AND_TRACE_CPU_FUNCTIONAL_POSITIVE_MEAN_NEGATIVE_GATE",
+      "search_tags": [
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-273",
+      "line": 273,
+      "stage": "R33 literature-guided loop mechanism and actual route diversity audit",
+      "evidence_level": "ACTUAL_SAVED_ROUTE_TRACE_READBACK_PLUS_RESEARCH_TRANSFER_HYPOTHESIS",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "training_distillation",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-274",
+      "line": 274,
+      "stage": "R33-LA1 owner DAG amendment and L06 actual local math/gate tests",
+      "evidence_level": "OWNER_APPROVED_STRUCTURAL_AMENDMENT_AND_ACTUAL_SYNTHETIC_UNIT_TESTS_NO_MODEL_REPLAY",
+      "search_tags": [
+        "expert_structure",
+        "data_quality",
+        "runtime_resource",
+        "governance"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-275",
+      "line": 275,
+      "stage": "R33-LA1 L06 actual production-format synthetic capture integration and readback boundary",
+      "evidence_level": "ACTUAL_LOCAL_SYNTHETIC_INTEGRATION_TEST_AND_REMOTE_READ_ONLY_ABSENCE",
+      "search_tags": [
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-276",
+      "line": 276,
+      "stage": "R33-LA1 L06 real weight replay controller terminal",
+      "evidence_level": "ACTUAL_EXECUTOR_WEIGHT_REPLAY_AND_CONTROLLER_RAW_RESULT_RECOMPUTATION_SCOPED_NEGATIVE",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "EXP-277",
+      "line": 277,
+      "stage": "R33-LA1 identity-anchored matched adapter feature screen and loop incremental value decision",
+      "evidence_level": "ACTUAL_FROZEN_WEIGHT_LOCAL_RANK4_FIT_AND_CONTROLLER_READBACK_MATCHED_INCREMENTAL_NEGATIVE",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "EXP-278",
+      "line": 278,
+      "stage": "R33-LA1 multi-round community-driven full-block Loop runtime research",
+      "evidence_level": "PUBLIC_IMPLEMENTATION_REVIEW_ACTUAL_SOURCE_AND_GGUF_METADATA_READBACK_EXECUTED_SYNTHETIC_ARCHITECTURE_FIXTURE",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "training_distillation",
+        "model_function",
+        "runtime_resource"
+      ],
+      "evidence_count": 9
+    },
+    {
+      "id": "EXP-279",
+      "line": 279,
+      "stage": "R33-LA1 actual full-block native runtime and new bilingual panel terminal",
+      "evidence_level": "ACTUAL_ISOLATED_NATIVE_BUILD_AND_GPU_WITNESS_AND_PAIRED_FREE_GENERATION_SCOPED_NEGATIVE",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-280",
+      "line": 280,
+      "stage": "R33-LA2 distinct trained full-block recurrence DAG extension",
+      "evidence_level": "ACTUAL_PRIOR_NATIVE_EVIDENCE_REUSED_PUBLIC_IMPLEMENTATION_REVIEW_STRUCTURAL_DAG_VALIDATION",
+      "search_tags": [
+        "loop_recurrence",
+        "expert_structure",
+        "training_distillation",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "id": "EXP-281",
+      "line": 281,
+      "stage": "R33-LA2 L11 actual data-role freeze and V100 bridge gradient feasibility",
+      "evidence_level": "ACTUAL_PINNED_DATA_AUDIT_AND_REAL_FROZEN_PACKED_GGUF_FORWARD_BACKWARD_TRANSIENT_PASS",
+      "search_tags": [
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 5
+    },
+    {
+      "id": "EXP-282",
+      "line": 282,
+      "stage": "R33-LA2 L12 actual matched full-block trained bridge selection",
+      "evidence_level": "ACTUAL_FROZEN_PACKED_MODEL_MATCHED_TRAINING_HELD_SELECTION_NEGATIVE_VERIFIED",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "id": "EXP-283",
+      "line": 283,
+      "stage": "R33-LA3 teacher-evidence-aligned recovery amendment and actual metadata inventory",
+      "evidence_level": "ACTUAL_HISTORICAL_METADATA_READBACK_AND_DAG_VALIDATION_NOT_NEW_INFERENCE",
+      "search_tags": [
+        "loop_recurrence",
+        "training_distillation",
+        "model_function",
+        "data_quality",
+        "runtime_resource"
+      ],
+      "evidence_count": 6
+    }
+  ]
+}
