@@ -52,7 +52,7 @@
       "deliverable": "EXP-001..283 按编号/来源/证据类型建立可重建索引；区分阶段收据与独立实验",
       "accept": "逐项结构检查、原始账本哈希、连续无重复、引用可追溯",
       "stop": "不重复采集或验证全部历史 raw；缺失明确标注",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_283_RECEIPTS_INDEXED"
     },
     {
       "id": "A02",
@@ -65,7 +65,7 @@
       "deliverable": "按实验家族合并记录、对照、实际效果、失败范围、成本、剩余可证伪问题；提炼可用/负向/未知",
       "accept": "关键机制逐项证据绑定，区分工程/局部/产品结果；不能以词匹配当科学结论",
       "stop": "结束已有负配置，不做历史审核循环",
-      "state": "CONDITIONAL"
+      "state": "COMPLETE_SCOPED_DECISION_LEVEL_MECHANISM_SYNTHESIS"
     },
     {
       "id": "A03",
@@ -76,7 +76,7 @@
       "deliverable": "全模型结构/权重布局/数学及运行路径、量化与资源；复用原始代码、header及现有真实测试",
       "accept": "模型与 runtime 精确身份；标注物理/逻辑层、Attention/Router/shared/FFN/残差/LM head、tokenizer、KV、MTP的已知与未知",
       "stop": "文档不冒充功能因果；只核对能改变设计的缺口",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_ACTUAL_HEADER_AND_SOURCE_ARCHITECTURE"
     },
     {
       "id": "B01",
@@ -90,7 +90,7 @@
       "deliverable": "复用同前缀轨迹，按层带比较输入、输出、方向、相位及误差传播",
       "accept": "识别可重用计算和不宜共享的功能边界，证据等级/替代预测",
       "stop": "有界最多一轮缺口补证；无价值则HOLD并说明",
-      "state": "CONDITIONAL"
+      "state": "READY_REUSE_EVIDENCE"
     },
     {
       "id": "B02",
@@ -104,7 +104,7 @@
       "deliverable": "结合已有分解和介入，区分上下文、路由、共享与残差贡献",
       "accept": "至少给出可证伪组件功能假设或明确无证据；避免只看范数/相关性",
       "stop": "不重做I40或盲扫头、层、专家",
-      "state": "CONDITIONAL"
+      "state": "READY_REUSE_EVIDENCE"
     },
     {
       "id": "B03",
@@ -118,7 +118,7 @@
       "deliverable": "复用SQLite专家索引、原始ID及同状态贡献；输出已知/相关/因果/未知能力地图",
       "accept": "按源组/方向/模型/层、状态和对照标明证据；不要求所有专家命名",
       "stop": "不按激活次数当知识，避免全专家扫描",
-      "state": "CONDITIONAL"
+      "state": "READY_REUSE_EVIDENCE"
     },
     {
       "id": "B04",
@@ -269,5 +269,37 @@
       "state": "DEFERRED"
     }
   ],
-  "results": {}
+  "results": {
+    "wave01": {
+      "status": "ACTUAL_A01_A02_A03_SCOPED_COMPLETE",
+      "experiment": "EXP-284",
+      "source_ledger_blob": "9e9f66b0e00bc07a9840d96c641b73350f7756b7",
+      "record_count": 283,
+      "index_commit": "62edb17e6646aadb52f3436a86b2a2dd48f02fa9",
+      "index_blob": "528d6e701e61f2a2ec6f90fc696f1ed461e1d839",
+      "index_builder": "f45aea181d4c4a8de8896a4f4218e1233e15f80b",
+      "index_logic_fixtures": 3,
+      "synthesis": "969303de1e99a011936302af99c0eb20df8f2ad2",
+      "architecture": "1b3d754428b05c21410e7c6bd44b9abee62243bb",
+      "actual_geometry_job": "job_01M97HM6M300344MSR0PE4YQN8",
+      "actual_source_job": "job_01M97HMXTM00QHZ2FMVN8TQGC6",
+      "stored_elements": [
+        30064725888,
+        15865037760
+      ],
+      "payload_bytes": [
+        18231574016,
+        11288874752
+      ],
+      "file_bytes": [
+        18236702240,
+        11294002976
+      ],
+      "fusion_routed_and_router_bytes": 8605413120,
+      "full_weight_rehash": false,
+      "new_inference": false,
+      "new_training": false,
+      "next": "B01/B02/B03 parallel bounded functional evidence synthesis; distinguish local and propagated function, existing actual results and unknowns. No new GPU admission."
+    }
+  }
 }
