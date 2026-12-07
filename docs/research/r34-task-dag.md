@@ -33,3 +33,10 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 | H02 | P2 | H01 | 进一步压缩 | DEFERRED |
 
 详细交付、准入、停止条件以JSON为准。A01与A03初始READY；A02依赖A01；B01/B02/B03并行，B04/B05整合。C路线设计并行，D01以四路线终态（含NO_GO）决策，D02/D03仅正向候选，H01正式独立资格和H02进一步压缩不提前。旧R33 K02及未准入后继不再调度，既有负结果不改。
+
+## wave01 / EXP-284 实际进展
+
+- A01 COMPLETE_SCOPED：283条历史收据全部连续、唯一、结构字段核验，索引[JSON](r34/evidence-index.json)，commit62edb17e6646aadb52f3436a86b2a2dd48f02fa9；索引算法3项fixture在当前CPU JS执行通过，Node CLI完整执行未验证，索引标签仅检索提示。
+- A02 COMPLETE_SCOPED：[决策级机制综合](r34/a02-mechanism-synthesis.md)，969303de1e99a011936302af99c0eb20df8f2ad2，覆盖11个关键家族的代表性实际结果/负边界/未知，不宣称逐条独立因果审核283项。
+- A03 COMPLETE_SCOPED：[真实模型结构及运行源](r34/a03-hy-mt3-architecture.md)，1b3d754428b05c21410e7c6bd44b9abee62243bb；真实header与tensor几何读取成功，K128 30,064,725,888/Fusion15,865,037,760存储元素，文件18,236,702,240/11,294,002,976 bytes；Fusion路由专家+router占payload76.23%，Attention/共享/dense已转F16；非同量化比较不可单归因为剪枝。模型全文权重hash沿用既有证据，本轮非新rehash、非推理。原生图/路由helper身份有记录；知识功能未知留给B阶段。
+- B01/B02/B03 READY并行；B04/B05以及C/D/H条件依赖不变。机器DAG最新1d6883ff6919bf2cf8298c3dc3b3495593ca53e0。GPU最后读取0MiB/0%，无新任务调度；不为占用率重复实验。旧R33 blob及所有门槛实际核对不变。
