@@ -48,12 +48,15 @@
       "other_efficiency": 5
     },
     "scheduler": "GPU single bounded wave per shared #27 lease, yield to audio-kg queued work; CPU/assistant environment parallel, aliyun-sg jump/temporary build only; persistent evidence on source host/GitHub. When no credible GPU candidate do CPU work rather than fake utilization.",
-    "dependencies": "depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive; N03 terminal disposition is an input, not automatic N04 promotion. F01 and X01 use explicit per-candidate ANY conditional dependencies on earlier-wave valid deliverables; register exact source artifact and status. G01/G02 per same candidate, H01 only same passed candidate. E02 conditional D03 dependency. N05 only K64-bound; any K48 memory compression belongs to H02 successor. L03/L04 depend on H01. Never add a backward edge; earlier candidate batches are frozen inputs. R33-LA1: L05 consumes terminal L02 evidence, not a positive gate. L06 local proxy must pass before L07; L08 separately justified, not automatic. L03/L04 H01 plus explicit ANY positive fixed-loop artifact (L02/L07/L08/L09); L09 depends on H01, and no post-H01 successor feeds existing F01/G01/G02/H01. Runtime-only candidate identity includes runtime/config hashes. F01 ANY is per-candidate earlier-wave artifact.",
+    "dependencies": "depends_on means mandatory valid artifact; condition is additional admission. Negative/hold not silently positive; N03 terminal disposition is an input, not automatic N04 promotion. F01 and X01 use explicit per-candidate ANY conditional dependencies on earlier-wave valid deliverables; register exact source artifact and status. G01/G02 per same candidate, H01 only same passed candidate. E02 conditional D03 dependency. N05 only K64-bound; any K48 memory compression belongs to H02 successor. L03/L04 depend on H01. Never add a backward edge; earlier candidate batches are frozen inputs. R33-LA1: L05 consumes terminal L02 evidence, not a positive gate. L06 local proxy must pass before L07; L08 separately justified, not automatic. L03/L04 H01 plus explicit ANY positive fixed-loop artifact (L02/L07/L08/L09); L09 depends on H01, and no post-H01 successor feeds existing F01/G01/G02/H01. Runtime-only candidate identity includes runtime/config hashes. F01 ANY is per-candidate earlier-wave artifact. R33-LA2: L10 technical-positive wave19 artifact, not untrained quality positive; L11 CPU readiness only, explicit preflight admission; L12 actual train/export and L13 real incremental quality; F01 ANY includes L13 new candidate; L09 H01+ANY(L08,L13), L03/L04 H01+ANY adds L13. L14 H01/L13 downstream, no back-edge into existing F01/G01/G02/H01. Preserve all historical negative states.",
     "batch": "At most 2 new physical candidates per wave, exact matched baseline, freeze inputs before real runs; append new candidate-wave ID for new falsifiable mechanism, no back-edge. Do not require all branches or full expert map to finish before candidate acceptance.",
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
-    "next_ready": [],
-    "no_claim": "Wave19 actual full-block runtime and native witness pass, untrained 16-source bilingual quality negative. No promoted candidate; 33 original task states and gates unchanged. No currently ready mandatory node."
+    "next_ready": [
+      "L11"
+    ],
+    "no_claim": "R33-LA2 structural extension (38 nodes) with reused L10 actual technical receipt/untrained quality negative; L11 bounded CPU/data ready; L12/L13 conditional, L14 deferred. No new training, GPU admission or candidate promotion.",
+    "loop_research_guidance": "Prioritize L11 when no credible P0 node ready; proposed 10–15% opportunistic research effort, existing nonbinding effort_percent unchanged. No GPU reservation without evidence or preemption."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -360,13 +363,14 @@
       "deliverable": "确有依据时评估权重共享/层替换，先证明KV/RoPE/残差兼容",
       "accept": "真实参数减少、质量与端到端成本；单独准入",
       "stop": "不默认移除层，不与L02自动绑定",
-      "condition": "H01正向且L02/L07/L08/L09任一实际固定循环配置已独立通过质量与资源；登记exact前置产物；不得以局部代理、历史负结果或未训练推断代替。独立结构/资源准入",
+      "condition": "H01正向且L02/L07/L08/L09/L13任一实际固定循环配置已独立通过质量与资源；登记exact前置产物；不得以局部代理、历史负结果或未训练推断代替。独立结构/资源准入",
       "state": "DEFERRED",
       "any_positive": [
         "L02",
         "L07",
         "L08",
-        "L09"
+        "L09",
+        "L13"
       ]
     },
     {
@@ -380,13 +384,14 @@
       "deliverable": "固定循环获益后才构建有界退出策略",
       "accept": "固定对照、真实质量/速度、无不受控循环",
       "stop": "无固定循环收益不做",
-      "condition": "H01正向且L02/L07/L08/L09任一实际固定循环配置已独立通过质量与资源；登记exact前置产物；不得以局部代理、历史负结果或未训练推断代替。独立结构/资源准入",
+      "condition": "H01正向且L02/L07/L08/L09/L13任一实际固定循环配置已独立通过质量与资源；登记exact前置产物；不得以局部代理、历史负结果或未训练推断代替。独立结构/资源准入",
       "state": "DEFERRED",
       "any_positive": [
         "L02",
         "L07",
         "L08",
-        "L09"
+        "L09",
+        "L13"
       ]
     },
     {
@@ -397,10 +402,10 @@
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "候选物理模型构建（按独立候选批次）",
-      "deliverable": "从C01/C02/D02/D03/N03/N04/N05/L02等已交付的独立候选中逐个构建/注册；每批最多2个新模型；新增L07/L08已准入候选，runtime-only则注册同一权重SHA+runtime SHA+固定配置清单，不伪造物理压缩",
+      "deliverable": "从C01/C02/D02/D03/N03/N04/N05/L02等已交付的独立候选中逐个构建/注册；每批最多2个新模型；新增L07/L08已准入候选，runtime-only则注册同一权重SHA+runtime SHA+固定配置清单，不伪造物理压缩；新增L13通过研究门槛的训练型多层Loop候选，sidecar绑定adapter/模型/掩码/tokenizer/runtime/config SHA及总字节，按独立候选批次注册",
       "accept": "至少一个候选满足对应来源交付和正向局部证据，准确SHA/实际字节/形状/原始ID/冻结张量/可运行；保留无训练对照",
       "stop": "不等待所有研究分支；失败停止对应批次，不污染Fusion",
-      "condition": "ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合；L09及L03/L04属于H01后继批次，不回连既有F01",
+      "condition": "ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合；L09及L03/L04属于H01后继批次，不回连既有F01；L14同L09/L03/L04属H01后继批次，不回连",
       "state": "COMPLETE_THREE_PHYSICAL_CANDIDATES_SCOPED",
       "any_positive": [
         "C01",
@@ -413,7 +418,8 @@
         "L02",
         "L07",
         "L08",
-        "X01"
+        "X01",
+        "L13"
       ]
     },
     {
@@ -551,15 +557,95 @@
       "id": "L09",
       "priority": "P2",
       "depends_on": [
-        "L08",
         "H01"
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
-      "title": "循环专用路由与状态注入",
+      "title": "循环专用路由与增强状态注入",
       "deliverable": "参考LOOM，在单独准入后验证少量loop-conditioned router/输入再注入/跨轮残差机制，先做固定深度",
-      "accept": "L08及H01正向，匹配固定路由及训练预算；实际路由贡献、稳定性、部署体积/质量/速度；独立候选批次",
+      "accept": "H01正向且L08或L13任一独立实际正向固定循环产物；匹配原路由及训练预算；真实功能贡献、稳定性、质量/成本；不重复L11–L13已验证的基础bridge/exit",
       "stop": "无增益关闭，不训练完整新模型或扫组合；不绕过物理层替换与动态退出边界",
-      "condition": "H01正式资格且L08真实独立收益；明确额外结构准入",
+      "condition": "H01正式资格且ANY(L08,L13)正向；明确尚未解决的循环路由/增强状态机制，独立结构准入；H01后继不回连既有候选批次",
+      "state": "DEFERRED",
+      "any_positive": [
+        "L08",
+        "L13"
+      ]
+    },
+    {
+      "id": "L10",
+      "priority": "P1",
+      "depends_on": [
+        "L05"
+      ],
+      "resource": "CPU_LOCAL_THEN_BOUNDED_GPU",
+      "title": "完整多层Loop运行时与实际基线",
+      "deliverable": "继承wave19真实隔离库/原生见证/16源双向对照；48物理/52逻辑、L15–18、独立KV、原始输入再注入",
+      "accept": "原库/off/恒等原生数值及token一致、实际非零循环有限、模型字节与缓存实测；记录免训练质量负结果",
+      "stop": "复用已完成收据，不重跑、不扫参；不将技术正向当作质量正向",
+      "condition": "wave19 exact技术证据；L06/L07/L08历史状态不变",
+      "state": "COMPLETE_SCOPED_ACTUAL_RUNTIME_POSITIVE_UNTRAINED_QUALITY_NEGATIVE",
+      "evidence": "7027fd14904c2c3036e17372ed06491b7d89c396",
+      "runtime_positive": true,
+      "quality_positive": false
+    },
+    {
+      "id": "L11",
+      "priority": "P1",
+      "depends_on": [
+        "L10",
+        "D01",
+        "E01"
+      ],
+      "resource": "CPU_LOCAL_THEN_CONDITIONAL_BOUNDED_GPU_PREFLIGHT",
+      "title": "训练型跨轮状态与逐token出口：数据和可行性",
+      "deliverable": "冻结单一最小bridge+exit结构、等参数单次控制、真实K64/K128对齐训练信号、源组/文章隔离的fit/selection/新native开发面板；量化权重保真、真实训练内存/梯度路径和预算设计",
+      "accept": "固定L15–18/两轮/Top8/no MTP；明确同输入教师块目标或对齐logits/CE，禁止错配hidden target；保护和双向训练角色、未消费源证据；真实权重可行性、预先冻结rank/loss/增量收益及资源门槛",
+      "stop": "无真实目标、无可行梯度/导出路径或16GiB不可行则HOLD；不因数据量扩大训练、不做全模型预训练、不用历史dev/outcome或native200/#13训练",
+      "condition": "L10技术正向是所需证据，允许原免训练质量负终态；仅CPU准备READY，GPU preflight需冻结合同及#27独立准入；E02仅实际覆盖缺口时消费",
+      "state": "READY_BOUNDED_CPU_DATA_AND_FEASIBILITY"
+    },
+    {
+      "id": "L12",
+      "priority": "P1",
+      "depends_on": [
+        "L11"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "跨轮状态桥与出口门控最小实际训练",
+      "deliverable": "一个冻结量化底座的低秩或最小状态bridge+有界逐token出口；等参数单次残差训练控制、同源同token/steps/optimizer，记录训练计算和成本；实际forward/backward、导出sidecar",
+      "accept": "off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行",
+      "stop": "真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译",
+      "condition": "L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "L13",
+      "priority": "P1",
+      "depends_on": [
+        "L12",
+        "L10"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "训练型多层Loop原生部署与实际双向收益",
+      "deliverable": "adapter sidecar和完整模型/掩码/tokenizer/runtime/config/adapter SHA清单、训练到量化运行时一致性；fresh配对实际自由生成，untrained Top8和等参数单次训练控制，质量-实际计算成本对照",
+      "accept": "L12实际门槛通过；off精确、零初始depth2等价、数值桥/有限/EOS；双向分别不降vs两个控制，L11预定实质增益（默认至少一方向相对单次训练+1 chrF++且另一方向不降）；无新重大语义错误；实际字节/PP/TG/VRAM/RAM/端到端及配对CI，不把等参数当等计算；仅研究小面板",
+      "stop": "原生部署不忠实先修真实性；实际双向/保护/增量/资源不达标关闭该配置；非正向不启动native200或更大训练",
+      "condition": "L12真实训练/导出正向、L10 exact runtime、fresh未消费源组和#27；通过后才新F01候选批次接G01/G02，不直接晋级H01",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "L14",
+      "priority": "P2",
+      "depends_on": [
+        "L13",
+        "H01"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "循环感知专家功能与物理剪枝",
+      "deliverable": "实际逐轮专家功能/路由/互补轨迹，比较普通K64与一个循环感知物理掩码；匹配真实字节和成本，独立新批次",
+      "accept": "L13正向且H01正式资格；保留每层<=64；真实物理节省或质量/成本实益，独立fresh双向及保护；若使用L09 router须有其正向产物",
+      "stop": "无真实功能贡献或质量/成本收益不做；不强制路由多样性、不扫掩码、K48仍需H02",
+      "condition": "H01后继，不回连既有F01/G01/G02/H01；L09仅在确需专用router时消费",
       "state": "DEFERRED"
     }
   ],
@@ -1518,19 +1604,39 @@
     }
   },
   "amendment": {
-    "id": "R33-LA1",
+    "id": "R33-LA2",
     "date": "2026-12-07",
-    "scope": "Owner requested incorporation of wave13 loop research; no revision of main quality/capacity contract",
-    "source_commit": "9adfc90acb13f21254ed62738dd10f51ce5a9a0b",
-    "source_blob": "8e45a77e1dfdb643dde48042f834ea997ae9e9ce",
-    "source_receipt": "dc9b83cf33101f78eac0c0b0c6004e1ec492eeae",
+    "predecessor": "R33-LA1",
+    "scope": "Owner requested evaluation of additional Loop tasks after full-block native experiment; scoped trained full-block research extension, no product gate change",
+    "source_commit": "4287eb20edd296c4c86f794f16ee6a95ae635cea",
+    "source_blob": "c214c0c2313d66cbbacf18653c4ecc703eb963e7",
+    "design_commit": "d388b7ba7b4f0d41cc4a2655648202f01b2672da",
+    "design_path": "docs/research/r33/r33-la2-trained-block-loop.md",
     "sources": [
-      "https://arxiv.org/abs/2605.23872",
+      "https://arxiv.org/abs/2610.00673v2",
+      "https://arxiv.org/abs/2610.23036",
       "https://arxiv.org/abs/2610.01153",
-      "https://arxiv.org/abs/2605.09165v3",
-      "https://thinkingmachines.ai/news/inkling-2-mini/",
-      "https://arxiv.org/abs/2611.35712"
+      "https://z.ai/blog/glm-5.4",
+      "https://huggingface.co/WaveCut/Looped-Qwen3.8-Flash-Next-Adapter-NInfer-v3"
     ],
-    "decision": "Separate frozen-model recurrence from trained recurrence; one bounded mechanism, local proxy then real candidate, preserve L02 negative; no arbitrary sweep."
-  }
+    "decision": "Distinct full-block trainable state transfer and bounded token writeback; reuse wave19 actual runtime positive, preserve exact untrained quality negative; compare matched nonloop adapter, actual quantized export and fresh free generation; no sweep."
+  },
+  "amendment_history": [
+    {
+      "id": "R33-LA1",
+      "date": "2026-12-07",
+      "scope": "Owner requested incorporation of wave13 loop research; no revision of main quality/capacity contract",
+      "source_commit": "9adfc90acb13f21254ed62738dd10f51ce5a9a0b",
+      "source_blob": "8e45a77e1dfdb643dde48042f834ea997ae9e9ce",
+      "source_receipt": "dc9b83cf33101f78eac0c0b0c6004e1ec492eeae",
+      "sources": [
+        "https://arxiv.org/abs/2605.23872",
+        "https://arxiv.org/abs/2610.01153",
+        "https://arxiv.org/abs/2605.09165v3",
+        "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "https://arxiv.org/abs/2611.35712"
+      ],
+      "decision": "Separate frozen-model recurrence from trained recurrence; one bounded mechanism, local proxy then real candidate, preserve L02 negative; no arbitrary sweep."
+    }
+  ]
 }
