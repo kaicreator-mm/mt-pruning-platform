@@ -15,6 +15,7 @@ The current execution pack is rebound at integration `cbaf85b504d3e5d18e3389bda1
 
 - Nine focused unit tests passed with exit 0, including mandatory contract hash, removed-gate, bootstrap-drift and frozen `arm_max` negative cases.
 - Full mechanical contract validation passed with exit 0 at exact committed `HEAD`.
+- Actual shared-lease reconstruction checks passed: fit 110/110 and evaluation 96/96, with zero mismatches across source/reference/prompt/token/request identities. Scripts and logs are preserved; no source text was printed and no model was run.
 - Pinned execution-pack schema and v34 currentness oracle returned `PACK_CURRENT`.
 - Live native dependency readback: D02 is blocked by closed D01 #45; D03 is still blocked by open D02 #48.
 - Model execution, GPU work, training and new free-generation requests: `NOT_RUN` / zero. Provider CI is not configured and is not claimed as PASS.

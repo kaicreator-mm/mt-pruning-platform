@@ -47,6 +47,8 @@
     "unit_tests": 9,
     "contract_command": "python -I docs/research/r37/d02/validate_common_contract.py . HEAD",
     "contract_exit_code": 0,
+    "fit_reconstruction": {"script": "docs/research/r37/d02/check_fit_reconstruction.py", "exit_code": 0, "verified": 110, "mismatches": 0},
+    "evaluation_reconstruction": {"script": "docs/research/r37/d02/check_eval_alt_reconstruction.py", "exit_code": 0, "verified": 96, "mismatches": 0, "source_reference_prompt_request_hashes": true},
     "pack_schema": "PASS",
     "pack_currentness": "PACK_CURRENT",
     "platform": "win32/Git Bash/Python isolated mode plus read-only cc@192.168.100.200 runtime probes",
