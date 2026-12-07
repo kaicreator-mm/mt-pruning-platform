@@ -1,0 +1,856 @@
+{
+  "schema": "r36/a01/crosswalk/v1",
+  "status": "NO_GO_SCOPED_NO_DISTINCT_WITNESS",
+  "task": "R36-A01",
+  "base": "4b9a80ecdd7082b538ff289f071843a0ae9abb89",
+  "jit_head": "d298e298ae48d10dd17e718a6b55e6f426988760",
+  "ledger": {
+    "path": "docs/research/experience/hy-mt3-r27-r32.jsonl",
+    "blob": "9837b0f583890b0495dd06fa622eeb84cd00ea2c",
+    "rows": 294,
+    "required_refs": [
+      "EXP-014",
+      "EXP-099",
+      "EXP-102",
+      "EXP-106",
+      "EXP-108",
+      "EXP-112",
+      "EXP-124",
+      "EXP-155",
+      "EXP-167",
+      "EXP-181",
+      "EXP-185",
+      "EXP-210",
+      "EXP-223",
+      "EXP-231",
+      "EXP-233",
+      "EXP-257",
+      "EXP-262",
+      "EXP-283"
+    ]
+  },
+  "source_blobs": {
+    "scripts/r32-recovery/sparse_kd.py": "10716912c9c58cb590b3faadb2ec9db783c6743c",
+    "scripts/r32-recovery/i04-semantic-contrast-v2.py": "da6baff3c9fc6e393997ad73e0c632b21b194bf7",
+    "scripts/r32-recovery/i05-matched-pilot-v2.py": "f3e158cde7fea12598f19d617e45a11a4685aa7f",
+    "scripts/r32-recovery/i09-difference-export.py": "5e914d3f55bda957afd27807c3367e6c4ffcf933",
+    "scripts/r32-recovery/i10-retention-train-v1.py": "9e8c92e9797fdfdb8e25fa6ef751389864ed7a25",
+    "scripts/r32-recovery/i23-decision-path-v2.py": "8239a2f5f42ebc0e511e8c7bae2a868527af83c9",
+    "scripts/r32-recovery/i25-matched-first-v1.py": "5903e16691bd64dada532970c05a7c454585e306",
+    "scripts/r32-recovery/i36_source_contrast.py": "9ed8a0e986a568f62b6d58c6afaa542ae670da03",
+    "scripts/r32-recovery/i36-matched-prospective-v2.py": "bfeeb1655850f82ec52ae9a5117d98d427e5a7ea",
+    "scripts/r32-recovery/i54-matched-ce.py": "172f1a1af8981f7f27b79ecd9d553a504342f3b4",
+    "scripts/r32-recovery/i59-primary-direct-train.py": "e648f42c900520e9104436a6a0c219c7a1eaf905",
+    "scripts/r32-recovery/i64_stored_direct_train.py": "17845d5fa7e0a1604488db2eb1881443f5f42149",
+    "scripts/r33/r33_d03_fact_train.py": "534fb9580a7f17ab3a8ba3b0db3c098283a1cf7f",
+    "docs/research/r32-i23-decision-source-manifest-v2.json": "3c0a7012bcd8d8dfe1c404f57a22632b01fce477",
+    "docs/research/r32-i23-teacher-fact-eligibility.json": "98792c66668fa4ab11f056f43563d7ed240c147b",
+    "docs/research/r32-i23-actual-route-summary-v2.json": "96733843d2f771016f420123e389318467e32e9e",
+    "docs/research/r32-i23-actual-readback-v2.json": "42b7da5d94afeea3d0de8d593352d821e58b3a34",
+    "docs/research/r34/a02-mechanism-synthesis.md": "2727636d722340feaa323846144336361fd8ec28",
+    "docs/research/r32-i23-actual-result-v2.json": "12e28b2ab5302c198528a5e55b3e6f727f1642d1"
+  },
+  "crosswalk": [
+    {
+      "family": "teacher-prefix KD",
+      "ids": [
+        "EXP-014"
+      ],
+      "objective": "0.5 CE + 0.5 coarse teacher top64+tail KL, temperature squared; 12 steps, matched CE control",
+      "distinction": "teacher distributions on prefix, not relative sequence preference",
+      "outcome": "native CE 32.817904/17.841233; KD 31.629962/17.677835; truncation 9->11; held NLL lower only"
+    },
+    {
+      "family": "target contrast",
+      "ids": [
+        "EXP-099",
+        "EXP-102",
+        "EXP-106",
+        "EXP-108"
+      ],
+      "objective": "mean logp from first divergence through EOS; softplus(wrong-correct), same source and common prefix; 20 rows/4 train pairs, 11 AdamW steps/arm, seed127 lr5e-5, auxiliary 0.25 first two only; direction weight 0.5",
+      "distinction": "already implements target sequence suffix preference, negative is wrong fact continuation; reference subtraction and whole response length are not themselves evidence of a new signal",
+      "outcome": "595.84s, peak reserved 13902 MiB; native Fusion 37.110449/19.432519, CE 36.812182/19.315331, contrast 36.893757/19.237243; local margins 3/4 improve vs CE, two remain negative; new truncation"
+    },
+    {
+      "family": "delta isolation",
+      "ids": [
+        "EXP-112"
+      ],
+      "objective": "W0 + (delta_contrast - delta_CE)",
+      "distinction": "parameter update isolation, not independent evidence for whole-path preference",
+      "outcome": "37.008124/19.217265; failed"
+    },
+    {
+      "family": "retention reference",
+      "ids": [
+        "EXP-124"
+      ],
+      "objective": "full response CE + frozen Fusion coarse top32+tail KL on retention cache, matched 11 steps",
+      "distinction": "reference anchoring and preservation already evaluated; not pairwise reference-relative sequence objective",
+      "outcome": "36.667525/19.402286 with fact regressions"
+    },
+    {
+      "family": "actual decision-path scores",
+      "ids": [
+        "EXP-155"
+      ],
+      "objective": "force common response prefix, then score divergent suffix through EOS; no parameter update",
+      "distinction": "prior complete decision-path score is not whole response including common prefix; exact full-response scores not recorded",
+      "outcome": "16 historical TRAIN-dev rows; 10 recovery, 5 historical preservation, 1 diagnostic; 6/10 sum suffix prefer wrong, 4/10 prefer correct despite free-generation error"
+    },
+    {
+      "family": "first decision",
+      "ids": [
+        "EXP-167"
+      ],
+      "objective": "first differing token under original student prefix, teacher hard CE/soft KL vs full CE",
+      "distinction": "first-only vs suffix is real distinction but old target contrast already includes suffix",
+      "outcome": "fit 5/7 vs CE 2/7, held 0/4 each; native 36.441186/19.464189, new loops"
+    },
+    {
+      "family": "source contrast",
+      "ids": [
+        "EXP-181",
+        "EXP-185"
+      ],
+      "objective": "fixed target, correct vs crossed source mean response NLL; softplus(4*(NLLgood-NLLcross))/4, 9 steps; direction weights .125/.125/.5/.25, 9 fit pairs/4 held, 18 replay",
+      "distinction": "source conditioning vs target conditioning; not a novel whole-response margin witness",
+      "outcome": "held 1/4 unchanged; no new held recovery; no broad eval"
+    },
+    {
+      "family": "matched CE composition",
+      "ids": [
+        "EXP-210",
+        "EXP-223",
+        "EXP-231",
+        "EXP-233"
+      ],
+      "objective": "full mean response CE; I54 4 fit/arm+8 shared replay, 8 matched AdamW steps; I59/I64 72 rows 18 updates, I64 exact stored frozen bridge",
+      "distinction": "changes data composition/bridge/update, not pairwise target novelty; delta geometry not causal",
+      "outcome": "I54 held 0/8 each with collateral; I59/I64 held 1/4 zh,0/6 my; I64 cosine .8628 does not establish causality"
+    },
+    {
+      "family": "fact-local CE and replay reference KL",
+      "ids": [
+        "EXP-257",
+        "EXP-262"
+      ],
+      "objective": "replay .25 full CE + coarse top32 KL; fact .5 full CE+.5 fact mean+.25 nonfact KL vs CE; 7 steps seed127 lr5e-5",
+      "distinction": "localized weighting/retention not evidence for whole-response distinct signal",
+      "outcome": "dev CE 45.6239/31.0358, fact 45.4323/31.6429, Fusion 46.9901/31.6694; both negative"
+    },
+    {
+      "family": "teacher cache inventory",
+      "ids": [
+        "EXP-283"
+      ],
+      "objective": "metadata only 32 sources 2471 top64+tail, 12 train/4 hold per direction",
+      "distinction": "no new preference evidence or training",
+      "outcome": "prior KD negative; no new model run"
+    }
+  ],
+  "historical_receipts": [
+    {
+      "id": "EXP-014",
+      "record": {
+        "id": "EXP-014",
+        "stage": "S7/S9",
+        "model_scope": "Hy-MT3-30B-A3B; target zh↔my; exact variants/precision per evidence",
+        "evidence_level": "negative_actual_task",
+        "problem": "软标签降低NLL能否恢复任务",
+        "method": "同base/数据/顺序/seed/LR/batch/12步/fresh optimizer，CE vs .5CE+.5KD，实际同协议MP导出及404请求",
+        "observation": "CE chrF32.817904/17.841233 vs KD31.629962/17.677835；截断9→11；zh-my paired mean -.904326 CI[-1.900745,-.030397]；留出NLL反而KD更低",
+        "decision": "停止该权重、预算及teacher-prefix方案扩大；保留工具和CE候选，不否定所有KD",
+        "transfer": "所有蒸馏都要匹配硬标签对照与真实生成评价",
+        "limits": "12训练/4留出，历史教师，T1与Top64；不能推广至其他KD权重或on-policy",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7431156639"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7431544570",
+            "artifact": "r32-matched-pilot-native200-v1/result.json",
+            "sha256": "77c867c85d4f33f8741e0eb1e14d1c68fd4c51c97524f4da5146b3b6055e08bb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-099",
+      "record": {
+        "id": "EXP-099",
+        "stage": "S8/S9",
+        "model_scope": "R32 I04 matched canonical semantic contrast implementation",
+        "evidence_level": "actual_cpu_gradient_and_real_manifest_validation",
+        "problem": "避免只强化第一个token、同时在V100内存预算内实现配对损失",
+        "method": "相同prefix、正确CE target绑定、正确与错误suffix至EOS平均logp；softplus(wrong-correct)，串行两次确定性重复forward，以detach sigmoid系数实现精确梯度；失败即停止。CE和contrast两臂同初始化、样本、11步、seed127、lr5e-5；前两步辅助权重0或.25，其余CE。",
+        "observation": "CPU job_01M933TPMD00HQ9PEC837VP19Q exit0，合成梯度最大绝对差0，梯度符号PASS，真实20行/4对/每方向2对，train SHA255a56d11b1bee44b7fc015d682db530cd6e292f14f11a801cf706194b737472；trainer语法检查job_01M933XGPS004G23V336JF7CRN exit0。",
+        "decision": "I04实现scoped完成，I05实际配对pilot；两方向每步各一条均值CE，zh-my两条循环以平衡11步，辅助只在前两步；不扩大rank/层数。",
+        "transfer": "用无图前向确定配对系数，再分支单图backward，降低双路径图峰值；严格对齐、验证重复forward，保护训练对照；记录源级和方向分母。",
+        "limits": "CPU合成梯度不是CUDA实际成功；均值logp不是完整语义概率，存在canonical长度与措辞偏差；四组训练对不能证明泛化，必须真实独立新源/开发生成。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/937b5bc63d8c12760b3873bcafff1fdfd3b757e5",
+            "artifact": "i04-semantic-contrast.py",
+            "sha256": "72a0ac45bb06cb3fcc4959756b68710431449b5c6d5547da89153c8285fbb86b"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/d77acc341afed7c225f71d5a1db0a8e7b9d783f7",
+            "artifact": "i05-matched-pilot.py",
+            "sha256": "08d6d355198c57e2751a032e779fa023a7163e08febc67cdf0600ebc44506ae0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-102",
+      "record": {
+        "id": "EXP-102",
+        "stage": "S8/S9/S10",
+        "model_scope": "R32 I05 gradient composition matched training terminal",
+        "evidence_level": "actual_v100_matched_training_terminal",
+        "problem": "修复无梯度/有梯度重复前向不等价后，低显存配对梯度是否能实际完成两臂训练",
+        "method": "同Fusion F16/NF4桥、20源、4语义对、11步/臂、seed127、lr5e-5、相同顺序和方向归一化，前两步CE+0/.25辅助项，两条实际有梯度forward分别反传后合成梯度；每步清梯度、有限性及冻结权重版本检查，检查点reload",
+        "observation": "controller job_01M9349JDT00Q8162MZM7EWEME exit0，runtime595.840s，两臂各11实际step、672 adapter tensors改变，CE/contrast peak allocated均11065.88623046875MiB、peak reserved均13902MiB；grad norm范围.6237178445–1.5627142191/.6228860617–1.6372532845。首步CE及contrast路径分数和CE NLL相同，第二步后出现不同训练轨迹。CE result e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a，contrast result7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c；两个独立checkpoint reload通过。",
+        "decision": "v2实际训练可行性完成，停止重复训练及扫参；进入双臂部署导出和真实任务对照，不以训练梯度、NLL或检查点差异作为质量证据。",
+        "transfer": "配对链式梯度在低秩训练中可通过缓存可训练参数梯度代替同时保留双路径激活图；同时测实际allocated/reserved、同初始化/训练顺序、有限梯度、冻结参数、checkpoint reload和真实任务。无图/有图差异负证据仍有效。",
+        "limits": "本轮仅20源/4对/11步，不能推广至长序列、全模型微调或质量改善；精度桥NF4/HF vs MP仍不同；未完成实际部署导出。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i05-ce-v2/result.json",
+            "sha256": "e900bfff75d719ce80291042e88c070dacf0ec6cd0dec608cc82b10abdf3065a"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i05-ce-v2/step-000011.pt",
+            "sha256": "3486cf03b3ec4be0a15bc854f44cf6d8f19681f461e60bc50d40414908b03f66"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i05-contrast-v2/result.json",
+            "sha256": "7a8dfc59261ab13e843cf1ad83c25a7bc7497d0a92e352812d2a767750e6d38c"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i05-contrast-v2/step-000011.pt",
+            "sha256": "56f50a322b8d32338687b1a2b85d65c0afcc124561edd380d3e08a240f69a2da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-106",
+      "record": {
+        "id": "EXP-106",
+        "stage": "S2/S9/S10",
+        "model_scope": "R32 I06 actual negative paired semantic contrast pilot",
+        "evidence_level": "actual_native_dev_evaluation_paired_raw_terminal_negative",
+        "problem": "配对语义路径辅助损失是否恢复真实双向翻译能力",
+        "method": "native200两新组404请求+精确Fusion历史复用，源隔离dev16三组54请求；实际同prompt、repeat及1980 raw hashes核验、按方向chrF++和逐句配对bootstrap、有限源文语义诊断。",
+        "observation": "两个controller exit0。native Fusion/CE/contrast zh-my37.110449/36.812182/36.893757，my-zh19.432519/19.315331/19.237243。Contrast-CE逐句均值+.008990/-.040700，CI均跨0；dev16 zh-my40.124077/39.918957/39.382775，my-zh41.511501/42.004110/39.996517。两新组同298出现640token循环截断，Fusion306token EOS；语义检查见报告，五百→200与1995→9955旧错未恢复。提高/提升等参考敏感差异不判为新语义错误。VRAM均11297MiB，decode tok/s112.340/112.248/109.403。",
+        "decision": "I06当前配置实际终态负结果，拒绝晋级，保留Fusion，不增步数/rank/数据、不启K48。无证据证明辅助损失产生总体收益，非声称全部语义对比方法无效。",
+        "transfer": "区分工程可行性、局部目标效果、自由生成质量和语义事实；共享回退不能唯一归因处理变量。按方向配对、检查真实循环和源文，而非依赖方向均值、旧缅文重复flag或分数变化。负结果保留并停止盲扫参。",
+        "limits": "native200为exposed研究开发集，dev16非独立人工gold，小样本CI；未统一新增RAM峰值，不声明显著整体退化或正式质量验收。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i06-native200-v1/result.json",
+            "sha256": "a7c09635d9a1d2b27aa1edc7463592cce38982685d5d3393877587b9a9d54b48"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i06-dev16-v1/result.json",
+            "sha256": "148bed351176a04e62f5f8d71030fa9c9c8a2b792175adb75ec13a76f8d90d19"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i06-matched-evaluation-v1/paired-result.json",
+            "sha256": "127c7655359309cf8e870359ee687ff1c2d42717e68ca995133f90e9461ca828"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/5ba1832ca049954bc25fe2e632473b17d6cb2f5d",
+            "artifact": "r32-i06-negative-terminal-i08-path-effect.md"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-108",
+      "record": {
+        "id": "EXP-108",
+        "stage": "S5/S9",
+        "model_scope": "R32 I08 actual local training objective effect in deployed GGUF",
+        "evidence_level": "actual_gpu_16_paths_terminal",
+        "problem": "I06任务负结果是否意味着语义对比目标完全没有改变部署路径",
+        "method": "相同冻结训练源8 canonical paths，仅对两个新GGUF采集16条；复用原Fusion/K128，计算累计与均值correct-wrong、first/suffix/EOS差；保留初始NF4与MP差异。",
+        "observation": "job_01M935V0ZK0048FHGEHKWP9J2J exit0,110.915s,16 raw SHA。Fusion/CE/contrast mean margin：time .012657/.017134/.011268，fraction .020176/.019869/.024385，action -.930134/-.275209/-.172769，role -.609142/-.160959/-.078474。contrast相对CE 3/4改善，time退；动作和角色仍负；role累计+.081127而均值-.078474，归一化定义改变判读。NF4首步两对相对MP差+.014215/+.372001。",
+        "decision": "辅助目标确有部分局部部署效果，不能以I06负结果断言完全未学到；仍未泛化为真实任务质量。停止原配置训练扩量，分析共有更新与增量影响、保护原能力。",
+        "transfer": "负质量之后用同一源和prefix比较训练目标对应的部署路径；累计和归一化分开报告，教师/学生运行时差异不唯一归因量化。局部增益不替代真实任务，尤其不能使用训练源作为泛化证据。",
+        "limits": "仅四组训练源，canonical路径非语义等价类；未测post-update NF4，不证明精度桥是质量失败原因。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i08-path-effect-v1/result.json",
+            "sha256": "8595cf6b73df1bc6f9b2d205e8c66289639aafb2e49f8677050bb3bb1681a47b"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i08-path-effect-v1/plan.json",
+            "sha256": "a2ba8dd484dee2db676687b46dffc44b8dac5bc36bf69602b8f885fd42f990b0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-112",
+      "record": {
+        "id": "EXP-112",
+        "stage": "S7/S9/S10",
+        "model_scope": "R32 I09 actual fixed difference-only terminal",
+        "evidence_level": "actual_native_dev_and_8_paths_four_cell_terminal_negative",
+        "problem": "差分更新单独作用是否保留Fusion并恢复局部能力",
+        "method": "W0+D固定一次导出、复用W0/C/C+D三臂，真实220新增请求和8原路径，四臂2640 raw SHA核验及配对方向指标和交互。",
+        "observation": "controller job_01M936V6M700VD3P8KESJ64NG3及analysis job_01M937126K00EKMMJW3FA095QB exit0。native Fusion/CE/contrast/difference zh-my37.110449/36.812182/36.893757/37.008124，my-zh19.432519/19.315331/19.237243/19.217265；dev16 difference39.553064/42.237707。native paired difference−Fusion逐句均值−.066709/−.211691，CI均跨0；同298新增length finish。峰VRAM11297MiB，decode112.3465tok/s，体积11294002976B。动作/角色mean C-at-anchor+.654926/+.448184，D-at-anchor+.014060/+.030122；D-only局部收益主要不保留，条件交互非加性。",
+        "decision": "I09负终态，保持Fusion，I07阻塞、K48暂停；不继续系数扫参。下一不同机制显式保护原有正确任务行为，非通过delta几何猜测。",
+        "transfer": "仅补缺失四格时比较真实条件效应和交互，同时核验两方向质量和完整性。小差分范数不保证行为稳定；局部改善可能依赖共同训练更新。",
+        "limits": "四组训练源不证明泛化，四格差异不构成因果梯度分解；native200 exposed、dev16非人工gold；CI不证明总体显著退化，无新RAM证据。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i09-difference-only-v1/paired-result.json",
+            "sha256": "4e281247d2b41102aab3a096177d430af0ab47b975c080a59b55fbd9f9ac51e3"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i09-native200-v1/result.json",
+            "sha256": "a39bc8eb97d6aebb488acbcd2c60de24f505241638cdd8564642f5cb73e69f79"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i09-dev16-v1/result.json",
+            "sha256": "ac2b92896d7c3d33d0f8f7a4112188025251f7932cc5a4062a9ff7746701d5b1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-124",
+      "record": {
+        "id": "EXP-124",
+        "stage": "S9/S10",
+        "model_scope": "R32 I10 actual full translation quality terminal",
+        "evidence_level": "actual_v100_paired_translation_terminal_source_semantic_spotcheck",
+        "problem": "保留路径KL降低能否转化为实际翻译质量及语义保持",
+        "method": "复用native200/dev16原始Fusion，与两个真实导出臂匹配请求、逐句bootstrap及原始译文；源文核对严重变化，不用评价源训练。",
+        "observation": "export/eval job_01M93DZM6H00Q6A32CZNK1TAKS 与 paired job_01M93E1VZT00353YZK3DS5V4FM 均exit0；440新请求、1980 raw SHA，native Fusion/CE/retain 37.110449/36.812182/36.667525及19.432519/19.315331/19.402286；dev 40.124077/39.918957/40.386777及41.511501/42.004110/41.555623。retain-CE native paired CI[-.571052,.310912]/[-.118127,.316227]；均跨0。retain native 110.0395 tok/s、11297MiB、同体积。真实zh-my:298两新臂640 token循环截断，Fusion EOS306；retain把周一变周二；zh-my:33 2009→2099；my-zh:703 四至六→四至五（源文确认）。",
+        "decision": "I10 COMPLETE_NEGATIVE_NO_PROMOTION。停止当前单权重保护配置，保留Fusion，I07 blocked/K48 paused；不扩大样本、扫权重或以KL代质量。",
+        "transfer": "局部正效应必须经自由生成及源文核定；chrF同分也可能掩盖数字错误。保留机制不能只凭代理指标晋级，失败终态可转向不同机制。",
+        "limits": "native200暴露研究面板，dev16非独立人工金标，源文仅重点抽查，CI非显著整体伤害结论；非正式资格。",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i10-retention-evaluation-v1/paired-result.json",
+            "sha256": "ff834e3a2b36728fdfbc214e41b6fdf6df8389bb4ebe936fb03061c408764125"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i10-retention-native200-v1/result.json",
+            "sha256": "070d8ef7df0bb9c3d92cb90fc7081d4d26c14e0d67c8a4ca51e5c59c7ae4c0cf"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "r32-i10-retention-dev16-v1/result.json",
+            "sha256": "27f70990a03de0523d3893dc55f52860b3f17b931dc5403a3edd0b93637c8b97"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-155",
+      "record": {
+        "id": "EXP-155",
+        "stage": "S5/S6/S10",
+        "model_scope": "I23 fact-aligned bidirectional decision-path baseline: K128 teacher and K64 Fusion on 16 historical TRAIN sources, 64 actual captures under the shared V100 lease",
+        "evidence_level": "actual_owner_dispatched_deployment_64_real_captures_independent_raw_readback",
+        "problem": "I23 remained FACT_ALIGNED_V2_COMMITTED_NOT_EXECUTED behind an unresolved deployment refusal, so the actual complete-path preference of K128 teacher and K64 Fusion on fact-aligned recovery, source-target, protection and diagnostic sources was unmeasured; first-token sign or canonical probability alone cannot stand for translation quality.",
+        "method": "Triage the blocker with direct read-only SSH probes (identity, lease status, units, other-project processes, pinned asset and runtime hashes) instead of retrying the refused route or changing any rule; deploy only exact git blob bytes of the pinned scorer, manifest and controller; dry-run the unchanged prepare() into a scratch dir; execute the unchanged controller with every stage under the existing lease-step; recompute prefix digests and first/EOS log probabilities from the raw bytes with a standard-library script that does not import the scorer; stratify the V2 result by the historical teacher-fact audit.",
+        "observation": "No server-side permission denial existed: all four locks free, GPU 0MiB, mt_procs 0 and every admission condition satisfied; the refusal was a pre-dispatch tool refusal of an earlier session whose text is unrecoverable, and the Owner-dispatched I23 task supplied the clearance. The prepare dry-run reproduced the real plan fd668dcb. Four lease stages rc=0 with tree terminated (prepare CPU 21.9s, teacher GPU 168.1s, Fusion GPU 203.5s, analyze CPU 4.8s), zero refusals, GPU peak 9181MiB/75%. 64 raw captures, 1679 steps per model, result fc2f1380. Common-prefix logits equal in 32/32 model pairs and distinct between models in 16/16; 128 recomputed log probabilities within 3.06e-15 and all first ranks equal. Teacher complete-path preference for the source-correct path 16/16 (zh-my 8/8, my-zh 8/8), first decision 16/16, margins +3.401 to +32.641. Fusion complete path 10/16, first decision 9/16, 3 sign disagreements (zh-my:000787, 001546; my-zh:000202). 7 teacher-supported recovery: teacher 7/7, Fusion 3/7 (000787 +0.778, 001546 +6.912, 001643 +0.257; 000159 -1.840, 001370 -13.807, 000552 -2.063, 000202 -1.623). 3 source-target-required: teacher 3/3 for the canonical name, Fusion 1/3 (000851 +0.563; 000807 -3.634, 000398 -7.203). 5 protection: Fusion 5/5, teacher 5/5. 1 diagnostic: teacher +17.990, Fusion +11.642. EOS deltas at most 1.97e-4.",
+        "decision": "I23 COMPLETE_SCOPED_FACT_ALIGNED_DECISION_PATH_BASELINE_V2. The 7 teacher-supported candidates pass actual complete-path verification and stay fact-level teacher candidates. Direct teacher or source-target recovery targets are the Fusion cases whose forced path also prefers the error (000159, 001370, 000552, 000202 and source-target 000807, 000398); 000787, 001546, 001643 and 000851 already prefer the correct path under forcing and need student-prefix targets. Keep the 5 protection sources as a regression guard. No training started, no mask selection, no promotion; Fusion incumbent, I07 blocked, K48 paused.",
+        "transfer": "Separate a tool-layer refusal from server admission: probe the server directly, change no rule, and proceed only on explicit owner clearance. Deploy git blob bytes, not Windows worktree files. Dry-run a no-retry controller's prepare against scratch before the real run. In capture records the logits at cumulative position pos predict token index pos, so the first decision is scored on the last prefill record; comparing first ranks exposes an off-by-one readback. Forced-path preference and free-generation outcome disagree in 4 of 10 recovery sources, so stratify by fact eligibility and evaluate free generation separately.",
+        "limits": "16 historical TRAIN development sources with canonical forced paths that carry length and wording bias; historical free outputs are not independent gold; native200 and dev untouched. Not a quality result, training admission or candidate promotion. The original refusal text stays unrecoverable; the clearance is the dispatch record.",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/557251043c890415f53a7c407c55aa458d0243ba",
+            "artifact": "docs/research/r32-i23-actual-result-v2.json",
+            "sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/557251043c890415f53a7c407c55aa458d0243ba",
+            "artifact": "docs/research/r32-i23-actual-route-summary-v2.json",
+            "sha256": "9f25589442355a1e55bed3fe58e5fda9540792b742bd681bae018426179ba002"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/557251043c890415f53a7c407c55aa458d0243ba",
+            "artifact": "docs/research/r32-i23-actual-readback-v2.json",
+            "sha256": "fcab9d0d5fd735a92cc6192f34e58f5d278a2b2722978a60d68b6a2a3e171dd5"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30",
+            "artifact": "i23-decision-path-v2/result.json",
+            "sha256": "fc2f138049a689f6ba04af644579eec6a2ea91eefcb6f0047cb2b5b323a55cdb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-167",
+      "record": {
+        "id": "EXP-167",
+        "stage": "R32 I25 terminal matched free-generation evaluation and selection",
+        "model_scope": "Exact Fusion incumbent versus CE and actual student-prefix first-decision matched exported models",
+        "evidence_level": "ACTUAL_ALL_PANELS_TERMINAL_2174_RAW_FILES_SCOPED_NEGATIVE_QUALITY",
+        "problem": "First-token correction yielded fit local benefit, but must establish transfer, complete facts, preservation and bilateral deployment quality.",
+        "method": "Read existing full paired terminal result; verify exact historical baseline and new journals, source-matched requests, repeat equality. Separate native200, dev16, fit7, held recovery4, retained9; paired sentence-score bootstrap is not corpus-score interval. Review actual length-limit traces and inherited failure IDs, keep gate fixed.",
+        "observation": "All evaluation stages rc0, 2174 raw evidence files in paired result. Native200 Fusion37.110449/19.432519, CE37.172497/19.320452, first36.441186/19.464189. First vs Fusion corpus delta -.669264/+.031670; mean sentence CI95 [-1.227808,-.049053]/[-.773315,.433429]. First 5/7 fit vs CE2/7, both 0/4 confirmed held recovery with one uncertain time hold, both8/9 retained. First newly loops to640 tokens on direct-dev:zh-my:866 and :298; Fusion and CE EOS on both. :298 recurs in I09/I10, not proof of common internal causal mechanism. Native decode tok/s Fusion112.34, CE112.40, first109.76; peak11297MiB all. Existing exact Fusion remains best. V100 GPU0MiB, locks free, disk125403516928 bytes at readback.",
+        "decision": "I25 COMPLETE_SCOPED_LOCAL_RECOVERY_POSITIVE_GLOBAL_NEGATIVE_NO_PROMOTION. Do not scale unchanged first-only objective, repeat differential update or old retention configurations. Preserve raw evidence, source data, checkpoints and export lineage; only unneeded rebuildable artifacts eligible for section8 cleanup. I07 blocked, R01/R03 conditional, R02 hold, R04 deferred. New work needs a different concrete supported mechanism.",
+        "transfer": "A successful localized training intervention may be useful evidence without being a useful deployed model. Require actual full-fact correctness, held-source transfer and no severe regression. Track recurrent failure IDs across different update methods; repeated observed failure motivates a specific causal hypothesis, not a generic new parameter sweep. Do not treat native200 as new training data.",
+        "limits": "Exposed research panels, limited builder fact review, 7 fit/4 held recovery examples, nonidentical NF4/MP bridge. No independent release qualification; no causal localization of recurrent repetition yet.",
+        "evidence": [
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/ade23f2397a7cc57be35f20f7c706f6dc554e5af",
+            "artifact": "final matched receipt",
+            "sha256": "2e306844b2052a7a081341c88acaabb53312a85f5726b361e9bb228549c0dae1",
+            "job": "job_01M946STJ7002J6A9278WFBSC0"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/a6f022ba5a3382a3b36498c377264c632c0db013",
+            "artifact": "terminal DAG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-181",
+      "record": {
+        "id": "EXP-181",
+        "stage": "R32 I36 matched source-conditioned prospective recovery",
+        "model_scope": "K64 Fusion F16-target bridge, frozen NF4 routed experts, CE vs CE plus source-conditioned likelihood",
+        "evidence_level": "ACTUAL_BASELINE_46_REQUESTS_138_RAW_FILES_CPU_GRADIENT_TEST_GPU_DISPATCH_PENDING_TERMINAL",
+        "problem": "Earlier local first-token recovery regressed bilateral quality; I33 and I35 establish prospective role confusion and paired supervision, but natural fit failures and retained broad capability need verification.",
+        "method": "Freeze 9 fit pairs and 4 source-level hold pairs, add 18 new frozen TRAIN general supervised replay rows with source/near protection checks. Score each fixed translation under correct and alternate source; serial exact gradient of scaled softplus relative NLL. Both arms same 9 optimizer steps and CE data, .125 per prospective variant/.5 zh-my/.25 my-zh replay, treatment extra compute. Actual pretrain Fusion free generation before training. Require negative source-conditioned margin in >=2 of 6 natural failure bases in NF4 bridge before optimizer. Use historical CUDA venv, not CPU inference environment.",
+        "observation": "44 unique EOS and 2 repeats,138 raw files verified. Fit 3/9 role pairs correct; 6 request errors (3 completed,3 future); 9/9 future roles correct. Numerical/lexical collateral errors and replay baseline wrong in several zh-my rows, so replay not proof of retention. CPU exact gradient vs full autograd passed. Initial module SHA mismatch rejected; exact committed blob retested and pin repaired. Initial GPU dispatch CPU-only PyTorch rejected before model load; corrected CUDA venv 2.5.1+cu121 loaded layer47, GPU13067 MiB shared lease held, training terminal pending.",
+        "decision": "I36 ACTUAL_BASELINE_AND_MATCHED_TRAINING_RUNNING_PENDING_TERMINAL. No optimization result claim yet. Prepare byte-preserving CPU exports and staged held/retention actual evaluation, only after matched arms terminal success. Broader native/dev conditional on held benefit and retention; stop negative config. No model promotion, K48 paused.",
+        "transfer": "Compare same target conditioned on distinct sources to avoid lexical frequency confounding; verify model bridge relevance to natural failures; distinguish general supervised replay from evidence of retained correct behavior. Test exact bytes and CUDA interpreter ahead of GPU; preserve failed dispatch receipts and avoid duplicating successful baseline.",
+        "limits": "Historically trained source corpus, selected fit/hold diagnostic not independent release test. NF4/MP representation differs; deterministic serial gradient test synthetic but actual code executed; extra treatment compute; no claim of translated quality improvement or actual optimizer completion.",
+        "evidence": [
+          {
+            "artifact": "prepared input",
+            "job": "job_01M94DB7E800GRYJD1QBHEJJ3E",
+            "sha256": "1f5103269f00306a08986612c5b6b6ac61222d2234566d12105809bbe30e6864"
+          },
+          {
+            "artifact": "actual baseline",
+            "job": "job_01M94DBVWJ0012PS0HCH0NYWKQ",
+            "sha256": "bcdba9c82f66d39aabd7c0a391fc935aa891a5dfee30943f8e9640371c7047bb"
+          },
+          {
+            "artifact": "raw readback",
+            "job": "job_01M94DE38000VW5CQQKYP6MPQF",
+            "sha256": "f2c7d63ef1af8ae52447e4258cbf59debd1ae31caac9c6f38a78f93d00ab65ad"
+          },
+          {
+            "artifact": "actual objective CPU test",
+            "job": "job_01M94DHZQX004E1E5C31DV28G8",
+            "sha256": "014d976aa6baac1551913c0d9a974efbb4b42241d849af4fd612cf419ce4e03f"
+          },
+          {
+            "artifact": "corrected training dispatch",
+            "job": "job_01M94DMSJ1007G4ZWRT9ATN47P"
+          },
+          {
+            "artifact": "progress receipt",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/e050c7d79b6fe770f26a9a316f9cf3603cf211bc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-185",
+      "record": {
+        "id": "EXP-185",
+        "stage": "R32 I36 actual matched deployment and negative scoped terminal",
+        "model_scope": "K64 Fusion vs matched CE/Contrast F16-overlay MP exports",
+        "evidence_level": "ACTUAL_64_INPUT_3_ARM_608_RAW_FILES_SOURCE_REVIEW_NO_BROAD_ADMISSION",
+        "problem": "Does matched source-conditioned contrast recover prospective role distinctions without losing known translation facts?",
+        "method": "Actual two terminal adapter exports, exact incumbent reuse, matched free generation on prospective44 and historical20, explicit source-level role/fact verdict, fixed held-pair and baseline protection gate; actual conditional broad controller.",
+        "observation": "Both exports succeeded,336 F16 targets/430 untouched each. 64 unique inputs all EOS three arms,608 raw files verified. Fit role pairs Fusion/CE/contrast3/4/3 of9; held role pairs1/1/1 of4, zero new strict held pairs. All9 historic fact contracts and13 scoped baseline-correct facts retained; both one held future role HOLD. Both fix 20->24 and request 000926 but room wrong. Contrast fixes date and RC-5510 on both held000655 variants, company name HOLD; role already correct baseline. Contrast historical I25 fit001355 20->15 days. No evidence of incremental role recovery or broader quality. Actual broad controller NO_QUALIFIED_ARM_NO_GPU.",
+        "decision": "I36 COMPLETE_SCOPED_NEGATIVE_NO_BROAD_EVAL_NO_PROMOTION; retain Fusion, no native200/dev16 new scores, I07 blocked and K48 paused. Do not repeat same loss sweep. Next investigate distinct falsifiable source-representation/fact-preservation mechanism using actual incumbent/teacher evidence before another optimizer run; I31 and incidental numeric repairs only hypothesis. Preserve exports pending dependency check.",
+        "transfer": "A pilot can retain old facts but fail intended capability; disaggregate role, other facts, fit and held transfer. A correction of numeric facts is not a new speech-act recovery if role pair already passed. Reuse exact data and enforce preselected budget gates to avoid needless GPU. Do not generalize negative result to all source-conditioned objectives.",
+        "limits": "Builder scoped review, historical TRAIN and synthetic future provenance, 9 fit pairs/4 held pairs; company name uncertain; ambiguous roles HOLD not confirmed regression. NF4/MP difference, unequal compute; no independent release qualification or candidate full-panel score.",
+        "evidence": [
+          {
+            "artifact": "actual combined export and inference",
+            "job": "job_01M94F1576000BG7RNY16Z087A"
+          },
+          {
+            "artifact": "paired evidence",
+            "sha256": "8bcc6cb1aaf7053ffd089eaf7618ef62d4c028186f8ba78921fb3c924d8f5599"
+          },
+          {
+            "artifact": "source verdict",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/41a848db80ed99ed249c7220fb91c8ff17efdc02"
+          },
+          {
+            "artifact": "actual semantic screen",
+            "job": "job_01M94FE5N500QRCVMG39REDAC6",
+            "sha256": "3ce952930ed81e799dab8daa824026b4f32668fed358058a9d15156c773340ef"
+          },
+          {
+            "artifact": "actual no-admitted-arm gate",
+            "job": "job_01M94FF1PW00KX3TH8Z710FXEK",
+            "sha256": "26cc294e4aa012ce93f95848608c9c5fe6e3afe90176047653396fc6f3bd8ed2"
+          },
+          {
+            "artifact": "actual summary",
+            "job": "job_01M94FG1KN00XCF7YBCXNZZKGB",
+            "sha256": "ac2af32f42c933b5b75f04bec211833caaa0eb0ee7c5241d6b9d72971fe67af3"
+          },
+          {
+            "artifact": "terminal receipt",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/7eadaf4d8341cdfc2bf6e48cccd87ce77194bad9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-210",
+      "record": {
+        "id": "EXP-210",
+        "stage": "R32 I54 actual matched precision vs ordinary composition training/export/held terminal",
+        "model_scope": "Same K64 Fusion F16 target adapter bridge, precision vs ordinary failure data, full sequence CE",
+        "evidence_level": "ACTUAL_MATCHED_16_OPTIMIZER_UPDATES_2_EXPORTS_44_FORWARDS_348_REHASHED_FILES",
+        "problem": "Does precision-focused data composition transfer to distinct held facts beyond ordinary error repair?",
+        "method": "Frozen four fit per arm, eight shared replay, eight held and twelve incumbent retention; same init and target hashes, eight steps each, matched direction/domain and per-direction tokens within6%. Exact GGUF overlays, matched actual requests, pre-output named source facts and collateral gate.",
+        "observation": "Both training arms rc0,672 updated adapters each, all fit first→last NLL lower, matched initial/target hashes. Both GGUF 11294002976 bytes,336 targets/430 untouched, actual44 requests all EOS. Held recovery0/8 each; both retention12/12, precision collateral1 (correct freight3000→3000000), ordinary0. Held chrF++ Fusion/precision/ordinary zh46.579688/46.037983/45.800194, my27.891119/25.440441/25.680661. Separate348 raw rehash; gate admitted=false.",
+        "decision": "No native200 or promotion; close this tiny composition configuration, preserve Fusion. One bounded fit-only diagnostic to distinguish local learning from transfer failure, no training changes.",
+        "transfer": "Optimizer, byte-valid export and free-generation transfer are distinct. Matched CE improvement does not ensure a single held fact restored; test collateral even on already failing source rows. No inference of universal data composition failure from four examples per arm.",
+        "limits": "Historical exposed TRAIN; preliminary scoped builder review; approximate token match, NF4 training vs MP deployment confounded; no independent evaluation.",
+        "evidence": [
+          {
+            "artifact": "training",
+            "job": "job_01M95J1SZ1008PM8QK0N21DJJK"
+          },
+          {
+            "artifact": "actual held readback",
+            "job": "job_01M95JEQYM00N3CCJYPZBADV6K",
+            "sha256": "105c1efd17b7ffd0948a69b9bf3c2682e0a3df9990bb3a864652d3451891eb5d"
+          },
+          {
+            "artifact": "raw rehash",
+            "job": "job_01M95JYCVX00X83D4MXAPJH480"
+          },
+          {
+            "artifact": "semantic gate",
+            "job": "job_01M95K0ASQ00M5B6RMQ0D22KYM",
+            "sha256": "de16d22eab6b1d4f7fddc54eca3ec2317636b95bffe8b78bdae9974d2e39531e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-223",
+      "record": {
+        "id": "EXP-223",
+        "stage": "R32 I59 actual direct Primary fixed40 source recovery and collateral terminal",
+        "model_scope": "Exact direct Primary candidate vs fixed actual Primary-Fusion and Fusion baselines",
+        "evidence_level": "ACTUAL_40_NEW_UNIQUE_42_REQUESTS_498_RAW_REHASH_SOURCE_GATE_6_LOCAL_6_REMOTE_TESTS",
+        "problem": "Does completed direct-mask CE adaptation actually restore held source facts while retaining prior correct facts?",
+        "method": "Same frozen I58 40-source panel and complete request dicts, actual free generation, 2 witnesses, all40 source critical review and separate collateral against both baselines. Frozen pre-output gate; no role changes or automatic broader evaluation.",
+        "observation": "All40 EOS,13/40 exact unchanged,498 raw rehash. Primary-Fusion→direct chrF++ held48.105858→48.915231/31.887784→31.428007, retention38.505112→42.964363/32.930118→34.883179. Full held recovery1/4 zh,0/6 my; radius and knee partial; named retention17/19 PF and11/13 Fusion. PF collateral FAIL3,HOLD4; Fusion FAIL2,HOLD4. Definite e-commerce, quarterly payment and season regression. Gate admitted=false,6/6 local exact blob tests,6/6 remote. Peak11295MiB,112.154089tok/s.",
+        "decision": "Stop tested 72-row one-pass CE, no I56/I57 extension, native200, extra optimizer/LR/mask sweep or promotion. Preserve Primary-Fusion research anchor and product Fusion; retain actual direct candidate as negative evidence. Next review actual I55–I59 evidence for distinct practical expert-capacity or training/deployment bridge mechanism with concrete deployment benefit before new GPU use; no proxy-only repetition.",
+        "transfer": "Average metrics can rise while correct business obligations and terms regress. Full-mask replacement produced stronger scoped fact recovery than these global CE trials. Partial facts and new uncertainties are not full correction. Do not attribute failure solely to NF4 or reject all direct-mask training without matched evidence.",
+        "limits": "Exposed historical TRAIN, preliminary source-critical builder review, no independent test or population inference; finite one-pass pilot, mask/data/bridge not isolated causal variables.",
+        "evidence": [
+          {
+            "artifact": "actual eval",
+            "job": "job_01M95RX7KY00BVRR16KKY15NXF",
+            "sha256": "d593724fb03b28ee6f58632950ae6e3a9a6a108f80c6cafcb6de1f6a18f035ae"
+          },
+          {
+            "artifact": "raw rehash",
+            "job": "job_01M95S2VEE00REFV4H3WFHY97N"
+          },
+          {
+            "artifact": "gate",
+            "job": "job_01M95S6XHZ009TJJGQV8PYCWXW",
+            "sha256": "5c645c20ca7a1c90c87e963644c70b5dc4f67dc7cfdc7b666f3030487edbc860"
+          },
+          {
+            "artifact": "terminal receipt",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/42824b8295fcf6328f60f21ca0b06b0e20d3e8f8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-231",
+      "record": {
+        "id": "EXP-231",
+        "stage": "R32 I64 terminal matched stored-weight training, physical export and fixed40 semantic gate",
+        "evidence_level": "ACTUAL_TRAIN_EXPORT_EVAL_AND_SCOPED_BUILDER_GATE",
+        "observation": "18 updates/72 rows/672 changed adapters, peak13884MiB. Actual exact 336 target overlay and430 untouched,42 requests40 unique. Held1/4 zh-my and0/6 my-zh, PF17/19 retained,Fusion11/13. 23 identical I59 outputs,17 changed source reviews. Primary collateral F3/H4; gate failed.",
+        "decision": "Close tested stored-weight matched CE configuration; preserve negative result, no native200/promotion or extra training without distinct hypothesis.",
+        "transfer": "Representation fidelity and lower KL do not establish capability recovery; complete deployed semantic/retention gate. Reuse exact output verdict only under same source contract.",
+        "limits": "Historical exposed TRAIN fixed40, builder review, not independent gold; arithmetic confounds; no isolated NF4 causality.",
+        "evidence": [
+          {
+            "artifact": "training",
+            "job": "job_01M95XVVNQ00ABJKDVCQP1TYTD"
+          },
+          {
+            "artifact": "export/eval",
+            "job": "job_01M95Y3J3V00G45NNX21CG6CH0"
+          },
+          {
+            "artifact": "semantic gate",
+            "sha256": "27658a4910a4c5e79647fa95ab3d727f28b9c4e987c215eea0b90862a3a19b91"
+          },
+          {
+            "artifact": "receipt",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/1a61b95a30f2b04fc7e7d3aa38fd72d74b8ce646"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-233",
+      "record": {
+        "id": "EXP-233",
+        "stage": "R32 I65 matched terminal update geometry and direction asymmetry",
+        "evidence_level": "ACTUAL_CHECKPOINT_AND_72_ROW_MATCHED_ANALYSIS",
+        "observation": "336 exact low-rank delta pairs,cos .86280763,norm ratio .99351455,relative difference .52215639; early0-14 cosine .77780093 vs late32-47 .92299182. Exact text equality zh-my6/20,my-zh17/20. Fit mean NLL slightly lower but replay higher in both directions.",
+        "decision": "Use actual prior expert contribution/trajectory evidence and asymmetric failure to formulate distinct practical intervention; no automatic early-layer sweep, data or step scale-up. I07 blocked/K48 paused.",
+        "transfer": "Gram contraction provides exact low-rank delta comparisons without huge dense matrices. Similar magnitudes do not mean similar directions; descriptive geometry not causal attribution. Negative deployed evidence governs decision.",
+        "limits": "No isolated layer causality, not new inference or independent quality; matched but arithmetic differs.",
+        "evidence": [
+          {
+            "artifact": "actual geometry",
+            "job": "job_01M960FK2M000J66FHRS37H9XZ",
+            "sha256": "4a7ce17e9928acd9d756ff8730b50aba9ea396818201b3cb31f55e5b5b215eed"
+          },
+          {
+            "artifact": "receipt",
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/1a61b95a30f2b04fc7e7d3aa38fd72d74b8ce646"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-257",
+      "record": {
+        "id": "EXP-257",
+        "stage": "R33 D03 actual matched fact-position self-distillation GPU dispatch",
+        "evidence_level": "ACTUAL_NATIVE_WEIGHT_LOAD_AND_ANCHOR_FORWARD_RUNNING_NOT_OPTIMIZER_TERMINAL",
+        "observation": "Same exact stored Fusion, same rank8/seed127/lr5e-5/schedule, both replay .25 CE+anchor coarse KL. Control full CE; intervention .5 full+.5 fact CE+.25 nonfact coarse KL. 2/2 loss tests; actual GPU lease acquired,48 layers loaded, actual anchor forwards peak11658MiB reserved. Export implementation and 2/2 signed-zero tests ready.",
+        "decision": "Read actual both-arm terminal, then gated physical export and paired translation on frozen evaluation sources. No repeat generic CE or sweep; D02 remains held.",
+        "transfer": "Compare same-source fact-position supervision plus nonfact preservation with matched control, share same real correct-output replay and initial/frozen identity. Distinguish optimizer/physical/quality terminal.",
+        "limits": "Running anchor forward not completed optimizer; top32+tail self-distillation approximation, not K128 or exact native operation; joint intervention, small scoped pilot. Export not run.",
+        "evidence": [
+          {
+            "job": "job_01M96ATH3100HPP13DG1CCY9D2"
+          },
+          {
+            "job": "job_01M96AXXKQ003BTW88JT82QREJ"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/31d9b276601baaeb3a77b7a8ec1df4fce2f56170"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-262",
+      "record": {
+        "id": "EXP-262",
+        "stage": "R33 D03 native paired quality/resource terminal negative",
+        "evidence_level": "ACTUAL_NATIVE_PAIRED_RAW_READBACK_AND_DECISIVE_NECESSARY_GATE_FAILURE",
+        "observation": "All200 requests/600 new+804 prior raw hashes,82 sources. Fixed exact Fusion nonpass vs required PF P CE6/Fact5; CE2 length finishes fixed/dev, Fact0. Dev chrF CE45.6239/31.0358 Fact45.4323/31.6429 vs Fusion46.9901/31.6694. Gap Fact8/10 identical Fusion incl5/5 my-zh, CE5/10; heater/radius/gate number errors persist. No meaningful speed gain, dev both11297MiB ~114tok/s.",
+        "decision": "Reject both exact configurations on necessary gates, no native200, no same-config scale-up; no proven Fact superiority. No claim exhaustive semantic gate or independent gold.",
+        "transfer": "Real free generation and required capability protection trump local loss. Source exact baseline nonpass establishes a blocker, not new causal regression from initialized anchor; separate failure to improve from active damage.",
+        "limits": "Small historical/exposed and builder-authored panels; full82-row semantic review not executed, necessary failure sufficient. Gap named fact joined from frozen panel (output fact key collision); artifacts retained.",
+        "evidence": [
+          {
+            "job": "job_01M96BCB0K00PND21SM4QTA8KM",
+            "sha256": "16608de36e8a7d621e4294ee11b1d7443125363d3648adc938f5cd886ca885ae"
+          },
+          {
+            "job": "job_01M96C8NVK00RRH4BKXQ6FHTBY"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/135d1fceb1fac93c5b339f0436f6b764722c2bf0"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/082e46a7106a410cafab6db39d61b6a6afc036e0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXP-283",
+      "record": {
+        "id": "EXP-283",
+        "stage": "R33-LA3 teacher-evidence-aligned recovery amendment and actual metadata inventory",
+        "evidence_level": "ACTUAL_HISTORICAL_METADATA_READBACK_AND_DAG_VALIDATION_NOT_NEW_INFERENCE",
+        "observation": "Actual K128 cache 32 groups/2471 target positions Top64+tail, 12 train/4 kd_holdout each dir; prior matched CE+KD pilot completed and EXP-014 native negative despite lower NLL. Existing student-prefix 12 sources/323 positions, I21 6 witnesses/5 valid, I25 first-decision soft/hard previous training. V100 busy 10891MiB/16%. LA2 L12 actual held negative remains.",
+        "decision": "44 tasks/89 mandatory+ANY edges, original38 states and all formal gates unchanged. K01 scoped inventory complete, K02 CPU ready, K03/K04/K05 conditional distinct evidence/actual training/native, K06 optional teacher-aligned recurrence only with independent recovery evidence. F01 new K05/K06 candidate ANY. No duplicate KD, no GPU dispatch.",
+        "transfer": "Recover evidence and classify previous objectives before choosing new teacher supervision. Same-prefix logits and same-input functional states are separate; teacher correctness, data roles and actual student model identity matter. Prefer source-group replicated causal gap and matched controls over full-response KD or arbitrarily larger recurrence; measure directional gradients and actual task/cost.",
+        "limits": "Metadata/hash inventory not full raw integrity or training admission. No new model inference, gradient, or quality evidence. L06 local executor branch publication outstanding.",
+        "evidence": [
+          {
+            "job": "job_01M97FSRTH00CRA3WJ7JRCB035"
+          },
+          {
+            "job": "job_01M97FT6DZ000QFES2DE7WZQ1B"
+          },
+          {
+            "job": "job_01M97FTPWK00WGSMDP7CNFY2D6",
+            "sha256": "1bc0cbf29bf79218bac0b2acc2ed813e236cc91d4c4a43d4d0ebd23eb32b1897"
+          },
+          {
+            "job": "job_01M97FVMQY008D56N1401E5531"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/4fb3b4de36c804296ed2a0ae96a974c12cd9fb06"
+          },
+          {
+            "url": "https://github.com/kaicreator-mm/mt-pruning-platform/commit/db81049a7203dd5510fb8ef22bce74436ff955ce"
+          }
+        ]
+      }
+    }
+  ],
+  "algebra": {
+    "old": "D_s=C/n_plus-W/n_minus",
+    "proposed": "D_w=(P+C)/(m+n_plus)-(P+W)/(m+n_minus)",
+    "equal_length": "D_w=n/(m+n)*D_s; same sign, gradient proportional for fixed lengths and same forward. At frozen same initial reference, reference subtraction is zero initially; logistic weighting changes, no new semantic observation. Not global equivalence of training trajectories.",
+    "unequal_length": "P coefficient may be nonzero; length/normalization may reverse sign, not proof of new semantic signal."
+  },
+  "historical_witnesses": [
+    {
+      "id": "gemini-scale01-my-zh-000202",
+      "direction": "my-zh",
+      "tokens_correct": 8,
+      "tokens_wrong": 7,
+      "delta": {
+        "eos": -8.100303141185075e-08,
+        "first": 0.46333789825439475,
+        "mean": -0.0793476058081356,
+        "sequence": -1.6230845312098028,
+        "suffix": -2.0864223484611655
+      },
+      "interpretation": "first/suffix sign disagreement: previously observable by suffix contrast; not R36-specific",
+      "qualifying_r36_positive": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-001643",
+      "direction": "my-zh",
+      "tokens_correct": 41,
+      "tokens_wrong": 41,
+      "delta": {
+        "eos": -1.256552286788054e-08,
+        "first": 3.468522071838379,
+        "mean": 0.0062591663729034686,
+        "sequence": 0.25662582128904177,
+        "suffix": -3.211896237983808
+      },
+      "interpretation": "equal-length suffix prefers correct despite free error; same whole-response sign for shared prefix",
+      "qualifying_r36_positive": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-000552",
+      "direction": "my-zh",
+      "tokens_correct": 6,
+      "tokens_wrong": 6,
+      "delta": {
+        "eos": 5.123870852043154e-07,
+        "first": -1.4913482666015625,
+        "mean": -0.343874665206284,
+        "sequence": -2.063247991237704,
+        "suffix": -0.5719002370232271
+      },
+      "interpretation": "equal-length negative margin; old suffix detects error",
+      "qualifying_r36_positive": false
+    },
+    {
+      "id": "gemini-scale01-zh-my-000807",
+      "direction": "zh-my",
+      "tokens_correct": 37,
+      "tokens_wrong": 37,
+      "delta": {
+        "eos": 1.9223551446296525e-08,
+        "first": -1.320028305053711,
+        "mean": -0.09820567456780271,
+        "sequence": -3.633609959008698,
+        "suffix": -2.3135816731785432
+      },
+      "interpretation": "equal-length negative margin; old suffix detects error",
+      "qualifying_r36_positive": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-000398",
+      "direction": "my-zh",
+      "tokens_correct": 14,
+      "tokens_wrong": 14,
+      "delta": {
+        "eos": -1.25966670129127e-08,
+        "first": -2.89093017578125,
+        "mean": -0.5145121176604124,
+        "sequence": -7.203169647245774,
+        "suffix": -4.312239458867856
+      },
+      "interpretation": "equal-length negative margin; old suffix detects error",
+      "qualifying_r36_positive": false
+    },
+    {
+      "id": "gemini-scale01-my-zh-000851",
+      "direction": "my-zh",
+      "tokens_correct": 13,
+      "tokens_wrong": 14,
+      "delta": {
+        "eos": -5.684078111722361e-07,
+        "first": 0.2847909927368164,
+        "mean": -0.08343111051543795,
+        "sequence": 0.5631083307715841,
+        "suffix": 0.2783179064425738
+      },
+      "interpretation": "sum/mean sign difference from denominators; not proof of novel signal",
+      "qualifying_r36_positive": false
+    }
+  ],
+  "missing": [
+    "actual common-prefix log sum P and length m in I23 receipt",
+    "whole-response scores of independently verified complete actual positive/negative output pairs",
+    "new legally admitted train-only witness discriminating R36 from suffix and source contrast"
+  ],
+  "decision": "No qualifying positive witness. Do not dispatch A02/B tasks or GPU; independently review scoped result before closure/conditional skips. No claim against preference learning in general.",
+  "new_gpu_runs": 0,
+  "new_training_runs": 0,
+  "new_labels": 0,
+  "quality_promotion": false,
+  "validation": {
+    "unique_rows": 16,
+    "arms_checked": 32,
+    "delta_components_per_arm": 5,
+    "equal_prefix_hash_within_each_arm": true,
+    "sum_mean_component_reconciliation": true,
+    "recovery_suffix_negative": 6,
+    "recovery_suffix_positive": 4,
+    "scope": "recompute archived result values; not new inference or new raw-file readback"
+  },
+  "prediction": {
+    "conditional": "if a new source-grounded, whole-output reference-relative failure witness discriminates against both old suffix and source contrast, then matched preference arm must outperform same-budget CE and preserve both directions and retention under frozen R36 gates",
+    "status": "NOT_ADMITTED_ANTECEDENT_NOT_MET"
+  }
+}
