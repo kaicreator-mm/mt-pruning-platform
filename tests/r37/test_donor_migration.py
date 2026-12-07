@@ -18,6 +18,7 @@ def load(name, path):
 FIT = load("fit_plan", ROOT / "scripts/r37/donor_migration/fit_plan.py")
 EXPORT = load("donor_export", ROOT / "scripts/r37/donor_migration/export.py")
 TRAIN = load("donor_train", ROOT / "scripts/r37/donor_migration/train.py")
+VERIFY = load("verify_terminal", ROOT / "scripts/r37/donor_migration/verify_terminal.py")
 
 
 def binding():
