@@ -76,7 +76,7 @@
       "deliverable": "实际复验可用fit/dev轨迹、模型和原始证据；固定源ID、阶段、单位、分割、共同指标及每路线最小实验预算",
       "accept": "源组隔离；已暴露dev只用于评价；native200和#13不得拟合；完整新输出前冻结",
       "stop": "缺可验证数据则明确阻断该路线，不重复全量采集",
-      "state": "READY"
+      "state": "COMPLETE_SCOPED_ACTUAL_SOURCE_ROLE_AND_TRACE_ISOLATION"
     },
     {
       "id": "A02",
@@ -89,7 +89,7 @@
       "deliverable": "同输入重放、真实量化算子桥、参数/sidecar/KV/IO字节、配对指标、拒绝和实际运行收据；优先复用已有工具",
       "accept": "真实原始轨迹和算子桥、正负单测；按路线只核验需要的子集",
       "stop": "不建设通用平台；无可信桥不得据代理准入",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL_ROUTED_FFN_BRIDGE_L_W"
     },
     {
       "id": "L01",
@@ -102,7 +102,7 @@
       "deliverable": "实际原生Fusion轨迹上的跨层MoE同输入受控计算；固定L15→16、L30→31、L40→41三对，不是旧重复层；逐阶段源等权，原始目标层输出对照",
       "accept": "目标层重构相对误差<=.15；报告未适配同状态误差与方向/阶段；fit-only选择最多1对、held不选；即使直接误差大也允许固定小型适配器验证",
       "stop": "技术桥失败先一次机械修复；无可学习候选则记录负结果",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL_CROSS_LAYER_DIRECT_NO_GO_ADAPTER_TEST_READY"
     },
     {
       "id": "L02",
@@ -116,7 +116,7 @@
       "deliverable": "一个固定物理共享层对/局部MoE组，保留48逻辑访问及独立KV；初始单次off等价，深度专属零输出适配，匹配无共享/单次训练、同输入函数+逐状态目标",
       "accept": "实际梯度和真实权重局部训练；相同训练预算；held双向源等权相对目标误差至少下降10%且绝对相对误差<=.15，最差源<=.25；对已正确事实保护；净持久字节减少",
       "stop": "不得用多循环增算力冒充共享；不能满足桥或held门槛则不生成全模型",
-      "state": "PENDING"
+      "state": "READY_FREEZE_BOUNDED_ADAPTER_LEARNABILITY"
     },
     {
       "id": "L03",
@@ -142,7 +142,7 @@
       "deliverable": "真实双语训练源完整词义/短语/数字/单位/关系单位；源绑定、消歧、拒绝；以实际训练轨迹和源事实建立替代目标，不使用旧字符表扩大",
       "accept": "fit选择的可迁移单位在dev上覆盖及匹配精确性实测，报告错义/冲突/拒绝；固定一个可被移除的神经功能",
       "stop": "无足够覆盖或无法定义替代功能则保留增强资产、退出压缩",
-      "state": "PENDING"
+      "state": "READY_ACTUAL_SEMANTIC_UNIT_AND_SUBSTITUTION_PROBE"
     },
     {
       "id": "N02",
@@ -182,7 +182,7 @@
       "deliverable": "真实Gate/Up/Down激活及贡献；固定一个代表性层及fit-only通道选择；768→512对齐的结构探针，与随机/幅值匹配对照",
       "accept": "同输入重建桥、双向holdout评估；不以权重范数当知识标签",
       "stop": "无有效冗余则停止该宽度，不扫参",
-      "state": "PENDING"
+      "state": "COMPLETE_SCOPED_ACTUAL_CHANNEL_CONTRIBUTION_POSITIVE_PROXY"
     },
     {
       "id": "W02",
@@ -196,7 +196,7 @@
       "deliverable": "从W01选择一个可证伪结构，真实通道删减或分解、蒸馏及匹配未训练压缩控制",
       "accept": "实际局部训练与held相对误差、保护源、量化行对齐、净字节；同预算",
       "stop": "不同时扫宽度、rank、精度；640现布局不准入",
-      "state": "PENDING"
+      "state": "READY_FREEZE_PHASE_AWARE_WIDTH_RECOVERY"
     },
     {
       "id": "W03",
@@ -222,7 +222,7 @@
       "deliverable": "真实同状态donor/recipient功能，Gate/Up联合通道对齐及Down逆排列；与未对齐、随机对照；固定最多一个组",
       "accept": "fit选择、held功能和方向验证；明确原始专家ID与路由语义",
       "stop": "不重复历史局部线性输出或掩码扫参",
-      "state": "PENDING"
+      "state": "READY_ACTUAL_JOINT_CHANNEL_ALIGNMENT_PROBE"
     },
     {
       "id": "M02",
@@ -320,5 +320,67 @@
       "state": "DEFERRED"
     }
   ],
-  "results": {}
+  "results": {
+    "wave01": {
+      "status": "ACTUAL_FIRST_FUNCTION_PROBES_COMPLETED",
+      "experiment": "EXP-292",
+      "code": "c557d787aad5aede8e813e653d3d94c22afce999",
+      "code_blob": "c94098df13beb2da8d5f3eb90c191617b06a0ae0",
+      "deploy_job": "job_01M9815J6400VAAVEXJQ27JN2D",
+      "actual_job": "job_01M98162B300G1S0B9P8P40SMG",
+      "actual_rc": 0,
+      "result": "5473fdb369755340666232d87ad93c5d833c2cda",
+      "receipt": "2241a787369a8a429650ec38e3335da40dc12106",
+      "full_receipt_sha256": "ea03ac0a46628ecb32a5003c6868aed08a58d095c7c643f6be91640a103a64fd",
+      "source_groups": 64,
+      "states": 128,
+      "raw_capture_hashes": 64,
+      "weight_hash_entries": 1047,
+      "route_exact": 768,
+      "bridge_max": 0.023384906351566315,
+      "loop_direct_relative_errors_held": {
+        "15->16": [
+          1.2043473981320858,
+          1.238765835762024
+        ],
+        "30->31": [
+          1.4219704642891884,
+          1.3439333252608776
+        ],
+        "40->41": [
+          1.4391527846455574,
+          1.3518044836819172
+        ]
+      },
+      "fit_only_pair": "15->16",
+      "loop_direct_no_go": true,
+      "width_held_relative_errors": {
+        "activation": [
+          0.25090652937069535,
+          0.30186251481063664
+        ],
+        "magnitude": [
+          0.5351350847631693,
+          0.5268547367304564
+        ],
+        "random": [
+          0.543406305834651,
+          0.5372875165194273
+        ]
+      },
+      "width_activation_prefill": [
+        0.10343578085303307,
+        0.1041541607119143
+      ],
+      "width_activation_decode": [
+        0.39837727788835764,
+        0.499570868909359
+      ],
+      "width_gross_estimate": 56623104,
+      "new_model": false,
+      "new_inference": false,
+      "new_training": false,
+      "next": "Freeze and execute L02 single fixed pair adapter learnability and W02 phase-aware one structure recovery; parallel N01/M01 actual probes. No direct share, no model candidate admitted."
+    }
+  }
 }
