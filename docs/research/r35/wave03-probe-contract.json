@@ -1,0 +1,16 @@
+{
+  "id": "R35_WAVE03_MEMORY_AND_ALIGNMENT_PROBES",
+  "source_receipt": "ea03ac0a46628ecb32a5003c6868aed08a58d095c7c643f6be91640a103a64fd",
+  "source_model": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "teacher": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+  "data": "Exact previous 64 sources/128 states; full frozen 2000train/400dev bilingual corpus for typed unit coverage. Dev targets evaluation only. No native200/#13 fitting.",
+  "N01": {
+    "mechanism": "Extract full explicit numeric+unit spans (year, percent, day, month, hour, kg, km, USD), normalize Myanmar digits and decimal, reject ambiguous/multiple conflicting numeric units. Fit-only source typed value to reference typed value support >=2 distinct articles and >=90% agreement; no target use at lookup. For captured states, reconstruct L15 original full routed output and 512 channel deletion, retrieve fit-only per-direction/phase/type/value residual centroid only when >=2 different fit source IDs; held evaluation true retrieval vs zero and deterministic unrelated key of same direction/phase, abstain on absent/conflict. No use of held target/hidden state for retrieval.",
+    "gates": "Held corpus >=10 matched distinct sources per direction, reference agreement>=90%, unrelated rotated source reference agreement <=10%; held captured >=4 source groups per direction with valid residual key and wrong-key control; mean relative error improvement >=10% over zero and unrelated in both directions and no >5% worsening on matched sources; report coverage, all-source error, estimated memory bytes; no claim of physical savings or semantic gold."
+  },
+  "M01": {
+    "mechanism": "L15 choose one teacher-deleted donor and Fusion retained recipient using fit-only teacher routing weighted mass and joint coactivation, stable ID tie; require positive mass and joint support each direction. Reconstruct native Fusion own routed output. On identical fit/held normalized inputs evaluate recipient and donor actual weights, equal-output mixture target, aligned average weights via Hungarian matching on fit SwiGLU channel activation and Down-column cosine with joint Up/Down sign symmetry; compare unaligned mean, seeded random permutation mean and recipient-only. Verify permutation/sign output equivalence on all states before merge. No mask swap, no tuning.",
+    "gates": "held source-balanced relative error <=.85 both directions, >=10% reduction vs each unaligned, random and recipient-only in both directions, worst source<=1.0; report prefill/decode and actual support. Local function only; M02 actual training/physical evidence required."
+  },
+  "limits": "Single L15 probe; typed-unit parser deliberately narrow; no learned memory module, new GPU inference, full model export or quality qualification. Technical defect one bounded fix only."
+}
