@@ -80,3 +80,8 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 
 - GPU占用期间完成CPU只读Fusion native200历史原始证据复验：job_01M97WPRCF00H8PZGK7JVNJZQ5 rc0，200唯一源、202请求、606原始文件、2确定性重复，SHA/请求协议/原始输出和评分精确一致。双向37.11044949691679/19.43251940126127；未重跑推理或全权重rehash。脚本a1a50aa6b901606381928bfba9e9a83f680e87e6，[机器结果](r34/wave07-native200-baseline-replay.json)72198aa7e793f889351ae3aefd145c5fd36dcb81，[收据](r34/wave07-native200-replay.md)b0f7dc304d70de67205540849258fb3605fedf57。--paired分支待Gate终态，原门槛不变。
 - V100当时11599MiB/5%，voxcpm计算进程在用，无抢占。原机器DAGfaccdff075686aaa79168cf7c8d6ec851d1de936。
+
+## wave08 / EXP-291 Gate native200 actual execution
+
+- V100恢复0MiB/0%，计划SHA、执行器SHA、租约脚本SHA全部校验；Gate-only冻结native200实际派发job_01M97ZC83F005B7Y2VB0T8B87Y，35分钟共享GPU租约于2026-12-07T10:04:24Z获得，四锁持有、预检0进程/0显存。实际完整Gate SHA e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641与合同一致，运行库哈希一致（job_01M97ZGT500085NE660YFYPQ6J）。
+- 实际进度已读取132/202请求，尚未观察终态；D03 NATIVE200_GATE_ACTUAL_GPU_RUNNING，H01/H02条件等待。机器DAG f125a1dbbd57353c702a8c521a5d2a8de78058aa。仅此固定臂，不重跑Fusion、不增加候选、不调整门槛；终态后执行既有paired raw replay。
