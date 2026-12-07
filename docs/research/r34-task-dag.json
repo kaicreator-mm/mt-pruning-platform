@@ -240,7 +240,7 @@
       "deliverable": "同候选fresh双向自由生成、语义、PP/TG、峰值、字节及可部署性；通过研究门槛再native200",
       "accept": "方向分别报告；不得将native200/保护集用于训练；满足39.069/21.135且无实质严重回退方可H01",
       "stop": "负结果关闭路线；组合仅至少两独立正向机制且新准入",
-      "state": "DEV02_GATE_PASS_NATIVE200_READY_GPU_BUSY"
+      "state": "NATIVE200_GATE_ACTUAL_GPU_RUNNING"
     },
     {
       "id": "H01",
@@ -492,6 +492,21 @@
       "shared_lease_record": false,
       "paired_mode_executed": false,
       "next": "GPU availability and #27 lease, Gate-only 202 requests; then paired raw replay, absolute quality/resource and source semantic gate."
+    },
+    "wave08": {
+      "status": "ACTUAL_GATE_NATIVE200_GPU_EXECUTING",
+      "experiment": "EXP-291",
+      "preflight_job": "job_01M97ZB7KS00EBW57A5QA9HECR",
+      "execution_job": "job_01M97ZC83F005B7Y2VB0T8B87Y",
+      "readback_job": "job_01M97ZE8T000F3TERA1D266QTJ",
+      "plan_sha256": "526c581b1f00b27c87e8ef7034a81715113abaf2c8ef45963853d44a80b2dbc4",
+      "model_sha256": "e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641",
+      "requests_planned": 202,
+      "requests_observed": 56,
+      "gpu_mib": 11093,
+      "gpu_util_percent": 96,
+      "terminal_observed": false,
+      "next": "Read terminal, run exact paired replay, apply frozen gates; no new arm or tuning."
     }
   }
 }
