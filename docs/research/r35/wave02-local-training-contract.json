@@ -1,0 +1,37 @@
+{
+  "id": "R35_WAVE02_FIXED_LOCAL_TRAINING",
+  "source_receipt_sha256": "ea03ac0a46628ecb32a5003c6868aed08a58d095c7c643f6be91640a103a64fd",
+  "source_model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "source_roles": "exact wave01 64 source groups/128 states, 16 fit and 16 exposed held per direction, prefill and midpoint forced decode; no held training, no native200/#13",
+  "L02": {
+    "pair": [
+      15,
+      16
+    ],
+    "structure": "donor own router+MoE on target normalized input; target residual adapter rank32 A(input 2048→32), B(32→2048), B zero initialization; original target bypass unchanged off, no runtime patch",
+    "controls": [
+      "unadapted donor",
+      "zero-output base + identical rank32 adapter",
+      "target original"
+    ],
+    "steps": 64,
+    "optimizer": "Adam lr0.003, zero_grad each step, fixed seed3516, equal direction/phase/source (one state each phase), squared relative residual per state",
+    "parameters_each": 131072,
+    "pass": "held both directions mean relative error<=0.15, each phase<=0.15, worst source mean<=0.25; >=10% relative improvement over donor and adapted zero base, no phase regression; theoretical net bytes positive; full semantic protection separate before physical export"
+  },
+  "W02": {
+    "layer": 15,
+    "width": 512,
+    "structure": "original Gate/Up selected activations; train only expert-specific rank8 residual Down factors on retained activation; 64 slots; B zero, no router change",
+    "controls": [
+      "untrained activation contribution mask",
+      "untrained magnitude mask",
+      "same budget trained magnitude mask"
+    ],
+    "steps": 64,
+    "optimizer": "Adam lr0.003, zero_grad each step; seed35512; source/phase equal weights; normalized output residual loss; no tuning",
+    "parameters_each": 1310720,
+    "pass": "held mean relative error<=0.15 both directions and each phase; worst source mean<=0.25; >=10% improvement vs untrained same mask and >=10% vs trained magnitude per direction; no phase worsening, finite weights, positive net theoretical bytes including F16 adapters; no physical model if fail"
+  },
+  "limits": "CPU actual gradient on captured real states and quantized-weight functions, not end-to-end distillation or semantic qualification. Fresh free generation only after local pass. Single configuration; no post-holdout adjustment."
+}
