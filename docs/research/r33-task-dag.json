@@ -55,7 +55,7 @@
     "next_ready": [
       "L12"
     ],
-    "no_claim": "L11 actual frozen packed model gradient/identity feasibility passed; L12 ready under shared lease, no final training or native quality candidate yet.",
+    "no_claim": "L11 actual feasibility passed; L12 exact code syntax verified but lease refused rc75, no training started; later readback GPU busy. Do not preempt or bypass #27. L13 conditional.",
     "loop_research_guidance": "Prioritize L11 when no credible P0 node ready; proposed 10–15% opportunistic research effort, existing nonbinding effort_percent unchanged. No GPU reservation without evidence or preemption."
   },
   "historical_negative_boundaries": [
@@ -616,7 +616,7 @@
       "accept": "off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行",
       "stop": "真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译",
       "condition": "L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base",
-      "state": "READY_FROZEN_MATCHED_ACTUAL_TRAINING_LEASE_REQUIRED"
+      "state": "READY_FROZEN_MATCHED_TRAINING_WAIT_SHARED_GPU_LEASE"
     },
     {
       "id": "L13",
@@ -1638,7 +1638,19 @@
       ],
       "l12_code": "dfcb3995c101f8a67bacc80a81d80091dec22f9b",
       "admitted_for_native": false,
-      "next": "L12 exact one-epoch 8-step matched training under #27 from fresh original initialization. If local gate negative close, no L13. No independent quality or native parity claim."
+      "next": "L12 exact one-epoch 8-step matched training under #27 from fresh original initialization. If local gate negative close, no L13. No independent quality or native parity claim.",
+      "l12_dispatch": {
+        "code_blob": "fd7b523aabcdf9d2a9a8b309d6b2f83e93eafa18",
+        "job": "job_01M97DA86M00N3KAH24J428CR3",
+        "status": "LEASE_REFUSED_RC75_BEFORE_TRAINING",
+        "gpu_used_mib_at_refusal": 3,
+        "gpu_apps_at_refusal": 0,
+        "readback_job": "job_01M97DATZ0009DYJBK61X7SQBJ",
+        "readback_gpu_used_mib": 339,
+        "readback_gpu_apps": 1,
+        "output_exists": false,
+        "next": "Obtain normal shared lease when available; same exact code and preflight plan, do not repeat preflight or alter gates."
+      }
     }
   },
   "amendment": {
