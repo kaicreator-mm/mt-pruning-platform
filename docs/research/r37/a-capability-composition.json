@@ -1,0 +1,130 @@
+{
+  "schema": "r37/a-research-architecture-draft/v1",
+  "status": "DRAFT_NOT_ADMITTED",
+  "base": "33dc8bbe23fbf6366aab81d2c364d8d2f5b60175",
+  "authority": [
+    "#30/7484111108",
+    "#30/7484589927"
+  ],
+  "scope": "Hy-MT3 only; A active research design, B paused",
+  "inheritance": {
+    "ledger_blob": "a66ac7cab0367618e68b5624ab8cd81c59d6f697",
+    "entries": 295,
+    "evidence_refs": [
+      "EXP-028",
+      "EXP-030",
+      "EXP-040",
+      "EXP-044",
+      "EXP-050",
+      "EXP-066",
+      "EXP-089",
+      "EXP-090",
+      "EXP-141",
+      "EXP-190",
+      "EXP-205",
+      "EXP-212",
+      "EXP-237",
+      "EXP-238",
+      "EXP-240",
+      "EXP-241",
+      "EXP-245",
+      "EXP-248",
+      "EXP-270",
+      "EXP-271",
+      "EXP-277",
+      "EXP-279",
+      "EXP-282",
+      "EXP-292",
+      "EXP-293",
+      "EXP-294",
+      "EXP-295"
+    ],
+    "r34_reports": [
+      "docs/research/r34/a02-mechanism-synthesis.md",
+      "docs/research/r34/a03-hy-mt3-architecture.md",
+      "docs/research/r34/wave02-functional-understanding.md",
+      "docs/research/r34/wave03-task-mechanism-substitution.md"
+    ]
+  },
+  "candidate_working_name": "Hy-MT3-CM-R",
+  "axes": [
+    "training-time donor migration, withdrawal to pure K64",
+    "source-conditioned contextual N-gram memory",
+    "trained shared logical transition / loop under unchanged logical visit budget"
+  ],
+  "gates": {
+    "max_experts_per_layer": 64,
+    "logical_layers": 48,
+    "top8_reference": true,
+    "K128_frozen": true,
+    "native200": {
+      "zh_my": 39.069,
+      "my_zh": 21.135
+    },
+    "incumbent_native200": {
+      "zh_my": 37.110449,
+      "my_zh": 19.432519
+    },
+    "protected_issue": 13,
+    "resource_issue": 27,
+    "no_K80_K96": true,
+    "K48_after_formal_K64": true
+  },
+  "geometry_only": {
+    "fusion_file_bytes": 11294002976,
+    "routed_router_payload_bytes": 8605413120,
+    "one_tied_routed_bank_gross_bytes": {
+      "Q4_K_down": 169869312,
+      "Q6_K_down": 195821568
+    },
+    "routed_visits_per_token": 376,
+    "nominal_fp16_kv_mib_ctx2048": 192,
+    "extra_4_visits_gross_weight_saving": 0
+  },
+  "steps": [
+    {
+      "id": "A0",
+      "state": "INHERITED_COMPLETE"
+    },
+    {
+      "id": "A1",
+      "state": "PROPOSED"
+    },
+    {
+      "id": "A2",
+      "state": "PROPOSED"
+    },
+    {
+      "id": "A3",
+      "state": "CONDITIONAL_NOT_ADMITTED"
+    },
+    {
+      "id": "A4",
+      "state": "CONDITIONAL_NOT_ADMITTED"
+    },
+    {
+      "id": "A5",
+      "state": "CONDITIONAL_NOT_ADMITTED"
+    },
+    {
+      "id": "A6",
+      "state": "CONDITIONAL_NOT_ADMITTED"
+    },
+    {
+      "id": "A7",
+      "state": "CONDITIONAL_NOT_ADMITTED"
+    }
+  ],
+  "new_gpu": 0,
+  "new_model": 0,
+  "new_training": 0,
+  "new_teacher_requests": 0,
+  "new_experiment": 0,
+  "limitations": [
+    "archive analysis, not raw replay or independent certification",
+    "no actual new teacher/student trajectories",
+    "proposed novelty and feasibility need specific check",
+    "no physical shared bank or memory benefit established",
+    "no frozen execution DAG or promotion"
+  ]
+}
