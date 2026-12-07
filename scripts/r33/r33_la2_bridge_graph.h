@@ -96,11 +96,11 @@ inline ggml_tensor * reentry(ggml_context * c, graph_input & p,
     return ggml_add(c, entry, correction(c, p, first, entry));
 }
 inline ggml_tensor * single(ggml_context * c, graph_input & p, ggml_tensor * first) {
-    return ggml_add(c, first, ggml_mul(c, gate(c,p,first), correction(c,p,first,first)));
+    return ggml_add(c, first, ggml_mul(c, correction(c,p,first,first), gate(c,p,first)));
 }
 inline ggml_tensor * loop_exit(ggml_context * c, graph_input & p,
         ggml_tensor * first, ggml_tensor * second) {
-    return ggml_add(c, first, ggml_mul(c, gate(c,p,first), ggml_sub(c,second,first)));
+    return ggml_add(c, first, ggml_mul(c, ggml_sub(c,second,first), gate(c,p,first)));
 }
 // GGML native residual stream may be FP32 while trainer rounds to FP16 at
 // bridge boundaries. Do not infer equivalence from these equations alone:
