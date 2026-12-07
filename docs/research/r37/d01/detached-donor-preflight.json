@@ -1,0 +1,11 @@
+{
+  "status": "ACTUAL_CPU_FIXTURE_PASS_NOT_REAL_MODEL_ADMISSION",
+  "code_commit": "096f3bddd538e5872116eb7542dabad020e2784d",
+  "code_sha256": "5a2e4ae59fbb8d243531b157e52a02db5cffe8ae9fdcb334137f2f3372534b61",
+  "test_sha256": "40ba73aafd5468342d33f7245308da4d124bff2b0fa7daa1a80fa4987a939c19",
+  "execution": {"environment": "current conversation independent CPU container; PyTorch 2.10.0+cpu NumPy 2.3.5", "command": "python -B test_detached_donor.py", "test_count": 7, "passed": 7, "wall_seconds_reported_by_unittest": 0.949, "model_weights_loaded": false, "fixture_only": true},
+  "tests": ["checkpoint_recompute","current_state_recompute","detached_gradient","invalid","original_weights_no_renorm","schedule","zero_identity"],
+  "schedule_checks": {"environment": "aliyun-sg temporary local CPU", "job": "job_01M98HSRMS00N00XR000SN2J4J", "lengths": 61, "passed": 61},
+  "analytic_components": {"one_expert_f32_bytes":18874368,"layer_max_q6_payload_bytes":495452160,"router_bias_f32_bytes":1049088,"chunk_input_output_f32_bytes":262144,"per_expert_token_mac":4718592,"max_donor_expert_calls_per_token":8},
+  "limitations": ["Actual fixture autograd uses reentrant checkpoint; real I61 non-reentrant implementation not yet integrated or checked.", "Geometry components exclude mmap full file virtual address, host page cache, output/activation arrays, quant scratch, model/optimizer, actual transfer or timing; not complete peak or latency bound.", "Proposed 16-token chunk, schedule alpha start .5 and >=25% pure updates not D02 freeze or scope authorization.", "Provider requires independently verified full file SHA and exact mask caller; no actual GGUF reader/real current-state prefill/decode, training or quality here.", "No GPU, no teacher request, no protected data; actual source-host computation waits for free shared lease."]
+}

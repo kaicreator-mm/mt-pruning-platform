@@ -1,0 +1,21 @@
+{
+  "chunk": 16,
+  "distinct_expert_loads_forward_max": 2048,
+  "expert_f32_triple_bytes": 18874368,
+  "extra_expert_token_calls_forward_max": 4096,
+  "full_state_f32_input_and_output_bytes": 8388608,
+  "limits": [
+    "Counts upper bounds for one full-length sequence and one checkpoint replay; count actual additional invocations, not assume all training steps have one replay.",
+    "Cumulative allocation and MACs are not resident memory or measured latency. Python/NumPy temporaries, quant decode scratch, BLAS, mmap pages, host/device activations and optimizer excluded from component estimates; actual total peak in D03.",
+    "Measured real CPU per-state time 0.041\u20130.126s on four final states; cannot extrapolate as worst-case throughput. D02 must freeze actual schedule/lengths, D03 measure representative batch and abort if total caps infeasible. No blanket 64-update or 512-token admission."
+  ],
+  "max_extra_macs_forward": 19327352832,
+  "max_one_expert_packed_q6_bytes": 3870720,
+  "max_one_layer_packed_q6_payload_bytes": 495452160,
+  "maximum_cumulative_f32_dequant_bytes_forward": 38654705664,
+  "one_recompute_max_cumulative_dequant_bytes": 77309411328,
+  "one_recompute_max_extra_macs": 38654705664,
+  "router_bias_bytes": 1049088,
+  "status": "ANALYTIC_COMPONENT_BOUNDS_NOT_MEASURED_TRAINING_PEAK",
+  "tokens_max": 512
+}
