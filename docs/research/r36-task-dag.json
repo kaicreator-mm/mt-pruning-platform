@@ -4,7 +4,7 @@
   "revision": "R36",
   "date": "2026-12-07",
   "issue": 30,
-  "status": "DESIGN_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ADS_ADMISSION",
+  "status": "DESIGN_DELTA_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ADS_ADMISSION",
   "branch": "research/r36-design",
   "base": "122d5cb1752bd9716774369e394e26e016a338c5",
   "predecessor": {
@@ -34,7 +34,7 @@
     "semantic": "both directions independent, no material severe fact regression or new truncation; English diagnosis only; native200 and #13 never training"
   },
   "dependency_semantics": {
-    "default": "all predecessors positively admitted; negative or blocked predecessors propagate explicit conditional skip without retry; A01 NO_GO closes B chain; C01 independent after A01 positive; H02 deferred by default",
+    "default": "正向依赖须PASS；负向前驱在所有相关前驱终态后传播SKIPPED/DEFERRED；BLOCKED_RESUMABLE非终态，BLOCKED_TERMINAL须明确本轮关闭依据；A01 NO_GO关闭B/C本轮分支，C01不得重启旧路线；H02默认DEFERRED",
     "terminal_only": [
       "Z01"
     ],
@@ -42,14 +42,16 @@
       "C02",
       "H02"
     ],
-    "execution_gate": "independent design review exact head PASS with P0/P1=0 and Owner + ADS 4.19 Product/L2/DAG/Task authorization; no training prior"
+    "execution_gate": "independent design review exact head PASS with P0/P1=0 and Owner + ADS 4.19 Product/L2/DAG/Task authorization; no training prior",
+    "terminal_barrier": "Z01 requires every other task terminal; no active/resumable node"
   },
   "validation": {
     "nodes": 12,
-    "edges": 15,
+    "edges": 23,
     "unique_ids": true,
     "all_dependencies_exist": true,
-    "acyclic": true
+    "acyclic": true,
+    "terminal_barrier_all_nodes": true
   },
   "adversarial_review": {
     "role": "designer self-adversarial not independent",
@@ -129,8 +131,8 @@
       "depends_on": [],
       "title": "历史反证与新机制准入",
       "resource": "CPU_LOCAL",
-      "deliverable": "复用EXP001–294、R34 synthesis及R35 terminal；对照既有CE、KD、首决策/学生前缀、源对比、局部状态恢复及所有序列级训练。输出recipe差异、先验负结果、可证伪假设和训练成本。",
-      "accept": "只有可证明未重复且有真实失败/教师证据的序列偏好目标才准入；选择一个机制，不凭推测判定全局机制。",
+      "deliverable": "复用EXP001–294、R34 synthesis及R35 terminal；对照既有CE、KD、首决策/学生前缀、源对比、局部状态恢复及所有序列级训练。输出recipe差异、先验负结果、可证伪假设和训练成本。。冻结历史配方crosswalk：ledger blob 9837b0f583890b0495dd06fa622eeb84cd00ea2c、R34 A02 synthesis、EXP-014/099/102/106/108/112/124/155/167/181/185/210/223/231/233/257/262/283；逐项原始公式及代码/收据身份、source-conditioned vs target-conditioned、response/suffix normalization、reference项、EOS、negative来源、replay、优化器及实际成本。列出完整序列目标相对旧suffix softplus与源对比等的数学差别及等长/同前缀反例；仅公式名/常数/长度或样本权重变化不足。",
+      "accept": "只有可证明未重复且有真实失败/教师证据的序列偏好目标才准入；选择一个机制，不凭推测判定全局机制。。必须在合法train-only实际自由生成错误上找到经源文核验的正确/错误完整译文，且whole-path相对分数暴露旧目标未解释的明确失败（记录至少一个可复查正例与一个等价/反例，固定方向、对照、预测）；预先声明相对同CE与冻结reference的可证伪增量预测，包括在独立fresh自由生成上的改善而非仅teacher forcing。无此证据NO_GO，不将偏好目标提前判正。A01只读复用证据，不重跑历史或GPU；A02需再验证实际配对。",
       "stop": "同机制同数据预算已失败且无新依据，或无法提出新假设→R36主路线NO_GO，不另扫参。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -142,8 +144,8 @@
       ],
       "title": "训练源、教师与独立评价面板",
       "resource": "CPU_LOCAL",
-      "deliverable": "现有许可明确的数据及已缓存K128/Fusion同源候选；源组去重并排除历史dev、native200、#13保护；冻结训练候选、fresh dev、保护面板和原始源事实、EOS、来源/许可。",
-      "accept": "训练64–128源组/方向以内（不少于32个可验证正确/错误配对/方向，否则NO_GO）；fresh dev至少32源组/方向；正确译文须经源文事实核查，教师不自动等于真值；固定评审规则、盲化、明确历史暴露。",
+      "deliverable": "现有许可明确的数据及已缓存K128/Fusion同源候选；源组去重并排除历史dev、native200、#13保护；冻结训练候选、fresh dev、保护面板和原始源事实、EOS、来源/许可。。版本化source-group role/exposure manifest记录历史fit/replay/calibration/dev/held/outcome/retention/diagnostic/protected和逆向、改写、双语变体；所有历史曝光排除fresh，优化仅原合法train-only且明确理由，历史held/保护不得转角色。精确/规范化/近重复跨source、target及互逆组，继承库存并记录未知覆盖；未知来源不准入。#13 custodian以不泄露内容的overlap承诺/收据核定，优化者与scorer不得取得保护内容。单对同合法source+context，完整正译文经独立于生成的双语源事实审核，负译文确有重大错误，记录生成/标签/模型/上下文/EOS/长度/许可及全部旁支事实。",
+      "accept": "训练64–128源组/方向以内（不少于32个可验证正确/错误配对/方向，否则NO_GO）；fresh dev至少32源组/方向；正确译文须经源文事实核查，教师不自动等于真值；固定评审规则、盲化、明确历史暴露。。固定每方向64–128训练源组上限范围，其中至少32个不同源组的已验证配对（每组最多一对）；不足32则NO_GO。fresh每方向至少32从未曝光源组，另独立冻结retention/protection每方向至少16个源组（不得与train/fresh重叠，历史retention允许仅评价并标注暴露；#13另行私密正式面板），预定事实类别、非空覆盖与盲化身份。两种合法译法不作为偏好负例；HOLD/不确定正例排除；截断负例仅在确认重大事实遗漏且单列截断混杂、非仅长度差异时可用，禁止通过裁切制造错误；正例必须完整EOS。记录真实方向计数、去重、排除原因、review provenance与hash，未证实合法/角色/源事实则排除；面板及隐含控制答案不参与训练、A01选择或参数选择。",
       "stop": "没有合法、无泄漏的真实偏好配对或独立fresh panel不启动训练；不可临时使用评价数据。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -153,11 +155,11 @@
       "depends_on": [
         "A01"
       ],
-      "title": "训练与部署可行性桥",
-      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
-      "deliverable": "复用真实NF4/FP16训练与GGUF导出工具；冻结Fusion及K128哈希；参考概率离线缓存；验证长度、响应mask、EOS、偏好loss梯度、量化前向/导出、实际峰值/时间/SSD。",
-      "accept": "CPU语法/单测通过，真实短forward/backward及量化桥通过，V100 16GiB不同时加载K128+K64；固定rank/目标张量/seed/预算，不改系统设置。",
-      "stop": "技术问题只允许一次有界修复；无桥或资源不够停止，不换硬件/扩大范围。",
+      "title": "CPU训练部署桥准备与历史证据复用",
+      "resource": "CPU_LOCAL",
+      "deliverable": "仅CPU准备：复用EXP-226/228/281已验证stored/overlay量化桥及NF4相关限制，核对Fusion/K128身份、运行时/tokenizer、reference representation候选、现有工具和单测；规划缓存、数据长度、SSD、VRAM、时间。禁止在B01冻结前GPU前向/反向或生成实际reference cache。",
+      "accept": "明确拟采用的初始表示及已有效桥接的适用范围；CPU语法/单测/历史证据合格，实际合约特定GPU预检留B02首阶段。禁止把历史桥证据等同新合约资格。",
+      "stop": "无可信训练/导出路径则BLOCKED；不换硬件或扩预算；CPU-only。",
       "state": "WAIT_DESIGN_REVIEW"
     },
     {
@@ -169,8 +171,8 @@
       ],
       "title": "端到端序列目标匹配训练合同",
       "resource": "CPU_LOCAL",
-      "deliverable": "固定K64 Fusion结构、Top8和容量。由完整真实正确/错误译文构造response-token平均logprob偏好margin（冻结Fusion reference）；比较未训练Fusion、匹配CE、CE+序列偏好三臂；同源、正目标、初始化、rank/更新数及顺序；偏好目标须不同于历史首决策/源对比，记录额外负序列计算；另以实际tokens/耗时报告不冒充等FLOPs。",
-      "accept": "固定CE归一化、reference差值、loss权重、长度/EOS、最大更新≤64/臂、预算、单一评估和提前停止；每方向至少32对；预先检查事实错误类型和长度偏好混杂；不训练错误译文为正标签。",
+      "deliverable": "固定K64 Fusion结构、Top8和容量。由完整真实正确/错误译文构造response-token平均logprob偏好margin（冻结Fusion reference）；比较未训练Fusion、匹配CE、CE+序列偏好三臂；同源、正目标、初始化、rank/更新数及顺序；偏好目标须不同于历史首决策/源对比，记录额外负序列计算；另以实际tokens/耗时报告不冒充等FLOPs。。冻结精确训练manifest、正负response ID与prompt ID、mask/EOS、dtype、长度归一化denominator、reference全序列分数及cache identity、student初始表示；优先同一表示，若刻意不同，需先桥接并明确不等价边界。冻结方向等权、方向内source等权，固定相同正例/回放、顺序、seed、累积、microbatch、更新数和实际token schedule；选64–128源组/方向、每方向至少32不同配对，以实际样本数分配≤64次更新且每对至少一次消费（可用每步串行微批累积），两臂正例/回放完全一致；超预算则不准入。",
+      "accept": "固定CE归一化、reference差值、loss权重、长度/EOS、最大更新≤64/臂、预算、单一评估和提前停止；每方向至少32对；预先检查事实错误类型和长度偏好混杂；不训练错误译文为正标签。。硬上限：完整prompt+response≤512 tokens/序列、response≤384 tokens（超长完整源组排除，禁止截断训练）；训练源组总≤256，每臂≤64更新、≤1024实际序列前向/反向消费（含正/负/replay重复）、≤524288序列token，microbatch=1，累积≤16序列/更新，固定方向配额/权重；冻结offline reference评分token/时间/磁盘上限，reference与学生不得同时驻留；B02总GPU墙钟≤4小时（含预检、reference、两臂训练；按#27 lease实际合法上限取小，分段必须有可恢复checkpoint并记录累计时间）；导出CPU另冻结时间≤2小时；实际磁盘峰值预测含两臂export/cache/checkpoint及临时文件，保留≥15%可用空间管理目标，不低于#27硬限制，不足则不准入。B01实际预算可更严不可放大。冻结参考score重算一致性容差与零更新等价、最坏长度预检、VRAM/系统RAM/磁盘/lease停止阈值；对比仅匹配更新下新增目标效果，额外负序列算力显式报告，不主张等FLOP优势。",
       "stop": "独立设计准入未完成或数据/预算无法匹配则BLOCKED；不根据held结果选择loss/参数。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -182,9 +184,9 @@
       ],
       "title": "一次真实匹配训练与精确导出",
       "resource": "GPU_SHARED_LEASE",
-      "deliverable": "两训练臂顺序运行，冻结底座，只变预定adapter；检查真实更新、finite、源组/梯度/损失、peak、checkpoint；实际量化合并/导出，两臂均校验未改张量及参数来源。",
-      "accept": "每臂≤64更新，≤16GiB，固定上下文和训练预算；实际模型可加载，量化桥及物理hash通过，净持久文件≤Fusion（若需额外字节则停止并另行Owner批准）。",
-      "stop": "不得盲目扩样、扩rank或反复调参；失效臂保留证据，不把其失败当成另一臂获胜。",
+      "deliverable": "阶段0：仅在B01精确合同及ADS Task授权后获取#27共享lease，实际参考缓存与学生初始表示按冻结token/mask/denominator/dtype验完整正负score与零更新等价；不同表示须通过预先固定桥接并披露。实际最大可接受长度/累积配置包含负序列的梯度、峰值VRAM/RAM、cache/SSD与时间实测，实际量化导出桥。阶段0精确PASS收据是阶段1唯一准入。阶段1：两训练臂顺序运行，冻结底座，只变预定adapter；检查真实更新、finite、源组/梯度/损失、peak、checkpoint；实际量化合并/导出，两臂均校验未改张量及参数来源。",
+      "accept": "每臂≤64更新，≤16GiB，固定上下文和训练预算；实际模型可加载，量化桥及物理hash通过，净持久文件≤Fusion（若需额外字节则停止并另行Owner批准）。。预检、两臂累计实际序列/token/update/time与磁盘峰值均符合B01冻结预算及#27；实际GPU resident/reserved峰值≤16GiB且无OOM/nonfinite，完整参考缓存身份、冻结schedule实际消费和零更新对照复核；桥不合格或预检无PASS严禁optimizer正式训练。",
+      "stop": "不得盲目扩样、扩rank或反复调参；失效臂保留证据，不把其失败当成另一臂获胜。。阶段0失败仅一次原预算内技术修复；不得更改目标/样本/预算，否则新合同另审。",
       "state": "WAIT_DESIGN_REVIEW"
     },
     {
@@ -195,8 +197,8 @@
       ],
       "title": "真实自由生成与机制/质量判定",
       "resource": "GPU_SHARED_LEASE",
-      "deliverable": "Fusion、CE、偏好臂同prompt/greedy/ctx2048 fresh双向自由生成，配对chrF++/原始译文/盲化事实检查/截断/EOS/PP/TG/峰值/物理字节。",
-      "accept": "每个候选相对Fusion双向非降且至少一向+1 chrF++，无实质严重事实回退/新截断；偏好机制额外要求相对CE双向非降且至少一向+1；报告配对区间、最差方向、同源错误迁移，CE可成为质量候选但不证明机制。decode≥95%、prefill耗时≤110%、峰值≤16GiB。",
+      "deliverable": "Fusion、CE、偏好臂同prompt/greedy/ctx2048 fresh双向自由生成，配对chrF++/原始译文/盲化事实检查/截断/EOS/PP/TG/峰值/物理字节。。必须同时消费A02冻结fresh和独立retention/protection面板（每方向分别≥32/16源组且实际非空类别覆盖），所有臂精确模型/运行时/请求/seed/重复身份、输出完整性及盲化源事实审查。采用EXP-125 exact reuse guard逐臂检查物理hash+runtime+panel+request及完整raw receipts；完全匹配才复用，缺失仅运行缺失臂。",
+      "accept": "每个候选相对Fusion双向非降且至少一向+1 chrF++，无实质严重事实回退/新截断；偏好机制额外要求相对CE双向非降且至少一向+1；报告配对区间、最差方向、同源错误迁移，CE可成为质量候选但不证明机制。decode≥95%、prefill耗时≤110%、峰值≤16GiB。。冻结chrF++实现/version/tokenization及corpus-level估计（配对source-group bootstrap corpus chrF++差的95% CI，不用句分均值代替）；fresh与retention分开报告，不用平均抵消。源事实rubric含主体/关系/否定/数量单位日期/实体/完整性，逐源paired严重错误：baseline正确而候选新增重大错误、额外截断/丢EOS任一即失败，原严重错误不得恶化，未决HOLD/缺失审查阻断；按两方向各自实际计数及全覆盖核验。候选需fresh双向不降至少一向+1，retention双向不降且事实硬门槛；偏好相对CE未过机制门槛但相对Fusion通过可作为任务候选，明确机制未证实；CE亦可作为任务候选，最多一臂晋级，预定tie规则不变。",
       "stop": "未过则NO_GO；局部loss或训练集改善不是晋级；只选最多一个候选，tie先较差方向收益再净成本，未达不能放宽。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -208,8 +210,8 @@
       ],
       "title": "native200完整匹配评价",
       "resource": "GPU_SHARED_LEASE",
-      "deliverable": "仅B03准入候选，固定原native200 200源、K128/Fusion历史原始请求身份，实际完整自由生成与配对、语义保护及资源。",
-      "accept": "zh→my≥39.069、my→zh≥21.135，各自独立，严重事实无实质回退、无新截断，资源继承。",
+      "deliverable": "仅B03准入候选，固定原native200 200源、K128/Fusion历史原始请求身份，实际完整自由生成与配对、语义保护及资源。。绑定与B03同一exact候选及incumbent；完整native200匹配请求，同时验证B03独立retention/protection原始配对收据完整及相同候选/运行时/面板，若缺失或身份变化则重新依法准入运行缺失臂，不借用不同候选。EXP-125 exact reuse guard逐臂同B03。",
+      "accept": "zh→my≥39.069、my→zh≥21.135，各自独立，严重事实无实质回退、无新截断，资源继承。。原两方向绝对门槛与B03独立保护事实/EOS/截断/HOLD规则同时满足；native200为已曝光研究集，不替代#13；同一corpus metric及配对CI。",
       "stop": "未过保留研究结果/现任Fusion，不继续扫参。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -220,10 +222,10 @@
         "B04"
       ],
       "title": "独立正式K64资格",
-      "resource": "CPU_LOCAL",
-      "deliverable": "原#13独立双语资格，候选与评价精确绑定；Reviewer非实施者/非训练标签作者。",
-      "accept": "原#13全合同通过；P0/P1=0，Owner/ADS授权后才更换正式候选。",
-      "stop": "未过不改正式资格。",
+      "resource": "CPU_LOCAL_OR_SEPARATELY_AUTHORIZED_GPU_SHARED_LEASE",
+      "deliverable": "先核对#13私密control及custody/overlap承诺、两个合格盲化双语reviewer与独立adjudicator的逐方向资格及精确收据；#13准备合格不等于候选正式资格。再消费单独Owner/ADS/#27授权的protected matched-source实际候选与冻结K128正式自由生成及盲化双语裁决（若已有完整exact receipts则CPU核验，无需重复），绑定model/runtime/prompt/panel/repeats身份；scorer/优化者不得访问私密控制答案。",
+      "accept": "两方向相对冻结K128各自corpus chrF++下降≤1.0绝对分，无实质严重语义/数字实体/否定关系/截断回退，原#1/#13正式合同全通过，独立资格/私密custody/实际formal evidence完整，P0/P1=0；Owner/ADS许可才更换正式候选。native200不能替代。",
+      "stop": "缺任一custody、控制、资格、独立裁决或实际formal inference receipt则BLOCKED（可恢复须独立授权新尝试）；保留Fusion未正式合格，不开始C02/H02。",
       "state": "WAIT_DESIGN_REVIEW"
     },
     {
@@ -235,7 +237,7 @@
       "title": "训练驱动结构压缩可行性设计",
       "resource": "CPU_LOCAL",
       "deliverable": "仅CPU设计：从R35 prefill/decode差距、L/W/M/N负证据分析训练前/中适配而非先固定结构再补偿；最多选一个不同假设（例如按decode任务梯度选择通道后共同恢复）；预算和原始权重/量化对齐、净bytes、可证伪对照。Loop/Engram保留重开条件：可学习跨轮状态相对单次控制实益/有可迁移语义覆盖与净节省，不重跑R35。",
-      "accept": "给出至少一个不同于R35固定宽度/共享/对齐的实证依据及端到端训练可行性，允许零；不自动批准结构变更。",
+      "accept": "给出至少一个不同于R35固定宽度/共享/对齐的实证依据及端到端训练可行性，允许零；不自动批准结构变更。。Loop须有跨轮可学习状态相对匹配单次控制实际增量和物理节省依据，额外访问不算节省；Engram须有语义覆盖、消歧/拒绝及可归因移除功能，不以外部纠错代替；宽度/合并须不同于R35且能真实部署。A01 NO_GO时本轮C01明确SKIPPED，不单独重启旧路线。",
       "stop": "只有旧负证据或几何/代理收益则NO_GO；不扩展研究平台。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -248,8 +250,8 @@
       ],
       "title": "独立结构压缩准入与一次候选",
       "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
-      "deliverable": "仅H01合格及C01正向；另冻精确合同与Owner/ADS批准后生成最多一个保持48逻辑层、每层≤64、Top8参考的物理候选，匹配等预算无压缩训练控制。",
-      "accept": "实际净bytes低于合格K64；fresh自由生成双向不降、无严重退化、资源通过；再native200原绝对门槛与独立#13，不继承资格。",
+      "deliverable": "仅H01合格及C01正向；另冻精确合同与Owner/ADS批准后生成最多一个保持48逻辑层、每层≤64、Top8参考的物理候选，匹配等预算无压缩训练控制。。精确命名H01 qualified K64 baseline和同训练预算不压缩控制，实际净bytes包含sidecar/adapter/index/runtime资产，PP/TG/峰值/KV/逻辑物理层/访问次数，Top8参考与变更执行分开；任何超原结构或Top8范围需额外Owner授权。",
+      "accept": "实际净bytes低于合格K64；fresh自由生成双向不降、无严重退化、资源通过；再native200原绝对门槛与独立#13，不继承资格。。相对合格K64及等预算未压缩控制两方向真实自由生成分别验证，净持久bytes确减，完整成本及原绝对质量/独立资格均通过；不继承资格、不以局部代理判部署。",
       "stop": "本R36冻结不直接授权C02实施；不得提前K48或扩充专家，无收益即关。",
       "state": "WAIT_DESIGN_REVIEW"
     },
@@ -270,16 +272,74 @@
       "id": "Z01",
       "priority": "P0",
       "depends_on": [
+        "A01",
+        "A02",
+        "A03",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
         "H01",
+        "C01",
         "C02",
         "H02"
       ],
       "title": "终态、经验与方法论",
       "resource": "CPU_LOCAL",
       "deliverable": "所有分支以COMPLETE/NO_GO/BLOCKED/SKIPPED/DEFERRED终态汇总；同步经验ledger、实际证据链接、未解决假设、可复用工具及产物生命周期；结果可零候选。",
-      "accept": "保留EXP001–294不改；新证据编号从EXP-295起按实际发生分配；设计记录不冒充实验；无遗留running或伪造资格。",
+      "accept": "保留EXP001–294不改；新证据编号从EXP-295起按实际发生分配；设计记录不冒充实验；无遗留running或伪造资格。。所有其他节点（含C01）均实际终态且无RUNNING/READY/可恢复BLOCKED；可恢复BLOCKED不是终态，只有明确记录本轮终止的BLOCKED_TERMINAL方可收敛；条件skip/defer需所有相关前驱终态且原因明确；H02默认DEFERRED，A01 NO_GO关闭全部本轮分支并逐节点终态。",
       "stop": "只对已有证据结案，不强行启动可选任务。",
       "state": "WAIT_DESIGN_REVIEW"
     }
-  ]
+  ],
+  "independent_review_delta": {
+    "review_comment": 7482839421,
+    "reviewed_head": "54e9f7a9dac3f28a35cceb43a6089599d44933ec",
+    "verdict": "CHANGES_REQUESTED",
+    "findings": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 2
+    },
+    "disposition": "designer remediation only; all six targeted, independent delta verdict pending",
+    "scope": "only two existing design files; no experiment, labels, model, execution authorization",
+    "remediations": [
+      {
+        "id": "R36-P1-01",
+        "tasks": "A01",
+        "detail": "历史公式/证据crosswalk，实际完整序列反证与旧目标区分、等价反例和可证伪预测；无新区别NO_GO。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      },
+      {
+        "id": "R36-P1-02",
+        "tasks": "A02",
+        "detail": "全历史角色/曝光/近重复、私密custody overlap收据、逐源完整正负翻译语义及盲化fresh/retention固定人数与事实类别。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      },
+      {
+        "id": "R36-P1-03",
+        "tasks": "A03/B01/B02",
+        "detail": "A03 CPU-only；B01冻结真实合约；B02阶段0 exact GPU预检收据→阶段1，冻结reference与表示、方向权重、累积、token/时间/磁盘/VRAM预算。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      },
+      {
+        "id": "R36-P1-04",
+        "tasks": "B03/B04/H01",
+        "detail": "fresh及独立保护/retention硬配对，corpus指标与CI、HOLD失败；#13私密控制资格与实际formal inference分离，缺证据BLOCKED。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      },
+      {
+        "id": "R36-P2-01",
+        "tasks": "Z01",
+        "detail": "所有11节点终态屏障，BLOCKED可恢复/终态区分，C01/A01负向和H02默认DEFERRED明确。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      },
+      {
+        "id": "R36-P2-02",
+        "tasks": "B03/B04/C01/C02",
+        "detail": "每臂EXP-125 exact reuse guard，合格K64/无压缩等预算对照及净bytes/完整运行成本，严格Loop/Engram/宽度/合并重开条件。",
+        "state": "REMEDIATED_PENDING_INDEPENDENT_DELTA_REVIEW"
+      }
+    ]
+  }
 }
