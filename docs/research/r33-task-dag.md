@@ -420,3 +420,7 @@ graph TD
 
 
 F01新增L13的ANY研究候选入口，G01/G02同一准确候选与H01正式独立资格不变。L09改为H01+ANY(L08,L13)正向，基础bridge/exit不再重复；L03/L04原ANY增加L13，L14只在H01+L13正向后建立新的剪枝候选批次。L09/L14/L03/L04后继不回连既有F01/G01/G02/H01。旧L06负、L07/L08阻断保留。L10只表示原生运行时技术通过、固定免训练质量负；不得重跑或扫参。当前仅L11的CPU/数据/可行性READY；GPU preflight、训练与原生质量都需各自真实条件及#27准入。建议Loop按实际机会投入10–15%研究精力，现有非硬性比例不修改。原33节点结果无变化，本轮无新增实验或训练。
+
+## R33-LA2 wave23 实际终态（2026-12-07）
+
+L11实际冻结模型梯度可行性通过。L12实际训练两臂各8步、856目标token，原任务rc0，独立于训练代码的终态核验rc0。中→缅Loop相对base/single CE改善0.1220%/0.1064%，缅→中4.7403%/3.2193%；原双向各>=1%门槛不通过。L12=COMPLETE_SCOPED_ACTUAL_MATCHED_TRAINING_SELECTION_NEGATIVE；L13=BLOCKED_L12_NEGATIVE_SELECTION；L14/L09/L03/L04/H02暂缓，H01仍质量阻断。现有DAG无READY或RUNNING节点。未启动原生推理或新GPU任务，dev02仍未消费，不重跑或扫参。详细证据与方法见[wave23终态](r33/wave23-la2-l12-terminal.md)，机器DAG commit 3d5585634d06a4a98429ed8bb4d2783ed23cbecc。前文初始状态为历史记录。所有质量/容量/资源门槛不变；后续仅有新机制及未消费证据方可重新准入。
