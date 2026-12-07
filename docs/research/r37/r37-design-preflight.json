@@ -227,5 +227,468 @@
     "no actual data/labels/protected access",
     "no training, GPU, inference, teacher requests or independent review",
     "no materialized tasks or claims"
-  ]
+  ],
+  "delta": {
+    "base": "72b9575c76236945b551f2ca711773b8e1acfc60",
+    "review": "#30/7485255030",
+    "status": "STATIC_DELTA_CHECK_PASS_NOT_INDEPENDENT_ACCEPTANCE",
+    "topology_write_sets_gates_preserved": true,
+    "common_contract_bindings": 8,
+    "fixtures": [
+      {
+        "name": "all_negative_terminal",
+        "input": {
+          "d": "NO_GO",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "SKIPPED"
+        },
+        "expected": {
+          "a01": "NO_GO",
+          "selected": "none",
+          "q02": "SKIPPED",
+          "z": true,
+          "release": false
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "may_combine": false,
+          "selected": "none",
+          "q01": "SKIPPED",
+          "q02": "SKIPPED",
+          "release": false,
+          "z": true
+        }
+      },
+      {
+        "name": "direct_only_anchor",
+        "input": {
+          "d": "DIRECT_ONLY",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "PASS"
+        },
+        "expected": {
+          "anchor": "direct",
+          "selected": "best_single",
+          "release": true,
+          "z": true
+        },
+        "result": {
+          "anchor": "direct",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "both_eligible_deterministic_direct",
+        "input": {
+          "d": "BOTH_ELIGIBLE",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "PASS",
+          "rank": "direct"
+        },
+        "expected": {
+          "anchor": "direct",
+          "release": true
+        },
+        "result": {
+          "anchor": "direct",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "both_eligible_deterministic_donor",
+        "input": {
+          "d": "BOTH_ELIGIBLE",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "PASS",
+          "rank": "donor"
+        },
+        "expected": {
+          "anchor": "donor",
+          "release": true
+        },
+        "result": {
+          "anchor": "donor",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "donor_blocked_resumable",
+        "input": {
+          "d": "BLOCKED_RESUMABLE",
+          "n": "PASS",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "SKIPPED"
+        },
+        "expected": {
+          "hold": "A01_PREDECESSOR",
+          "release": false,
+          "z": false
+        },
+        "result": {
+          "hold": "A01_PREDECESSOR",
+          "release": false,
+          "z": false
+        }
+      },
+      {
+        "name": "memory_blocked_resumable",
+        "input": {
+          "d": "NO_GO",
+          "n": "BLOCKED_RESUMABLE",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "SKIPPED"
+        },
+        "expected": {
+          "hold": "A01_PREDECESSOR",
+          "z": false
+        },
+        "result": {
+          "hold": "A01_PREDECESSOR",
+          "release": false,
+          "z": false
+        }
+      },
+      {
+        "name": "donor_terminal_block_without_authority",
+        "input": {
+          "d": "BLOCKED_TERMINAL",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "SKIPPED"
+        },
+        "expected": {
+          "hold": "MISSING_TERMINAL_AUTHORITY",
+          "z": false
+        },
+        "result": {
+          "hold": "MISSING_TERMINAL_AUTHORITY",
+          "release": false,
+          "z": false
+        }
+      },
+      {
+        "name": "donor_terminal_block_authorized",
+        "input": {
+          "d": "BLOCKED_TERMINAL",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "SKIPPED",
+          "blocked_reason": true
+        },
+        "expected": {
+          "selected": "none",
+          "z": true,
+          "release": false
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "may_combine": false,
+          "selected": "none",
+          "q01": "SKIPPED",
+          "q02": "SKIPPED",
+          "release": false,
+          "z": true
+        }
+      },
+      {
+        "name": "donor_negative_memory_positive",
+        "input": {
+          "d": "NO_GO",
+          "n": "PASS",
+          "l": "NO_GO",
+          "n2": "PASS",
+          "l2": "SKIPPED",
+          "q": "PASS"
+        },
+        "expected": {
+          "anchor": "Fusion_unqualified",
+          "selected": "best_single",
+          "may_combine": false
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "donor_negative_loop_positive",
+        "input": {
+          "d": "NO_GO",
+          "n": "NO_GO",
+          "l": "PASS",
+          "n2": "SKIPPED",
+          "l2": "PASS",
+          "q": "PASS"
+        },
+        "expected": {
+          "anchor": "Fusion_unqualified",
+          "selected": "best_single",
+          "may_combine": false
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "both_positive_combo_material_gain",
+        "input": {
+          "d": "NO_GO",
+          "n": "PASS",
+          "l": "PASS",
+          "n2": "PASS",
+          "l2": "PASS",
+          "q": "PASS",
+          "combine_gain": true
+        },
+        "expected": {
+          "may_combine": true,
+          "selected": "combination"
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": true,
+          "selected": "combination",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "both_positive_combo_no_gain",
+        "input": {
+          "d": "NO_GO",
+          "n": "PASS",
+          "l": "PASS",
+          "n2": "PASS",
+          "l2": "PASS",
+          "q": "PASS"
+        },
+        "expected": {
+          "may_combine": true,
+          "selected": "best_single"
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": true,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "hard_negative_not_resurrected",
+        "input": {
+          "d": "NO_GO",
+          "n": "PASS",
+          "l": "PASS",
+          "n2": "HARD_NEGATIVE",
+          "l2": "PASS",
+          "q": "PASS",
+          "combine_gain": true
+        },
+        "expected": {
+          "may_combine": false,
+          "selected": "best_single"
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "gain_negative_no_interaction_exception",
+        "input": {
+          "d": "NO_GO",
+          "n": "PASS",
+          "l": "PASS",
+          "n2": "GAIN_NEGATIVE",
+          "l2": "PASS",
+          "q": "PASS",
+          "combine_gain": true
+        },
+        "expected": {
+          "may_combine": false,
+          "selected": "best_single"
+        },
+        "result": {
+          "anchor": "Fusion_unqualified",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "PASS",
+          "release": true,
+          "z": true
+        }
+      },
+      {
+        "name": "branch_blocked_resumable",
+        "input": {
+          "d": "PASS",
+          "n": "PASS",
+          "l": "NO_GO",
+          "n2": "BLOCKED_RESUMABLE",
+          "l2": "SKIPPED",
+          "q": "SKIPPED"
+        },
+        "expected": {
+          "hold": "C01_PREDECESSOR",
+          "z": false,
+          "release": false
+        },
+        "result": {
+          "anchor": "donor",
+          "a01": "PASS",
+          "hold": "C01_PREDECESSOR",
+          "release": false,
+          "z": false
+        }
+      },
+      {
+        "name": "private_qualification_unresolved",
+        "input": {
+          "d": "PASS",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "BLOCKED_RESUMABLE"
+        },
+        "expected": {
+          "q02": "BLOCKED_RESUMABLE",
+          "z": false,
+          "release": false
+        },
+        "result": {
+          "anchor": "donor",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "BLOCKED_RESUMABLE",
+          "release": false,
+          "z": false
+        }
+      },
+      {
+        "name": "formal_negative_no_release",
+        "input": {
+          "d": "PASS",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "NO_GO"
+        },
+        "expected": {
+          "release": false,
+          "z": true
+        },
+        "result": {
+          "anchor": "donor",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "NO_GO",
+          "release": false,
+          "z": true
+        }
+      },
+      {
+        "name": "formal_authorized_terminal_unqualified",
+        "input": {
+          "d": "PASS",
+          "n": "NO_GO",
+          "l": "NO_GO",
+          "n2": "SKIPPED",
+          "l2": "SKIPPED",
+          "q": "BLOCKED_TERMINAL",
+          "blocked_reason": true
+        },
+        "expected": {
+          "release": false,
+          "z": true
+        },
+        "result": {
+          "anchor": "donor",
+          "a01": "PASS",
+          "may_combine": false,
+          "selected": "best_single",
+          "q02": "BLOCKED_TERMINAL",
+          "release": false,
+          "z": true
+        }
+      }
+    ],
+    "selection_checks": 2,
+    "aggregate_caps": {
+      "cpu_min": 720,
+      "gpu_min": 630,
+      "new_free_generation_requests": 2174
+    },
+    "interaction_exception": "DISABLED",
+    "limitations": [
+      "fixtures model decision logic, not live ADS reducer or actual runtime",
+      "no model/data/teacher/GPU/implementation or new independent review",
+      "prior source AST and geometry preserved, not rerun"
+    ]
+  }
 }
