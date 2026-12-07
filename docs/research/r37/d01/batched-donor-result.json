@@ -1,0 +1,125 @@
+{
+  "batch_expert_loads": 13,
+  "batch_original_ids": [
+    26,
+    28,
+    29,
+    52,
+    71,
+    77,
+    87,
+    89,
+    92,
+    99,
+    110,
+    111,
+    113
+  ],
+  "batch_seconds": 0.5910713770135771,
+  "chunk": 16,
+  "limits": [
+    "Ten states from two exposed fixed-prefix sources, prompt chunk endpoints plus first prefix; not all token states or representative training batch.",
+    "Scalar first and batch second, uncontrolled warm-cache timing; compare expert load counts as causal work, not guaranteed wall-clock gain.",
+    "No actual GPU transfer, training/backward or full model inference; no resource admission or new hyperparameter search."
+  ],
+  "max_relative_error": 8.830939464132825e-07,
+  "n": 10,
+  "peak_rss_kib": 512088,
+  "scalar_expert_loads": 17,
+  "scalar_original_ids": [
+    111,
+    71,
+    71,
+    87,
+    99,
+    77,
+    113,
+    28,
+    29,
+    26,
+    52,
+    52,
+    110,
+    71,
+    29,
+    89,
+    92
+  ],
+  "scalar_seconds": 0.7670988489990123,
+  "source_result_sha256": "9a98d34cf14602fe0bfc099963ae5b36fbc10d84adb80721cec9f174f48236f9",
+  "speedup_observed": 1.297810854714069,
+  "states": [
+    {
+      "direction": "zh-my",
+      "id": "SNT.207432.4406",
+      "phase": "prefill",
+      "position": 32,
+      "state_sha256": "0ddf173f02c0ce0b6e513621c5d4d482d91dd2834935b1649ea7cbab160b6f87"
+    },
+    {
+      "direction": "zh-my",
+      "id": "SNT.207432.4406",
+      "phase": "prefill",
+      "position": 43,
+      "state_sha256": "f177a4cdfcb0c868da771fa634c32ba8b1c6e0ca3688fbe9c0e24eaa8820902e"
+    },
+    {
+      "direction": "zh-my",
+      "id": "SNT.207432.4406",
+      "phase": "fixed_prefix",
+      "position": 44,
+      "state_sha256": "e105e10096270df0c874af3cf5569944fcf94e4df72bb4565e43605cdabdbeb4"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 32,
+      "state_sha256": "6a3230f126702cd9ef9bd87dc0d4d7213927c34aa8a2f7bca5207c9e28dedea5"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 64,
+      "state_sha256": "c9a14fb625d4cabc5da8323d4d5360593f995e1abc3c0c92e460878ecc9f273a"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 96,
+      "state_sha256": "76c3165354b75b0d0aae9b80fc19f8163507d1f2a530635105a715aacebc9dce"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 128,
+      "state_sha256": "ee1a779c5117c57bef3e81359cc47fb8b936682144f2d74803fbd3cb27e769d0"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 160,
+      "state_sha256": "8fdfedeaf637b3e64d10733263c7a6940952773e6c0dfd21d1d027f76e37eaf6"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "prefill",
+      "position": 172,
+      "state_sha256": "cb0d7db98f5717b8b5667dd7ddfcb690b1428a7a874b7b2717bebcad787d5c47"
+    },
+    {
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "phase": "fixed_prefix",
+      "position": 173,
+      "state_sha256": "f9a925f421cb6bfa787e8974d9c5760a18fbce69082e80973d5ebe9b613e6303"
+    }
+  ],
+  "status": "ACTUAL_FIXED_CHUNK_REAL_WEIGHT_DIAGNOSTIC",
+  "teacher_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619"
+}
