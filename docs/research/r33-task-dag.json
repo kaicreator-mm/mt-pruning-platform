@@ -53,9 +53,9 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [
-      "L11"
+      "L12"
     ],
-    "no_claim": "R33-LA2 structural extension (38 nodes) with reused L10 actual technical receipt/untrained quality negative; L11 bounded CPU/data ready; L12/L13 conditional, L14 deferred. No new training, GPU admission or candidate promotion.",
+    "no_claim": "L11 actual frozen packed model gradient/identity feasibility passed; L12 ready under shared lease, no final training or native quality candidate yet.",
     "loop_research_guidance": "Prioritize L11 when no credible P0 node ready; proposed 10–15% opportunistic research effort, existing nonbinding effort_percent unchanged. No GPU reservation without evidence or preemption."
   },
   "historical_negative_boundaries": [
@@ -602,7 +602,7 @@
       "accept": "固定L15–18/两轮/Top8/no MTP；明确同输入教师块目标或对齐logits/CE，禁止错配hidden target；保护和双向训练角色、未消费源证据；真实权重可行性、预先冻结rank/loss/增量收益及资源门槛",
       "stop": "无真实目标、无可行梯度/导出路径或16GiB不可行则HOLD；不因数据量扩大训练、不做全模型预训练、不用历史dev/outcome或native200/#13训练",
       "condition": "L10技术正向是所需证据，允许原免训练质量负终态；仅CPU准备READY，GPU preflight需冻结合同及#27独立准入；E02仅实际覆盖缺口时消费",
-      "state": "READY_BOUNDED_CPU_DATA_AND_FEASIBILITY"
+      "state": "COMPLETE_SCOPED_ACTUAL_DATA_AND_FROZEN_MODEL_GRADIENT_FEASIBILITY_PASS"
     },
     {
       "id": "L12",
@@ -616,7 +616,7 @@
       "accept": "off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行",
       "stop": "真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译",
       "condition": "L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base",
-      "state": "CONDITIONAL"
+      "state": "READY_FROZEN_MATCHED_ACTUAL_TRAINING_LEASE_REQUIRED"
     },
     {
       "id": "L13",
@@ -1601,6 +1601,44 @@
       "quality_gate_passed": false,
       "admitted": false,
       "next": "Retain isolated full-block runtime as research infrastructure, close fixed untrained configuration; no sweep, native200 or deployment. Distinct trained multi-block bridge/exit requires explicit evidence-based new study with matched nonloop control and fresh source roles; wave17 single-pass lead separate. Original L06/L07/L08 gates unchanged."
+    },
+    "wave20": {
+      "status": "COMPLETE_SCOPED_ACTUAL_DATA_AND_FROZEN_MODEL_GRADIENT_FEASIBILITY_PASS",
+      "receipt": "a4a5f81e55832f04e0482eaf531dd1069d4cbaf8",
+      "data_job": "job_01M97CPN9W002GAM3S625Z9ZCX",
+      "plan_sha256": "d4cab018962dbc3990f0d68678fbd06bfb2bf1799ce85511e95f72259beb5b8b",
+      "fit_sources": 16,
+      "fit_tokens": 856,
+      "selection_sources": 8,
+      "selection_tokens": 435,
+      "known_held_sources": 616,
+      "prospective_panel_commit": "99d4438f429b1ee737819ff189e74d9668e51a53",
+      "panel_audit_job": "job_01M97CTTBR00AE4FQA23ANW1GA",
+      "panel_audit_sha256": "9fb6a2a53a1baa8723c19a50ee12e858f1b415eb355da7e25d999ae00aa033db",
+      "prospective_sources": 16,
+      "known_source_count": 4240,
+      "exact_overlap": 0,
+      "max_lexical_similarity": 0.625,
+      "preflight_code": "f9e4ed1380e1d816fff7836a42db96b430813b18",
+      "preflight_job": "job_01M97D04H400C78F0BF31S6T4A",
+      "readback_job": "job_01M97D59RK00KRJ6MS9EPYWJ5J",
+      "preflight_result_sha256": "460d0e774135ff61d27312caeb49cf8b6b884092865005db7124a96ca57efb13",
+      "frozen_buffers": 766,
+      "packed_bytes": 11288874752,
+      "params_per_arm": 18433,
+      "zero_init_hidden_logits_exact": true,
+      "actual_transient_steps_per_arm": 2,
+      "peak_reserved_mib": [
+        11348,
+        11350
+      ],
+      "gate_gradient_after_bridge_update": [
+        0.00595452543348074,
+        0.0041869268752634525
+      ],
+      "l12_code": "dfcb3995c101f8a67bacc80a81d80091dec22f9b",
+      "admitted_for_native": false,
+      "next": "L12 exact one-epoch 8-step matched training under #27 from fresh original initialization. If local gate negative close, no L13. No independent quality or native parity claim."
     }
   },
   "amendment": {
