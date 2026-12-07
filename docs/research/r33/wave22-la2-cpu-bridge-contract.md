@@ -1,0 +1,11 @@
+# R33-LA2 wave22 — parallel CPU contract (non-terminal)
+ 
+L12 original job job_01M97DKD59006WHE78WYBTJ8WC continued without duplicate dispatch or lease changes. Read-only job job_01M97E52EQ00ZJ5YH6Z684EJAC rc0: single 8/8 and loop 8/8 steps recorded, last gradient norms 1.2129728794 / 2.3716626167, peak reserved 11378 / 11380 MiB; GPU 11771 MiB, 12%. No result.json at readback; selection and terminal frozen-weight verification not yet confirmed. No L13 admission.
+
+Parallel CPU contract: scripts/r33/r33_la2_bridge_cpu_contract.py, commit e1898a78e156f9266548e0cb7e80ecfcef84302f. Executed in assistant CPU environment, PyTorch 2.10.0+cpu, NumPy 2.3.5. Existing Bridge class extracted from fetched L11 trainer (blob c9425291726f29041817f87976a7f1bf753e885f), only four explicit device keywords redirected to CPU, deterministic synthetic five-token 2048-wide block. Local Git clone unavailable due DNS; class text copied from connector source, not full repository checkout. Independent NumPy row-major little-endian sidecar comparison:
+ 
+- 18433 parameters / 73732 bytes, zero-init single and loop exact hidden equality.
+- Max absolute delta error single 2.421438694e-7, loop 1.862645149e-7, zero-base 0. Gate and 0.1 norm cap checked per token.
+- Final synthetic FP32-to-FP16 rounding max single 0.00132179260, loop 0.00168418884. Not actual native tolerances, not real model or GGML results.
+ 
+Methodology: independently verify exported tensor order/shape and graph equations before spending GPU time. Separate adapter equation error, activation rounding error, quantized kernel drift, KV/runtime drift and end-to-end generation quality. Same-prefix paired adapter-on minus adapter-off deltas should be compared at h0/h1/reentry/gate/exit/logits with matching token and position IDs, and report absolute and relative errors, not an arbitrary relative threshold when delta is near zero. Treat synthetic tests as software evidence only. Retain actual L12 gate (both directions vs base and matched single, >=1% CE improvement, worst <=5% regression); if negative close this exact configuration without native build or sweep. Actual free generation and resource checks only after positive terminal verification. No new candidate or quality promotion, no change to frozen DAG, no new EXP number for this nonterminal support activity.
