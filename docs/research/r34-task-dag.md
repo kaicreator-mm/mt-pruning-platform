@@ -55,3 +55,11 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 - B05 COMPLETE_SCOPED：实际A03几何导出理论预算。单MoE物理块217,597,184–243,549,440B；共享4个物理块毛节省0.870–0.974GB（未实现），旧额外4逻辑循环无权重节省、32额外专家调用及16MiB KV@2048。FFN768->640不满足down量化行256对齐，不能声称可部署；768->512仅几何毛节省2.860GB，质量未知。非路由F16→Q8_0理论1.097GB，未经真实验证。记忆必须计入索引/权重/缓存并证明替代功能。四路线明确独立对照和NO_GO。
 - [机器结果](r34/wave03-task-and-cost-evidence.json) 86c49f5e43adbea042d2b3a6ce1a196bf14a22d2；[任务机制及替代矩阵](r34/wave03-task-mechanism-substitution.md) a1a0adb5fcf085fe74baaeb2912b312494c14999。实际只读CPU job_01M97MMAP10040WF2B54EYRJ94 / corrected job_01M97MNHMD00ZXAJFRQNMT1Y2D rc0。V100初查0MiB/0%，无新推理、训练或候选。640对齐缺陷已修正代码和结果；原质量/容量门槛未改。
 - C01–C04 READY（只进行有界方案设计及GO/NO_GO评估），D01条件等待，最多选两条或0；最新JSON 03f4c89465d6b5857e3d9798254b5b34ddf9ff08。Loop与N-gram仍重点研究但不预设晋级，禁止重跑旧负配置。
+
+## wave04 / EXP-287 实际进展
+
+- C01 COMPLETE_SCOPED NO_GO：真实神经元对齐/专家合并及剪枝前功能迁移区别于旧线性输出方案，但尚无可安全替换的donor/recipient组证据；不重跑I16/I42/D02。
+- C02 COMPLETE_SCOPED NO_GO：保留48逻辑访问、物理层共享+每访问适配是不同于额外循环的方向，尚无跨层同输入等价可替代层对；不随意挑层或重复L02/L06/L12。C03 COMPLETE_SCOPED NO_GO：条件语义记忆有价值但缺足够覆盖和参数替代证据；外部事实模块保留为独立资产，不重跑N02/N06/侧车。
+- C04 COMPLETE_SCOPED GO_DESIGN_ONLY：实际F16 K128原始source header读取、mask/形状检查及native量化小切片验证成功。16/16抽样专家原始F16→Q4字节精确重现Fusion，Q6误差均降低，平均7.1076%→1.7697%；六Attention Q8抽样相对权重误差0.5336–0.5693%。非翻译质量。提出等payload两臂：共同192 Attention F16→Q8_0，24同层Q4_K Down或Gate bank从原始F16提升Q6_K。各理论payload11,062,382,336B，节省226,492,416B，保留全部专家数量/已训练dense/shared/其余550张量；不从Q4反量化升位。D02须完整来源和全部目标Q4字节复验，D01先冻结鲜源双向和资源语义门槛。
+- [实际切片结果](r34/wave04-c04-quant-source-screen.json) 2c0cd39f2e6fd8b8888ed31a74ffd022bf34a463，job_01M97QR4HV00AVKNYJAHP2XEZM rc0；[方案及退出决策](r34/wave04-mechanism-portfolio.md) 0f6bdee878b7e14fa7e25a65d119b27bc715a7a0。V100初查0MiB/0%，CPU小切片设计可行性，无新模型/推理/训练；未重hash全部源权重。
+- D01 READY（最多C04一条或0，冻结两等字节臂和真实评估，未准入D02），最新JSON 60559aa9b5e15fe1d3de85632f29d107ddd7427f，原门槛不变。三个NO_GO是本波准入结论，非技术一般不可行。
