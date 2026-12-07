@@ -53,7 +53,7 @@
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
     "next_ready": [],
-    "no_claim": "Wave18 public implementation study, actual source/header readbacks and synthetic architecture contract pass; no native block-loop execution, candidate placement selected, training or GPU admission. 33 task states/gates unchanged."
+    "no_claim": "Wave19 actual full-block runtime and native witness pass, untrained 16-source bilingual quality negative. No promoted candidate; 33 original task states and gates unchanged. No currently ready mandatory node."
   },
   "historical_negative_boundaries": [
     "I17 variable width routing proxy below threshold; new objective and actual functional evidence required",
@@ -1437,6 +1437,84 @@
       ],
       "admitted": false,
       "next": "Propose separately scoped full-block study only with evidence-selected core, native physical/virtual slot mapping and conservative MoE copy, fixed two-pass original-input reentry/RMS/exit, off parity, new source-group matched free generation. No native patch/GPU/large training yet; defer MTP/hybrid KV/physical replacement. Wave17 single-pass lead remains separate."
+    },
+    "wave19": {
+      "status": "COMPLETE_SCOPED_ACTUAL_FULL_BLOCK_RUNTIME_POSITIVE_UNTRAINED_QUALITY_NEGATIVE",
+      "study": "LA1-BLOCK-01",
+      "receipt": "7027fd14904c2c3036e17372ed06491b7d89c396",
+      "runtime_code_commit": "796063d030987133d6bae6ce561312b954c28317",
+      "build_job": "job_01M97AXQ1N00M74R556GM9W06N",
+      "build_result_sha256": "8675f7daed1cd827f1d3d483b4877f9f59f2811624b6de60c00d463869b3ac59",
+      "library_sha256": "83b518440e0c5cd87cc2a5b90dfe8f459acff1dba3fc0830d19e2f21ffae69f4",
+      "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "configuration": {
+        "physical": 48,
+        "logical": 52,
+        "window": [
+          15,
+          19
+        ],
+        "passes": 2,
+        "carry": 0.125,
+        "exit": 0.25,
+        "context": 2048,
+        "gpu_layers": 999,
+        "mtp": false
+      },
+      "witness_job": "job_01M97B8JAV007DCTE0DTE6QSWT",
+      "witness_readback_job": "job_01M97BBTE800YS14A9R6ZDMGG7",
+      "witness_result_sha256": "d7e8214685604542f4059c677c83be06d97deb6125ce99908101b04e4fe72e25",
+      "off_exact": 2,
+      "identity_exact": 2,
+      "witness_eos": 8,
+      "witness_raw_verified": 20,
+      "nonzero_logit_relative_l2": [
+        0.03358435395660164,
+        0.03524455611520782
+      ],
+      "cuda_model_buffer_mib": 10633.17,
+      "kv_mib": [
+        192,
+        208
+      ],
+      "panel_commit": "b33a920ff61e412bfdb5adbe3243c42ad6a49eaa",
+      "panel_job": "job_01M97BG61G00BHBMXK8A7V3T9W",
+      "panel_readback_job": "job_01M97BJ83H00RX8F32EJFA0VVD",
+      "panel_result_sha256": "7ba4797bc864dec8c69a0bac0798a596c01a5933fcd7f0ac2c4d1ca8ef7bdbc3",
+      "source_groups": 16,
+      "known_source_strings": 4214,
+      "exact_source_overlap": 0,
+      "eos": 32,
+      "raw_verified": 66,
+      "chrf": {
+        "zh-my": [
+          55.8270486661914,
+          57.056629708910414
+        ],
+        "my-zh": [
+          45.88913021741973,
+          44.83969174773602
+        ]
+      },
+      "decode_tok_s": {
+        "zh-my": [
+          111.38633300484956,
+          104.14460826005603
+        ],
+        "my-zh": [
+          106.92628200209273,
+          99.51192952565151
+        ]
+      },
+      "sampled_peak_mib": [
+        11231,
+        11251
+      ],
+      "semantic_regression": "dev01-11 battery charge -> voltage",
+      "runtime_witness_passed": true,
+      "quality_gate_passed": false,
+      "admitted": false,
+      "next": "Retain isolated full-block runtime as research infrastructure, close fixed untrained configuration; no sweep, native200 or deployment. Distinct trained multi-block bridge/exit requires explicit evidence-based new study with matched nonloop control and fresh source roles; wave17 single-pass lead separate. Original L06/L07/L08 gates unchanged."
     }
   },
   "amendment": {
