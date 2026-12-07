@@ -48,3 +48,10 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 - B03 COMPLETE_SCOPED：3008保留专家层键、160实际源组。双向路由质量差异train/dev的47层中位Pearson prefill .983091/decode .972827，top8绝对差重合中位7/8；train跨阶段中位Pearson仅.294982。描述性phase关联，非语言专家所有权。I40四zh-my源、32状态等源权重oracle，deleted/redistribution重要性随层变化；无my-zh因果泛化，无安全替代证据。
 - [实际机器结果](r34/wave02-functional-evidence.json) eebab6be75d739fd8aa3e93d2fd043fe3a5370a7、[解释与边界](r34/wave02-functional-understanding.md) c97bad1ebe9994fb6d02ac7711f786f4a8f8ca0e。实际只读CPU job_01M97JAH1V00R4XK6GP3MNHRJ0 rc0；GPU11923MiB/52%在用，无新推理/训练/抢占。
 - B04 READY（基于普通翻译任务与源文事实的能力机制crosswalk），B05后才进入四C路线。尚无跨层共享因果证据或N-gram语义替代证明，不新增GPU实验。最新JSON ea2fdc9ffcf0dc8b138f66e3a1059ce77baac5a2；原门槛不变。
+
+## wave03 / EXP-286 实际进展
+
+- B04 COMPLETE_SCOPED：实际读取6个历史任务cohort、101个唯一源ID（I52/I56同32源，I57重合1）。I33语义改变的3个request/commitment对Fusion译文完全相同、teacher均不同；I31数字改写12对中2对token及译文相同；E02实际旧源文事实裁决重新计数，PF恢复zh-my5/my-zh3，保留已通过命名事实3/7，其他历史面板仍严重collateral，非产品通过。词汇/表示/语义关系/事实组合/生成连续性/方向训练差异与已知功能证据建立crosswalk，不宣称专家语义归属或新金标。
+- B05 COMPLETE_SCOPED：实际A03几何导出理论预算。单MoE物理块217,597,184–243,549,440B；共享4个物理块毛节省0.870–0.974GB（未实现），旧额外4逻辑循环无权重节省、32额外专家调用及16MiB KV@2048。FFN768->640不满足down量化行256对齐，不能声称可部署；768->512仅几何毛节省2.860GB，质量未知。非路由F16→Q8_0理论1.097GB，未经真实验证。记忆必须计入索引/权重/缓存并证明替代功能。四路线明确独立对照和NO_GO。
+- [机器结果](r34/wave03-task-and-cost-evidence.json) 86c49f5e43adbea042d2b3a6ce1a196bf14a22d2；[任务机制及替代矩阵](r34/wave03-task-mechanism-substitution.md) a1a0adb5fcf085fe74baaeb2912b312494c14999。实际只读CPU job_01M97MMAP10040WF2B54EYRJ94 / corrected job_01M97MNHMD00ZXAJFRQNMT1Y2D rc0。V100初查0MiB/0%，无新推理、训练或候选。640对齐缺陷已修正代码和结果；原质量/容量门槛未改。
+- C01–C04 READY（只进行有界方案设计及GO/NO_GO评估），D01条件等待，最多选两条或0；最新JSON 03f4c89465d6b5857e3d9798254b5b34ddf9ff08。Loop与N-gram仍重点研究但不预设晋级，禁止重跑旧负配置。
