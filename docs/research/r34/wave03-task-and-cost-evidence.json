@@ -1,0 +1,260 @@
+{
+  "cohort_sizes": {
+    "e02": 32,
+    "i31": 12,
+    "i33": 6,
+    "i52": 32,
+    "i56": 32,
+    "i57": 20
+  },
+  "cost_model": {
+    "attention_f16_to_q8_0_hypothetical_saving_bytes": 849346560,
+    "dense_shared_f16_to_q8_0_hypothetical_saving_bytes": 247726080,
+    "expert_ffn_width_768_to_640_payload_saving_bytes": 1430126592,
+    "expert_width_note": "Theoretical uniform width reduction if compatible quant rows/loader, no router change; actual runtime and quality untested.",
+    "fusion_file_bytes": 11294002976,
+    "fusion_payload_bytes": 11288874752,
+    "kv_48_logical_ctx2048_bytes": 201326592,
+    "kv_extra4_logical_ctx2048_bytes": 16777216,
+    "logical_kv_per_token_bytes": 2048,
+    "memory_break_even_note": "Net payload saving subtract all learned memory, lookup index, adapters and runtime persistent data; KV and traffic separate; not a proposed expert count change.",
+    "memory_break_even_per_removed_block_bytes": [
+      217597184,
+      243549440
+    ],
+    "per_moe_block_payload_bytes": {
+      "q4_down": 217597184,
+      "q6_down": 243549440
+    },
+    "physical_block_share_savings_1": {
+      "q4_down": 217597184,
+      "q6_down": 243549440
+    },
+    "physical_block_share_savings_4_range": [
+      870388736,
+      974197760
+    ],
+    "routed_visits_47x8": 376,
+    "routed_visits_extra4x8": 32
+  },
+  "digits_text_identity": {
+    "pairs": 12,
+    "same_text": 2,
+    "token_exact": 2
+  },
+  "e02_named_fact_transitions": {
+    "my-zh": {
+      "n": 16,
+      "transition": {
+        "F>F": 3,
+        "F>P": 3,
+        "H>H": 3,
+        "P>P": 7
+      }
+    },
+    "my-zh/numeric": {
+      "n": 4,
+      "transition": {
+        "F>F": 1,
+        "F>P": 1,
+        "H>H": 2
+      }
+    },
+    "my-zh/ordinary": {
+      "n": 4,
+      "transition": {
+        "F>F": 1,
+        "H>H": 1,
+        "P>P": 2
+      }
+    },
+    "my-zh/relation": {
+      "n": 4,
+      "transition": {
+        "F>P": 1,
+        "P>P": 3
+      }
+    },
+    "my-zh/term": {
+      "n": 4,
+      "transition": {
+        "F>F": 1,
+        "F>P": 1,
+        "P>P": 2
+      }
+    },
+    "zh-my": {
+      "n": 16,
+      "transition": {
+        "F>F": 4,
+        "F>H": 2,
+        "F>P": 5,
+        "H>H": 2,
+        "P>P": 3
+      }
+    },
+    "zh-my/numeric": {
+      "n": 4,
+      "transition": {
+        "F>F": 2,
+        "F>P": 2
+      }
+    },
+    "zh-my/ordinary": {
+      "n": 4,
+      "transition": {
+        "F>P": 1,
+        "H>H": 1,
+        "P>P": 2
+      }
+    },
+    "zh-my/relation": {
+      "n": 4,
+      "transition": {
+        "F>F": 2,
+        "F>P": 1,
+        "H>H": 1
+      }
+    },
+    "zh-my/term": {
+      "n": 4,
+      "transition": {
+        "F>H": 2,
+        "F>P": 1,
+        "P>P": 1
+      }
+    }
+  },
+  "i56_text_identity": {
+    "my-zh": {
+      "chrF": {
+        "fusion": 27.93738331715336,
+        "interaction": 3.0192176029682614,
+        "mask_base_delta": 2.863738635790586,
+        "mask_trained_delta": 5.882956238758847,
+        "primary_fusion": 33.820339555912206,
+        "primary_mp": 27.988218199071298,
+        "robust_mp": 25.124479563280712,
+        "teacher": 33.19637543227115
+      },
+      "fusion_pf_same_text": 1,
+      "n": 16,
+      "teacher_fusion_same_text": 0,
+      "teacher_pf_same_text": 0
+    },
+    "zh-my": {
+      "chrF": {
+        "fusion": 41.77542982650907,
+        "interaction": -0.8729911194447553,
+        "mask_base_delta": 4.678035195329905,
+        "mask_trained_delta": 3.8050440758851494,
+        "primary_fusion": 45.58047390239422,
+        "primary_mp": 42.649910539673705,
+        "robust_mp": 37.9718753443438,
+        "teacher": 48.175483190594655
+      },
+      "fusion_pf_same_text": 0,
+      "n": 16,
+      "teacher_fusion_same_text": 0,
+      "teacher_pf_same_text": 0
+    }
+  },
+  "limits": "Text identity not semantic labels. E02 uses prior scoped builder verdicts, not new independent adjudication. Source IDs overlap is not full near-duplicate test. Cost estimates are geometry arithmetic, not new execution or quality. No new inference.",
+  "n02": {
+    "eligible_entries": 12,
+    "screen_gate": {
+      "my-zh": false,
+      "zh-my": false
+    },
+    "stats": {
+      "dev/my-zh": {
+        "abstained_conflict": 0,
+        "coverage": 0.075,
+        "eligible_entries": 10,
+        "reference_occurs": 14,
+        "selected": 15,
+        "sources": 200,
+        "unrelated_occurs": 3,
+        "with_candidate": 15
+      },
+      "dev/zh-my": {
+        "abstained_conflict": 0,
+        "coverage": 0.02,
+        "eligible_entries": 2,
+        "reference_occurs": 4,
+        "selected": 4,
+        "sources": 200,
+        "unrelated_occurs": 0,
+        "with_candidate": 4
+      },
+      "train/my-zh": {
+        "abstained_conflict": 0,
+        "coverage": 0.109,
+        "eligible_entries": 10,
+        "reference_occurs": 92,
+        "selected": 109,
+        "sources": 1000,
+        "unrelated_occurs": 8,
+        "with_candidate": 109
+      },
+      "train/zh-my": {
+        "abstained_conflict": 0,
+        "coverage": 0.021,
+        "eligible_entries": 2,
+        "reference_occurs": 19,
+        "selected": 21,
+        "sources": 1000,
+        "unrelated_occurs": 1,
+        "with_candidate": 21
+      }
+    },
+    "total_entries": 856
+  },
+  "overlap_by_source_id": {
+    "i31/e02": 0,
+    "i31/i33": 0,
+    "i31/i52": 0,
+    "i31/i56": 0,
+    "i31/i57": 0,
+    "i33/e02": 0,
+    "i33/i52": 0,
+    "i33/i56": 0,
+    "i33/i57": 0,
+    "i52/e02": 0,
+    "i52/i56": 32,
+    "i52/i57": 1,
+    "i56/e02": 0,
+    "i56/i57": 1,
+    "i57/e02": 0
+  },
+  "pins": {
+    "r32-capability-recovery-v2/i31-myanmar-digit-pair-v1/result.json": "beae8b63ec0015b87ab86afa29d113ef6f3d51b8a5258053eb945a99b8982319",
+    "r32-capability-recovery-v2/i33-speech-act-transfer-v1/result.json": "6923a5349440e26d9a204c2bfebacdfba786b27e6d163a38cf34157510a2ca54",
+    "r32-capability-recovery-v2/i52-neural-gap-v1/result.json": "1c35728430a85d15d99ede14a6f7ed78df1fb72c39452e42185e37e129279de2",
+    "r32-capability-recovery-v2/i56-primary-transfer-v1/paired-result.json": "0ce0d7a263cbf7c21f07de986347ec91e6edc471af4724542c1c1a7f9f60f6bc",
+    "r32-capability-recovery-v2/i57-primary-retention-v1/result.json": "6f01d792f45cbd19b29e19a2d4ee35aaed7e9a035ce085076cdd7673144eb806",
+    "r33-evidence-v1/e02-common-gap-v1/e02-baseline-fact-review.json": "d286488d018f4e0b52dcfc488e9236799ae00278c1b3d76298b1e9ae862efeaa",
+    "r33-evidence-v1/e02-common-gap-v1/paired-result.json": "4ca685712a3154802f06531554276cdf64d59f9de13078380f74bf8ad2bb6f15",
+    "r33-evidence-v1/wave02/n02.json": "1054af85c71706affea561b0b4ca8a33257046cdca10f28c19bc67fcf621d05a"
+  },
+  "speech_act_text_identity": {
+    "completed": {
+      "fusion_same_text": 0,
+      "pairs": 3,
+      "teacher_same_text": 0
+    },
+    "future_commitment": {
+      "fusion_same_text": 1,
+      "pairs": 1,
+      "teacher_same_text": 0
+    },
+    "request": {
+      "fusion_same_text": 2,
+      "pairs": 2,
+      "teacher_same_text": 0
+    }
+  },
+  "status": "ACTUAL_STORED_TASK_EVIDENCE_AND_ANALYTICAL_COSTS",
+  "execution_job": "job_01M97MMAP10040WF2B54EYRJ94",
+  "code_blob": "9307403dfc3c8d0b34c2d90eec2bf402b7e61a0d"
+}
