@@ -10,8 +10,11 @@
   "cost_model": {
     "attention_f16_to_q8_0_hypothetical_saving_bytes": 849346560,
     "dense_shared_f16_to_q8_0_hypothetical_saving_bytes": 247726080,
-    "expert_ffn_width_768_to_640_payload_saving_bytes": 1430126592,
-    "expert_width_note": "Theoretical uniform width reduction if compatible quant rows/loader, no router change; actual runtime and quality untested.",
+    "expert_ffn_width_768_to_512_existing_down_quant_row_aligned": true,
+    "expert_ffn_width_768_to_512_geometry_saving_bytes": 2860253184,
+    "expert_ffn_width_768_to_640_existing_down_quant_row_aligned": false,
+    "expert_ffn_width_768_to_640_ideal_unaligned_saving_bytes": 1430126592,
+    "expert_width_note": "640 is NOT aligned to current Q4_K/Q6_K down rows (256-element block); ideal saving is not a valid current GGUF layout. 512 aligned arithmetic only, loader/quality untested; no router change or candidate admission.",
     "fusion_file_bytes": 11294002976,
     "fusion_payload_bytes": 11288874752,
     "kv_48_logical_ctx2048_bytes": 201326592,
@@ -255,6 +258,7 @@
     }
   },
   "status": "ACTUAL_STORED_TASK_EVIDENCE_AND_ANALYTICAL_COSTS",
-  "execution_job": "job_01M97MMAP10040WF2B54EYRJ94",
-  "code_blob": "9307403dfc3c8d0b34c2d90eec2bf402b7e61a0d"
+  "execution_job": "job_01M97MNHMD00ZXAJFRQNMT1Y2D",
+  "code_blob": "71c82eb84a1af399bb95637209a5f4dfd0c4536c",
+  "predecessor_result": "7ecb5fe9330db37280b93948d14a34b793e37662"
 }
