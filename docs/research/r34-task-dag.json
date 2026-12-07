@@ -133,7 +133,7 @@
       "deliverable": "基于已知数据、错误/正确对照构建任务到组件的可证伪解释，区分词汇/关系/事实/生成",
       "accept": "两方向分别标明共同能力、差异、不可归因；仅决策所需的新证据",
       "stop": "不训练评测集，不以单个错误定机制",
-      "state": "READY_REUSE_TASK_GROUNDED_EVIDENCE"
+      "state": "COMPLETE_SCOPED_ACTUAL_TASK_GROUNDED_CAPABILITY_CROSSWALK"
     },
     {
       "id": "B05",
@@ -146,7 +146,7 @@
       "deliverable": "从历史与B证据建立可替代资源矩阵、成本模型、候选优先级及路线退出判据",
       "accept": "对每条路线明确可替代功能、控制、真实物理收益假设和不能证明项",
       "stop": "没有可证伪新假设则停止该路线，不要求完整可解释性",
-      "state": "CONDITIONAL"
+      "state": "COMPLETE_SCOPED_GEOMETRY_COST_AND_SUBSTITUTION_MATRIX"
     },
     {
       "id": "C01",
@@ -159,7 +159,7 @@
       "deliverable": "提出不同于已失败线性输出/局部KD的知识迁移或合并方案",
       "accept": "固定K64范围，真实参数迁移可实现、对照与预算、可验证功能；逐项去重",
       "stop": "无不同机制/成本不可行则NO_GO",
-      "state": "CONDITIONAL"
+      "state": "READY_BOUNDED_DESIGN"
     },
     {
       "id": "C02",
@@ -172,7 +172,7 @@
       "deliverable": "基于跨层/跨轮功能相似证据设计物理共享或可迁移状态，等字节/等计算对照",
       "accept": "区分激活稀疏与物理缩小，独立KV/位置/初始化及真实成本；不重复L02/L06/L12",
       "stop": "无替代证据或循环额外成本不值则NO_GO",
-      "state": "CONDITIONAL"
+      "state": "READY_BOUNDED_DESIGN"
     },
     {
       "id": "C03",
@@ -185,7 +185,7 @@
       "deliverable": "源绑定词汇/术语/固定表达或可训练条件记忆，明确Unicode/token语义、检索歧义、拒绝机制",
       "accept": "区分外部规则、内部记忆、推测解码；对比相同预算参数；证明可替代功能而非命中率",
       "stop": "不重复N02/N06/静态残差/已失败侧车，低覆盖则NO_GO",
-      "state": "CONDITIONAL"
+      "state": "READY_BOUNDED_DESIGN"
     },
     {
       "id": "C04",
@@ -198,7 +198,7 @@
       "deliverable": "比较不同学生架构、混合精度与FFN维度等等资源选择，审查既有实验与训练预算",
       "accept": "可实现候选、数据/许可/模型身份、真实质量成本比较；超出原容量仅列方案待Owner授权",
       "stop": "不可部署/无法公平评价则NO_GO",
-      "state": "CONDITIONAL"
+      "state": "READY_BOUNDED_DESIGN"
     },
     {
       "id": "D01",
@@ -329,6 +329,40 @@
       "new_inference": false,
       "new_training": false,
       "next": "B04 actual bilingual task mechanism crosswalk, B05 substitution decision; no C/D or GPU admission."
+    },
+    "wave03": {
+      "status": "ACTUAL_B04_AND_ANALYTICAL_B05_SCOPED_COMPLETE",
+      "experiment": "EXP-286",
+      "code": "794442f932ec2734999f2e532c6c806011a48fdd",
+      "code_blob": "71c82eb84a1af399bb95637209a5f4dfd0c4536c",
+      "receipt": "a1a0adb5fcf085fe74baaeb2912b312494c14999",
+      "machine_evidence": "86c49f5e43adbea042d2b3a6ce1a196bf14a22d2",
+      "actual_jobs": [
+        "job_01M97MMAP10040WF2B54EYRJ94",
+        "job_01M97MNHMD00ZXAJFRQNMT1Y2D"
+      ],
+      "unique_cohort_source_ids": 101,
+      "e02_named_fact_recoveries": {
+        "zh_my": 5,
+        "my_zh": 3
+      },
+      "i33_meaning_changing_request_commitment_fusion_identical": 3,
+      "per_moe_block_payload_bytes": [
+        217597184,
+        243549440
+      ],
+      "four_physical_block_gross_saving_bytes": [
+        870388736,
+        974197760
+      ],
+      "ffn_width640_aligned": false,
+      "ffn_width512_gross_saving_bytes": 2860253184,
+      "nonrouted_f16_q8_0_gross_saving_bytes": 1097072640,
+      "geometry_only": true,
+      "gpu_used_mib_at_inventory": 0,
+      "new_inference": false,
+      "new_training": false,
+      "next": "C01–C04 bounded design dispositions; D01 select max two distinct routes or zero; no automatic GPU admission."
     }
   }
 }
