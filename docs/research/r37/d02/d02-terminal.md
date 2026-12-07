@@ -4,7 +4,7 @@ The current execution pack is rebound at integration `cbaf85b504d3e5d18e3389bda1
 
 ## Frozen common contract
 
-`R37.1-COMMON-RESEARCH-CONTRACT-v1` is frozen at commit `8607ef9656896fbd065412fbeb4a3ec37d86c224`, path `docs/research/r37/d02/common-research-contract.json`, SHA256 `8357f5cd71dc7397fc0b06976fc5b47d832b0f9a720eecd00274d9c954deae91`.
+`R37.1-COMMON-RESEARCH-CONTRACT-v1` is frozen at commit `ebe00eb6cd5d76fc388c033df73efc3324b7d417`, path `docs/research/r37/d02/common-research-contract.json`, SHA256 `9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc`. Prior candidate SHA `8357f5cd71dc7397fc0b06976fc5b47d832b0f9a720eecd00274d9c954deae91` remains history; independent findings #48/7494636349 were repaired before acceptance without model output.
 
 - Fit: 110 rows (55 per direction), 54 ALT human references and 56 historical local K128 distillations, 21,157 tokens and 11 matched updates per arm. Fit SHA256 `34f06d493aa2…`.
 - Evaluation: final 96 unique groups (32 fresh + 16 retention per direction), two fixed repeats, 98 requests per model and 294 total. Panel SHA256 `daa1595d7c…`; request-spec SHA256 `d7ada97740…`. The interim panel is explicitly rejected.
@@ -13,7 +13,7 @@ The current execution pack is rebound at integration `cbaf85b504d3e5d18e3389bda1
 
 ## Actual validation
 
-- Five focused unit tests passed with exit 0.
+- Nine focused unit tests passed with exit 0, including mandatory contract hash, removed-gate, bootstrap-drift and frozen `arm_max` negative cases.
 - Full mechanical contract validation passed with exit 0 at exact committed `HEAD`.
 - Pinned execution-pack schema and v34 currentness oracle returned `PACK_CURRENT`.
 - Live native dependency readback: D02 is blocked by closed D01 #45; D03 is still blocked by open D02 #48.
