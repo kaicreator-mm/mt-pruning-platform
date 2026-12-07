@@ -214,7 +214,7 @@
       "deliverable": "对四路线GO/NO_GO的终态评估；选最多2条独立高价值路线，每条一项最小可证伪实验",
       "accept": "冻结数据/目标、同资源公平控制、端到端阈值、最大预算与退出条件；可选择0条",
       "stop": "若无可信机制则终止本轮，不新增无依据实验",
-      "state": "READY_BOUNDED_PORTFOLIO_ADMISSION"
+      "state": "COMPLETE_SCOPED_ONE_ROUTE_TWO_MATCHED_ARMS_ADMITTED"
     },
     {
       "id": "D02",
@@ -227,7 +227,7 @@
       "deliverable": "只执行D01明确GO；从原始权重/可信基线出发产生真实可运行候选及匹配控制",
       "accept": "实际训练/构建/物理字节/量化桥；每批<=2新候选，#27租约；一次配置，失败按根因有界修复",
       "stop": "未达到预冻结功能/可行性停止，无参数扫参",
-      "state": "CONDITIONAL"
+      "state": "READY_FULL_PROVENANCE_AND_CPU_BUILD"
     },
     {
       "id": "D03",
@@ -395,6 +395,24 @@
       "new_inference": false,
       "new_training": false,
       "next": "D01 freeze fresh evaluation source roles, exact full provenance and matched resource/semantic gates, choose C04 or zero; no D02 until admitted."
+    },
+    "wave05": {
+      "status": "D01_COMPLETE_BOUNDED_C04_ADMISSION_D02_READY",
+      "experiment": "EXP-288",
+      "contract": "a99c96956c64423cdbce9452fe9b19631db08644",
+      "panel": "83977d31201f6d209e153454a3a66bf3dfec07c5",
+      "panel_blob": "96a0800e3f598d88e4900f4813d7bf8b4b7d2345",
+      "panel_sha256": "0a9dc0d6681fb5e6f44264c010eb72c147a1b6e511097c5b0049230536824ab4",
+      "tokenizer_job": "job_01M97V0VEA00BDJAPM0RV44247",
+      "source_verification_job": "job_01M97TV8KT008CQ843T1ED61YK",
+      "original_expected_sha256": "c0f31f9243f2be7c67971b3195606bbb5ed4fa9ceb035add2520480b67f38e5b",
+      "arms": [
+        "down",
+        "gate"
+      ],
+      "full_provenance_rehash_pending": true,
+      "new_model": false,
+      "new_inference": false
     }
   }
 }
