@@ -1,0 +1,17 @@
+# R33-LA2 wave24 — directional signal audit and evidence reconciliation
+
+Reuse immutable EXP-282 terminal result f29c42fee7e73aaefaba23cdde6ab2edd2785589957d5d30153380193bf387cb. Read-only actual source-host job job_01M97F6SPF00G0FAQNH38JMDKE rc0 rehashed result and recomputed direction-specific fit/held token counts and token-weighted CE; no inference, fitting, new source selection or GPU dispatch. GPU 0 MiB / 0% at observation.
+
+| direction | fit sources/tokens | held sources/tokens | token-weighted base CE | single CE | loop CE | loop/base gain | loop/single gain |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| zh-my | 8/754 | 4/382 | .576086101 | .575783135 | .575336999 | .130033% | .077483% |
+| my-zh | 8/102 | 4/53 | 2.286171189 | 2.252991247 | 2.182719827 | 4.525093% | 3.119028% |
+
+Fit token ratio 7.392:1, held 7.208:1. Source-balanced objective averages each row's CE and then each bilingual pair, so each direction contributes one half of the loss coefficient per step; it does NOT give equal token-wise weights, equal gradient norms, or equal semantic difficulty. On this held cohort base token-weighted CE in my-zh is about 3.97x zh-my. Reweighting the report by token count does not reverse the direction-specific result; the frozen per-source gate remains the decision basis, not this retrospective alternative. Low zh-my CE may reflect teacher/source ease or segmentation, not causal proof of less capacity or a reason to lower its threshold. Higher my-zh CE suggests available headroom in this cohort, not guaranteed deployment improvement. No directional gradient decomposition in existing receipts, no paired live K128 logits or matched teacher hidden states, no independent test quality. Do not infer cause or train on these held rows.
+
+## Remaining admission and evidence
+38-node canonical DAG at 3d5585634d06a4a98429ed8bb4d2783ed23cbecc: no READY/RUNNING nodes. C03 requires different executable sparse mechanism and real quality/efficiency evidence; N03/N04 lack admitted source-bound coverage/distinct mechanism; X01 lacks two qualified independent mechanisms; H01 quality blocked, H02 and structural Loop successors deferred. L12 terminal negative unchanged; L13 blocked. No new experiment number for diagnostic readback of existing EXP-282. Do not use GPU merely because idle. No automatic LA3 amendment.
+
+Both shared ledgers now contain exactly EXP-001..282 (unique IDs; previously identical 281-entry source). Main branch commit cbe6ca8f7c984800f98034567d9c67a6b634c91b, experience branch commit 274e349a3a7b67dda2a4f027ae519b75d5f62b05; identical blob ebb57f80a05684d28c43965b780c2627cb4bae0d. GitHub branch search for task/mp-r33-la1-l06-zc returned no branch; original local executor branch not located via GitHub, no replacement or invented publication. Controller's already verified EXP-276 and DAG preserved. Publication needs original worktree/branch access; not a research quality blocker.
+
+Method: include actual directional token counts, objective reduction convention, base CE and both per-source/token-weighted paired metrics in future training receipts. Log direction-specific gradient contributions before mixing if a new experiment is separately admitted; distinguish baseline headroom and target provenance from causal diagnosis. For future distinct KD hypotheses, audit prior R32 teacher capture reuse, aligned token/position IDs, teacher/student same-prefix signals, source/target role separation and fresh validation before proposing training. Preserve all existing formal thresholds and raw assets.
