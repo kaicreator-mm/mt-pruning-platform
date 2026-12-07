@@ -227,7 +227,7 @@
       "deliverable": "只执行D01明确GO；从原始权重/可信基线出发产生真实可运行候选及匹配控制",
       "accept": "实际训练/构建/物理字节/量化桥；每批<=2新候选，#27租约；一次配置，失败按根因有界修复",
       "stop": "未达到预冻结功能/可行性停止，无参数扫参",
-      "state": "READY_FULL_PROVENANCE_AND_CPU_BUILD"
+      "state": "EXECUTION_DISPATCHED_CPU_LEASE_PENDING_TERMINAL"
     },
     {
       "id": "D03",
@@ -397,7 +397,7 @@
       "next": "D01 freeze fresh evaluation source roles, exact full provenance and matched resource/semantic gates, choose C04 or zero; no D02 until admitted."
     },
     "wave05": {
-      "status": "D01_COMPLETE_BOUNDED_C04_ADMISSION_D02_READY",
+      "status": "D01_COMPLETE_D02_ACTUAL_BUILD_DISPATCHED_PENDING_TERMINAL",
       "experiment": "EXP-288",
       "contract": "a99c96956c64423cdbce9452fe9b19631db08644",
       "panel": "83977d31201f6d209e153454a3a66bf3dfec07c5",
@@ -412,7 +412,15 @@
       ],
       "full_provenance_rehash_pending": true,
       "new_model": false,
-      "new_inference": false
+      "new_inference": false,
+      "contract_sha256": "3605d138c2af25adbfbbda3dd70f292649338b6327f4d25cd531d94470df2670",
+      "build_code": "a132fe64911814aa5430d3ccae9635c3d2933f9a",
+      "build_code_blob": "b38bf1a7ce087e2c549ac929e69573dadf4b55f1",
+      "build_code_sha256": "efdd5cd254dc8d68b15b058e195d81dad1f4afb19dadbaf930c22d60d83505ec",
+      "deploy_job": "job_01M97V89D200R267ZPNZ47E4W2",
+      "build_job": "job_01M97V9108002DH41HXAEDTABA",
+      "build_status": "RUNNING_STEP_BEGIN_LOAD_OK_LEASE_AND_SOURCE_HASH_TERMINAL_NOT_YET_OBSERVED",
+      "next": "Read D02 exact terminal source hashes, full-bank provenance, both artifact receipts and resource lease; D03 remains conditional, no GPU dispatch."
     }
   }
 }
