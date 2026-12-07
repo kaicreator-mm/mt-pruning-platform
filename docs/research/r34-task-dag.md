@@ -40,3 +40,11 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 - A02 COMPLETE_SCOPED：[决策级机制综合](r34/a02-mechanism-synthesis.md)，969303de1e99a011936302af99c0eb20df8f2ad2，覆盖11个关键家族的代表性实际结果/负边界/未知，不宣称逐条独立因果审核283项。
 - A03 COMPLETE_SCOPED：[真实模型结构及运行源](r34/a03-hy-mt3-architecture.md)，1b3d754428b05c21410e7c6bd44b9abee62243bb；真实header与tensor几何读取成功，K128 30,064,725,888/Fusion15,865,037,760存储元素，文件18,236,702,240/11,294,002,976 bytes；Fusion路由专家+router占payload76.23%，Attention/共享/dense已转F16；非同量化比较不可单归因为剪枝。模型全文权重hash沿用既有证据，本轮非新rehash、非推理。原生图/路由helper身份有记录；知识功能未知留给B阶段。
 - B01/B02/B03 READY并行；B04/B05以及C/D/H条件依赖不变。机器DAG最新1d6883ff6919bf2cf8298c3dc3b3495593ca53e0。GPU最后读取0MiB/0%，无新任务调度；不为占用率重复实验。旧R33 blob及所有门槛实际核对不变。
+
+## wave02 / EXP-285 实际进展
+
+- B01 COMPLETE_SCOPED：重新聚合29,184层观测、12源组、4模型、prefill/decode及4层带，按源等权。16个层带/方向/阶段Fusion残差距K128均比base远但真实翻译更好；I21五有效见证，每例34未改权重MoE输出变化，末层距离改善5/5但KL和margin距离仅3/5。不等同跨层同输入函数可替代。
+- B02 COMPLETE_SCOPED：实际旧2×2同请求组件对照，A=Attention/F=dense+shared，完整Fusion真实收益+.3233/+.9249 chrF++；交互-.0318/+.7740，两方向逐句交互CI跨0；my-zh单项KL更低但完整组合翻译更好。不能分离共享专家语义功能或将KL当质量。
+- B03 COMPLETE_SCOPED：3008保留专家层键、160实际源组。双向路由质量差异train/dev的47层中位Pearson prefill .983091/decode .972827，top8绝对差重合中位7/8；train跨阶段中位Pearson仅.294982。描述性phase关联，非语言专家所有权。I40四zh-my源、32状态等源权重oracle，deleted/redistribution重要性随层变化；无my-zh因果泛化，无安全替代证据。
+- [实际机器结果](r34/wave02-functional-evidence.json) eebab6be75d739fd8aa3e93d2fd043fe3a5370a7、[解释与边界](r34/wave02-functional-understanding.md) c97bad1ebe9994fb6d02ac7711f786f4a8f8ca0e。实际只读CPU job_01M97JAH1V00R4XK6GP3MNHRJ0 rc0；GPU11923MiB/52%在用，无新推理/训练/抢占。
+- B04 READY（基于普通翻译任务与源文事实的能力机制crosswalk），B05后才进入四C路线。尚无跨层共享因果证据或N-gram语义替代证明，不新增GPU实验。最新JSON ea2fdc9ffcf0dc8b138f66e3a1059ce77baac5a2；原门槛不变。
