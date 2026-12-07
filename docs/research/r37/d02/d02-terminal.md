@@ -1,0 +1,22 @@
+# R37.1 D02 implementation-ready receipt
+
+The generation-2 pack is `PACK_CURRENT` (#48/7493871887) at integration `165b52d3e8b35d153f225f2b6abee9cb5d2b107b`. Previous task branches, packs, claims and data evidence remain in history; the old dispatch was explicitly superseded before the local generation-2 claim.
+
+## Frozen common contract
+
+`R37.1-COMMON-RESEARCH-CONTRACT-v1` is frozen at commit `8607ef9656896fbd065412fbeb4a3ec37d86c224`, path `docs/research/r37/d02/common-research-contract.json`, SHA256 `8357f5cd71dc7397fc0b06976fc5b47d832b0f9a720eecd00274d9c954deae91`.
+
+- Fit: 110 rows (55 per direction), 54 ALT human references and 56 historical local K128 distillations, 21,157 tokens and 11 matched updates per arm. Fit SHA256 `34f06d493aa2…`.
+- Evaluation: final 96 unique groups (32 fresh + 16 retention per direction), two fixed repeats, 98 requests per model and 294 total. Panel SHA256 `daa1595d7c…`; request-spec SHA256 `d7ada97740…`. The interim panel is explicitly rejected.
+- Runtime: exact V100/Torch/CUDA/NumPy, nine native binary hashes, tokenizer snapshot/files, AdamW defaults, model/mask/source identities, rank/scale/seed/alpha schedule, preflight tolerances/stop conditions, physical export and all quality/resource thresholds are bound in the contract.
+- Research-only independent LLM data evidence is not human gold. Q02 private custody and qualified human product gates remain unchanged.
+
+## Actual validation
+
+- Five focused unit tests passed with exit 0.
+- Full mechanical contract validation passed with exit 0 at exact committed `HEAD`.
+- Pinned execution-pack schema and v34 currentness oracle returned `PACK_CURRENT`.
+- Live native dependency readback: D02 is blocked by closed D01 #45; D03 is still blocked by open D02 #48.
+- Model execution, GPU work, training and new free-generation requests: `NOT_RUN` / zero. Provider CI is not configured and is not claimed as PASS.
+
+This receipt is implementation-ready, not final task acceptance. Required independent exact-result review and integration remain. D03 is not dispatched by this document.

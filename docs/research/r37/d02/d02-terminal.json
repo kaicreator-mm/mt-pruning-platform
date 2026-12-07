@@ -1,0 +1,73 @@
+{
+  "schema": "R37.1-D02-IMPLEMENTATION-READY-v1",
+  "integration_base": "165b52d3e8b35d153f225f2b6abee9cb5d2b107b",
+  "dispatch_id": "R37-D02-2",
+  "pack_id": "R37-D02-165b52d3e8b3",
+  "pack_current_receipt": "#48/7493871887",
+  "common_contract": {
+    "id": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "path": "docs/research/r37/d02/common-research-contract.json",
+    "commit": "8607ef9656896fbd065412fbeb4a3ec37d86c224",
+    "sha256": "8357f5cd71dc7397fc0b06976fc5b47d832b0f9a720eecd00274d9c954deae91"
+  },
+  "pack_commit": "7bcf87b0bf9aba6e23b75189803c7c2809c009ae",
+  "fit": {
+    "rows": 110,
+    "per_direction": {"zh-my": 55, "my-zh": 55},
+    "target_kinds": {"ALT_HUMAN_REFERENCE": 54, "LOCAL_K128_ALT_DISTILLATION": 56},
+    "tokens_per_arm": 21157,
+    "updates_per_arm": 11,
+    "sha256": "34f06d493aa2cfbfc733974a4d15db1f8f2f33ae0ddc7b8489a5023cfb647a37"
+  },
+  "evaluation": {
+    "groups": 96,
+    "fresh_per_direction": 32,
+    "retention_per_direction": 16,
+    "fixed_repeats": 2,
+    "requests_per_model": 98,
+    "total_requests": 294,
+    "panel_sha256": "daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119",
+    "request_spec_sha256": "d7ada97740674b58aac9aaa75709915e66df156ebd7af16c32cdf0957921e2e4",
+    "rejected_interim_sha256": "2cf1ef9297fd0978e1c0077c355d42add390d967a2fa4200569c63f930c527ca"
+  },
+  "runtime_bindings": {
+    "training": "Python3.10.20; torch2.5.1+cu121; NumPy2.2.6; actual V100 host cc@192.168.100.200",
+    "native_binary_hashes": 9,
+    "tokenizer_json_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+    "tokenizer_config_sha256": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f",
+    "optimizer": "AdamW lr5e-5 betas0.9/0.999 eps1e-8 weight_decay0.01 amsgrad=false",
+    "expected_trainable_tensors": 672,
+    "expected_trainable_parameters": 10076160
+  },
+  "validation": {
+    "unit_command": "python -I -m unittest discover -s docs/research/r37/d02 -p test_common_contract.py -v",
+    "unit_exit_code": 0,
+    "unit_tests": 5,
+    "contract_command": "python -I docs/research/r37/d02/validate_common_contract.py . HEAD",
+    "contract_exit_code": 0,
+    "pack_schema": "PASS",
+    "pack_currentness": "PACK_CURRENT",
+    "platform": "win32/Git Bash/Python isolated mode plus read-only cc@192.168.100.200 runtime probes",
+    "provider_ci": "NOT_RUN",
+    "model_execution": "NOT_RUN",
+    "gpu_minutes": 0,
+    "new_free_generation_requests": 0
+  },
+  "native_dependencies": {
+    "D02_blocked_by": {"issue": 45, "state": "closed", "closed_at": "2026-12-07T15:58:11Z"},
+    "D03_blocked_by": {"issue": 48, "state": "open", "closed_at": null},
+    "readback": "live GitHub native dependencies API"
+  },
+  "status": "IMPLEMENTATION_READY_PENDING_REQUIRED_INDEPENDENT_EXACT_RESULT_REVIEW_AND_INTEGRATION",
+  "independent_semantic_data_review": "NOT_RUN_EXISTING_ACCEPTED_EVIDENCE_CONSUMED",
+  "required_independent_result_review": "PENDING",
+  "merge": "NOT_RUN",
+  "d03_dispatch_authorized_by_this_receipt": false,
+  "product_qualification": "NOT_ESTABLISHED",
+  "limits": [
+    "Research-only independent LLM target/reference evidence is not human gold.",
+    "Common contract freeze and mechanical checks do not establish real training feasibility or translation quality.",
+    "D03 requires exact independent D02 acceptance, integration, native positive dependency readback and its own current dispatch/preflight.",
+    "Q02 private custody and qualified human product gates remain unchanged."
+  ]
+}
