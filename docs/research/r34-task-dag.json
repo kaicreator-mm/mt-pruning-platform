@@ -227,7 +227,7 @@
       "deliverable": "只执行D01明确GO；从原始权重/可信基线出发产生真实可运行候选及匹配控制",
       "accept": "实际训练/构建/物理字节/量化桥；每批<=2新候选，#27租约；一次配置，失败按根因有界修复",
       "stop": "未达到预冻结功能/可行性停止，无参数扫参",
-      "state": "EXECUTION_DISPATCHED_CPU_LEASE_PENDING_TERMINAL"
+      "state": "COMPLETE_SCOPED_ACTUAL_TWO_EQUAL_BYTE_MODELS_FULL_PROVENANCE"
     },
     {
       "id": "D03",
@@ -240,7 +240,7 @@
       "deliverable": "同候选fresh双向自由生成、语义、PP/TG、峰值、字节及可部署性；通过研究门槛再native200",
       "accept": "方向分别报告；不得将native200/保护集用于训练；满足39.069/21.135且无实质严重回退方可H01",
       "stop": "负结果关闭路线；组合仅至少两独立正向机制且新准入",
-      "state": "CONDITIONAL"
+      "state": "DEV02_GATE_PASS_NATIVE200_READY_GPU_BUSY"
     },
     {
       "id": "H01",
@@ -421,6 +421,51 @@
       "build_job": "job_01M97V9108002DH41HXAEDTABA",
       "build_status": "RUNNING_STEP_BEGIN_LOAD_OK_LEASE_AND_SOURCE_HASH_TERMINAL_NOT_YET_OBSERVED",
       "next": "Read D02 exact terminal source hashes, full-bank provenance, both artifact receipts and resource lease; D03 remains conditional, no GPU dispatch."
+    },
+    "wave06": {
+      "status": "D02_ACTUAL_COMPLETE_D03_DEV02_GATE_PASS_NATIVE200_READY_GPU_BUSY",
+      "experiment": "EXP-289",
+      "build_job": "job_01M97V9108002DH41HXAEDTABA",
+      "build_rc": 0,
+      "build_terminal_receipt": "55b9c1673989f0a1c58df37fe4edbe2af8b71d69",
+      "complete_sha256": "d73cdc408f7f6f5e442ff5760858bdf5c020c457331d4d669aa10569d8db9fc1",
+      "full_source_hashes_pass": true,
+      "artifact_bytes_each": 11067510560,
+      "down_sha256": "3629476320b00595d551b95226dd7dff132d8556b9a10c53ccb186fbfb75bfb4",
+      "gate_sha256": "e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641",
+      "full_q4_slots_each": 1536,
+      "untouched_each": 550,
+      "shared_attention": 192,
+      "eval_job": "job_01M97VPDRT00M86GKBD0FRNCAV",
+      "eval_rc": 0,
+      "eval_plan": "be816bbae6ff19186b9136f8e1994d74afb1c314",
+      "eval_result_sha256": "e10361cde073fe5b40b66075db520772adcef137e6f3d0e006628d6cc8183bff",
+      "actual_evidence": "ed6a1c36ca2dcd541a94c9071d510da907cca560",
+      "semantic_review": "acff0bfa4fdc23f63bc8aabda61456cbaedddf62",
+      "requests": 54,
+      "repeat_exact": 6,
+      "chrFpp": {
+        "fusion": [
+          45.55585406703326,
+          31.234710044738772
+        ],
+        "down": [
+          44.368726667309545,
+          34.303797378077086
+        ],
+        "gate": [
+          46.27720695819237,
+          32.903693360399814
+        ]
+      },
+      "down_disposition": "NO_GO_DIRECTIONAL_GATE",
+      "gate_disposition": "PASS_PROSPECTIVE_RESEARCH_ONLY_NATIVE200_ADMITTED",
+      "native200_plan": "1ab37e7ef208301523a17d025a4eb352d2cf68c2",
+      "native200_plan_sha256": "526c581b1f00b27c87e8ef7034a81715113abaf2c8ef45963853d44a80b2dbc4",
+      "native200_dispatched": false,
+      "gpu_last_mib": 14821,
+      "gpu_last_util_percent": 36,
+      "next": "When GPU actually available obtain #27 lease and execute Gate-only frozen native200 plan 202 requests. Verify exact raw matched Fusion historical comparison and both absolute gates, resource and source facts; H01 only if all pass."
     }
   }
 }
