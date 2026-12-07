@@ -424,3 +424,18 @@ F01新增L13的ANY研究候选入口，G01/G02同一准确候选与H01正式独�
 ## R33-LA2 wave23 实际终态（2026-12-07）
 
 L11实际冻结模型梯度可行性通过。L12实际训练两臂各8步、856目标token，原任务rc0，独立于训练代码的终态核验rc0。中→缅Loop相对base/single CE改善0.1220%/0.1064%，缅→中4.7403%/3.2193%；原双向各>=1%门槛不通过。L12=COMPLETE_SCOPED_ACTUAL_MATCHED_TRAINING_SELECTION_NEGATIVE；L13=BLOCKED_L12_NEGATIVE_SELECTION；L14/L09/L03/L04/H02暂缓，H01仍质量阻断。现有DAG无READY或RUNNING节点。未启动原生推理或新GPU任务，dev02仍未消费，不重跑或扫参。详细证据与方法见[wave23终态](r33/wave23-la2-l12-terminal.md)，机器DAG commit 3d5585634d06a4a98429ed8bb4d2783ed23cbecc。前文初始状态为历史记录。所有质量/容量/资源门槛不变；后续仅有新机制及未消费证据方可重新准入。
+
+## R33-LA3（2026-12-07，Owner要求按LA3推进）
+
+以真实教师知识和任务能力缺口为核心，不预设Loop优先。新增6节点，总44，89条含ANY边已验证无环、无缺失、ID唯一。原38状态及产品/资源门槛不变。详见[LA3专项设计与实际库存](r33/r33-la3-teacher-evidence-recovery.md)，设计commit 4fb3b4de36c804296ed2a0ae96a974c12cd9fb06，机器DAG db81049a7203dd5510fb8ef22bce74436ff955ce。
+
+| ID | 优先级 | 依赖 | 交付 | 状态 |
+|---|---|---|---|---|
+| K01 | P0 | A01,L12 | 教师真实证据与旧KD负结果库存 | COMPLETE_SCOPED_ACTUAL_METADATA_AND_HISTORY_INVENTORY |
+| K02 | P0 | K01,E01 | 缓存校验、源角色、方向缺口与新机制 | READY_BOUNDED_CPU_EVIDENCE_ALIGNMENT |
+| K03 | P0 | K02,B02 | 实际同前缀教师差距/同输入功能定位 | CONDITIONAL |
+| K04 | P0 | K03 | 一个机制对齐匹配恢复训练 | CONDITIONAL |
+| K05 | P0 | K04 | 真实原生部署、fresh双向质量与成本 | CONDITIONAL |
+| K06 | P1 | K03,K05,L10 | 有证据才开展跨轮状态教师恢复 | CONDITIONAL_DEFERRED_UNTIL_DISTINCT_EVIDENCE |
+
+F01 ANY新增K05/K06正向候选。旧L12负、L13阻断、H01阻断、H02暂缓，不恢复或修改门槛。K01实际读回32源组/2471 Top64+tail目标位置，旧CE+KD实际质量负结果、历史student-prefix诊断和I21同前缀证据存在；元数据确认不代表原始raw已重验或数据已准入。V100读回10891MiB/16%，未抢占或启动新训练。K02首个READY，先CPU核验和去重，不重复旧全响应KD或I25第一决策方案。
