@@ -1,0 +1,110 @@
+import importlib.util
+import json
+import pathlib
+import unittest
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+FIT = load("fit_plan", ROOT / "scripts/r37/donor_migration/fit_plan.py")
+EXPORT = load("donor_export", ROOT / "scripts/r37/donor_migration/export.py")
+
+
+def binding():
+    return json.loads((ROOT / "docs/research/r37/d02/conditional-fit-binding.json").read_text(encoding="utf-8"))
+
+
+def plan_and_terms(arm):
+    source = binding()
+    rows = []
+    for row in source["conditional_selected"]:
+        rows.append({
+            "id": row["id"],
+            "direction": row["direction"],
+            "response_start": row["tokens"] - row["response_tokens"],
+            "response_tokens": row["response_tokens"],
+            "tokens": row["tokens"],
+        })
+    terms = []
+    for step in source["steps"]:
+        by_id = {row["id"]: row for row in rows}
+        term_rows = []
+        for row_id, weight in zip(step["ids"], step["weights"]):
+            row = by_id[row_id]
+            term_rows.append({
+                "id": row_id,
+                "direction": row["direction"],
+                "prompt_tokens": row["response_start"],
+                "target_tokens": row["response_tokens"],
+                "sequence_tokens": row["tokens"],
+                "weight": weight,
+                "nll": 0.5,
+                "donor_extra_expert_calls": 1 if arm == "donor" and step["donor_alpha"] else 0,
+                "seconds": 0.1,
+            })
+        terms.append({
+            "update": step["update"] + 1,
+            "alpha": 0.0 if arm == "direct" else step["donor_alpha"],
+            "rows": term_rows,
+            "grad_norm": 1.0,
+            "direction_grad_norms": {"zh-my": 1.0, "my-zh": 2.0},
+        })
+    return {"rows": rows, "schedule": source["steps"]}, terms
+
+
+class DonorMigrationTests(unittest.TestCase):
+    def test_exact_fit_schedule(self):
+        rows = FIT.validate_schedule(binding())
+        self.assertEqual(len(rows), 110)
+        self.assertEqual(FIT.ALPHA[-3:], [0.0, 0.0, 0.0])
+        self.assertEqual(FIT.CONTRACT_SHA, "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc")
+
+    def test_fit_schedule_rejects_alpha_mutation(self):
+        value = binding()
+        value["steps"][0]["donor_alpha"] = 0.0
+        with self.assertRaises(AssertionError):
+            FIT.validate_schedule(value)
+
+    def test_direct_and_donor_step_validation(self):
+        for arm in ("direct", "donor"):
+            plan, terms = plan_and_terms(arm)
+            EXPORT.validate_steps(plan, terms, arm)
+            self.assertEqual(len(terms), 11)
+            if arm == "donor":
+                self.assertTrue(all(row["donor_extra_expert_calls"] == 0 for step in terms[-3:] for row in step["rows"]))
+
+    def test_step_validation_rejects_direction_mutation(self):
+        plan, terms = plan_and_terms("direct")
+        terms[0]["rows"][0]["direction"] = "my-zh" if terms[0]["rows"][0]["direction"] == "zh-my" else "zh-my"
+        with self.assertRaises(AssertionError):
+            EXPORT.validate_steps(plan, terms, "direct")
+
+    def test_signed_zero_and_export_delta_dtype(self):
+        weight = np.array([-0.0, 1.0, 2.0], dtype=np.float16)
+        zero = np.array([0.0, 1.0, 2.0], dtype=np.float16)
+        updated = np.array([0.0, 1.0, 3.0], dtype=np.float16)
+        delta = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+        out, negative_zero, zero_delta = EXPORT.preserve_zero_delta(weight, zero, updated, delta)
+        self.assertEqual((negative_zero, zero_delta), (1, 2))
+        self.assertEqual(out.view(np.uint16)[0], 0x8000)
+        self.assertEqual(out[2], 3)
+        with self.assertRaises(AssertionError):
+            EXPORT.preserve_zero_delta(weight, zero, updated, delta.astype(np.float16))
+
+    def test_nonzero_noop_discrepancy_rejected(self):
+        weight = np.array([1.0], dtype=np.float16)
+        with self.assertRaises(AssertionError):
+            EXPORT.preserve_zero_delta(weight, np.array([2.0], dtype=np.float16), weight, np.array([0.0], dtype=np.float32))
+
+
+if __name__ == "__main__":
+    unittest.main()
