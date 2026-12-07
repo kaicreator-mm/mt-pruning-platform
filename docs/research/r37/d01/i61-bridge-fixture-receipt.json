@@ -1,0 +1,30 @@
+{
+  "actual_cpu": {
+    "direct_provider_calls": 1,
+    "environment": "conversation CPU container PyTorch 2.10.0+cpu NumPy 2.3.5",
+    "nonreentrant_provider_calls": 2,
+    "passed": 5,
+    "tests": 5,
+    "unittest_seconds": 0.918,
+    "zero_alpha_provider_calls": 0
+  },
+  "findings": [
+    "Exact pinned source AST unchanged outside four named methods and one import. Production source unchanged.",
+    "Zero alpha output/parameter gradients exactly equal in fixture; parameter names/state keys unchanged.",
+    "Non-reentrant checkpoint and direct fixture outputs/gradients match; provider sees same state hash on replay, changes after upstream weight perturbation.",
+    "Only L15 receives provider/alpha explicitly."
+  ],
+  "generated_source_sha256": "a587a7fe1d89b3d8eafe2aeb872452c75b84cb3e6a9a47fc6987c8908c696ae6",
+  "generator_head": "60525034810289c96dc67930c3e10925fb2145a0",
+  "generator_sha256": "f5faa6f6269f6fabc3b8f35eecd7bddb52d0c0554ba61ba7323c03e18033682d",
+  "limitations": [
+    "Fixture stubs weights, L15 actual extracted methods and 48-position schedule, not real 48-layer equivalence or quantized training.",
+    "Local test source has not been committed (tool rejected transfer); hash and observed result only, exact method extracts and generator are committed. Do not claim reproducible full five-test suite from repository until source available.",
+    "No actual training, inference bridge or qualification."
+  ],
+  "local_test_sha256": "3e8aaa43a1514ef0292ed76baa5863c1631ce96e274fc5a06d6a0d41c6ecb698",
+  "method_fixture_sha256": "4be21627f2ab5459d7f3c74cd55b034ee443fd0ec0320cd8692e78f13130930d",
+  "source_generation_job": "job_01M98J4GF6006E31ZJTK7BZK8T",
+  "source_sha256": "a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35",
+  "status": "ACTUAL_EXACT_METHOD_CPU_FIXTURE_PASS_NOT_REAL_MODEL"
+}
