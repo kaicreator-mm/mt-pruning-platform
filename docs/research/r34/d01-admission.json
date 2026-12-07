@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "R34_D01_C04_EQUAL_BYTE_PRECISION",
+  "status": "ADMITTED_BOUNDED_D02_BUILD_ONLY_D03_CONDITIONAL",
+  "date": "2026-12-07",
+  "route": "C04",
+  "rejected": [
+    "C01",
+    "C02",
+    "C03"
+  ],
+  "source": {
+    "fusion": {
+      "path": "r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+      "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "bytes": 11294002976
+    },
+    "original": {
+      "path": "gguf-r20-r1/k128-f16.gguf",
+      "sha256": "c0f31f9243f2be7c67971b3195606bbb5ed4fa9ceb035add2520480b67f38e5b",
+      "bytes": 60159655456,
+      "receipt": "r20-r1/k128-f16-verification.json",
+      "receipt_sha256": "bc6f993240946a6159495237f95b7ef9310f1f1234d05b13e14b2513d11dd96b"
+    },
+    "mask": {
+      "path": "r28-mask-design/out/mask-robust64.json",
+      "sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3"
+    },
+    "quant_library": {
+      "path": "r20-r1/build/bin/libggml-base.so.1.1.0",
+      "sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd"
+    }
+  },
+  "candidate": {
+    "attention_layers": 48,
+    "attention_roles": [
+      "q",
+      "k",
+      "v",
+      "output"
+    ],
+    "attention_from": "F16",
+    "attention_to": "Q8_0",
+    "expert_layers": [
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      15,
+      16,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      27,
+      28,
+      30,
+      31,
+      33,
+      34,
+      36,
+      37,
+      39,
+      40
+    ],
+    "expert_from": "Q4_K",
+    "expert_to": "Q6_K",
+    "arms": [
+      {
+        "name": "down",
+        "expert_role": "down"
+      },
+      {
+        "name": "gate",
+        "expert_role": "gate"
+      }
+    ],
+    "common_payload_bytes": 11062382336,
+    "gross_saving_bytes": 226492416,
+    "untouched_per_arm": 550,
+    "geometry": "48 logical/physical layers, 64 routed experts per MoE, top8, no mask/router/other change"
+  },
+  "build": {
+    "require": "Full SHA256 of original and Fusion before mutation. Full original F16→Q4 byte parity for every upgraded expert bank/slot/row, not just sample. Native quantizer finite checks, all untouched data byte identical, exact inventory and metadata except offsets/type; full candidate file hash and actual size; no original overwrite.",
+    "lease": "#27 CPU, max 35 minutes; only two new artifacts and one bounded mechanical repair; no new training",
+    "storage_extra_cap_bytes": 37580963840,
+    "outputs": "r34-c04-precision-v1",
+    "failure": "preserve fail receipt, no arm admitted without full parity, no silent substitution or changed layer selection"
+  },
+  "panel": {
+    "git_commit": "83977d31201f6d209e153454a3a66bf3dfec07c5",
+    "git_blob": "96a0800e3f598d88e4900f4813d7bf8b4b7d2345",
+    "path": "docs/research/r34/d01-prospective-panel.json",
+    "sha256": "0a9dc0d6681fb5e6f44264c010eb72c147a1b6e511097c5b0049230536824ab4",
+    "role": "unconsumed prior frozen LA2 dev02 assigned to R34 research evaluation only; builder authored, not independent gold; no fit/tuning",
+    "rows": 16,
+    "direction_counts": {
+      "zh-my": 8,
+      "my-zh": 8
+    },
+    "prior_audit": "9fb6a2a53a1baa8723c19a50ee12e858f1b415eb355da7e25d999ae00aa033db",
+    "tokenizer_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+    "prior_lexical_max": 0.625,
+    "template_parity": 16
+  },
+  "evaluation": {
+    "runner": "r30-k64-distill-v2/evaluate-models.py",
+    "runner_sha256": "e4f88f6fbf4f50cb7077b31c841dd58e38fdb468ce5e6304d2425e0632e24522",
+    "binary": "r28-flex/build/bin/llama-server",
+    "binary_sha256": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf",
+    "profile": {
+      "ctx": 2048,
+      "batch": 512,
+      "n_cpu_moe": 0,
+      "n_gpu_layers": 99,
+      "temperature": 0,
+      "top_k": 1,
+      "seed": 0,
+      "n_predict": 640
+    },
+    "requests": 54,
+    "unique_per_arm": 16,
+    "repeats_per_arm": 2,
+    "arms": [
+      "fusion",
+      "down",
+      "gate"
+    ],
+    "gates": {
+      "min_direction_chrf_delta": 0,
+      "min_one_direction_gain": 1,
+      "source_semantic": "all 16 source-grounded named and collateral facts reviewed; no material severe regression; uncertain severe -> HOLD",
+      "length": "no extra length relative Fusion",
+      "bytes": "each <=Fusion and exact equal-byte candidate arms",
+      "peak_mib": 16384,
+      "decode_relative_min": 0.95,
+      "prefill_relative_max": 1.1,
+      "determinism": "two actual repeat witnesses per arm, exact no-hook greedy response, no unsupported kernel"
+    },
+    "select": "At most one arm if both eligible: maximize worse directional chrF++ gain, then sum gains, then decode throughput, then down as fixed tie break; only predeclared arm may proceed native200. No candidate if both fail; no rerun/tuning.",
+    "formal": "native200 unchanged 39.069/21.135 and no material severe regression; #13 independent formal qualification remains mandatory; no K48 unless H01."
+  },
+  "limits": "Small fresh builder research panel; no population inference, no proof of full semantic dedup. Full source hashes historical expected values, D02 must rehash. Precision redistribution not proof of recovered knowledge or higher quality. Resource and screening thresholds chosen within approved R34; no capacity or formal gate change."
+}
