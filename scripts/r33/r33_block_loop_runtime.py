@@ -83,7 +83,7 @@ def main():
                 inpL = entry;
             } else {
                 // Per-token RMS-matched reentry, fixed carry 1/8, no new weights.
-                auto * scale = ggml_sqrt(ctx0, ggml_add1(ctx0, ggml_mean(ctx0, ggml_sqr(ctx0, entry)), ggml_new_f32(ctx0, 1e-5f)));
+                auto * scale = ggml_sqrt(ctx0, ggml_scale_bias(ctx0, ggml_mean(ctx0, ggml_sqr(ctx0, entry)), 1.0f, 1e-5f));
                 auto * matched = ggml_mul(ctx0, ggml_rms_norm(ctx0, first, 1e-5f), scale);
                 inpL = ggml_add(ctx0, entry, ggml_scale(ctx0, ggml_sub(ctx0, matched, entry), 0.125f));
                 cb(inpL, "block_loop_reentry", slot);
