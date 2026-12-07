@@ -19,6 +19,7 @@ FIT = load("fit_plan", ROOT / "scripts/r37/donor_migration/fit_plan.py")
 EXPORT = load("donor_export", ROOT / "scripts/r37/donor_migration/export.py")
 TRAIN = load("donor_train", ROOT / "scripts/r37/donor_migration/train.py")
 VERIFY = load("verify_terminal", ROOT / "scripts/r37/donor_migration/verify_terminal.py")
+NATIVE = load("native_verify", ROOT / "scripts/r37/donor_migration/native_verify.py")
 
 
 def binding():
@@ -89,6 +90,29 @@ class DonorMigrationTests(unittest.TestCase):
         terms[0]["rows"][0]["direction"] = "my-zh" if terms[0]["rows"][0]["direction"] == "zh-my" else "zh-my"
         with self.assertRaises(AssertionError):
             EXPORT.validate_steps(plan, terms, "direct")
+
+    def test_optimizer_state_comparison_canonicalizes_devices(self):
+        class Tensor:
+            def __init__(self, device):
+                self.device = device
+            def detach(self):
+                return self
+            def cpu(self):
+                return Tensor("cpu")
+        class FakeTorch:
+            @staticmethod
+            def is_tensor(value):
+                return isinstance(value, Tensor)
+            @staticmethod
+            def equal(left, right):
+                return left.device == right.device == "cpu"
+        TRAIN.optimizer_equal({"state": [Tensor("cuda")]}, {"state": [Tensor("cpu")]}, FakeTorch)
+
+    def test_native_bank_geometry_has_expert_axis_zero(self):
+        self.assertEqual(NATIVE.BANK_SHAPES["gate"], (64, 768, 2048))
+        self.assertEqual(NATIVE.BANK_SHAPES["up"], (64, 768, 2048))
+        self.assertEqual(NATIVE.BANK_SHAPES["down"], (64, 2048, 768))
+        self.assertTrue(all(shape[0] == 64 for shape in NATIVE.BANK_SHAPES.values()))
 
     def test_donor_instrumentation_counts_deleted_experts(self):
         class FakeProvider:

@@ -38,6 +38,11 @@ def verify(work):
         export = load(work / arm / "export-result.json")
         native = load(work / arm / "native-result.json")
         assert result["status"] == "COMPLETE" and result["completed_updates"] == 11
+        assert result["arm"] == export["arm"] == native["arm"] == arm
+        assert result["preflight_sha256"] == sha(work / "preflight-result.json")
+        assert export["training_result_sha256"] == sha(work / arm / "result.json")
+        assert export["checkpoint_sha256"] == result["checkpoint_sha256"]
+        assert native["export_result_sha256"] == sha(work / arm / "export-result.json")
         assert result["initial_hashes"] == preflight["initial_hashes"]
         assert result["target_hashes"] == preflight["target_hashes"]
         assert result["frozen_hashes"] == preflight["frozen_hashes"]

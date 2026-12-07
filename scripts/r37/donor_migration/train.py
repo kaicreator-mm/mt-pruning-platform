@@ -190,7 +190,7 @@ def optimizer_equal(left, right, torch):
         for a, b in zip(left, right):
             optimizer_equal(a, b, torch)
     elif torch.is_tensor(left):
-        assert torch.equal(left, right)
+        assert torch.equal(left.detach().cpu(), right.detach().cpu())
     else:
         assert left == right
 
@@ -206,6 +206,7 @@ def preflight(inputs, work, batch):
     torch.manual_seed(127)
     torch.cuda.manual_seed_all(127)
     assert torch.cuda.get_device_capability() == (7, 0)
+    torch.cuda.reset_peak_memory_stats()
     assert sha(FUSION) == MODEL_SHA and sha(TEACHER) == TEACHER_SHA
     plan_path = work / "fit-plan.json"
     plan = load_json(plan_path)
@@ -278,6 +279,7 @@ def preflight(inputs, work, batch):
     for name, value in params.items():
         value.data.copy_(checkpoint["adapters"][name].cuda())
     optimizer.load_state_dict(checkpoint["optimizer"])
+    optimizer_equal(checkpoint["optimizer"], optimizer.state_dict(), torch)
     _, _, _, replay_loss = forward_loss(model, small, torch, functional, provider, 0.5)
     replay = provider.rows[-1]
     assert replay["h_sha256"] == after_update["h_sha256"] and replay["donor_sha256"] == after_update["donor_sha256"]
@@ -365,6 +367,8 @@ def train_arm(inputs, work, arm, start, updates, batch):
     torch.manual_seed(127)
     torch.cuda.manual_seed_all(127)
     assert torch.cuda.get_device_capability() == (7, 0)
+    torch.cuda.reset_peak_memory_stats()
+    process_started = time.monotonic()
     model, reader, teacher_reader, provider = make_model(inputs, torch, np, arm == "donor")
     params, buffers = parameters_and_buffers(model)
     _, target_hashes = mapping_and_targets(direct=model, cache=CACHE)
@@ -383,12 +387,19 @@ def train_arm(inputs, work, arm, start, updates, batch):
         previous_wall = 0.0
     else:
         checkpoint_path = output / f"step-{start:06d}.pt"
+        partial = load_json(output / "partial-result.json")
+        assert partial["status"] == "PARTIAL" and partial["completed_updates"] == start and partial["arm"] == arm
+        assert partial["plan_sha256"] == plan_sha and partial["preflight_sha256"] == sha(work / "preflight-result.json")
+        assert partial["checkpoint_sha256"] == sha(checkpoint_path)
+        assert partial["steps_sha256"] == sha(steps_path) and partial["events_sha256"] == sha(events)
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         assert checkpoint["schema"] == "R37.1-D03-TRAIN-CHECKPOINT-v1" and checkpoint["step"] == start and checkpoint["arm"] == arm
         assert checkpoint["plan_sha256"] == plan_sha and checkpoint["initial_hashes"] == preflight["initial_hashes"]
+        assert checkpoint["target_hashes"] == partial["target_hashes"] and checkpoint["frozen_hashes"] == partial["frozen_hashes"]
         for name, value in params.items():
             value.data.copy_(checkpoint["adapters"][name].cuda())
         optimizer.load_state_dict(checkpoint["optimizer"])
+        optimizer_equal(checkpoint["optimizer"], optimizer.state_dict(), torch)
         initial_adapters = checkpoint["initial_adapters"]
         initial_hashes = checkpoint["initial_hashes"]
         donor_accounting = checkpoint["donor_accounting"]
@@ -399,9 +410,7 @@ def train_arm(inputs, work, arm, start, updates, batch):
             provider.rows = donor_accounting["rows"]
         previous_steps = [json.loads(line) for line in steps_path.read_text().splitlines()]
         assert [row["update"] for row in previous_steps] == list(range(1, start + 1))
-        previous_wall = donor_accounting.get("wall_seconds", 0.0)
-    torch.cuda.reset_peak_memory_stats()
-    process_started = time.monotonic()
+        previous_wall = partial["wall_seconds"]
     for index in range(start, start + updates):
         schedule = plan["schedule"][index]
         alpha = 0.0 if arm == "direct" else schedule["donor_alpha"]
@@ -462,6 +471,7 @@ def train_arm(inputs, work, arm, start, updates, batch):
         append_jsonl(events, event)
         print(json.dumps(event, sort_keys=True), flush=True)
     final_step = start + updates
+    donor_accounting["wall_seconds"] = previous_wall + time.monotonic() - process_started
     changed = sum(not torch.equal(value.detach().cpu(), initial_adapters[name]) for name, value in params.items())
     assert changed > 0
     assert frozen_hashes == {name: digest_tensor(value) for name, (value, _) in buffers.items()}

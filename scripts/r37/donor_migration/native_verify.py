@@ -12,6 +12,12 @@ import urllib.request
 
 CACHE = pathlib.Path.home() / ".cache/mt-pruning"
 BIN = CACHE / "r28-flex/build/bin"
+BANK_SHAPES = {
+    "gate": (64, 768, 2048),
+    "up": (64, 768, 2048),
+    "down": (64, 2048, 768),
+}
+
 RUNTIME_HASHES = {
     "llama-server": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf",
     "libllama.so": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
@@ -72,7 +78,7 @@ def verify(work, arm, batch):
     for layer in range(1, 48):
         for operation in ("gate", "up", "down"):
             tensor = tensors[f"blk.{layer}.ffn_{operation}_exps.weight"]
-            assert tuple(map(int, tensor.data.shape))[::-1][0] == 64, (layer, operation, tensor.data.shape)
+            assert tuple(map(int, tensor.data.shape)) == BANK_SHAPES[operation], (layer, operation, tensor.data.shape)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
