@@ -1,0 +1,243 @@
+{
+  "A01": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#A01",
+    "same_aggregate_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/a01/"
+    ],
+    "same_dependencies": [
+      "R37-D04",
+      "R37-N01",
+      "R37-L01"
+    ],
+    "specific_delta": "Inherit same frozen research common contract and original causal/quality/resource gates; no product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-A01"
+  },
+  "C01": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#C01",
+    "same_aggregate_cap": {
+      "arm_max": 4,
+      "cpu_min": 120,
+      "gpu_min": 90,
+      "new_free_generation_requests": 392,
+      "training_arms_max": 4
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/c01/",
+      "scripts/r37/composition/",
+      "tests/r37/test_composition.py"
+    ],
+    "same_dependencies": [
+      "R37-A01",
+      "R37-L02",
+      "R37-N02"
+    ],
+    "specific_delta": "Inherit same frozen research common contract and original causal/quality/resource gates; no product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-C01"
+  },
+  "D02": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#D02",
+    "same_aggregate_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/d02/"
+    ],
+    "same_dependencies": [
+      "R37-D01"
+    ],
+    "specific_delta": "Research-only conditional LLM evidence accepted at research tier after actual remaining eligibility and 96-panel independent freeze; #13 private seal not a prerequisite until Q02.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-D02"
+  },
+  "D03": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#D03",
+    "same_aggregate_cap": {
+      "cpu_min": 120,
+      "gpu_min": 240,
+      "new_free_generation_requests": 0,
+      "preflight_max": 8,
+      "training_arms": 2
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/d03/",
+      "scripts/r37/donor_migration/",
+      "tests/r37/test_donor_migration.py"
+    ],
+    "same_dependencies": [
+      "R37-D02"
+    ],
+    "specific_delta": "Owner bounded L15 extra donor authority; D02 actual research admission plus normal ADS and real preflight remain mandatory.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-D03"
+  },
+  "D04": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#D04",
+    "same_aggregate_cap": {
+      "arm_max": 3,
+      "cpu_min": 30,
+      "gpu_min": 60,
+      "new_free_generation_requests": 294
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/d04/"
+    ],
+    "same_dependencies": [
+      "R37-D03"
+    ],
+    "specific_delta": "Independent blinded research source-fact review and exact matched original thresholds; not human/product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-D04"
+  },
+  "L02": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#L02",
+    "same_aggregate_cap": {
+      "arm_max": 4,
+      "cpu_min": 120,
+      "gpu_min": 90,
+      "new_free_generation_requests": 392,
+      "training_arms_max": 3
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/l02/",
+      "scripts/r37/shared_transition/",
+      "tests/r37/test_shared_transition.py"
+    ],
+    "same_dependencies": [
+      "R37-A01",
+      "R37-L01"
+    ],
+    "specific_delta": "Inherit same frozen research common contract and original causal/quality/resource gates; no product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-L02"
+  },
+  "N01": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": null,
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#N01",
+    "same_aggregate_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/n01/",
+      "scripts/r37/memory_coverage.py",
+      "tests/r37/test_memory_coverage.py"
+    ],
+    "same_dependencies": [],
+    "specific_delta": "Research independent source eligibility may proceed without #13 prior custody; maintain exact independent role separation, original 25%/8/challenge/rejection gates.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-N01"
+  },
+  "N02": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#N02",
+    "same_aggregate_cap": {
+      "arm_max": 5,
+      "cpu_min": 120,
+      "gpu_min": 90,
+      "new_free_generation_requests": 490,
+      "training_arms_max": 2
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/n02/",
+      "scripts/r37/context_memory/",
+      "tests/r37/test_context_memory.py"
+    ],
+    "same_dependencies": [
+      "R37-A01",
+      "R37-N01"
+    ],
+    "specific_delta": "Inherit same frozen research common contract and original causal/quality/resource gates; no product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-N02"
+  },
+  "Q01": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": "R37.1-COMMON-RESEARCH-CONTRACT-v1",
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#Q01",
+    "same_aggregate_cap": {
+      "arm_max": 3,
+      "cpu_min": 30,
+      "gpu_min": 60,
+      "new_free_generation_requests": 606
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/q01/"
+    ],
+    "same_dependencies": [
+      "R37-C01"
+    ],
+    "specific_delta": "Inherit same frozen research common contract and original causal/quality/resource gates; no product qualification.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-Q01"
+  },
+  "Q02": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": null,
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#Q02",
+    "same_aggregate_cap": null,
+    "same_allowed_write_set": [
+      "docs/research/r37/q02/"
+    ],
+    "same_dependencies": [
+      "R37-Q01"
+    ],
+    "specific_delta": "Original product contract unchanged, actual #13 seal/nonoverlap against frozen research identities and qualified human review/adjudication mandatory; separate authority.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-Q02"
+  },
+  "Z01": {
+    "authority": "#30/7490948577",
+    "common_contract_ref": null,
+    "original_pack_ref": "ba26ff6ce66394389c9f44617478b08095ee7263#Z01",
+    "same_aggregate_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "same_allowed_write_set": [
+      "docs/research/r37/z01/",
+      "docs/research/experience/hy-mt3-r27-r32.jsonl"
+    ],
+    "same_dependencies": [
+      "R37-D01",
+      "R37-N01",
+      "R37-L01",
+      "R37-D02",
+      "R37-D03",
+      "R37-D04",
+      "R37-A01",
+      "R37-L02",
+      "R37-N02",
+      "R37-C01",
+      "R37-Q01",
+      "R37-Q02"
+    ],
+    "specific_delta": "No product qualification or terminal closure from deferred private gate; original terminal-only rule.",
+    "status": "PENDING_TARGETED_ACCEPTANCE_AND_JIT_REBIND",
+    "task_id": "R37-Z01"
+  }
+}
