@@ -85,3 +85,7 @@ Owner 2026-12-07 批准。唯一现行 #30 研究执行入口；R33-LA3 44节点
 
 - V100恢复0MiB/0%，计划SHA、执行器SHA、租约脚本SHA全部校验；Gate-only冻结native200实际派发job_01M97ZC83F005B7Y2VB0T8B87Y，35分钟共享GPU租约于2026-12-07T10:04:24Z获得，四锁持有、预检0进程/0显存。实际完整Gate SHA e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641与合同一致，运行库哈希一致（job_01M97ZGT500085NE660YFYPQ6J）。
 - 实际进度已读取132/202请求，尚未观察终态；D03 NATIVE200_GATE_ACTUAL_GPU_RUNNING，H01/H02条件等待。机器DAG f125a1dbbd57353c702a8c521a5d2a8de78058aa。仅此固定臂，不重跑Fusion、不增加候选、不调整门槛；终态后执行既有paired raw replay。
+
+### wave08 终态
+
+Gate native200实际202请求完成，GPU job_01M97ZC83F005B7Y2VB0T8B87Y rc0；paired replay job_01M97ZJPW8000P48QVZMM1M9CM rc0，202/202原始请求SHA一致、1212原始文件验证、4重复一致。Gate 36.950412/19.129482 vs Fusion37.110449/19.432519，双向均未达39.069/21.135，新增1次截断，资源门槛通过但质量否决。CI均跨0，不能断言显著下降。小样本收益未复现，C04固定路线终止。D03 COMPLETE_SCOPED_NO_GO，H01 BLOCKED_NOT_ADMITTED，H02 DEFERRED；R34 TERMINAL_SCOPED_RESEARCH_NO_GO，Fusion保留，不晋级K48，不重开扫参。完整语义复核未实施，已有硬门槛失败足以否决。[实际结果](r34/wave08-gate-native200-actual.json)12ec6fd2c41633e5b9880cdc457cd1abef930bfe，[终态收据](r34/wave08-native200-terminal.md)c18d5a081bbef48b95e5a2f986c118a5debf16d1，机器DAG7ed654a36af110ac070b0ac08a9972e0d1c2552d。
