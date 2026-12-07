@@ -90,7 +90,7 @@
       "deliverable": "复用同前缀轨迹，按层带比较输入、输出、方向、相位及误差传播",
       "accept": "识别可重用计算和不宜共享的功能边界，证据等级/替代预测",
       "stop": "有界最多一轮缺口补证；无价值则HOLD并说明",
-      "state": "READY_REUSE_EVIDENCE"
+      "state": "COMPLETE_SCOPED_ACTUAL_SOURCE_BALANCED_PROPAGATION_ANALYSIS"
     },
     {
       "id": "B02",
@@ -104,7 +104,7 @@
       "deliverable": "结合已有分解和介入，区分上下文、路由、共享与残差贡献",
       "accept": "至少给出可证伪组件功能假设或明确无证据；避免只看范数/相关性",
       "stop": "不重做I40或盲扫头、层、专家",
-      "state": "READY_REUSE_EVIDENCE"
+      "state": "COMPLETE_SCOPED_ACTUAL_FACTORIAL_COMPONENT_INTERACTION_BOUNDARY"
     },
     {
       "id": "B03",
@@ -118,7 +118,7 @@
       "deliverable": "复用SQLite专家索引、原始ID及同状态贡献；输出已知/相关/因果/未知能力地图",
       "accept": "按源组/方向/模型/层、状态和对照标明证据；不要求所有专家命名",
       "stop": "不按激活次数当知识，避免全专家扫描",
-      "state": "READY_REUSE_EVIDENCE"
+      "state": "COMPLETE_SCOPED_ACTUAL_PHASE_CONDITIONED_EXPERT_ASSOCIATION_MAP"
     },
     {
       "id": "B04",
@@ -133,7 +133,7 @@
       "deliverable": "基于已知数据、错误/正确对照构建任务到组件的可证伪解释，区分词汇/关系/事实/生成",
       "accept": "两方向分别标明共同能力、差异、不可归因；仅决策所需的新证据",
       "stop": "不训练评测集，不以单个错误定机制",
-      "state": "CONDITIONAL"
+      "state": "READY_REUSE_TASK_GROUNDED_EVIDENCE"
     },
     {
       "id": "B05",
@@ -300,6 +300,35 @@
       "new_inference": false,
       "new_training": false,
       "next": "B01/B02/B03 parallel bounded functional evidence synthesis; distinguish local and propagated function, existing actual results and unknowns. No new GPU admission."
+    },
+    "wave02": {
+      "status": "ACTUAL_B01_B02_B03_SCOPED_COMPLETE",
+      "experiment": "EXP-285",
+      "code": "345d49751cf413421d489e2c40be8e179dfb5c20",
+      "code_blob": "bb2b06af76d7bea22431726a73c71f5eaea51674",
+      "receipt": "c97bad1ebe9994fb6d02ac7711f786f4a8f8ca0e",
+      "machine_evidence": "eebab6be75d739fd8aa3e93d2fd043fe3a5370a7",
+      "job": "job_01M97JAH1V00R4XK6GP3MNHRJ0",
+      "layer_rows": 29184,
+      "calibration_groups": 12,
+      "valid_i21_witnesses": 5,
+      "unchanged_weight_moe_layers_changed_per_witness": 34,
+      "hidden_improved_witnesses": 5,
+      "kl_and_margin_distance_improved_witnesses": 3,
+      "route_keys": 3008,
+      "route_sources": 160,
+      "median_train_dev_directional_contrast_pearson": {
+        "prefill": 0.9830912486080746,
+        "decode": 0.972826755227429
+      },
+      "median_train_cross_phase_directional_contrast_pearson": 0.29498157739875247,
+      "semantic_causal_expert_map": false,
+      "cross_layer_same_state_equivalence_proven": false,
+      "gpu_used_mib_at_inventory": 11923,
+      "gpu_util_at_inventory": 52,
+      "new_inference": false,
+      "new_training": false,
+      "next": "B04 actual bilingual task mechanism crosswalk, B05 substitution decision; no C/D or GPU admission."
     }
   }
 }
