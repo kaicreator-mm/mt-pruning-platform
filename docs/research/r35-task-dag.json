@@ -116,7 +116,7 @@
       "deliverable": "一个固定物理共享层对/局部MoE组，保留48逻辑访问及独立KV；初始单次off等价，深度专属零输出适配，匹配无共享/单次训练、同输入函数+逐状态目标",
       "accept": "实际梯度和真实权重局部训练；相同训练预算；held双向源等权相对目标误差至少下降10%且绝对相对误差<=.15，最差源<=.25；对已正确事实保护；净持久字节减少",
       "stop": "不得用多循环增算力冒充共享；不能满足桥或held门槛则不生成全模型",
-      "state": "READY_FREEZE_BOUNDED_ADAPTER_LEARNABILITY"
+      "state": "COMPLETE_SCOPED_NO_GO_FIXED_ADAPTER_HELD_AND_CONTROL_FAIL"
     },
     {
       "id": "L03",
@@ -129,7 +129,7 @@
       "deliverable": "实际tensor别名/去重、逻辑cache和norm/router独立约束，真实导出+新双向自由生成",
       "accept": "实际物理文件及sidecar净节省；与原始Fusion和训练控制匹配，继承共同准入门槛",
       "stop": "不重复原L15–18额外4次调用；失败关闭",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_L02_LOCAL_GATE_FAIL"
     },
     {
       "id": "N01",
@@ -196,7 +196,7 @@
       "deliverable": "从W01选择一个可证伪结构，真实通道删减或分解、蒸馏及匹配未训练压缩控制",
       "accept": "实际局部训练与held相对误差、保护源、量化行对齐、净字节；同预算",
       "stop": "不同时扫宽度、rank、精度；640现布局不准入",
-      "state": "READY_FREEZE_PHASE_AWARE_WIDTH_RECOVERY"
+      "state": "COMPLETE_SCOPED_NO_GO_FIXED_WIDTH_RECOVERY_HELD_DECODE_FAIL"
     },
     {
       "id": "W03",
@@ -209,7 +209,7 @@
       "deliverable": "实际量化布局与loader兼容，局部/全局物理压缩，真实自由生成",
       "accept": "共同门槛；所有未改权重核验、实际文件bytes、无隐藏额外权重",
       "stop": "失败关闭",
-      "state": "PENDING"
+      "state": "SKIPPED_NOT_ADMITTED_W02_LOCAL_GATE_FAIL"
     },
     {
       "id": "M01",
@@ -381,6 +381,45 @@
       "new_inference": false,
       "new_training": false,
       "next": "Freeze and execute L02 single fixed pair adapter learnability and W02 phase-aware one structure recovery; parallel N01/M01 actual probes. No direct share, no model candidate admitted."
+    },
+    "wave02": {
+      "experiment": "EXP-293",
+      "status": "ACTUAL_LOCAL_TRAINING_TERMINAL_BOTH_NO_GO",
+      "contract": "91e575e5511932006d6df26971b819b5a9ce15b9",
+      "code": "767470bbe0573f1ab5c3ba4488b9b16314ee9e99",
+      "actual_job": "job_01M982F7MJ00EDWVH3HT5DBWQD",
+      "actual_rc": 0,
+      "result": "98d7fe3bbb4752b441ed240809849a40bf3d4e0b",
+      "receipt": "35d3ef0fa50ceaaa4b5f1feb9230b3579c53b03f",
+      "full_receipt_sha256": "6e89ed2b943013c03371af2357d43ac66d110e20443ab650bec98c477d113a71",
+      "fit_states": 64,
+      "held_states": 64,
+      "steps_each": 64,
+      "loop_held": [
+        0.6882515214383602,
+        0.7041257340461016
+      ],
+      "loop_zero_control": [
+        0.5280255558900535,
+        0.515321240760386
+      ],
+      "width_held": [
+        0.22454189346171916,
+        0.27612445584964007
+      ],
+      "width_magnitude_control": [
+        0.3182810517027974,
+        0.31839158735238016
+      ],
+      "width_held_decode": [
+        0.3933365996927023,
+        0.5003398433327675
+      ],
+      "loop_pass": false,
+      "width_pass": false,
+      "new_physical_model": false,
+      "new_free_generation": false,
+      "next": "N01/M01 independently actual probes; no repeated L/W configuration."
     }
   }
 }
