@@ -1,0 +1,592 @@
+{
+  "batch_receipt_sha256": "017676dd2cb9241248fc9061cc0c45d89383e709c92239ff0459b9dcd610b422",
+  "capacity_comparison": {
+    "128": {
+      "donor_active_chunks": 2640,
+      "donor_active_tokens": 40701,
+      "extra_MACs_one_forward_max": 1536411303936,
+      "extra_dequant_triples_one_forward_max": 168960,
+      "extra_expert_calls_one_forward_max": 325608,
+      "groups_per_direction": 128,
+      "illustrative_donor_two_pass_minutes": 52.01428117719479,
+      "illustrative_sum_minutes": 211.54397995702126,
+      "illustrative_two_arm_direct_minutes": 159.52969877982648,
+      "max_length": 487,
+      "max_response": 366,
+      "pure_updates": 8,
+      "sequences_per_arm": 256,
+      "tokens_per_arm": 54474,
+      "updates": 32
+    },
+    "32": {
+      "donor_active_chunks": 649,
+      "donor_active_tokens": 9947,
+      "extra_MACs_one_forward_max": 375486676992,
+      "extra_dequant_triples_one_forward_max": 41536,
+      "extra_expert_calls_one_forward_max": 79576,
+      "groups_per_direction": 32,
+      "illustrative_donor_two_pass_minutes": 12.786844122727052,
+      "illustrative_sum_minutes": 52.72930404228598,
+      "illustrative_two_arm_direct_minutes": 39.94245991955893,
+      "max_length": 487,
+      "max_response": 328,
+      "pure_updates": 2,
+      "sequences_per_arm": 64,
+      "tokens_per_arm": 13639,
+      "updates": 8
+    },
+    "64": {
+      "donor_active_chunks": 1309,
+      "donor_active_tokens": 20146,
+      "extra_MACs_one_forward_max": 760486035456,
+      "extra_dequant_triples_one_forward_max": 83776,
+      "extra_expert_calls_one_forward_max": 161168,
+      "groups_per_direction": 64,
+      "illustrative_donor_two_pass_minutes": 25.79041441702575,
+      "illustrative_sum_minutes": 105.94183208242706,
+      "illustrative_two_arm_direct_minutes": 80.15141766540131,
+      "max_length": 487,
+      "max_response": 366,
+      "pure_updates": 4,
+      "sequences_per_arm": 128,
+      "tokens_per_arm": 27369,
+      "updates": 16
+    }
+  },
+  "historical_cost": {
+    "journal_line": "r32-i64-stored-direct-v1.service: Consumed 21min 36.032s CPU time over 21min 36.058s wall clock time, 2G memory peak.",
+    "max_len": 372,
+    "peak_reserved_mib": 13884.0,
+    "response_tokens": 7133,
+    "result_sha256": "1464a6097371c2bce5fed54e0e71e7302dd3f34af8c3513027e73406957633b0",
+    "rows": 72,
+    "service_wall_seconds": 1296.058,
+    "steps": 18,
+    "steps_sha256": "bdee3578fd7d92ce0ea8535084f45f32643f46280c88dac494f0178cf9d21465",
+    "tokens": 14752
+  },
+  "holds": [
+    "Historical service time differs in model and sequence/response distribution, hardware state, load/export and replay; small donor timing warm-cache order confounded; sum is a scenario, not measured runtime or upper/lower guarantee. D03 actual max-length forward/backward, total cost incl all stages and leases and actual peak<=16GiB must pass before training.",
+    "Prior exact source/teacher permission attestation inherited; concrete service/terms, factual eligibility, all-history roles and #13 commitment still required. No role changes or actual schedule freeze.",
+    "No actual data rows consumed, no new model/teacher/GPU, no independent acceptance. If permissions or data qualification changes selected IDs, rebind exact schedule before D02 freeze; do not adapt after seeing outputs."
+  ],
+  "inventory_sha256": "921b1b6ff182117754783f44e2212e39ab8d39fe56945e07083bddfe3faa1089",
+  "proposed_common_model_and_optimizer": {
+    "accumulation": 8,
+    "adapter_rank": 8,
+    "adapter_scale": 2,
+    "alpha": "same initialization and all other controls; only donor alpha differs; at least final quarter pure; extra training compute requires separate authority",
+    "bridge": "exact pinned D01 I61 derivation, actual equivalence preflight still mandatory",
+    "clip_grad_norm": 1.0,
+    "loss": "each complete response token mean CE, multiply by 1/8 per source then backward; same target, equal source and direction weight, no global token average. Log actual per-direction token counts and gradient distribution (do not alter optimizer or compute budget).",
+    "lr": 5e-05,
+    "microbatch": 1,
+    "optimizer": "AdamW",
+    "seed": 127,
+    "student_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "teacher_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+    "trainable_params_expected": 10076160,
+    "trainable_tensors_expected": 672
+  },
+  "reason": "128 total proposed as one useful matched experiment, twice minimum size, eight domains and margin vs 256. 256 length/time uncertainty and donor replays can consume 240-minute cap. Comparisons are capacity alternatives, not three arms or authorization to run smaller fallback after failure.",
+  "selected_proposal": {
+    "donor_active_chunks": 1309,
+    "donor_active_tokens": 20146,
+    "extra_MACs_one_forward_max": 760486035456,
+    "extra_dequant_triples_one_forward_max": 83776,
+    "extra_expert_calls_one_forward_max": 161168,
+    "groups_per_direction": 64,
+    "illustrative_donor_two_pass_minutes": 25.79041441702575,
+    "illustrative_sum_minutes": 105.94183208242706,
+    "illustrative_two_arm_direct_minutes": 80.15141766540131,
+    "max_length": 487,
+    "max_response": 366,
+    "pure_updates": 4,
+    "sequences_per_arm": 128,
+    "steps": [
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.5,
+        "ids": [
+          "gemini-scale01-zh-my-001636",
+          "gemini-scale01-my-zh-000643",
+          "gemini-scale01-zh-my-001546",
+          "gemini-scale01-my-zh-000953",
+          "gemini-scale01-zh-my-000978",
+          "gemini-scale01-my-zh-000078",
+          "gemini-scale01-zh-my-001902",
+          "gemini-scale01-my-zh-000107"
+        ],
+        "response_tokens": {
+          "my-zh": 114,
+          "zh-my": 610
+        },
+        "tokens": 1932,
+        "update": 0,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.4583333333333333,
+        "ids": [
+          "gemini-scale01-zh-my-000061",
+          "gemini-scale01-my-zh-000065",
+          "gemini-scale01-zh-my-000458",
+          "gemini-scale01-my-zh-000084",
+          "gemini-scale01-zh-my-000989",
+          "gemini-scale01-my-zh-001554",
+          "gemini-scale01-zh-my-000147",
+          "gemini-scale01-my-zh-001897"
+        ],
+        "response_tokens": {
+          "my-zh": 60,
+          "zh-my": 735
+        },
+        "tokens": 1624,
+        "update": 1,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.4166666666666667,
+        "ids": [
+          "gemini-scale01-zh-my-001340",
+          "gemini-scale01-my-zh-001641",
+          "gemini-scale01-zh-my-000789",
+          "gemini-scale01-my-zh-000093",
+          "gemini-scale01-zh-my-001477",
+          "gemini-scale01-my-zh-001780",
+          "gemini-scale01-zh-my-000514",
+          "gemini-scale01-my-zh-000925"
+        ],
+        "response_tokens": {
+          "my-zh": 103,
+          "zh-my": 673
+        },
+        "tokens": 1769,
+        "update": 2,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.375,
+        "ids": [
+          "gemini-scale01-zh-my-001862",
+          "gemini-scale01-my-zh-000435",
+          "gemini-scale01-zh-my-001361",
+          "gemini-scale01-my-zh-001695",
+          "gemini-scale01-zh-my-001190",
+          "gemini-scale01-my-zh-000786",
+          "gemini-scale01-zh-my-001563",
+          "gemini-scale01-my-zh-000964"
+        ],
+        "response_tokens": {
+          "my-zh": 71,
+          "zh-my": 704
+        },
+        "tokens": 1610,
+        "update": 3,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.3333333333333333,
+        "ids": [
+          "gemini-scale01-zh-my-000036",
+          "gemini-scale01-my-zh-000529",
+          "gemini-scale01-zh-my-001349",
+          "gemini-scale01-my-zh-001551",
+          "gemini-scale01-zh-my-000771",
+          "gemini-scale01-my-zh-000678",
+          "gemini-scale01-zh-my-000702",
+          "gemini-scale01-my-zh-001816"
+        ],
+        "response_tokens": {
+          "my-zh": 66,
+          "zh-my": 477
+        },
+        "tokens": 1315,
+        "update": 4,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.2916666666666667,
+        "ids": [
+          "gemini-scale01-zh-my-001366",
+          "gemini-scale01-my-zh-000868",
+          "gemini-scale01-zh-my-000358",
+          "gemini-scale01-my-zh-001058",
+          "gemini-scale01-zh-my-001847",
+          "gemini-scale01-my-zh-000059",
+          "gemini-scale01-zh-my-001662",
+          "gemini-scale01-my-zh-001500"
+        ],
+        "response_tokens": {
+          "my-zh": 101,
+          "zh-my": 523
+        },
+        "tokens": 1697,
+        "update": 5,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.25,
+        "ids": [
+          "gemini-scale01-zh-my-001937",
+          "gemini-scale01-my-zh-001236",
+          "gemini-scale01-zh-my-000951",
+          "gemini-scale01-my-zh-000658",
+          "gemini-scale01-zh-my-001775",
+          "gemini-scale01-my-zh-001091",
+          "gemini-scale01-zh-my-000313",
+          "gemini-scale01-my-zh-000004"
+        ],
+        "response_tokens": {
+          "my-zh": 68,
+          "zh-my": 568
+        },
+        "tokens": 1534,
+        "update": 6,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.20833333333333334,
+        "ids": [
+          "gemini-scale01-zh-my-001767",
+          "gemini-scale01-my-zh-001074",
+          "gemini-scale01-zh-my-000165",
+          "gemini-scale01-my-zh-000957",
+          "gemini-scale01-zh-my-001590",
+          "gemini-scale01-my-zh-001357",
+          "gemini-scale01-zh-my-001564",
+          "gemini-scale01-my-zh-001163"
+        ],
+        "response_tokens": {
+          "my-zh": 102,
+          "zh-my": 917
+        },
+        "tokens": 2158,
+        "update": 7,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.16666666666666666,
+        "ids": [
+          "gemini-scale01-zh-my-001933",
+          "gemini-scale01-my-zh-000636",
+          "gemini-scale01-zh-my-001453",
+          "gemini-scale01-my-zh-000562",
+          "gemini-scale01-zh-my-001678",
+          "gemini-scale01-my-zh-001880",
+          "gemini-scale01-zh-my-000103",
+          "gemini-scale01-my-zh-001603"
+        ],
+        "response_tokens": {
+          "my-zh": 62,
+          "zh-my": 541
+        },
+        "tokens": 1355,
+        "update": 8,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.125,
+        "ids": [
+          "gemini-scale01-zh-my-001764",
+          "gemini-scale01-my-zh-000063",
+          "gemini-scale01-zh-my-001982",
+          "gemini-scale01-my-zh-001492",
+          "gemini-scale01-zh-my-000827",
+          "gemini-scale01-my-zh-000596",
+          "gemini-scale01-zh-my-000697",
+          "gemini-scale01-my-zh-000965"
+        ],
+        "response_tokens": {
+          "my-zh": 137,
+          "zh-my": 537
+        },
+        "tokens": 1960,
+        "update": 9,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.08333333333333333,
+        "ids": [
+          "gemini-scale01-zh-my-001326",
+          "gemini-scale01-my-zh-000462",
+          "gemini-scale01-zh-my-000693",
+          "gemini-scale01-my-zh-000246",
+          "gemini-scale01-zh-my-000192",
+          "gemini-scale01-my-zh-001584",
+          "gemini-scale01-zh-my-000523",
+          "gemini-scale01-my-zh-000105"
+        ],
+        "response_tokens": {
+          "my-zh": 107,
+          "zh-my": 690
+        },
+        "tokens": 1730,
+        "update": 10,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.041666666666666664,
+        "ids": [
+          "gemini-scale01-zh-my-000541",
+          "gemini-scale01-my-zh-001069",
+          "gemini-scale01-zh-my-001781",
+          "gemini-scale01-my-zh-000397",
+          "gemini-scale01-zh-my-001747",
+          "gemini-scale01-my-zh-000475",
+          "gemini-scale01-zh-my-000797",
+          "gemini-scale01-my-zh-001497"
+        ],
+        "response_tokens": {
+          "my-zh": 90,
+          "zh-my": 413
+        },
+        "tokens": 1462,
+        "update": 11,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.0,
+        "ids": [
+          "gemini-scale01-zh-my-000935",
+          "gemini-scale01-my-zh-001926",
+          "gemini-scale01-zh-my-001450",
+          "gemini-scale01-my-zh-001649",
+          "gemini-scale01-zh-my-000495",
+          "gemini-scale01-my-zh-000783",
+          "gemini-scale01-zh-my-000121",
+          "gemini-scale01-my-zh-001104"
+        ],
+        "response_tokens": {
+          "my-zh": 93,
+          "zh-my": 944
+        },
+        "tokens": 2050,
+        "update": 12,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.0,
+        "ids": [
+          "gemini-scale01-zh-my-000643",
+          "gemini-scale01-my-zh-000967",
+          "gemini-scale01-zh-my-000585",
+          "gemini-scale01-my-zh-001592",
+          "gemini-scale01-zh-my-000986",
+          "gemini-scale01-my-zh-000329",
+          "gemini-scale01-zh-my-000947",
+          "gemini-scale01-my-zh-001397"
+        ],
+        "response_tokens": {
+          "my-zh": 70,
+          "zh-my": 684
+        },
+        "tokens": 1566,
+        "update": 13,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.0,
+        "ids": [
+          "gemini-scale01-zh-my-000128",
+          "gemini-scale01-my-zh-001331",
+          "gemini-scale01-zh-my-000350",
+          "gemini-scale01-my-zh-000563",
+          "gemini-scale01-zh-my-000393",
+          "gemini-scale01-my-zh-000294",
+          "gemini-scale01-zh-my-000809",
+          "gemini-scale01-my-zh-001516"
+        ],
+        "response_tokens": {
+          "my-zh": 84,
+          "zh-my": 671
+        },
+        "tokens": 1643,
+        "update": 14,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      },
+      {
+        "direct_alpha": 0.0,
+        "donor_alpha": 0.0,
+        "ids": [
+          "gemini-scale01-zh-my-001269",
+          "gemini-scale01-my-zh-000573",
+          "gemini-scale01-zh-my-000965",
+          "gemini-scale01-my-zh-000497",
+          "gemini-scale01-zh-my-000181",
+          "gemini-scale01-my-zh-000598",
+          "gemini-scale01-zh-my-001998",
+          "gemini-scale01-my-zh-000647"
+        ],
+        "response_tokens": {
+          "my-zh": 107,
+          "zh-my": 791
+        },
+        "tokens": 1964,
+        "update": 15,
+        "weights": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ]
+      }
+    ],
+    "tokens_per_arm": 27369,
+    "updates": 16
+  },
+  "status": "PROPOSED_MATCHED_128_TOTAL_EXECUTION_NOT_FROZEN_NOT_ADMITTED"
+}
