@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "project": "mt-pruning-platform",
+  "revision": "R35",
+  "issue": 30,
+  "status": "ACTIVE_OWNER_APPROVED",
+  "date": "2026-12-07",
+  "branch": "research/r32-capability-recovery",
+  "predecessor": {
+    "revision": "R34",
+    "commit": "7ed654a36af110ac070b0ac08a9972e0d1c2552d",
+    "blob": "1c4ece013aac87e5e99d091df672a2e7102c3739",
+    "terminal": "TERMINAL_SCOPED_RESEARCH_NO_GO",
+    "experience_through": "EXP-291"
+  },
+  "goal": "实际功能迁移、参数共享与结构压缩；恢复K64双向翻译，不重复R34精度排列组合",
+  "incumbent": {
+    "name": "K64 Fusion",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "native200": {
+      "zh_my": 37.110449,
+      "my_zh": 19.432519
+    },
+    "qualification": "research incumbent only, not formal #13 pass"
+  },
+  "gates": {
+    "native200_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+    "zh_my": 39.069,
+    "my_zh": 21.135,
+    "formal_independent_issue": 13,
+    "semantic": "both directions individually, no material severe regressions, exact candidate, protected independent qualification",
+    "capacity": "48 layers (first dense,47 MoE), top8 reference, max64 routed experts per layer; no new K80/K96, K128 frozen teacher; variable-width <=64 means avg<64, matched bytes; >64 requires explicit owner scope amendment; K48 only after H01; K32 only after K48",
+    "resources": "#27 existing lease and stage-specific admission; actual 16GiB V100"
+  },
+  "execution": {
+    "priority_effort_nonbinding": {
+      "loop": 25,
+      "memory": 25,
+      "expert_width": 20,
+      "function_research": 15,
+      "expert_transfer": 10,
+      "other": 5
+    },
+    "limits": "每路线至少一项新实际功能探针；成功才进入一次固定训练/物理部署。技术失败允许一次有界根因修复。CPU优先，GPU #27串行不抢占；每批最多2物理模型，持久证据存源主机、GitHub exact receipts。无背景承诺；无新增K80/K96或K48。",
+    "shape_scope": "Owner R35批准物理共享/压缩研究；保持48逻辑层、每层<=64、Top8参考；新增物理布局须逐路线验证，无超范围实际改造。",
+    "data": "fit-only选择，历史dev只评价不拟合，native200和#13永不训练；鲜源必须源组隔离且提前冻结。历史已暴露结果仅开发证据。",
+    "common_screen": "同原始Fusion与匹配结构/训练控制；每方向>=0且至少一向>=1 chrF++、无严重事实回退/新截断，真实净字节减少，峰值<=16GiB、decode>=95%、prefill耗时<=110%；更严格路线局部门槛单独冻结。",
+    "dependency_semantics": "研究节点可终结NO_GO/BLOCKED并以终态跳过条件后继；L/N/W/M各路线独立，D01等各路线终态做最终候选合并选择；局部PASS绝非正式资格。",
+    "validation": {
+      "nodes": 20,
+      "edges": 26,
+      "acyclic": true
+    },
+    "first_probe": "A01/A02/L01: reuse exact R33 captures, 16 fit/dir by stable hash and 16 dev/dir, last prefill and midpoint forced decode, three fixed neighboring MoE pairs; compare same-input target versus donor with independent routed bank/router; no full-block equivalence claim."
+  },
+  "tasks": [
+    {
+      "id": "A00",
+      "priority": "P0",
+      "depends_on": [],
+      "title": "继承R34终态和基线",
+      "resource": "CPU_LOCAL",
+      "deliverable": "固定EXP001–291及真实负结果；R34不改",
+      "accept": "原终态、基线及门槛身份一致",
+      "stop": "不重复历史运行",
+      "state": "COMPLETE_SCOPED_INHERITED_R34_TERMINAL"
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "depends_on": [
+        "A00"
+      ],
+      "title": "数据角色与共享实验接口",
+      "resource": "CPU_LOCAL",
+      "deliverable": "实际复验可用fit/dev轨迹、模型和原始证据；固定源ID、阶段、单位、分割、共同指标及每路线最小实验预算",
+      "accept": "源组隔离；已暴露dev只用于评价；native200和#13不得拟合；完整新输出前冻结",
+      "stop": "缺可验证数据则明确阻断该路线，不重复全量采集",
+      "state": "READY"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "统一功能与实际成本验证工具",
+      "resource": "CPU_LOCAL",
+      "deliverable": "同输入重放、真实量化算子桥、参数/sidecar/KV/IO字节、配对指标、拒绝和实际运行收据；优先复用已有工具",
+      "accept": "真实原始轨迹和算子桥、正负单测；按路线只核验需要的子集",
+      "stop": "不建设通用平台；无可信桥不得据代理准入",
+      "state": "PENDING"
+    },
+    {
+      "id": "L01",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "Loop 跨层同状态功能兼容性",
+      "resource": "CPU_LOCAL",
+      "deliverable": "实际原生Fusion轨迹上的跨层MoE同输入受控计算；固定L15→16、L30→31、L40→41三对，不是旧重复层；逐阶段源等权，原始目标层输出对照",
+      "accept": "目标层重构相对误差<=.15；报告未适配同状态误差与方向/阶段；fit-only选择最多1对、held不选；即使直接误差大也允许固定小型适配器验证",
+      "stop": "技术桥失败先一次机械修复；无可学习候选则记录负结果",
+      "state": "PENDING"
+    },
+    {
+      "id": "L02",
+      "priority": "P0",
+      "depends_on": [
+        "L01",
+        "A02"
+      ],
+      "title": "可训练物理参数共享与状态蒸馏",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "一个固定物理共享层对/局部MoE组，保留48逻辑访问及独立KV；初始单次off等价，深度专属零输出适配，匹配无共享/单次训练、同输入函数+逐状态目标",
+      "accept": "实际梯度和真实权重局部训练；相同训练预算；held双向源等权相对目标误差至少下降10%且绝对相对误差<=.15，最差源<=.25；对已正确事实保护；净持久字节减少",
+      "stop": "不得用多循环增算力冒充共享；不能满足桥或held门槛则不生成全模型",
+      "state": "PENDING"
+    },
+    {
+      "id": "L03",
+      "priority": "P0",
+      "depends_on": [
+        "L02"
+      ],
+      "title": "Loop物理共享运行时及自由生成",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "实际tensor别名/去重、逻辑cache和norm/router独立约束，真实导出+新双向自由生成",
+      "accept": "实际物理文件及sidecar净节省；与原始Fusion和训练控制匹配，继承共同准入门槛",
+      "stop": "不重复原L15–18额外4次调用；失败关闭",
+      "state": "PENDING"
+    },
+    {
+      "id": "N01",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "可迁移语义记忆单位与缺失功能定位",
+      "resource": "CPU_LOCAL",
+      "deliverable": "真实双语训练源完整词义/短语/数字/单位/关系单位；源绑定、消歧、拒绝；以实际训练轨迹和源事实建立替代目标，不使用旧字符表扩大",
+      "accept": "fit选择的可迁移单位在dev上覆盖及匹配精确性实测，报告错义/冲突/拒绝；固定一个可被移除的神经功能",
+      "stop": "无足够覆盖或无法定义替代功能则保留增强资产、退出压缩",
+      "state": "PENDING"
+    },
+    {
+      "id": "N02",
+      "priority": "P0",
+      "depends_on": [
+        "N01",
+        "A02"
+      ],
+      "title": "条件记忆模块及知识迁移训练",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "上下文gated memory，零输出初始化，源语义单元key/value；训练实际冻结模型状态目标；对比无记忆、打乱/无关、等字节学习对照及移除功能",
+      "accept": "实际局部训练，held双向功能重建改善、拒绝/冲突控制及净bytes减少；任何单向严重回退关闭",
+      "stop": "不把单纯外部纠错或投机解码当参数替代",
+      "state": "PENDING"
+    },
+    {
+      "id": "N03",
+      "priority": "P0",
+      "depends_on": [
+        "N02"
+      ],
+      "title": "条件记忆运行时与真实翻译",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "真实模型/索引/缓存组合，实际参数减少，端到端检索与翻译",
+      "accept": "共同自由生成门槛、索引/adapter/驻留/PP/TG全计入",
+      "stop": "无净节省或实际质量不过退出",
+      "state": "PENDING"
+    },
+    {
+      "id": "W01",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "专家内部通道功能冗余探针",
+      "resource": "CPU_LOCAL",
+      "deliverable": "真实Gate/Up/Down激活及贡献；固定一个代表性层及fit-only通道选择；768→512对齐的结构探针，与随机/幅值匹配对照",
+      "accept": "同输入重建桥、双向holdout评估；不以权重范数当知识标签",
+      "stop": "无有效冗余则停止该宽度，不扫参",
+      "state": "PENDING"
+    },
+    {
+      "id": "W02",
+      "priority": "P0",
+      "depends_on": [
+        "W01",
+        "A02"
+      ],
+      "title": "通道压缩/低秩/公共基底恢复训练",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "从W01选择一个可证伪结构，真实通道删减或分解、蒸馏及匹配未训练压缩控制",
+      "accept": "实际局部训练与held相对误差、保护源、量化行对齐、净字节；同预算",
+      "stop": "不同时扫宽度、rank、精度；640现布局不准入",
+      "state": "PENDING"
+    },
+    {
+      "id": "W03",
+      "priority": "P0",
+      "depends_on": [
+        "W02"
+      ],
+      "title": "专家内部结构真实导出与质量",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "实际量化布局与loader兼容，局部/全局物理压缩，真实自由生成",
+      "accept": "共同门槛；所有未改权重核验、实际文件bytes、无隐藏额外权重",
+      "stop": "失败关闭",
+      "state": "PENDING"
+    },
+    {
+      "id": "M01",
+      "priority": "P1",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "专家功能对齐及迁移关系",
+      "resource": "CPU_LOCAL",
+      "deliverable": "真实同状态donor/recipient功能，Gate/Up联合通道对齐及Down逆排列；与未对齐、随机对照；固定最多一个组",
+      "accept": "fit选择、held功能和方向验证；明确原始专家ID与路由语义",
+      "stop": "不重复历史局部线性输出或掩码扫参",
+      "state": "PENDING"
+    },
+    {
+      "id": "M02",
+      "priority": "P1",
+      "depends_on": [
+        "M01",
+        "A02"
+      ],
+      "title": "剪枝前/中功能迁移训练",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "一组真实F16来源对齐合并/保留专家训练；学生状态上的教师聚合输出与事实目标，匹配未合并/未训练控制",
+      "accept": "真实训练、held双向重建、路由/保留事实及相同容量；不增加专家",
+      "stop": "未达局部门槛不生成",
+      "state": "PENDING"
+    },
+    {
+      "id": "M03",
+      "priority": "P1",
+      "depends_on": [
+        "M02"
+      ],
+      "title": "专家迁移模型导出及真实验证",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "真实物理模型/原生推理及质量资源",
+      "accept": "共同自由生成门槛、每层<=64、精确来源",
+      "stop": "失败关闭",
+      "state": "PENDING"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "depends_on": [
+        "L03",
+        "N03",
+        "W03",
+        "M03"
+      ],
+      "title": "独立路线终态与候选选择",
+      "resource": "CPU_LOCAL",
+      "deliverable": "各路线终态可为PASS/NO_GO/BLOCKED；只选择已有真实正向机制，最多2候选，可0；组合仅2项独立通过",
+      "accept": "单路线可直接进入本路线部署测试，不等待其他；组合需新匹配控制",
+      "stop": "无通过则有界负终态，不强行组合",
+      "state": "PENDING"
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "结构感知蒸馏及候选物理生成",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "仅D01准入候选，一个预冻结蒸馏合同，真实可部署文件、来源和等预算控制",
+      "accept": "同时检查CE/状态/功能/保护指标；真实体积、资源、量化推理桥",
+      "stop": "不重复旧通用CE/KD或调参",
+      "state": "PENDING"
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "depends_on": [
+        "D02"
+      ],
+      "title": "真实双向验证",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "先独立鲜源双向自由生成与事实；再冻结native200及原始匹配资源",
+      "accept": "双向非降且至少一向+1才进入native200；正式原39.069/21.135及无新增严重回退",
+      "stop": "失败关闭，不自动加轮",
+      "state": "PENDING"
+    },
+    {
+      "id": "H01",
+      "priority": "P0",
+      "depends_on": [
+        "D03"
+      ],
+      "title": "独立正式K64资格",
+      "resource": "CPU_LOCAL",
+      "deliverable": "沿用#13独立保护集、精确模型身份",
+      "accept": "原门槛不改",
+      "stop": "未过保持Fusion",
+      "state": "PENDING"
+    },
+    {
+      "id": "H02",
+      "priority": "P2",
+      "depends_on": [
+        "H01"
+      ],
+      "title": "K48及条件K32",
+      "resource": "CPU_LOCAL",
+      "deliverable": "K64正式达标后另冻K48，K32仅K48达标后",
+      "accept": "继承原合同",
+      "stop": "不提前执行",
+      "state": "DEFERRED"
+    }
+  ],
+  "results": {}
+}
