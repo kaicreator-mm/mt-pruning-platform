@@ -63,7 +63,8 @@
     "I56/I57 Primary-Fusion scoped improvement but collateral fail",
     "I59/I64 same one-pass direct CE failed; I65 early-layer update difference descriptive only",
     "R02 second-loop nonfinite: only evidence-based repair",
-    "ordinary router LoRA, repeated threshold scans and low-value tiny exposed-token sweeps closed"
+    "ordinary router LoRA, repeated threshold scans and low-value tiny exposed-token sweeps closed",
+    "EXP-282 trained L15–18 rank4 two-pass bridge/exit: actual matched held CE screen fails zh-my vs base and single; no L13, sweep or automatic single-pass promotion"
   ],
   "tasks": [
     {
@@ -614,7 +615,9 @@
       "accept": "off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行",
       "stop": "真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译",
       "condition": "L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base",
-      "state": "RUNNING_ACTUAL_FROZEN_MATCHED_TRAINING"
+      "state": "COMPLETE_SCOPED_ACTUAL_MATCHED_TRAINING_SELECTION_NEGATIVE",
+      "evidence": "cf2ba8d8f12d3100e510831265d00b5653e5c05b",
+      "quality_positive": false
     },
     {
       "id": "L13",
@@ -629,7 +632,7 @@
       "accept": "L12实际门槛通过；off精确、零初始depth2等价、数值桥/有限/EOS；双向分别不降vs两个控制，L11预定实质增益（默认至少一方向相对单次训练+1 chrF++且另一方向不降）；无新重大语义错误；实际字节/PP/TG/VRAM/RAM/端到端及配对CI，不把等参数当等计算；仅研究小面板",
       "stop": "原生部署不忠实先修真实性；实际双向/保护/增量/资源不达标关闭该配置；非正向不启动native200或更大训练",
       "condition": "L12真实训练/导出正向、L10 exact runtime、fresh未消费源组和#27；通过后才新F01候选批次接G01/G02，不直接晋级H01",
-      "state": "CONDITIONAL"
+      "state": "BLOCKED_L12_NEGATIVE_SELECTION"
     },
     {
       "id": "L14",
@@ -1677,6 +1680,42 @@
         "admitted": false
       },
       "next": "Read existing job terminal and recompute gate; no duplicate dispatch. Positive only permits L13 isolated native build and bridge, negative closes fixed study. No final quality claim."
+    },
+    "wave23": {
+      "status": "COMPLETE_SCOPED_ACTUAL_MATCHED_TRAINING_SELECTION_NEGATIVE",
+      "receipt": "cf2ba8d8f12d3100e510831265d00b5653e5c05b",
+      "experiment": "EXP-282",
+      "job": "job_01M97DKD59006WHE78WYBTJ8WC",
+      "readback_job": "job_01M97EHNZ100MWRHSA543S39E9",
+      "verify_job": "job_01M97EJ6MC000B7FY46565KT6R",
+      "result_sha256": "f29c42fee7e73aaefaba23cdde6ab2edd2785589957d5d30153380193bf387cb",
+      "steps_per_arm": 8,
+      "fit_tokens_per_arm": 856,
+      "params_per_arm": 18433,
+      "train_seconds": [
+        153.7996336510114,
+        212.96582109399606
+      ],
+      "peak_reserved_mib": [
+        11378,
+        11380
+      ],
+      "held_gain": {
+        "zh_my": {
+          "single_vs_base": 0.0001564490953210873,
+          "loop_vs_base": 0.0012203208937369148,
+          "loop_vs_single": 0.0010640382662399084
+        },
+        "my_zh": {
+          "single_vs_base": 0.015716370159468585,
+          "loop_vs_base": 0.04740341424463601,
+          "loop_vs_single": 0.03219300120870772
+        }
+      },
+      "local_gate_passed": false,
+      "admitted": false,
+      "gpu_used_mib_at_readback": 0,
+      "next": "No READY/RUNNING nodes; retain actual negative, no L13, no sweep, no F01/X01 admission. New evidence-backed distinct hypothesis and prospective held source admission required; H01 blocked, H02 deferred."
     }
   },
   "amendment": {
