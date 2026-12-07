@@ -345,3 +345,78 @@ F01按候选注册新增L07/L08正向产物，runtime-only必须绑定权重+运
 L06 真实回放已完成；数值真实性校验通过，局部功能门槛双向及保护组失败。控制器已从服务器按SHA256核验原始结果并重新聚合252个位置/84个源组。L06=COMPLETE_SCOPED_ACTUAL_REPLAY_NEGATIVE_LOCAL_PROXY_GATE_FAIL，L07=BLOCKED_L06_NEGATIVE_LOCAL_PROXY_GATE，L08=BLOCKED_L07_NOT_ADMITTED。L03/L04/L09/H02仍暂缓，H01质量门槛未通过，当前无READY节点。保持原配置负结果，不扫描gamma、层、次数或专家组合，不提前启动GPU。具体结果见[控制器终态](r33/wave16-la1-l06-controller-terminal.md)。本段为实际状态更新，前文增量初始状态仅作历史记录。
 
 本地执行分支 `task/mp-r33-la1-l06-zc` head `2ea10a0215976e7cf5943e4ebc494536f62f009f` 尚未推送，控制器记录真实结果而非合并其提交。后续须保留并发布原分支，再核对执行器独有代码及证据，避免覆盖控制器DAG和重复EXP-276。模型、质量门槛、正式独立资格合同不变。
+
+## R33-LA2（2026-12-07，多层训练型Loop研究增量）
+
+现行38节点，原33节点历史状态及全部质量/容量/资源门槛不变。设计详见 [r33-la2-trained-block-loop.md](r33/r33-la2-trained-block-loop.md)，设计commit d388b7ba7b4f0d41cc4a2655648202f01b2672da；机器DAG commit362c2b4faa0a7c43ca156d51f7baeb9a33b26a17 / blob7f7e61164669e1f76d7a59f1629be0ad2288e045。全部76条含ANY候选边无环、ID唯一、依赖存在。前文为历史，不覆盖本节当前调度。
+
+```mermaid
+graph TD
+ L05 --> L10
+ L10 --> L11
+ D01 --> L11
+ E01 --> L11
+ L11 --> L12
+ L12 --> L13
+ L10 --> L13
+ L13 -.研究正向候选.-> F01
+ F01 --> G01
+ F01 --> G02
+ G01 --> H01
+ G02 --> H01
+ H01 --> L14
+ L13 --> L14
+ H01 --> L09
+ L08 -.任一正向.-> L09
+ L13 -.任一正向.-> L09
+ H01 --> L03
+ H01 --> L04
+ L13 -.任一正向固定循环.-> L03
+ L13 -.任一正向固定循环.-> L04
+```
+
+| ID | 优先级 | 任务 | 依赖 | 当前状态 |
+|---|---|---|---|---|
+| L10 | P1 | 完整多层Loop运行时与实际基线 | L05 | COMPLETE_SCOPED_ACTUAL_RUNTIME_POSITIVE_UNTRAINED_QUALITY_NEGATIVE |
+| L11 | P1 | 训练型跨轮状态与逐token出口：数据和可行性 | L10, D01, E01 | READY_BOUNDED_CPU_DATA_AND_FEASIBILITY |
+| L12 | P1 | 跨轮状态桥与出口门控最小实际训练 | L11 | CONDITIONAL |
+| L13 | P1 | 训练型多层Loop原生部署与实际双向收益 | L12, L10 | CONDITIONAL |
+| L14 | P2 | 循环感知专家功能与物理剪枝 | L13, H01 | DEFERRED |
+
+### L10 完整多层Loop运行时与实际基线
+- 资源：CPU_LOCAL_THEN_BOUNDED_GPU
+- 交付：继承wave19真实隔离库/原生见证/16源双向对照；48物理/52逻辑、L15–18、独立KV、原始输入再注入
+- 验收：原库/off/恒等原生数值及token一致、实际非零循环有限、模型字节与缓存实测；记录免训练质量负结果
+- 停止：复用已完成收据，不重跑、不扫参；不将技术正向当作质量正向
+- 条件：wave19 exact技术证据；L06/L07/L08历史状态不变
+
+### L11 训练型跨轮状态与逐token出口：数据和可行性
+- 资源：CPU_LOCAL_THEN_CONDITIONAL_BOUNDED_GPU_PREFLIGHT
+- 交付：冻结单一最小bridge+exit结构、等参数单次控制、真实K64/K128对齐训练信号、源组/文章隔离的fit/selection/新native开发面板；量化权重保真、真实训练内存/梯度路径和预算设计
+- 验收：固定L15–18/两轮/Top8/no MTP；明确同输入教师块目标或对齐logits/CE，禁止错配hidden target；保护和双向训练角色、未消费源证据；真实权重可行性、预先冻结rank/loss/增量收益及资源门槛
+- 停止：无真实目标、无可行梯度/导出路径或16GiB不可行则HOLD；不因数据量扩大训练、不做全模型预训练、不用历史dev/outcome或native200/#13训练
+- 条件：L10技术正向是所需证据，允许原免训练质量负终态；仅CPU准备READY，GPU preflight需冻结合同及#27独立准入；E02仅实际覆盖缺口时消费
+
+### L12 跨轮状态桥与出口门控最小实际训练
+- 资源：CPU_LOCAL_THEN_GPU_SHARED_LEASE
+- 交付：一个冻结量化底座的低秩或最小状态bridge+有界逐token出口；等参数单次残差训练控制、同源同token/steps/optimizer，记录训练计算和成本；实际forward/backward、导出sidecar
+- 验收：off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行
+- 停止：真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译
+- 条件：L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base
+
+### L13 训练型多层Loop原生部署与实际双向收益
+- 资源：CPU_LOCAL_THEN_GPU_SHARED_LEASE
+- 交付：adapter sidecar和完整模型/掩码/tokenizer/runtime/config/adapter SHA清单、训练到量化运行时一致性；fresh配对实际自由生成，untrained Top8和等参数单次训练控制，质量-实际计算成本对照
+- 验收：L12实际门槛通过；off精确、零初始depth2等价、数值桥/有限/EOS；双向分别不降vs两个控制，L11预定实质增益（默认至少一方向相对单次训练+1 chrF++且另一方向不降）；无新重大语义错误；实际字节/PP/TG/VRAM/RAM/端到端及配对CI，不把等参数当等计算；仅研究小面板
+- 停止：原生部署不忠实先修真实性；实际双向/保护/增量/资源不达标关闭该配置；非正向不启动native200或更大训练
+- 条件：L12真实训练/导出正向、L10 exact runtime、fresh未消费源组和#27；通过后才新F01候选批次接G01/G02，不直接晋级H01
+
+### L14 循环感知专家功能与物理剪枝
+- 资源：CPU_LOCAL_THEN_GPU_SHARED_LEASE
+- 交付：实际逐轮专家功能/路由/互补轨迹，比较普通K64与一个循环感知物理掩码；匹配真实字节和成本，独立新批次
+- 验收：L13正向且H01正式资格；保留每层<=64；真实物理节省或质量/成本实益，独立fresh双向及保护；若使用L09 router须有其正向产物
+- 停止：无真实功能贡献或质量/成本收益不做；不强制路由多样性、不扫掩码、K48仍需H02
+- 条件：H01后继，不回连既有F01/G01/G02/H01；L09仅在确需专用router时消费
+
+
+F01新增L13的ANY研究候选入口，G01/G02同一准确候选与H01正式独立资格不变。L09改为H01+ANY(L08,L13)正向，基础bridge/exit不再重复；L03/L04原ANY增加L13，L14只在H01+L13正向后建立新的剪枝候选批次。L09/L14/L03/L04后继不回连既有F01/G01/G02/H01。旧L06负、L07/L08阻断保留。L10只表示原生运行时技术通过、固定免训练质量负；不得重跑或扫参。当前仅L11的CPU/数据/可行性READY；GPU preflight、训练与原生质量都需各自真实条件及#27准入。建议Loop按实际机会投入10–15%研究精力，现有非硬性比例不修改。原33节点结果无变化，本轮无新增实验或训练。
