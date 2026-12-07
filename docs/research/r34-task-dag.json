@@ -466,6 +466,32 @@
       "gpu_last_mib": 14821,
       "gpu_last_util_percent": 36,
       "next": "When GPU actually available obtain #27 lease and execute Gate-only frozen native200 plan 202 requests. Verify exact raw matched Fusion historical comparison and both absolute gates, resource and source facts; H01 only if all pass."
+    },
+    "wave07": {
+      "status": "ACTUAL_BASELINE_RAW_REPLAY_PASS_GATE_NATIVE200_READY_GPU_BUSY",
+      "experiment": "EXP-290",
+      "code": "a1a50aa6b901606381928bfba9e9a83f680e87e6",
+      "code_blob": "f7821bbbb6019760a83cd56a29bc9300292087ba",
+      "result": "72198aa7e793f889351ae3aefd145c5fd36dcb81",
+      "receipt": "b0f7dc304d70de67205540849258fb3605fedf57",
+      "actual_job": "job_01M97WPRCF00H8PZGK7JVNJZQ5",
+      "baseline_requests": 202,
+      "raw_capture_files_verified": 606,
+      "repeat_exact": 2,
+      "baseline_chrfpp": [
+        37.11044949691679,
+        19.43251940126127
+      ],
+      "baseline_request_sequence_sha256": "7b1c7e8ed876c966b256ddbca81e04ce9150efcc658a7981dd225fad8816208d",
+      "native200_plan_sha256": "526c581b1f00b27c87e8ef7034a81715113abaf2c8ef45963853d44a80b2dbc4",
+      "native200_dispatched": false,
+      "gpu_readback_job": "job_01M97WQHCJ00WSTNG8JWG6F6GF",
+      "gpu_last_mib": 11599,
+      "gpu_last_util_percent": 5,
+      "gpu_busy_process": "voxcpm Python",
+      "shared_lease_record": false,
+      "paired_mode_executed": false,
+      "next": "GPU availability and #27 lease, Gate-only 202 requests; then paired raw replay, absolute quality/resource and source semantic gate."
     }
   }
 }
