@@ -1,0 +1,13 @@
+# D01 real L15 current-state diagnostic — intermediate positive
+STATUS=ACTUAL_REAL_NATIVE_STATE_POSITIVE_NOT_D01_TERMINAL
+Historical ALT licensed official train groups SNT.207432.4406 and SNT.8388.20000 (R29 pilot train receipt and source archive pins verified); one prompt and one fixed human-reference prefix token each. Previously exposed sources, basic source sense checks only; not independent new training or evaluation labels. No free generation, target scoring, new teacher API or model mutation. CPU only, fixed L15, no layer/rank/alpha search. Actual native K64 forward with 0 GPU layers and CPU KV, callback writes only L15 four tensors and no logits. Actual original K128 Top8 teacher weighted deleted part from those states, without renormalization, actual provider matches separately reconstructed D.
+
+|Direction|phase|D/T|R/T|half donor remaining gap|provider seconds|
+|---|---|---:|---:|---:|---:|
+|zh-my|prefill|.181363|.135125|.719961|.044063|
+|zh-my|fixed prefix|.371973|.222960|.667507|.041466|
+|my-zh|prefill|.197540|.125380|.681542|.041960|
+|my-zh|fixed prefix|.459145|.332489|.712934|.125800|
+
+All four states nonzero D/R, state hashes distinct; max native bridge .016421, router-weight delta1.1921e-7, provider-vs-explicit D relative error4.4813e-8; 127 tensor-slot hashes and2 capture hashes. Actual result SHA256 9a98d34cf14602fe0bfc099963ae5b36fbc10d84adb80721cec9f174f48236f9. Initial native compilation failed before source/model read (linker -llama not found); repair command quoting failed before remote execution; explicit existing versioned library paths succeeded in job_01M98JFADK007JYMSYP4ER7Q36, lease 45s, service peak7.9G (as reported), evaluation11.545s, evaluation peak1017384KiB. No source install/model changes. Native and actual provider are now real-weight tested, not actual I61 full model training.
+I61 exact source generator and four method extracts committed, actual local CPU fixture five passed, zero alpha identity and non-reentrant replay same-state verified on stubs. Local test source transfer rejected, only hash/receipt available; do not equate fixture with actual full model or claim rerunnable suite. Full-length theoretical work counts in live-donor-budget-bound.json; actual worst-case wall and peak training not established. D01 stays implementing: next freeze concise candidate rationale, lawful D02 source-role/independent custody and preflight path, demonstrate useful batched donor runtime under source lease if required; no automatic full 512 token/64-update training admission. Actual D03 remains conditional. No claim new translation quality or formal qualification.

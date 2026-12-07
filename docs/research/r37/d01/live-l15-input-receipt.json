@@ -1,0 +1,35 @@
+{
+  "historical_train_sha256": "f68da4f3fb237dbbba9087e4f683b9bb22a29446e302b9dd17748f779f38d169",
+  "input_sha256": "82d7c12971d0b60432f7c6d1005063f56b903fe15c3d4312b88787cbcab309b5",
+  "limits": "No target score or generation. Source groups from previously trained historical ALT, no new eligibility, no training label admitted.",
+  "rows": [
+    {
+      "article": "207432",
+      "direction": "zh-my",
+      "id": "SNT.207432.4406",
+      "input_sha256": "207488ea9ae26c51d570fb0641fba5d97cf00fc245a034eb8fb7844177546227",
+      "prefix_tokens": 1,
+      "prompt_tokens": 43,
+      "role": "historical_ALT_train_exposed_diagnostic_not_fresh",
+      "source_review": "basic bilingual sense check of historical pair, not independent label admission"
+    },
+    {
+      "article": "8388",
+      "direction": "my-zh",
+      "id": "SNT.8388.20000",
+      "input_sha256": "a8a335e8a51cd6977f703abc1021de360e7f4f06b5587a692ad4eda9339e6435",
+      "prefix_tokens": 1,
+      "prompt_tokens": 172,
+      "role": "historical_ALT_train_exposed_diagnostic_not_fresh",
+      "source_review": "basic bilingual sense check of historical pair, not independent label admission"
+    }
+  ],
+  "source_pins": {
+    "ALT-Parallel-Corpus-20191206.zip": "05f7b31b517d4c4e074bb7fb57277758c0e3e15d1ad9cfc5727e9bce79b07bbd",
+    "URL-dev.txt": "e3d35c2f54e204216011a2509925b359c5712c768c2b17bc74e19b8d4ec7e50d",
+    "URL-test.txt": "6d67d6bf5c4e7574116355d71ef927c66aca2f7ab7267b14591ea250f24ec722",
+    "URL-train.txt": "d57d680eebc9823b65c74c5de95320f17c3a5ead94bfa66a6849f3ed0cdd411a"
+  },
+  "student_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "teacher_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619"
+}
