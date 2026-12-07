@@ -1,0 +1,172 @@
+{
+  "baseline": {
+    "journal_sha256": "26a3443dca0ef8296d624836f24f59c2630a3c6755945f8d6bd2454259709ba2",
+    "metrics": {
+      "decode_tok_s": 112.34013977442453,
+      "journal_sha256": "26a3443dca0ef8296d624836f24f59c2630a3c6755945f8d6bd2454259709ba2",
+      "model_bytes": 11294002976,
+      "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "output_tokens": 22014,
+      "prefill_ms_per_token": 0.4967138457130578,
+      "prompt_tokens": 27922,
+      "requests": 202,
+      "server_profile": {
+        "ctx": 2048,
+        "env": {},
+        "extra_args": [],
+        "n_cpu_moe": 0
+      },
+      "unique": 200,
+      "vram_peak_mib": 11297,
+      "wall_seconds": 215.73401508800634
+    },
+    "raw_capture_files_verified": 606,
+    "repeat_exact": 2,
+    "request_sequence_sha256": "7b1c7e8ed876c966b256ddbca81e04ce9150efcc658a7981dd225fad8816208d",
+    "requests": 202,
+    "result_sha256": "4d811e9d39d701db5ecb786b6ac545a398ae12459262f255a110eba10086ef74",
+    "scores": {
+      "my-zh": {
+        "chrFpp": 19.43251940126127,
+        "flags": {
+          "digits_differ_from_reference": 18,
+          "length_ratio_outlier": 4
+        },
+        "length_finish": 0
+      },
+      "zh-my": {
+        "chrFpp": 37.11044949691679,
+        "flags": {
+          "degenerate_repetition": 99,
+          "digits_differ_from_reference": 15,
+          "length_ratio_outlier": 1
+        },
+        "length_finish": 0
+      }
+    },
+    "unique": 200
+  },
+  "comparison": {
+    "my-zh": {
+      "absolute_gate": 21.135,
+      "absolute_pass": false,
+      "baseline": {
+        "chrFpp": 19.43251940126127,
+        "flags": {
+          "digits_differ_from_reference": 18,
+          "length_ratio_outlier": 4
+        },
+        "length_finish": 0
+      },
+      "candidate": {
+        "chrFpp": 19.129482299977994,
+        "flags": {
+          "digits_differ_from_reference": 18,
+          "length_ratio_outlier": 4
+        },
+        "length_finish": 0
+      },
+      "changed_outputs": 47,
+      "paired_bootstrap": {
+        "ci95_high": 0.3415522457491114,
+        "ci95_low": -1.0531857526964428,
+        "delta": -0.30303710128327666,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "zh-my": {
+      "absolute_gate": 39.069,
+      "absolute_pass": false,
+      "baseline": {
+        "chrFpp": 37.11044949691679,
+        "flags": {
+          "degenerate_repetition": 99,
+          "digits_differ_from_reference": 15,
+          "length_ratio_outlier": 1
+        },
+        "length_finish": 0
+      },
+      "candidate": {
+        "chrFpp": 36.950411965086275,
+        "flags": {
+          "degenerate_repetition": 99,
+          "digits_differ_from_reference": 15,
+          "length_ratio_outlier": 2,
+          "truncated": 1
+        },
+        "length_finish": 1
+      },
+      "changed_outputs": 61,
+      "paired_bootstrap": {
+        "ci95_high": 0.3222959879857259,
+        "ci95_low": -0.6700862720399012,
+        "delta": -0.16003753183051828,
+        "resamples": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "gate": {
+    "journal_sha256": "f34cca74ed8f49ea358157829cc96a5b09efe5a0544e30e98e617715a81378d1",
+    "metrics": {
+      "decode_tok_s": 113.86249357750975,
+      "journal_sha256": "f34cca74ed8f49ea358157829cc96a5b09efe5a0544e30e98e617715a81378d1",
+      "model_bytes": 11067510560,
+      "model_sha256": "e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641",
+      "output_tokens": 22363,
+      "prefill_ms_per_token": 0.5420527899147626,
+      "prompt_tokens": 27922,
+      "requests": 202,
+      "server_profile": {
+        "ctx": 2048,
+        "env": {},
+        "extra_args": [],
+        "n_cpu_moe": 0
+      },
+      "unique": 200,
+      "vram_peak_mib": 11093,
+      "wall_seconds": 219.85928903578315
+    },
+    "raw_capture_files_verified": 606,
+    "repeat_exact": 2,
+    "request_sequence_sha256": "7b1c7e8ed876c966b256ddbca81e04ce9150efcc658a7981dd225fad8816208d",
+    "requests": 202,
+    "result_sha256": "ade3e966053467924e468b7e41277d9fbb647573eb7ad1ff8e36afb532c00604",
+    "scores": {
+      "my-zh": {
+        "chrFpp": 19.129482299977994,
+        "flags": {
+          "digits_differ_from_reference": 18,
+          "length_ratio_outlier": 4
+        },
+        "length_finish": 0
+      },
+      "zh-my": {
+        "chrFpp": 36.950411965086275,
+        "flags": {
+          "degenerate_repetition": 99,
+          "digits_differ_from_reference": 15,
+          "length_ratio_outlier": 2,
+          "truncated": 1
+        },
+        "length_finish": 1
+      }
+    },
+    "unique": 200
+  },
+  "limits": "Read-only historical replay; no inference. Bootstrap describes exposed panel, not independent qualification.",
+  "panel_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+  "plan_sha256": "526c581b1f00b27c87e8ef7034a81715113abaf2c8ef45963853d44a80b2dbc4",
+  "request_sha_parity": 202,
+  "resource_ratios": {
+    "decode": 1.0135512899142023,
+    "peak_mib_delta": -204,
+    "prefill": 1.0912777942330527
+  },
+  "status": "ACTUAL_PAIRED_RAW_REPLAY_COMPLETE_SEMANTIC_GATE_SEPARATE",
+  "execution_job": "job_01M97ZC83F005B7Y2VB0T8B87Y",
+  "paired_replay_job": "job_01M97ZJPW8000P48QVZMM1M9CM",
+  "disposition": "NO_GO_ABSOLUTE_BIDIRECTIONAL_QUALITY_AND_NEW_TRUNCATION",
+  "semantic_review": "No complete independent semantic adjudication needed to establish rejection; numeric and truncation gates already fail."
+}
