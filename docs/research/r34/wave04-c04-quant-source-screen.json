@@ -1,0 +1,239 @@
+{
+  "attention_q8": [
+    {
+      "layer": 0,
+      "q8_relative_weight_error": 0.005693126004189253,
+      "role": "q"
+    },
+    {
+      "layer": 0,
+      "q8_relative_weight_error": 0.005356740206480026,
+      "role": "output"
+    },
+    {
+      "layer": 15,
+      "q8_relative_weight_error": 0.005440059117972851,
+      "role": "q"
+    },
+    {
+      "layer": 15,
+      "q8_relative_weight_error": 0.00534881092607975,
+      "role": "output"
+    },
+    {
+      "layer": 47,
+      "q8_relative_weight_error": 0.005429680459201336,
+      "role": "q"
+    },
+    {
+      "layer": 47,
+      "q8_relative_weight_error": 0.0053358436562120914,
+      "role": "output"
+    }
+  ],
+  "bytes": {
+    "attention_saving": 849346560,
+    "equal_payload_each_arm": 11062382336,
+    "fusion_payload": 11288874752,
+    "gross_net_saving": 226492416,
+    "q6_upgrade_cost_each_arm": 622854144
+  },
+  "library_sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+  "limits": "Fixed 16 expert slices of four rows, six attention slices. Q4 byte witness for sampled original slots only, not full provenance. Weight error vs source, not functional or translation error. No model build/training/inference.",
+  "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "q4_down_layers": [
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    28,
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    39,
+    40
+  ],
+  "q4_exact_count": 16,
+  "q6_lower_error_count": 16,
+  "rows": [
+    {
+      "layer": 6,
+      "original_id": 2,
+      "q4_error": 0.07207366079092026,
+      "q4_exact_bytes": true,
+      "q6_error": 0.01804632507264614,
+      "role": "down",
+      "slot": 0,
+      "source_f16_sha256": "4baa830aa8699611ebcbb42a63c2923cbd4f0d7dd36a53843108aae1080e8d9c"
+    },
+    {
+      "layer": 6,
+      "original_id": 127,
+      "q4_error": 0.07239574193954468,
+      "q4_exact_bytes": true,
+      "q6_error": 0.01769617386162281,
+      "role": "down",
+      "slot": 63,
+      "source_f16_sha256": "9f7e4d0d298c109ff0503ee08ace9a56af296a186b34e7c959b33a149eee428a"
+    },
+    {
+      "layer": 6,
+      "original_id": 2,
+      "q4_error": 0.07120317965745926,
+      "q4_exact_bytes": true,
+      "q6_error": 0.018043242394924164,
+      "role": "gate",
+      "slot": 0,
+      "source_f16_sha256": "5e4d0a3faddc68520b4e18758c720449d6896c367ac07a25d1f16bee62e2c5de"
+    },
+    {
+      "layer": 6,
+      "original_id": 127,
+      "q4_error": 0.07083229720592499,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017651760950684547,
+      "role": "gate",
+      "slot": 63,
+      "source_f16_sha256": "94a6e0b230bd939dc19a3748dd4a918f9fcb4f70708d38b5ec5aece7ee4668d1"
+    },
+    {
+      "layer": 15,
+      "original_id": 0,
+      "q4_error": 0.06997796148061752,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017404630780220032,
+      "role": "down",
+      "slot": 0,
+      "source_f16_sha256": "68504ca736a58015919edc71005c23aef37e430756c371f94d25b252adb711f6"
+    },
+    {
+      "layer": 15,
+      "original_id": 127,
+      "q4_error": 0.07282368838787079,
+      "q4_exact_bytes": true,
+      "q6_error": 0.01798202469944954,
+      "role": "down",
+      "slot": 63,
+      "source_f16_sha256": "da0d6d41c41e8ba264bc50232d51ba08110f9eecc255294bef74fca277d507b5"
+    },
+    {
+      "layer": 15,
+      "original_id": 0,
+      "q4_error": 0.07083364576101303,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017580877989530563,
+      "role": "gate",
+      "slot": 0,
+      "source_f16_sha256": "8e09f025a02a37b6cd09654f078759103a571ac4c75daa3a5734446551986539"
+    },
+    {
+      "layer": 15,
+      "original_id": 127,
+      "q4_error": 0.07208007574081421,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017805011942982674,
+      "role": "gate",
+      "slot": 63,
+      "source_f16_sha256": "447e968f93775d3e75d7b0291470ecf6bc3f58649845b2845d3ca646161c1e7f"
+    },
+    {
+      "layer": 30,
+      "original_id": 0,
+      "q4_error": 0.06952531635761261,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017567621544003487,
+      "role": "down",
+      "slot": 0,
+      "source_f16_sha256": "af9a5a74036c046a99145be3197a475e11d2ae3e3ce96cd408aea71cb20ee003"
+    },
+    {
+      "layer": 30,
+      "original_id": 127,
+      "q4_error": 0.06955305486917496,
+      "q4_exact_bytes": true,
+      "q6_error": 0.016918495297431946,
+      "role": "down",
+      "slot": 63,
+      "source_f16_sha256": "85ba97f67b4c9807c72060d483a06fb5a9234b9bd56a7bf85d968478ba73e56c"
+    },
+    {
+      "layer": 30,
+      "original_id": 0,
+      "q4_error": 0.0708923265337944,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017837021499872208,
+      "role": "gate",
+      "slot": 0,
+      "source_f16_sha256": "a521fb9185114e5e0b14fdca955d9f878c8e1ea59abbab27ee580ce5dc7434da"
+    },
+    {
+      "layer": 30,
+      "original_id": 127,
+      "q4_error": 0.07120589166879654,
+      "q4_exact_bytes": true,
+      "q6_error": 0.01787487603724003,
+      "role": "gate",
+      "slot": 63,
+      "source_f16_sha256": "27e2ac09ea60a90d5530947a0edb9530d83dda45340ffc99999078e2fb954e6b"
+    },
+    {
+      "layer": 40,
+      "original_id": 1,
+      "q4_error": 0.0705103874206543,
+      "q4_exact_bytes": true,
+      "q6_error": 0.01742963120341301,
+      "role": "down",
+      "slot": 0,
+      "source_f16_sha256": "6d5aa60ccf7bfebfa110268457f60ea5d2038314830d4be964e6fc90471da213"
+    },
+    {
+      "layer": 40,
+      "original_id": 127,
+      "q4_error": 0.07194586843252182,
+      "q4_exact_bytes": true,
+      "q6_error": 0.0177509356290102,
+      "role": "down",
+      "slot": 63,
+      "source_f16_sha256": "f99518e1dd1fdc068ac71e3eedc3054b5a96b77d81b2685a8bfc55984fb8f790"
+    },
+    {
+      "layer": 40,
+      "original_id": 1,
+      "q4_error": 0.07058960199356079,
+      "q4_exact_bytes": true,
+      "q6_error": 0.017658216878771782,
+      "role": "gate",
+      "slot": 0,
+      "source_f16_sha256": "28b7104b9616014fab081090d765a0a5b38d0535407ecf128e8a05b505ff628e"
+    },
+    {
+      "layer": 40,
+      "original_id": 127,
+      "q4_error": 0.07076678425073624,
+      "q4_exact_bytes": true,
+      "q6_error": 0.0179097019135952,
+      "role": "gate",
+      "slot": 63,
+      "source_f16_sha256": "e82fe5491995f6807021f0d7addaca8b285cbc76bf980e8f6a5e4c46da721665"
+    }
+  ],
+  "status": "ACTUAL_TINY_NATIVE_QUANTIZATION_PROVENANCE_SCREEN",
+  "job": "job_01M97QR4HV00AVKNYJAHP2XEZM",
+  "code_blob": "8c69d2de27bdc13a38f558384a1d361fd2d0d2b7",
+  "source_header_sha256": "793e1626d9a6cfff00481af66198257aa427a8dd79e998cf932de53963efae7d",
+  "source_header_job": "job_01M97QN0CJ00RFXHFE45KAR76W"
+}
