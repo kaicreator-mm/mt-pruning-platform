@@ -1,10 +1,11 @@
 {
   "checks": [
-    "exact input identities and roles",
-    "actual archived evidence vs hypothesis, not repeat",
-    "strict scope/30min CPU cap",
-    "source/permission/custody and concrete missing evidence explicit",
-    "write set and git diff --check"
+    "PACK_CURRENT against integration 165b52d3e8b35d153f225f2b6abee9cb5d2b107b, D01 completion and pinned ADS schema/currentness oracle",
+    "exact fit110/panel96/request/final hashes and forbidden interim panel rejection",
+    "python -I -m unittest discover -s docs/research/r37/d02 -p test_common_contract.py -v",
+    "python -I docs/research/r37/d02/validate_common_contract.py . HEAD",
+    "model/tokenizer/native/training runtime identities and optimizer defaults bound; model execution NOT_RUN",
+    "write set, 30min CPU cap, no GPU and git diff --check"
   ],
   "review": "required",
   "provider_ci": "not configured, not PASS"
