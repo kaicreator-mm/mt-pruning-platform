@@ -17,6 +17,7 @@ def load(name, path):
 
 FIT = load("fit_plan", ROOT / "scripts/r37/donor_migration/fit_plan.py")
 EXPORT = load("donor_export", ROOT / "scripts/r37/donor_migration/export.py")
+TRAIN = load("donor_train", ROOT / "scripts/r37/donor_migration/train.py")
 
 
 def binding():
@@ -87,6 +88,24 @@ class DonorMigrationTests(unittest.TestCase):
         terms[0]["rows"][0]["direction"] = "my-zh" if terms[0]["rows"][0]["direction"] == "zh-my" else "zh-my"
         with self.assertRaises(AssertionError):
             EXPORT.validate_steps(plan, terms, "direct")
+
+    def test_donor_instrumentation_counts_deleted_experts(self):
+        class FakeProvider:
+            def __init__(self):
+                self.router = np.eye(2, dtype=np.float32)
+                self.bias = np.zeros(2, dtype=np.float32)
+                self.kept = frozenset({0})
+                self.load_expert = lambda index: (None, None, None)
+            def __call__(self, hidden):
+                return np.zeros_like(hidden)
+        provider = TRAIN.CountingDonor(FakeProvider(), np)
+        output = provider(np.ones((2, 2), dtype=np.float32))
+        self.assertEqual(output.shape, (2, 2))
+        self.assertEqual(provider.forward_calls, 1)
+        self.assertEqual(provider.extra_expert_calls, 2)
+        self.assertEqual(provider.max_extra_per_token, 1)
+        self.assertEqual(len(provider.rows[0]["h_sha256"]), 64)
+        self.assertEqual(len(provider.rows[0]["donor_sha256"]), 64)
 
     def test_signed_zero_and_export_delta_dtype(self):
         weight = np.array([-0.0, 1.0, 2.0], dtype=np.float16)
