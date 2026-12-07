@@ -1,0 +1,73 @@
+{
+  "schema": "R37.1-N01-TERMINAL-v1",
+  "integration_base": "165b52d3e8b35d153f225f2b6abee9cb5d2b107b",
+  "dispatch_id": "R37-N01-2",
+  "pack_id": "R37-N01-165b52d3e8b3",
+  "pack_current_receipt": "#46/7493379742",
+  "independent_pre_gate_freeze": {
+    "comment": "#46/7491319055",
+    "archived_file": "independent-pre-gate-freeze.md",
+    "archived_file_sha256": "3eff3d6f99c985e08ca077d65646636538ac887628dc8ab20079fb89b695bda3",
+    "ordinary_source_groups": 64,
+    "challenge_source_groups": 16
+  },
+  "independent_result": {
+    "comment": "#46/7491357476",
+    "archived_file": "independent-result.md",
+    "archived_file_sha256": "24d223f230033ba4477527a0f35b3e62b85944b00c4958081c06e237d66b5c41",
+    "role": "INDEPENDENT_NON_IMPLEMENTER_LLM_RESEARCH_SOURCE_AUTHOR",
+    "human_gold": false
+  },
+  "algorithm": {
+    "implementation": "scripts/r37/memory_coverage.py",
+    "implementation_sha256": "5cb7c118c28c610097a0d01241185d1886e066f3035d926a9bcf154b01a65ced",
+    "implementation_commit": "027fa8e897067aa4b4e8af7e35a67a80f8a2c2e2",
+    "seed_count": 12,
+    "normalization": "NFC + casefold",
+    "lookup": "source-only substring; no target/reference/future information"
+  },
+  "ordinary": {
+    "per_direction": 32,
+    "surface_hit_per_direction": 5,
+    "required_usable_per_direction": 8,
+    "usable_zh-my": 3,
+    "usable_my-zh": 2
+  },
+  "hit_adjudications": [
+    {"id": "SNT.22819.5557", "direction": "zh-my", "hits": ["government"], "disposition": "ACCEPT"},
+    {"id": "SNT.6041.2169", "direction": "zh-my", "hits": ["united_nations"], "disposition": "ACCEPT"},
+    {"id": "SNT.15789.173", "direction": "zh-my", "hits": ["committee"], "disposition": "HOLD"},
+    {"id": "SNT.20897.16807", "direction": "zh-my", "hits": ["government"], "disposition": "HOLD"},
+    {"id": "SNT.37974.9080", "direction": "zh-my", "hits": ["government"], "disposition": "ACCEPT"},
+    {"id": "SNT.52646.17818", "direction": "my-zh", "hits": ["school_or_monastery"], "disposition": "ACCEPT"},
+    {"id": "SNT.1871.371", "direction": "my-zh", "hits": ["minister", "president"], "disposition": "ACCEPT president; REJECT generic minister"},
+    {"id": "SNT.36062.7799", "direction": "my-zh", "hits": ["minister"], "disposition": "REJECT"},
+    {"id": "SNT.50624.7445", "direction": "my-zh", "hits": ["minister"], "disposition": "REJECT"},
+    {"id": "SNT.84497.831", "direction": "my-zh", "hits": ["school_or_monastery"], "disposition": "HOLD"}
+  ],
+  "challenge": {
+    "expected_unrelated_reject_zh-my": "8/8",
+    "expected_unrelated_reject_my-zh": "8/8",
+    "scope": "narrow unrelated-candidate screening only"
+  },
+  "research_disposition": "NO_GO_COVERAGE",
+  "n02_admission": "NO",
+  "contextual_learned_gate": "NOT_RUN",
+  "model_inference": "NOT_RUN",
+  "gpu_runs": 0,
+  "new_coverage_experiments": 0,
+  "formal_product_qualification": "NOT_ESTABLISHED",
+  "local_validation": {
+    "command": "python -I -m unittest discover -s tests/r37 -p test_memory_coverage.py -v",
+    "exit_code": 0,
+    "tests": 3,
+    "platform": "win32/Git Bash/Python isolated mode"
+  },
+  "limits": [
+    "Even granting both compound HOLDs, neither direction reaches the frozen 8/32 minimum.",
+    "Surface hits are not usable semantic coverage; unrelated rejection is not a learned contextual-disambiguation result.",
+    "This is a scoped negative for the fixed 12 seeds and exact 64 ordinary source groups, not a general refutation of N-gram or conditional memory research.",
+    "All ordinary, replacement and challenge exposures remain excluded from fit, calibration and common evaluation roles.",
+    "Q02 private custody and qualified human product gates remain unchanged."
+  ]
+}
