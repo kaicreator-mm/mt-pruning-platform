@@ -1,0 +1,231 @@
+{
+  "status": "DESIGN_PREPARATION_PASS_NOT_TASK_EXECUTION",
+  "base": "ca9f73167ca33826ce73d9aedf1a7cfdca7064f7",
+  "ledger_rows": 295,
+  "ledger_blob": "a66ac7cab0367618e68b5624ab8cd81c59d6f697",
+  "sources": {
+    "scripts/r32-recovery/i40-source-form-components-v1.py": {
+      "git_blob": "60c18d813c8d380ce265c15e4b5d7362a5ae3f41",
+      "sha256": "3c738cac67a4653d0360249af723ce6d17f52e9761d1e8288270139e5efc9a11",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r32-recovery/i64_stored_direct_train.py": {
+      "git_blob": "17845d5fa7e0a1604488db2eb1881443f5f42149",
+      "sha256": "c2eaf928b0faf9355ed02282bd7e96a3a25e01ab7cb295a710385c677fd8972f",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r32-recovery/i64_export.py": {
+      "git_blob": "111b17b25b22aeddf5f89d68a1d0cef97b967edd",
+      "sha256": "6c296805cf478f76ddd33109021a9562f305d0332f20ca25bf44fcd1b600b87c",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r33/r33_l12_trained_bridge.py": {
+      "git_blob": "fd7b523aabcdf9d2a9a8b309d6b2f83e93eafa18",
+      "sha256": "166f0df7985f3dcd10bb449b84631080148c45ca762ed254cbbabb29d6681d25",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r33/r33_block_loop_runtime.py": {
+      "git_blob": "a2fb07dd3a5c382044f61fa3958b045a9e304aa7",
+      "sha256": "0035e375d48599323858f35cf4270195bcd3a97591ab15e8928ef23bb92dd1b0",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r33/r33_la2_bridge_graph.h": {
+      "git_blob": "091ab8918bee32c91b964262d3a8c2713d6e0430",
+      "sha256": "5c179add75725d39757a6346514b1538fc1922c1dca15b1049a3298bcc540045",
+      "syntax": "SOURCE_IDENTITY_ONLY"
+    },
+    "scripts/r35/wave03-memory-alignment-probes.py": {
+      "git_blob": "c7192f79eb7bfa75c60bdaa6de2bd92a25db41d2",
+      "sha256": "edea6d99fb85f9c6657c96f1093fa16bd0bbdcc6bdaf8cdb9bb7167eaba575c4",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r35/wave02-local-training.py": {
+      "git_blob": "a0debd8b1b46d7758ac3e3984f4704e38dd20b01",
+      "sha256": "65e2e352615421b6be043881fc350c379e024610e019cae3992ef6481c4d2dda",
+      "syntax": "AST_PASS"
+    },
+    "scripts/r33/r33_loop_adapter_feature_probe.py": {
+      "git_blob": "59401bdd9bce361e0e92155b2fc744dbd98beeee",
+      "sha256": "f1f42f1cbedf52a9ed15aaaf41097de032d7057da332f2b91d87d0b3c0344170",
+      "syntax": "AST_PASS"
+    }
+  },
+  "fixture": [
+    "donor decomposition and alpha0 arithmetic",
+    "162/186.75MiB routed bank geometry",
+    "48 logical KV / 376 visits geometry",
+    "acyclic dependency graph and disjoint worker write sets",
+    "terminal branch scenarios incl no donor and positive N/L, zero candidate"
+  ],
+  "scenario_count": 18,
+  "scenarios": [
+    {
+      "donor_pass": false,
+      "n01_pass": false,
+      "l01_pass": false,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "NO_GO"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": false,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "NO_GO"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": false,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": true,
+      "anchor": "Fusion-unqualified",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": false,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "NO_GO"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": false,
+      "n02_pass": true,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "NO_GO"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": true,
+      "anchor": "Fusion-unqualified",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": true,
+      "l02_pass": false,
+      "anchor": "Fusion-unqualified",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": false,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": true,
+      "l02_pass": true,
+      "anchor": "Fusion-unqualified",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": false,
+      "l01_pass": false,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": false,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": false,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": true,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": false,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": false,
+      "n02_pass": true,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": false,
+      "l02_pass": true,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": true,
+      "l02_pass": false,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    },
+    {
+      "donor_pass": true,
+      "n01_pass": true,
+      "l01_pass": true,
+      "n02_pass": true,
+      "l02_pass": true,
+      "anchor": "donor-qualified-research-anchor",
+      "selection": "candidate-eligible-for-Q01"
+    }
+  ],
+  "limits": [
+    "no runtime import or model weights loaded",
+    "no actual data/labels/protected access",
+    "no training, GPU, inference, teacher requests or independent review",
+    "no materialized tasks or claims"
+  ]
+}

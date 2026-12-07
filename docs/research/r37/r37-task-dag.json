@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "project": "mt-pruning-platform",
+  "revision": "R37",
+  "status": "DESIGN_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ADS_ADMISSION",
+  "product": "Hy-MT3-CM-R",
+  "parent_issue": 30,
+  "branch": "research/r37-a-design",
+  "base": "ca9f73167ca33826ce73d9aedf1a7cfdca7064f7",
+  "predecessor": {
+    "revision": "R36",
+    "head": "33dc8bbe23fbf6366aab81d2c364d8d2f5b60175",
+    "terminal": "#30/7484111108",
+    "ledger_blob": "a66ac7cab0367618e68b5624ab8cd81c59d6f697",
+    "through": "EXP-295"
+  },
+  "authority": [
+    "#1",
+    "#13",
+    "#27",
+    "#30/7484589927",
+    "#30/7484813061",
+    "Owner latest construct CM-R and freeze/advance R37"
+  ],
+  "standard": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "scope": "A only; B paused; other models methods/lawful external teachers only",
+  "gates": {
+    "K128_frozen": true,
+    "logical_layers": 48,
+    "physical_experts_per_layer_max": 64,
+    "top8_reference": true,
+    "no_K80_K96": true,
+    "K48_after_formal_K64": true,
+    "zh_my": 39.069,
+    "my_zh": 21.135,
+    "native200_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+    "fusion_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "fusion_native200": [
+      37.110449,
+      19.432519
+    ],
+    "fusion_file_bytes": 11294002976
+  },
+  "dependency_semantics": {
+    "A00": "inherited evidence only, not materialized",
+    "POSITIVE": "all predecessors PASS or inherited; negative terminal -> skip",
+    "TERMINAL_ONLY": "all predecessors actually terminal, never requires positive; explicit branch gate/selection",
+    "POSITIVE_WITH_BRANCH_GATE": "specific N01/L01 positive and A01 grants that branch; other negatives skip; no claim from planned state",
+    "C01": "terminal-only, PASS selection only when a real eligible candidate; otherwise NO_GO",
+    "A01": "terminal-only; PASS anchor decision is not model qualification; grants zero or more independently supported branches",
+    "Z01": "all actual tasks terminal, BLOCKED_RESUMABLE is nonterminal",
+    "admission": "exact independent design acceptance P0/P1=0 then ADS 4.19 A1 native graph, exact Task Pack/JIT claim and authority. Read-only design preparation only before admission."
+  },
+  "tasks": [
+    {
+      "id": "A00",
+      "title": "继承实际历史、数据角色、运行时及终态",
+      "depends_on": [],
+      "dependency_mode": "INHERITED",
+      "resource": "CPU_READ_ONLY",
+      "priority": "P0",
+      "acceptance": [
+        "继承R36终态和EXP001–295及R34/35/36的架构/功能/训练/评价收据，不创建新历史任务。精确九份代码源身份及八份Python AST语法检查以设计preflight登记，不是新功能验证。"
+      ],
+      "stop": "发现源身份漂移只定位缺项，不重跑历史。",
+      "allowed_write_set": [
+        "docs/research/r37/"
+      ],
+      "review_policy": "recommended",
+      "initial_state": "INHERITED_COMPLETE"
+    },
+    {
+      "id": "D01",
+      "title": "当前学生状态供体机制与准入",
+      "depends_on": [
+        "A00"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "仅比较I40/I41/I47/I59/I64、EXP044/248/272/277/293/295实际公式/状态来源/供体/目标/训练参数，证明训练期实时供体撤除与旧静态/永久/普通CE/KD不同；不能只凭改名。固定最多一个受证据支持层/窗口，避免层扫描。",
+        "同一学生输入经K128和K64各自原始router/选择偏置/Top8/归一化尺度，T=完整冻结K128 routed函数，S=真实学生routed函数，D=原教师Top8中被删专家加权输出，R=T−S−D。teacher选择/权重不重新归一化；不得把T−S都称D。冻结原ID映射、量化桥与teacher precision；记录真实非零D和R、语义/方向/phase证据。仅可用真实合法训练来源；若只缓存旧状态，明确近似且不得冒充实时供体。",
+        "计算CPU/chunked detached donor路径的资源上界，真实16GiB前向/反向留D03；若超训练期Top8/64执行边界（同token额外供体计算）必须在D02合同中明确申请独立授权，部署恒Top8/64。K128不训练、不新K80/K96。"
+      ],
+      "stop": "无不同机制、非零真实供体支持或可行路线→NO_GO；资源未知→BLOCKED_RESUMABLE，不用旧训练替代。",
+      "allowed_write_set": [
+        "docs/research/r37/d01/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "N01",
+      "title": "合法语义记忆覆盖及消歧准入",
+      "depends_on": [
+        "A00"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "复用EXP238/241/294词表与负结果，只检验完整词义/搭配、数字单位角色、实体等新上下文候选；按方向记录普通源组覆盖、正确义项、歧义、错误命中与拒绝；不能用目标参考检索。合法train-only建立索引、同一源组不跨角色，fresh/dev及保护仅评价。授权前不得读取#13控制内容。",
+        "在此前未曝光的独立源组每方向>=32，至少8个经独立源义核验的可用非重复源组/方向（覆盖率>=25%），每方向至少8个歧义/无关反例，核验所有命中、错误候选拒绝率>=90%、严重错误接受0；阈值是设计建议的研究筛选，非人口准确率。若不够合法真实源或未能验证上下文，不得补造标签。冻结完整单元、Unicode/规范化、来源、许可、碰撞及源组hash。"
+      ],
+      "stop": "不足即NO_GO_COVERAGE；不降阈值、扩大原表或重试旧typed grammar。",
+      "allowed_write_set": [
+        "docs/research/r37/n01/",
+        "scripts/r37/memory_coverage.py",
+        "tests/r37/test_memory_coverage.py"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "L01",
+      "title": "参数复用候选及接收状态准入",
+      "depends_on": [
+        "A00"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "复用EXP279/282/293、原生off/identity和独立KV工具。只提出一个有实际训练源支持的共享routed FFN bank/逻辑位置组合；需明确与R35直接donor/局部适配负结果的机制区别，基于同学生状态下功能重构及相应的非共享控制、零donor控制；相关/相似不足。",
+        "冻结逐逻辑层Attention/norm/router/独立KV、original-ID到共享bank的双向映射及量化布局；验证alias/删除可行性和真实物理净字节估算，48逻辑访问、47×8、不得偷增重复计算。共享的物理slot与每层原ID语义须明确；不能把新映射当原ID不变。"
+      ],
+      "stop": "缺少新功能替代依据、同输入证据或真实删除可行性即NO_GO；不做旧相邻层/重复L15–18/rank sweep。",
+      "allowed_write_set": [
+        "docs/research/r37/l01/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "D02",
+      "title": "匹配供体撤除训练与数据合同",
+      "depends_on": [
+        "D01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "固定K64 Fusion exact SHA、K128及原权重身份、同一初始表示/桥、同一trainable参数、种子、训练源、正目标、optimizer、更新、源权重及方向预算。直接K64 α=0对照和训练期供体退火臂；可选共同local supervision必须两臂完全一致。仅alpha路径不同；D(h) stopgrad，严禁用教师自身轨迹代替当前学生状态。训练至少最后25%更新纯K64（α=0），含纯学生端点/zero-donor检查，提前冻结schedule；同时记录额外供体计算，不称等FLOPs。",
+        "合法训练每方向>=32、<=128独立源组；fresh>=32/dir，另retention>=16/dir；角色、许可、近重复/反向/变体、历史曝光、#13独立custodian不泄漏overlap承诺，native200/#13禁止训练。优先已有合法数据，不生成新批次；DeepSeek/Gemini须先核定具体许可及事实。每个方向源均权且报告实际token/梯度分布；完整prompt+response<=512、response<=384，不截断制造标签。每臂<=64更新、<=1024序列、<=524288 token、microbatch1、累积<=16；仅一次预算内技术修复。D03总GPU<=4h且每个租约以#27更严格限制、CPU重算/导出<=2h，实际磁盘峰值与>=15%管理目标及#27硬限。事前冻结容差/停止条件。"
+      ],
+      "stop": "数据/权利/同状态资源不合格或训练额外供体范围未独立授权则HOLD，不偷改原K64约束。",
+      "allowed_write_set": [
+        "docs/research/r37/d02/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "D03",
+      "title": "真实迁移训练及原生物理导出",
+      "depends_on": [
+        "D02"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "GPU_SHARED_LEASE",
+      "priority": "P0",
+      "acceptance": [
+        "先真实零供体与原模型等价、当前学生状态D重算、非零供体输出、finite梯度/实际更新、最大长度和实际GPU/RAM/SSD/时间预检；明确实际teacher路由/专家调用次数。阶段0全PASS才训练。实际两臂顺序同参数预算，按合同退火至0并纯学生训练至少25%更新。Frozen K128不训练，不同驻；捕获当前h身份与权重/alpha/checkpoint/梯度、两方向消费记录。",
+        "实际导出两臂，保留无关张量身份、精确文件hash、量化数值桥、纯学生无供体/无缓存/无外部教师依赖运行；净部署持久字节<=Fusion，峰值<=16GiB。只完成训练/导出，不宣称质量。"
+      ],
+      "stop": "预检或导出失败只一次技术修复；不换loss/rank/层/预算。无正向产物不运行D04。",
+      "allowed_write_set": [
+        "docs/research/r37/d03/",
+        "scripts/r37/donor_migration/",
+        "tests/r37/test_donor_migration.py"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "D04",
+      "title": "纯K64双向实际增量评价",
+      "depends_on": [
+        "D03"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "GPU_SHARED_LEASE",
+      "priority": "P0",
+      "acceptance": [
+        "Fusion、直接训练和供体撤除臂实际fresh/retention自由生成，严格同源/请求/运行时/greedy/ctx2048、原始译文与source-group paired corpus chrF++及95%CI，独立source事实核验；双向相对Fusion和直接训练非降、至少一方向分别+1；retention两方向不降且严重事实、截断/EOS、HOLD硬门槛。资源TG>=95%、PP耗时<=110%基准，峰值<=16GiB，部署字节<=Fusion。若只直接训练达标，独立记录，不归因供体；作为可选质量锚需明确未证明机制。"
+      ],
+      "stop": "局部loss/供体开启表现不算；纯K64无优势→NO_GO，不再扫参。",
+      "allowed_write_set": [
+        "docs/research/r37/d04/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "A01",
+      "title": "冻结共同研究锚点与可执行分支",
+      "depends_on": [
+        "D04",
+        "N01",
+        "L01"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "D04正向优先选供体撤除模型；D04无准入候选则保留exact Fusion作为研究锚（仍未正式合格），只有N01/L01各自正向且新的独立证据足以支持其机制才允许继续。直接训练若过质量门槛可作为明确标注的独立锚候选，不能冒充供体机制。固定唯一anchor、runtime、源组角色和预算，不能根据native200或held调整。N01/L01负向传播分别skip，不将D分支失败冒充N/L无效；全部无证据→终止。"
+      ],
+      "stop": "所有前驱实际终态前不冻结；若只剩可恢复BLOCKED不进入；无独立机制则各分支skip。",
+      "allowed_write_set": [
+        "docs/research/r37/a01/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "L02",
+      "title": "真实共享bank与学习状态替代",
+      "depends_on": [
+        "A01",
+        "L01"
+      ],
+      "dependency_mode": "POSITIVE_WITH_BRANCH_GATE",
+      "resource": "CPU_THEN_GPU_SHARED_LEASE",
+      "priority": "P1",
+      "acceptance": [
+        "仅L01正向且A01准入；在固定唯一锚点上重核同状态/原ID映射和量化布局，无法迁移则skip。固定唯一共享bank/逻辑位置，不重复已有直接donor或增加访问。训练同参数/数据/更新的非共享单次/零donor对照，接收状态联合训练；实际运行48逻辑独立KV、Top8原生、off/identity/no-hook，物理删除或唯一存储alias必须经文件/loader证实。预先冻结资源（每臂<=64更新、<=1024序列、<=524288 token；总GPU<=90min且#27更严上限、一次技术修复）及fresh/retention角色。实际独立质量、净字节和PP/TG门槛；净字节必须低于锚点，不以增加逻辑访问或CPU备份冒充节省。"
+      ],
+      "stop": "不成立→NO_GO，不换其他bank或重复旧Loop。",
+      "allowed_write_set": [
+        "docs/research/r37/l02/",
+        "scripts/r37/shared_transition/",
+        "tests/r37/test_shared_transition.py"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "N02",
+      "title": "源条件记忆与模型状态适配",
+      "depends_on": [
+        "A01",
+        "N01"
+      ],
+      "dependency_mode": "POSITIVE_WITH_BRANCH_GATE",
+      "resource": "CPU_THEN_GPU_SHARED_LEASE",
+      "priority": "P1",
+      "acceptance": [
+        "仅N01正向且A01准入；同锚冻结当前输入source候选检索、可学习上下文门控、无命中/歧义拒绝、因果decode只访问源文和生成prefix；禁参考/未来目标、禁logit强制纠正。匹配no-memory、wrong/irrelevant-memory、等参数无检索神经特征控制，验证源事实和拒绝；固定一个注入位置与预算（每臂<=64更新、<=1024序列、<=524288 token；总GPU<=90min及#27更严上限）。报告所有table/index/adapter/runtime资产、峰值和PP/TG。实际fresh/retention双向门槛，独立证明相关记忆比匹配神经特征有增益；无可归因移除功能则仅作质量增强，不宣称压缩，净部署字节不得超Fusion未经授权。"
+      ],
+      "stop": "无足够有效命中、错误记忆伤害保护、无质量增益或超预算→NO_GO；不扩大表/重扫门控。",
+      "allowed_write_set": [
+        "docs/research/r37/n02/",
+        "scripts/r37/context_memory/",
+        "tests/r37/test_context_memory.py"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "C01",
+      "title": "联合替代的组合决策与有界实际对照",
+      "depends_on": [
+        "A01",
+        "L02",
+        "N02"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "resource": "CPU_THEN_GPU_SHARED_LEASE",
+      "priority": "P0",
+      "acceptance": [
+        "所有前驱终态。只在真实正向独立L/N机制或预先提出且有具体因果证据的交互时允许组合；否则保留已正向单模块/迁移候选或0。独立L/N正向时同一anchor、实际相同evaluation与训练预算对比none/L/N/L+N；交互预注册、因果memory/访问计数、相同参数/访问控制、额外计算分开披露。不得把分别训练于不同anchor的adapter直接拼装当已验证。最多一个组合候选；GPU<=90min且#27更严限制、不得重复已匹配臂。双向与retention硬门槛、事实、资源及实际净字节（如宣称压缩须<anchor）。按质量优先、再净字节、TG/PP选至多一个可晋级模型，不使用held/native200调参数。"
+      ],
+      "stop": "无增益不强制组合；可择已准入单模块，若无则NO_GO。",
+      "allowed_write_set": [
+        "docs/research/r37/c01/",
+        "scripts/r37/composition/",
+        "tests/r37/test_composition.py"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "Q01",
+      "title": "实际可部署产物与native200门槛",
+      "depends_on": [
+        "C01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "GPU_SHARED_LEASE",
+      "priority": "P0",
+      "acceptance": [
+        "仅实际选中候选，精确物理包权重/sidecar/index/runtime/配置/hash，部署无donor，<=64/Top8/48逻辑，<=16GiB。保留相同fresh/retention与资源收据；EXP125 exact reuse guard（hash、runtime、panel、request、raw complete）逐臂复用原K128/Fusion。native200双向实际corpus chrF++>=39.069/21.135，无严重事实/EOS/截断回退、独立方向，不以平均抵消。报告真实PP/TG/KV/峰值/净bytes及计算访问。"
+      ],
+      "stop": "任何门槛失败→研究NO_GO，保留Fusion；不改阈值/重复native200。",
+      "allowed_write_set": [
+        "docs/research/r37/q01/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "Q02",
+      "title": "#13独立正式双语资格",
+      "depends_on": [
+        "Q01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "resource": "SEPARATE_AUTHORIZED_CPU_OR_GPU",
+      "priority": "P0",
+      "acceptance": [
+        "独立私密custodian控制及重叠承诺、两名合格盲化双语reviewer及独立adjudicator、实际protected matched candidate/K128自由生成，独立两方向chrF++下降<=1且无严重源事实、EOS/截断回退，原#1/#13合同与独立证据完成。单独授权与共享lease，不允许优化者访问私密控制答案。正式合格才允许命名合格Hy-MT3-CM-R并考虑K48；不自动K48/K32或发布。"
+      ],
+      "stop": "缺独立控制/真实推理/资格/授权→BLOCKED_RESUMABLE；不伪造资格。",
+      "allowed_write_set": [
+        "docs/research/r37/q02/"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    },
+    {
+      "id": "Z01",
+      "title": "终态与增量经验归档",
+      "depends_on": [
+        "D01",
+        "N01",
+        "L01",
+        "D02",
+        "D03",
+        "D04",
+        "A01",
+        "L02",
+        "N02",
+        "C01",
+        "Q01",
+        "Q02"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "resource": "CPU_LOCAL",
+      "priority": "P0",
+      "acceptance": [
+        "所有任务实际终态；继承A00非新Task，无RUNNING/READY/可恢复BLOCKED；各支路显式SKIPPED/NO_GO/DEFERRED，保留收据；append-only ledger从EXP296按实际发生，不把设计/单测冒充实验。记录候选物理/质量/成本、工具复用、未解决边界、产物生命周期，允许零候选。R37不是外部模型或B实施授权。"
+      ],
+      "stop": "存在可恢复阻塞则不关闭；仅实际结案，不强行启动可选实验。",
+      "allowed_write_set": [
+        "docs/research/r37/z01/",
+        "docs/research/experience/hy-mt3-r27-r32.jsonl"
+      ],
+      "review_policy": "required",
+      "initial_state": "WAIT_INDEPENDENT_DESIGN_ACCEPTANCE"
+    }
+  ],
+  "validation": {
+    "nodes_including_inherited": 14,
+    "material_tasks": 13,
+    "edges_including_inherited": 30,
+    "native_edges": 27,
+    "topological_order": [
+      "A00",
+      "D01",
+      "N01",
+      "L01",
+      "D02",
+      "D03",
+      "D04",
+      "A01",
+      "L02",
+      "N02",
+      "C01",
+      "Q01",
+      "Q02",
+      "Z01"
+    ],
+    "branch_scenarios": 18,
+    "disjoint_worker_write_sets": true,
+    "scope": "static design/source AST/geometry fixtures only, no real model training or quality"
+  }
+}
