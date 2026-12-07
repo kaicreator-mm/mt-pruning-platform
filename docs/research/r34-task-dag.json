@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "project": "mt-pruning-platform",
+  "revision": "R34",
+  "issue": 30,
+  "status": "ACTIVE_OWNER_APPROVED",
+  "date": "2026-12-07",
+  "branch": "research/r32-capability-recovery",
+  "predecessor": {
+    "revision": "R33-LA3",
+    "path": "docs/research/r33-task-dag.json",
+    "blob": "61ba2be504acf4fbc28bf88dfb9d82b97d3107b9",
+    "commit": "db81049a7203dd5510fb8ef22bce74436ff955ce",
+    "historical_tasks": 44,
+    "disposition": "archived scheduling; preserve all states/evidence, stop K02 and unadmitted successors as scheduling only"
+  },
+  "goal": "以实际中缅翻译能力和部署成本为目标，理解Hy-MT3的知识表达及计算功能，研究参数/记忆/计算的可替代性，并据此选出有证据支持的领域小模型生成机制。",
+  "incumbent": {
+    "name": "K64 Fusion",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "native200": {
+      "zh_my": 37.110449,
+      "my_zh": 19.432519
+    },
+    "qualification": "research incumbent only, not formal #13 pass"
+  },
+  "gates": {
+    "native200_sha256": "2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63",
+    "zh_my": 39.069,
+    "my_zh": 21.135,
+    "formal_independent_issue": 13,
+    "semantic": "both directions individually, no material severe regressions, exact candidate, protected independent qualification",
+    "capacity": "48 layers (first dense,47 MoE), top8 reference, max64 routed experts per layer; no new K80/K96, K128 frozen teacher; variable-width <=64 means avg<64, matched bytes; >64 requires explicit owner scope amendment; K48 only after H01; K32 only after K48",
+    "resources": "#27 existing lease and stage-specific admission; actual 16GiB V100"
+  },
+  "execution": {
+    "resource": "CPU local first and #27 shared GPU lease; no preemption; do not run GPU merely to occupy",
+    "historical": "reuse all actual evidence; no refitting held/dev/native200/protected; no re-run failed config; no full mechanistic explanation prerequisite",
+    "priority": "initial research effort 20% evidence,35% functional understanding,20% Loop,20% memory,5% other; nonbinding, not GPU quota; C02/C03 P1 execution after P0 understanding but high-value research",
+    "route_exit": "C01-C04 terminal dispositions required, D01 may choose zero; max two independent GO routes, one pre-frozen mechanism each; no new revision solely because negative; fresh evidence and owner scope for material changes",
+    "stage_limits": "A/B use existing evidence first, fill at most one targeted gap per B task if it changes decision; no open-ended corpus or expert census. C design only; D02 actual only if GO, D03 actual native, H01 independent, H02 after H01",
+    "method": "sync reusable methods/experience and cleanup with each batch; keep raw evidence, no new platform; separate engineering/local/product positive and actual negative/unknown",
+    "scope": "original per-layer <=64/no K80/K96/teacher frozen remains; conceptual alternatives outside constraints only, actual change requires explicit owner scope amendment"
+  },
+  "tasks": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "depends_on": [],
+      "title": "历史记录整合",
+      "resource": "CPU_LOCAL",
+      "deliverable": "EXP-001..283 按编号/来源/证据类型建立可重建索引；区分阶段收据与独立实验",
+      "accept": "逐项结构检查、原始账本哈希、连续无重复、引用可追溯",
+      "stop": "不重复采集或验证全部历史 raw；缺失明确标注",
+      "state": "READY"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "depends_on": [
+        "A01"
+      ],
+      "title": "机制与结果综合",
+      "resource": "CPU_LOCAL",
+      "deliverable": "按实验家族合并记录、对照、实际效果、失败范围、成本、剩余可证伪问题；提炼可用/负向/未知",
+      "accept": "关键机制逐项证据绑定，区分工程/局部/产品结果；不能以词匹配当科学结论",
+      "stop": "结束已有负配置，不做历史审核循环",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "depends_on": [],
+      "title": "Hy-MT3 结构与运行时知识库",
+      "resource": "CPU_LOCAL",
+      "deliverable": "全模型结构/权重布局/数学及运行路径、量化与资源；复用原始代码、header及现有真实测试",
+      "accept": "模型与 runtime 精确身份；标注物理/逻辑层、Attention/Router/shared/FFN/残差/LM head、tokenizer、KV、MTP的已知与未知",
+      "stop": "文档不冒充功能因果；只核对能改变设计的缺口",
+      "state": "READY"
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "depends_on": [
+        "A02",
+        "A03"
+      ],
+      "title": "层级功能和残差流",
+      "resource": "CPU_LOCAL",
+      "deliverable": "复用同前缀轨迹，按层带比较输入、输出、方向、相位及误差传播",
+      "accept": "识别可重用计算和不宜共享的功能边界，证据等级/替代预测",
+      "stop": "有界最多一轮缺口补证；无价值则HOLD并说明",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "depends_on": [
+        "A02",
+        "A03"
+      ],
+      "title": "Attention/MoE/共享专家协作",
+      "resource": "CPU_LOCAL",
+      "deliverable": "结合已有分解和介入，区分上下文、路由、共享与残差贡献",
+      "accept": "至少给出可证伪组件功能假设或明确无证据；避免只看范数/相关性",
+      "stop": "不重做I40或盲扫头、层、专家",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "depends_on": [
+        "A02",
+        "A03"
+      ],
+      "title": "专家功能、知识分布与互补",
+      "resource": "CPU_LOCAL",
+      "deliverable": "复用SQLite专家索引、原始ID及同状态贡献；输出已知/相关/因果/未知能力地图",
+      "accept": "按源组/方向/模型/层、状态和对照标明证据；不要求所有专家命名",
+      "stop": "不按激活次数当知识，避免全专家扫描",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "depends_on": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "title": "双向翻译能力形成机制",
+      "resource": "CPU_LOCAL",
+      "deliverable": "基于已知数据、错误/正确对照构建任务到组件的可证伪解释，区分词汇/关系/事实/生成",
+      "accept": "两方向分别标明共同能力、差异、不可归因；仅决策所需的新证据",
+      "stop": "不训练评测集，不以单个错误定机制",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "B05",
+      "priority": "P0",
+      "depends_on": [
+        "B04"
+      ],
+      "title": "参数/记忆/计算可替代性",
+      "resource": "CPU_LOCAL",
+      "deliverable": "从历史与B证据建立可替代资源矩阵、成本模型、候选优先级及路线退出判据",
+      "accept": "对每条路线明确可替代功能、控制、真实物理收益假设和不能证明项",
+      "stop": "没有可证伪新假设则停止该路线，不要求完整可解释性",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "C01",
+      "priority": "P1",
+      "depends_on": [
+        "B05"
+      ],
+      "title": "专家合并与剪枝感知训练",
+      "resource": "CPU_LOCAL",
+      "deliverable": "提出不同于已失败线性输出/局部KD的知识迁移或合并方案",
+      "accept": "固定K64范围，真实参数迁移可实现、对照与预算、可验证功能；逐项去重",
+      "stop": "无不同机制/成本不可行则NO_GO",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "C02",
+      "priority": "P1",
+      "depends_on": [
+        "B05"
+      ],
+      "title": "功能驱动Loop参数复用",
+      "resource": "CPU_LOCAL",
+      "deliverable": "基于跨层/跨轮功能相似证据设计物理共享或可迁移状态，等字节/等计算对照",
+      "accept": "区分激活稀疏与物理缩小，独立KV/位置/初始化及真实成本；不重复L02/L06/L12",
+      "stop": "无替代证据或循环额外成本不值则NO_GO",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "C03",
+      "priority": "P1",
+      "depends_on": [
+        "B05"
+      ],
+      "title": "N-gram/Engram知识迁移",
+      "resource": "CPU_LOCAL",
+      "deliverable": "源绑定词汇/术语/固定表达或可训练条件记忆，明确Unicode/token语义、检索歧义、拒绝机制",
+      "accept": "区分外部规则、内部记忆、推测解码；对比相同预算参数；证明可替代功能而非命中率",
+      "stop": "不重复N02/N06/静态残差/已失败侧车，低覆盖则NO_GO",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "C04",
+      "priority": "P1",
+      "depends_on": [
+        "B05"
+      ],
+      "title": "领域学生模型及其他结构方案",
+      "resource": "CPU_LOCAL",
+      "deliverable": "比较不同学生架构、混合精度与FFN维度等等资源选择，审查既有实验与训练预算",
+      "accept": "可实现候选、数据/许可/模型身份、真实质量成本比较；超出原容量仅列方案待Owner授权",
+      "stop": "不可部署/无法公平评价则NO_GO",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "depends_on": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "title": "方案比较与实验筛选",
+      "resource": "CPU_LOCAL",
+      "deliverable": "对四路线GO/NO_GO的终态评估；选最多2条独立高价值路线，每条一项最小可证伪实验",
+      "accept": "冻结数据/目标、同资源公平控制、端到端阈值、最大预算与退出条件；可选择0条",
+      "stop": "若无可信机制则终止本轮，不新增无依据实验",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "depends_on": [
+        "D01"
+      ],
+      "title": "实际候选模型生成",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "只执行D01明确GO；从原始权重/可信基线出发产生真实可运行候选及匹配控制",
+      "accept": "实际训练/构建/物理字节/量化桥；每批<=2新候选，#27租约；一次配置，失败按根因有界修复",
+      "stop": "未达到预冻结功能/可行性停止，无参数扫参",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "depends_on": [
+        "D02"
+      ],
+      "title": "实际双向翻译与资源验证",
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "deliverable": "同候选fresh双向自由生成、语义、PP/TG、峰值、字节及可部署性；通过研究门槛再native200",
+      "accept": "方向分别报告；不得将native200/保护集用于训练；满足39.069/21.135且无实质严重回退方可H01",
+      "stop": "负结果关闭路线；组合仅至少两独立正向机制且新准入",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "H01",
+      "priority": "P0",
+      "depends_on": [
+        "D03"
+      ],
+      "title": "独立正式K64资格",
+      "resource": "CPU_LOCAL",
+      "deliverable": "沿用#13、精确候选和保护集独立资格",
+      "accept": "双向门槛及独立保护通过；不以研究代理晋级",
+      "stop": "未达标保持Fusion incumbent",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "H02",
+      "priority": "P2",
+      "depends_on": [
+        "H01"
+      ],
+      "title": "进一步压缩",
+      "resource": "CPU_LOCAL",
+      "deliverable": "K64正式达标后另行冻结K48；K32仅K48达标后",
+      "accept": "继承独立正式质量门槛和#27",
+      "stop": "未过H01不执行",
+      "state": "DEFERRED"
+    }
+  ],
+  "results": {}
+}
