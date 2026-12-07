@@ -1,0 +1,147 @@
+{
+  "pack_id": "R36-Z01-4417c2f16deb",
+  "task_id": "R36-Z01",
+  "repository": "kaicreator-mm/mt-pruning-platform",
+  "version": "R36",
+  "base_sha": "4417c2f16deb7bf582f53b2100713e5e4b60c299",
+  "task_pack_ref": "https://github.com/kaicreator-mm/mt-pruning-platform/blob/4b9a80ecdd7082b538ff289f071843a0ae9abb89/docs/research/r36/ads-task-packs.json (key Z01)",
+  "branch": "task/r36-z01",
+  "parent_issue": "#42",
+  "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+  "pinned_standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "generated_by": "chatgpt-web:r36-controller-20261207-z01",
+  "generated_at": "2026-12-07T13:42:43.343983+00:00",
+  "dependency_completion": [
+    "R36-A01@4417c2f16deb7bf582f53b2100713e5e4b60c299"
+  ],
+  "terminal_only_dependency_receipts": [
+    {
+      "task": "A01",
+      "issue": 31,
+      "disposition": "NO_GO",
+      "receipt": 7483819581,
+      "integration_sha": "4417c2f16deb7bf582f53b2100713e5e4b60c299",
+      "blocked_by": []
+    },
+    {
+      "task": "A02",
+      "issue": 32,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483822370,
+      "blocked_by": [
+        31
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "A03",
+      "issue": 33,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483825270,
+      "blocked_by": [
+        31
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B01",
+      "issue": 34,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483828838,
+      "blocked_by": [
+        32,
+        33
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B02",
+      "issue": 35,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483831653,
+      "blocked_by": [
+        34
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B03",
+      "issue": 36,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483835145,
+      "blocked_by": [
+        35
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "B04",
+      "issue": 37,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483838231,
+      "blocked_by": [
+        36
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "H01",
+      "issue": 38,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483841600,
+      "blocked_by": [
+        37
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "C01",
+      "issue": 39,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483844868,
+      "blocked_by": [
+        31
+      ],
+      "reason": "A01 NO_GO; frozen R36 C01 cannot restart old route"
+    },
+    {
+      "task": "C02",
+      "issue": 40,
+      "disposition": "SKIPPED_NOT_ADMITTED",
+      "receipt": 7483848305,
+      "blocked_by": [
+        38,
+        39
+      ],
+      "reason": "Frozen positive predecessor gate not met after A01 NO_GO; no execution authorized"
+    },
+    {
+      "task": "H02",
+      "issue": 41,
+      "disposition": "DEFERRED",
+      "receipt": 7483851318,
+      "blocked_by": [
+        38
+      ],
+      "reason": "H01 not qualified; K48 requires separate Owner/ADS admission"
+    }
+  ],
+  "core_artifacts": [
+    "MANIFEST.yaml",
+    "EXECUTION_CONTRACT.md",
+    "TEST_MATRIX.yaml",
+    "FAILURE_MATRIX.yaml",
+    "IMPLEMENTATION_MAP.md",
+    "REVIEW_CHECKLIST.md"
+  ],
+  "retention": "durable",
+  "package_excluded": true,
+  "pack_state_at_generation": "PACK_CURRENT",
+  "material_paths": [
+    "docs/research/r36",
+    "docs/research/r36-task-dag.json",
+    "docs/research/r36-task-dag.md",
+    "docs/research/experience/hy-mt3-r27-r32.jsonl",
+    ".dev-standard"
+  ]
+}
