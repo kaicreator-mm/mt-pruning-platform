@@ -52,10 +52,8 @@
     "batch": "At most 2 new physical candidates per wave, exact matched baseline, freeze inputs before real runs; append new candidate-wave ID for new falsifiable mechanism, no back-edge. Do not require all branches or full expert map to finish before candidate acceptance.",
     "evidence": "GitHub source of truth; exact SHA model/mask/source/runtime/inputs/outputs and actual terminal; unit+real testing as part of implementation, batch review. Record evidence level and negative results in common ledger; retain raw original model/checkpoint/data and post-delete receipt. No repeated historical reviews.",
     "cleanup": "Existing #30 section8 unchanged, explicit allowlist, reconstruction inputs, #27 lease, actual absence/df; no automatic broad deletion.",
-    "next_ready": [
-      "L12"
-    ],
-    "no_claim": "L11 actual feasibility passed; L12 exact code syntax verified but lease refused rc75, no training started; later readback GPU busy. Do not preempt or bypass #27. L13 conditional.",
+    "next_ready": [],
+    "no_claim": "L12 actual normal lease acquired and running, last verified 24 same-prefix anchors and single 3/8 optimizer steps, no terminal or held result. L13 graph helper and terminal verifier prepared only; no native build or admission.",
     "loop_research_guidance": "Prioritize L11 when no credible P0 node ready; proposed 10–15% opportunistic research effort, existing nonbinding effort_percent unchanged. No GPU reservation without evidence or preemption."
   },
   "historical_negative_boundaries": [
@@ -616,7 +614,7 @@
       "accept": "off和初始depth2恒等、有限梯度及bridge/exit可学习性（避免双零梯度死路）；真实训练冻结权重校验；同源预算、teacher/CE/KD/first-pass retention目标和held功能/保护门槛预冻结；实际导出及原生映射可行",
       "stop": "真实可学习性或held门槛失败关闭固定配置；不扫rank/layer/gamma、不自动扩充CE/steps/数据；不以NLL替代翻译",
       "condition": "L11实际通过、已冻结真实数据/模型/目标/预算和#27准入；不依赖L07/L08；最初不更新router/专家/attention/base",
-      "state": "READY_FROZEN_MATCHED_TRAINING_WAIT_SHARED_GPU_LEASE"
+      "state": "RUNNING_ACTUAL_FROZEN_MATCHED_TRAINING"
     },
     {
       "id": "L13",
@@ -1651,6 +1649,34 @@
         "output_exists": false,
         "next": "Obtain normal shared lease when available; same exact code and preflight plan, do not repeat preflight or alter gates."
       }
+    },
+    "wave21": {
+      "status": "RUNNING_ACTUAL_L12_MATCHED_TRAINING_NO_TERMINAL",
+      "job": "job_01M97DKD59006WHE78WYBTJ8WC",
+      "initial_idle_check": "job_01M97DJNG7008GJKBR7RCSV1AF",
+      "progress_readback": "job_01M97DT0XQ00MYN1Q56GYEH43M",
+      "code_commit": "dfcb3995c101f8a67bacc80a81d80091dec22f9b",
+      "code_blob": "fd7b523aabcdf9d2a9a8b309d6b2f83e93eafa18",
+      "preflight_sha256": "460d0e774135ff61d27312caeb49cf8b6b884092865005db7124a96ca57efb13",
+      "source_plan_sha256": "d4cab018962dbc3990f0d68678fbd06bfb2bf1799ce85511e95f72259beb5b8b",
+      "anchors": 24,
+      "completed_steps": {
+        "single": 3,
+        "loop": 0
+      },
+      "peak_reserved_mib": 11374,
+      "gpu_used_mib": 11765,
+      "gpu_utilization_pct": 31,
+      "observed_at": "2026-12-07T04:57:22Z",
+      "l13_conditional_preparation": {
+        "graph_helper_commit": "f85972fa0b206343027345832d67d4ab05da72a0",
+        "graph_helper_blob": "091ab8918bee32c91b964262d3a8c2713d6e0430",
+        "terminal_verifier_commit": "b1f7a6f091fd80dedf769791664eb7b8c6793103",
+        "compiled": false,
+        "executed": false,
+        "admitted": false
+      },
+      "next": "Read existing job terminal and recompute gate; no duplicate dispatch. Positive only permits L13 isolated native build and bridge, negative closes fixed study. No final quality claim."
     }
   },
   "amendment": {
