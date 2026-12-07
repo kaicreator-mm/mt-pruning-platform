@@ -1,6 +1,6 @@
 # R37.1 D02 implementation-ready receipt
 
-The generation-2 pack is `PACK_CURRENT` (#48/7493871887) at integration `165b52d3e8b35d153f225f2b6abee9cb5d2b107b`. Previous task branches, packs, claims and data evidence remain in history; the old dispatch was explicitly superseded before the local generation-2 claim.
+The current execution pack is rebound at integration `cbaf85b504d3e5d18e3389bda1e9fe5fe73aa16b` after the N01 terminal integration. Previous task branches, packs, claims and data evidence remain in history; stale or semantically invalid dispatches were explicitly superseded and are not reused as current authority.
 
 ## Frozen common contract
 

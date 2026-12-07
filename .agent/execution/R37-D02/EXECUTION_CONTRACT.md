@@ -1,6 +1,6 @@
 # D02 exact R37.1 execution contract
 
-Base 165b52d3e8b35d153f225f2b6abee9cb5d2b107b; previous pack R37-D02-069307e3abc3 and previous branch task/r37-d02 remain immutable history. Authority #30/7487716303, #30/7490948577, #30/7491088136, #30/7491409853, #48/7491933493, #30/7491943191; old dispatch schema-valid supersession #48/7493299855.
+Base cbaf85b504d3e5d18e3389bda1e9fe5fe73aa16b; previous packs R37-D02-165b52d3e8b3 and R37-D02-069307e3abc3 and all previous branches remain immutable history. Authority #30/7487716303, #30/7490948577, #30/7491088136, #30/7491409853, #48/7491933493, #30/7491943191, N01 integration #46/7494474978; generation-3 base-drift supersession #48/7494561054.
 
 Frozen common instance: R37.1-COMMON-RESEARCH-CONTRACT-v1 at commit 8607ef9656896fbd065412fbeb4a3ec37d86c224, path docs/research/r37/d02/common-research-contract.json, SHA256 8357f5cd71dc7397fc0b06976fc5b47d832b0f9a720eecd00274d9c954deae91. It binds the exact fit110/panel96/request settings, model/tokenizer/runtime identities, optimizer/seed/alpha schedule, preflight tolerances/stop conditions, physical export and all original quality/resource gates.
 
