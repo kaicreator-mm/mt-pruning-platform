@@ -401,7 +401,7 @@
       ],
       "resource": "CPU_LOCAL_THEN_GPU",
       "title": "候选物理模型构建（按独立候选批次）",
-      "deliverable": "从C01/C02/D02/D03/N03/N04/N05/L02等已交付的独立候选中逐个构建/注册；每批最多2个新模型；新增L07/L08已准入候选，runtime-only则注册同一权重SHA+runtime SHA+固定配置清单，不伪造物理压缩；新增L13通过研究门槛的训练型多层Loop候选，sidecar绑定adapter/模型/掩码/tokenizer/runtime/config SHA及总字节，按独立候选批次注册",
+      "deliverable": "从C01/C02/D02/D03/N03/N04/N05/L02等已交付的独立候选中逐个构建/注册；每批最多2个新模型；新增L07/L08已准入候选，runtime-only则注册同一权重SHA+runtime SHA+固定配置清单，不伪造物理压缩；新增L13通过研究门槛的训练型多层Loop候选，sidecar绑定adapter/模型/掩码/tokenizer/runtime/config SHA及总字节，按独立候选批次注册；LA3仅K05/K06真实通过研究门槛可注册新候选批次",
       "accept": "至少一个候选满足对应来源交付和正向局部证据，准确SHA/实际字节/形状/原始ID/冻结张量/可运行；保留无训练对照",
       "stop": "不等待所有研究分支；失败停止对应批次，不污染Fusion",
       "condition": "ANY：具备一个已准入来源；每个候选记录实际依赖、各臂未通过不得组合；L09及L03/L04属于H01后继批次，不回连既有F01；L14同L09/L03/L04属H01后继批次，不回连",
@@ -418,7 +418,9 @@
         "L07",
         "L08",
         "X01",
-        "L13"
+        "L13",
+        "K05",
+        "K06"
       ]
     },
     {
@@ -648,6 +650,95 @@
       "stop": "无真实功能贡献或质量/成本收益不做；不强制路由多样性、不扫掩码、K48仍需H02",
       "condition": "H01后继，不回连既有F01/G01/G02/H01；L09仅在确需专用router时消费",
       "state": "DEFERRED"
+    },
+    {
+      "id": "K01",
+      "priority": "P0",
+      "depends_on": [
+        "A01",
+        "L12"
+      ],
+      "resource": "CPU_LOCAL",
+      "title": "教师真实证据与旧蒸馏负结果清点",
+      "deliverable": "真实缓存/历史训练/同前缀及同状态证据指纹和范围",
+      "accept": "存在性及元数据指纹，明确历史训练暴露及负结果",
+      "stop": "不把缓存存在当训练准入",
+      "condition": "L12终态允许负结果",
+      "state": "COMPLETE_SCOPED_ACTUAL_METADATA_AND_HISTORY_INVENTORY"
+    },
+    {
+      "id": "K02",
+      "priority": "P0",
+      "depends_on": [
+        "K01",
+        "E01"
+      ],
+      "resource": "CPU_LOCAL",
+      "title": "教师缓存校验、数据角色与方向缺口",
+      "deliverable": "实际缓存完整性、序列位置对齐、概率质量、源角色及旧KD/I25结果交叉核定；可证伪新信号",
+      "accept": "真实源组和token/EOS一致，历史held不拟合；不同模型版本不混用；仅新机制",
+      "stop": "无新机制则HOLD；不扩大旧KD",
+      "condition": "K01 scoped inventory valid",
+      "state": "READY_BOUNDED_CPU_EVIDENCE_ALIGNMENT"
+    },
+    {
+      "id": "K03",
+      "priority": "P0",
+      "depends_on": [
+        "K02",
+        "B02"
+      ],
+      "resource": "CPU_LOCAL_THEN_CONDITIONAL_GPU_SHARED_LEASE",
+      "title": "同前缀教师差距与同输入功能定位",
+      "deliverable": "真实K128/Fusion同前缀，必要同状态块重放，任务事实、方向、保护及传播误差",
+      "accept": "教师正确、独立源组复现、实际组件与信号；新捕获限8–16 fit/calibration源/方向，先复用",
+      "stop": "无明确可修复机制停止",
+      "condition": "K02独立机制证据及#27",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "K04",
+      "priority": "P0",
+      "depends_on": [
+        "K03"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "机制对齐恢复性匹配训练",
+      "deliverable": "一个教师信号候选与匹配控制；冻结参数、数据角色、目标、预算、方向梯度和成本",
+      "accept": "预冻结双向/最差源门槛，冻结底座及真实导出；不重复历史泛KD/first-token方案",
+      "stop": "失败关闭，不扩大步数、rank或层数",
+      "condition": "K03明确可修复机制且数据准入",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "K05",
+      "priority": "P0",
+      "depends_on": [
+        "K04"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "恢复候选原生部署与真实双向翻译",
+      "deliverable": "精确导出/数值桥，fresh双向自由生成、事实/保留/EOS/成本",
+      "accept": "双向不降vs控制，默认至少一方向+1chrF++且保护通过，K04预冻结；正向才F01",
+      "stop": "任何必要门槛失败停止",
+      "condition": "K04真实正向且#27",
+      "state": "CONDITIONAL"
+    },
+    {
+      "id": "K06",
+      "priority": "P1",
+      "depends_on": [
+        "K03",
+        "K05",
+        "L10"
+      ],
+      "resource": "CPU_LOCAL_THEN_GPU_SHARED_LEASE",
+      "title": "有依据的跨轮状态教师恢复",
+      "deliverable": "仅有跨轮可迁移功能缺口时，与同参数单次控制匹配训练和原生评价",
+      "accept": "初始等价、真实同状态目标、独立双向收益/事实/成本；非L12重复",
+      "stop": "无独立实际收益或机制停止，不强制Loop",
+      "condition": "K03跨轮证据且K05实际正向；#27",
+      "state": "CONDITIONAL_DEFERRED_UNTIL_DISTINCT_EVIDENCE"
     }
   ],
   "results": {
@@ -1716,25 +1807,34 @@
       "admitted": false,
       "gpu_used_mib_at_readback": 0,
       "next": "No READY/RUNNING nodes; retain actual negative, no L13, no sweep, no F01/X01 admission. New evidence-backed distinct hypothesis and prospective held source admission required; H01 blocked, H02 deferred."
+    },
+    "wave25": {
+      "status": "LA3_ESTABLISHED_K01_ACTUAL_METADATA_INVENTORY_COMPLETE",
+      "receipt": "4fb3b4de36c804296ed2a0ae96a974c12cd9fb06",
+      "jobs": [
+        "job_01M97FSRTH00CRA3WJ7JRCB035",
+        "job_01M97FT6DZ000QFES2DE7WZQ1B",
+        "job_01M97FTPWK00WGSMDP7CNFY2D6",
+        "job_01M97FVMQY008D56N1401E5531"
+      ],
+      "teacher_cache_sha256": "1bc0cbf29bf79218bac0b2acc2ed813e236cc91d4c4a43d4d0ebd23eb32b1897",
+      "teacher_sources": 32,
+      "response_positions": 2471,
+      "raw_rehash": false,
+      "gpu_used_mib": 10891,
+      "next": "K02 bounded CPU cache alignment and source-role crosswalk; no automatic training."
     }
   },
   "amendment": {
-    "id": "R33-LA2",
+    "id": "R33-LA3",
     "date": "2026-12-07",
-    "predecessor": "R33-LA1",
-    "scope": "Owner requested evaluation of additional Loop tasks after full-block native experiment; scoped trained full-block research extension, no product gate change",
-    "source_commit": "4287eb20edd296c4c86f794f16ee6a95ae635cea",
-    "source_blob": "c214c0c2313d66cbbacf18653c4ecc703eb963e7",
-    "design_commit": "d388b7ba7b4f0d41cc4a2655648202f01b2672da",
-    "design_path": "docs/research/r33/r33-la2-trained-block-loop.md",
-    "sources": [
-      "https://arxiv.org/abs/2610.00673v2",
-      "https://arxiv.org/abs/2610.23036",
-      "https://arxiv.org/abs/2610.01153",
-      "https://z.ai/blog/glm-5.4",
-      "https://huggingface.co/WaveCut/Looped-Qwen3.8-Flash-Next-Adapter-NInfer-v3"
-    ],
-    "decision": "Distinct full-block trainable state transfer and bounded token writeback; reuse wave19 actual runtime positive, preserve exact untrained quality negative; compare matched nonloop adapter, actual quantized export and fresh free generation; no sweep."
+    "predecessor": "R33-LA2",
+    "scope": "Owner instructed LA3 continuation; teacher-aligned recovery before optional recurrence, no product gate change",
+    "source_commit": "3d5585634d06a4a98429ed8bb4d2783ed23cbecc",
+    "source_blob": "2e1378d61c51d39cd629ca2dce46fe0929b7e8fe",
+    "design_commit": "4fb3b4de36c804296ed2a0ae96a974c12cd9fb06",
+    "design_path": "docs/research/r33/r33-la3-teacher-evidence-recovery.md",
+    "decision": "Reuse actual teacher evidence; do not repeat old KD or L12. K02 ready, conditional training/native/loop only on distinct evidence."
   },
   "amendment_history": [
     {
@@ -1752,6 +1852,24 @@
         "https://arxiv.org/abs/2611.35712"
       ],
       "decision": "Separate frozen-model recurrence from trained recurrence; one bounded mechanism, local proxy then real candidate, preserve L02 negative; no arbitrary sweep."
+    },
+    {
+      "id": "R33-LA2",
+      "date": "2026-12-07",
+      "predecessor": "R33-LA1",
+      "scope": "Owner requested evaluation of additional Loop tasks after full-block native experiment; scoped trained full-block research extension, no product gate change",
+      "source_commit": "4287eb20edd296c4c86f794f16ee6a95ae635cea",
+      "source_blob": "c214c0c2313d66cbbacf18653c4ecc703eb963e7",
+      "design_commit": "d388b7ba7b4f0d41cc4a2655648202f01b2672da",
+      "design_path": "docs/research/r33/r33-la2-trained-block-loop.md",
+      "sources": [
+        "https://arxiv.org/abs/2610.00673v2",
+        "https://arxiv.org/abs/2610.23036",
+        "https://arxiv.org/abs/2610.01153",
+        "https://z.ai/blog/glm-5.4",
+        "https://huggingface.co/WaveCut/Looped-Qwen3.8-Flash-Next-Adapter-NInfer-v3"
+      ],
+      "decision": "Distinct full-block trainable state transfer and bounded token writeback; reuse wave19 actual runtime positive, preserve exact untrained quality negative; compare matched nonloop adapter, actual quantized export and fresh free generation; no sweep."
     }
   ]
 }
