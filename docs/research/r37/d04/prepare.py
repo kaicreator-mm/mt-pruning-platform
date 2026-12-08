@@ -41,6 +41,13 @@ def write_json(path, value):
     return sha(path)
 
 
+def request_body_matches(spec, request):
+    """The frozen request-spec file is the request body; the contract's evaluation.request adds two descriptive
+    fields (server context and the greedy property) that are never sent."""
+    descriptive = {key: value for key, value in request.items() if key in ("context", "greedy")}
+    return descriptive == {"context": 2048, "greedy": True} and {key: value for key, value in request.items() if key not in descriptive} == spec
+
+
 def prepare(inputs, work):
     inputs, work = pathlib.Path(inputs), pathlib.Path(work)
     versions = {name: importlib.import_module(name).__version__ for name in VERSIONS}
@@ -55,7 +62,7 @@ def prepare(inputs, work):
     assert sha_bytes(spec_raw) == contract["artifacts"]["request_spec"]["sha256"] == "d7ada97740674b58aac9aaa75709915e66df156ebd7af16c32cdf0957921e2e4"
     panel = json.loads(panel_raw)
     spec = json.loads(spec_raw)
-    assert spec == contract["evaluation"]["request"]
+    assert request_body_matches(spec, contract["evaluation"]["request"])
     cache = pathlib.Path.home() / ".cache/mt-pruning"
     d03_root = cache / "r37-d03-donor-migration-v1"
     d03 = json.loads((d03_root / "d03-execution-result.json").read_text(encoding="utf-8"))

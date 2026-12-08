@@ -9,6 +9,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import generate
+import prepare
 import review
 import score
 
@@ -185,6 +186,26 @@ class GateTests(unittest.TestCase):
         self.assertEqual(score.output_flags({**base, "truncated": True}), ["prompt_truncated"])
         self.assertEqual(score.output_flags({**base, "text": "  "}), ["empty"])
         self.assertEqual(score.output_flags({**base, "tokens": [7] * 20}), ["degenerate_repetition"])
+
+
+class PrepareTests(unittest.TestCase):
+    def frozen(self):
+        path = contract_path()
+        contract = json.loads(path.read_text(encoding="utf-8"))
+        spec = json.loads((path.parent / "request-spec.json").read_text(encoding="utf-8"))
+        return spec, contract["evaluation"]["request"]
+
+    def test_frozen_request_spec_is_the_body_of_the_contract_request(self):
+        spec, request = self.frozen()
+        self.assertTrue(prepare.request_body_matches(spec, request))
+        self.assertEqual(sorted(set(request) - set(spec)), ["context", "greedy"])
+
+    def test_request_body_mismatch_is_rejected(self):
+        spec, request = self.frozen()
+        self.assertFalse(prepare.request_body_matches({**spec, "temperature": 0.7}, request))
+        self.assertFalse(prepare.request_body_matches({**spec, "extra": 1}, request))
+        self.assertFalse(prepare.request_body_matches(spec, {**request, "context": 4096}))
+        self.assertFalse(prepare.request_body_matches(spec, {key: value for key, value in request.items() if key != "greedy"}))
 
 
 class JournalTests(unittest.TestCase):
