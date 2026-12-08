@@ -1,0 +1,11 @@
+{
+  "status": "MODEL_EXECUTION_HOLD_WITNESS_BINDING_INCOMPLETE",
+  "consumed_before": 9,
+  "remaining": 8,
+  "candidate_count": 1,
+  "arms": ["original_repaired","loop_off_repaired","loop_zero_repaired","loop_trained_repaired","engram_off_repaired","engram_zero_repaired","engram_reject_repaired","engram_trained_repaired"],
+  "common": ["exact pinned candidate base and unchanged original CUDA","actual loaded base and llama library identity","full 325-position historical controls including chunk/token/reset/rewind","peak VRAM <= 16384 MiB","original repaired exact historical output","off exact and no extra visit/lookup","zero/reject per-position A_c/A_t/D <= .002, argmax","preserve original .02 diagnostic","actual trained 2048 context","no new training or free generation"],
+  "trained_local": ["actual deployment-rounded residual <= .005","active contribution both directions","Loop state/causal logical KV","Engram index/mask/gather exact","unsupported/local zero exact"],
+  "unresolved": "Existing prospective full-position witness and trained local bridge witness are separate instrumentation paths. Changed allocator cannot automatically inherit prior bridge parity or local pass; no extra observer/bridge configurations authorized. Need a single admissible exact witness mapping all required observations to the eight distinct arms with nonperturbation established or stop HOLD. No execution until independent candidate acceptance and this binding is resolved.",
+  "model_execution_authorized": false
+}

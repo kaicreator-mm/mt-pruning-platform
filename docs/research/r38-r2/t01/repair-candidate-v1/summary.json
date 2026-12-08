@@ -1,0 +1,42 @@
+{
+  "status": "ONE_ACTUAL_ALLOCATOR_CANDIDATE_BUILT_FIXTURES_PASS_MODEL_HOLD",
+  "owner": "#30/7533445281",
+  "prior_actual_predicate": "#96/7533422296",
+  "claim": "#96/7533054269",
+  "candidate_max": 1,
+  "candidate_count": 1,
+  "candidate_source_sha256": "d46bcdd114ad9d32e6e71447ed1063559ab8b6875dff5f1dc3744d9a1e5ee2c6",
+  "candidate_lib_sha256": "da15680a276a280fe2d090f1b8165d90a56fa842756984127a13250c4161a8e9",
+  "original_base_sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+  "original_cuda_sha256": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+  "cpu_build_job": "job_01M9BWWETN00XMB2V1GQMG678X",
+  "gpu_fixture_job": "job_01M9BWYZQM00HCVZCWCD5HPXVB",
+  "gpu_fixture_wall_ms": 4584,
+  "fixture_rows_per_backend": 16,
+  "target_cases_fixed": 4,
+  "untargeted_cases_equal": 12,
+  "fixture_extra_bytes": 3072,
+  "model_configurations_new": 0,
+  "cumulative_consumed": 9,
+  "cap": 17,
+  "repair_reserved": 8,
+  "new_updates": 0,
+  "new_generation_requests": 0,
+  "receipt_hashes": {
+    "allocator.patch": "7c6b7741e72bd54c2eeedace7452766f6ea8f5aea4a03a97377a96b0fff467bc",
+    "build-v1/result.json": "7c31aea3b78713136f38bdf9be065e619b5ae612d5958ad138d6bc7560cc53e1",
+    "build-v1/plan.json": "6e98de869e2773fd0ba0a0a3c6889a7fa3f3b4613b5bf53edc2de1b0c92a63cf",
+    "fixture-v1/result.json": "4b0f7455cd0c5e0b5f552d9c9cc9d426eb29cbfcbdc189f1273687780ad5bcd0",
+    "fixture-v1/plan.json": "89f6cad3fe3041af9d3d0f8b8f439bdbfd99261b17944496ccc653b245f1ea29",
+    "fixture-v1/original.log": "ad70c5f9fa69c284c612b87a0c39393dd5d47f27ef6173a63a5465f2e8d0e1f1",
+    "fixture-v1/candidate.log": "4bea60698229b2c408c17bc72c78af5dd1110dc4f2700be234d9db46beecb921"
+  },
+  "scripts": {
+    "allocator_fixture.cpp": "ff5387d2559032ecd5b72a76dca344d2fd31c823a5c3e7a02cc482d9b9bde43e",
+    "build_allocator_repair.py": "22c3ea0f763c41656c20a9459182b200244c4549bfa9d23a98a05e6e2d62eb15",
+    "run_allocator_fixture.py": "c7d6ddc31cde12191141f38c973d839d2ac943bb1415baf57380fbddc45b04dd",
+    "prepare_allocator_repair.py": "36dec0b21afdd3019eff448229938360c724e224547f986bcd281d06a9b51dc2"
+  },
+  "model_execution_authorized": false,
+  "full_model_gate": "HOLD; exact candidate review and complete eight-config witness binding required; fixtures allocate only, do not execute numerical graph or full model; no claim of full-model fusion restoration, cache, residual, quality or VRAM."
+}
