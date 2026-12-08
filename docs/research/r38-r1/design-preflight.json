@@ -237,5 +237,1198 @@
     }
   ],
   "limits": "JS assertions executed on authored DAG and abstract decision fixtures only; not native graph, project verifier, actual model/CI, independent review or qualification. No GPU or experiment. Original checks inherited from author run; five focused delta checks executed after adjusting M02/P01/J01; no claim independent.",
-  "delta_base": "462cae3367f22c2dbb146153a2fc8deeb6449853"
+  "delta_base": "462cae3367f22c2dbb146153a2fc8deeb6449853",
+  "focused_independent_review_delta": {
+    "review": "#30/7520132209",
+    "base": "61267b4090c873fca414322ad6e46b0d85945b3e",
+    "author_role": "DESIGN_REMEDIATION_AUTHOR",
+    "checks": [
+      {
+        "name": "topology/writes/caps/priorities unchanged",
+        "pass": true
+      },
+      {
+        "name": "hard constraints/architecture/budget/ADS unchanged",
+        "pass": true
+      },
+      {
+        "name": "five task contracts only",
+        "pass": true
+      },
+      {
+        "name": "P01 exact cap",
+        "pass": true
+      },
+      {
+        "name": "M02 cap",
+        "pass": true
+      },
+      {
+        "name": "reviewer zero interaction + bytes regression",
+        "pass": true
+      },
+      {
+        "name": "generic augmentation despite saving",
+        "pass": true
+      },
+      {
+        "name": "true interaction but above F11 bytes",
+        "pass": true
+      },
+      {
+        "name": "positive",
+        "pass": true
+      },
+      {
+        "name": "inconclusive CI",
+        "pass": true
+      },
+      {
+        "name": "restoration fails",
+        "pass": true
+      },
+      {
+        "name": "new severe error",
+        "pass": true
+      },
+      {
+        "name": "incomplete",
+        "pass": true
+      },
+      {
+        "name": "split directional minima",
+        "pass": true
+      },
+      {
+        "name": "reviewer regression vs F11",
+        "pass": true
+      },
+      {
+        "name": "resource only no degradation",
+        "pass": true
+      },
+      {
+        "name": "F11 too large",
+        "pass": true
+      },
+      {
+        "name": "single no increment",
+        "pass": true
+      },
+      {
+        "name": "combo regresses single",
+        "pass": true
+      },
+      {
+        "name": "combo saves both",
+        "pass": true
+      },
+      {
+        "name": "retention regression",
+        "pass": true
+      },
+      {
+        "name": "no +1 vs Fusion",
+        "pass": true
+      },
+      {
+        "name": "fact guard",
+        "pass": true
+      },
+      {
+        "name": "speed with bytes growth",
+        "pass": true
+      },
+      {
+        "name": "F11 exact reuse",
+        "pass": true
+      },
+      {
+        "name": "no fallback after J",
+        "pass": true
+      },
+      {
+        "name": "resource-unqualified",
+        "pass": true
+      },
+      {
+        "name": "noncurrent",
+        "pass": true
+      },
+      {
+        "name": "balanced rank",
+        "pass": true
+      },
+      {
+        "name": "bytes tie break",
+        "pass": true
+      },
+      {
+        "name": "zero candidate",
+        "pass": true
+      },
+      {
+        "name": "incomplete panel",
+        "pass": true
+      }
+    ],
+    "fixtures": [
+      {
+        "name": "reviewer zero interaction + bytes regression",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            31
+          ],
+          "rc": [
+            29,
+            29
+          ],
+          "rm": [
+            30,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0,
+            0
+          ],
+          "bytes": [
+            105,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "generic augmentation despite saving",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            31
+          ],
+          "rc": [
+            29,
+            29
+          ],
+          "rm": [
+            30,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0,
+            0
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "true interaction but above F11 bytes",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            31,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0.5,
+            0.1
+          ],
+          "bytes": [
+            105,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "positive",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            31,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0.5,
+            0.1
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "PASS",
+        "actual": "PASS"
+      },
+      {
+        "name": "inconclusive CI",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            31,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0,
+            0
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "restoration fails",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            30,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0.5,
+            0.1
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "new severe error",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            31,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0.5,
+            0.1
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": false,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "incomplete",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            31,
+            30
+          ],
+          "rc": [
+            28,
+            29
+          ],
+          "rm": [
+            31,
+            30
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0.5,
+            0.1
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": false
+        },
+        "expected": "HOLD",
+        "actual": "HOLD"
+      },
+      {
+        "name": "split directional minima",
+        "inputs": {
+          "fc": [
+            30,
+            30
+          ],
+          "fm": [
+            30,
+            30
+          ],
+          "rc": [
+            29,
+            30
+          ],
+          "rm": [
+            30,
+            31
+          ],
+          "f11": [
+            30,
+            30
+          ],
+          "ci": [
+            0,
+            0.5
+          ],
+          "bytes": [
+            95,
+            100,
+            110
+          ],
+          "ret": true,
+          "facts": true,
+          "resource": true,
+          "physical": true,
+          "complete": true
+        },
+        "expected": "NO_GO",
+        "actual": "NO_GO"
+      },
+      {
+        "name": "reviewer regression vs F11",
+        "inputs": {
+          "a": {
+            "fresh": [
+              31,
+              26
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "resource only no degradation",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "F11 too large",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 110,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "single no increment",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "combo regresses single",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 90,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                33,
+                28
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "combo saves both",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 90,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "retention regression",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              29,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "no +1 vs Fusion",
+        "inputs": {
+          "a": {
+            "fresh": [
+              30,
+              25
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "fact guard",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 100,
+            "pp": 100,
+            "vram": 12,
+            "guard": false
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 110,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "speed with bytes growth",
+        "inputs": {
+          "a": {
+            "fresh": [
+              32,
+              27
+            ],
+            "ret": [
+              30,
+              25
+            ],
+            "bytes": 100,
+            "tg": 106,
+            "pp": 100,
+            "vram": 12,
+            "guard": true
+          },
+          "cs": [
+            {
+              "fresh": [
+                30,
+                25
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            },
+            {
+              "fresh": [
+                32,
+                27
+              ],
+              "ret": [
+                30,
+                25
+              ],
+              "bytes": 90,
+              "tg": 100,
+              "pp": 100,
+              "vram": 12,
+              "guard": true
+            }
+          ]
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "F11 exact reuse",
+        "inputs": {
+          "jStarted": false,
+          "optional": false,
+          "exact": true,
+          "e01pass": true,
+          "formal": true,
+          "complete": true
+        },
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "no fallback after J",
+        "inputs": {
+          "jStarted": true,
+          "optional": false,
+          "exact": true,
+          "e01pass": true,
+          "formal": true,
+          "complete": true
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "resource-unqualified",
+        "inputs": {
+          "jStarted": false,
+          "optional": false,
+          "exact": true,
+          "e01pass": true,
+          "formal": false,
+          "complete": true
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "noncurrent",
+        "inputs": {
+          "jStarted": false,
+          "optional": false,
+          "exact": false,
+          "e01pass": true,
+          "formal": true,
+          "complete": true
+        },
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "balanced rank",
+        "inputs": {
+          "a": [
+            {
+              "eligible": true,
+              "min": 1,
+              "sum": 3,
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "sha": "a"
+            },
+            {
+              "eligible": true,
+              "min": 0.9,
+              "sum": 5,
+              "bytes": 90,
+              "tg": 100,
+              "pp": 100,
+              "sha": "b"
+            }
+          ],
+          "complete": true
+        },
+        "expected": "a",
+        "actual": "a"
+      },
+      {
+        "name": "bytes tie break",
+        "inputs": {
+          "a": [
+            {
+              "eligible": true,
+              "min": 1,
+              "sum": 3,
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "sha": "a"
+            },
+            {
+              "eligible": true,
+              "min": 1,
+              "sum": 3,
+              "bytes": 90,
+              "tg": 100,
+              "pp": 100,
+              "sha": "b"
+            }
+          ],
+          "complete": true
+        },
+        "expected": "b",
+        "actual": "b"
+      },
+      {
+        "name": "zero candidate",
+        "inputs": {
+          "a": [
+            {
+              "eligible": false,
+              "min": 1,
+              "sum": 3,
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "sha": "a"
+            }
+          ],
+          "complete": true
+        },
+        "expected": "NO_GO_ZERO_CANDIDATES",
+        "actual": "NO_GO_ZERO_CANDIDATES"
+      },
+      {
+        "name": "incomplete panel",
+        "inputs": {
+          "a": [
+            {
+              "eligible": true,
+              "min": 1,
+              "sum": 3,
+              "bytes": 100,
+              "tg": 100,
+              "pp": 100,
+              "sha": "a"
+            }
+          ],
+          "complete": false
+        },
+        "expected": "HOLD",
+        "actual": "HOLD"
+      }
+    ],
+    "limits": "Actual JS design arithmetic/decision assertions, not implementation/model/independent/physical tests. Original 33 static assertions retained. Initial local assertion failed because split-direction counterexample accidentally satisfied practical criteria; fixed fixture, no remote write before pass."
+  }
 }

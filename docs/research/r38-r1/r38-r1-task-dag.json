@@ -139,8 +139,8 @@
         "tests/r38_r1/n02/",
         "mtpruning/r38_r1/engram/"
       ],
-      "deliverable": "实现独立模块：哈希表可训练embedding→K/V投影→hidden query门控→零输出残差；如使用因果卷积须显式测试；可拒绝门控、无支持键/冲突诊断；训练/原生runtime共同哈希测试向量。；共享哈希金样本、可访问但低支持key的reject policy；固定零输出与非零首步梯度契约、因果prefix和无记忆控制。",
-      "gate": "真实梯度及内存预检；CPU实现/测试可先做，任何GPU租约另行准入；不以命中代替可用知识。",
+      "deliverable": "实现独立模块：哈希表可训练embedding→K/V投影→hidden query门控→零输出残差；如使用因果卷积须显式测试；可拒绝门控、无支持键/冲突诊断；训练/原生runtime共同哈希测试向量。；共享哈希金样本、可访问但低支持key的reject policy；固定零输出与非零首步梯度契约、因果prefix和无记忆控制。；精确JIT区分disabled off推理（无lookup/第二visit且bit-exact）和train-enabled初始零输出（实际计算非零候选残差，不以g==0短路，避免双零初始化）。初始等价、首个有效gate非零梯度、随后table/state参数实际非零更新逐项fixture与真实模型见证。",
+      "gate": "真实梯度及内存预检；CPU实现/测试可先做，任何GPU租约另行准入；不以命中代替可用知识。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -164,8 +164,8 @@
         "tests/r38_r1/l01/",
         "mtpruning/r38_r1/loop/"
       ],
-      "deliverable": "复用EXP279/281/282固定block基础；首轮默认L15–18两遍候选，A01冻结唯一配置；u=B(h), v=B(T(u,h,m)), output=u+g*(v-u)；g初始严格0，off绕过额外执行；适配器避免双零梯度；逻辑KV分离、位置/causal mask、cache reset、prefill/decode parity。；默认固定两遍L15–18，仅A01证据支持时更换一个窗口；动态退出暂关闭；预填/逐token、cache rewind/reset/序列边界、同位置逻辑KV隔离。",
-      "gate": "原始/off bit-exact greedy/logits见证及真实非零梯度，预冻结数值容差，真实最大序列<=16GiB；off不执行第二遍。",
+      "deliverable": "复用EXP279/281/282固定block基础；首轮默认L15–18两遍候选，A01冻结唯一配置；u=B(h), v=B(T(u,h,m)), output=u+g*(v-u)；g初始严格0，off绕过额外执行；适配器避免双零梯度；逻辑KV分离、位置/causal mask、cache reset、prefill/decode parity。；默认固定两遍L15–18，仅A01证据支持时更换一个窗口；动态退出暂关闭；预填/逐token、cache rewind/reset/序列边界、同位置逻辑KV隔离。；精确JIT区分disabled off推理（无lookup/第二visit且bit-exact）和train-enabled初始零输出（实际计算非零候选残差，不以g==0短路，避免双零初始化）。初始等价、首个有效gate非零梯度、随后table/state参数实际非零更新逐项fixture与真实模型见证。",
+      "gate": "原始/off bit-exact greedy/logits见证及真实非零梯度，预冻结数值容差，真实最大序列<=16GiB；off不执行第二遍。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -414,8 +414,8 @@
         "scripts/r38_r1/m02/",
         "tests/r38_r1/m02/"
       ],
-      "deliverable": "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。；在任何迁移训练前以CPU/source及必要的已核定实际最小原生见证证明变宽删除可实现，若不行停止；F11既有Engram/Loop作为四臂共同冻结底座，memory因子指新增可迁移功能记忆（独立增量表/映射），no-memory因子用相同新增有效参数预算的非记忆adapter，不关闭既有Engram。full/removal因子对应同一slot实质删除与保留；明确训练中移除语义、部署完全移除及共同初始条件，不把原F11当四臂之一。",
-      "gate": "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。",
+      "deliverable": "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。；在任何迁移训练前以CPU/source及必要的已核定实际最小原生见证证明变宽删除可实现，若不行停止；F11既有Engram/Loop作为四臂共同冻结底座，memory因子指新增可迁移功能记忆（独立增量表/映射），no-memory因子用相同新增有效参数预算的非记忆adapter，不关闭既有Engram。full/removal因子对应同一slot实质删除与保留；明确训练中移除语义、部署完全移除及共同初始条件，不把原F11当四臂之一。；训练前绑定R38-R1-MIGRATION-ATTRIBUTION-v1。四臂分别真实max-length/per-update测量，冻结参数、token、更新、梯度与全成本投影（预检、物理删除见证、供体、训练、导出、修复全部计入90min）。仅合同冻结后fit-only技术测量；首个完整arm前四臂若不能在预算内完成，只能事前对称冻结更小剂量（预先规定且有证据的最小有效更新/token下限）或HOLD；禁止部分臂晋级。",
+      "gate": "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。 真实四臂资源预检及合同绑定必需；90min不变。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -439,8 +439,8 @@
         "tests/r38_r1/p01/",
         "mtpruning/r38_r1/pruning/"
       ],
-      "deliverable": "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。五臂96组/臂：M02四个匹配训练臂（共同冻结原F11的既有Engram，新增迁移记忆 vs 参数匹配非记忆增量）及未修改的exact F11 anchor；第五臂只推理，移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。",
-      "gate": "必须证明removal-only有可测功能损失且memory恢复、pruned+memory相对full anchor双向/retention非降/无新增严重错误、净字节<未剪模型且最终正式门槛另行核验；否则仅增强或NO_GO。不做K48/K32。 所称memory替代归因仅限增量迁移；原F11与full+memory分别是整体质量基准及析因基准。",
+      "deliverable": "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。五臂96组/臂：M02四个匹配训练臂（共同冻结原F11的既有Engram，新增迁移记忆 vs 参数匹配非记忆增量）及未修改的exact F11 anchor；第五臂只推理，移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。；逐项执行R38-R1-MIGRATION-ATTRIBUTION-v1四contrast、方向/角色配对CI、事实与F11/Fmem净资产比较。480=5×96无额外retry，失败请求计入，不完整则HOLD，不删行。",
+      "gate": "严格应用R38-R1-MIGRATION-ATTRIBUTION-v1：真实删除；双向fresh loss/recovery/interaction>=0且同一方向>=1/+1/+0.5、paired interaction 95% CI下界>0；Rmem对Fmem/F11双向fresh/retention非降、对Rctrl retention非降；完整事实/EOS/重复/资源护栏，净资产同时严格小于F11/Fmem。全过才PASS_FUNCTIONAL_SUBSTITUTION，否则仅描述性QUALITY_AUGMENTATION或NO_GO，不晋级J01；缺证据HOLD。正式Fusion cap仍在J01/Q01。不做K48/K32。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -493,8 +493,8 @@
         "tests/r38_r1/j01/",
         "mtpruning/r38_r1/integration/"
       ],
-      "deliverable": "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只从独立PASS中选择兼容机制。不能跨不同筛选面板比较chrF++或宣称最佳单项；按预先固定的资源优先顺序（最大实际净部署字节节省、再实际TG、PP、SHA）从有共同exact F11且可比资源协议的PASS候选选一个单项；否则固定P01→X02→D02顺序选择一个可兼容PASS，披露原因。最多一个新组合，预冻由已合格且接口兼容的机制形成，不根据J面板输出反复构造；共同独立J面板上评价Fusion、F11、该预选单项和一个组合（最多4×96）。不存在合格单项/组合则仅评价必要臂或按exact E01证据判F11，不补造空臂。对共同面板中实际可比且符合门槛的臂选唯一候选；候选选择面板不是最终泛化，不反向训练。未入选其他单项只保留各自独立研究结果，不宣称其更差。",
-      "gate": "选择须满足双向fresh/retention、严重事实、EOS、TG/PP、<=16GiB、全部部署资产<=Fusion；组合比共同J面板上的预选单项非降且净bytes下降或实际TG+5%/PP-5%另一不降或一方向+1；不满足在共同J面板保留合格单项/F11/零；相对Fusion确定性排序min方向delta,sum,bytes,TG,PP,SHA。研究增强但资源不达标不能正式晋级。",
+      "deliverable": "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只从独立PASS中选择兼容机制。不能跨不同筛选面板比较chrF++或宣称最佳单项；按预先固定的资源优先顺序（最大实际净部署字节节省、再实际TG、PP、SHA）从有共同exact F11且可比资源协议的PASS候选选一个单项；否则固定P01→X02→D02顺序选择一个可兼容PASS，披露原因。最多一个新组合，预冻由已合格且接口兼容的机制形成，不根据J面板输出反复构造；共同独立J面板上评价Fusion、F11、该预选单项和一个组合（最多4×96）。不存在合格单项/组合则仅评价必要臂或按exact E01证据判F11，不补造空臂。对共同面板中实际可比且符合门槛的臂选唯一候选；候选选择面板不是最终泛化，不反向训练。未入选其他单项只保留各自独立研究结果，不宣称其更差。；按R38-R1-J01-ELIGIBILITY-v1矩阵和共用面板规则执行；无optional时严格F11-only复用条件；J已开始则禁止回退E01。",
+      "gate": "R38-R1-J01-ELIGIBILITY-v1：F11 vs Fusion；单项 vs Fusion/F11；组合 vs Fusion/F11/预选单项。每比较双向fresh/retention非降及事实/EOS/重复守卫；每候选vs Fusion至少一方向+1，对每额外比较至少一方向+1或明确资源收益。全资产<=Fusion、TG>=95%、PP latency<=110%、VRAM<=16GiB。仅同面板合格臂按固定排序唯一候选，严格复用条件例外；无合格臂零候选，不完整HOLD。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -589,5 +589,78 @@
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     }
-  ]
+  ],
+  "focused_review_delta": {
+    "review": "#30/7520132209",
+    "base": "61267b4090c873fca414322ad6e46b0d85945b3e",
+    "scope": [
+      "P1-01",
+      "P1-02",
+      "P2-01",
+      "P2-02"
+    ],
+    "migration": {
+      "id": "R38-R1-MIGRATION-ATTRIBUTION-v1",
+      "freeze": "M02 JIT before any migration training including transient updates; bind exact slot, arms, source roles, thresholds, budget, paired method. Read-only feasibility may precede freeze; fit-only timing updates only after freeze; no P01 output feedback.",
+      "arms": {
+        "Fctrl": "slot retained + matched nonmemory increment",
+        "Fmem": "slot retained + new migration memory",
+        "Rctrl": "physical slot removed + matched nonmemory increment",
+        "Rmem": "physical slot removed + new migration memory",
+        "F11": "unchanged pre-migration anchor, inference only"
+      },
+      "contrasts": {
+        "loss": "Fctrl-Rctrl",
+        "recovery": "Rmem-Rctrl",
+        "interaction": "(Rmem-Rctrl)-(Fmem-Fctrl)",
+        "restoration": "Rmem-Fmem and Rmem-F11 separately"
+      },
+      "fresh": "Both directions loss/recovery/interaction >=0. At least one SAME direction loss>=1, recovery>=1, interaction>=0.5 chrF++ points. Rmem-Fmem and Rmem-F11 each >=0 both directions.",
+      "retention": "Both directions Rmem-Rctrl, Rmem-Fmem, Rmem-F11 >=0; separately report loss and interaction, no positive minimum for retention protection role.",
+      "facts": "Blinded per-source fact/full-sentence review of all arms; Rmem zero new severe errors, truncation, abnormal EOS, confirmed repetition relative to each Rctrl/Fmem/F11, no unresolved HOLD. Report per-source removal loss, recovered and harmed counts; do not suppress Rctrl errors.",
+      "uncertainty": "Paired source-group bootstrap 95% intervals for every direction/role/contrast, same resample indices across arms within contrast, 10000 replicates seed 380101. Empirical point thresholds necessary; substitution PASS additionally requires interaction CI lower bound>0 in same direction meeting all practical minima. Otherwise INCONCLUSIVE_INTERACTION, no substitution PASS. No multi-seed/general claim.",
+      "bytes": "Actual Rmem total unique deployable bytes strictly < BOTH exact unchanged F11 and Fmem, including old/new memory, adapters, indexes, metadata, padding, weights, hidden copies; no donor or retained removed slot. Final <=Fusion at J01/Q01.",
+      "decision": "All above plus genuine physical deletion, original resource guards and exact identities => PASS_FUNCTIONAL_SUBSTITUTION, eligible J01. Generic augmentation (including interaction zero/unsupported), absent loss/recovery or net bytes not lower than F11: no substitution/parameter-saving claim; P01 NO_GO for J01; may label descriptive QUALITY_AUGMENTATION only if fresh/retention nondegradation and factual guards vs F11; no new eligible branch. Missing/invalid evidence HOLD, not failure. No additional arms."
+    },
+    "selection": {
+      "id": "R38-R1-J01-ELIGIBILITY-v1",
+      "entry": "Actual E01 positive quality anchor; D02/P01/X02 terminal, only independently accepted PASS optional mechanisms eligible; preselect one compatible single by frozen resource order or fixed P01>X02>D02, never cross-panel quality; one precommitted combo max.",
+      "matrix": [
+        {
+          "arm": "Fusion",
+          "comparators": [],
+          "eligible": false
+        },
+        {
+          "arm": "F11",
+          "comparators": [
+            "Fusion"
+          ],
+          "increment": "fresh >=1 in one direction vs Fusion"
+        },
+        {
+          "arm": "single",
+          "comparators": [
+            "Fusion",
+            "F11"
+          ],
+          "increment": "vs F11 fresh >=1 one direction OR resource route"
+        },
+        {
+          "arm": "combo",
+          "comparators": [
+            "Fusion",
+            "F11",
+            "single"
+          ],
+          "increment": "vs EACH F11 and single fresh >=1 one direction OR resource route; may mix routes per comparator"
+        }
+      ],
+      "hard": "Complete exact matched J panel. Against EACH listed comparator fresh and retention >=0 both directions, zero new severe factual error, truncation, abnormal EOS, confirmed repetition, no unresolved HOLD. ALL candidates >=1 fresh in at least one direction vs Fusion. No permitted quality/retention tradeoff. Full deployable bytes<=Fusion, VRAM<=16GiB, TG>=95% Fusion, PP latency<=110% Fusion; native runtime/exact evidence.",
+      "resource_route": "Per applicable comparator: strictly smaller total deployable bytes with TG>=100% and PP latency<=100%; OR TG>=105% with PP latency<=100%; OR PP latency<=95% with TG>=100%. Speed-only route also requires bytes not increase. Same actual measurement protocol; missing/incomparable results cannot prove route.",
+      "uncertainty": "Report paired source-group 95% intervals per direction/role/comparator; point gate not statistical proof, no synergy transfer from E01.",
+      "reuse": "Only before J requests when no eligible compatible optional single or combo, complete exact E01 F11 evidence reusable per EXP125 (candidate/Fusion weights, runtime/data/requests/prompt/decoder/resource protocol, review/currentness unchanged), all six-arm gates PASS plus all formal asset/VRAM/TG/PP/fact guards. Once J evaluation starts never fall back to E01; use complete common J panel only. Missing applicable evidence HOLD; no eligible F11 => zero.",
+      "decision": "Rank only eligible same-panel arms descending min fresh directional delta vs Fusion, then sum, ascending bytes, descending TG, ascending PP latency, lexical SHA. No eligible => NO_GO_ZERO_CANDIDATES and Q01 NOT_RUN. Missing required matched rows HOLD. Unique candidate before Q01; no protected/native200 feedback; no cross-panel pooling."
+    }
+  }
 }

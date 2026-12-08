@@ -44,3 +44,15 @@
 ## 定向自对抗补充
 
 M02 四臂共用冻结F11既有Engram/Loop，新增记忆对匹配非记忆参数；训练前核定真正删除一个slot可行。P01增加未修改F11推理臂，共480请求。J01不得跨不同评价面板比较质量排名；按资源/固定优先级预选至多一单项，只在共同独立J面板比较Fusion/F11/预选单项/一组合，不宣称未入选者质量较差。
+
+## 独立审核定向整改（#30/7520132209）
+
+仅修改N02/L01/M02/P01/J01五项任务合同；20节点47边、写集、预算和原硬门不变。机器DAG focused_review_delta 为精确合同。
+
+**P1-01：迁移归因。** M02训练前冻结Fctrl/Fmem/Rctrl/Rmem四臂和不变F11锚；fresh每方向loss=Fctrl-Rctrl、recovery=Rmem-Rctrl、interaction=recovery-(Fmem-Fctrl)均>=0，同一方向至少+1/+1/+0.5且配对95% interaction CI下界>0；Rmem相对Fmem/F11双向fresh/retention非降、vs Rctrl retention非降，三对照无新增严重事实、截断、异常EOS、真实重复。实际删除且Rmem完整资产同时严格小于F11及Fmem才称功能替代。普通增强或无净节省不晋级P01/J01；缺证据HOLD。
+
+**P1-02：J01候选级矩阵。** F11比较Fusion，单项比较Fusion/F11，组合比较Fusion/F11/预选单项；所有比较fresh/retention双向非降及事实/EOS/重复守卫，每候选vs Fusion至少一方向+1。对额外比较至少一方向+1或真实资源收益（净bytes下降且TG/PP非退化，或TG+5%/PP时延-5%且另一不降、bytes不增）。全资产<=Fusion、VRAM<=16GiB、TG>=95%、PP时延<=110%；不允许质量换资源退化。只在共同J面板内排序；无optional且J未开始、E01精确完整证据仍当前且全正式资源硬门通过时可F11-only复用，J开始后不回退旧面板。完整证据无候选NO_GO；不完整HOLD；唯一候选进入Q01，原native200/#13不变。
+
+**P2-01：** M02四臂真实max-length/per-update投影与全成本核算，90min内事前对称剂量冻结或HOLD；P01 480=5×96，失败消耗预算，无额外重试，不丢行。**P2-02：** disabled off无lookup/第二visit且bit-exact；训练开启零输出仍计算候选残差以获得gate梯度，后续实际table/state更新；JIT实际见证，不能双零死路。
+
+实际定向静态/算术断言 32/32（27个合成决策fixtures，含独立审核反例）。初次本地fixture构造错误修正后通过，未发生远程部分写入。历史33项断言保留，不宣称独立PASS或真实模型/资源验证。仅需P1-01/02独立增量核定与P2确认。
