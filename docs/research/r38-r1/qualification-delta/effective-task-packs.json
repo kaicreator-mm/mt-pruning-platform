@@ -1,0 +1,1502 @@
+{
+  "A01": {
+    "task_id": "R38-R1-A01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [],
+    "allowed_write_set": [
+      "docs/research/r38-r1/a01/",
+      "scripts/r38_r1/a01/",
+      "tests/r38_r1/a01/",
+      "mtpruning/r38_r1/contracts/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "继承EXP001–305与原架构；以真实错误类别数量、词义、实体、关系、重复为重点，不重做历史扫描。冻结Fusion/K128/原生runner身份，32–128独立合法fit源组/方向，校准、selection、pilot每方向8、fresh32、retention16分离；后续D/M/X/J使用另行冻结互不交叉的fit/cal/screen/eval组，至少32 fresh+16 retention/方向。统一源码/事实/严重性/EOS/缅语Unicode重复、盲评、paired source bootstrap、请求/资源计量合同与模块API。原生200/#13绝不训练、选择、建表。许可与反向/近重复/变体及私密隔离先核定。",
+      "共同合同及可用数据成立；不足HOLD，不补造标签。仅冻结方法边界，实际任务输入hash由JIT绑定。",
+      "Aggregate task cap: {\"cpu_min\":60,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "共同合同及可用数据成立；不足HOLD，不补造标签。仅冻结方法边界，实际任务输入hash由JIT绑定。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 60,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Replace only the requirement to establish actual private custody before research with deferred-to-Q02-not-established status. Maintain public source/exposure/history and all fit/eval separation. Bind 110 historical train-only plus 144 independently reviewed eval-only rows only after actual 110 normalized source/ref/target witness and combined 254-row raw/normalized check; use existing measured near/reverse/variant evidence, report residual scope. All prior 107+37 reference reviews inherited; no additional numerical strata. Explicit record of owner rights policy and attribution; never represent conditional review as actual private attestation. Final research data admission requires actual result and exact scoped independent A01 acceptance. Retain all quotas, model identities, metric/interface contract, no model execution or new data.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "N01": {
+    "task_id": "R38-R1-N01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/n01/",
+      "scripts/r38_r1/n01/",
+      "tests/r38_r1/n01/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "确定性token 2/3-gram多头哈希，保留缅语/中文token及数字等价规范，不修改基础tokenizer；统计频次、冲突、低频和语言方向；独立外部双语/事实提示库只作对照，不冒充Engram。选唯一表尺寸、层、维度和键空间。；统计每方向支持、碰撞、覆盖和活跃行，固定单表方案（2/3-gram，多头、FP16首选），不改变基础tokenizer；参数数目按全部表行而非活跃行记账。",
+      "真实fit统计、规范化与因果key测试、显存上界；无证据不扩大表。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实fit统计、规范化与因果key测试、显存上界；无证据不扩大表。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "N02": {
+    "task_id": "R38-R1-N02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-N01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/n02/",
+      "scripts/r38_r1/n02/",
+      "tests/r38_r1/n02/",
+      "mtpruning/r38_r1/engram/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "实现独立模块：哈希表可训练embedding→K/V投影→hidden query门控→零输出残差；如使用因果卷积须显式测试；可拒绝门控、无支持键/冲突诊断；训练/原生runtime共同哈希测试向量。；共享哈希金样本、可访问但低支持key的reject policy；固定零输出与非零首步梯度契约、因果prefix和无记忆控制。；精确JIT区分disabled off推理（无lookup/第二visit且bit-exact）和train-enabled初始零输出（实际计算非零候选残差，不以g==0短路，避免双零初始化）。初始等价、首个有效gate非零梯度、随后table/state参数实际非零更新逐项fixture与真实模型见证。",
+      "真实梯度及内存预检；CPU实现/测试可先做，任何GPU租约另行准入；不以命中代替可用知识。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
+      "Aggregate task cap: {\"cpu_min\":45,\"gpu_min\":10,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实梯度及内存预检；CPU实现/测试可先做，任何GPU租约另行准入；不以命中代替可用知识。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 45,
+      "gpu_min": 10,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "L01": {
+    "task_id": "R38-R1-L01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/l01/",
+      "scripts/r38_r1/l01/",
+      "tests/r38_r1/l01/",
+      "mtpruning/r38_r1/loop/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "复用EXP279/281/282固定block基础；首轮默认L15–18两遍候选，A01冻结唯一配置；u=B(h), v=B(T(u,h,m)), output=u+g*(v-u)；g初始严格0，off绕过额外执行；适配器避免双零梯度；逻辑KV分离、位置/causal mask、cache reset、prefill/decode parity。；默认固定两遍L15–18，仅A01证据支持时更换一个窗口；动态退出暂关闭；预填/逐token、cache rewind/reset/序列边界、同位置逻辑KV隔离。；精确JIT区分disabled off推理（无lookup/第二visit且bit-exact）和train-enabled初始零输出（实际计算非零候选残差，不以g==0短路，避免双零初始化）。初始等价、首个有效gate非零梯度、随后table/state参数实际非零更新逐项fixture与真实模型见证。",
+      "原始/off bit-exact greedy/logits见证及真实非零梯度，预冻结数值容差，真实最大序列<=16GiB；off不执行第二遍。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
+      "Aggregate task cap: {\"cpu_min\":45,\"gpu_min\":15,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "原始/off bit-exact greedy/logits见证及真实非零梯度，预冻结数值容差，真实最大序列<=16GiB；off不执行第二遍。 disabled/off与train-enabled zero-output独立验收，真实首步梯度与后续更新必需。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 45,
+      "gpu_min": 15,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "D01": {
+    "task_id": "R38-R1-D01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/d01/",
+      "scripts/r38_r1/d01/",
+      "tests/r38_r1/d01/",
+      "mtpruning/r38_r1/routing/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "复用EXP004、R29历史路由，分析Top8质量损失/互补及调用；提出一个训练/校准条件化K∈{4,6,8}、最多一次额外循环的规则，考虑上下文/记忆支持、输出幅度，真实稀疏kernel而非掩码。CPU完成调度API及fallback设计；此时不改E01。",
+      "明确区别旧router累计阈值；Top8/单次原路径fallback，完整per-token/层计数；无新证据NO_GO。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "明确区别旧router累计阈值；Top8/单次原路径fallback，完整per-token/层计数；无新证据NO_GO。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "M01": {
+    "task_id": "R38-R1-M01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/m01/",
+      "scripts/r38_r1/m01/",
+      "tests/r38_r1/m01/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "继承真实专家索引/EXP040/190/245/248/297/298/302；仅从fit旧轨迹和合法源找一个≤1层、≤1个专家slot的可检验功能；当前学生状态下冻结教师/学生实际输出，区分被删贡献D与其他路由差R；N-gram键支持/冲突、非记忆控制、全句事实风险；不作专家语义专属结论。",
+      "真实功能证据和可执行移除映射才允许M02；关联/局部重建不够证明；不重扫描专家。",
+      "Aggregate task cap: {\"cpu_min\":35,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实功能证据和可执行移除映射才允许M02；关联/局部重建不够证明；不重扫描专家。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 35,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "X01": {
+    "task_id": "R38-R1-X01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/x01/",
+      "scripts/r38_r1/x01/",
+      "tests/r38_r1/x01/",
+      "mtpruning/r38_r1/quant/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "继承EXP264/287量化桥及原始权重身份；选择一个等/减总字节的静态Q4/Q6/Q8布局候选，优先原生tensor/bank粒度；同bank专家不同精度仅在实际kernel/布局支持且计入分组/索引开销后可用；保留router/adapter/gate精度；禁止从低精度反量化冒充高精原权重。",
+      "真实权重来源、净存储计数、数值与kernel支持；无真实布局NO_GO；不运行时动态切换量化。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实权重来源、净存储计数、数值与kernel支持；无真实布局NO_GO；不运行时动态切换量化。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "C01": {
+    "task_id": "R38-R1-C01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01",
+      "R38-R1-N01",
+      "R38-R1-L01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/c01/",
+      "scripts/r38_r1/c01/",
+      "tests/r38_r1/c01/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "冻结独立pilot每方向8组（非fresh/retention）；Fusion原始、正确源支持提示、错误/无关提示、Loop条件提示，最多4臂64请求；同模板长度控制、源支持审定且非完整目标句；比较事实、全句、拒绝。；Loop提示臂明确使用同一正确提示及固定非训练loop技术路径；不以零初始化off冒充启用；若不能合法打开非零loop则记录未运行，最多64，不称交互。",
+      "独立pilot正向或真实可训练缺口；负不机械否定内部机制，缺口无证据则NO_GO；不将pilot用于训练或最终选择。",
+      "Aggregate task cap: {\"cpu_min\":25,\"gpu_min\":15,\"new_free_generation_requests\":64}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "独立pilot正向或真实可训练缺口；负不机械否定内部机制，缺口无证据则NO_GO；不将pilot用于训练或最终选择。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 25,
+      "gpu_min": 15,
+      "new_free_generation_requests": 64
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "C02": {
+    "task_id": "R38-R1-C02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-N02",
+      "R38-R1-L01",
+      "R38-R1-C01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/c02/",
+      "scripts/r38_r1/c02/",
+      "tests/r38_r1/c02/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "在fit-only真实模型上验证Engram向量有效、正确/错位/屏蔽embedding干预、循环状态条件化；固定训练目标CE+一项预冻结的记忆选择/拒绝或保持目标，其他仅诊断；训练前冻结实际参数、更新、token、梯度、VRAM、壁钟预算；禁止用pilot/selection作为训练。；训练目标CE+最多一项事先确定的辅助目标；明确源平均权重、方向token/梯度、实际冻结参数；先真实最大长度/步长估时及原生加载最小见证，禁止先完整训练再发现不可部署。",
+      "真实梯度/干预方向、原生桥最小可运行、所有四臂预算可行；若正向信号缺失仅有loss下降不得晋级；不足HOLD。",
+      "Aggregate task cap: {\"cpu_min\":25,\"gpu_min\":30,\"new_free_generation_requests\":16}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实梯度/干预方向、原生桥最小可运行、所有四臂预算可行；若正向信号缺失仅有loss下降不得晋级；不足HOLD。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 25,
+      "gpu_min": 30,
+      "new_free_generation_requests": 16
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "C03": {
+    "task_id": "R38-R1-C03",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-C02"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/c03/",
+      "scripts/r38_r1/c03/",
+      "tests/r38_r1/c03/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "F00单次无记忆/F10循环无记忆/F01单次Engram/F11循环Engram；同冻结Fusion、数据/初始化policy、优化器/更新/response tokens；有效匹配的非记忆与非循环adapter控制，明确active trainable DOF及计算差异；保存4臂身份、checkpoint、训练日志。；固定单一配方，最多32更新/臂、512 prompt+response、384 response，microbatch1、累积≤16；若预算无法完成预先匹配的4臂，在输出前对称减fit剂量或HOLD；每≤45min保存/续训。",
+      "四臂完成、精确参数/数据/成本绑定，无隐藏额外有效参数；对照容量不能等价则仅描述不得宣称归因。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":200,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "四臂完成、精确参数/数据/成本绑定，无隐藏额外有效参数；对照容量不能等价则仅描述不得宣称归因。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 200,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "C04": {
+    "task_id": "R38-R1-C04",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-C03"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/c04/",
+      "scripts/r38_r1/c04/",
+      "tests/r38_r1/c04/",
+      "mtpruning/r38_r1/runtime/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "实现可加载Engram/Loop sidecar或原生格式；绑定基础GGUF、哈希、表、门控、KV/逻辑block、adapter；真实prefill/decode、off原始等价、量化误差及实际加载，所有6评价臂可运行。；唯一合并写者，核对数值桥、运行时cache、序列边界、真实原生输出；失败仅一次有界技术修复。",
+      "真实运行和冻结容差；无模型等价/加载不得进入评价。",
+      "Aggregate task cap: {\"cpu_min\":45,\"gpu_min\":25,\"new_free_generation_requests\":16}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "真实运行和冻结容差；无模型等价/加载不得进入评价。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 45,
+      "gpu_min": 25,
+      "new_free_generation_requests": 16
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "E01": {
+    "task_id": "R38-R1-E01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-C04"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/e01/",
+      "scripts/r38_r1/e01/",
+      "tests/r38_r1/e01/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "Fusion原始、Fusion普通合法提示注入、F00/F10/F01/F11；每方向32 fresh+16 retention=96源组×6=576主请求；提示对照只用预冻结自动可用知识，不能把oracle当部署；同源配对和盲审，单列no-hit/错位/碰撞/无关干预；记录事实、EOS、Unicode重复、PP/TG/VRAM/字节、训练和推理成本。；576主请求+32诊断/复跑；公开评估每方向paired source bootstrap、严重事实、EOS、重复、TG/PP、峰值、全部sidecar；仅一个F11候选进入后继，F00/F10/F01若较优仅记录非联合收益；普通提示若等效且成本更低，不称复杂架构净收益。",
+      "F11相对Fusion/F00/F10/F01各比较每方向fresh>=0且至少一方向+1，retention每方向>=0，新严重错误0、新截断/异常EOS/明确重复0、无未裁定HOLD；<=16GiB、TG>=95%、PP<=110% Fusion（质量研究可另标资源不足，不能晋级）；总资产>Fusion仅QUALITY_AUGMENTATION研究候选，可用于后继减少净字节，不得正式资格。交互独立按方向报告CI；未支持不称协同。",
+      "Aggregate task cap: {\"cpu_min\":55,\"gpu_min\":35,\"new_free_generation_requests\":608}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "F11相对Fusion/F00/F10/F01各比较每方向fresh>=0且至少一方向+1，retention每方向>=0，新严重错误0、新截断/异常EOS/明确重复0、无未裁定HOLD；<=16GiB、TG>=95%、PP<=110% Fusion（质量研究可另标资源不足，不能晋级）；总资产>Fusion仅QUALITY_AUGMENTATION研究候选，可用于后继减少净字节，不得正式资格。交互独立按方向报告CI；未支持不称协同。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 55,
+      "gpu_min": 35,
+      "new_free_generation_requests": 608
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "D02": {
+    "task_id": "R38-R1-D02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-E01",
+      "R38-R1-D01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/d02/",
+      "scripts/r38_r1/d02/",
+      "tests/r38_r1/d02/",
+      "mtpruning/r38_r1/dynamic/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "在E01 exact F11上以独立预冻面板做固定/动态K×固定/动态Loop四臂（每臂96源组）；动态K只在有校准依据时选择4/6/8，最多两遍，回退到同checkpoint的固定Top8/原配置，记忆拒绝与计算节约不强制相关。实际路由调用、CUDA kernel、峰值、PP/TG、cache和方向。",
+      "相对固定anchor双向fresh/retention非降、无新增严重错误/异常终止；至少TG+5%或PP时延-5%且另一指标不退化、实际调用减少；硬资源门槛；只mask不晋级。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":40,\"new_free_generation_requests\":384}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "相对固定anchor双向fresh/retention非降、无新增严重错误/异常终止；至少TG+5%或PP时延-5%且另一指标不退化、实际调用减少；硬资源门槛；只mask不晋级。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 40,
+      "new_free_generation_requests": 384
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "M02": {
+    "task_id": "R38-R1-M02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-E01",
+      "R38-R1-M01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/m02/",
+      "scripts/r38_r1/m02/",
+      "tests/r38_r1/m02/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。；在任何迁移训练前以CPU/source及必要的已核定实际最小原生见证证明变宽删除可实现，若不行停止；F11既有Engram/Loop作为四臂共同冻结底座，memory因子指新增可迁移功能记忆（独立增量表/映射），no-memory因子用相同新增有效参数预算的非记忆adapter，不关闭既有Engram。full/removal因子对应同一slot实质删除与保留；明确训练中移除语义、部署完全移除及共同初始条件，不把原F11当四臂之一。；训练前绑定R38-R1-MIGRATION-ATTRIBUTION-v1。四臂分别真实max-length/per-update测量，冻结参数、token、更新、梯度与全成本投影（预检、物理删除见证、供体、训练、导出、修复全部计入90min）。仅合同冻结后fit-only技术测量；首个完整arm前四臂若不能在预算内完成，只能事前对称冻结更小剂量（预先规定且有证据的最小有效更新/token下限）或HOLD；禁止部分臂晋级。",
+      "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。 真实四臂资源预检及合同绑定必需；90min不变。",
+      "Aggregate task cap: {\"cpu_min\":40,\"gpu_min\":90,\"new_free_generation_requests\":0}; includes all actual attempts and controls.",
+      "Bind exact R38-R1-MIGRATION-ATTRIBUTION-v1 from frozen machine DAG."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。 真实四臂资源预检及合同绑定必需；90min不变。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 40,
+      "gpu_min": 90,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "P01": {
+    "task_id": "R38-R1-P01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-M02"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/p01/",
+      "scripts/r38_r1/p01/",
+      "tests/r38_r1/p01/",
+      "mtpruning/r38_r1/pruning/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。五臂96组/臂：M02四个匹配训练臂（共同冻结原F11的既有Engram，新增迁移记忆 vs 参数匹配非记忆增量）及未修改的exact F11 anchor；第五臂只推理，移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。；逐项执行R38-R1-MIGRATION-ATTRIBUTION-v1四contrast、方向/角色配对CI、事实与F11/Fmem净资产比较。480=5×96无额外retry，失败请求计入，不完整则HOLD，不删行。",
+      "严格应用R38-R1-MIGRATION-ATTRIBUTION-v1：真实删除；双向fresh loss/recovery/interaction>=0且同一方向>=1/+1/+0.5、paired interaction 95% CI下界>0；Rmem对Fmem/F11双向fresh/retention非降、对Rctrl retention非降；完整事实/EOS/重复/资源护栏，净资产同时严格小于F11/Fmem。全过才PASS_FUNCTIONAL_SUBSTITUTION，否则仅描述性QUALITY_AUGMENTATION或NO_GO，不晋级J01；缺证据HOLD。正式Fusion cap仍在J01/Q01。不做K48/K32。",
+      "Aggregate task cap: {\"cpu_min\":35,\"gpu_min\":35,\"new_free_generation_requests\":480}; includes all actual attempts and controls.",
+      "Bind exact R38-R1-MIGRATION-ATTRIBUTION-v1 from frozen machine DAG."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "严格应用R38-R1-MIGRATION-ATTRIBUTION-v1：真实删除；双向fresh loss/recovery/interaction>=0且同一方向>=1/+1/+0.5、paired interaction 95% CI下界>0；Rmem对Fmem/F11双向fresh/retention非降、对Rctrl retention非降；完整事实/EOS/重复/资源护栏，净资产同时严格小于F11/Fmem。全过才PASS_FUNCTIONAL_SUBSTITUTION，否则仅描述性QUALITY_AUGMENTATION或NO_GO，不晋级J01；缺证据HOLD。正式Fusion cap仍在J01/Q01。不做K48/K32。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 35,
+      "gpu_min": 35,
+      "new_free_generation_requests": 480
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "X02": {
+    "task_id": "R38-R1-X02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-E01",
+      "R38-R1-X01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/x02/",
+      "scripts/r38_r1/x02/",
+      "tests/r38_r1/x02/",
+      "mtpruning/r38_r1/quant_runtime/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "同F11 exact anchor，一套混合精度布局，真实原始高精权重源、原生加载/核算，96组×2 matched，逐方向对比事实、EOS、PP/TG；相同mask/adapter/记忆，原生实际精度而非标签。",
+      "双向fresh/retention非降、无新增严重错误/异常终止、净资产下降，TG/PP硬门槛且无额外复制；无收益NO_GO。",
+      "Aggregate task cap: {\"cpu_min\":35,\"gpu_min\":35,\"new_free_generation_requests\":192}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "双向fresh/retention非降、无新增严重错误/异常终止、净资产下降，TG/PP硬门槛且无额外复制；无收益NO_GO。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 35,
+      "gpu_min": 35,
+      "new_free_generation_requests": 192
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "J01": {
+    "task_id": "R38-R1-J01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-E01",
+      "R38-R1-D02",
+      "R38-R1-P01",
+      "R38-R1-X02"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/j01/",
+      "scripts/r38_r1/j01/",
+      "tests/r38_r1/j01/",
+      "mtpruning/r38_r1/integration/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只从独立PASS中选择兼容机制。不能跨不同筛选面板比较chrF++或宣称最佳单项；按预先固定的资源优先顺序（最大实际净部署字节节省、再实际TG、PP、SHA）从有共同exact F11且可比资源协议的PASS候选选一个单项；否则固定P01→X02→D02顺序选择一个可兼容PASS，披露原因。最多一个新组合，预冻由已合格且接口兼容的机制形成，不根据J面板输出反复构造；共同独立J面板上评价Fusion、F11、该预选单项和一个组合（最多4×96）。不存在合格单项/组合则仅评价必要臂或按exact E01证据判F11，不补造空臂。对共同面板中实际可比且符合门槛的臂选唯一候选；候选选择面板不是最终泛化，不反向训练。未入选其他单项只保留各自独立研究结果，不宣称其更差。；按R38-R1-J01-ELIGIBILITY-v1矩阵和共用面板规则执行；无optional时严格F11-only复用条件；J已开始则禁止回退E01。",
+      "R38-R1-J01-ELIGIBILITY-v1：F11 vs Fusion；单项 vs Fusion/F11；组合 vs Fusion/F11/预选单项。每比较双向fresh/retention非降及事实/EOS/重复守卫；每候选vs Fusion至少一方向+1，对每额外比较至少一方向+1或明确资源收益。全资产<=Fusion、TG>=95%、PP latency<=110%、VRAM<=16GiB。仅同面板合格臂按固定排序唯一候选，严格复用条件例外；无合格臂零候选，不完整HOLD。",
+      "Aggregate task cap: {\"cpu_min\":35,\"gpu_min\":40,\"new_free_generation_requests\":384}; includes all actual attempts and controls.",
+      "Bind exact R38-R1-J01-ELIGIBILITY-v1 from frozen machine DAG."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "TERMINAL_ONLY",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "R38-R1-J01-ELIGIBILITY-v1：F11 vs Fusion；单项 vs Fusion/F11；组合 vs Fusion/F11/预选单项。每比较双向fresh/retention非降及事实/EOS/重复守卫；每候选vs Fusion至少一方向+1，对每额外比较至少一方向+1或明确资源收益。全资产<=Fusion、TG>=95%、PP latency<=110%、VRAM<=16GiB。仅同面板合格臂按固定排序唯一候选，严格复用条件例外；无合格臂零候选，不完整HOLD。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 35,
+      "gpu_min": 40,
+      "new_free_generation_requests": 384
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "Q01": {
+    "task_id": "R38-R1-Q01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-J01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/q01/",
+      "scripts/r38_r1/q01/",
+      "tests/r38_r1/q01/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "仅唯一实际合格资源及质量候选；原native200双向39.069/21.135，原始Fusion/K128参考各202请求上限，严格EXP125复用、不用于选择/优化；正式事实/资源及原#1要求。",
+      "无候选或不达标NO_GO/NOT_RUN；不得转而在native200选第二候选；#13仍待正式资格。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":30,\"new_free_generation_requests\":606}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_AND_CONDITIONAL_V100",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "无候选或不达标NO_GO/NOT_RUN；不得转而在native200选第二候选；#13仍待正式资格。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 30,
+      "new_free_generation_requests": 606
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Keep original unique-candidate native200 qualification and all thresholds; research scope does not grant product qualification or allow native200 feedback. No Q01 policy or numerical changes.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "Q02": {
+    "task_id": "R38-R1-Q02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-Q01"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/q02/",
+      "scripts/r38_r1/q02/",
+      "tests/r38_r1/q02/"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "#13私密独立人类控制、双人+裁决流程，单独冻结身份/权限/面板/预算；不读取私人控制或冒充人类；不自动发布。",
+      "未授权/未完成BLOCKED_RESUMABLE；明确授权未合格终止才终态；PASS只资格，不是release。",
+      "Aggregate task cap: {\"cpu_min\":0,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "POSITIVE",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "未授权/未完成BLOCKED_RESUMABLE；明确授权未合格终止才终态；PASS只资格，不是release。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 0,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Restore actual #13 private custody/nonoverlap, protected exclusion proof against every consumed research group/exposure (including fit, eval, optional, calibration/selection, table lineage) as applicable under #13 with authorized independent custodian; don't read private controls in this role. If custody or nonoverlap fails/unknown, HOLD or formal NO_GO as original; any invalid research evidence must be quarantined and no formal qualification. Original human and resource/quality requirements remain; zero cap until separately authorized.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  },
+  "Z01": {
+    "task_id": "R38-R1-Z01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R1",
+    "integration_target": "research/r38-design",
+    "merge_target": "research/r38-design",
+    "authority_refs": [
+      "#1",
+      "#13",
+      "#27",
+      "#30#issuecomment-7520386967",
+      "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json",
+      "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c:standards/TASK_DECOMPOSITION_STANDARD.md",
+      "#30/7522881876",
+      "#30/7523391400",
+      "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json"
+    ],
+    "implementation_profile_refs": [],
+    "project_overrides_ref": ".dev-standard/PROJECT_OVERRIDES.md",
+    "dependencies": [
+      "R38-R1-A01",
+      "R38-R1-N01",
+      "R38-R1-N02",
+      "R38-R1-L01",
+      "R38-R1-D01",
+      "R38-R1-M01",
+      "R38-R1-X01",
+      "R38-R1-C01",
+      "R38-R1-C02",
+      "R38-R1-C03",
+      "R38-R1-C04",
+      "R38-R1-E01",
+      "R38-R1-D02",
+      "R38-R1-M02",
+      "R38-R1-P01",
+      "R38-R1-X02",
+      "R38-R1-J01",
+      "R38-R1-Q01",
+      "R38-R1-Q02"
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r1/z01/",
+      "scripts/r38_r1/z01/",
+      "tests/r38_r1/z01/",
+      "docs/research/experience/hy-mt3-r27-r32.jsonl"
+    ],
+    "forbidden_scope": [
+      "any path outside allowed write set except controller-owned JIT pack",
+      "historical immutable evidence except Z01 append",
+      "protected controls/credentials/weights",
+      "unapproved GPU/teacher/#13 scope"
+    ],
+    "acceptance": [
+      "所有实际节点终态后追加EXP306 onward，原305字节前缀保持；真实代码/模型/日志/失败/资源、可转移经验；零候选允许；未执行/阻塞区分。",
+      "未解决的HOLD不结案；不得伪造PASS、重开R37.1、删除模型、发布或自动K48。",
+      "Aggregate task cap: {\"cpu_min\":30,\"gpu_min\":0,\"new_free_generation_requests\":0}; includes all actual attempts and controls."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact-evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required — frozen bounded research contract; no new architectural authority",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "task_learning_closeout": "actual durable receipts; consolidated append at Z01",
+    "resource": "CPU_LOCAL",
+    "dependency_mode": "TERMINAL_ONLY",
+    "conditional_admission": "Native readback plus actual frozen gate evidence, separate JIT/currentness and claim. Terminal-only no inference from issue closed alone; HOLD nonterminal. #27/teacher/#13 separate. No release.",
+    "execution_constraints": "未解决的HOLD不结案；不得伪造PASS、重开R37.1、删除模型、发布或自动K48。",
+    "common_contract_ref": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b:docs/research/r38-r1/r38-r1-task-dag.json#common_contract",
+    "aggregate_task_cap": {
+      "cpu_min": 30,
+      "gpu_min": 0,
+      "new_free_generation_requests": 0
+    },
+    "qualification_overlay_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/affected-task-pack-overlay.json",
+    "qualification_delta_ref": "561c3387ed3d9e17342298d57a2bb521330e6b02:docs/research/r38-r1/qualification-delta/qualification-delta.json",
+    "qualification_tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "qualification_clarification": "Record actual research-only and deferred private qualification status, source provenance and exposure scope. Do not close unresolved Q02 HOLD, claim product qualification, or change historical prefix.",
+    "qualification_common": {
+      "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+      "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+      "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+      "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+      "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+      "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+      "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+    }
+  }
+}

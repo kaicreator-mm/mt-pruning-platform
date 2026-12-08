@@ -7,3 +7,6 @@ Base 006548cb3186e7bb0f3460964294c2d20993cb9e; authority #30/7520386967 and #30/
 - Aggregate task cap: {"cpu_min":60,"gpu_min":0,"new_free_generation_requests":0}; includes all actual attempts and controls.
 
 CPU local only; no GPU, model inference, training, protected set, new teacher calls; #27 source host heavy CPU requires lease. Output only in docs/research/r38-r1/a01/, scripts/r38_r1/a01/, tests/r38_r1/a01/, mtpruning/r38_r1/contracts/. No downstream release until positive exact independent acceptance.
+
+## Effective qualification overlay — exact rebind
+Base e211989310640d7b5e99c5d6de4cec1065e25e27 supersedes 006548cb3186e7bb0f3460964294c2d20993cb9e; Owner #30/7522881876, independent #30/7523391400, activation #30/7523601987 and effective pack #69/7523570500. Actual #13 private custody deferred to Q02, explicitly NOT_ESTABLISHED, no known/suspected private conflict or protected access. Omni eval-only, no training/table/parameter fitting, attribution and actual license obligations; all original research and formal quality gates unchanged. Previous claim superseded #69/7523625425; final actual fit/combined witness required, independent A01 result review before merge.
