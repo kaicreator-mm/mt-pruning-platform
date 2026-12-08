@@ -15,7 +15,10 @@
     "repair_direct_gates.py": "d7ccd88f921322df0c1f2e5c1b9c03d24f82cea4a705de613762ad4d0bd31e06",
     "repair_arm_runtime.py": "c44bbd845fb9398c1efd532698a2e76f4d765ebd45c995d2b33029fe13382bb0",
     "repair_single_bridge.py": "6117000016a96f39067ebd15190bdcad9d50f78b9251b6e7d084a8c57c182a1a",
-    "dispatch_repaired_arm.py": "d66c98110855e6f2540b8acc89a922330ed74c82490dcaac60478dee66edb4f4"
+    "dispatch_repaired_arm.py": "dc42bd2cc9dbbfe70699521517c6b5d34dc60b637d003a18a901744f2b6abc5a",
+    "execution_authority.py": "25f4801ce04bee0757e74e1b42e3e841995c9740f39dd4466d5871ec1566b168",
+    "trusted_repair_launch.py": "61335a6bcf5429683ab14565cbb7f223ba18a996cb125557d36f2938d01a7feb",
+    "observation_coverage.py": "ca6476fdb0021ad3cb662389af299a1b96463566f4b0b22f12e42c08d0007b17"
   },
   "causal_runner": {
     "path": "r38-r2-t01-complete-witness-v1/causal-build-v1/direct",
@@ -31,7 +34,9 @@
     "single-bridge-replay.json": "e0f9d3dc255a02b8a58a732783d5ecc4f6ca55ad3acd9be30848b261ba38bda0",
     "direct-matrix-replay.json": "12bdb6235b6cb1874c78ca145efeca796ca9ae9097ec7972ba924beeede8a3dc",
     "historical-bridge-replay.json": "e8c8e4c6c70c0f853844bee48db1f54f5d37a69cb5b1b17c4c2041882e2e4d61",
-    "build-v1/result.json": "3e15c73c103cc4e55900ee863398dde05141ab0e0183970d39ca7242f3c900db"
+    "build-v1/result.json": "3e15c73c103cc4e55900ee863398dde05141ab0e0183970d39ca7242f3c900db",
+    "reference-coverage.json": "12393177d2dfb25b4057675f807f783aba9886f77e8f5ea37c69d31c0b844c7d",
+    "native-lookup-coverage.json": "477ecd6ea3c40ddfb347ec8b257ea081c4b162caf8c0e8cee3a12504df5d0e37"
   },
   "gates": {
     "direct_full_vocab": {
@@ -48,7 +53,7 @@
     },
     "local_bridge": {
       "state": "BOUND",
-      "evidence": "Actual 5/5 single-arm evaluator replay exact historical results, 1030 residual positions and9899 access checks. New same-arm parity mandatory, actual .005 and zero/unsupported exact, active both directions."
+      "evidence": "Actual 5/5 single-arm evaluator replay exact historical results, 1030 residual positions and9899 access checks. New same-arm parity mandatory, actual .005 and zero/unsupported exact, active both directions. Full coverage exact 939/939/1003 batches and 2617/2617/4665 observed index rows; exact reference assets."
     },
     "logical_kv_causal": {
       "state": "BOUND",
@@ -56,7 +61,7 @@
     },
     "off_visit_lookup": {
       "state": "BOUND",
-      "evidence": "48 logical KV slots, off vs original exact and no Engram access log; ordered route comparison of same arm old/new. Actual repaired off run pending."
+      "evidence": "Source/libraries pinned; complete repaired off host-route equality against repaired original, 48 KV allocations, exact logits, no Engram access log; active Engram positive lookup logs and full batch/index/gather coverage required before overall PASS. Actual historical native and callback lookup coverage 939/939/1003 batches each; active accepted indices4554/8092, reject0, exact positive schedule counts; direct causal suffix adds12 same-shape batches."
     },
     "resource": {
       "state": "BOUND",
@@ -64,7 +69,7 @@
     },
     "exact_activation": {
       "state": "PENDING_REVIEW_AND_OWNER_ACTIVATION",
-      "evidence": "Currently cap17,9 consumed; proposed cap38,29 additional. Require exact independent acceptance and explicit activation, current integration effective pack/JIT/unique claim refresh before model dispatch."
+      "evidence": "Live trusted jump-controller GitHub exact refs, review ACCEPT_SCOPED, explicit owner activation, active effective pack, gen3 unique claim and JIT, immutable proposal and plan. Source-host fixed root, checkpoint anchor and exact cooperative lease/cgroup/locks. Current activation absent. V100 independently re-reads live canonical GitHub authority and checkpoint before initialization or lease dispatch; local staged handoff alone cannot authorize."
     }
   },
   "launch_allowed": false,
@@ -72,5 +77,226 @@
   "new_updates": 0,
   "new_generation_requests": 0,
   "stop": "Any unexpected/incomplete/negative evidence HOLD. Count attempted subprocess before launch, no retries, no second candidate, no expansion after outputs. All gates must pass before any C01 release; independent actual result acceptance still required.",
-  "activation_contract": "After exact independent ACCEPT_SCOPED and owner activation, integration must preserve all other packs and source receipts; produce active copy of this contract with exact source hash, set exact_activation BOUND, status ACTIVE_EXACT_REVIEWED_EXECUTION_CONTRACT and launch_allowed true. Bind it, exact reviewed execution contract hash, runtime scripts, causal runner and current claim to canonical activation receipt. Source-host activation files are not authority without GitHub exact review/owner/integration/claim readback. Retain consumed9; do not run any model before activation. Actual repaired gates remain NOT_RUN."
+  "activation_contract": "No mutable active overlay and no caller-selected result root. After exact independent acceptance and explicit owner activation, commit activation manifest on active integration (status ACTIVE_EXACT_REVIEWED_DELTA, cap38, consumed_before9, candidate_head, review_id, owner_id, review_head, review_tree, proposal_sha256, bound_plan_sha256) and exact reviewed proposal/plan; current JIT gen3 claim. Only trusted_repair_launch.py verify/initialize/run. Initialization once publishes anchor and initial checkpoint to GitHub #96; every run reads live authority and previous checkpoint, uses pinned #27 lease and fixed source-host paths, validates cgroup+locks and checkpoint; external checkpoint only after confirmed lease release. Missing/mutated evidence/ledger/root/anchor, interrupted or negative config HOLD; no recreation, retry, or source-host direct bypass. Proposal remains immutable NOT_ACTIVE, not a self-authorizing active overlay. V100 independently verifies the live GitHub handoff at initialization and dispatch. No actual activation file exists today.",
+  "previous_review_hold": "#30/7534978309",
+  "reference_assets": [
+    {
+      "path": "r38-r1-l01-native-v1/build/hy-v3.cpp",
+      "sha256": "aa92345bca8d593979a8affa959d38346311ef7c0408377944030b5c48836a08",
+      "bytes": 19122
+    },
+    {
+      "path": "r38-r1-l01-native-v1/build/libllama.so.1.1.0",
+      "sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+      "bytes": 5879448
+    },
+    {
+      "path": "r38-r1-l01-native-v1/evaluate_trained_bridge.py",
+      "sha256": "efba0cda8f86af75674442485057ce4c1049e1638c820693595d949fef318efb",
+      "bytes": 7721
+    },
+    {
+      "path": "r38-r1-l01-native-v1/prospective-native-v1/plan.json",
+      "sha256": "a431ee6521489d2377e63e6da5daa5fdd1312b1f6975de7bf3abafc017740adf",
+      "bytes": 3307
+    },
+    {
+      "path": "r38-r1-l01-native-v1/prospective-native-v1/result.json",
+      "sha256": "01ecf2267cc19994973ffc115084a73f0a72609c206c2a70f7d87c305d8bba96",
+      "bytes": 161890
+    },
+    {
+      "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+      "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+      "bytes": 50648
+    },
+    {
+      "path": "r38-r1-l01-native-v1/prospective-native-v1/zero.f32",
+      "sha256": "2ff9ed7f95d9b71419d76ea7b9c8d804d505f3fde6c1fae43c954d7f59c563f8",
+      "bytes": 73732
+    },
+    {
+      "path": "r38-r1-l01-native-v1/run_trained_bridge.py",
+      "sha256": "0d96f3920a5adecf133ddb2c8148ffd2d0cbdb798bfdca93d53e546cd53f330f",
+      "bytes": 7369
+    },
+    {
+      "path": "r38-r1-l01-native-v1/trained-bridge-v1/bridge-evaluation.json",
+      "sha256": "626791cec0d8f1db2ab6f51ab596c12b2140e7a75050b7e6a7ea36aa6c12a2fe",
+      "bytes": 169308
+    },
+    {
+      "path": "r38-r1-l01-native-v1/trained-bridge-v1/build/libllama.so.1.1.0",
+      "sha256": "6c77b1b6daaac27f9dbe72bbc07b598f5e749b387600eaddd1554b2d995bcccf",
+      "bytes": 5879448
+    },
+    {
+      "path": "r38-r1-l01-native-v1/trained-bridge-v1/plan.json",
+      "sha256": "62ac0481b462ebd464f53c1a36136355db3ea2e04104b3fd4c10726b6ff61820",
+      "bytes": 2645
+    },
+    {
+      "path": "r38-r1-l01-native-v1/trained-bridge-v1/result.json",
+      "sha256": "129dceb78859df2416ed59ee64e03314c98ec545a625ec1c1c2ea1971120bfbf",
+      "bytes": 274787
+    },
+    {
+      "path": "r38-r1-l01-native-v1/trained-bridge-v1/witness",
+      "sha256": "a04bf57b35a75dc2971b9e414493c6458ddd9bb10578e0372cba69a3dca1fee1",
+      "bytes": 73576
+    },
+    {
+      "path": "r38-r1-l01-packed-v1/trained-v2/loop.f32",
+      "sha256": "2608cb13ff49d0ef8ad098dd22c1e2c9eecb3758cc9d4dac03d7c011b68d472a",
+      "bytes": 73732
+    },
+    {
+      "path": "r38-r1-l01-packed-v1/trained-v2/manifest.json",
+      "sha256": "16300765dc8d9fa33413798d2baeab22c3366d25742d3f0b1d882c94366efa61",
+      "bytes": 513
+    },
+    {
+      "path": "r38-r1-n02-v1/engram_index.py",
+      "sha256": "4d237582a0b7b0a6aae6aa184a7776098271e0a00378f71c77e46e7dcfb831f2",
+      "bytes": 4101
+    },
+    {
+      "path": "r38-r1-n02-v1/evaluate_trained_bridge.py",
+      "sha256": "efba0cda8f86af75674442485057ce4c1049e1638c820693595d949fef318efb",
+      "bytes": 7721
+    },
+    {
+      "path": "r38-r1-n02-v1/native-build/hy-v3.cpp",
+      "sha256": "eabb06be62bedd886954bc8a7dead2b4de05e7c2dc3d571b0f269d4acd705936",
+      "bytes": 17092
+    },
+    {
+      "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+      "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+      "bytes": 5901928
+    },
+    {
+      "path": "r38-r1-n02-v1/native-build/native_memory.hpp",
+      "sha256": "cb72d49c1d2b41eeccd1c7cbbc312bbbb5114f7718d4af0732865a5415313744",
+      "bytes": 6062
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/plan.json",
+      "sha256": "2b8a2bfb3fb4b23d496180fc592b3cf09b56363f7351f7f010472ab030f93796",
+      "bytes": 3799
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/projection.f32",
+      "sha256": "cd6649ab191dd440cfd8dfa6a1e89177fed58d419712ae7011b7ba653e7ef58b",
+      "bytes": 2170884
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/support.txt",
+      "sha256": "45a49bb4ac0569506d4528bb345eb72adb61bb2ba0e4dafae3317dfbc74b8997",
+      "bytes": 486
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/table.f16",
+      "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+      "bytes": 5242880
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/result.json",
+      "sha256": "759641db5534ff507f3fc9d62157cd4322a7d9ebcc8d3e313ffdfa270c8664b4",
+      "bytes": 216805
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+      "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+      "bytes": 50648
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/projection.f32",
+      "sha256": "005490f163325116319cd252701f8d0a25c83da33de20c4c35e12d9cd79e797f",
+      "bytes": 2170884
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/support.txt",
+      "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e",
+      "bytes": 105588
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/table.f16",
+      "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+      "bytes": 5242880
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-panel/inputs.txt",
+      "sha256": "41a08114c224f4dabee2634ce5212df302c102e681e0fdded4695c68b6d31577",
+      "bytes": 4936
+    },
+    {
+      "path": "r38-r1-n02-v1/prospective-panel/plan.json",
+      "sha256": "dd5fefba93c58dfa84f999b09d3ecbc572352b766560e1f9fe7e175208ff18ce",
+      "bytes": 4126
+    },
+    {
+      "path": "r38-r1-n02-v1/run_trained_bridge.py",
+      "sha256": "0d96f3920a5adecf133ddb2c8148ffd2d0cbdb798bfdca93d53e546cd53f330f",
+      "bytes": 7369
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/bridge-evaluation.json",
+      "sha256": "0c3c50a01ded5c4b0122517b37bc602ce2ab56984fda999f35e0d8507219b024",
+      "bytes": 235954
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/build/hy-v3.cpp",
+      "sha256": "eabb06be62bedd886954bc8a7dead2b4de05e7c2dc3d571b0f269d4acd705936",
+      "bytes": 17092
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/build/libllama.so.1.1.0",
+      "sha256": "bc563e5193dc39598ede8ca9c1633b965217b98bbe5aaefe6acfaf219b9b5a00",
+      "bytes": 5906024
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/build/native_memory.hpp",
+      "sha256": "8c6a4e74642dfb1b85f9d17d2381a6752d30651deff043152907bd92fc193dd7",
+      "bytes": 6695
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/plan.json",
+      "sha256": "17d3d501beb03ac021a74e55a12c5ed3765f85d11953869ac00d1a287da5504b",
+      "bytes": 2659
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/result.json",
+      "sha256": "4f259cd3188dc9e491de32f2c3d76b8159d9f93724ab20a69727ad65797b5723",
+      "bytes": 208402
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-bridge-v1/witness",
+      "sha256": "20c6e851b1aa5b310dfcc56915c7f132bcf53c68a2d46606b2eac35a9561b042",
+      "bytes": 73576
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-v2-final/manifest.json",
+      "sha256": "8e199501bb472a9da86905367f6db860b0ecf4f59b65a6a150cf6de248fdd9ea",
+      "bytes": 788
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-v2-final/projection.f32",
+      "sha256": "cd6649ab191dd440cfd8dfa6a1e89177fed58d419712ae7011b7ba653e7ef58b",
+      "bytes": 2170884
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-v2-final/support.txt",
+      "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e",
+      "bytes": 105588
+    },
+    {
+      "path": "r38-r1-n02-v1/trained-v2-final/table.f16",
+      "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+      "bytes": 5242880
+    }
+  ],
+  "lease_script_sha256": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+  "canonical_result_root": "/home/cc/.cache/mt-pruning/r38-r2-t01-repair-execution-v1",
+  "canonical_control_root": "/home/cc/.cache/mt-pruning/r38-r2-t01-repair-execution-authority-v1"
 }
