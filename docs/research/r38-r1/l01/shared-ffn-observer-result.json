@@ -1,0 +1,568 @@
+{
+  "arms": {
+    "engram_zero": {
+      "different_outputs": [],
+      "exit": 0,
+      "log_sha256": "3b036aa7b12137219b9f50d13b7cfae05a9fabce971397125685b9c5f69c14a0",
+      "node_metadata": [
+        "R38_FFN_NODE 0-227 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-227 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1"
+      ],
+      "observer_exact": true,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/ffn_gate-47.f32": "02448178bf6a0ce5456dc6adada36184383fab1da45502b74aea980ca2a884f7",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_shared_out-47.f32": "151d8315d0120dc586f5c720ed8a213eac02e0368c058831797e6fdaa25f2559",
+        "0-227/ffn_swiglu-47.f32": "41db52c3048ab21ee031b743a2907f345bcda7ee937d517dbc9b76a96fed7795",
+        "0-227/ffn_up-47.f32": "ec75688caa39b427e0ab342bcb4a397fc8e72c4af1fac3a58aae1c5377ff6bfc",
+        "0-228/ffn_gate-47.f32": "d69490791093aea367aa5ff6402c5f3483a4608bfb7820226230245c141d18e8",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_shared_out-47.f32": "16e0d3389b0e9f32ce2d5f2ffa141bf3c4116af30874911afaa3ee48dc1255c8",
+        "0-228/ffn_swiglu-47.f32": "2e1bb88f39afcb28827b3d91917616079e55d70d0d1181d0ef97a435dd25717c",
+        "0-228/ffn_up-47.f32": "c829ac3d991a58d31c7c678a3db9595288d283817c30f1bb2b029e66cfe0ab31",
+        "1-184/ffn_gate-47.f32": "3d9698ec1060d0f7603386b8bb4ff7d132b58cb5166e34236b2e1029041e1c04",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_shared_out-47.f32": "41e75a4b709743f7d8600b392c5ca63ea1204d514f97b538049154401a96a8a9",
+        "1-184/ffn_swiglu-47.f32": "28542148571be4bd12b6c5f0d8cadcb418dbd6fb9c70670000fbfef82a8ea747",
+        "1-184/ffn_up-47.f32": "5c606fc486e88f80668a5609ff9edd3aa990308930ff5c457f2b7b9ccfbf8d20",
+        "1-185/ffn_gate-47.f32": "b8c6c3a6e284cd1481340203cb82d80558339729d06dda3cd5ac6710d4f412c8",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_shared_out-47.f32": "5f5eca92274f52035f1deb096d7c99f34ad4342caeb7d096b8ecc7a1215a1a0f",
+        "1-185/ffn_swiglu-47.f32": "1fb65afe30c5b69dcb3ac39811975a89dc998b99991dede8e6c12a7da507f399",
+        "1-185/ffn_up-47.f32": "e2a4f512d1f7fc58ea9b251c1d77c26cbd2a9a392fb1e5711630a824d1116358",
+        "2-243/ffn_gate-47.f32": "ffde530469df6af4d607a362aa8c201e4ffecdd33233a3ab6a58fa9264e54134",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_shared_out-47.f32": "bd616cc4608fc57218014088bfdb65cbeeecd8649ba00c8b1289d14aa8fae88d",
+        "2-243/ffn_swiglu-47.f32": "c86abdd2a4a41133910ce67278057a76052209170ac8f39e61f1a35830b54065",
+        "2-243/ffn_up-47.f32": "d4ebbb26e960be432994e0ac9ae1207f5f2c51b85398d83c12a92ae7f562c30d",
+        "2-244/ffn_gate-47.f32": "d34e4a4311525b980c64cd8f3d90f70beda62eacc69b20362a41935e0e439ac0",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_shared_out-47.f32": "86fe33cd0ec798d89c62b08e107717abb41c65fb6617b7596b05d2b3bdc0eacb",
+        "2-244/ffn_swiglu-47.f32": "d8962ce3db9455e34b1cfcf2bab0f2b479a6bfd8aa0b6475d181dd4ed4a3ffe8",
+        "2-244/ffn_up-47.f32": "b3c4892795b24990410a09c5c461e0131f0d5d64bfca3173d6f703cf34cd154f"
+      }
+    },
+    "loop_zero": {
+      "different_outputs": [],
+      "exit": 0,
+      "log_sha256": "def4e1aeebcc8b5b5d15c28b31c8b25c837ae1c28450bc521706a1a564660e47",
+      "node_metadata": [
+        "R38_FFN_NODE 0-227 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-227 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1"
+      ],
+      "observer_exact": true,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/ffn_gate-47.f32": "02448178bf6a0ce5456dc6adada36184383fab1da45502b74aea980ca2a884f7",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_shared_out-47.f32": "151d8315d0120dc586f5c720ed8a213eac02e0368c058831797e6fdaa25f2559",
+        "0-227/ffn_swiglu-47.f32": "41db52c3048ab21ee031b743a2907f345bcda7ee937d517dbc9b76a96fed7795",
+        "0-227/ffn_up-47.f32": "ec75688caa39b427e0ab342bcb4a397fc8e72c4af1fac3a58aae1c5377ff6bfc",
+        "0-228/ffn_gate-47.f32": "d69490791093aea367aa5ff6402c5f3483a4608bfb7820226230245c141d18e8",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_shared_out-47.f32": "16e0d3389b0e9f32ce2d5f2ffa141bf3c4116af30874911afaa3ee48dc1255c8",
+        "0-228/ffn_swiglu-47.f32": "2e1bb88f39afcb28827b3d91917616079e55d70d0d1181d0ef97a435dd25717c",
+        "0-228/ffn_up-47.f32": "c829ac3d991a58d31c7c678a3db9595288d283817c30f1bb2b029e66cfe0ab31",
+        "1-184/ffn_gate-47.f32": "3d9698ec1060d0f7603386b8bb4ff7d132b58cb5166e34236b2e1029041e1c04",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_shared_out-47.f32": "41e75a4b709743f7d8600b392c5ca63ea1204d514f97b538049154401a96a8a9",
+        "1-184/ffn_swiglu-47.f32": "28542148571be4bd12b6c5f0d8cadcb418dbd6fb9c70670000fbfef82a8ea747",
+        "1-184/ffn_up-47.f32": "5c606fc486e88f80668a5609ff9edd3aa990308930ff5c457f2b7b9ccfbf8d20",
+        "1-185/ffn_gate-47.f32": "b8c6c3a6e284cd1481340203cb82d80558339729d06dda3cd5ac6710d4f412c8",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_shared_out-47.f32": "5f5eca92274f52035f1deb096d7c99f34ad4342caeb7d096b8ecc7a1215a1a0f",
+        "1-185/ffn_swiglu-47.f32": "1fb65afe30c5b69dcb3ac39811975a89dc998b99991dede8e6c12a7da507f399",
+        "1-185/ffn_up-47.f32": "e2a4f512d1f7fc58ea9b251c1d77c26cbd2a9a392fb1e5711630a824d1116358",
+        "2-243/ffn_gate-47.f32": "ffde530469df6af4d607a362aa8c201e4ffecdd33233a3ab6a58fa9264e54134",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_shared_out-47.f32": "bd616cc4608fc57218014088bfdb65cbeeecd8649ba00c8b1289d14aa8fae88d",
+        "2-243/ffn_swiglu-47.f32": "c86abdd2a4a41133910ce67278057a76052209170ac8f39e61f1a35830b54065",
+        "2-243/ffn_up-47.f32": "d4ebbb26e960be432994e0ac9ae1207f5f2c51b85398d83c12a92ae7f562c30d",
+        "2-244/ffn_gate-47.f32": "d34e4a4311525b980c64cd8f3d90f70beda62eacc69b20362a41935e0e439ac0",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_shared_out-47.f32": "86fe33cd0ec798d89c62b08e107717abb41c65fb6617b7596b05d2b3bdc0eacb",
+        "2-244/ffn_swiglu-47.f32": "d8962ce3db9455e34b1cfcf2bab0f2b479a6bfd8aa0b6475d181dd4ed4a3ffe8",
+        "2-244/ffn_up-47.f32": "b3c4892795b24990410a09c5c461e0131f0d5d64bfca3173d6f703cf34cd154f"
+      }
+    },
+    "original": {
+      "different_outputs": [
+        "0-token-227.f32",
+        "0-token-228.f32",
+        "1-token-184.f32",
+        "1-token-185.f32",
+        "2-token-243.f32",
+        "2-token-244.f32"
+      ],
+      "exit": 0,
+      "log_sha256": "49618ea1c2fcaf3d797349cdfe42fe738db49160c32188e62c3d4298231f852f",
+      "node_metadata": [
+        "R38_FFN_NODE 0-227 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-227 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-227 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 0-228 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 0-228 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-184 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-184 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 1-185 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 1-185 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-243 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-243 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_norm-47 MUL 2048 CUDA0 src0=norm-47:f32:2048x1 src1=blk.47.ffn_norm.weight:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_gate-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_gate_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_up-47 MUL_MAT 768 CUDA0 src0=blk.47.ffn_up_shexp.weight:f16:2048x768 src1=ffn_norm-47:f32:2048x1",
+        "R38_FFN_NODE 2-244 ffn_swiglu-47 GLU 768 CUDA0 src0=ffn_gate-47:f32:768x1 src1=ffn_up-47:f32:768x1",
+        "R38_FFN_NODE 2-244 ffn_shared_out-47 MUL_MAT 2048 CUDA0 src0=blk.47.ffn_down_shexp.weight:f16:768x2048 src1=ffn_swiglu-47:f32:768x1"
+      ],
+      "observer_exact": false,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/ffn_gate-47.f32": "02448178bf6a0ce5456dc6adada36184383fab1da45502b74aea980ca2a884f7",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_shared_out-47.f32": "151d8315d0120dc586f5c720ed8a213eac02e0368c058831797e6fdaa25f2559",
+        "0-227/ffn_swiglu-47.f32": "41db52c3048ab21ee031b743a2907f345bcda7ee937d517dbc9b76a96fed7795",
+        "0-227/ffn_up-47.f32": "ec75688caa39b427e0ab342bcb4a397fc8e72c4af1fac3a58aae1c5377ff6bfc",
+        "0-228/ffn_gate-47.f32": "d69490791093aea367aa5ff6402c5f3483a4608bfb7820226230245c141d18e8",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_shared_out-47.f32": "16e0d3389b0e9f32ce2d5f2ffa141bf3c4116af30874911afaa3ee48dc1255c8",
+        "0-228/ffn_swiglu-47.f32": "2e1bb88f39afcb28827b3d91917616079e55d70d0d1181d0ef97a435dd25717c",
+        "0-228/ffn_up-47.f32": "c829ac3d991a58d31c7c678a3db9595288d283817c30f1bb2b029e66cfe0ab31",
+        "1-184/ffn_gate-47.f32": "3d9698ec1060d0f7603386b8bb4ff7d132b58cb5166e34236b2e1029041e1c04",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_shared_out-47.f32": "41e75a4b709743f7d8600b392c5ca63ea1204d514f97b538049154401a96a8a9",
+        "1-184/ffn_swiglu-47.f32": "28542148571be4bd12b6c5f0d8cadcb418dbd6fb9c70670000fbfef82a8ea747",
+        "1-184/ffn_up-47.f32": "5c606fc486e88f80668a5609ff9edd3aa990308930ff5c457f2b7b9ccfbf8d20",
+        "1-185/ffn_gate-47.f32": "b8c6c3a6e284cd1481340203cb82d80558339729d06dda3cd5ac6710d4f412c8",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_shared_out-47.f32": "5f5eca92274f52035f1deb096d7c99f34ad4342caeb7d096b8ecc7a1215a1a0f",
+        "1-185/ffn_swiglu-47.f32": "1fb65afe30c5b69dcb3ac39811975a89dc998b99991dede8e6c12a7da507f399",
+        "1-185/ffn_up-47.f32": "e2a4f512d1f7fc58ea9b251c1d77c26cbd2a9a392fb1e5711630a824d1116358",
+        "2-243/ffn_gate-47.f32": "ffde530469df6af4d607a362aa8c201e4ffecdd33233a3ab6a58fa9264e54134",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_shared_out-47.f32": "bd616cc4608fc57218014088bfdb65cbeeecd8649ba00c8b1289d14aa8fae88d",
+        "2-243/ffn_swiglu-47.f32": "c86abdd2a4a41133910ce67278057a76052209170ac8f39e61f1a35830b54065",
+        "2-243/ffn_up-47.f32": "d4ebbb26e960be432994e0ac9ae1207f5f2c51b85398d83c12a92ae7f562c30d",
+        "2-244/ffn_gate-47.f32": "d34e4a4311525b980c64cd8f3d90f70beda62eacc69b20362a41935e0e439ac0",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_shared_out-47.f32": "86fe33cd0ec798d89c62b08e107717abb41c65fb6617b7596b05d2b3bdc0eacb",
+        "2-244/ffn_swiglu-47.f32": "d8962ce3db9455e34b1cfcf2bab0f2b479a6bfd8aa0b6475d181dd4ed4a3ffe8",
+        "2-244/ffn_up-47.f32": "b3c4892795b24990410a09c5c461e0131f0d5d64bfca3173d6f703cf34cd154f"
+      }
+    }
+  },
+  "new_free_generation_requests": 0,
+  "observer_parity_all": false,
+  "plan_sha256": "63a3e753947660aab8c3fa4ebe508b554ee1689bf932c647f4bdf7e40f9d28d6",
+  "positions": [
+    {
+      "position": 227,
+      "row": 0,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "position": 228,
+      "row": 0,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "position": 184,
+      "row": 1,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "position": 185,
+      "row": 1,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "position": 243,
+      "row": 2,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    {
+      "position": 244,
+      "row": 2,
+      "tensors": {
+        "ffn_gate-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_swiglu-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_up-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "status": "ACTUAL_OBSERVER_CONTROL_FAIL_DIAGNOSTIC_ONLY",
+  "technical_qualification": "HOLD_UNCHANGED",
+  "wall_seconds": 56.449
+}

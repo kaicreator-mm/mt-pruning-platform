@@ -1,0 +1,111 @@
+{
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "new_model_requests": 0,
+  "rows": [
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.00038858703895991556,
+      "position": 227,
+      "reference_relative_l2": {
+        "engram_zero": 0.0003768905663496516,
+        "loop_zero": 0.0003768905663496516,
+        "original": 0.00032182933539310965
+      },
+      "row": 0,
+      "same_input_exact": true
+    },
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.0002555301124162113,
+      "position": 228,
+      "reference_relative_l2": {
+        "engram_zero": 0.00030066569912955317,
+        "loop_zero": 0.00030066569912955317,
+        "original": 0.00027085488586145684
+      },
+      "row": 0,
+      "same_input_exact": true
+    },
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.00025482211206515065,
+      "position": 184,
+      "reference_relative_l2": {
+        "engram_zero": 0.0004040882210196577,
+        "loop_zero": 0.0004040882210196577,
+        "original": 0.00026462408689850844
+      },
+      "row": 1,
+      "same_input_exact": true
+    },
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.0003482871288155595,
+      "position": 185,
+      "reference_relative_l2": {
+        "engram_zero": 0.0003905429745483468,
+        "loop_zero": 0.0003905429745483468,
+        "original": 0.0002588733495734311
+      },
+      "row": 1,
+      "same_input_exact": true
+    },
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.0002723700147883982,
+      "position": 243,
+      "reference_relative_l2": {
+        "engram_zero": 0.0004315429465629179,
+        "loop_zero": 0.0004315429465629179,
+        "original": 0.00035485328485944053
+      },
+      "row": 2,
+      "same_input_exact": true
+    },
+    {
+      "loop_engram_output_exact": true,
+      "original_extension_relative_l2": 0.00039542639101278193,
+      "position": 244,
+      "reference_relative_l2": {
+        "engram_zero": 0.0003808796235574254,
+        "loop_zero": 0.0003808796235574254,
+        "original": 0.0002563995625027163
+      },
+      "row": 2,
+      "same_input_exact": true
+    }
+  ],
+  "scope": "Mathematical FP64 reference for actual F16 checkpoint and same captured input. Not native kernel replay, no repair, no gate waiver.",
+  "source_result_sha256": "3e599d1e2ae2193d13544278bda04335545d564e503c9642c058e7e587a1525e",
+  "status": "ACTUAL_CAPTURED_INPUT_F64_SHARED_FFN_REFERENCE",
+  "wall_seconds": 19.507,
+  "weights": {
+    "down": {
+      "name": "blk.47.ffn_down_shexp.weight",
+      "sha256": "6a91a7972690a9ecfb4260c775969a3ecb15696a53c0593e9d2a65eaa67e8fa8",
+      "shape": [
+        2048,
+        768
+      ],
+      "storage": "F16"
+    },
+    "gate": {
+      "name": "blk.47.ffn_gate_shexp.weight",
+      "sha256": "522449bd2052c8041b162a622f9912aa45b3bf47d896ba1443b8a64aad3b2163",
+      "shape": [
+        768,
+        2048
+      ],
+      "storage": "F16"
+    },
+    "up": {
+      "name": "blk.47.ffn_up_shexp.weight",
+      "sha256": "150e71271ad2ef9c21770fd436e129cb0bc45cdfba34ec0ea1776844f659d553",
+      "shape": [
+        768,
+        2048
+      ],
+      "storage": "F16"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "cpu_reference_wall_seconds": 19.507,
+  "evidence_sha256": {
+    "shared-ffn-observed-output-comparison.json": "0f3ebd3029360c4ffb8afd3360676cfde6bd7f44c317344ddc65f6dfd32d98ff",
+    "shared-ffn-observer-plan.json": "63a3e753947660aab8c3fa4ebe508b554ee1689bf932c647f4bdf7e40f9d28d6",
+    "shared-ffn-observer-result.json": "1689eaafee688719635ba2d6911b73d56a306eb6f11e05413829d36b041bce32",
+    "shared-ffn-reference.json": "1ccfd3df334a028a65cbbe1d5c0a60a4f6abeb596d26ed573b05f504e9a8ffde"
+  },
+  "experience": [
+    "A callback reading internal projection outputs can destroy the original fused execution; preserve the negative observer control.",
+    "Independent FP64 reference uses real same-input tensors and checkpoint weights, not synthetic inputs; it does not identify a specific kernel or establish product quality.",
+    "Only a scoped prospective repair may reconcile the execution paths; no threshold relaxation or broad precision sweep."
+  ],
+  "f64_error_max": {
+    "engram_zero": 0.0004315429465629179,
+    "loop_zero": 0.0004315429465629179,
+    "original": 0.00035485328485944053
+  },
+  "gpu_cpu_lease_seconds": 77.067,
+  "job": "job_01M9BK9V4200CZKMS6K8SF5834",
+  "new_model_requests": 0,
+  "observed_original_matches_prior_zero": 6,
+  "observed_positions": 6,
+  "observer_exact_outputs": 969,
+  "observer_total_outputs": 975,
+  "original_closer_to_f64_count": 6,
+  "refused_jobs": [
+    "job_01M9BK4DEM00SB8FJMDZK9QVMF",
+    "job_01M9BK7VVJ00C255F8VNQ6STPZ"
+  ],
+  "status": "ACTUAL_SHARED_FFN_OBSERVER_PERTURBATION_AND_F64_REFERENCE_GLOBAL_HOLD",
+  "technical_qualification": "HOLD_UNCHANGED"
+}
