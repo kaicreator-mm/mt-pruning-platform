@@ -1,0 +1,1011 @@
+{
+  "arms": {
+    "engram_zero": {
+      "different_outputs": [],
+      "exit": 0,
+      "log_sha256": "01341b5c7c6b642ff4be19cf24f74e9129134130ba4f7e7252607647ac4ed026",
+      "observer_exact": true,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/Kcur-47.f32": "f990cd42c3dd5dadebac55371c41de878e054a4b519e7118880db0c1d9307517",
+        "0-227/Qcur-47.f32": "153954c5927ba4f6511bef5394232f3534524f433e2052780f3e5a424cea2fb8",
+        "0-227/Vcur-47.f32": "8d85a891b456e2f21b142c3dac5ae8d6ec3753749745d19ea10b51e5e118ba62",
+        "0-227/attn_norm-47.f32": "5e15aadedbf75bfa216b5c3437708a6389779201b948b662e77cf1cfcc35c46e",
+        "0-227/attn_out-47.f32": "919440e9803ae1fbfbfaa629fbff9008ca33ed9c822c3d6322d16ae57f67c7c0",
+        "0-227/ffn_inp-47.f32": "c8da92291a6cd7279dd3ebd68e40bc1fcff061de21152e85ce578ca284e41017",
+        "0-227/ffn_moe_out-47.f32": "524646792cf2f52c8308ae12c1732592922a12073d79b3740a424b84a872d436",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_out-47.f32": "55849401e9ee1b55f3439ea7c61ad0946884c136fcb4b92cdf938348c44255e8",
+        "0-227/ffn_shared_out-47.f32": "151d8315d0120dc586f5c720ed8a213eac02e0368c058831797e6fdaa25f2559",
+        "0-227/l_out-46.f32": "fc7da6e0070b7e8e5939bda13ee057dff197221cd2f1f43e1a8cdec64ef4e2c9",
+        "0-227/l_out-47.f32": "b8bb0c51d4fdd7a8c7b04c7e26067871158673261fa43bacc8be142464f40065",
+        "0-228/Kcur-47.f32": "92a09a2b4e11c6bcc58c6b0ebd63bc44e29a0ede3202a8fd4dbb4f48c6f24242",
+        "0-228/Qcur-47.f32": "1dcf9c6083f33529c0a9befd281cbd4c32dbbf3414a3cfafa274381dbe0ee9d9",
+        "0-228/Vcur-47.f32": "d359042f80cb374413b1987e753db6a5648cdc8a26e7bf792628161f7b693874",
+        "0-228/attn_norm-47.f32": "cc26f2f789ba55a48435b74bc75b1ac4141af1b2b81a277bc792074c8e53cb95",
+        "0-228/attn_out-47.f32": "146db3c48ab3e203ce1fac7dc751ed5c105a7f84ca548a12e80f1084a94a904e",
+        "0-228/ffn_inp-47.f32": "c65379ae783a2a56dc190bb2e272ea75e7152604af0d84b04373d6116da3ee04",
+        "0-228/ffn_moe_out-47.f32": "7589b14bc1966731730baca0696edc44a6381d9cde710df192a4b5dc7cb15020",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_out-47.f32": "8d717bd04058ed8820d935a07a47cdaf3c7571da59baaa6f52849f12a635d885",
+        "0-228/ffn_shared_out-47.f32": "16e0d3389b0e9f32ce2d5f2ffa141bf3c4116af30874911afaa3ee48dc1255c8",
+        "0-228/l_out-46.f32": "b377e448a50dda3b58f3d39a16a9af61aa1703b7960e5dfe1ed4a6ebc0f71382",
+        "0-228/l_out-47.f32": "e587b9007b70a5041333bb770862dc01d50b3052f503465cfc04d043a9bd0e25",
+        "1-184/Kcur-47.f32": "0fa824e653a88639d66c279af4049497489fb91da2d03861bde722e5927f0ab9",
+        "1-184/Qcur-47.f32": "3c01346553c997a07bae22ede93f49e4821ba57e118ede32d0d08a1dbe1dfff9",
+        "1-184/Vcur-47.f32": "34528a24a082923c4e5de8a84b7655b355dc0999fd64f1be0e0914412ea5a02c",
+        "1-184/attn_norm-47.f32": "efe4e713a88a74a3adb1d1a765bffc4e43fc48fde255838a3514eeb6605ee9ff",
+        "1-184/attn_out-47.f32": "657b0fda2ef67f9d0f73bd26c591ff9002ce3483a3210f8a024c7cbf25c51254",
+        "1-184/ffn_inp-47.f32": "b23dc83ecf02eced64094237b3600d3b863e90ea40bf8f459c83d87f740b6e8f",
+        "1-184/ffn_moe_out-47.f32": "2bf943b5146b927c4f49ba5628c8110410739882a607901ee43778b10da1e051",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_out-47.f32": "591050442f0b5dc33583a192adbccd0a9f8bf1d833fece9453617cb74c464e1b",
+        "1-184/ffn_shared_out-47.f32": "41e75a4b709743f7d8600b392c5ca63ea1204d514f97b538049154401a96a8a9",
+        "1-184/l_out-46.f32": "d271a289a467d1b5da41781bbf0a7d97120d7745a7d5445214225f32f426e1c9",
+        "1-184/l_out-47.f32": "de2addebf881cedc5f62d69963dec04f19680f5a00bd6afad90fcb3b9ae37bfe",
+        "1-185/Kcur-47.f32": "574b375c9ba91bfe45fae876895b859fca516d56a047170f0b53f7b74b3776b4",
+        "1-185/Qcur-47.f32": "d7755aa25d5c761e76a8568497c427448a57c9f6a3e93d814e884c75f71440e6",
+        "1-185/Vcur-47.f32": "a23f9e180c71804a22dc6460816e18f8b91b372ee01710e154a13c1bd8725d9a",
+        "1-185/attn_norm-47.f32": "01dfdaa40491406c45bd63e5037812b26fed03fa565467ec401f9d6de9021b43",
+        "1-185/attn_out-47.f32": "0410151c742ae3e2988478b4facef8cc2f1ee5f6496632c6229420ad6dd055eb",
+        "1-185/ffn_inp-47.f32": "4ab9e4b18a1135a9c0fa67c1c7d59af56e60424621b9b1ed51db7a84c9548b2f",
+        "1-185/ffn_moe_out-47.f32": "58de1fd8b337e049f31e88b7cd7bcdec7575fe8b23b3209d82be0fe2a71c128a",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_out-47.f32": "9163aa23b552b5a660f9eac1fa4a81a66d5a6dba3c1a9625b49626faa741f083",
+        "1-185/ffn_shared_out-47.f32": "5f5eca92274f52035f1deb096d7c99f34ad4342caeb7d096b8ecc7a1215a1a0f",
+        "1-185/l_out-46.f32": "26f69133c84ea18eb97fca185b4586fe96f30e0968139de2c3c455c2e233f8fe",
+        "1-185/l_out-47.f32": "d0c64a2222ccf6fd1058478005b81d690d89c2c1510c7c2e570d5f591d206039",
+        "2-243/Kcur-47.f32": "e0d6b416406a685de28ce4a2e2419712529198c248b74c765e5744d507877d10",
+        "2-243/Qcur-47.f32": "7bfcb1f70bb18d8bd535a9e4cfbebb1dc68cc8cd452b000a69a3facb4cbc3104",
+        "2-243/Vcur-47.f32": "be7aa2ab7f10f98f3ece40d937b56994b871bfb557e3aaef8f778fbee1fa104b",
+        "2-243/attn_norm-47.f32": "44c7743131b01f74f3ccb30e28cc5d2a552bdcb6a024869162fa3829dc590e9d",
+        "2-243/attn_out-47.f32": "0653c9574e7b8124002a83f876d1df68bbe513a909890a55e6c5083d79ae7cbf",
+        "2-243/ffn_inp-47.f32": "b69823303927cf9908e8924381998e7a94591761d5d84d2aedb242f7ced61586",
+        "2-243/ffn_moe_out-47.f32": "c224deb0b48656e31c6806b4c2c4276eeece95f2585fb42e50ce61d29f319a3f",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_out-47.f32": "1cd5bb85513809ad734316022068a6ae81a6723b8cdc2cf4ef1cc901bc229dcd",
+        "2-243/ffn_shared_out-47.f32": "bd616cc4608fc57218014088bfdb65cbeeecd8649ba00c8b1289d14aa8fae88d",
+        "2-243/l_out-46.f32": "b373a417bc770e7158834e04ae185a007a40f7bef8df2cc263180ff95658bebd",
+        "2-243/l_out-47.f32": "3296fbd23514260bcf0a2ecf18025906f672025790194b892f47203edb13540d",
+        "2-244/Kcur-47.f32": "dee0a1045aab70982dab4e2dd993738831a400d23dafb343aa27bdc2de95ed81",
+        "2-244/Qcur-47.f32": "762ad5ea1e9a86c634c0ebcda5acee25a3c9ba7fce6803fa23d64549a642d762",
+        "2-244/Vcur-47.f32": "7db76dd6a54b94fe78e3ca408367ff8aae704f18fb498c2ecd51ab435b34f2bb",
+        "2-244/attn_norm-47.f32": "18fb473ccd71033a7706a46e971094992785d670345ce8be2d574468de344af4",
+        "2-244/attn_out-47.f32": "78812a477539bfe8623eccd8cd1426469d9d34c09ab9ec2efbf6f94c610104c2",
+        "2-244/ffn_inp-47.f32": "b968ad7d3746e89740ba3319c40782d24ca10293fc17b09dc584e38e5f543016",
+        "2-244/ffn_moe_out-47.f32": "7c58c03f573cb5140b21e78b8806b1b95aa172f1973419bcac8f844206b78d51",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_out-47.f32": "49f1d89630b47ece25e54bb43b56d94ef648dcdfd212b72656b3338e6cd02daf",
+        "2-244/ffn_shared_out-47.f32": "86fe33cd0ec798d89c62b08e107717abb41c65fb6617b7596b05d2b3bdc0eacb",
+        "2-244/l_out-46.f32": "9cfcb158f3ebc3b242905df8aeec6787aafb4fcee9b4b5a2f74f54754d89bbc0",
+        "2-244/l_out-47.f32": "4dee1d560a21c9c7f858ae7e854b59bd97fd31bb0fd77ecca2ea6776222f4860"
+      }
+    },
+    "loop_zero": {
+      "different_outputs": [],
+      "exit": 0,
+      "log_sha256": "8e860ca5c27af83630d160767d8d29cbcd49248140906cc6d2099420918e849e",
+      "observer_exact": true,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/Kcur-47.f32": "f990cd42c3dd5dadebac55371c41de878e054a4b519e7118880db0c1d9307517",
+        "0-227/Qcur-47.f32": "153954c5927ba4f6511bef5394232f3534524f433e2052780f3e5a424cea2fb8",
+        "0-227/Vcur-47.f32": "8d85a891b456e2f21b142c3dac5ae8d6ec3753749745d19ea10b51e5e118ba62",
+        "0-227/attn_norm-47.f32": "5e15aadedbf75bfa216b5c3437708a6389779201b948b662e77cf1cfcc35c46e",
+        "0-227/attn_out-47.f32": "919440e9803ae1fbfbfaa629fbff9008ca33ed9c822c3d6322d16ae57f67c7c0",
+        "0-227/ffn_inp-47.f32": "c8da92291a6cd7279dd3ebd68e40bc1fcff061de21152e85ce578ca284e41017",
+        "0-227/ffn_moe_out-47.f32": "524646792cf2f52c8308ae12c1732592922a12073d79b3740a424b84a872d436",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_out-47.f32": "55849401e9ee1b55f3439ea7c61ad0946884c136fcb4b92cdf938348c44255e8",
+        "0-227/ffn_shared_out-47.f32": "151d8315d0120dc586f5c720ed8a213eac02e0368c058831797e6fdaa25f2559",
+        "0-227/l_out-46.f32": "fc7da6e0070b7e8e5939bda13ee057dff197221cd2f1f43e1a8cdec64ef4e2c9",
+        "0-227/l_out-47.f32": "b8bb0c51d4fdd7a8c7b04c7e26067871158673261fa43bacc8be142464f40065",
+        "0-228/Kcur-47.f32": "92a09a2b4e11c6bcc58c6b0ebd63bc44e29a0ede3202a8fd4dbb4f48c6f24242",
+        "0-228/Qcur-47.f32": "1dcf9c6083f33529c0a9befd281cbd4c32dbbf3414a3cfafa274381dbe0ee9d9",
+        "0-228/Vcur-47.f32": "d359042f80cb374413b1987e753db6a5648cdc8a26e7bf792628161f7b693874",
+        "0-228/attn_norm-47.f32": "cc26f2f789ba55a48435b74bc75b1ac4141af1b2b81a277bc792074c8e53cb95",
+        "0-228/attn_out-47.f32": "146db3c48ab3e203ce1fac7dc751ed5c105a7f84ca548a12e80f1084a94a904e",
+        "0-228/ffn_inp-47.f32": "c65379ae783a2a56dc190bb2e272ea75e7152604af0d84b04373d6116da3ee04",
+        "0-228/ffn_moe_out-47.f32": "7589b14bc1966731730baca0696edc44a6381d9cde710df192a4b5dc7cb15020",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_out-47.f32": "8d717bd04058ed8820d935a07a47cdaf3c7571da59baaa6f52849f12a635d885",
+        "0-228/ffn_shared_out-47.f32": "16e0d3389b0e9f32ce2d5f2ffa141bf3c4116af30874911afaa3ee48dc1255c8",
+        "0-228/l_out-46.f32": "b377e448a50dda3b58f3d39a16a9af61aa1703b7960e5dfe1ed4a6ebc0f71382",
+        "0-228/l_out-47.f32": "e587b9007b70a5041333bb770862dc01d50b3052f503465cfc04d043a9bd0e25",
+        "1-184/Kcur-47.f32": "0fa824e653a88639d66c279af4049497489fb91da2d03861bde722e5927f0ab9",
+        "1-184/Qcur-47.f32": "3c01346553c997a07bae22ede93f49e4821ba57e118ede32d0d08a1dbe1dfff9",
+        "1-184/Vcur-47.f32": "34528a24a082923c4e5de8a84b7655b355dc0999fd64f1be0e0914412ea5a02c",
+        "1-184/attn_norm-47.f32": "efe4e713a88a74a3adb1d1a765bffc4e43fc48fde255838a3514eeb6605ee9ff",
+        "1-184/attn_out-47.f32": "657b0fda2ef67f9d0f73bd26c591ff9002ce3483a3210f8a024c7cbf25c51254",
+        "1-184/ffn_inp-47.f32": "b23dc83ecf02eced64094237b3600d3b863e90ea40bf8f459c83d87f740b6e8f",
+        "1-184/ffn_moe_out-47.f32": "2bf943b5146b927c4f49ba5628c8110410739882a607901ee43778b10da1e051",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_out-47.f32": "591050442f0b5dc33583a192adbccd0a9f8bf1d833fece9453617cb74c464e1b",
+        "1-184/ffn_shared_out-47.f32": "41e75a4b709743f7d8600b392c5ca63ea1204d514f97b538049154401a96a8a9",
+        "1-184/l_out-46.f32": "d271a289a467d1b5da41781bbf0a7d97120d7745a7d5445214225f32f426e1c9",
+        "1-184/l_out-47.f32": "de2addebf881cedc5f62d69963dec04f19680f5a00bd6afad90fcb3b9ae37bfe",
+        "1-185/Kcur-47.f32": "574b375c9ba91bfe45fae876895b859fca516d56a047170f0b53f7b74b3776b4",
+        "1-185/Qcur-47.f32": "d7755aa25d5c761e76a8568497c427448a57c9f6a3e93d814e884c75f71440e6",
+        "1-185/Vcur-47.f32": "a23f9e180c71804a22dc6460816e18f8b91b372ee01710e154a13c1bd8725d9a",
+        "1-185/attn_norm-47.f32": "01dfdaa40491406c45bd63e5037812b26fed03fa565467ec401f9d6de9021b43",
+        "1-185/attn_out-47.f32": "0410151c742ae3e2988478b4facef8cc2f1ee5f6496632c6229420ad6dd055eb",
+        "1-185/ffn_inp-47.f32": "4ab9e4b18a1135a9c0fa67c1c7d59af56e60424621b9b1ed51db7a84c9548b2f",
+        "1-185/ffn_moe_out-47.f32": "58de1fd8b337e049f31e88b7cd7bcdec7575fe8b23b3209d82be0fe2a71c128a",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_out-47.f32": "9163aa23b552b5a660f9eac1fa4a81a66d5a6dba3c1a9625b49626faa741f083",
+        "1-185/ffn_shared_out-47.f32": "5f5eca92274f52035f1deb096d7c99f34ad4342caeb7d096b8ecc7a1215a1a0f",
+        "1-185/l_out-46.f32": "26f69133c84ea18eb97fca185b4586fe96f30e0968139de2c3c455c2e233f8fe",
+        "1-185/l_out-47.f32": "d0c64a2222ccf6fd1058478005b81d690d89c2c1510c7c2e570d5f591d206039",
+        "2-243/Kcur-47.f32": "e0d6b416406a685de28ce4a2e2419712529198c248b74c765e5744d507877d10",
+        "2-243/Qcur-47.f32": "7bfcb1f70bb18d8bd535a9e4cfbebb1dc68cc8cd452b000a69a3facb4cbc3104",
+        "2-243/Vcur-47.f32": "be7aa2ab7f10f98f3ece40d937b56994b871bfb557e3aaef8f778fbee1fa104b",
+        "2-243/attn_norm-47.f32": "44c7743131b01f74f3ccb30e28cc5d2a552bdcb6a024869162fa3829dc590e9d",
+        "2-243/attn_out-47.f32": "0653c9574e7b8124002a83f876d1df68bbe513a909890a55e6c5083d79ae7cbf",
+        "2-243/ffn_inp-47.f32": "b69823303927cf9908e8924381998e7a94591761d5d84d2aedb242f7ced61586",
+        "2-243/ffn_moe_out-47.f32": "c224deb0b48656e31c6806b4c2c4276eeece95f2585fb42e50ce61d29f319a3f",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_out-47.f32": "1cd5bb85513809ad734316022068a6ae81a6723b8cdc2cf4ef1cc901bc229dcd",
+        "2-243/ffn_shared_out-47.f32": "bd616cc4608fc57218014088bfdb65cbeeecd8649ba00c8b1289d14aa8fae88d",
+        "2-243/l_out-46.f32": "b373a417bc770e7158834e04ae185a007a40f7bef8df2cc263180ff95658bebd",
+        "2-243/l_out-47.f32": "3296fbd23514260bcf0a2ecf18025906f672025790194b892f47203edb13540d",
+        "2-244/Kcur-47.f32": "dee0a1045aab70982dab4e2dd993738831a400d23dafb343aa27bdc2de95ed81",
+        "2-244/Qcur-47.f32": "762ad5ea1e9a86c634c0ebcda5acee25a3c9ba7fce6803fa23d64549a642d762",
+        "2-244/Vcur-47.f32": "7db76dd6a54b94fe78e3ca408367ff8aae704f18fb498c2ecd51ab435b34f2bb",
+        "2-244/attn_norm-47.f32": "18fb473ccd71033a7706a46e971094992785d670345ce8be2d574468de344af4",
+        "2-244/attn_out-47.f32": "78812a477539bfe8623eccd8cd1426469d9d34c09ab9ec2efbf6f94c610104c2",
+        "2-244/ffn_inp-47.f32": "b968ad7d3746e89740ba3319c40782d24ca10293fc17b09dc584e38e5f543016",
+        "2-244/ffn_moe_out-47.f32": "7c58c03f573cb5140b21e78b8806b1b95aa172f1973419bcac8f844206b78d51",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_out-47.f32": "49f1d89630b47ece25e54bb43b56d94ef648dcdfd212b72656b3338e6cd02daf",
+        "2-244/ffn_shared_out-47.f32": "86fe33cd0ec798d89c62b08e107717abb41c65fb6617b7596b05d2b3bdc0eacb",
+        "2-244/l_out-46.f32": "9cfcb158f3ebc3b242905df8aeec6787aafb4fcee9b4b5a2f74f54754d89bbc0",
+        "2-244/l_out-47.f32": "4dee1d560a21c9c7f858ae7e854b59bd97fd31bb0fd77ecca2ea6776222f4860"
+      }
+    },
+    "original": {
+      "different_outputs": [],
+      "exit": 0,
+      "log_sha256": "76e61a7d129be0538bf0fabba0ee89f98f981c17391a293af8b7e51262bb6304",
+      "observer_exact": true,
+      "output_count": 325,
+      "trace_hashes": {
+        "0-227/Kcur-47.f32": "f990cd42c3dd5dadebac55371c41de878e054a4b519e7118880db0c1d9307517",
+        "0-227/Qcur-47.f32": "153954c5927ba4f6511bef5394232f3534524f433e2052780f3e5a424cea2fb8",
+        "0-227/Vcur-47.f32": "8d85a891b456e2f21b142c3dac5ae8d6ec3753749745d19ea10b51e5e118ba62",
+        "0-227/attn_norm-47.f32": "5e15aadedbf75bfa216b5c3437708a6389779201b948b662e77cf1cfcc35c46e",
+        "0-227/attn_out-47.f32": "919440e9803ae1fbfbfaa629fbff9008ca33ed9c822c3d6322d16ae57f67c7c0",
+        "0-227/ffn_inp-47.f32": "c8da92291a6cd7279dd3ebd68e40bc1fcff061de21152e85ce578ca284e41017",
+        "0-227/ffn_moe_out-47.f32": "524646792cf2f52c8308ae12c1732592922a12073d79b3740a424b84a872d436",
+        "0-227/ffn_norm-47.f32": "f3e4ac8482bc0acfcd07a2b324b42806cb83d4ff058b3e44c6f1647a2eaa25a7",
+        "0-227/ffn_out-47.f32": "495ae0de5d0384105b2dd22482019ea340c534797aef97202d6944a7e3109e7c",
+        "0-227/ffn_shared_out-47.f32": "2abd0ec65ef6f05f9c47a2d9a6ca7afdeea2affa4e839b8dad4c0df3671b4124",
+        "0-227/l_out-46.f32": "fc7da6e0070b7e8e5939bda13ee057dff197221cd2f1f43e1a8cdec64ef4e2c9",
+        "0-227/l_out-47.f32": "e91d098c55a3ba1a7d82a0eadd34ea23f359922785674e60a9cc8b4c67e17baa",
+        "0-228/Kcur-47.f32": "92a09a2b4e11c6bcc58c6b0ebd63bc44e29a0ede3202a8fd4dbb4f48c6f24242",
+        "0-228/Qcur-47.f32": "1dcf9c6083f33529c0a9befd281cbd4c32dbbf3414a3cfafa274381dbe0ee9d9",
+        "0-228/Vcur-47.f32": "d359042f80cb374413b1987e753db6a5648cdc8a26e7bf792628161f7b693874",
+        "0-228/attn_norm-47.f32": "cc26f2f789ba55a48435b74bc75b1ac4141af1b2b81a277bc792074c8e53cb95",
+        "0-228/attn_out-47.f32": "146db3c48ab3e203ce1fac7dc751ed5c105a7f84ca548a12e80f1084a94a904e",
+        "0-228/ffn_inp-47.f32": "c65379ae783a2a56dc190bb2e272ea75e7152604af0d84b04373d6116da3ee04",
+        "0-228/ffn_moe_out-47.f32": "7589b14bc1966731730baca0696edc44a6381d9cde710df192a4b5dc7cb15020",
+        "0-228/ffn_norm-47.f32": "f4cb514d1bad1100affdcb67e60b15b81781ae6536968d2a666abe1475a07c1d",
+        "0-228/ffn_out-47.f32": "3e070359cb04724a83a0b4b7eadea58faccff2b8c32dc6afa323e12eee9c489e",
+        "0-228/ffn_shared_out-47.f32": "8d070e4b9c87cc7c10911670aa89505f4001c7adbb9272dcc5fb5f9287109f2b",
+        "0-228/l_out-46.f32": "b377e448a50dda3b58f3d39a16a9af61aa1703b7960e5dfe1ed4a6ebc0f71382",
+        "0-228/l_out-47.f32": "8e120f5a0a84ae43955e2f390ee9b283b67cfebc7ebaec2cc20e59606fa821b5",
+        "1-184/Kcur-47.f32": "0fa824e653a88639d66c279af4049497489fb91da2d03861bde722e5927f0ab9",
+        "1-184/Qcur-47.f32": "3c01346553c997a07bae22ede93f49e4821ba57e118ede32d0d08a1dbe1dfff9",
+        "1-184/Vcur-47.f32": "34528a24a082923c4e5de8a84b7655b355dc0999fd64f1be0e0914412ea5a02c",
+        "1-184/attn_norm-47.f32": "efe4e713a88a74a3adb1d1a765bffc4e43fc48fde255838a3514eeb6605ee9ff",
+        "1-184/attn_out-47.f32": "657b0fda2ef67f9d0f73bd26c591ff9002ce3483a3210f8a024c7cbf25c51254",
+        "1-184/ffn_inp-47.f32": "b23dc83ecf02eced64094237b3600d3b863e90ea40bf8f459c83d87f740b6e8f",
+        "1-184/ffn_moe_out-47.f32": "2bf943b5146b927c4f49ba5628c8110410739882a607901ee43778b10da1e051",
+        "1-184/ffn_norm-47.f32": "b6608440df1504205637e656b08d9f9c824acde12ab6637a1d2754ad42068754",
+        "1-184/ffn_out-47.f32": "334ce6a2e03ce1d99c493b7e76dc5ff065e6085457446d3a9984657cbea6550f",
+        "1-184/ffn_shared_out-47.f32": "ca68a77e055f316da091c70d97e431850d8bec95eaa0c3a198e3b70f52cac5bf",
+        "1-184/l_out-46.f32": "d271a289a467d1b5da41781bbf0a7d97120d7745a7d5445214225f32f426e1c9",
+        "1-184/l_out-47.f32": "1a22b8709ab6c877db376203bade2c7188a833f3899cca54ead194ae711f6074",
+        "1-185/Kcur-47.f32": "574b375c9ba91bfe45fae876895b859fca516d56a047170f0b53f7b74b3776b4",
+        "1-185/Qcur-47.f32": "d7755aa25d5c761e76a8568497c427448a57c9f6a3e93d814e884c75f71440e6",
+        "1-185/Vcur-47.f32": "a23f9e180c71804a22dc6460816e18f8b91b372ee01710e154a13c1bd8725d9a",
+        "1-185/attn_norm-47.f32": "01dfdaa40491406c45bd63e5037812b26fed03fa565467ec401f9d6de9021b43",
+        "1-185/attn_out-47.f32": "0410151c742ae3e2988478b4facef8cc2f1ee5f6496632c6229420ad6dd055eb",
+        "1-185/ffn_inp-47.f32": "4ab9e4b18a1135a9c0fa67c1c7d59af56e60424621b9b1ed51db7a84c9548b2f",
+        "1-185/ffn_moe_out-47.f32": "58de1fd8b337e049f31e88b7cd7bcdec7575fe8b23b3209d82be0fe2a71c128a",
+        "1-185/ffn_norm-47.f32": "de7e0a046f43d360f049f54d3b955752078dcace6916dba380dde1f3670a4970",
+        "1-185/ffn_out-47.f32": "add4cf77d473ea1672dbdd852d93f58f7380af04892bdb3c38a59c899ebf1a65",
+        "1-185/ffn_shared_out-47.f32": "1fd1551c29093f6187e16ef5aab744a9cd049331e2c01f6c11b7799cd10a1766",
+        "1-185/l_out-46.f32": "26f69133c84ea18eb97fca185b4586fe96f30e0968139de2c3c455c2e233f8fe",
+        "1-185/l_out-47.f32": "8537a20fa8b514c7581c6d0c5c41bb0cd46f1993fe9113acad394df32bb8eabd",
+        "2-243/Kcur-47.f32": "e0d6b416406a685de28ce4a2e2419712529198c248b74c765e5744d507877d10",
+        "2-243/Qcur-47.f32": "7bfcb1f70bb18d8bd535a9e4cfbebb1dc68cc8cd452b000a69a3facb4cbc3104",
+        "2-243/Vcur-47.f32": "be7aa2ab7f10f98f3ece40d937b56994b871bfb557e3aaef8f778fbee1fa104b",
+        "2-243/attn_norm-47.f32": "44c7743131b01f74f3ccb30e28cc5d2a552bdcb6a024869162fa3829dc590e9d",
+        "2-243/attn_out-47.f32": "0653c9574e7b8124002a83f876d1df68bbe513a909890a55e6c5083d79ae7cbf",
+        "2-243/ffn_inp-47.f32": "b69823303927cf9908e8924381998e7a94591761d5d84d2aedb242f7ced61586",
+        "2-243/ffn_moe_out-47.f32": "c224deb0b48656e31c6806b4c2c4276eeece95f2585fb42e50ce61d29f319a3f",
+        "2-243/ffn_norm-47.f32": "42db2cad6b3438e532bcddd57819b0b7d657c9346894c7cb1b74747283ca2cd6",
+        "2-243/ffn_out-47.f32": "162b6542ffe719e922fe6fbd08125a52e7767f7855d9527e394ebc1a44c137cf",
+        "2-243/ffn_shared_out-47.f32": "d149b8e42b241be408f9318c4be4a93c96a7c28de25974ebcd96e7f4036d5823",
+        "2-243/l_out-46.f32": "b373a417bc770e7158834e04ae185a007a40f7bef8df2cc263180ff95658bebd",
+        "2-243/l_out-47.f32": "a1e147445bc8d1ab457f7efde8dd2a4ac00ab11bce1d7f476cbb233c526cfd4e",
+        "2-244/Kcur-47.f32": "dee0a1045aab70982dab4e2dd993738831a400d23dafb343aa27bdc2de95ed81",
+        "2-244/Qcur-47.f32": "762ad5ea1e9a86c634c0ebcda5acee25a3c9ba7fce6803fa23d64549a642d762",
+        "2-244/Vcur-47.f32": "7db76dd6a54b94fe78e3ca408367ff8aae704f18fb498c2ecd51ab435b34f2bb",
+        "2-244/attn_norm-47.f32": "18fb473ccd71033a7706a46e971094992785d670345ce8be2d574468de344af4",
+        "2-244/attn_out-47.f32": "78812a477539bfe8623eccd8cd1426469d9d34c09ab9ec2efbf6f94c610104c2",
+        "2-244/ffn_inp-47.f32": "b968ad7d3746e89740ba3319c40782d24ca10293fc17b09dc584e38e5f543016",
+        "2-244/ffn_moe_out-47.f32": "7c58c03f573cb5140b21e78b8806b1b95aa172f1973419bcac8f844206b78d51",
+        "2-244/ffn_norm-47.f32": "8f9708c446344cb3936dd3ab3469803ea89e6e2fc89a1932350d9b07abb3be18",
+        "2-244/ffn_out-47.f32": "3d765aba92ec4b4585857b1cef9f47e377cfd21a88b38b865318bc28aa851a84",
+        "2-244/ffn_shared_out-47.f32": "b2a3b60058b0797f4832d74668d8f6eef10ee764b6d86f860d46b4bd28c88932",
+        "2-244/l_out-46.f32": "9cfcb158f3ebc3b242905df8aeec6787aafb4fcee9b4b5a2f74f54754d89bbc0",
+        "2-244/l_out-47.f32": "7069df003e550097682a0254191325053d61af76b4791f8727cf46d4335edd2e"
+      }
+    }
+  },
+  "new_free_generation_requests": 0,
+  "observer_parity_all": true,
+  "plan_sha256": "03a401a1b6218dd8fb919876d836c4d1ceaf02b82ef73a25b84b95ccf3465438",
+  "positions": [
+    {
+      "position": 227,
+      "row": 0,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00012192641134432614
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00012192641134432614
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00038858703895991556
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00038858703895991556
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00012279017265645517
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00012279017265645517
+          }
+        }
+      }
+    },
+    {
+      "position": 228,
+      "row": 0,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00020773003226142326
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00020773003226142326
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.0002555301124162113
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.0002555301124162113
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00014944141892462624
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00014944141892462624
+          }
+        }
+      }
+    },
+    {
+      "position": 184,
+      "row": 1,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00022490118826381692
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00022490118826381692
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00025482211206515065
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00025482211206515065
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00016462032401220257
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00016462032401220257
+          }
+        }
+      }
+    },
+    {
+      "position": 185,
+      "row": 1,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.0003230698221122826
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.0003230698221122826
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.0003482871288155595
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.0003482871288155595
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00020679224758726202
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00020679224758726202
+          }
+        }
+      }
+    },
+    {
+      "position": 243,
+      "row": 2,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00012129590505577853
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00012129590505577853
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.0002723700147883982
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.0002723700147883982
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 8.636463954898231e-05
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 8.636463954898231e-05
+          }
+        }
+      }
+    },
+    {
+      "position": 244,
+      "row": 2,
+      "tensors": {
+        "Kcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Qcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "Vcur-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "attn_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_inp-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_moe_out-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_norm-47": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "ffn_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.0003534497962341526
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.0003534497962341526
+          }
+        },
+        "ffn_shared_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00039542639101278193
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00039542639101278193
+          }
+        },
+        "l_out-46": {
+          "engram_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "loop_zero": {
+            "exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        "l_out-47": {
+          "engram_zero": {
+            "exact": false,
+            "relative_l2": 0.00022076272495292332
+          },
+          "loop_zero": {
+            "exact": false,
+            "relative_l2": 0.00022076272495292332
+          }
+        }
+      }
+    }
+  ],
+  "status": "ACTUAL_PAIRED_OBSERVER_DIAGNOSTIC",
+  "technical_qualification": "HOLD_UNCHANGED",
+  "wall_seconds": 56.646
+}
