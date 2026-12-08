@@ -16,7 +16,12 @@ def admission(plan,contract,activation):
  assert activation['cap']==38 and activation['consumed_before']==9
  assert activation['bound_plan_sha256']==sha(plan) and activation['contract_sha256']==sha(contract['contract_path'])
  assert activation['independent_review'] and activation['owner_activation'] and activation['integration_sha'] and activation['claim']
+ assert contract['launch_allowed'] is True and contract['candidate_changed'] is False
+ assert activation['runtime_scripts']==contract['runtime_scripts']
+ assert activation['causal_runner']==contract['causal_runner']
+ assert activation['reviewed_execution_contract_sha256']==contract['reviewed_execution_contract_sha256']
 def dispatch(R,plan_path,contract_path,activation_path,O):
+ if not __debug__:raise RuntimeError('HOLD: assertions must be enabled')
  p=read(plan_path);c=read(contract_path);a=read(activation_path)
  # Require activation and contract to be explicitly bound; do not infer from user continuation.
  c['contract_path']=contract_path
@@ -30,6 +35,14 @@ def dispatch(R,plan_path,contract_path,activation_path,O):
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   ledger=O/'ledger.ndjson';entries=[json.loads(s) for s in ledger.read_text().splitlines()] if ledger.exists() else []
   state=ledger_state(p,entries)
+  # Verify every previous receipt before using it to admit the next configuration.
+  for e in entries:
+   path=O/e['config']/('launch-plan.json' if e['event']=='LAUNCH' else 'result.json')
+   field='launch_plan_sha256' if e['event']=='LAUNCH' else 'result_sha256'
+   assert sha(path)==e[field]
+   if e['event']=='RESULT':
+    r=read(path);assert r['status']==e['verdict'] and r['config']==e['config']
+   else:assert read(path)['activation_sha256']==sha(activation_path)
   if state['hold'] or state['next'] is None:return state
   cfg=next(x for x in ordered(p) if x['id']==state['next'])
   # All prelaunch checks before recording configuration consumption.

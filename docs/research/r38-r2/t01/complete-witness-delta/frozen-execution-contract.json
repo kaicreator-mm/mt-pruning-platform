@@ -1,0 +1,76 @@
+{
+  "status": "FROZEN_PROPOSED_EXECUTION_CONTRACT_NOT_ACTIVE",
+  "review_scope": "T01 complete witness execution delta only; previously accepted allocator source/library unchanged",
+  "candidate_head": "d2f1180b66ee1ee0a1c8e9cf7e84f36a6f272ea2",
+  "candidate_review": "#30/7533679272",
+  "candidate_changed": false,
+  "cap_current": 17,
+  "consumed_before": 9,
+  "proposed_cap": 38,
+  "additional_configurations": 29,
+  "bound_plan_sha256": "180bb06ce2096812645103bbec32a584deadc2ba5cb7c14ab6012c123456a752",
+  "runtime_scripts": {
+    "complete_repair_controller.py": "11eda5bebe2c3263212db31c07b18a2dfdc98fb1199c97d4b0a3d221d3bb8b80",
+    "compare_route_audit.py": "942be92ab274d5a379304e7fcd1e7445536e3d06faf7fed2a4b5c1c951a61a7d",
+    "repair_direct_gates.py": "d7ccd88f921322df0c1f2e5c1b9c03d24f82cea4a705de613762ad4d0bd31e06",
+    "repair_arm_runtime.py": "c44bbd845fb9398c1efd532698a2e76f4d765ebd45c995d2b33029fe13382bb0",
+    "repair_single_bridge.py": "6117000016a96f39067ebd15190bdcad9d50f78b9251b6e7d084a8c57c182a1a",
+    "dispatch_repaired_arm.py": "d66c98110855e6f2540b8acc89a922330ed74c82490dcaac60478dee66edb4f4"
+  },
+  "causal_runner": {
+    "path": "r38-r2-t01-complete-witness-v1/causal-build-v1/direct",
+    "sha256": "7e1bb3200ee02b5cbf15a98fdcafa205a6f472a5f99a1dc9ed7786a7a18bc787",
+    "bytes": 64400
+  },
+  "evidence_sha256": {
+    "bound-plan.json": "180bb06ce2096812645103bbec32a584deadc2ba5cb7c14ab6012c123456a752",
+    "matrix.json": "520d2ff69c2814f6ce7f422ed854ed892eb1de05e5f4ea076c235fdb0c846421",
+    "causal-build.json": "437dcf2b9f9587a1ff602a49c054db91514c9478fcbe7ef2ed9949b5b61e1023",
+    "witness-build.json": "8924c4eac0f514e531f35f43e845d81e4733687f786906667f5cb27072b8f41f",
+    "runtime-metadata-preflight.json": "e577fd21be0feae56d2c7643a5a79063d5a10dc4cda4ca970bab66c3c8606ad6",
+    "single-bridge-replay.json": "e0f9d3dc255a02b8a58a732783d5ecc4f6ca55ad3acd9be30848b261ba38bda0",
+    "direct-matrix-replay.json": "12bdb6235b6cb1874c78ca145efeca796ca9ae9097ec7972ba924beeede8a3dc",
+    "historical-bridge-replay.json": "e8c8e4c6c70c0f853844bee48db1f54f5d37a69cb5b1b17c4c2041882e2e4d61",
+    "build-v1/result.json": "3e15c73c103cc4e55900ee863398dde05141ab0e0183970d39ca7242f3c900db"
+  },
+  "gates": {
+    "direct_full_vocab": {
+      "state": "BOUND",
+      "evidence": "Actual old eight-arm replay, finite vocab, exact cache, zero/reject .002 and argmax, off vs repaired original exact, trained output changes. Preserve baseline .02 diagnostic."
+    },
+    "same_arm_observer_parity": {
+      "state": "BOUND",
+      "evidence": "Old route vs pinned old logits, repaired route/local vs new direct, complete file identity; no implicit inheritance."
+    },
+    "route_scope": {
+      "state": "BOUND",
+      "evidence": "Actual compiled host observer; strict capture/replay, every frozen decode batch, exact unrelated ordered groups, exact six target positions ordinary-to-fused for both zeros; fixture parser tests, actual route measurement pending."
+    },
+    "local_bridge": {
+      "state": "BOUND",
+      "evidence": "Actual 5/5 single-arm evaluator replay exact historical results, 1030 residual positions and9899 access checks. New same-arm parity mandatory, actual .005 and zero/unsupported exact, active both directions."
+    },
+    "logical_kv_causal": {
+      "state": "BOUND",
+      "evidence": "Compiled causal same-context suffix intervention, 4 rows prefix exact + reset, actual logical KV allocation log checks, 2048 context trained, exact reset/rewind numerical gate. Actual repaired causal run pending."
+    },
+    "off_visit_lookup": {
+      "state": "BOUND",
+      "evidence": "48 logical KV slots, off vs original exact and no Engram access log; ordered route comparison of same arm old/new. Actual repaired off run pending."
+    },
+    "resource": {
+      "state": "BOUND",
+      "evidence": "Cooperative lease, watchdog, sampled VRAM <=16384, positive samples, disk floor and no failed/partial relaunch. Actual repaired resource result pending."
+    },
+    "exact_activation": {
+      "state": "PENDING_REVIEW_AND_OWNER_ACTIVATION",
+      "evidence": "Currently cap17,9 consumed; proposed cap38,29 additional. Require exact independent acceptance and explicit activation, current integration effective pack/JIT/unique claim refresh before model dispatch."
+    }
+  },
+  "launch_allowed": false,
+  "new_model_runs": 0,
+  "new_updates": 0,
+  "new_generation_requests": 0,
+  "stop": "Any unexpected/incomplete/negative evidence HOLD. Count attempted subprocess before launch, no retries, no second candidate, no expansion after outputs. All gates must pass before any C01 release; independent actual result acceptance still required.",
+  "activation_contract": "After exact independent ACCEPT_SCOPED and owner activation, integration must preserve all other packs and source receipts; produce active copy of this contract with exact source hash, set exact_activation BOUND, status ACTIVE_EXACT_REVIEWED_EXECUTION_CONTRACT and launch_allowed true. Bind it, exact reviewed execution contract hash, runtime scripts, causal runner and current claim to canonical activation receipt. Source-host activation files are not authority without GitHub exact review/owner/integration/claim readback. Retain consumed9; do not run any model before activation. Actual repaired gates remain NOT_RUN."
+}

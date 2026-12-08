@@ -58,6 +58,8 @@ def log_controls(log,c):
  size=[float(m[1]) for l in lines if (m:=re.search(r'llama_kv_cache:.*CUDA0 KV buffer size =\s*([\d.]+) MiB',l))]
  assert size==[208.0 if loop else 192.0],size
  if c['mode'] in ('original','off'):assert not any(l.startswith(('R38_ENGRAM_ASSET ','R38_ENGRAM_LOOKUP ','R38_BRIDGE_INDEX ')) for l in lines)
+ if c['arm'].startswith('engram_') and c['mode'] not in ('original','off'):
+  assert any(l.startswith('R38_ENGRAM_LOOKUP ') for l in lines) or (c['observer']=='local_callback' and any(l.startswith('R38_BRIDGE_INDEX ') for l in lines))
  if c['full_context']:assert lines.count('MAX_CONTEXT 2048 complete')==1
  if c['observer']=='none':assert [l for l in lines if l.startswith('R38_CAUSAL_PASS ')]==[f'R38_CAUSAL_PASS {i} 16 32' for i in range(4)]
  return {'logical_kv_layers':n,'kv_mib':size[0],'causal_suffix_same_batch':c['observer']=='none','max_context':2048 if c['full_context'] else None,'off_no_engram_lookup_log':c['mode'] in ('original','off')}
@@ -79,7 +81,12 @@ def gate(R,c,out,prior_root,panel):
  from repair_direct_gates import audit
  got=outputs(out,c,panel);controls=log_controls(out/'run.log',c);kind=c['id'].split('__')[0];a=c['arm'];direct=prior_root/('direct_repaired__'+a)
  if kind=='direct_repaired':
-  if c['mode'] in ('original','off'):assert output_identity(got,c['historical_outputs'])['pass']
+  if c['mode'] in ('original','off'):
+   assert output_identity(got,c['historical_outputs'])['pass']
+   base=out/'outputs' if c['mode']=='original' else prior_root/'direct_repaired__original/outputs'
+   if c['mode']=='off':
+    assert output_identity(got,json.loads((prior_root/'direct_repaired__original/result.json').read_text())['hashes'])['pass']
+   g=audit(panel,out/'outputs',base,True);write(out/'numeric.json',g);assert g['pass']
   else:
    g=audit(panel,out/'outputs',prior_root/'direct_repaired__original/outputs',c['mode'] in ('zero','reject'));write(out/'numeric.json',g);assert g['pass']
    if c['mode']=='trained':
