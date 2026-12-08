@@ -1,0 +1,283 @@
+{
+  "status": "ACTUAL_METADATA_INVENTORY_PARTIAL_NO_NEW_ADMISSION",
+  "source_hashes": {
+    "a01/final-research-contract.json": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+    "a01/historical-input-inventory.json": "6638452ce970dbce6ea4b78b8548cdf11a70c77f623ea8e6f18f5f0ba47fe21f",
+    "a01/public-candidate-pool.json": "fca433b75a4a665bfb7bcf8a6573a91f05d96c94af2e8ba085c3028dfd79ba1c",
+    "a01/source-host-result.json": "821391c3cb61e94ad28e6292be3e0a873bdfcb91cf1f9faca0300e00ded3767f",
+    "n01/fit-census-partitioned-result.json": "7acc3a831c9512340804f37046b0e589cbe9c9bd02f0e944775a51e240c8a46d"
+  },
+  "roles": {
+    "calibration/my-zh": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "calibration/zh-my": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "fit/my-zh": {
+      "rows": 55,
+      "groups": 55,
+      "corpora": {
+        "ALT": 55
+      },
+      "response_tokens": 906,
+      "response_length_median": 15
+    },
+    "fit/zh-my": {
+      "rows": 55,
+      "groups": 55,
+      "corpora": {
+        "ALT": 55
+      },
+      "response_tokens": 7579,
+      "response_length_median": 134
+    },
+    "fresh/my-zh": {
+      "rows": 32,
+      "groups": 32,
+      "corpora": {
+        "OmniL2L": 32
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "fresh/zh-my": {
+      "rows": 32,
+      "groups": 32,
+      "corpora": {
+        "OmniL2L": 32
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "pilot/my-zh": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "pilot/zh-my": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "retention/my-zh": {
+      "rows": 16,
+      "groups": 16,
+      "corpora": {
+        "OmniL2L": 10,
+        "TICO19": 6
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "retention/zh-my": {
+      "rows": 16,
+      "groups": 16,
+      "corpora": {
+        "OmniL2L": 12,
+        "TICO19": 4
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "selection/my-zh": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    },
+    "selection/zh-my": {
+      "rows": 8,
+      "groups": 8,
+      "corpora": {
+        "OmniL2L": 8
+      },
+      "response_tokens": 0,
+      "response_length_median": 0.0
+    }
+  },
+  "cross_role_checks": [
+    {
+      "a": "calibration",
+      "b": "fit",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "calibration",
+      "b": "fresh",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "calibration",
+      "b": "pilot",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "calibration",
+      "b": "retention",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "calibration",
+      "b": "selection",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fit",
+      "b": "fresh",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fit",
+      "b": "pilot",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fit",
+      "b": "retention",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fit",
+      "b": "selection",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fresh",
+      "b": "pilot",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fresh",
+      "b": "retention",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "fresh",
+      "b": "selection",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "pilot",
+      "b": "retention",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "pilot",
+      "b": "selection",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    },
+    {
+      "a": "retention",
+      "b": "selection",
+      "groups": 0,
+      "normalized_hashes_any_field": 0
+    }
+  ],
+  "fit": {
+    "zh-my": {
+      "groups": 55,
+      "target_kind": {
+        "ALT_HUMAN_REFERENCE": 26,
+        "LOCAL_K128_ALT_DISTILLATION": 29
+      },
+      "response_tokens": 7579,
+      "total_tokens": 10475
+    },
+    "my-zh": {
+      "groups": 55,
+      "target_kind": {
+        "ALT_HUMAN_REFERENCE": 28,
+        "LOCAL_K128_ALT_DISTILLATION": 27
+      },
+      "response_tokens": 906,
+      "total_tokens": 10682
+    }
+  },
+  "response_token_ratio_zh_my_to_my_zh": 8.36534216335541,
+  "fit_only_ngram_support": {
+    "my-zh": {
+      "2": {
+        "positions": 906,
+        "other_group_hits": 105,
+        "support_fraction": 0.11589403973509933,
+        "same_direction_hits": 95
+      },
+      "3": {
+        "positions": 906,
+        "other_group_hits": 76,
+        "support_fraction": 0.08388520971302428,
+        "same_direction_hits": 74
+      }
+    },
+    "zh-my": {
+      "2": {
+        "positions": 7579,
+        "other_group_hits": 7469,
+        "support_fraction": 0.9854862119013063,
+        "same_direction_hits": 7355
+      },
+      "3": {
+        "positions": 7579,
+        "other_group_hits": 6759,
+        "support_fraction": 0.8918063069006466,
+        "same_direction_hits": 6227
+      }
+    }
+  },
+  "public_alt_official_train_articles_historical": 1698,
+  "public_omni_candidate_inventory": {
+    "admitted": 0,
+    "candidate_groups": 980,
+    "core_allocated": 144,
+    "input_rows": 1000,
+    "near_or_exact_duplicate_rows_collapsed": 8,
+    "nonempty_script_valid_noncolliding_rows": 988,
+    "optional_eval_allocated": 384,
+    "rejected_rows": 12,
+    "unassigned": 452
+  },
+  "new_admitted_groups": 0,
+  "new_raw_rows_read": 0,
+  "new_model_requests": 0,
+  "new_updates": 0,
+  "final_panel_admitted": 0,
+  "limits": "Only previously bound metadata; exact group and normalized cross-field checks are descriptive, not full near/variant/semantic or private nonoverlap proof. Prior R1 roles remain frozen. No Omni fitting, no protected #13/native200 access, no previous held reuse. Unknown overlap/rights HOLD. Candidate source inventory is not legal clearance or new corpus admission."
+}
