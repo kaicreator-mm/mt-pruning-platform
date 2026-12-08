@@ -108,11 +108,52 @@ class DonorMigrationTests(unittest.TestCase):
                 return left.device == right.device == "cpu"
         TRAIN.optimizer_equal({"state": [Tensor("cuda")]}, {"state": [Tensor("cpu")]}, FakeTorch)
 
-    def test_native_bank_geometry_has_expert_axis_zero(self):
-        self.assertEqual(NATIVE.BANK_SHAPES["gate"], (64, 768, 2048))
-        self.assertEqual(NATIVE.BANK_SHAPES["up"], (64, 768, 2048))
-        self.assertEqual(NATIVE.BANK_SHAPES["down"], (64, 2048, 768))
-        self.assertTrue(all(shape[0] == 64 for shape in NATIVE.BANK_SHAPES.values()))
+    def expert_tensors(self, down=(64, 2048, 630)):
+        """A 766-tensor model whose expert banks follow the anchor shapes given."""
+        tensors = {}
+        for layer in range(1, 48):
+            for operation, shape in (("gate", (64, 768, 1152)), ("up", (64, 768, 1152)), ("down", down)):
+                tensors[f"blk.{layer}.ffn_{operation}_exps.weight"] = type("Tensor", (), {"data": type("Data", (), {"shape": shape})()})
+        for index in range(766 - len(tensors)):
+            tensors[f"other.{index}"] = type("Tensor", (), {"data": type("Data", (), {"shape": (1,)})()})
+        return tensors
+
+    def test_native_bank_geometry_comes_from_the_frozen_anchor(self):
+        anchor = self.expert_tensors()
+        shapes = NATIVE.bank_shapes(dict(anchor), anchor)
+        self.assertEqual(shapes, {"gate": {(64, 768, 1152): 47}, "up": {(64, 768, 1152): 47}, "down": {(64, 2048, 630): 47}})
+        self.assertTrue(all(shape[0] == 64 for banks in shapes.values() for shape in banks))
+
+    def test_native_bank_rejects_geometry_drift_from_anchor(self):
+        anchor = self.expert_tensors()
+        exported = dict(anchor)
+        exported["blk.1.ffn_gate_exps.weight"] = type("Tensor", (), {"data": type("Data", (), {"shape": (64, 768, 2048)})()})
+        with self.assertRaises(AssertionError):
+            NATIVE.bank_shapes(exported, anchor)
+        exported = dict(anchor)
+        del exported["blk.47.ffn_down_exps.weight"]
+        with self.assertRaises(AssertionError):
+            NATIVE.bank_shapes(exported, anchor)
+
+    def test_native_bank_rejects_experts_off_axis_zero(self):
+        anchor = self.expert_tensors()
+        for tensors in (anchor,):
+            tensors["blk.1.ffn_down_exps.weight"] = type("Tensor", (), {"data": type("Data", (), {"shape": (2048, 630, 64)})()})
+        with self.assertRaises(AssertionError):
+            NATIVE.bank_shapes(dict(anchor), anchor)
+
+    def test_native_architecture_is_read_from_gguf_metadata(self):
+        class Field:
+            def __init__(self, value):
+                self.value = value
+
+            def contents(self):
+                return self.value
+
+        reader = type("Reader", (), {"fields": {"hy_v3." + key: Field(value) for key, value in NATIVE.ARCHITECTURE.items()}})()
+        self.assertEqual(NATIVE.architecture(reader), {"block_count": 48, "expert_count": 64, "expert_used_count": 8})
+        reader.fields["hy_v3.expert_count"] = Field(128)
+        self.assertNotEqual(NATIVE.architecture(reader), NATIVE.ARCHITECTURE)
 
     def test_lease_empty_mt_units_quote_is_normalized_without_bypass(self):
         state = TRAIN.parse_lease_bytes(b'{"project":"mt-pruning-platform","mt_units":"""","mt_procs":0}')

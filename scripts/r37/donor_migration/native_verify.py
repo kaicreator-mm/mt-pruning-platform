@@ -12,11 +12,10 @@ import urllib.request
 
 CACHE = pathlib.Path.home() / ".cache/mt-pruning"
 BIN = CACHE / "r28-flex/build/bin"
-BANK_SHAPES = {
-    "gate": (64, 768, 2048),
-    "up": (64, 768, 2048),
-    "down": (64, 2048, 768),
-}
+# The frozen student is the only authority for the expert-bank geometry; nothing is hard-coded from memory.
+ANCHOR = CACHE / "r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf"
+ANCHOR_SHA256 = "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+ARCHITECTURE = {"block_count": 48, "expert_count": 64, "expert_used_count": 8}
 
 RUNTIME_HASHES = {
     "llama-server": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf",
@@ -66,6 +65,27 @@ def gpu_used():
     return int(value)
 
 
+def bank_shapes(tensors, anchor_tensors):
+    """Every expert bank equals the frozen anchor's bank, with the experts on axis 0.
+    Returns {operation: {shape: layers}} for the receipt."""
+    assert len(tensors) == len(anchor_tensors) == 766 and set(tensors) == set(anchor_tensors)
+    shapes = {}
+    for layer in range(1, ARCHITECTURE["block_count"]):
+        for operation in ("gate", "up", "down"):
+            name = f"blk.{layer}.ffn_{operation}_exps.weight"
+            shape = tuple(map(int, tensors[name].data.shape))
+            assert shape == tuple(map(int, anchor_tensors[name].data.shape)), (layer, operation, shape)
+            assert shape[0] == ARCHITECTURE["expert_count"], (layer, operation, shape)
+            shapes.setdefault(operation, {}).setdefault(shape, 0)
+            shapes[operation][shape] += 1
+    return shapes
+
+
+def architecture(reader):
+    """MoE hyperparameters read from the GGUF metadata itself."""
+    return {key: int(reader.fields["hy_v3." + key].contents()) for key in ARCHITECTURE}
+
+
 def verify(work, arm, batch):
     lease(batch)
     started = time.monotonic()
@@ -75,17 +95,16 @@ def verify(work, arm, batch):
     assert export["status"] == "PHYSICAL_EXPORT_PENDING_NATIVE_VERIFY" and export["arm"] == arm
     model = arm_dir / "k64-r37.gguf"
     assert sha(model) == export["output_sha256"] and model.stat().st_size == export["output_bytes"] == 11294002976
+    assert sha(ANCHOR) == ANCHOR_SHA256 == export["anchor_sha256"]
     for name, expected in RUNTIME_HASHES.items():
         assert sha(BIN / name) == expected, name
     sys.path.insert(0, str(CACHE / "r28-flex/llama.cpp/gguf-py"))
     import gguf
-    reader = gguf.GGUFReader(model)
+    reader, anchor_reader = gguf.GGUFReader(model), gguf.GGUFReader(ANCHOR)
     tensors = {tensor.name: tensor for tensor in reader.tensors}
-    assert len(tensors) == 766
-    for layer in range(1, 48):
-        for operation in ("gate", "up", "down"):
-            tensor = tensors[f"blk.{layer}.ffn_{operation}_exps.weight"]
-            assert tuple(map(int, tensor.data.shape)) == BANK_SHAPES[operation], (layer, operation, tensor.data.shape)
+    banks = bank_shapes(tensors, {tensor.name: tensor for tensor in anchor_reader.tensors})
+    architecture_actual = architecture(reader)
+    assert architecture_actual == architecture(anchor_reader) == ARCHITECTURE
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -131,10 +150,13 @@ def verify(work, arm, batch):
         "model_bytes": model.stat().st_size,
         "native_runtime_hashes": RUNTIME_HASHES,
         "props": props,
-        "expert_layers": 47,
-        "experts_per_layer": 64,
-        "logical_layers": 48,
-        "top_k": 8,
+        "anchor_sha256": ANCHOR_SHA256,
+        "gguf_architecture": architecture_actual,
+        "expert_layers": ARCHITECTURE["block_count"] - 1,
+        "experts_per_layer": architecture_actual["expert_count"],
+        "logical_layers": architecture_actual["block_count"],
+        "top_k": architecture_actual["expert_used_count"],
+        "expert_bank_shapes": {operation: [{"shape": list(shape), "layers": count} for shape, count in sorted(shapes.items())] for operation, shapes in sorted(banks.items())},
         "peak_vram_mib": peak,
         "server_log_sha256": sha(log),
         "generation_requests": 0,
