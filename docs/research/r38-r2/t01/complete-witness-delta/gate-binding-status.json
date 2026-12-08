@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL_EXECUTABLE_BINDING_NOT_ADMISSION",
+  "gates": {
+    "direct_full_vocab": {"state":"BOUND","evidence":"repair_direct_gates.py; historical-loop-zero-gate.json exactly reproduces 3 failures and 100 absolute diagnostic failures"},
+    "same_arm_observer_parity": {"state":"BOUND","evidence":"bound-plan.json exact per-arm historical output hashes, compiled witnesses; output_identity rejects missing or different files"},
+    "route_scope": {"state":"PARTIAL","evidence":"compiled route observer and strict parser/controller; actual all-batch coverage and exact repaired route not measured, route fixture only"},
+    "local_bridge": {"state":"PARTIAL","evidence":"two compiled bridge witnesses, exact previous evaluator dependencies and sidecars; single-arm orchestration of actual local evaluator not yet bound"},
+    "logical_kv_causal": {"state":"PARTIAL","evidence":"compiled witness asserts context2048, logical layer count, sequence position, reset and rewind; numerical same-schedule cache gates bound; separate physical/logical KV slot, actual causal mask and sequence-boundary proof not yet complete"},
+    "off_visit_lookup": {"state":"PARTIAL","evidence":"off mode checks 48 logical layers; route compare and Engram asset/lookup log predicates not fully wired"},
+    "resource": {"state":"PARTIAL","evidence":"existing shared lease and prior 16GiB sampled resource evidence; per-launch controller resource watchdog not yet bound"},
+    "exact_activation": {"state":"NOT_ACTIVE","evidence":"active cap17/consumed9; proposed38 not approved"}
+  },
+  "launch_allowed": false,
+  "candidate_changed": false
+}
