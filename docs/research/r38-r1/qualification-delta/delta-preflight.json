@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_AUTHOR_STATIC_AND_NATIVE_READBACK_NOT_INDEPENDENT_ACCEPTANCE",
+  "base": "006548cb3186e7bb0f3460964294c2d20993cb9e",
+  "checks": [
+    {
+      "name": "20 matching task/pack/native identities",
+      "pass": true
+    },
+    {
+      "name": "47 exact native edges and pack dependency equivalence",
+      "pass": true
+    },
+    {
+      "name": "unchanged budget",
+      "pass": true
+    },
+    {
+      "name": "original ledger305",
+      "pass": true
+    },
+    {
+      "name": "all base pack identity fields retained in overlay",
+      "pass": true
+    },
+    {
+      "name": "formal thresholds unchanged",
+      "pass": true
+    },
+    {
+      "name": "no false data admission",
+      "pass": true
+    },
+    {
+      "name": "Q02 remains predecessor to Z01",
+      "pass": true
+    }
+  ],
+  "native_readback": {
+    "job": "job_01M9B6HJC300T28VSM7HJ79M38",
+    "tasks": 20,
+    "forward": 47,
+    "reverse": 47,
+    "status": "ACTUAL_PASS",
+    "A01": "implementing",
+    "others": "planned"
+  },
+  "limitations": "Author JS structural assertions and actual native graph readback; no model tests, actual custody, new source qualification or independent acceptance. Original files not edited. Fit witness still pending #27."
+}

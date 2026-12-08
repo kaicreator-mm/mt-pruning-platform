@@ -1,0 +1,656 @@
+{
+  "schema": "mt-pruning/r38-r1-task-pack-qualification-overlay/v1",
+  "status": "OWNER_APPROVED_DELTA_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+  "base_packs_blob": "e6903faf595fb18295c57eae6549166cf812bea7",
+  "authority": "#30/7522881876",
+  "delta_ref": "qualification-delta.json",
+  "apply_rule": "Only after exact independent delta acceptance and formal controller activation. Preserve all original pack fields, task IDs, write sets, caps, dependencies, gates and quality requirements. Add authority/delta refs and the shared common constraints. For A01 only, interpret pre-research private-isolation wording as actual #13 custody verification deferred, not established; all known/material research isolation still required. Other specific notes supplement original gates; no replacements.",
+  "shared_constraints": {
+    "tier": "LIMITED_INTERNAL_RESEARCH_ONLY",
+    "private_custody": "DEFERRED_TO_Q02_NOT_ESTABLISHED",
+    "protected": "Never open or use #13 protected/private controls for research. native200 remains Q01 only under original rules; no training/calibration/selection/table building or tuning. No claim of private nonoverlap before Q02; any actually known or suspected protected collision HOLD/exclude before use. No arbitrary protected-source inference from public status.",
+    "research_isolation": "Before any consumption bind exact lawful sources, source groups, fit/calibration/selection/screen/pilot/fresh/retention, known/relevant history and exact/normalized/near/reverse/variant exclusions; no weakening existing controls. Preserve previous exposure and independently reviewed references, no held/rejected/unread or reserved role reuse. Separate optional JIT data roles; no new study/axes/requests authorized. Document measured scope and uncovered history; unresolved material overlap HOLD.",
+    "omni": "OmniL2L pinned e8b3e4f5ff71c1152769baf33784d3ba62ec7df2; declared CC BY4.0; creator Khant Sint Heinn; internal research evaluation only, including existing role-specific pilot/calibration/selection assessments and predeclared non-training candidate decisions where allowed by original contract. No gradient, target construction, training examples, learned gate fitting, distillation, lookup-table population or other parameter fitting from Omni; no raw redistribution. Fresh/retention and output feedback prohibitions unchanged. Preserve attribution, pinned citation, known per-row lineage limitation; no legal clearance or human gold claim. If contrary rights/provenance evidence emerges, suspend affected use. TICO original BY/SA obligations and CC0 translation distinction unchanged.",
+    "formal": "Q01 native200 original >=39.069 zh-my /21.135 my-zh, exact accepted quality/retention/facts/resource gates and #1 unchanged. Q02 requires actual independent protected custody/nonoverlap and original two qualified human reviewers+adjudication and all #13 requirements, separate permission and budget; no product qualification, promotion, publication as qualified or release without original formal gate. Q02 unresolved HOLD remains nonterminal; NO_GO/skips only as original accepted terminal rules.",
+    "activation": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE; this is not an active amendment. Exact reviewer verdict, controller activation/currentness, native readback and task-specific evidence/claim required. Existing A01 claim stays on original scope until activation. No other dispatch. No authority for new teacher calls, GPU lease, protected access or model release."
+  },
+  "entries": {
+    "A01": {
+      "task_id": "R38-R1-A01",
+      "native_issue": 69,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Replace only the requirement to establish actual private custody before research with deferred-to-Q02-not-established status. Maintain public source/exposure/history and all fit/eval separation. Bind 110 historical train-only plus 144 independently reviewed eval-only rows only after actual 110 normalized source/ref/target witness and combined 254-row raw/normalized check; use existing measured near/reverse/variant evidence, report residual scope. All prior 107+37 reference reviews inherited; no additional numerical strata. Explicit record of owner rights policy and attribution; never represent conditional review as actual private attestation. Final research data admission requires actual result and exact scoped independent A01 acceptance. Retain all quotas, model identities, metric/interface contract, no model execution or new data.",
+      "unchanged_identity": {
+        "dependencies": [],
+        "allowed_write_set": [
+          "docs/research/r38-r1/a01/",
+          "scripts/r38_r1/a01/",
+          "tests/r38_r1/a01/",
+          "mtpruning/r38_r1/contracts/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 60,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "N01": {
+      "task_id": "R38-R1-N01",
+      "native_issue": 68,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/n01/",
+          "scripts/r38_r1/n01/",
+          "tests/r38_r1/n01/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "N02": {
+      "task_id": "R38-R1-N02",
+      "native_issue": 67,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-N01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/n02/",
+          "scripts/r38_r1/n02/",
+          "tests/r38_r1/n02/",
+          "mtpruning/r38_r1/engram/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 10,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "L01": {
+      "task_id": "R38-R1-L01",
+      "native_issue": 70,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/l01/",
+          "scripts/r38_r1/l01/",
+          "tests/r38_r1/l01/",
+          "mtpruning/r38_r1/loop/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 15,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "D01": {
+      "task_id": "R38-R1-D01",
+      "native_issue": 71,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/d01/",
+          "scripts/r38_r1/d01/",
+          "tests/r38_r1/d01/",
+          "mtpruning/r38_r1/routing/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "M01": {
+      "task_id": "R38-R1-M01",
+      "native_issue": 72,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/m01/",
+          "scripts/r38_r1/m01/",
+          "tests/r38_r1/m01/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 35,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "X01": {
+      "task_id": "R38-R1-X01",
+      "native_issue": 75,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/x01/",
+          "scripts/r38_r1/x01/",
+          "tests/r38_r1/x01/",
+          "mtpruning/r38_r1/quant/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "C01": {
+      "task_id": "R38-R1-C01",
+      "native_issue": 74,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01",
+          "R38-R1-N01",
+          "R38-R1-L01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c01/",
+          "scripts/r38_r1/c01/",
+          "tests/r38_r1/c01/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 25,
+          "gpu_min": 15,
+          "new_free_generation_requests": 64
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "C02": {
+      "task_id": "R38-R1-C02",
+      "native_issue": 73,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-N02",
+          "R38-R1-L01",
+          "R38-R1-C01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c02/",
+          "scripts/r38_r1/c02/",
+          "tests/r38_r1/c02/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 25,
+          "gpu_min": 30,
+          "new_free_generation_requests": 16
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "C03": {
+      "task_id": "R38-R1-C03",
+      "native_issue": 76,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-C02"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c03/",
+          "scripts/r38_r1/c03/",
+          "tests/r38_r1/c03/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 200,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "C04": {
+      "task_id": "R38-R1-C04",
+      "native_issue": 77,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-C03"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c04/",
+          "scripts/r38_r1/c04/",
+          "tests/r38_r1/c04/",
+          "mtpruning/r38_r1/runtime/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 25,
+          "new_free_generation_requests": 16
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "E01": {
+      "task_id": "R38-R1-E01",
+      "native_issue": 78,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-C04"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/e01/",
+          "scripts/r38_r1/e01/",
+          "tests/r38_r1/e01/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 55,
+          "gpu_min": 35,
+          "new_free_generation_requests": 608
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "D02": {
+      "task_id": "R38-R1-D02",
+      "native_issue": 80,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-E01",
+          "R38-R1-D01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/d02/",
+          "scripts/r38_r1/d02/",
+          "tests/r38_r1/d02/",
+          "mtpruning/r38_r1/dynamic/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 40,
+          "new_free_generation_requests": 384
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "M02": {
+      "task_id": "R38-R1-M02",
+      "native_issue": 79,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-E01",
+          "R38-R1-M01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/m02/",
+          "scripts/r38_r1/m02/",
+          "tests/r38_r1/m02/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 40,
+          "gpu_min": 90,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "P01": {
+      "task_id": "R38-R1-P01",
+      "native_issue": 81,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-M02"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/p01/",
+          "scripts/r38_r1/p01/",
+          "tests/r38_r1/p01/",
+          "mtpruning/r38_r1/pruning/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 35,
+          "gpu_min": 35,
+          "new_free_generation_requests": 480
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "X02": {
+      "task_id": "R38-R1-X02",
+      "native_issue": 82,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-E01",
+          "R38-R1-X01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/x02/",
+          "scripts/r38_r1/x02/",
+          "tests/r38_r1/x02/",
+          "mtpruning/r38_r1/quant_runtime/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 35,
+          "gpu_min": 35,
+          "new_free_generation_requests": 192
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "J01": {
+      "task_id": "R38-R1-J01",
+      "native_issue": 83,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Consume only actually admitted lawful data and exact JIT evidence at this limited research tier; no new rights or dispatch.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-E01",
+          "R38-R1-D02",
+          "R38-R1-P01",
+          "R38-R1-X02"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/j01/",
+          "scripts/r38_r1/j01/",
+          "tests/r38_r1/j01/",
+          "mtpruning/r38_r1/integration/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 35,
+          "gpu_min": 40,
+          "new_free_generation_requests": 384
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "TERMINAL_ONLY"
+      }
+    },
+    "Q01": {
+      "task_id": "R38-R1-Q01",
+      "native_issue": 84,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Keep original unique-candidate native200 qualification and all thresholds; research scope does not grant product qualification or allow native200 feedback. No Q01 policy or numerical changes.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-J01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/q01/",
+          "scripts/r38_r1/q01/",
+          "tests/r38_r1/q01/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 30,
+          "new_free_generation_requests": 606
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "Q02": {
+      "task_id": "R38-R1-Q02",
+      "native_issue": 85,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Restore actual #13 private custody/nonoverlap, protected exclusion proof against every consumed research group/exposure (including fit, eval, optional, calibration/selection, table lineage) as applicable under #13 with authorized independent custodian; don't read private controls in this role. If custody or nonoverlap fails/unknown, HOLD or formal NO_GO as original; any invalid research evidence must be quarantined and no formal qualification. Original human and resource/quality requirements remain; zero cap until separately authorized.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-Q01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/q02/",
+          "scripts/r38_r1/q02/",
+          "tests/r38_r1/q02/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 0,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "POSITIVE"
+      }
+    },
+    "Z01": {
+      "task_id": "R38-R1-Z01",
+      "native_issue": 86,
+      "append_authority_refs": [
+        "#30/7522881876",
+        "qualification-delta.json"
+      ],
+      "append_common_constraint_ref": "qualification-delta.json#qualification",
+      "append_task_clarification": "Record actual research-only and deferred private qualification status, source provenance and exposure scope. Do not close unresolved Q02 HOLD, claim product qualification, or change historical prefix.",
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01",
+          "R38-R1-N01",
+          "R38-R1-N02",
+          "R38-R1-L01",
+          "R38-R1-D01",
+          "R38-R1-M01",
+          "R38-R1-X01",
+          "R38-R1-C01",
+          "R38-R1-C02",
+          "R38-R1-C03",
+          "R38-R1-C04",
+          "R38-R1-E01",
+          "R38-R1-D02",
+          "R38-R1-M02",
+          "R38-R1-P01",
+          "R38-R1-X02",
+          "R38-R1-J01",
+          "R38-R1-Q01",
+          "R38-R1-Q02"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/z01/",
+          "scripts/r38_r1/z01/",
+          "tests/r38_r1/z01/",
+          "docs/research/experience/hy-mt3-r27-r32.jsonl"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 30,
+          "gpu_min": 0,
+          "new_free_generation_requests": 0
+        },
+        "review_policy": "required",
+        "required_gates": [
+          "concern"
+        ],
+        "dependency_mode": "TERMINAL_ONLY"
+      }
+    }
+  }
+}
