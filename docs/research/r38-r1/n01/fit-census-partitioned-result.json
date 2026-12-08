@@ -1,0 +1,173 @@
+{
+  "chosen_layout": {
+    "concatenated_width": 128,
+    "conservative_table_train_bytes": 47185920,
+    "dtype": "FP16",
+    "embedding_dim_per_row": 32,
+    "heads_per_order": 2,
+    "layer": 15,
+    "limits": "Table only; gate, projections, activations, KV, base model and allocator excluded; actual runtime preflight mandatory. Not savings.",
+    "orders": [
+      2,
+      3
+    ],
+    "partitions": 4,
+    "rows_per_partition_by_order": {
+      "2": 8192,
+      "3": 32768
+    },
+    "table_parameters": 2621440,
+    "table_weight_bytes": 5242880,
+    "total_rows": 81920
+  },
+  "decimal_alias_classes": 35,
+  "decimal_alias_ids": 35,
+  "direction_stats": {
+    "my-zh": {
+      "counts": {
+        "groups": 55,
+        "response_tokens": 906,
+        "tokens": 10682
+      },
+      "response_position_support": {
+        "2": {
+          "distinct_keys": 829,
+          "fraction": 0.11589403973509933,
+          "positions": 906,
+          "singleton_group_keys": 801,
+          "supported_by_other_direction_fit_group": 74,
+          "supported_by_other_fit_group": 105,
+          "supported_by_other_same_direction_fit_group": 95
+        },
+        "3": {
+          "distinct_keys": 840,
+          "fraction": 0.08388520971302428,
+          "positions": 906,
+          "singleton_group_keys": 830,
+          "supported_by_other_direction_fit_group": 64,
+          "supported_by_other_fit_group": 76,
+          "supported_by_other_same_direction_fit_group": 74
+        }
+      }
+    },
+    "zh-my": {
+      "counts": {
+        "groups": 55,
+        "response_tokens": 7579,
+        "tokens": 10475
+      },
+      "response_position_support": {
+        "2": {
+          "distinct_keys": 767,
+          "fraction": 0.9854862119013063,
+          "positions": 7579,
+          "singleton_group_keys": 107,
+          "supported_by_other_direction_fit_group": 7225,
+          "supported_by_other_fit_group": 7469,
+          "supported_by_other_same_direction_fit_group": 7355
+        },
+        "3": {
+          "distinct_keys": 2497,
+          "fraction": 0.8918063069006466,
+          "positions": 7579,
+          "singleton_group_keys": 800,
+          "supported_by_other_direction_fit_group": 5851,
+          "supported_by_other_fit_group": 6759,
+          "supported_by_other_same_direction_fit_group": 6227
+        }
+      }
+    }
+  },
+  "distinct_observed_token_ids": 1279,
+  "fit_record_reconstruction": {
+    "fit_directions": {
+      "my-zh": 55,
+      "zh-my": 55
+    },
+    "fit_mismatches": [],
+    "fit_rows": 110,
+    "fit_verified": 110,
+    "model_execution": "NOT_RUN",
+    "source_text_printed": false,
+    "status": "PASS"
+  },
+  "gpu_minutes": 0,
+  "model_execution": "NOT_RUN",
+  "new_model_requests": 0,
+  "overall": {
+    "2": {
+      "distinct_keys": 2636,
+      "keys_with_2plus_groups": 790,
+      "occurrences": 20937,
+      "singleton_group_keys": 1846
+    },
+    "3": {
+      "distinct_keys": 5197,
+      "keys_with_2plus_groups": 1973,
+      "occurrences": 20827,
+      "singleton_group_keys": 3224
+    }
+  },
+  "partitioned_collision": {
+    "2": {
+      "all_keys": 2636,
+      "heads": [
+        {
+          "active_rows": 2259,
+          "head": 0,
+          "recurring_collision_fraction": 0.07088607594936709,
+          "recurring_collision_keys": 56,
+          "recurring_contaminated_fraction": 0.2468354430379747,
+          "recurring_contaminated_keys": 195
+        },
+        {
+          "active_rows": 2267,
+          "head": 1,
+          "recurring_collision_fraction": 0.06962025316455696,
+          "recurring_collision_keys": 55,
+          "recurring_contaminated_fraction": 0.26962025316455696,
+          "recurring_contaminated_keys": 213
+        }
+      ],
+      "joint_collision_keys": 0,
+      "joint_recurring_contaminated": 0,
+      "recurring_keys": 790
+    },
+    "3": {
+      "all_keys": 5197,
+      "heads": [
+        {
+          "active_rows": 4807,
+          "head": 0,
+          "recurring_collision_fraction": 0.06234161175874303,
+          "recurring_collision_keys": 123,
+          "recurring_contaminated_fraction": 0.15306639635073493,
+          "recurring_contaminated_keys": 302
+        },
+        {
+          "active_rows": 4807,
+          "head": 1,
+          "recurring_collision_fraction": 0.05676634566649772,
+          "recurring_collision_keys": 112,
+          "recurring_contaminated_fraction": 0.151545869234668,
+          "recurring_contaminated_keys": 299
+        }
+      ],
+      "joint_collision_keys": 0,
+      "joint_recurring_contaminated": 0,
+      "recurring_keys": 1973
+    }
+  },
+  "prefix_causality_checks": 21047,
+  "selection_rule": "One asymmetric follow-up after preserved uniform negative: 8192 rows for each 2gram head and32768 for each 3gram head; unchanged per-head recurring-to-recurring <=10% criterion; count singleton contamination and joint collisions separately. 25% more rows than uniform16384, no further sweep. No quality/generalization proof.",
+  "source_evaluation_rows_consumed": 0,
+  "source_fit_groups": 110,
+  "status": "ACTUAL_FIT_ONLY_ENGRAM_CENSUS_LAYOUT_CANDIDATE",
+  "tokenizer_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+  "versions": {
+    "numpy": "2.2.6",
+    "tokenizers": "0.22.2",
+    "transformers": "5.12.1"
+  },
+  "wall_seconds": 3.999
+}

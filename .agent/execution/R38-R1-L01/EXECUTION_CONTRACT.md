@@ -7,3 +7,6 @@ Base cb0431cc3bc5f06e5bf29b62c21d94e4b57d0b16; A01 #69/7524180373; active scope 
 
 Writes: docs/research/r38-r1/l01/, scripts/r38_r1/l01/, tests/r38_r1/l01/, mtpruning/r38_r1/loop/
 CPU/GPU caps include attempts; #27 separate actual lease; no protected data, no Omni training/table/parameter fitting. Eval roles only under exact original contract. No product qualification.
+
+## Exact currentness refresh
+Base 9166a15ffd72a2627bb73e42e8a080dab730cf7b; #30/7525755862. All prior actual packed/native/cache and CUDA diagnostic results unchanged. The absolute .02 cross-shape cache gate remains failed. Continue only bounded same-token layer divergence analysis, observer effect control, no threshold waiver, no repeated full sweep. Cumulative GPU usage188.263s of900s; no reset of cap. Prior Claim superseded #70/7526593261.
