@@ -1,0 +1,6735 @@
+{
+  "aligned_payload_after": 11241688832,
+  "aligned_payload_before": 11288874752,
+  "changed_tensors": 48,
+  "data_offset": 5128224,
+  "full_model_written": false,
+  "gpu_minutes": 0,
+  "layout": {
+    "aligned_payload_after": 11241688832,
+    "aligned_payload_before": 11288874752,
+    "alignment": 32,
+    "net_aligned_payload_saved": 47185920,
+    "tensors": [
+      {
+        "changed": false,
+        "name": "output.weight",
+        "new_bytes": 202997760,
+        "new_type": 14,
+        "old_bytes": 202997760,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "output_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "token_embd.weight",
+        "new_bytes": 139198464,
+        "new_type": 12,
+        "old_bytes": 139198464,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.0.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.ffn_down.weight",
+        "new_bytes": 28311552,
+        "new_type": 1,
+        "old_bytes": 28311552,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.ffn_gate.weight",
+        "new_bytes": 28311552,
+        "new_type": 1,
+        "old_bytes": 28311552,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.0.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.0.ffn_up.weight",
+        "new_bytes": 28311552,
+        "new_type": 1,
+        "old_bytes": 28311552,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.1.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.1.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.2.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.2.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.3.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.3.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.4.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.4.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.5.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.5.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.6.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.6.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.7.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.7.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.8.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.8.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.9.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.9.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.10.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.10.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.11.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.11.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.12.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.12.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.13.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.13.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.14.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.14.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.15.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.15.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.16.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.16.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.17.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.17.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.18.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.18.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.19.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.19.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.20.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.20.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.21.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.21.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.22.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.22.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.23.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.23.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.24.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.24.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.25.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.25.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.26.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.26.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.27.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.27.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.28.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.28.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.29.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.29.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.30.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.30.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.31.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.31.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.32.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.32.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.33.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.33.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.34.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.34.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.35.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.35.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.36.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.36.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.37.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.37.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.38.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.38.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.39.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.39.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.40.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_down_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.40.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.41.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.41.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.42.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.42.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.43.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.43.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.44.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.44.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.45.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.45.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.46.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.46.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_k.weight",
+        "new_bytes": 2097152,
+        "new_type": 1,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_k_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_output.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_q.weight",
+        "new_bytes": 16777216,
+        "new_type": 1,
+        "old_bytes": 16777216,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.attn_q_norm.weight",
+        "new_bytes": 512,
+        "new_type": 0,
+        "old_bytes": 512,
+        "old_type": 0
+      },
+      {
+        "changed": true,
+        "name": "blk.47.attn_v.weight",
+        "new_bytes": 1114112,
+        "new_type": 8,
+        "old_bytes": 2097152,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.exp_probs_b",
+        "new_bytes": 256,
+        "new_type": 0,
+        "old_bytes": 256,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_down_exps.weight",
+        "new_bytes": 82575360,
+        "new_type": 14,
+        "old_bytes": 82575360,
+        "old_type": 14
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_down_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_gate_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_gate_inp.weight",
+        "new_bytes": 524288,
+        "new_type": 0,
+        "old_bytes": 524288,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_gate_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_norm.weight",
+        "new_bytes": 8192,
+        "new_type": 0,
+        "old_bytes": 8192,
+        "old_type": 0
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_up_exps.weight",
+        "new_bytes": 56623104,
+        "new_type": 12,
+        "old_bytes": 56623104,
+        "old_type": 12
+      },
+      {
+        "changed": false,
+        "name": "blk.47.ffn_up_shexp.weight",
+        "new_bytes": 3145728,
+        "new_type": 1,
+        "old_bytes": 3145728,
+        "old_type": 1
+      }
+    ]
+  },
+  "limits": "Actual full 48 value projection quantization, not full GGUF export or quality/speed; Q/K/O, all routed tensors and all other bytes preserved by plan only. Exact final metadata and sidecar accounting required at X02.",
+  "max_relative_weight_l2": 0.005522491410374641,
+  "mean_relative_weight_l2": 0.005410043241378541,
+  "model_execution": "NOT_RUN",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "native_quantizer_sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+  "old_file_bytes": 11294002976,
+  "projected_same_metadata_file_bytes": 11246817056,
+  "projected_saving_bytes": 47185920,
+  "rows": [
+    {
+      "name": "blk.0.attn_v.weight",
+      "native_q8_sha256": "0575d99eb93e13461820110c7e39cf05a92118a3cc2acca7afd11b8c6e195c86",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005458242259919643,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "e3dfb1a87536923efe46383085938cb9f8cc51ddd525b567e3280d66bd0ccd24"
+    },
+    {
+      "name": "blk.1.attn_v.weight",
+      "native_q8_sha256": "f25acb55e840c3d3e806a737fcb0c450db255f2ca1e1caa8e025a30d86265ffa",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005385635886341333,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "ac2cae1cab8c76ed9fe5944fc83e0a38fa7d54171c863758b9cec2a22d9a29d7"
+    },
+    {
+      "name": "blk.2.attn_v.weight",
+      "native_q8_sha256": "e3e9e51fe5fb90bfdf03e7520d4aaf41deb02503fe35a93227e8f8732e090086",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005385138560086489,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "a1593ad10476d6350ad8c848edf9e0774839c16ef8db0fcf3939d8ef3f2ff60a"
+    },
+    {
+      "name": "blk.3.attn_v.weight",
+      "native_q8_sha256": "7582395a30a8de760b9fd1a85e7eda2e00ecaf5c635855e68bfadec7ed9caefe",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.00545505853369832,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "13aae49683727b28f807b0888c2a8cecdcadb7632a1ba63fae5782f97aeceb42"
+    },
+    {
+      "name": "blk.4.attn_v.weight",
+      "native_q8_sha256": "fb2fb69295c7c7534fad8da0d33e4619fcc891757940c49cc40229bab21464c4",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005397122353315353,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "fa5b84400b56ce3e591bbf306b824021da78d1ba1ff4f6c621b84d4df2459873"
+    },
+    {
+      "name": "blk.5.attn_v.weight",
+      "native_q8_sha256": "3963ac4394ca8e110ef559ae484b1f731b6b22892996ae0703dd7053376104a1",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005373914260417223,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "8f230a62dd7c65a1a4586d7bcbc968444fe0949dc22e5e80b921170ced5ffb53"
+    },
+    {
+      "name": "blk.6.attn_v.weight",
+      "native_q8_sha256": "ff550672f4ec930ca251de65f20397c8e03091a5a798c270a87ab21f72569d72",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005397401284426451,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "ac2246f972af4563b10d9e1a921cba8ca8fcc9a8229acc393f4cae1ed28a1435"
+    },
+    {
+      "name": "blk.7.attn_v.weight",
+      "native_q8_sha256": "ca4479b6fde044bbc52001a5647c2dff964cfed9f5498d94a2af013ca38ac05f",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005419855006039143,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "a947a8ddb79854685ff8bd2a278f986030bdfa8def2ca7c286e4fd183af16f32"
+    },
+    {
+      "name": "blk.8.attn_v.weight",
+      "native_q8_sha256": "e30416d37788d16bca6b030404111aa4e7250d7f2bd8cedd1a354146df5c55d5",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005440786946564913,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "1fe2bd4e89d770db820805b1424bce35d5162360edc2aff0ef12fd8c99883a44"
+    },
+    {
+      "name": "blk.9.attn_v.weight",
+      "native_q8_sha256": "852d4c21d882ba460d66a10c769ffd7fd73f0cb3e46d22fc030ef9b5fd62d916",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005421880166977644,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "34997bfb5fa62b2638d73996975f2b21016170eaf212343381b28380519f9a43"
+    },
+    {
+      "name": "blk.10.attn_v.weight",
+      "native_q8_sha256": "9ad72bc1d929f7ea174b5980d1e94a63bfaaedadecb5a55e7364f417838e77d4",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005376138724386692,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "6109fb1b70c80463d0802591c356c277e860ad37d22d1a446d0d98561760db7e"
+    },
+    {
+      "name": "blk.11.attn_v.weight",
+      "native_q8_sha256": "c30a14a31cc279f4c8e3cc4ddeb7fa8ffbe7765c58b89c1f4b10b852c1757d10",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005392387975007296,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "b30c165c0d1f89a6d4d1cda0aed66bc360f3cb0884d56977d955311228905aca"
+    },
+    {
+      "name": "blk.12.attn_v.weight",
+      "native_q8_sha256": "91c9c99fd7238b77ef56ac93a8a5086ee30d0a9dd285d5ecc45fd5d4a5aace0a",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005395029205828905,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "cde83e15dbecce4982ae2e81e2940ac439dea28af0c82a962e3c11226b20c987"
+    },
+    {
+      "name": "blk.13.attn_v.weight",
+      "native_q8_sha256": "20382fe71246fdc4bb85441b3130b5118e5322cae1b0434f1ff599e40e2a1812",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005402144975960255,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "22a97967a911d672ad0a644bb60077a69c2ad74aa5abbef3d86eed523c6cb5ca"
+    },
+    {
+      "name": "blk.14.attn_v.weight",
+      "native_q8_sha256": "8be10b7eb6c4af17a7efcbfc0691d29a6e4204519004f2f484fde3eec997c8a7",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005410070065408945,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "4f96f0fc20897cf18d0b3362f210a80ba7be80479e4b225bc92a034b79cb2c33"
+    },
+    {
+      "name": "blk.15.attn_v.weight",
+      "native_q8_sha256": "c155bb50c4643d184a09d8cfa60b0637daea5bf5072d3402de20ec74dab9bb6a",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005404731724411249,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "e9361ec9b5d412b0b2a988241bcd96f07560dda9f637aaeb0ad71e84baeb986b"
+    },
+    {
+      "name": "blk.16.attn_v.weight",
+      "native_q8_sha256": "8bfb766ae5a6fd095024ef4af9a0b1022bd6a87ef5c2c99c49a6b77cb2dd095d",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005413488019257784,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "cf7a1ca6f0e07ba0289b0b7ae26b45fbe1529463c5f6a5925165307298bc8337"
+    },
+    {
+      "name": "blk.17.attn_v.weight",
+      "native_q8_sha256": "5095d793022aabe877be8b788909605a419d256ccb4f8274cf9f45d41c6e59b9",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005423020571470261,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "706f81650339826129b29ec046317f5c4ae7c869c4e6ed4c0194000bfcf060f9"
+    },
+    {
+      "name": "blk.18.attn_v.weight",
+      "native_q8_sha256": "a9b7c9c9bf5cc584a0388bc53c22fc7bdd6a3c64d91b8e28607e9c2c299a6c8e",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005409155040979385,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "61f55da76297ded81144fc841e1b8c95bba54f458cb8bda00bb706b4a8d308fe"
+    },
+    {
+      "name": "blk.19.attn_v.weight",
+      "native_q8_sha256": "394933f5524f18f5917f29fccda070f409b7abb142e66d6399c85db26e365dfe",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005428144242614508,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "2640a105df161c2f128c0e8dffd36c0552f35fe9e7594833c2d867a00d7bd756"
+    },
+    {
+      "name": "blk.20.attn_v.weight",
+      "native_q8_sha256": "a8ab968b0ca0f5d5a240b6ec2badda4d9394314e0a0b87e3ade7f3373c2b2694",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005416290834546089,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "a5d660756a40cf8bb3042c1a45b8b83fa5adfcb9f17979fcb693c00615e4b531"
+    },
+    {
+      "name": "blk.21.attn_v.weight",
+      "native_q8_sha256": "a244b1d92c797799b916a54376167339fad743145950fa370fecaf6cab780556",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005425581242889166,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "330c5f446e1fb622f38e20f22ff9ea3805415dac7178294291299e6b2fca29fa"
+    },
+    {
+      "name": "blk.22.attn_v.weight",
+      "native_q8_sha256": "8367c08982cbcc57a6817d25de4fa7c642ae254bf06666e5f92228ecbfbcfce7",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005421009846031666,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "7ec35a1cf635884c5de0afe3c5ddc9243380724c5e0a74103369368915e93f1b"
+    },
+    {
+      "name": "blk.23.attn_v.weight",
+      "native_q8_sha256": "959338cb49a4c7b2e6cdca6ea7cef29796a26d61bb439d0cdd1f206e3137dc30",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005434125196188688,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "6d005c55262562eb535526921a7094813cf849aba45a313b274cc8a895ceb228"
+    },
+    {
+      "name": "blk.24.attn_v.weight",
+      "native_q8_sha256": "edbb7d4c2794e1fb00e57a342ffe3a96deca2ce4e9ddf3c4b15035debb07fa45",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0054222652688622475,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "c3e46249dfb96fbe217bfc9354375192f0a6d7bde39191615ae6ef019870fb5c"
+    },
+    {
+      "name": "blk.25.attn_v.weight",
+      "native_q8_sha256": "0cee334368c4b6a2996f6965887b4946ac7561cb20e4c7feaad0de3ee7410d73",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005469964351505041,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "6a639e3f7216398d2b5180ca020fb7bccff13586e4eb3114bd2a42872971b306"
+    },
+    {
+      "name": "blk.26.attn_v.weight",
+      "native_q8_sha256": "eb8c333c391841ab5a3159e215296e29b5de8d3fdb87f36b83afd76472261757",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0053886836394667625,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "3e9e719e774972eac34c767287abfe15e738b8d86f8fd119be73bcc634168cd8"
+    },
+    {
+      "name": "blk.27.attn_v.weight",
+      "native_q8_sha256": "80b90ce087a7da7bb5fbd4497d8d79bbf1197af0b3a93f7dd89d7287cc6e0e00",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005423975642770529,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "a4ef45533fab9aa36f07ca4aeb1345efadb0814c68fe89d4f9a3218fbf3d3699"
+    },
+    {
+      "name": "blk.28.attn_v.weight",
+      "native_q8_sha256": "cc8349b9ef0ec67e03252e96184d436fac3be7c5a90c0296308e10c1ae8052bb",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005363960284739733,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "11546129e993e9b6f9c3f22d99ce01fca516b0974401c37c83c3cc06566994b1"
+    },
+    {
+      "name": "blk.29.attn_v.weight",
+      "native_q8_sha256": "da7f7dffa1aa2a8be465a98a618706a337fef0dd60effbd07ced98bc03d7cfb5",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005365401040762663,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "9819b5d3e85a7d12e3ca61e216914db077f219e8c8ace0597d10472d45c07049"
+    },
+    {
+      "name": "blk.30.attn_v.weight",
+      "native_q8_sha256": "acdeed9754044eec9f3fd39fb098565b5f41331ebaf9cff7e58ef355df2e61d9",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005522491410374641,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "8b20a263eb97385e019bdff3743f291ec17aa72da49a8c5560de3cc64efbc4f4"
+    },
+    {
+      "name": "blk.31.attn_v.weight",
+      "native_q8_sha256": "c42f25d200a2bcec702309cf34cd1d5531cea0731178ff18827595c0bff8988a",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005425512325018644,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "db320818ab99bfc6bf35593e74d6b8a24a14676df51209611e4aed86e87374e3"
+    },
+    {
+      "name": "blk.32.attn_v.weight",
+      "native_q8_sha256": "6baac618b0b4b8de7fb03be9f5635eab1b19ed9888b3878dd6a93ecc18ec0168",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005434608552604914,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "f8eb3cb83c62aa8b5330479b9e2c56c0027813c13ec545637d9f93024a494305"
+    },
+    {
+      "name": "blk.33.attn_v.weight",
+      "native_q8_sha256": "18b4c719f56fcfe58d3765bc33a97061e51a1e43f852e114f2c2c1cb3e6fbae5",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005394117906689644,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "b309bcfb328f38fb3686979378ddb37e3e530b43205c97941c572647e73916e7"
+    },
+    {
+      "name": "blk.34.attn_v.weight",
+      "native_q8_sha256": "ab566c6691dfa67b16cd016e629cd37ec0052cc2052e8e0e881cb47dba467d1b",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005380537826567888,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "ab21ad3df3cdbffbc0b57f59e684b602fb689f4de9c51cbc0d5c3c678813296c"
+    },
+    {
+      "name": "blk.35.attn_v.weight",
+      "native_q8_sha256": "41aeeddb58f04801b9a0e560e06b02536be3ccba61a33db57d5cb0d0769c6079",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0054170177318155766,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "9233cfb769bb91384495d557ef9f9bbc6dc7da69aa6faf90e80ae684faccc421"
+    },
+    {
+      "name": "blk.36.attn_v.weight",
+      "native_q8_sha256": "e600b9cf43454d1f966bd7468540b90a045d625111745523313a0cdcf02eaee5",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005392702296376228,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "d030dc1e4275aa9848ea4dee88bc8410482277cf347d32af69e63071ee899463"
+    },
+    {
+      "name": "blk.37.attn_v.weight",
+      "native_q8_sha256": "ca30c91b70fdb7ee3cc558ab2a7145db320d265811e6bcb086e565a2e7477ed0",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005390238016843796,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "3ddbd29c692c14ece7a011af816f9b837c938338300c7c3ecd55b8f13b66a7a2"
+    },
+    {
+      "name": "blk.38.attn_v.weight",
+      "native_q8_sha256": "bc86c7218cc85d20750489d8314b96ca0a2526f955de8f6258ef1799df8f5270",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005416179541498423,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "6f2d4bbcaf759963a97cbd3cf45595e1e5cb895127552095a02a13e484d0c049"
+    },
+    {
+      "name": "blk.39.attn_v.weight",
+      "native_q8_sha256": "0953edd152056f3344a29a15958a6a7aa389eaf42d29201b86d6d4580adf2db9",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005404884926974773,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "3608831225390bcf84e3ac216a5301993492e9631e7c76a2f895e3999d917a7c"
+    },
+    {
+      "name": "blk.40.attn_v.weight",
+      "native_q8_sha256": "a670719826b5a7166ac49d918ba2adae2e4cc1c7be4205539aa018a7c8c9ac89",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0054251267574727535,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "98b11f0c37f3bd10e3c12ff803d0ff3dd912711d744c773ef99f16f8fa035aba"
+    },
+    {
+      "name": "blk.41.attn_v.weight",
+      "native_q8_sha256": "a8b6fa128d08fa075c7a8361233381f5e819c36f9707d2b03696f6d80e522bf3",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005393221974372864,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "7cc1b625547965aa99d64e81a7b1c5e23c31d69e39e4b2c15b4b51b6344312eb"
+    },
+    {
+      "name": "blk.42.attn_v.weight",
+      "native_q8_sha256": "d26e295877761e535655d15e17bbdaf1549f8f6fdedf8a09df4142e6aa21cf30",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0053909095004200935,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "333097bf3bfecdab375e8bd9e18572c738643fa65e3d3244227a77494a62ef83"
+    },
+    {
+      "name": "blk.43.attn_v.weight",
+      "native_q8_sha256": "959215a4894b8444c83a1a668ec393b790773465b113118f57f7a2462df0cfe3",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.0053942203521728516,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "cea20e267b13ab99447badf24d84bc9d4b050be7655b1135ae9cb32caa0bd00b"
+    },
+    {
+      "name": "blk.44.attn_v.weight",
+      "native_q8_sha256": "1630e2d73b58c9792a4450896ce46ed0ec065d394ff20a31dc3cc5b03ca1a6be",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005389143247157335,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "bc53422c00abd627e4967d8a931c4a5bb0959b46a783c30ec70a25b668053f82"
+    },
+    {
+      "name": "blk.45.attn_v.weight",
+      "native_q8_sha256": "0190190aa804b9346dea438b7b8dbf3560426bb16172049e1643f751f9e5ea78",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005387152545154095,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "711c00d06059cb352ddc06f2a781ef6953528e69e94ea4a5d8204bed5c9015f4"
+    },
+    {
+      "name": "blk.46.attn_v.weight",
+      "native_q8_sha256": "60b561d652d81f104ef0aa68d3f6e9affa980205d34d7ab0d785e10048b31389",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005380799528211355,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "e49057678823018efcbf1e8e44ed5cdbf2559055d7a6f67a0370d65910e1ef34"
+    },
+    {
+      "name": "blk.47.attn_v.weight",
+      "native_q8_sha256": "7050a0dd9b28c4f276322c2665abc7a8fc1c9e7300d9b4cbe8a7eafee7b3839c",
+      "new_bytes": 1114112,
+      "old_bytes": 2097152,
+      "relative_weight_l2": 0.005422607995569706,
+      "shape": [
+        2048,
+        512
+      ],
+      "source_f16_sha256": "89934bcbcc429fb6d3336aef9121cad368f63e08598cf7c4e6787a91eb8f5531"
+    }
+  ],
+  "runtime_support_evidence": "EXP287 native Q8 slices and EXP291 actual native mixed Q8 attention load; exact current combined F11 layout/runtime not executed",
+  "status": "ACTUAL_FULL_VALUE_PROJECTION_Q8_LAYOUT_CANDIDATE",
+  "untouched_tensor_count": 718,
+  "wall_seconds": 20.045
+}
