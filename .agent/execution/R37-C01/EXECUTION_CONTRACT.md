@@ -1,0 +1,2 @@
+# C01 R37.1 terminal-only composition decision
+Exact A01 terminal #51/7517228178; L02/N02 skips #52/7517264906 #53/7517267231. No independently passing L/N branch, no D candidate. Frozen common contract inherited. Execute only CPU no-candidate decision; original aggregate cap unchanged, zero new GPU/request/training; no model or protected control access. No composition or causal interaction claim. Independent required concern review.
