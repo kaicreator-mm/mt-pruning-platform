@@ -1,0 +1,80 @@
+{
+  "arms": [
+    "original",
+    "off",
+    "zero",
+    "nonzero",
+    "reject"
+  ],
+  "assets": {
+    "nonzero": {
+      "projection.f32": {
+        "bytes": 2170884,
+        "sha256": "29866ec44d9f43d184f4b632a8182282dc84c934b5f25b45c6858b142edc0417"
+      },
+      "support.txt": {
+        "bytes": 105588,
+        "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e"
+      },
+      "table.f16": {
+        "bytes": 5242880,
+        "sha256": "c2c95bb041e8aaf18b43174bae852fe11204ba12123a97e79fdf2c0909afc325"
+      }
+    },
+    "reject": {
+      "projection.f32": {
+        "bytes": 2170884,
+        "sha256": "29866ec44d9f43d184f4b632a8182282dc84c934b5f25b45c6858b142edc0417"
+      },
+      "support.txt": {
+        "bytes": 486,
+        "sha256": "45a49bb4ac0569506d4528bb345eb72adb61bb2ba0e4dafae3317dfbc74b8997"
+      },
+      "table.f16": {
+        "bytes": 5242880,
+        "sha256": "c2c95bb041e8aaf18b43174bae852fe11204ba12123a97e79fdf2c0909afc325"
+      }
+    },
+    "zero": {
+      "projection.f32": {
+        "bytes": 2170884,
+        "sha256": "0d00dca1786ff57bcc06902c5c6429b8a6d2858835f3ec1bcbcd4d08c3cf48e1"
+      },
+      "support.txt": {
+        "bytes": 105588,
+        "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e"
+      },
+      "table.f16": {
+        "bytes": 5242880,
+        "sha256": "c2c95bb041e8aaf18b43174bae852fe11204ba12123a97e79fdf2c0909afc325"
+      }
+    }
+  },
+  "cache_comparison": "same-schedule reset/rewind exact; cross-shape error reported, not L01 qualification",
+  "engram_library_sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+  "fit_rows": [
+    {
+      "direction": "my-zh",
+      "group": "ALT_ARTICLE:88841",
+      "supported_orders": 421,
+      "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+      "tokens": 253
+    },
+    {
+      "direction": "zh-my",
+      "group": "ALT_ARTICLE:181212",
+      "supported_orders": 426,
+      "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+      "tokens": 249
+    }
+  ],
+  "input_sha256": "98f3229318cc85fccaa449461f867a7f928230d4c155b10a3e80f677487bbf8c",
+  "lookup_counts": "exact Python per batch including rewind/reset",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "nonzero_min_relative_l2": 1e-07,
+  "original_library_sha256": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
+  "runner_sha256": "68825cc2b5662ab45de8c6b7e2508293079276f25d95daf4b1e4d6ba721d6510",
+  "same_schedule_off_zero_reject": "BIT_EXACT",
+  "scope": "single context process, fixture table and projection weights, exact fit-only support; no learned native adapter or quality claim",
+  "source_sha256": "7943f330991e2d3372ead4e47d541733c7e2afbffdc368bec3bcfc5a0d1764e8"
+}
