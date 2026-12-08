@@ -1,0 +1,100 @@
+{
+  "actual_per_position_index_mask": "NOT_RUN",
+  "baseline_absolute_fail_count": 100,
+  "cumulative_known_gpu_seconds": 293.748,
+  "experience": [
+    "Actual trained native load and nonzero output changes do not establish isolated module benefit or qualify the model.",
+    "Zero and reject show equal maximum token-schedule deviation; preserve paired negative evidence without threshold relaxation or new backend precision sweep.",
+    "Full-position gate catches failures that sparse final-position checks can miss.",
+    "Cooperative lock refusal is not an experimental result; actual lease accounted separately."
+  ],
+  "failed": {
+    "reject": [
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.002821666416163133,
+        "D": 0.002821666416163133,
+        "argmax_equal": true,
+        "direction": "my-zh",
+        "extension_absolute": 0.04464383057812893,
+        "pass": false,
+        "position": 228,
+        "row": 0
+      },
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.0025992926087971863,
+        "D": 0.0025965412105517613,
+        "argmax_equal": true,
+        "direction": "my-zh",
+        "extension_absolute": 0.06677577986319135,
+        "pass": false,
+        "position": 185,
+        "row": 1
+      },
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.002329028343007213,
+        "D": 0.002329028343007213,
+        "argmax_equal": true,
+        "direction": "zh-my",
+        "extension_absolute": 0.019229163268214458,
+        "pass": false,
+        "position": 244,
+        "row": 2
+      }
+    ],
+    "zero": [
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.002821666416163133,
+        "D": 0.002821666416163133,
+        "argmax_equal": true,
+        "direction": "my-zh",
+        "extension_absolute": 0.04464383057812893,
+        "pass": false,
+        "position": 228,
+        "row": 0
+      },
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.0025992926087971863,
+        "D": 0.0025965412105517613,
+        "argmax_equal": true,
+        "direction": "my-zh",
+        "extension_absolute": 0.06677577986319135,
+        "pass": false,
+        "position": 185,
+        "row": 1
+      },
+      {
+        "A_chunk": 0.0,
+        "A_token": 0.002329028343007213,
+        "D": 0.002329028343007213,
+        "argmax_equal": true,
+        "direction": "zh-my",
+        "extension_absolute": 0.019229163268214458,
+        "pass": false,
+        "position": 244,
+        "row": 2
+      }
+    ]
+  },
+  "gates": {
+    "cache_exact": true,
+    "memory": true,
+    "off_exact": true,
+    "reject_bounded": false,
+    "trained_context2048": true,
+    "zero_bounded": false
+  },
+  "job": "job_01M9BHDD190042MK6K0ZY8G5Q0",
+  "lease_seconds": 81.963,
+  "local_bridge": "NOT_RUN",
+  "model_quality": "NOT_RUN",
+  "plan_sha256": "2b8a2bfb3fb4b23d496180fc592b3cf09b56363f7351f7f010472ab030f93796",
+  "positions": 103,
+  "refused_job": "job_01M9BHBK2B002W87HY4Y82NZRZ",
+  "result_sha256": "759641db5534ff507f3fc9d62157cd4322a7d9ebcc8d3e313ffdfa270c8664b4",
+  "status": "HOLD_PROSPECTIVE_NATIVE_GATE_FAIL"
+}
