@@ -114,6 +114,13 @@ class DonorMigrationTests(unittest.TestCase):
         self.assertEqual(NATIVE.BANK_SHAPES["down"], (64, 2048, 768))
         self.assertTrue(all(shape[0] == 64 for shape in NATIVE.BANK_SHAPES.values()))
 
+    def test_lease_empty_mt_units_quote_is_normalized_without_bypass(self):
+        state = TRAIN.parse_lease_bytes(b'{"project":"mt-pruning-platform","mt_units":"""","mt_procs":0}')
+        self.assertEqual(state["mt_units"], "")
+        self.assertTrue(state["normalized_empty_mt_units"])
+        with self.assertRaises(AssertionError):
+            TRAIN.parse_lease_bytes(b'{"mt_units":"bad""}')
+
     def test_donor_instrumentation_counts_deleted_experts(self):
         class FakeProvider:
             def __init__(self):

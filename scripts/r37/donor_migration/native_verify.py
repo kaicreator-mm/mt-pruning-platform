@@ -47,7 +47,14 @@ def write_json(path, value):
 
 
 def lease(batch):
-    state = json.loads((pathlib.Path.home() / ".cache/v100-shared-lease/lease.json").read_text())
+    path = pathlib.Path.home() / ".cache/v100-shared-lease/lease.json"
+    raw = path.read_bytes()
+    try:
+        state = json.loads(raw)
+    except json.JSONDecodeError:
+        assert raw.count(b'"mt_units":""""') == 1, raw[:512]
+        state = json.loads(raw.replace(b'"mt_units":""""', b'"mt_units":""'))
+        state["normalized_empty_mt_units"] = True
     assert state["project"] == "mt-pruning-platform" and state["batch"] == batch and state["kind"] == "gpu", state
     assert "/" + state["unit"] + ".service" in pathlib.Path("/proc/self/cgroup").read_text(), state["unit"]
 

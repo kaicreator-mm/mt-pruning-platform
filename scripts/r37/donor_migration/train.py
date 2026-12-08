@@ -61,8 +61,18 @@ def load_module(path, name):
     return module
 
 
+def parse_lease_bytes(raw):
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        assert raw.count(b'"mt_units":""""') == 1, raw[:512]
+        state = json.loads(raw.replace(b'"mt_units":""""', b'"mt_units":""'))
+        state["normalized_empty_mt_units"] = True
+        return state
+
+
 def lease(batch, kind="gpu"):
-    state = load_json(pathlib.Path.home() / ".cache/v100-shared-lease/lease.json")
+    state = parse_lease_bytes((pathlib.Path.home() / ".cache/v100-shared-lease/lease.json").read_bytes())
     assert state["project"] == "mt-pruning-platform" and state["batch"] == batch and state["kind"] == kind, state
     assert "/" + state["unit"] + ".service" in pathlib.Path("/proc/self/cgroup").read_text(), state["unit"]
     return state
