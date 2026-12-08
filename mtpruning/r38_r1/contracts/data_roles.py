@@ -110,3 +110,38 @@ def validate_public_reservation(p):
     if any(role=="fit" for _,role,_ in wanted):
         fail("evaluation candidate source cannot be allocated to fit")
     return {"candidate_groups":len(groups),"assigned":len(p["candidates"]),"reserve":len(p["reserve"]),"admitted":0}
+
+# The activation changes timing of actual private custody, not the public
+# research role isolation gate. This is a separate, explicitly pending
+# structural validation entry. It never admits data or asserts private proof.
+PENDING_RESEARCH_STATUS = "FINAL_RESEARCH_BINDING_PENDING_INDEPENDENT_A01_ACCEPTANCE"
+CUSTODY_DEFERRED = "DEFERRED_TO_Q02_NOT_ESTABLISHED"
+
+def validate_pending_research_roles(rows, *, authority_ref, optional_requirements=None):
+    if not isinstance(authority_ref,str) or not authority_ref.strip():
+        fail("missing active qualification authority")
+    rows=list(rows)
+    for r in rows:
+        if r.get("status")!=PENDING_RESEARCH_STATUS:
+            fail("invalid pending research status")
+        if r.get("qualification_authority_ref")!=authority_ref:
+            fail("unbound qualification authority")
+        if r.get("private_custody_status")!=CUSTODY_DEFERRED:
+            fail("private custody must not be falsely established")
+        if r.get("protected_classification")!="KNOWN_NONPRIVATE_RESEARCH_SOURCE":
+            fail("unknown/known protected research source")
+        if r.get("custody_exclusion_ref")!=authority_ref:
+            fail("missing scoped deferral ref")
+        if r.get("source_corpus")=="OmniL2L":
+            if r.get("role")=="fit" or r.get("train_allowed") is not False:
+                fail("OmniL2L evaluation-only")
+            if r.get("allowed_use")!="INTERNAL_NONTRAINING_RESEARCH_EVALUATION":
+                fail("OmniL2L use restriction")
+            if r.get("raw_redistribution_allowed") is not False:
+                fail("OmniL2L raw redistribution forbidden")
+    # Call the existing structural checker on ephemeral copies only; the
+    # status translation is not a data admission and cannot change input.
+    result=validate_frozen_roles([dict(r,status="ADMITTED_RESEARCH") for r in rows],
+                                 optional_requirements=optional_requirements)
+    return dict(result,status="STRUCTURAL_BINDING_PASS_PENDING_INDEPENDENT_ACCEPTANCE",
+                new_admitted=0,private_custody_status=CUSTODY_DEFERRED)

@@ -34,3 +34,19 @@ not relaxed by this document.
 Public candidate source preparation is not final data/runner admission. A01 will
 remain nonterminal until actual availability, cross-history/custody/semantic and
 runtime witnesses are present and independently accepted.
+
+## Active R38-R1 limited research qualification
+
+Authority #30/7522881876; independent #30/7523391400; activation
+#30/7523601987 at e211989310640d7b5e99c5d6de4cec1065e25e27.
+Actual #13 private custody and formal human product qualification remain
+DEFERRED_TO_Q02_NOT_ESTABLISHED. A known nonprivate public research source
+classification is not a proof of private nonoverlap. Known or suspected
+protected conflicts HOLD; no protected access, no native200 optimization.
+Actual public fit/eval isolation, lawful use, role and history controls
+remain mandatory. OmniL2L evaluation-only: no training/distillation, lookup
+table, learned gate or other parameter fitting, raw redistribution. Keep
+attribution and license obligations; unknown original per-row lineage is
+disclosed, not legal certification. The pending role validator performs
+only structural checks without admission. A01 independent exact result
+acceptance and integration required before downstream consumption.

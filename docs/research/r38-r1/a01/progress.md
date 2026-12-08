@@ -98,3 +98,30 @@ broad capability coverage only (reviewer disclosed per-role gaps), no extra
 stratification gate or further review of accepted references. Request a
 single explicit scope decision, then targeted ADS delta if selected, and
 final A01 exact result acceptance; no overall architecture review.
+
+## Actual final A01 research binding and result-review entry
+
+Owner #30/7522881876, independent delta #30/7523391400 ACCEPT_SCOPED,
+formal activation #30/7523601987 at e211989310640d7b5e99c5d6de4cec1065e25e27;
+20 effective task pack receipts and native47/47 forward/reverse actual readback.
+Old Claim #69/7520627237 stale material #69/7523624690, superseded
+#69/7523625425, six-artifact JIT regenerated on active integration
+445fd73bbbf852c430930bf2b3d7de776ad1ea4b; pack #69/7523656359, generation2
+request #69/7523659144 and sole new claim #69/7523659890. Initial merge
+attempt lacked local identity; retry committed correctly, immediate remote
+readback raced; exact later readback verified existing pushed commit and
+resumed only remaining events, no duplicate claim. Original history retained.
+
+Actual CPU lease job_01M9B7Q8PA001J69E2Z4Q643VB exit0: 110/110 fit
+reconstructed with raw/normalized source/reference/target hashes, script
+wall .089s; actual combined254 groups, zero cross-group hash collisions,
+lease released. Inherit exact144 independent research reference/request
+binding and all prior bounded nonprivate near/variant evidence; no re-review.
+Final 254 pending research contract and shared interfaces/validator bound
+to active overlay; deterministic replay identical;58/58 cumulative tests.
+Omni134 evaluation rows and TICO10, fit110 historical ALT only. Explicit
+private custody DEFERRED_TO_Q02_NOT_ESTABLISHED, no legal/human gold or
+all-history/pretraining claim. New admitted0 until exact independent A01
+result acceptance and merge. No GPU, model, teacher calls, protected access,
+additional source review or successor dispatch. All original quality gates,
+budgets and optional JIT role separation preserved.
