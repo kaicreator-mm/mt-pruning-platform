@@ -1,0 +1,122 @@
+{
+  "new_free_generation_requests": 0,
+  "original_cache_gap": [
+    0.13518012793266873,
+    0.03182465556777722
+  ],
+  "plan_sha256": "0cdd48817deb3f0c58dc7e30e1ababa9fe7b6565bfedfc97b12b8ded8a6e0701",
+  "qualification": "NOT_ESTABLISHED",
+  "results": {
+    "cublas_f32": {
+      "absolute_cache_gate": false,
+      "exit": 0,
+      "log_sha256": "ce77768e42f82f1bd761b800f2ac249825095a22eb566d68a854a60154dcdbdd",
+      "logit_hashes": {
+        "0-chunk.f32": "0c8f4cd5a21501776fe12e419259926fd49c5e8b94169e7249d65a87f6829978",
+        "0-reset.f32": "0c8f4cd5a21501776fe12e419259926fd49c5e8b94169e7249d65a87f6829978",
+        "0-rewind.f32": "7e6119998bbc7799f579d8ffee41b17522b59e428ee2c7f928f51fcf8d476682",
+        "0-token.f32": "7e6119998bbc7799f579d8ffee41b17522b59e428ee2c7f928f51fcf8d476682",
+        "1-chunk.f32": "780667e1ab605049eaefe23f2561e768de8a960f3df630db06442d54f0b2032b",
+        "1-reset.f32": "780667e1ab605049eaefe23f2561e768de8a960f3df630db06442d54f0b2032b",
+        "1-rewind.f32": "9c758c64b992bfb8fe2cf83d23934537a5cb15122a468268a57e145ec06d53b5",
+        "1-token.f32": "9c758c64b992bfb8fe2cf83d23934537a5cb15122a468268a57e145ec06d53b5"
+      },
+      "peak_sampled_mib": 11287,
+      "rows": [
+        {
+          "chunk_reset": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          },
+          "chunk_token": {
+            "argmax_equal": true,
+            "bit_exact": false,
+            "relative_l2": 0.08065223059402227
+          },
+          "row": 0,
+          "token_rewind": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        {
+          "chunk_reset": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          },
+          "chunk_token": {
+            "argmax_equal": true,
+            "bit_exact": false,
+            "relative_l2": 0.030669831794301508
+          },
+          "row": 1,
+          "token_rewind": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      ],
+      "seconds": 8.277
+    },
+    "no_fusion": {
+      "absolute_cache_gate": false,
+      "exit": 0,
+      "log_sha256": "3bfeba4af55345a232b243d78445c74b2ed77348fd5c8f5c5ce01b4f70b1b5d2",
+      "logit_hashes": {
+        "0-chunk.f32": "01df6fbbfd785e5e2300c72235ba351f5435e5a2057266df1111fda98ab6eb9c",
+        "0-reset.f32": "01df6fbbfd785e5e2300c72235ba351f5435e5a2057266df1111fda98ab6eb9c",
+        "0-rewind.f32": "3998a0a6d7732e947fb8783aa08fee173e6e4075db70c83bfb19cb0c45a5eb61",
+        "0-token.f32": "3998a0a6d7732e947fb8783aa08fee173e6e4075db70c83bfb19cb0c45a5eb61",
+        "1-chunk.f32": "38310eafdec973b86a7197632954b912394016c7865561ef9cacfc2cc0e34108",
+        "1-reset.f32": "38310eafdec973b86a7197632954b912394016c7865561ef9cacfc2cc0e34108",
+        "1-rewind.f32": "5dff4e895c7d207e021e3e9bfe7a0f91fd72268fd895d2c4ad9e14242a677b39",
+        "1-token.f32": "5dff4e895c7d207e021e3e9bfe7a0f91fd72268fd895d2c4ad9e14242a677b39"
+      },
+      "peak_sampled_mib": 11233,
+      "rows": [
+        {
+          "chunk_reset": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          },
+          "chunk_token": {
+            "argmax_equal": true,
+            "bit_exact": false,
+            "relative_l2": 0.11578695072363698
+          },
+          "row": 0,
+          "token_rewind": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          }
+        },
+        {
+          "chunk_reset": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          },
+          "chunk_token": {
+            "argmax_equal": true,
+            "bit_exact": false,
+            "relative_l2": 0.23933076305082115
+          },
+          "row": 1,
+          "token_rewind": {
+            "argmax_equal": true,
+            "bit_exact": true,
+            "relative_l2": 0.0
+          }
+        }
+      ],
+      "seconds": 9.315
+    }
+  },
+  "status": "ACTUAL_ORIGINAL_KERNEL_SHAPE_DIAGNOSTIC"
+}

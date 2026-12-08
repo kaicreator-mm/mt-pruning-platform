@@ -1,0 +1,16 @@
+{
+  "absolute_rel_l2_limit": 0.02,
+  "no_training_or_generation": true,
+  "prior_plan_sha256": "ba559b793edf3e9c44ce2f9c5be2957b46b6a3e14cedc7355aee5c7d07a00714",
+  "prior_result_sha256": "0311a0bef1fec437752571d057387b64ecd0c9d9f01a3f7a3e8bf76b61fb69b1",
+  "scope": "same original runtime/input, isolate each existing supported CUDA switch separately; not a replacement runtime qualification",
+  "status": "FROZEN_TWO_SINGLE_FACTOR_DIAGNOSTIC",
+  "variants": {
+    "cublas_f32": {
+      "GGML_CUDA_CUBLAS_COMPUTE_TYPE": "f32"
+    },
+    "no_fusion": {
+      "GGML_CUDA_DISABLE_FUSION": "1"
+    }
+  }
+}
