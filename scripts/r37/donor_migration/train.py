@@ -393,7 +393,7 @@ def train_arm(inputs, work, arm, start, updates, batch):
     process_started = time.monotonic()
     model, reader, teacher_reader, provider = make_model(inputs, torch, np, arm == "donor")
     params, buffers = parameters_and_buffers(model)
-    _, target_hashes = mapping_and_targets(direct=model, cache=CACHE)
+    _, target_hashes = mapping_and_targets(model, CACHE)
     assert target_hashes == preflight["target_hashes"]
     frozen_hashes = {name: digest_tensor(value) for name, (value, _) in buffers.items()}
     assert frozen_hashes == preflight["frozen_hashes"]
