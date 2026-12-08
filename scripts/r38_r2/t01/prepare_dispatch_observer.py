@@ -35,11 +35,23 @@ SKIP_LOG='''                if (nodes_to_skip != 0) {
                         }
                     }
 #ifdef GGML_CUDA_DEBUG'''
+CAPTURE='''    CUDA_CHECK(cudaGraphLaunch(graph->instances[idx], cuda_ctx->stream()));'''
+CAPTURE_LOG=CAPTURE+'''
+    std::fprintf(stderr, "R38T01 CAPTURE_LAUNCH handle=%p chunk=%zu\\n",
+                 (void *) graph->instances[idx].handle, idx);'''
+REPLAY='''            CUDA_CHECK(cudaGraphLaunch(instance, cuda_ctx->stream()));'''
+REPLAY_LOG=REPLAY+'''
+            std::fprintf(stderr, "R38T01 REPLAY_LAUNCH handle=%p\\n", (void *) instance);'''
+COMPUTE='''    ggml_cuda_graph_evaluate_and_capture(cuda_ctx, cgraph, use_cuda_graph, cuda_graph_update_required, graph_key);'''
+COMPUTE_LOG='''    std::fprintf(stderr, "R38T01 GRAPH_BEGIN graph=%d capture=%d\\n",
+                 (int) use_cuda_graph, (int) cuda_graph_update_required);
+'''+COMPUTE+'''
+    std::fprintf(stderr, "R38T01 GRAPH_END\\n");'''
 def change(raw):
     if hashlib.sha256(raw).hexdigest()!=PIN:raise ValueError('source identity drift')
     s=raw.decode()
-    if s.count(FUSED)!=1 or s.count(NORMAL)!=1 or s.count(SKIP)!=1:raise ValueError('dispatch anchor drift')
-    return ('#include <cstdio>\n#include <cstring>\n'+s.replace(FUSED,FUSED_LOG).replace(NORMAL,NORMAL_LOG).replace(SKIP,SKIP_LOG)).encode()
+    if any(s.count(x)!=1 for x in (FUSED,NORMAL,SKIP,CAPTURE,REPLAY,COMPUTE)):raise ValueError('dispatch anchor drift')
+    return ('#include <cstdio>\n#include <cstring>\n'+s.replace(FUSED,FUSED_LOG).replace(NORMAL,NORMAL_LOG).replace(SKIP,SKIP_LOG).replace(CAPTURE,CAPTURE_LOG).replace(REPLAY,REPLAY_LOG).replace(COMPUTE,COMPUTE_LOG)).encode()
 if __name__=='__main__':
     src=P.Path(sys.argv[1]);dst=P.Path(sys.argv[2])
     if src.resolve()==dst.resolve() or dst.exists():raise SystemExit('isolated new output path required')
