@@ -1,0 +1,2 @@
+# Z01 R37.1 terminal-only actual learning closeout
+All twelve actual native terminal receipts bound in manifest. Append only EXP296 onward to immutable 295-record ledger; record scoped feasibility and negative quality, skipped branches NOT_RUN, data isolation, actual resource costs, unresolved limitations, artifact retention. No new training, generation, protected controls, release, research scope, or model deletion. Preserve historical prefix exactly. Required independent concern review; CPU<=30min.
