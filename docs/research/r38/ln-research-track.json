@@ -1,0 +1,141 @@
+{
+  "schema": "mt-pruning/r38-research-track/v1",
+  "track": "R38-LN",
+  "status": "DESIGN_INPUT_NOT_EXECUTION_ADMISSION",
+  "base": "9701e06b79556a0d1a9fbfebeb401a64c5e6d483",
+  "base_tree": "b8209b382de3c7051be1099824dd63e21a48534c",
+  "parent_issue": 30,
+  "priority": "P0 research; conditional GPU",
+  "scope": "Hy-MT3 K64 Fusion; translation quality first, compression conditional",
+  "inherited": {
+    "ledger": "EXP-001–305",
+    "terminal": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7518771378",
+    "triage": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7518831319",
+    "negative": [
+      "EXP-203/204",
+      "EXP-262",
+      "EXP-279/281/282",
+      "EXP-292/293/294",
+      "EXP-297/298",
+      "EXP-302/303"
+    ],
+    "constraints": {
+      "k128": "frozen teacher",
+      "max_experts_per_physical_bank": 64,
+      "topk_reference": 8,
+      "physical_layers": 48,
+      "product_native200_min": {
+        "zh_my": 39.069,
+        "my_zh": 21.135
+      },
+      "protected_qualification": "#13",
+      "resource_lease": "#27",
+      "k48": "paused until qualified K64",
+      "route_B": "paused, no implicit reactivation"
+    }
+  },
+  "hypothesis": "Source-grounded contextual memory can condition learned recurrent state updates, so an interaction can improve semantic fidelity beyond either mechanism alone even if isolated arms are not individually positive; no fixed old configuration is revived.",
+  "architecture": {
+    "memory": "source-only 1–4 gram/token/character candidate index, normalization for Myanmar/Chinese, typed numeric/unit/entity and bilingual sense candidates from lawful fit-only sources; learned/contextual reject gate; separate external retrieval from learned internal Engram",
+    "loop": "reuse existing full-block native runtime, candidate fixed 2 passes of one block group, initial exact single-pass/off equivalence via zero-output bridge; distinct logical KV and causal prefix, no extra experts beyond top8 per logical visit; learned memory-conditioned update; no automatic adaptive exit in first test",
+    "controls": [
+      "F00 single-pass no memory",
+      "F10 two-pass no memory",
+      "F01 single-pass memory",
+      "F11 two-pass memory"
+    ],
+    "training": "same frozen base, split, initialization policy, optimizer, update and response-token budget; matched non-retrieval and non-recurrence adapters, report trainable DOF and actual extra FLOPs/calls/wall separately; no fake compute parity",
+    "interventions": [
+      "correct source-supported memory",
+      "memory off",
+      "irrelevant/wrong memory challenge with reject",
+      "empty/ambiguous memory"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "LN01",
+      "deps": [],
+      "priority": "P0",
+      "resource": "CPU",
+      "deliverable": "Distinct mechanism contract vs archived experiments; lawful fit/selection/fresh/retention splits; baseline identity and fixed metrics; one block group and memory design frozen before outputs.",
+      "gate": "No duplicate configuration; enough lawful split data, source-only candidate identity and causal inputs; otherwise HOLD or scoped NO_GO."
+    },
+    {
+      "id": "LN02",
+      "deps": [
+        "LN01"
+      ],
+      "priority": "P0",
+      "resource": "CPU",
+      "deliverable": "Source-only memory coverage/disambiguation screen on ordinary groups and separate challenge groups, language-aware numeric/repetition fixtures; quantify storage and latency.",
+      "gate": "Usable ordinary coverage >=8/32 each direction, report uncertainty; reject >=7/8 unrelated and >=7/8 ambiguous challenges each direction; no protected/target leakage. If insufficient, stop auto-memory route; curated feasibility may remain diagnostic only."
+    },
+    {
+      "id": "LN03",
+      "deps": [
+        "LN01"
+      ],
+      "priority": "P0",
+      "resource": "CPU then conditional V100",
+      "deliverable": "Reuse full-block runtime; verify off/single-pass exact identity, recurrence/bridge gradient, independent KV, causal memory and finite real-model execution within #27.",
+      "gate": "Actual technical identity and bounded 16GiB preflight; no quality claim from fixtures; stop if no faithful runtime."
+    },
+    {
+      "id": "LN04",
+      "deps": [
+        "LN01",
+        "LN02",
+        "LN03"
+      ],
+      "priority": "P0",
+      "resource": "conditional V100",
+      "deliverable": "One four-arm matched real training/quality feasibility batch; F00/F10/F01/F11; memory from fit-only corpus, with source-supported manually verified knowledge diagnostic on separate exposed development sources only.",
+      "gate": "LN02+LN03 PASS before deployment-candidate batch; no requirement that isolated arms first show quality gain; no protected inputs, no repeated sweep, oracle diagnostic never qualifies as automatic result."
+    },
+    {
+      "id": "LN05",
+      "deps": [
+        "LN04"
+      ],
+      "priority": "P0",
+      "resource": "conditional V100 + CPU",
+      "deliverable": "Actual native free generation with frozen automatic memory on >=32 fresh and >=16 retention source groups each direction, four arms, matched seeds/prompt/decoder; off/wrong/no-hit interventions separate; blinded independent factual and full sentence review.",
+      "gate": "F11 vs F00 and both singles: directionwise nonnegative fresh chrF++, at least one direction >=+1 vs each comparator, retention each direction nonnegative and no new serious factual errors vs F00 or better single; paired uncertainty and per-direction interaction I=F11-F10-F01+F00; no synergy claim absent positive supported interaction. Resource caps and real runtime required."
+    },
+    {
+      "id": "LN06",
+      "deps": [
+        "LN05"
+      ],
+      "priority": "P1",
+      "resource": "conditional CPU/V100",
+      "deliverable": "Only after quality PASS: measure actual unique physical payload, sidecar/index bytes, RAM/VRAM, PP/TG, cache and latency; consider one bounded adaptive exit or compression change with separately approved design.",
+      "gate": "No compression claim without net bytes reduction; quality-only candidate permitted; #13 and original K64 gates before product promotion."
+    },
+    {
+      "id": "LN07",
+      "deps": [
+        "LN01",
+        "LN02",
+        "LN03",
+        "LN04",
+        "LN05",
+        "LN06"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "priority": "P0",
+      "resource": "CPU",
+      "deliverable": "Append actual learning, negative results, explicit NOT_RUN skips and cost; retain baseline and artifacts; hand off any qualified candidate to R38-wide qualification.",
+      "gate": "All actual terminals; unresolved resumable blockers not terminal; no fake PASS; no automatic K48."
+    }
+  ],
+  "budget_proposal": {
+    "cpu_min": 180,
+    "gpu_min": 240,
+    "new_free_generation_requests": 512,
+    "lease": "<=45 min or #27 stricter; aggregate includes preflight/training/evaluation/retries; budget must be checked before dispatch; HOLD if controls do not fit",
+    "first_batch": "one block group, one memory index, one four-arm recipe, fixed two passes; 384 primary free generations for 96 groups x4, <=128 additional diagnostic/intervention/repeat requests"
+  },
+  "boundary": "This is an owner-directed R38 priority track proposal, not full R38 Task DAG freeze, independent approval, resource authorization or dispatch. No new experiments, ledger append, B reactivation or modifications to R37.1."
+}

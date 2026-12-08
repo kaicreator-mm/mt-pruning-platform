@@ -1,0 +1,35 @@
+# R38-LN — Memory-conditioned Loop / N-gram / Engram
+
+Status: **DESIGN_INPUT_NOT_EXECUTION_ADMISSION**. Owner-directed P0 research track of R38; not full DAG freeze. Base 9701e06b79556a0d1a9fbfebeb401a64c5e6d483; R37.1 terminal and EXP001–305 preserved. Hy-MT3 only. Route B remains paused. Quality first; physical compression only after measured benefit.
+
+## Mechanism and evidence
+
+Source-grounded contextual memory can condition learned recurrent state updates, so an interaction can improve semantic fidelity beyond either mechanism alone even if isolated arms are not individually positive; no fixed old configuration is revived.
+
+R37.1 EXP297 fixed bank and EXP298 memory screen are negative; EXP279 full-block loop had mixed direction quality and EXP282 trained loop failed its dual-direction gate; EXP293 local shared-state training and EXP294 exact memory failed. EXP203/204 literal markers and EXP262 fact training also failed retention/quality. Reuse infrastructure and receipts, not failed configurations. Joint interaction is a different hypothesis, **not** evidence of existing synergy. R37.1 conditional skips remain immutable; R38 needs new approval to test interaction without requiring single-arm quality passes.
+
+## Architecture
+
+- Memory: source-only 1–4 gram/token/character candidate index, normalization for Myanmar/Chinese, typed numeric/unit/entity and bilingual sense candidates from lawful fit-only sources; learned/contextual reject gate; separate external retrieval from learned internal Engram.
+- Loop: reuse existing full-block native runtime, candidate fixed 2 passes of one block group, initial exact single-pass/off equivalence via zero-output bridge; distinct logical KV and causal prefix, no extra experts beyond top8 per logical visit; learned memory-conditioned update; no automatic adaptive exit in first test.
+- Controls: F00 single-pass no memory; F10 two-pass no memory; F01 single-pass memory; F11 two-pass memory.
+- Training: same frozen base, split, initialization policy, optimizer, update and response-token budget; matched non-retrieval and non-recurrence adapters, report trainable DOF and actual extra FLOPs/calls/wall separately; no fake compute parity.
+- Interventions: correct source-supported memory; memory off; irrelevant/wrong memory challenge with reject; empty/ambiguous memory. Curated source-supported hints are diagnostic upper-bound inputs only, never target/reference leakage or product qualification. Automatic retrieval is evaluated separately; no-hit fallback retains baseline behavior where designed and tested.
+
+## Track DAG
+
+| Task | Dependencies | Priority | Resource | Deliverable | Admission / stop |
+|---|---|---|---|---|---|
+| LN01 | — | P0 | CPU | Distinct mechanism contract vs archived experiments; lawful fit/selection/fresh/retention splits; baseline identity and fixed metrics; one block group and memory design frozen before outputs. | No duplicate configuration; enough lawful split data, source-only candidate identity and causal inputs; otherwise HOLD or scoped NO_GO. |
+| LN02 | LN01 | P0 | CPU | Source-only memory coverage/disambiguation screen on ordinary groups and separate challenge groups, language-aware numeric/repetition fixtures; quantify storage and latency. | Usable ordinary coverage >=8/32 each direction, report uncertainty; reject >=7/8 unrelated and >=7/8 ambiguous challenges each direction; no protected/target leakage. If insufficient, stop auto-memory route; curated feasibility may remain diagnostic only. |
+| LN03 | LN01 | P0 | CPU then conditional V100 | Reuse full-block runtime; verify off/single-pass exact identity, recurrence/bridge gradient, independent KV, causal memory and finite real-model execution within #27. | Actual technical identity and bounded 16GiB preflight; no quality claim from fixtures; stop if no faithful runtime. |
+| LN04 | LN01, LN02, LN03 | P0 | conditional V100 | One four-arm matched real training/quality feasibility batch; F00/F10/F01/F11; memory from fit-only corpus, with source-supported manually verified knowledge diagnostic on separate exposed development sources only. | LN02+LN03 PASS before deployment-candidate batch; no requirement that isolated arms first show quality gain; no protected inputs, no repeated sweep, oracle diagnostic never qualifies as automatic result. |
+| LN05 | LN04 | P0 | conditional V100 + CPU | Actual native free generation with frozen automatic memory on >=32 fresh and >=16 retention source groups each direction, four arms, matched seeds/prompt/decoder; off/wrong/no-hit interventions separate; blinded independent factual and full sentence review. | F11 vs F00 and both singles: directionwise nonnegative fresh chrF++, at least one direction >=+1 vs each comparator, retention each direction nonnegative and no new serious factual errors vs F00 or better single; paired uncertainty and per-direction interaction I=F11-F10-F01+F00; no synergy claim absent positive supported interaction. Resource caps and real runtime required. |
+| LN06 | LN05 | P1 | conditional CPU/V100 | Only after quality PASS: measure actual unique physical payload, sidecar/index bytes, RAM/VRAM, PP/TG, cache and latency; consider one bounded adaptive exit or compression change with separately approved design. | No compression claim without net bytes reduction; quality-only candidate permitted; #13 and original K64 gates before product promotion. |
+| LN07 | LN01, LN02, LN03, LN04, LN05, LN06 (terminal only) | P0 | CPU | Append actual learning, negative results, explicit NOT_RUN skips and cost; retain baseline and artifacts; hand off any qualified candidate to R38-wide qualification. | All actual terminals; unresolved resumable blockers not terminal; no fake PASS; no automatic K48. |
+
+7 nodes / 13 edges; unique IDs, complete references and acyclic topology checked locally in the authoring tool. No native tasks created.
+
+## Quality, cost and authorization
+
+Use per-direction paired source-group analysis, independent fresh/retention roles, serious facts (quantity, units, entity, negation, relations), language-appropriate repetition and EOS. The primary interaction is a descriptive factorial contrast; paired bootstrap uncertainty and control/intervention evidence needed for an interaction claim; candidate qualification and synergy claims are separate. Equal training update/token budget is not equal compute; measure actual logical layer visits, routed calls, wall time, peak VRAM, PP/TG and all payload including memory. Freeze numerical and resource thresholds before any result access. Proposed research cap CPU180/GPU240 minutes/512 new free-generation requests, includes failed attempts and diagnostics; #27 stricter rules prevail; if budget cannot cover matched controls HOLD, do not silently cut controls. No new model or data work now. Original #1/#13/#27, K128 frozen, max64 per bank, Top8 reference, native200 39.069/21.135, K48 paused. Native200 and #13 never train. R38 full design and independent admission still needed; no product release.
