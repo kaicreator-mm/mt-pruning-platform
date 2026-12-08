@@ -1,0 +1,7 @@
+# A01 actual historical input inventory — implementation in progress
+
+Claim #69/7520627237, frozen design 93f475bc, adoption 006548cb. Actual metadata-only audit of nine exact historical manifests and ledger (305 entries). Historical 110 previously accepted research-only fit rows, 55/direction, are candidates for exact TRAIN-only reuse; the R37.1 contract acceptance/actual reconstruction remain historical evidence. 96 old research evaluation groups are exposed and excluded from all new role allocation. Historical reserve is not independent evaluation evidence. Baseline Fusion/K128/tokenizer and nine native binaries bound by historical identities only, actual current-host readback still required. No protected data opened.
+
+Actual new-role status: zero rows admitted; next complete legal source reconstruction, disjoint pilot/fresh/retention/calibration/selection, current identity and custody/no-overlap evidence under #27 if source-host lease needed. Later optional branch panels are separate and freeze before their own output. Do not mark A01 complete or unblock successors until actual common contract/data availability and required review pass. No GPU, model, training or inference. Six inventory tests run, not physical or model validation.
+
+Historical observations prioritize quantities, lexical sense, entity and relation, Myanmar repetition, preserving both directions. No repeat historical inference.

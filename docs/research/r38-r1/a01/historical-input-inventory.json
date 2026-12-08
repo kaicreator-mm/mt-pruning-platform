@@ -1,0 +1,221 @@
+{
+  "baseline_reference": {
+    "native": {
+      "binary_directory": "/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+      "hashes": {
+        "libggml-base.so": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+        "libggml-cpu.so": "cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f",
+        "libggml-cuda.so": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+        "libggml.so": "04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072",
+        "libllama-common.so": "577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706",
+        "libllama-server-impl.so": "70daf677dfc2238b9df2b841d1eb6fe541ee86634557b6887cf444fc680719de",
+        "libllama.so": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
+        "libmtmd.so": "177d487a4ecd885aa3d2048d275fef4c867e1073c89bffb07eae7ec914df9fed",
+        "llama-server": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf"
+      },
+      "profile": {
+        "batch": 512,
+        "context": 2048,
+        "extra_args": [],
+        "n_cpu_moe": 0
+      }
+    },
+    "status": "HISTORICAL_EXACT_IDENTITIES_ONLY; current host verification NOT_RUN",
+    "student": {
+      "bytes": 11294002976,
+      "dense_first_layer": true,
+      "experts_per_moe_layer": 64,
+      "host_path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+      "logical_layers": 48,
+      "moe_layers": 47,
+      "name": "K64 Fusion",
+      "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "target_f16_tensors": 336,
+      "tensors": 766,
+      "top_k": 8,
+      "untouched_tensors": 430
+    },
+    "teacher": {
+      "bytes": 18236702240,
+      "deployment_dependency": false,
+      "frozen": true,
+      "host_path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+      "name": "K128 frozen donor",
+      "sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619"
+    },
+    "tokenizer": {
+      "actual_freeze_validation": {
+        "exit_code": 0,
+        "job": "job_01M98VRRQG00NQ6JEDXTHVVTTV",
+        "numpy": "2.2.6",
+        "tokenizers": "0.22.2",
+        "transformers": "5.12.1"
+      },
+      "corpus_py_sha256": "5d536eaa8cd5e1a1b6798dbc89469349033ede228b083f88ef0bbd95b1c3d183",
+      "eos_token": 120025,
+      "host_path": "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06",
+      "snapshot": "08ae9acea91abe265c6236e757e49d8851e1ce06",
+      "tokenizer_config_sha256": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f",
+      "tokenizer_json_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+      "vocab_size": 120832
+    }
+  },
+  "fit": {
+    "direction": {
+      "my-zh": 55,
+      "zh-my": 55
+    },
+    "prior_acceptance": "#48/7491933493",
+    "response_tokens_by_direction": {
+      "my-zh": 906,
+      "zh-my": 7579
+    },
+    "role": "historical research TRAIN-only reuse candidates; prior acceptance and actual reconstruction receipt inherited, not fresh independent validation or automatic R38 admission",
+    "row_label_counts": {
+      "PENDING_INDEPENDENT": 110
+    },
+    "rows": 110,
+    "targets": {
+      "ALT_HUMAN_REFERENCE": 54,
+      "LOCAL_K128_ALT_DISTILLATION": 56
+    },
+    "tokens": 21157
+  },
+  "historical_ledger": {
+    "count": 305,
+    "sha256": "a70108e2c7678a188a54d4b476c355461f6e5a1b3a9c58cc2c466ddd8aca762e"
+  },
+  "history": {
+    "N01_disposition": "NO_GO_COVERAGE",
+    "N01_ordinary": {
+      "per_direction": 32,
+      "required_usable_per_direction": 8,
+      "surface_hit_per_direction": 5,
+      "usable_my-zh": 2,
+      "usable_zh-my": 3
+    },
+    "extra_historical_files": 26,
+    "extra_historical_rows": 890,
+    "known_prior_union_articles": 1080,
+    "remaining_prior_partial_audit_train_articles": 286
+  },
+  "inputs": {
+    "contract": {
+      "path": "docs/research/r37/d02/common-research-contract.json",
+      "sha256": "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc"
+    },
+    "eval": {
+      "path": "docs/research/r37/d02/evaluation-panel.json",
+      "sha256": "daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119"
+    },
+    "extended": {
+      "path": "docs/research/r37/n01/extended-historical-identity-audit.json",
+      "sha256": "b75fa6f81b941526475658aabae4c653568d918db2093f56d9652605627d8958"
+    },
+    "fit": {
+      "path": "docs/research/r37/d02/conditional-fit-binding.json",
+      "sha256": "34f06d493aa2cfbfc733974a4d15db1f8f2f33ae0ddc7b8489a5023cfb647a37"
+    },
+    "history": {
+      "path": "docs/research/r37/n01/history-role-audit.json",
+      "sha256": "52decfdc7009cab9b915396e0467b6bf87b171aa638c9956ab15b5b508e0ff11"
+    },
+    "n01": {
+      "path": "docs/research/r37/n01/n01-terminal.json",
+      "sha256": "51f21dfea673ed0225253739d0249f7657103828b5c114a391ffa1f0b3216683"
+    },
+    "reserve": {
+      "path": "docs/research/r37/d02/common-role-proposal.json",
+      "sha256": "e69e5020b5c26cfd96608bf68bb5dc6db5421a3cdd61eaa855fb5bb22dc2bfa0"
+    },
+    "source": {
+      "path": "docs/research/r37/n01/alt-source-inventory.json",
+      "sha256": "69cde033aacd50f11913a569e780e9331d66345d38f0c4c2b9f2ea03c5ecce55"
+    },
+    "terminal": {
+      "path": "docs/research/r37/d02/d02-terminal.json",
+      "sha256": "a598a17223296748fc31dd49ca03b72d2bdd0cbc49ed926ad1d52cbf51c0f1da"
+    }
+  },
+  "limits": [
+    "No raw source or target read in this audit; exact metadata overlap only, no near/reverse/variant or protected custody proof.",
+    "R37.1 research eligibility is inherited evidence, not renewed R38 semantic/legal or product qualification.",
+    "Old reserve was only candidate metadata; no automatic selection or labels.",
+    "Fresh/retention/pilot/selection/calibration need source-host lawful reconstruction or separately sourced independently checked records. Optional branches freeze their disjoint panels before dispatch; do not consume old exposed panels.",
+    "No model/GPU/inference/training or #13 data."
+  ],
+  "new_data": {
+    "calibration": 0,
+    "fit_admitted": 0,
+    "fresh": 0,
+    "optional_panels": 0,
+    "pilot": 0,
+    "retention": 0,
+    "selection": 0
+  },
+  "old_evaluation": {
+    "overlap_with_old_fit": {
+      "article": 0,
+      "id": 0,
+      "source_sha256": 0
+    },
+    "role": "EXPOSED_DIAGNOSIS_ONLY; do not train, do not count as new panels",
+    "roles": {
+      "fresh_my-zh": 32,
+      "fresh_zh-my": 32,
+      "retention_my-zh": 16,
+      "retention_zh-my": 16
+    },
+    "rows": 96
+  },
+  "old_reserve": {
+    "count": 94,
+    "overlap_old_evaluation": 31,
+    "overlap_old_fit": 0,
+    "role": "metadata-only prior reserve, not proven unexposed or lawful for new panel",
+    "unassigned_after_exact_old_fit_eval_exclusion": 63
+  },
+  "selected_history": {
+    "EXP-089": {
+      "decision": "P0重点词义/上下文及数量关系保真；截断非本面板主因，不强制模仿教师措辞；教师自身/源参考问题单列。以已有训练源类别诊断，不把native200转训练集。",
+      "limits": "暴露开发集，12后验选择人工模型复核非独立/代表性；Q4教师 vs MP学生及权重差异，不能完全归因剪枝。无新推理、无新质量资格。",
+      "observation": "K128/Fusion corpus zh-my40.069283/37.110449，my-zh22.135310/19.432519。teacher-Fusion句均2.815360 CI[1.777275,3.886398]及3.339203 CI[1.500151,5.294282]；teacher领先>5/差<=5/Fusion领先>5分别32/61/7和33/55/12；两模型均0 length。12条builder复核：术语/词义和上下文角色（猛禽/两足、变焦镜头→显微镜、核能词形、行李视线），数量级/范围及数字乱码是实际损失；光子例大chrF差主要措辞及少量细节，住宿和Partizan对照合理改写；my-zh21源文/参考疑似不一致HOLD；82、418双向共享语义，部分既有案例不重复算新。"
+    },
+    "EXP-205": {
+      "decision": "Use fact/term gap inventory; not automatic training label. Preserve Fusion, no promotion, I07 blocked/K48 paused.",
+      "limits": "Historical TRAIN source screen, not independent; teacher/student differ in precision and prior training; named fact verdict is not whole translation or human gold.",
+      "observation": "32 paired outputs, 198/198 separate raw rehash, teacher 32 EOS/student31 EOS+1 length. Corpus chrF++ teacher→student zh-my48.175483→41.775430, my-zh33.196375→27.937383. Preliminary scoped fact partition: teacher-positive student gap12 (7 lexical,3 quantity,2 relation), both fail4, both core pass10, student-positive teacher gap1, uncertain5. Examples smoking→drinking, wheat→rice, hood→vacuum; teacher also errors e.g. router and area."
+    },
+    "EXP-279": {
+      "decision": "COMPLETE_SCOPED_ACTUAL_FULL_BLOCK_RUNTIME_POSITIVE_UNTRAINED_QUALITY_NEGATIVE. Preserve isolated runtime, close exact untrained configuration; no sweep or promotion/native200. Original33 tasks/gates unchanged, L06/L07/L08 negative/block. Distinct trained multi-block bridge/exit must justify matched nonloop control and source-separated training/actual new translation, not automatic admission. No GPU active; Fusion incumbent.",
+      "limits": "One fixed four-block untrained candidate, 2 historical technical prompts and16 builder-authored development groups, no generalization or independent qualification. Full GPU single sequence only, no cache lifecycle/MTP/partial offload validation, no trained recurrence, no parameter savings. Prior L06 executor task branch still not integrated.",
+      "observation": "Fixed full Attention+MoE blocks [15,19) two passes, 48 physical/52 logical, original-input RMS-matched carry .125 and exit .25, separate KV and shared weights, no MTP. Real isolated three-object build passed, exact original pins preserved. Full GPU witness original/off/identity first logits and tokens bit-exact both directions, nonzero rel L2 .03358/.03524, 8/8 EOS,20 raw hashes verified. Actual CUDA weights10633.17MiB unchanged, KV192->208MiB, 2048 context. Real 16 new builder-authored source groups,8/dir, exact overlap0 vs4214 known strings/59 plans;32/32 EOS,66 raws verified. chrF++55.82705->57.05663 zh-my,45.88913->44.83969 my-zh; paired CI touches zero, decode111.386->104.145 and106.926->99.512tok/s, sampled peak11231->11251MiB. Five changed sources, numeric80 restored from88 but unit malformed, new battery charge->voltage error; other changes stylistic. Two runner link setup failures before model load fixed exact deps; first quality lease refused busy, same config retry rc0."
+    },
+    "EXP-282": {
+      "decision": "Frozen both-direction >=1% vs both controls fails zh-my. L12 terminal scoped negative; L13 blocked, no native inference or candidate promotion. H01 blocked, H02 deferred. Preserve factors, prospective dev02 unconsumed, no rank/layer/step sweep.",
+      "limits": "Eight historical TRAIN-derived selection rows, not independent test. Reviewed text supervision and Fusion retention KL, not live K128 logits or causal knowledge recovery. No native adapter execution. Prior L06 executor branch unpublished.",
+      "observation": "Two rank4 arms, 18433 parameters/73732 bytes each, 8 steps/856 fit tokens each, actual training rc0. Single/loop 153.7996/212.9658s, reserved 11378/11380MiB. Held mean source CE gain zh-my single/base .015645%, loop/base .122032%, loop/single .106404%; my-zh 1.571637%,4.740341%,3.219300%, loop vs single improved 4/4. Terminal verifier independently recomputed metrics, factor hashes, schedule and resource. GPU idle at readback."
+    },
+    "EXP-298": {
+      "decision": "NO_GO_COVERAGE; N02 skipped; preserve all exposures.",
+      "limits": "LLM source author, not human gold; fixed table only, no translation/inference or general memory refutation.",
+      "observation": "Fixed 12 seeds,32 ordinary/dir,5 surface hits/dir, usable3/32 zh-my and2/32 my-zh vs8/32 required; unrelated challenge8/8 rejected per direction. Compound entity and prime-minister false matches. No learned contextual gate."
+    },
+    "EXP-301": {
+      "decision": "Engineering complete; both artifacts kept research-only pending actual D04, no deploy donor. No parameter search.",
+      "limits": "One L15 mechanism,11 updates, one fit schedule, no dose-response/gradient causality or quality proof. Wall ratio includes actual implementation overhead and is not theoretical FLOPs.",
+      "observation": "Each arm110 fit/21157 tokens,11 updates (6+5 resume),672 changed adapters,10076160 trainable params; same initial hashes, donor alpha last3 zero. Direct 1937.569s, donor 4106.450s, ratio 2.1194; donor 65966 extra expert calls, 32006 triple loads, 160 forwards. Both physical exports 11294002976B,336 intended targets/430 untouched, native load PASS. Peak 13314MiB; verified GPU 104.65min vs lease-held108.05min."
+    },
+    "EXP-302": {
+      "decision": "NO_GO all three comparisons; no donor mechanism established, no further sweep.",
+      "limits": "96 research groups, independent blinded LLM review not human gold, no significance claim, limited train dose; not universal impossibility of knowledge migration.",
+      "observation": "294 answered,0 failed, EOS98/arm, both repeats equal; chrF++ deltas {\"direct_vs_fusion\": {\"fresh_my-zh\": 0.146492, \"fresh_zh-my\": 0.539651, \"retention_my-zh\": -0.06344, \"retention_zh-my\": -0.616837}, \"donor_vs_direct\": {\"fresh_my-zh\": 0.512093, \"fresh_zh-my\": -0.411635, \"retention_my-zh\": -0.053938, \"retention_zh-my\": -0.529039}, \"donor_vs_fusion\": {\"fresh_my-zh\": 0.658585, \"fresh_zh-my\": 0.128016, \"retention_my-zh\": -0.117378, \"retention_zh-my\": -1.145877}}; new serious counts {'direct_vs_fusion': 3, 'donor_vs_direct': 4, 'donor_vs_fusion': 6}; all gain/retention/semantic fail, resource pass. Eleven of twelve paired intervals include zero. Decode Fusion114.114/direct113.913/donor111.662 tok/s, prefill .46037/.46412/.47383 ms/token, all11299MiB; lease-held GPU5.834min. Both new models same bytes as anchor."
+    },
+    "EXP-303": {
+      "decision": "Keep negative verdict unchanged; retain metric defect and review limitations. Future factual-preservation and Unicode-aware repetition tests require new scope, not reuse of this panel for optimization.",
+      "limits": "No new metric implementation or independent human confirmation; same flags do not show absence of repetition; no claimed root cause of quantity errors.",
+      "observation": "All three arms have the same47/96 unique degenerate-repetition flag IDs; disclosed Burmese word-boundary detection limitation. Blinded review serious errors frequently involve quantities (27 of41 flagged fresh zh-my outputs,25 of31 retention my-zh). Fusion itself contains number errors. One placeholder reviewer time and one inaccurate PR binding sentence (corrected) disclosed."
+    }
+  },
+  "status": "ACTUAL_METADATA_INVENTORY_NOT_NEW_DATA_ADMISSION"
+}
