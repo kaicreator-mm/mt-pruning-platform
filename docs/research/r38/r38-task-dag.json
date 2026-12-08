@@ -1,0 +1,217 @@
+{
+  "schema": "mt-pruning/r38-design/v1",
+  "status": "OWNER_DIRECTION_FIXED_FULL_DAG_DRAFT_PENDING_REVIEW",
+  "target": "Hy-MT3-Loop-Engram",
+  "parent_issue": 30,
+  "previous_design": "0e606626db0373f579edcaf30d4748802dcb544f",
+  "terminal_base": "9701e06b79556a0d1a9fbfebeb401a64c5e6d483",
+  "supersedes": "ln-research-track.md/json as planning input; retained immutable historical proposal",
+  "references": [
+    "https://arxiv.org/abs/2601.07372",
+    "https://github.com/deepseek-ai/Engram",
+    "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7518771378"
+  ],
+  "architecture": {
+    "base": "Fusion K64 frozen, 48 physical blocks, Top8 per logical visit",
+    "memory": "Engram-Lite internal learned hashed token n-gram embedding table, hidden-conditioned gate and residual; N-gram only index, corpus statistics, low-cost controls; external bilingual source hints separate and not counted as Engram",
+    "loop": "One fixed two-visit block group; output bypass g=0, no unconditional extra residual; independent logical KV, causal prefix; learned state update conditioned by memory, separate parameter and compute accounting",
+    "stages": [
+      "quality recovery",
+      "compute reuse",
+      "physical parameter substitution only if qualified"
+    ],
+    "non_goals": [
+      "new base model",
+      "large memory table scaling",
+      "repeating archived negative configurations",
+      "K48 before K64 qualification",
+      "B reactivation"
+    ]
+  },
+  "constraints": {
+    "max_experts_per_physical_bank": 64,
+    "topk_reference": 8,
+    "physical_layers": 48,
+    "k128": "frozen teacher",
+    "native200_min": {
+      "zh_my": 39.069,
+      "my_zh": 21.135
+    },
+    "private_qualification": "#13",
+    "shared_lease": "#27",
+    "ledger": "EXP001–305 unchanged",
+    "route_B": "paused"
+  },
+  "budget": {
+    "status": "PROPOSAL_NOT_AUTHORIZATION",
+    "gpu_min": 360,
+    "cpu_min": 240,
+    "research_new_free_generation_requests": 768,
+    "allocation": {
+      "pilot": 64,
+      "primary": 576,
+      "remaining_interventions_repeats_preflight": 128
+    },
+    "lease_max_gpu_min": 45,
+    "rule": "C02 real timings determine whether four arms fit before any full training. If not, reduce prospectively only fit budget symmetrically before freeze or HOLD; do not cut evaluation/control or tune on outputs. E02/Q01 separately authorized budgets, no implicit allocation. All failed attempts counted."
+  },
+  "tasks": [
+    {
+      "id": "A01",
+      "deps": [],
+      "priority": "P0",
+      "resource": "CPU",
+      "title": "历史缺口与数据/评价合同",
+      "deliverable": "继承EXP001–305；以EXP089/205/303数量、词义、关系缺口为起点；仅诊断旧输出；冻结fit/calibration/selection/pilot/fresh/retention、source-group去重和许可，独立评价不得进入优化。",
+      "gate": "合法数据及冻结合同完整；不重复全历史研究；缺失HOLD。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "N01",
+      "deps": [
+        "A01"
+      ],
+      "priority": "P0",
+      "resource": "CPU",
+      "title": "N-gram索引与Engram-Lite设计",
+      "deliverable": "确定性token 2/3-gram多头哈希，保留缅语/中文token及数字等价规范，不修改基础tokenizer；统计频次、冲突、低频和语言方向；独立外部双语/事实提示库只作对照，不冒充Engram。选唯一表尺寸、层、维度和键空间。",
+      "gate": "索引可复现、因果prefix、训练内词频/键支持及内存上界；未知/碰撞/歧义不自动视为正确知识。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "N02",
+      "deps": [
+        "N01"
+      ],
+      "priority": "P0",
+      "resource": "CPU/条件V100",
+      "title": "Engram-Lite真实模块",
+      "deliverable": "实现独立模块：哈希表可训练embedding→K/V投影→hidden query门控→零输出残差；如使用因果卷积须显式测试；可拒绝门控、无支持键/冲突诊断；训练/原生runtime共同哈希测试向量。",
+      "gate": "梯度非死路、off等价、因果无泄漏、真实表/梯度/optimizer内存可行；不以哈希命中率等同事实覆盖。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "L01",
+      "deps": [
+        "A01"
+      ],
+      "priority": "P0",
+      "resource": "CPU/条件V100",
+      "title": "Loop状态传递与运行时",
+      "deliverable": "复用EXP279/281/282固定block基础；首轮默认L15–18两遍候选，A01冻结唯一配置；u=B(h), v=B(T(u,h,m)), output=u+g*(v-u)；g初始严格0，off绕过额外执行；适配器避免双零梯度；逻辑KV分离、位置/causal mask、cache reset、prefill/decode parity。",
+      "gate": "真实原始/off及初始输出等价测试、有限前向及实际非零更新、最大长度显存；不重跑旧免训练参数扫。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "C01",
+      "deps": [
+        "A01",
+        "N01",
+        "L01"
+      ],
+      "priority": "P0",
+      "resource": "条件V100",
+      "title": "低成本正确知识干预",
+      "deliverable": "冻结独立pilot每方向8组（非fresh/retention）；Fusion原始、正确源支持提示、错误/无关提示、Loop条件提示，最多4臂64请求；同模板长度控制、源支持审定且非完整目标句；比较事实、全句、拒绝。",
+      "gate": "仅判断知识是否可利用及可训练缺口；正向或可解释且有直接证据的可训练缺口进入C02；负且无缺口NO_GO；prompt诊断不宣称Engram或内部协同。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "C02",
+      "deps": [
+        "N02",
+        "L01",
+        "C01"
+      ],
+      "priority": "P0",
+      "resource": "条件V100",
+      "title": "最小联合训练及资源校准",
+      "deliverable": "在fit-only真实模型上验证Engram向量有效、正确/错位/屏蔽embedding干预、循环状态条件化；固定训练目标CE+一项预冻结的记忆选择/拒绝或保持目标，其他仅诊断；训练前冻结实际参数、更新、token、梯度、VRAM、壁钟预算；禁止用pilot/selection作为训练。",
+      "gate": "实际学习信号、无泄漏、原生数值桥可行、16GiB与#27；若prompt负仍需具体可训练缺口证据；不要求单项翻译正向；一次配方不扫参。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "C03",
+      "deps": [
+        "C02"
+      ],
+      "priority": "P0",
+      "resource": "条件V100",
+      "title": "四臂匹配训练",
+      "deliverable": "F00单次无记忆/F10循环无记忆/F01单次Engram/F11循环Engram；同冻结Fusion、数据/初始化policy、优化器/更新/response tokens；有效匹配的非记忆与非循环adapter控制，明确active trainable DOF及计算差异；保存4臂身份、checkpoint、训练日志。",
+      "gate": "实际4臂训练完成及可复现导出；不能匹配则不作机制归因；不以loss晋级；#27分段续训。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "C04",
+      "deps": [
+        "C03"
+      ],
+      "priority": "P0",
+      "resource": "CPU/条件V100",
+      "title": "训练至原生量化推理桥",
+      "deliverable": "实现可加载Engram/Loop sidecar或原生格式；绑定基础GGUF、哈希、表、门控、KV/逻辑block、adapter；真实prefill/decode、off原始等价、量化误差及实际加载，所有6评价臂可运行。",
+      "gate": "真实数值容差提前冻结，运行时通过；不能部署HOLD/NO_GO；保留所有基础权重及研究产物。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "E01",
+      "deps": [
+        "C04"
+      ],
+      "priority": "P0",
+      "resource": "条件V100+CPU",
+      "title": "六臂真实中缅双向评价",
+      "deliverable": "Fusion原始、Fusion普通合法提示注入、F00/F10/F01/F11；每方向32 fresh+16 retention=96源组×6=576主请求；提示对照只用预冻结自动可用知识，不能把oracle当部署；同源配对和盲审，单列no-hit/错位/碰撞/无关干预；记录事实、EOS、Unicode重复、PP/TG/VRAM/字节、训练和推理成本。",
+      "gate": "F11与原Fusion、F00、F10、F01逐方向fresh非降、每比较至少一方向+1 chrF++；retention各方向非降；无新增严重错误相对各核心比较臂；提示对照若更好或成本收益不成立，拒绝复杂架构晋级或仅研究归档；方向配对CI；交互I=F11-F10-F01+F00单独判，不以单次训练seed作普遍结论。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "E02",
+      "deps": [
+        "E01"
+      ],
+      "priority": "P1",
+      "resource": "条件CPU/V100",
+      "title": "条件优化与压缩",
+      "deliverable": "只在E01联合收益及资源可行后提出一个自适应退出或物理参数替代候选；动态循环与压缩分别归因；权重、记忆表/索引、元数据、KV和所有sidecar总字节/PP/TG。",
+      "gate": "无净字节下降不称压缩；新结构另行批准；当前范围不做K48或重新扫掩码。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "Q01",
+      "deps": [
+        "E01"
+      ],
+      "priority": "P0",
+      "resource": "条件CPU/V100",
+      "title": "正式质量资格入口",
+      "deliverable": "仅实际合格K64候选，复用EXP125身份守卫；按原native200双向39.069/21.135与事实/resource门槛；#13独立私人控制/人类审查、授权、预算另行办理。",
+      "gate": "未合格跳过而非PASS；无#13正式资格不产品发布；若E02改变模型须独立新资格，不继承Q01。",
+      "dependency_mode": "POSITIVE_REQUIRED"
+    },
+    {
+      "id": "Z01",
+      "deps": [
+        "A01",
+        "N01",
+        "N02",
+        "L01",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "E01",
+        "E02",
+        "Q01"
+      ],
+      "priority": "P0",
+      "resource": "CPU",
+      "title": "全终态与经验归档",
+      "deliverable": "追加实际经验、边界、所有成本及故障；四臂、对照和底座保留；终态-only依赖，明确NOT_RUN、可恢复HOLD不结案。",
+      "gate": "实际终态完整；零候选是允许结果；保留#13义务，不假定模型成功。",
+      "dependency_mode": "TERMINAL_ONLY"
+    }
+  ],
+  "boundary": "Owner approved target architecture; full draft for targeted independent design review, not ADS activation, execution or model qualification. R37.1 unchanged."
+}
