@@ -1,0 +1,29 @@
+SOURCE_TAR_SHA256 ccc115236cb324677f7cab99e31f487b2951031ce6f73e1d3811daa5e863d388
+9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc  inputs/common-research-contract.json
+daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119  inputs/evaluation-panel.json
+5d536eaa8cd5e1a1b6798dbc89469349033ede228b083f88ef0bbd95b1c3d183  inputs/mtpruning/corpus.py
+2fcf4f7d88130653a31a727d2a50d0bb2a0cb0e1f45e822a1efa67ee42b44dd4  inputs/mtpruning/__init__.py
+fe2da27a4248ed55eaf63356f2049e8f3ff6ad7c5874b9939edfe6667ca3c2cc  inputs/mtpruning/spec.py
+d7ada97740674b58aac9aaa75709915e66df156ebd7af16c32cdf0957921e2e4  inputs/request-spec.json
+a9771c4768dc32a9bc6665451db89571b583358f64e1a99ada6ed9fdee0ed069  operator/d04_bootstrap.lf.sh
+a9771c4768dc32a9bc6665451db89571b583358f64e1a99ada6ed9fdee0ed069  operator/d04_bootstrap.sh
+45d6bb21af3c1353f1a8a6931f5017630d1e60925b1b7d6146c96abeab2367d8  operator/generate.py
+414bb66721cbd4306eb5845a3f2b614a402a7841c1e363e601a57bea962255fe  operator/prepare.py
+7b6274df11a7694d06d5bd16f7b8917cdd5b4ccdf23ce1cb6a60c759a219ee8f  operator/review.py
+44b6b6698657a07403ebecc4af56d43084b403e2049357be3eae0244ffb94cdc  operator/run_phase.sh
+63ff57fb349249cd4ef38bfef41e90a1f4160e2537ea9b0e7ede95b9e39fa3c3  operator/score.py
+e63796446a0b4985d4d4a63cb471e77d69a8debab9e43e50d463c33e0e960ef8  operator/test_d04.py
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PYTHON 3.10.20
+VERSIONS 5.12.1 0.22.2 2.2.6 2.6.0
+TORCH_PRESENT False
+38 /home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/pip-freeze.txt
+test_end_to_end_synthetic_scoring_directions_and_gates (__main__.ScorePipelineTests) ... {"all_exact_repeats_equal": true, "gain": {"direct_vs_fusion": true, "donor_vs_direct": false, "donor_vs_fusion": false}, "new_flag_ids_vs_fusion": [], "resource": {"direct": true, "donor": true, "fusion": true}, "retention": {"direct_vs_fusion": true, "donor_vs_direct": false, "donor_vs_fusion": true}}
+{"direct": {"fresh_my-zh": 100.0, "fresh_zh-my": 100.0, "retention_my-zh": 100.0, "retention_zh-my": 100.0}, "donor": {"fresh_my-zh": 92.06010430501493, "fresh_zh-my": 92.0313900557743, "retention_my-zh": 92.06010430501493, "retention_zh-my": 92.06010430501493}, "fusion": {"fresh_my-zh": 92.06010430501493, "fresh_zh-my": 92.0313900557743, "retention_my-zh": 92.06010430501493, "retention_zh-my": 92.06010430501493}}
+ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.060s
+
+OK
+CHECKPOINT UNIT_TEST_RC=0

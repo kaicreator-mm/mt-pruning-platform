@@ -1,0 +1,30 @@
+CHECKPOINT PHASE_START prepare
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/prepare.py", line 166, in <module>
+    prepare(*sys.argv[1:3])
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/prepare.py", line 58, in prepare
+    assert spec == contract["evaluation"]["request"]
+AssertionError
+CHECKPOINT PHASE_END prepare RC=1
+CHECKPOINT PHASE_START prepare
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/prepare.py", line 173, in <module>
+    prepare(*sys.argv[1:3])
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/prepare.py", line 106, in prepare
+    ids = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True, return_dict=True)["input_ids"]
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/venv/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3107, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 514, in render_jinja_template
+    compiled_template = _compile_jinja_template(chat_template)
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 421, in _compile_jinja_template
+    return _cached_compile_jinja_template(chat_template)
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/venv/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 427, in _cached_compile_jinja_template
+    raise ImportError(
+ImportError: apply_chat_template requires jinja2 to be installed. Please install it using `pip install jinja2`.
+CHECKPOINT PHASE_END prepare RC=1
+CHECKPOINT PHASE_START prepare
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"alt_archive_sha256": "05f7b31b517d4c4e074bb7fb57277758c0e3e15d1ad9cfc5727e9bce79b07bbd", "contract_sha256": "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc", "d03_execution_result_sha256": "223983477f21d7f7dfafc69d4f6d43aafe61ec715cf55e220ea00dcd59761bc9", "fixed_repeat_ids": ["SNT.252300.10831", "SNT.232638.17517"], "generation_requests": 0, "limits": "Compatibility identities only. No generation, output or quality result.", "model_execution": "NOT_RUN", "models": {"direct": {"bytes": 11294002976, "full_hash_rechecked": true, "path": "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/direct/k64-r37.gguf", "sha256": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44"}, "donor": {"bytes": 11294002976, "full_hash_rechecked": true, "path": "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/donor/k64-r37.gguf", "sha256": "d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd"}, "fusion": {"bytes": 11294002976, "full_hash_rechecked": true, "path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf", "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"}}, "native_profile": {"batch": 512, "context": 2048, "extra_args": [], "n_cpu_moe": 0}, "native_runtime_hashes": {"libggml-base.so": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd", "libggml-cpu.so": "cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f", "libggml-cuda.so": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e", "libggml.so": "04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072", "libllama-common.so": "577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706", "libllama-server-impl.so": "70daf677dfc2238b9df2b841d1eb6fe541ee86634557b6887cf444fc680719de", "libllama.so": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110", "libmtmd.so": "177d487a4ecd885aa3d2048d275fef4c867e1073c89bffb07eae7ec914df9fed", "llama-server": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf"}, "package_versions": {"numpy": "2.2.6", "sacrebleu": "2.6.0", "tokenizers": "0.22.2", "transformers": "5.12.1"}, "panel_sha256": "daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119", "python": "3.10.20", "references_sha256": "aa93f4a3d855a0387999890f2540d007d7a4a5704a3689ee5b01f7abcfa2a9bf", "request_spec_sha256": "d7ada97740674b58aac9aaa75709915e66df156ebd7af16c32cdf0957921e2e4", "requests_per_model": 98, "requests_sha256": "db2ad2602d0368b02edc5ef3314c45f4adfb84ac50c60402231a1cc519d3269c", "requests_verified": 96, "role_counts": {"fresh_my-zh": 32, "fresh_zh-my": 32, "retention_my-zh": 16, "retention_zh-my": 16}, "schema": "R37.1-D04-COMPATIBILITY-PREFLIGHT-v1", "status": "PASS", "tokenizer_files": {"corpus.py": "5d536eaa8cd5e1a1b6798dbc89469349033ede228b083f88ef0bbd95b1c3d183", "tokenizer.json": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7", "tokenizer_config.json": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f"}}
+CHECKPOINT PHASE_END prepare RC=0

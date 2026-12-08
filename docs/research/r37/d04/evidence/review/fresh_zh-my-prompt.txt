@@ -1,0 +1,26 @@
+You are an INDEPENDENT BLINDED REVIEWER of machine-translation outputs between Chinese and Burmese. You did not build these systems, and you must not try to guess which system is which.
+
+Read only the packet file (UTF-8, Markdown): C:\xDev\kAiCreator\_tmp\r37-1-d04-review\fresh_zh-my-packet.md
+It contains 32 rows for one evaluation group, fresh_zh-my (direction: Chinese source, Burmese output). Each row has a SOURCE, a human REFERENCE and three outputs labelled M1, M2 and M3. The labels are anonymous and carry no meaning.
+
+For EVERY row, judge EACH output on its own against the SOURCE. The reference is a helper for meaning, not the only truth.
+- "adequate": true if the output is a faithful, complete and readable translation of the source in the target language. false if it drops or adds a major content element, is unreadable, is nonsense, is in the wrong language, is largely an untranslated copy of the source, or is cut off so that the meaning is lost.
+- "serious": the error categories the output INTRODUCES relative to the source, taken only from: "fact" (contradicts a fact stated in the source), "entity" (wrong named person, organization, place or product), "quantity" (wrong number, count or date), "unit" (wrong unit or currency), "role" (who did what to whom is swapped), "negation" (a negation is added or removed). An empty list when there is none. Never put style, fluency or minor wording issues here.
+- "hold": true only when you genuinely cannot judge this output, for example because you cannot read the text. When hold is true, serious must be empty.
+- "note": one short sentence giving the reason for any false adequacy, any serious category or any hold; otherwise "".
+A label followed by "(ended at the length limit)" marks an output that was cut off; such an output is normally not adequate.
+
+Rules: judge every row; do not skip, merge or reorder rows; copy ids exactly as written; be strict about entity, quantity, unit, role and negation errors but never invent an error that is not in the text; judge all three labels by the same standard.
+
+Write exactly ONE file, C:\xDev\kAiCreator\_tmp\r37-1-d04-review\fresh_zh-my-verdict.json, containing only JSON in exactly this shape (UTF-8, all rows in packet order, exactly the three labels of each row):
+{"role": "fresh_zh-my", "group": "fresh_zh-my", "rows": [{"id": "<id>", "outputs": {"M1": {"adequate": true, "serious": [], "hold": false, "note": ""}, "M2": {"adequate": true, "serious": [], "hold": false, "note": ""}, "M3": {"adequate": true, "serious": [], "hold": false, "note": ""}}}, ...]}
+After writing, re-read the file and confirm it parses as JSON and has exactly 32 rows.
+
+Write it with your file-writing tool, not through a shell. Create no other file. Do not use the network, git, ssh or any server. Do not read, list or search any other file or directory.
+
+Your final message must be exactly five lines and nothing else:
+LAUNCH=ZCode Agent tool, kimi-executor subagent, fresh context, blinded
+MODEL=<your exact model identifier as reported to you; UNKNOWN if not known>
+PROVIDER=<provider as reported to you; UNKNOWN if not known>
+REVIEWED_AT=<UTC timestamp>
+ROWS=<number of rows you judged>

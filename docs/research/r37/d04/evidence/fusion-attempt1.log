@@ -1,0 +1,8 @@
+CHECKPOINT PHASE_START fusion
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/generate.py", line 251, in <module>
+    generate(*sys.argv[1:4])
+  File "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/operator/generate.py", line 183, in generate
+    assert props["default_generation_settings"]["n_ctx"] == 2048 and props["total_slots"] == 1
+AssertionError
+CHECKPOINT PHASE_END fusion RC=1

@@ -1,0 +1,55 @@
+{
+ "r34_driver": {
+  "base_command_line": " cmd=[str(binary),\"--model\",m[\"path\"],\"--n-gpu-layers\",str(m.get(\"n_gpu_layers\",99)),\"--n-cpu-moe\",str(m[\"n_cpu_moe\"]),\"--ctx-size\",str(m.get(\"ctx\",2048)),\"--batch-size\",str(m.get(\"batch\",512)),\"--threads\",\"16\",\"--parallel\",\"1\",\"--cache-type-k\",\"f16\",\"--cache-type-v\",\"f16\",\"--no-warmup\",\"--host\",\"127.0.0.1\",\"--port\",\"PORT\",\"--log-verbosity\",str(m.get(\"log_verbosity\",2147483647)),\"--temp\",\"0\",\"--top-k\",\"1\",\"--top-p\",\"1\",\"--seed\",\"0\",\"--n-predict\",\"640\",*[str(a) for a in m.get(\"extra_args\",[])]]",
+  "path": "/home/cc/.cache/mt-pruning/r29-depth-study-v1/depth-wave.py",
+  "sha256": "cef83b1265302fe2119b0ac07bf2e6e314ba2a0cf4663bf4609aad63160aaa71"
+ },
+ "r34_props": {
+  "path": "/home/cc/.cache/mt-pruning/r32-anchor-fusion-native200-v1/fusion/props.json",
+  "sha256": "48c8ae8253558db562f8b838e0f32b1e402b9d8146767ecd08e6eb7b2cbeda62",
+  "total_slots": 1
+ },
+ "r34_run_plan": {
+  "path": "/home/cc/.cache/mt-pruning/r32-anchor-fusion-native200-v1/fusion/run-plan.json",
+  "server_command": [
+   "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+   "--model",
+   "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+   "--n-gpu-layers",
+   "99",
+   "--n-cpu-moe",
+   "0",
+   "--ctx-size",
+   "2048",
+   "--batch-size",
+   "512",
+   "--threads",
+   "16",
+   "--parallel",
+   "1",
+   "--cache-type-k",
+   "f16",
+   "--cache-type-v",
+   "f16",
+   "--no-warmup",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "57065",
+   "--log-verbosity",
+   "2147483647",
+   "--temp",
+   "0",
+   "--top-k",
+   "1",
+   "--top-p",
+   "1",
+   "--seed",
+   "0",
+   "--n-predict",
+   "640"
+  ],
+  "sha256": "a60b5ab7e074167f6d98ad18101c39ba2da6f3f044824ae1721543a47b729279"
+ },
+ "repository_verifier": "scripts/r34/verify-d03-native200.py at base f4e83f69b06574fe2f992fdc168897b69e172603"
+}

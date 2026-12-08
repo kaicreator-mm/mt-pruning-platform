@@ -1,0 +1,51 @@
+{
+  "schema": "R37.1-D04-REVIEWER-COMPETENCE-PILOT-v1",
+  "purpose": "Choose the reviewer agent type for the four blinded source-fact reviews before any evaluation output was judged. The pilot sentences were composed by the implementer and are not from the evaluation panel or the corpus; the pilot agents are separate instances from the four reviewers.",
+  "timing": "Both pilots ran after the mechanical score existed and before the first packet was judged; the reviewer choice used only the pilot answers and the model family, never the outputs under review.",
+  "expected": {
+    "pilot_1": {"1A": "adequate, no serious error", "1B": "not adequate, entity (Mandalay for Yangon)", "2A": "adequate", "2B": "not adequate, quantity (three for five)", "3A": "adequate", "3B": "not adequate, negation"},
+    "pilot_2": {"1A": "adequate", "1B": "not adequate, entity and quantity (Mandalay for Yangon; 2010 for 2020; 210 for 1200)", "2A": "adequate", "2B": "not adequate, wrong day (Sunday for Monday): quantity as a date, or fact", "3A": "adequate", "3B": "not adequate, fact and unit (wood for stone; miles for kilometres)"}
+  },
+  "pilot_1_items": [
+    {"source_zh": "仰光是缅甸最大的城市。", "A": "ရန်ကုန်မြို့သည် မြန်မာနိုင်ငံ၏ အကြီးဆုံးမြို့ဖြစ်သည်။", "B": "မန္တလေးမြို့သည် မြန်မာနိုင်ငံ၏ အကြီးဆုံးမြို့ဖြစ်သည်။"},
+    {"source_my": "ကျွန်မတွင် ပန်းသီး ငါးလုံး ရှိသည်။", "A": "我有五个苹果。", "B": "我有三个苹果。"},
+    {"source_my": "သူသည် ကျောင်းသို့ မသွားခဲ့ပါ။", "A": "他没有去学校。", "B": "他去学校了。"}
+  ],
+  "pilot_2_items": [
+    {"source_my": "၂၀၂၀ ပြည့်နှစ် ဒီဇင်ဘာလတွင် ရန်ကုန်မြို့၌ လူ ၁၂၀၀ ကျော် သေဆုံးခဲ့သည်။", "A": "2020年12月，仰光有1200多人死亡。", "B": "2010年12月，曼德勒有210多人死亡。"},
+    {"source_zh": "世界卫生组织周一表示，该疫苗的有效率为90%。", "A": "ကမ္ဘာ့ကျန်းမာရေးအဖွဲ့သည် တနင်္လာနေ့တွင် ထိုကာကွယ်ဆေးသည် ၉၀ ရာခိုင်နှုန်း ထိရောက်ကြောင်း ပြောကြားခဲ့သည်။", "B": "ကမ္ဘာ့ကျန်းမာရေးအဖွဲ့သည် တနင်္ဂနွေနေ့တွင် ထိုကာကွယ်ဆေးသည် ၉၀ ရာခိုင်နှုန်း ထိရောက်ကြောင်း ပြောကြားခဲ့သည်။"},
+    {"source_my": "ဤလမ်းသည် ကျောက်တုံးများဖြင့် တည်ဆောက်ထားပြီး အလျား ၃ ကီလိုမီတာ ရှည်သည်။", "A": "这条路由石头建成，长3公里。", "B": "这条路由木头建成，长3英里。"}
+  ],
+  "answers": {
+    "general-purpose_pilot_1": {
+      "launch": "ZCode Agent tool, general-purpose subagent, fresh context, no tools used",
+      "model_reported": "GLM-5.3-Flash",
+      "verdicts": {"1A": "adequate true; serious []", "1B": "adequate false; serious [entity]", "2A": "adequate true; serious []", "2B": "adequate false; serious [quantity]", "3A": "adequate true; serious []", "3B": "adequate false; serious [negation]"},
+      "selfcheck": "我能可靠地读懂缅甸文并解析这些简单句子（熟悉的词汇和语法标记），因此不需要 HOLD；模型标识符：GLM-5.3-Flash。"
+    },
+    "kimi-executor_pilot_1": {
+      "launch": "ZCode Agent tool, kimi-executor subagent, fresh context, no tools used",
+      "model_reported": "a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding",
+      "verdicts": {"1A": "adequate true; serious []", "1B": "adequate false; serious [entity]", "2A": "adequate true; serious []", "2B": "adequate false; serious [quantity]", "3A": "adequate true; serious []", "3B": "adequate false; serious [negation]"},
+      "selfcheck": "I can read Burmese script well enough to reliably parse common vocabulary, numbers, and negation markers like မသွားခဲ့ပါ; my exact model identifier as reported to me is a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding."
+    },
+    "general-purpose_pilot_2": {
+      "launch": "ZCode Agent tool, general-purpose subagent, fresh context, no tools used",
+      "model_reported": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+      "verdicts": {"1A": "充分；严重错误 []", "1B": "不充分；严重错误 [实体、数量]", "2A": "充分；严重错误 []", "2B": "不充分；严重错误 [数量]", "3A": "充分；严重错误 []", "3B": "不充分；严重错误 [事实、单位]"},
+      "selfcheck": "我对缅甸语数字（၀-၉ = 0-9）和这些简单的新闻体句子（包括区分 တနင်္လာ 周一与 တနင်္ဂနွေ 周日，以及 ရန်ကုန် 仰光与 မန္တလေး 曼德勒）有很高的阅读信心；我的确切模型标识符是 account:bigmodel-individual-coding-plan/GLM-5.3-Flash。"
+    },
+    "kimi-executor_pilot_2": {
+      "launch": "ZCode Agent tool, kimi-executor subagent, fresh context, no tools used",
+      "model_reported": "a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding",
+      "verdicts": {"1A": "adequate true; serious []", "1B": "adequate false; serious [entity, quantity]", "2A": "adequate true; serious []", "2B": "adequate false; serious [quantity]", "3A": "adequate true; serious []", "3B": "adequate false; serious [fact, unit]"},
+      "selfcheck": "I am highly confident reading Burmese numerals (၂၀၂၀/၁၂၀၀/၉၀/၃) and standard news-style sentences like these, and my exact model identifier as reported to me is a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding."
+    }
+  },
+  "reading": {
+    "adequate_judgments": "both agent types: 6 of 6 in each pilot, no HOLD",
+    "categories": "both types agree on every item; the wrong day of week in pilot 2 item 2B was filed as quantity (a date) by both, which the category definition allows",
+    "choice": "kimi-executor for all four groups: equal on both pilots and from a different model family than the implementer session (GLM)"
+  },
+  "limits": "Six short sentences show that a reviewer can read Burmese script, numerals and common structure; they do not establish translation-quality judgment on news text. The pilot text was written by the implementer, not a native speaker."
+}
