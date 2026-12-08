@@ -131,10 +131,11 @@ class CountingDonor:
 
 
 def make_model(inputs, torch, np, donor):
-    sys.path.insert(0, str(inputs / "operator"))
+    operator = inputs.parent / "operator"
+    sys.path.insert(0, str(operator))
     sys.path.insert(0, str(CACHE / "r28-flex/llama.cpp/gguf-py"))
     import gguf
-    source = inputs / "operator" / ("i61_donor_model.py" if donor else "i61_gguf_model.py")
+    source = operator / ("i61_donor_model.py" if donor else "i61_gguf_model.py")
     if donor:
         assert sha(source) == GENERATED_SHA
     else:
