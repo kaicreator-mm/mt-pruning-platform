@@ -16,7 +16,7 @@
 | N02 | N01, A01 | L2_RESEARCH | P0 | 缅语专用知识与蒸馏数据 |
 | N03 | N02 | L2_RESEARCH | P0 | Engram容量单轴实验 |
 | N04 | N03, A01 | L2_RESEARCH | P0 | Engram注入层和多层组织 |
-| N05 | N04 | L2_RESEARCH | P0 | 缅语知识恢复训练与实际部署 |
+| N05 | N04 | L2_RESEARCH | P0 | 缅语知识恢复训练与局部部署桥接 |
 | M01 | A01, A02 | L2_RESEARCH | P0 | Adaptive MoE计算分配分析 |
 | C01 | L02, N05, T01 | L2_RESEARCH | P0 | 独立候选原生技术资格 |
 | C02 | C01, A02 | L2_RESEARCH | P0 | 联合干预和最小训练预检 |
@@ -40,3 +40,14 @@ No new Task claims/native DAG before authorized activation; R1 remains active. H
 R00 is controller transition preparation and intake, not self-authorized dispatch. Reconcile/park R1 actual claims and materialize/read back native R2 dependencies only after independent review and authority. All R2 actual model tasks wait for lawful activation. R1 remains live before that point.
 Screen caps and final-panel arithmetic are in JSON; proposed Q01 1806 = original 606 + 3×400 final groups (200 per direction). Freeze power, group roles, exact arm counts, update/token/seed limits, all control and evaluation counts before first output; insufficient => HOLD. Training <=2048 sequence tokens and <=4096 nonpadding tokens/update; actual budget selected at JIT. The proposed caps do not authorize extra teacher calls, corpus use or reruns. Packed research during T01 HOLD is provisional only, not native qualification.
 FULL_TARGET needs qualified Loop + Myanmar Engram + actual adaptive conditional compute; M02 optional negative allows a PARTIAL_RESEARCH decision, never R2 product qualification. All deployment bytes/quality gates remain strict.
+
+
+## Targeted review delta #30/7530307041 (pending focused independent acceptance)
+
+- N04/N05: provisional packed/local operator PASS only; whole-native NOT_ESTABLISHED/HOLD until T01 positive and C01 actual independent acceptance.
+- C02: 6 recipes +2 fit intervention variants +4 pilot configurations =12. 4×16=64 pilot requests, <=16 separate fit diagnostics, within unchanged outer 256. C03 six equal-dose trained arms, <=6000 updates total, zero generation.
+- C04: B/H/F00/F10/F01/F11/MC/LC on exactly 96 common source groups (32 fresh +16 retention per direction), 768 main. Four separate fit-only groups ×4=16 diagnostic requests, <=16 retry/failure requests, max800 effective and 1152 outer. 8 main plus 3 named diagnostic configurations =11 slots. K128 mandatory Q01 only, not an alternate hint/control.
+- N03–N05 full-asset feasibility before escalation; 45MiB X01 projection not actual savings, no automatic extra pruning.
+- M02 original D02 quantitative gate; F01 partial terminal leads Q01/Q02 NOT_RUN, not silent HOLD or product PASS. Z01 consumes actual terminal-only receipts.
+
+No change to 23 nodes/53 edges, aggregate 19400 optimizer-step and 9358 request outer ceilings, source roles, prior gates or evidence. See `review-delta.json` and the focused decision fixtures. R1 stays active; no activation on a HOLD review.

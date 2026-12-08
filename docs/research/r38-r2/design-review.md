@@ -18,3 +18,8 @@ Author is controller/designer, not independent reviewer. Owner direction #30/752
 
 ## Review request
 Reconstruct exact subject from GitHub, verify pinned ADS version, source hashes, branch diff, product gate semantics, evidence inheritance, material UNKNOWN research, mixed dependency graph, budgets and failure routing. Run tests/r38_r2/test_design.py at exact SHA (standard library only). Review only R2 affected scope; no repeating already accepted R1. Record P0/P1/P2 and ACCEPT_SCOPED or HOLD with precise findings, exact HEAD/TREE and separate logical reviewer context. If accepted, owner/authorized controller records Product Freeze and materializes R2 research DAG, reconciles/parks R1 claims, updates overrides and performs exact native dependency readback; only then dispatch. No final L2 freeze before F01.
+
+
+## Focused independent-review response
+
+Prior receipt #30/7530307041: objective ACCEPT_SCOPED_DIRECTION; activation HOLD, P0=0/P1=2/P2=2. Only these findings addressed by review-delta.json and affected DAG/L2 text; original product-scope.md, evidence-register.json and all R1 files unchanged. C02/C04 configuration ceilings corrected to count distinct controls AND diagnostic variants; outer request/update ceilings unchanged. No new model runs, no native materialization, no prior claim park. Review focused delta only on revised exact SHA/tree; do not repeat accepted scope. Execute python3 -B -m unittest discover -s tests/r38_r2 -v with exact evidence refs fetched. Decision fixtures are synthetic design contract checks, not actual model qualification.
