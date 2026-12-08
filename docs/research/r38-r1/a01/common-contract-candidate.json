@@ -1,0 +1,174 @@
+{
+  "actual_jobs": {
+    "candidate_pool": "job_01M9B2T11Z00D6DZCGHNV8KRBK",
+    "core_tokenization": "job_01M9B35A00002AC6DHSWCMBJ13",
+    "public_source_download": "job_01M9B2P27S003JXSEHENKESJVR",
+    "source_host": "job_01M9B2X98000TX528WVGXTJMS6"
+  },
+  "authority": {
+    "adoption": "006548cb3186e7bb0f3460964294c2d20993cb9e",
+    "claim": "#69/7520627237",
+    "design_head": "93f475bcf4aee0313bdc1f70c0d8c45f88fdb72b",
+    "previous_checkpoint": "#69/7520698606",
+    "review": "#30/7520386967"
+  },
+  "core": {
+    "context_holds": [],
+    "plans": [
+      {
+        "count": 8,
+        "direction": "my-zh",
+        "phase": "core",
+        "role": "pilot"
+      },
+      {
+        "count": 8,
+        "direction": "zh-my",
+        "phase": "core",
+        "role": "pilot"
+      },
+      {
+        "count": 32,
+        "direction": "my-zh",
+        "phase": "core",
+        "role": "fresh"
+      },
+      {
+        "count": 32,
+        "direction": "zh-my",
+        "phase": "core",
+        "role": "fresh"
+      },
+      {
+        "count": 16,
+        "direction": "my-zh",
+        "phase": "core",
+        "role": "retention"
+      },
+      {
+        "count": 16,
+        "direction": "zh-my",
+        "phase": "core",
+        "role": "retention"
+      },
+      {
+        "count": 8,
+        "direction": "my-zh",
+        "phase": "core",
+        "role": "calibration"
+      },
+      {
+        "count": 8,
+        "direction": "zh-my",
+        "phase": "core",
+        "role": "calibration"
+      },
+      {
+        "count": 8,
+        "direction": "my-zh",
+        "phase": "core",
+        "role": "selection"
+      },
+      {
+        "count": 8,
+        "direction": "zh-my",
+        "phase": "core",
+        "role": "selection"
+      }
+    ],
+    "prompt_tokens": [
+      44,
+      275
+    ],
+    "status": "CANDIDATE_ONLY",
+    "tokenized": 144
+  },
+  "current_asset_witness": {
+    "all_match": true,
+    "assets": 14,
+    "model_execution": "NOT_RUN"
+  },
+  "evidence": {
+    "candidate-tokenization.json": {
+      "path": "docs/research/r38-r1/a01/candidate-tokenization.json",
+      "sha256": "78a8a004675c64840bdb36f53d861325bd880242d55f390a732e20ec5abac6a7"
+    },
+    "historical-input-inventory.json": {
+      "path": "docs/research/r38-r1/a01/historical-input-inventory.json",
+      "sha256": "6638452ce970dbce6ea4b78b8548cdf11a70c77f623ea8e6f18f5f0ba47fe21f"
+    },
+    "public-candidate-pool.json": {
+      "path": "docs/research/r38-r1/a01/public-candidate-pool.json",
+      "sha256": "fca433b75a4a665bfb7bcf8a6573a91f05d96c94af2e8ba085c3028dfd79ba1c"
+    },
+    "source-host-result.json": {
+      "path": "docs/research/r38-r1/a01/source-host-result.json",
+      "sha256": "821391c3cb61e94ad28e6292be3e0a873bdfcb91cf1f9faca0300e00ded3767f"
+    }
+  },
+  "fit": {
+    "actual_new_R38_admitted": 0,
+    "current_exact_reconstructed": 110,
+    "per_direction": {
+      "my-zh": 55,
+      "zh-my": 55
+    },
+    "prior_research_acceptance": "#48/7491933493",
+    "response_tokens": {
+      "my-zh": 906,
+      "zh-my": 7579
+    },
+    "status": "VERIFIED_HISTORICAL_TRAIN_ONLY_REUSE_CANDIDATE",
+    "weighting": "C02 freeze source-mean and direction weights before training; equal source counts do not mean equal target-token or gradient mass"
+  },
+  "gpu_minutes": 0,
+  "holds": [
+    "Independent source/reference adequacy and source-origin/rights review required.",
+    "Full nonprivate history exact/near/reverse/variant cross-corpus checks not done (source-host lease busy). Separate custodian #13 nonoverlap commitment without access to private contents as applicable to A01.",
+    "Core retention labels are proposed roles, not evidence of representative retained skills; conversational-only source does not alone establish news/fact/quantity/entity/long-context retention. Independently qualify coverage or supplement lawful data.",
+    "Optional panel assignments are reservations only; each phase needs exact JIT freeze, independently disjoint fit/calibration/screen and evaluation data. Do not train from this public candidate pool or its reserve.",
+    "No tokenizer/request/runner currentness witness; no model execution or qualified data.",
+    "Independent source author/reviewer must verify reference adequacy for the proposed core roles, quantify uncovered error/capability families, and pre-output replacements from reserve; no output-based selection. Source license and missing original lineage must be explicitly dispositioned, not silently waived.",
+    "Additional bounded nonprivate history overlap (including prior Wave01) and protected custody exclusion proof still pending; no private control contents accessed.",
+    "Formal A01 common contract and exact independent task acceptance not yet available."
+  ],
+  "metrics_and_interfaces": {
+    "path": "mtpruning/r38_r1/contracts/interfaces.md",
+    "reviewed_gates_unchanged": true,
+    "sha256": "a9f5b5ff7c3c42f23512f68ec90d947fc558b72aea9cac15427b7ea135e55f17",
+    "validator_path": "mtpruning/r38_r1/contracts/data_roles.py",
+    "validator_sha256": "77f2c37d4f96dd33ab14ecd441c3a961be3e8f187e7a60461b0e9a38db4f916f"
+  },
+  "new_data_admission": 0,
+  "new_free_generation_requests": 0,
+  "new_model_execution": "NOT_RUN",
+  "optional": {
+    "reserved_eval_groups": 384,
+    "status": "NOT_FROZEN_NOT_ADMITTED; separate fit/cal/screen and exact JIT required"
+  },
+  "public_pool": {
+    "admitted": 0,
+    "candidate_groups": 980,
+    "core_allocated": 144,
+    "input_rows": 1000,
+    "near_or_exact_duplicate_rows_collapsed": 8,
+    "nonempty_script_valid_noncolliding_rows": 988,
+    "optional_eval_allocated": 384,
+    "rejected_rows": 12,
+    "unassigned": 452
+  },
+  "schema": "R38-R1-A01-COMMON-CONTRACT-CANDIDATE-v1",
+  "source": {
+    "attribution": "Khant Sint Heinn, OmniL2L-Myanmar-Chinese (2026)",
+    "card_sha256": "5f7c412186c4a741ff29f8a9198659b82ecf5800b8f5acf016ee4ed7a095c41c",
+    "csv_sha256": "4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82",
+    "declared_provenance": "public-domain daily-life conversational sources; creator claims human review",
+    "license_declared": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "limits": "Dataset provides no per-row origin/document IDs, review records or source license chain; declared license not independent rights clearance. Do not claim human gold; no guarantee of pretraining nonoverlap.",
+    "repository": "https://huggingface.co/datasets/kalixlouiis/OmniL2L-Myanmar-Chinese",
+    "revision": "e8b3e4f5ff71c1152769baf33784d3ba62ec7df2"
+  },
+  "source_host_script_wall_seconds": 61.04,
+  "status": "PARTIAL_ACTUAL_WITNESSES_SOURCE_QUALIFICATION_PENDING"
+}
