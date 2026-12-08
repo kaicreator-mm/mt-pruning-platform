@@ -1,0 +1,53 @@
+CHECKPOINT PHASE_START preflight
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 518, in <module>
+    main()
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 512, in main
+    preflight(args.inputs, args.work, args.batch)
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 199, in preflight
+    lease(batch)
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 65, in lease
+    state = load_json(pathlib.Path.home() / ".cache/v100-shared-lease/lease.json")
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 40, in load_json
+    return json.loads(path.read_text(encoding="utf-8"))
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 315 (char 314)
+CHECKPOINT PHASE_END preflight RC=1
+CHECKPOINT PHASE_START preflight
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 528, in <module>
+    main()
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 522, in main
+    preflight(args.inputs, args.work, args.batch)
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 231, in preflight
+    direct, reader, _, _ = make_model(inputs, torch, np, False)
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 141, in make_model
+    assert sha(source) == "a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35"
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 27, in sha
+    with path.open("rb") as handle:
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/inputs/operator/i61_gguf_model.py'
+CHECKPOINT PHASE_END preflight RC=1
+CHECKPOINT PHASE_START preflight
+LOAD 0 254.1181640625
+LOAD 8 2076.0673828125
+LOAD 16 3800.0166015625
+LOAD 24 5548.7158203125
+LOAD 32 7297.4150390625
+LOAD 40 9021.3642578125
+LOAD 47 10659.75732421875
+LOAD 0 352.8837890625
+LOAD 8 2174.8330078125
+LOAD 16 3898.7822265625
+LOAD 24 5647.4814453125
+LOAD 32 7396.1806640625
+LOAD 40 9120.1298828125
+LOAD 47 10758.52294921875
+{"checkpoint_sha256": "b458839db48df38f012167bc3d341d583200355653b4c5a68ed9d7abf374f131", "estimated_gpu_minutes": 215.8527018348719, "max_seconds": 61.114197346999845, "peak": {"allocated_mib": 11128.2470703125, "peak_allocated_mib": 11248.5927734375, "peak_reserved_mib": 11380.0, "reserved_mib": 11380.0}, "status": "PASS"}
+CHECKPOINT PHASE_END preflight RC=0

@@ -1,0 +1,11 @@
+CHECKPOINT PHASE_START native-donor
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/native_verify.py", line 151, in <module>
+    verify(*sys.argv[1:4])
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/native_verify.py", line 88, in verify
+    assert tuple(map(int, tensor.data.shape)) == BANK_SHAPES[operation], (layer, operation, tensor.data.shape)
+AssertionError: (1, 'gate', (64, 768, 1152))
+CHECKPOINT PHASE_END native-donor RC=1
+CHECKPOINT PHASE_START native-donor
+{"arm": "donor", "generation_requests": 0, "peak_vram_mib": 11265, "status": "NATIVE_LOAD_PASS"}
+CHECKPOINT PHASE_END native-donor RC=0

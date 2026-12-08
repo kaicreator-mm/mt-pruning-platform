@@ -1,0 +1,43 @@
+{
+  "cpu_minutes": 2.7507835982000075,
+  "cpu_seconds": 165.04701589200045,
+  "d04_admission": "PENDING_NORMAL_D03_INDEPENDENT_ACCEPTANCE_INTEGRATION_AND_NATIVE_READBACK",
+  "direct": {
+    "changed_adapter_tensors": 672,
+    "checkpoint_sha256": "4e1816537d3f3221d1a3fbd604d7eb4bc1cef668f16c447fe23a1706a866a1bf",
+    "export_result_sha256": "bbada774ba9c0b90291b139e980e789043caa4bc60b72781b9acdcf74ecacfee",
+    "model_bytes": 11294002976,
+    "model_sha256": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44",
+    "native_result_sha256": "c930015cc3a03b8ebd1f170279bb5e3ef5110d840900d0aed2a33d171754f25a",
+    "training_result_sha256": "38b28ae7ff0efe81a684c820c91f9e96f3aa808b211804d66a0df57dee5fdf35",
+    "wall_seconds": 1937.5687179869997
+  },
+  "donor": {
+    "changed_adapter_tensors": 672,
+    "checkpoint_sha256": "b6fe17d36fd3d1cb6c29d60ebf888f1ba43c58fa5ea6ea868e20485f328033a8",
+    "donor_seconds": 4040.8219477699913,
+    "expert_triple_loads": 32006,
+    "export_result_sha256": "d88ea7ad46f621aea457051de7e86db4b1969c88a82f382dac8e8f50f224d9bc",
+    "extra_expert_calls": 65966,
+    "forward_calls": 160,
+    "model_bytes": 11294002976,
+    "model_sha256": "d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd",
+    "native_result_sha256": "52d354a69f530950ad28aeef4aee658a09279bfd421e52b9af5e05432d023f50",
+    "training_result_sha256": "3c6990f8d457299d77c078ae00fe0f066f50c2abf466c816ccc486b6964475b9",
+    "wall_seconds": 4106.450462444
+  },
+  "gpu_minutes": 104.64615738166665,
+  "gpu_seconds": 6278.769442899999,
+  "initial_hashes_match": true,
+  "limits": "Actual fit-only matched training and physical/native exports. No translation quality, product qualification or D04 result.",
+  "model_quality": "NOT_RUN",
+  "new_free_generation_requests": 0,
+  "peak_vram_mib": 13314.0,
+  "plan_sha256": "09cd839e5238470be96fd7a7181e381a42482a4be1c23e22fb8a59bac4e21b7a",
+  "preflight_sha256": "2e8f721f4e2c8a70c7cb3a23317018b9690800da5e0ae4de727810282900c2a3",
+  "schema": "R37.1-D03-EXECUTION-RESULT-v1",
+  "status": "COMPLETE_MATCHED_TRAINING_AND_PHYSICAL_EXPORTS",
+  "trainable_parameters": 10076160,
+  "trainable_tensors": 672,
+  "untouched_tensors_per_arm": 430
+}
