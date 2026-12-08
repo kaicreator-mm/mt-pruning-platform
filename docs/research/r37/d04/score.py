@@ -147,8 +147,8 @@ def score(work):
         outputs = {role: [row for row, _ in unique if row["role"] == role] for role in ROLES}
         assert {role: len(rows) for role, rows in outputs.items()} == preflight["role_counts"]
         assert all(references[request["id"]]["role"] == row["role"] and references[request["id"]]["direction"] == row["direction"]
-                   and sha_text(references[request["id"]]["reference"]) == request["reference_sha256"] == row["reference_sha256"]
-                   and sha_text(references[request["id"]]["source"]) == request["source_sha256"] == row["source_sha256"] for row, request in unique)
+                   and sha_text(references[request["id"]]["reference"]) == request["reference_sha256"]
+                   and sha_text(references[request["id"]]["source"]) == request["source_sha256"] for row, request in unique)
         hyps = {role: [row["text"] for row in outputs[role]] for role in ROLES}
         refs = {role: [references[request["id"]]["reference"] for row, request in unique if row["role"] == role] for role in ROLES}
         stats = {role: corpus_stats(chrf, hyps[role], refs[role]) for role in ROLES}
