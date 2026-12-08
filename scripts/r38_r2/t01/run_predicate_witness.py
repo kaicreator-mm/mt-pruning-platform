@@ -14,6 +14,32 @@ def write(p,x):
  os.replace(tmp,p)
 def append(p,x):
  with p.open('a') as f:f.write(json.dumps(x)+'\n');f.flush();os.fsync(f.fileno())
+def classify(routes,expected_route):
+ stages=[]
+ for row in routes:
+  ev=[z for z in row['events'] if z.startswith('PRED ')]
+  sub=[z for z in ev if z.startswith('PRED subgraph=')];shape=[z for z in ev if z.startswith('PRED shape=')];ranges=[z for z in ev if z.startswith('PRED range=')];mmvf=[z for z in ev if z.startswith('PRED mmvf=')];overlap=[z for z in ev if z.startswith('PRED overlap ')]
+  assert len(sub)==1 and row['route']==expected_route
+  assert 'names=ffn_gate-47,' in sub[0]
+  pattern='names=ffn_gate-47,ffn_up-47,ffn_swiglu-47' in sub[0] and 'ops=MUL_MAT,MUL_MAT,GLU' in sub[0]
+  if sub[0].startswith('PRED subgraph=0'):
+   assert not shape and not ranges and not mmvf
+   stage='SUBGRAPH' if pattern else 'PATTERN'
+  else:
+   assert pattern and len(shape)==1
+   if shape[0]=='PRED shape=0':
+    assert not ranges and not mmvf;stage='SHAPE'
+   else:
+    assert shape[0]=='PRED shape=1' and len(ranges)==1
+    if ranges[0]=='PRED range=0':
+     assert overlap and not mmvf;stage='MEMORY_RANGE'
+    else:
+     assert ranges[0]=='PRED range=1' and len(mmvf)==1
+     assert mmvf[0] in ('PRED mmvf=0','PRED mmvf=1')
+     stage='MMVF' if mmvf[0]=='PRED mmvf=0' else 'ELIGIBLE'
+  stages.append(stage)
+ assert len(stages)==6 and len(set(stages))==1
+ return stages[0]
 def run(O):
  assert not O.exists()
  contract=json.loads((S/'diagnostic-contract.json').read_text());assert contract['status']=='EXACT_DIAGNOSTIC_ONLY' and contract['prior_consumed']==6 and contract['diagnostic_max']==3 and contract['repair_reserved_not_authorized']==8
@@ -63,26 +89,7 @@ def run(O):
   try:
    routes=decode(log.read_text().splitlines());a['routes']=routes;a['route_status']=disposition(hashes,expected,routes)
    expected_route='FUSED_MMVF3' if k=='original' else 'ORDINARY'
-   stages=[]
-   for row in routes:
-    ev=[z for z in row['events'] if z.startswith('PRED ')]
-    sub=[z for z in ev if z.startswith('PRED subgraph=')];shape=[z for z in ev if z.startswith('PRED shape=')];ranges=[z for z in ev if z.startswith('PRED range=')];mmvf=[z for z in ev if z.startswith('PRED mmvf=')];overlap=[z for z in ev if z.startswith('PRED overlap ')]
-    assert len(sub)==1 and row['route']==expected_route
-    assert 'names=ffn_gate-47,ffn_up-47,ffn_swiglu-47' in sub[0] and 'ops=MUL_MAT,MUL_MAT,GLU' in sub[0]
-    if sub[0].startswith('PRED subgraph=0'):stage='SUBGRAPH'
-    else:
-     assert len(shape)==1
-     if shape[0]=='PRED shape=0':stage='SHAPE'
-     else:
-      assert len(ranges)==1
-      if ranges[0]=='PRED range=0':
-       assert overlap;stage='MEMORY_RANGE'
-      else:
-       assert len(mmvf)==1
-       stage='MMVF' if mmvf[0]=='PRED mmvf=0' else 'ELIGIBLE'
-    stages.append(stage)
-   assert len(stages)==6 and len(set(stages))==1
-   a['reject_stage']=stages[0]
+   a['reject_stage']=classify(routes,expected_route)
    assert (a['reject_stage']=='ELIGIBLE')==(k=='original')
   except Exception as ex:a['route_status']='HOLD_PREDICATE_TRACE';a['trace_error']=repr(ex)
   save();print('ARM',name,proc.returncode,len(hashes),a['same_arm_matches'],a['route_status'],a.get('reject_stage'),flush=True)
