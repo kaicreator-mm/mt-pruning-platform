@@ -1,0 +1,92 @@
+{
+  "status": "PUBLISHER_RIGHTS_AND_ASSET_METADATA_CANDIDATES_ONLY",
+  "sources": [
+    {
+      "id": "ALT_parallel",
+      "source": "https://www2.nict.go.jp/astrec-att/member/mutiyama/ALT/index.html",
+      "release": "20191206",
+      "license_declared": "CC-BY-4.0",
+      "source_original_license": "English Wikinews CC-BY-2.5",
+      "official_train_articles": 1698,
+      "official_train_sentences": 18088,
+      "archive_sha256_prior": "05f7b31b517d4c4e074bb7fb57277758c0e3e15d1ad9cfc5727e9bce79b07bbd",
+      "role": "S2; existing admitted110 only, no new eligible groups; see alt-group-capacity.json"
+    },
+    {
+      "id": "Myanmar_ALT_treebank",
+      "source": "https://zenodo.org/records/3463010",
+      "publisher_confirmation": "https://www2.nict.go.jp/astrec-att/member/mutiyama/ALT/index.html",
+      "release": "190530",
+      "license_declared": "CC-BY-NC-SA-4.0",
+      "archive_md5_publisher": "1fdbbc76b46bd21221570c1ea83180fa",
+      "role": "QUARANTINE_NONCOMMERCIAL_SHAREALIKE; no product-bound training or index construction; same lineage as ALT, no independent data credit"
+    },
+    {
+      "id": "TALPCo",
+      "source": "https://github.com/matbahasa/TALPCo",
+      "revision": "eb4746249830e2c0a8b192a464a74616da3e0453",
+      "tree": "f76fb616cf9b790bd2991d9338e844fb0518529b",
+      "license_declared": "CC-BY-4.0",
+      "actual_file_metadata": [
+        {
+          "name": "data_myn-prosub.jsonl",
+          "sha": "d4edf1b0d8783142957de4e25c38b4726f6823fb",
+          "size": 202365,
+          "type": "file"
+        },
+        {
+          "name": "data_myn-prosub.txt",
+          "sha": "03c7dfe56bfb819f09f36cca16d1159744c2e84d",
+          "size": 13052,
+          "type": "file"
+        },
+        {
+          "name": "data_myn-ps.txt",
+          "sha": "a6097959a714c3f2eee1552d6eb2e98ce6b47227",
+          "size": 43553,
+          "type": "file"
+        },
+        {
+          "name": "data_myn-sound.txt",
+          "sha": "0794ede828d92eb3c07a166bd38d28a79fee47b0",
+          "size": 97412,
+          "type": "file"
+        },
+        {
+          "name": "data_myn-token.txt",
+          "sha": "f2dd669aef18491c778b1a0d1fd2bb92b9f56627",
+          "size": 188242,
+          "type": "file"
+        },
+        {
+          "name": "data_myn.txt",
+          "sha": "9aaa24c213396dc2356335679c1f5514f79cf570",
+          "size": 156103,
+          "type": "file"
+        }
+      ],
+      "role": "candidate S1 Burmese lexical/phrase and segmentation corpus; Japanese-centered not a direct zh/my reference; raw not read; rights and group overlap review before use"
+    },
+    {
+      "id": "Data_Lam_Hnyin",
+      "source": "https://datalamhnyin.site/corpus/",
+      "license_declared": "CC-BY-4.0 per publisher",
+      "publisher_claimed_articles": 27,
+      "publisher_claimed_syllables": 40463,
+      "publisher_claimed_paragraphs": 422,
+      "source_revision": "NOT_PINNED",
+      "role": "candidate S1 technical Myanmar document-level data; no raw download, verify original author rights/source version, not qualified; 27 documents not 422 independent groups"
+    },
+    {
+      "id": "Myanmar_Wikipedia",
+      "source": "https://dumps.wikimedia.org/mywiki/",
+      "license_declared": "review exact dump and page-specific attribution/share-alike; no automatic use",
+      "role": "candidate S1 larger diverse monolingual corpus; pin dump, rights and original document identities before ingestion; no data read"
+    }
+  ],
+  "new_raw_rows_read": 0,
+  "new_fit_groups_admitted": 0,
+  "new_eval_groups_admitted": 0,
+  "new_teacher_calls": 0,
+  "limits": "Publisher metadata verified for declared sources only. Not independent rights clearance, source text quality, full overlap or role admission. Keep all original evaluation-only and private gates."
+}

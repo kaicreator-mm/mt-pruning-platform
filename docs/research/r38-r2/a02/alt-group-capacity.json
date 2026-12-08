@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_METADATA_GROUP_CAPACITY_NO_NEW_ADMISSION",
+  "official_train_index_sha256": "d57d680eebc9823b65c74c5de95320f17c3a5ead94bfa66a6849f3ed0cdd411a",
+  "official_train_groups": 1698,
+  "official_train_sentences_publisher": 18088,
+  "prior_partial_remaining_bound": 286,
+  "prior_remaining_commitment_sha256": "5b96b831beca8434a8834d01c3387e846a51845b3d1a30a836759adf4f9497aa",
+  "partition_counts": {
+    "PRIOR_N01_ROLE_QUARANTINE": 96,
+    "PRIOR_COMMON_EVAL_QUARANTINE": 96,
+    "PRIOR_RESERVE_NOT_CONFIRMED_UNUSED": 76,
+    "PRIOR_UNUSED_JOINT_RESERVE_NOT_TRAINING": 18
+  },
+  "partition_commitments": {
+    "PRIOR_N01_ROLE_QUARANTINE": "c2e6a2f678b2791c17c4ee11d98b00d1f29fbb682be2649556519ff0cb60e1be",
+    "PRIOR_COMMON_EVAL_QUARANTINE": "c188d7527a9037e5d3e61f39a4cae5c4ddce7c04d45469584f40839104a4b13d",
+    "PRIOR_RESERVE_NOT_CONFIRMED_UNUSED": "5e8b962ae754e26aedb104250c0a9bee0a158fa9401879a6a978b4b9061237f4",
+    "PRIOR_UNUSED_JOINT_RESERVE_NOT_TRAINING": "bdde0d4f39351cf1ef2bd282296eae451b9feaa50bf16127facdc58787c865ac"
+  },
+  "fit_groups_in_official_train": 110,
+  "new_eligible_fit_groups": 0,
+  "new_eligible_final_groups": 0,
+  "source_hashes": {
+    "r37/n01/history-role-audit.json": "52decfdc7009cab9b915396e0467b6bf87b171aa638c9956ab15b5b508e0ff11",
+    "r37/n01/proposed-source-role-commitment.json": "3ac57727d95379f02ed6c2fe47a540307dc0ee8d585d355b9925cd4eae77ee33",
+    "r37/d02/common-role-proposal.json": "e69e5020b5c26cfd96608bf68bb5dc6db5421a3cdd61eaa855fb5bb22dc2bfa0",
+    "r38-r1/a01/public-candidate-pool.json": "fca433b75a4a665bfb7bcf8a6573a91f05d96c94af2e8ba085c3028dfd79ba1c",
+    "r38-r1/a01/final-research-contract.json": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0"
+  },
+  "limits": "All286 metadata-bound prior groups have prior roles or reservation. 18 confirmed unused by historical receipt are not fit or fresh eligibility and remain reserved. Official 18088 sentences are not 18088 independent groups. No inspection of raw source/target, official held texts, protected #13, or model outputs. No all-history near/variant/private proof."
+}
