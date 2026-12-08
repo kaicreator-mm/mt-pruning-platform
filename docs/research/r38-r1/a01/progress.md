@@ -69,3 +69,32 @@ custody unverified. No automatic carryover of R37.1 owner's explicit
 private-qualification deferral to R38. Need independent quota data
 qualification and actual custodian receipt or separately authorized R38
 research-only scope delta, plus final exact A01 binding/review.
+
+## Quota complete — exact reviewed evaluation binding
+
+Consume #69/7522423394 ACCEPT_SCOPED_RESEARCH_REFERENCE_QUOTA with exact
+83-row replacement ledger #69/7522398083 and final144 role receipt
+#69/7522399209. Actual replay of independent dispositions and prior107
+unchanged;49 newly text-reviewed,37 accepted,10 HOLD,2 REJECT,34 unread.
+All144 source/ref and normalized identities bound to actual previously
+reconstructed request/prompt hashes, exact per-direction quotas
+8/32/16/8/8,134 Omni+10 TICO, no cross-group raw/normalized collisions or
+known historical fit raw collisions,144 distinct requests,44–273 prompt
+tokens. No new linguistic review, no raw bilingual text committed.
+Actual job_01M9B698MB00G1W9B8K6DJMGV0. Deterministic replay and49 tests
+(including combined-hash synthetic collision and fail-closed missing
+witness). The new fit metadata script is prepared but actual CPU lease
+attempt job_01M9B67X7H00PRHHEFR5DCQZ1W refused: another project held
+manual-full.lock, status helper also printed missing lease.json; no fit
+script run. Do not represent new normalized witness as actual.
+Existing source-host110/110 exact reconstruction remains valid historical
+evidence. Combined254 raw/normalized hash check awaits actual fit
+metadata. No model/GPU/teacher/private access, no new data admission.
+
+Owner authority still absent for R38-specific research-only Q02 deferral
+and bounded Omni evaluation-only scope. Prior R37.1 explicit deferral is
+precedent only, not permission here. Do not self-waive. Data quota complete,
+broad capability coverage only (reviewer disclosed per-role gaps), no extra
+stratification gate or further review of accepted references. Request a
+single explicit scope decision, then targeted ADS delta if selected, and
+final A01 exact result acceptance; no overall architecture review.
