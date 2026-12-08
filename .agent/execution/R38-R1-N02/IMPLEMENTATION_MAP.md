@@ -1,0 +1,2 @@
+# N02
+Use accepted A01 and exact historical evidence; implement only allowed scope, bind actual asset/input hashes before execution, reuse rather than rerun history, record actual outputs and method. N02 one accepted N01 layout; shared deterministic causal hashing, trainable embedding/KV/query/reject gate, off identity and enabled zero output with computed residual. Real first-gate/subsequent table updates; exact actual source fit-only technical witness, #27 lease and 10-minute aggregate GPU cap. No native or quality claim from CPU fixtures.
