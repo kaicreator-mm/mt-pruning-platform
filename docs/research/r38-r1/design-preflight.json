@@ -1,5 +1,5 @@
 {
-  "status": "ACTUAL_AUTHOR_STATIC_CHECKS_ONLY",
+  "status": "ACTUAL_AUTHOR_STATIC_CHECKS_AND_FOCUSED_DELTA_ONLY",
   "base": "239fd3ad1b00c88c33f600c3d61fe1ae5fb369f6",
   "ads": {
     "version": "4.19.0",
@@ -38,7 +38,7 @@
   "aggregate_excluding_Q02": {
     "cpu_min": 690,
     "gpu_min": 600,
-    "new_free_generation_requests": 2654
+    "new_free_generation_requests": 2750
   },
   "checks": [
     {
@@ -114,10 +114,6 @@
       "pass": true
     },
     {
-      "name": "optional controls",
-      "pass": true
-    },
-    {
       "name": "X02 controls",
       "pass": true
     },
@@ -155,6 +151,26 @@
     },
     {
       "name": "Q01 cannot follow no candidate",
+      "pass": true
+    },
+    {
+      "name": "D02/J01 <=4x96",
+      "pass": true
+    },
+    {
+      "name": "P01 4 trained + exact F11 5x96",
+      "pass": true
+    },
+    {
+      "name": "updated cap sum",
+      "pass": true
+    },
+    {
+      "name": "migration four arms common frozen F11",
+      "pass": true
+    },
+    {
+      "name": "no cross-panel selection",
       "pass": true
     }
   ],
@@ -212,7 +228,14 @@
       "risk": "同一评价面板反复选择和优化",
       "mitigation": "A01分组合同，optional/J独立新面板，native200/#13 never fit/select; no post-test tuning",
       "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-10",
+      "risk": "不同筛选面板不能排序最佳单项；迁移析因容易混淆原F11已有Engram与新增迁移记忆",
+      "mitigation": "J01预选单项仅资源/固定优先级，共同独立面板实际比较；M02四臂共同冻结原F11，新增记忆vs匹配非记忆，P01增加原F11推理参考，训练前检查真实物理移除",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
     }
   ],
-  "limits": "JS assertions executed on authored DAG and abstract decision fixtures only; not native graph, project verifier, actual model/CI, independent review or qualification. No GPU or experiment."
+  "limits": "JS assertions executed on authored DAG and abstract decision fixtures only; not native graph, project verifier, actual model/CI, independent review or qualification. No GPU or experiment. Original checks inherited from author run; five focused delta checks executed after adjusting M02/P01/J01; no claim independent.",
+  "delta_base": "462cae3367f22c2dbb146153a2fc8deeb6449853"
 }

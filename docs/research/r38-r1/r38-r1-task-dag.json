@@ -59,7 +59,7 @@
     "aggregate_excluding_Q02": {
       "cpu_min": 690,
       "gpu_min": 600,
-      "new_free_generation_requests": 2654
+      "new_free_generation_requests": 2750
     },
     "Q02": "separate exact authority and budget; zero cap means not authorized",
     "rule": "per-task aggregate includes all attempts, preflights, repairs, controls, training, export, eval; one bounded technical repair; #27; no inter-task budget transfer without exact recorded approved delta, HOLD if insufficient. CPU analyses parallel when write sets disjoint; no GPU concurrency. Baseline training and all request caps not a GPU entitlement."
@@ -414,7 +414,7 @@
         "scripts/r38_r1/m02/",
         "tests/r38_r1/m02/"
       ],
-      "deliverable": "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。",
+      "deliverable": "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。；在任何迁移训练前以CPU/source及必要的已核定实际最小原生见证证明变宽删除可实现，若不行停止；F11既有Engram/Loop作为四臂共同冻结底座，memory因子指新增可迁移功能记忆（独立增量表/映射），no-memory因子用相同新增有效参数预算的非记忆adapter，不关闭既有Engram。full/removal因子对应同一slot实质删除与保留；明确训练中移除语义、部署完全移除及共同初始条件，不把原F11当四臂之一。",
       "gate": "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
@@ -431,7 +431,7 @@
       "cap": {
         "cpu_min": 35,
         "gpu_min": 35,
-        "new_free_generation_requests": 384
+        "new_free_generation_requests": 480
       },
       "allowed_write_set": [
         "docs/research/r38-r1/p01/",
@@ -439,8 +439,8 @@
         "tests/r38_r1/p01/",
         "mtpruning/r38_r1/pruning/"
       ],
-      "deliverable": "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。四臂96组/臂，full/removal×memory（同fit、控制与预算），移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。",
-      "gate": "必须证明removal-only有可测功能损失且memory恢复、pruned+memory相对full anchor双向/retention非降/无新增严重错误、净字节<未剪模型且最终正式门槛另行核验；否则仅增强或NO_GO。不做K48/K32。",
+      "deliverable": "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。五臂96组/臂：M02四个匹配训练臂（共同冻结原F11的既有Engram，新增迁移记忆 vs 参数匹配非记忆增量）及未修改的exact F11 anchor；第五臂只推理，移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。",
+      "gate": "必须证明removal-only有可测功能损失且memory恢复、pruned+memory相对full anchor双向/retention非降/无新增严重错误、净字节<未剪模型且最终正式门槛另行核验；否则仅增强或NO_GO。不做K48/K32。 所称memory替代归因仅限增量迁移；原F11与full+memory分别是整体质量基准及析因基准。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
@@ -493,8 +493,8 @@
         "tests/r38_r1/j01/",
         "mtpruning/r38_r1/integration/"
       ],
-      "deliverable": "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只有独立合格机制可选；先比较准确兼容anchor、参数/数据/运行时身份，最多一个新组合、一个已合格最佳单项与F11及Fusion（4×96）；不做全排列，使用独立冻结组合面板，缺兼容对照仅选已有候选或零候选；不得在同一面板反馈训练。",
-      "gate": "选择须满足双向fresh/retention、严重事实、EOS、TG/PP、<=16GiB、全部部署资产<=Fusion；组合比最佳单项非降且净bytes下降或实际TG+5%/PP-5%另一不降或一方向+1；不满足保留合格单项/零；相对Fusion确定性排序min方向delta,sum,bytes,TG,PP,SHA。研究增强但资源不达标不能正式晋级。",
+      "deliverable": "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只从独立PASS中选择兼容机制。不能跨不同筛选面板比较chrF++或宣称最佳单项；按预先固定的资源优先顺序（最大实际净部署字节节省、再实际TG、PP、SHA）从有共同exact F11且可比资源协议的PASS候选选一个单项；否则固定P01→X02→D02顺序选择一个可兼容PASS，披露原因。最多一个新组合，预冻由已合格且接口兼容的机制形成，不根据J面板输出反复构造；共同独立J面板上评价Fusion、F11、该预选单项和一个组合（最多4×96）。不存在合格单项/组合则仅评价必要臂或按exact E01证据判F11，不补造空臂。对共同面板中实际可比且符合门槛的臂选唯一候选；候选选择面板不是最终泛化，不反向训练。未入选其他单项只保留各自独立研究结果，不宣称其更差。",
+      "gate": "选择须满足双向fresh/retention、严重事实、EOS、TG/PP、<=16GiB、全部部署资产<=Fusion；组合比共同J面板上的预选单项非降且净bytes下降或实际TG+5%/PP-5%另一不降或一方向+1；不满足在共同J面板保留合格单项/F11/零；相对Fusion确定性排序min方向delta,sum,bytes,TG,PP,SHA。研究增强但资源不达标不能正式晋级。",
       "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
       "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
     },
