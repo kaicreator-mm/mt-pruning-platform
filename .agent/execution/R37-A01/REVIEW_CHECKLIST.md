@@ -1,0 +1,1 @@
+Required exact-head independent review: frozen contract, upstream identities, actual gate arithmetic and zero candidate decision, no downstream execution or product qualification, allowed write set, validation receipt.
