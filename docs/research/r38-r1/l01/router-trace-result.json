@@ -1,0 +1,258 @@
+{
+  "causal_attribution": "DIAGNOSTIC_ONLY",
+  "exit": 0,
+  "log_sha256": "73cc8fe11fd4650484813afb07ca9cbb864f16533abe348e1d64801d08a11628",
+  "new_free_generation_requests": 0,
+  "observer_preserves_production": false,
+  "original_gate_waived": false,
+  "peak_sampled_mib": 11233,
+  "plan_sha256": "f49d66462c4abe74c509409071f6bb5ab21d90a2d653779ba080281a9121b68f",
+  "rows": [
+    {
+      "all_hashes": {
+        "chunk": {
+          "ffn_moe_topk-16": "5e3d602b49eded1d4eee89f99b313d239101d4a21b4d30532c17c6d3f95eadab",
+          "ffn_moe_topk-46": "4583dda50093c07c760076f14849a3b1ca1a35b34aa44a37ae3bc2fdddaa5502",
+          "ffn_moe_topk-9": "495ac5525293120554c08bd2c257cf7bc85d9298afb0fa0091c579f2c4c30b00",
+          "logits": "3eae62fca713b5325293fd4f0a1e8e8d6a52b902db750817c82160b72d0cb7da"
+        },
+        "token": {
+          "ffn_moe_topk-16": "3888f3d486e06dd955d078422860a20f3784914c079a48164cd13a66bb3e38e0",
+          "ffn_moe_topk-46": "f09d2c40ed349b33cd86315fc390e7e75dfd4891312d235439cdb8281d798130",
+          "ffn_moe_topk-9": "e4efb91cc32b643a6a7fd20a8e6eca424808723eed6477f6bbc5c7f9731e6647",
+          "logits": "7e6119998bbc7799f579d8ffee41b17522b59e428ee2c7f928f51fcf8d476682"
+        }
+      },
+      "observed_logits_chunk_token": {
+        "bit_exact": false,
+        "max_abs": 1.47781503200531,
+        "relative_l2": 0.13036276045804576
+      },
+      "observer_control": {
+        "chunk": {
+          "bit_exact": false,
+          "max_abs": 0.9603958129882812,
+          "relative_l2": 0.09727562555449125
+        },
+        "token": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "route_comparisons": {
+        "ffn_moe_topk-16": {
+          "chunk_only": [
+            8
+          ],
+          "common": 7,
+          "slots": {
+            "chunk": [
+              58,
+              20,
+              27,
+              12,
+              39,
+              46,
+              34,
+              8
+            ],
+            "token": [
+              58,
+              20,
+              27,
+              12,
+              39,
+              46,
+              34,
+              37
+            ]
+          },
+          "token_only": [
+            37
+          ]
+        },
+        "ffn_moe_topk-46": {
+          "chunk_only": [],
+          "common": 8,
+          "slots": {
+            "chunk": [
+              48,
+              38,
+              29,
+              42,
+              47,
+              36,
+              50,
+              59
+            ],
+            "token": [
+              48,
+              42,
+              29,
+              38,
+              47,
+              50,
+              59,
+              36
+            ]
+          },
+          "token_only": []
+        },
+        "ffn_moe_topk-9": {
+          "chunk_only": [
+            9
+          ],
+          "common": 7,
+          "slots": {
+            "chunk": [
+              46,
+              28,
+              18,
+              23,
+              13,
+              21,
+              61,
+              9
+            ],
+            "token": [
+              46,
+              28,
+              18,
+              23,
+              13,
+              21,
+              61,
+              38
+            ]
+          },
+          "token_only": [
+            38
+          ]
+        }
+      },
+      "row": 0,
+      "trace_count": 3
+    },
+    {
+      "all_hashes": {
+        "chunk": {
+          "ffn_moe_topk-16": "c02b5587577adfdb69bb6f33f187b9c034d5accf88f9cdfb6f0f7f2a0832c484",
+          "ffn_moe_topk-46": "e74636d5b71aa534c05cc57f64e2a16ed447eac44fe9a83f86912d02391a617b",
+          "ffn_moe_topk-9": "075e461d477ca37562ef8bbb5f3cf618a568f51cef89a312c1bf6c99401a1632",
+          "logits": "cf02b14b241c209831ddf796dd75e59c3ace3e3ae48a52db4e5f276174441489"
+        },
+        "token": {
+          "ffn_moe_topk-16": "c02b5587577adfdb69bb6f33f187b9c034d5accf88f9cdfb6f0f7f2a0832c484",
+          "ffn_moe_topk-46": "e74636d5b71aa534c05cc57f64e2a16ed447eac44fe9a83f86912d02391a617b",
+          "ffn_moe_topk-9": "075e461d477ca37562ef8bbb5f3cf618a568f51cef89a312c1bf6c99401a1632",
+          "logits": "af83204e55338a40d6332e42708054d8f606997d4dd5cc20ae868029fe6b9c71"
+        }
+      },
+      "observed_logits_chunk_token": {
+        "bit_exact": false,
+        "max_abs": 0.38181638717651367,
+        "relative_l2": 0.030652554423542904
+      },
+      "observer_control": {
+        "chunk": {
+          "bit_exact": false,
+          "max_abs": 0.20086729526519775,
+          "relative_l2": 0.019378279481117984
+        },
+        "token": {
+          "bit_exact": false,
+          "max_abs": 0.2273620367050171,
+          "relative_l2": 0.020376931450615067
+        }
+      },
+      "route_comparisons": {
+        "ffn_moe_topk-16": {
+          "chunk_only": [],
+          "common": 8,
+          "slots": {
+            "chunk": [
+              58,
+              20,
+              34,
+              12,
+              27,
+              39,
+              46,
+              55
+            ],
+            "token": [
+              58,
+              20,
+              34,
+              12,
+              27,
+              39,
+              46,
+              55
+            ]
+          },
+          "token_only": []
+        },
+        "ffn_moe_topk-46": {
+          "chunk_only": [],
+          "common": 8,
+          "slots": {
+            "chunk": [
+              29,
+              48,
+              4,
+              6,
+              38,
+              30,
+              50,
+              24
+            ],
+            "token": [
+              29,
+              48,
+              4,
+              6,
+              38,
+              30,
+              50,
+              24
+            ]
+          },
+          "token_only": []
+        },
+        "ffn_moe_topk-9": {
+          "chunk_only": [],
+          "common": 8,
+          "slots": {
+            "chunk": [
+              46,
+              28,
+              23,
+              54,
+              18,
+              9,
+              61,
+              11
+            ],
+            "token": [
+              46,
+              28,
+              23,
+              54,
+              18,
+              9,
+              61,
+              11
+            ]
+          },
+          "token_only": []
+        }
+      },
+      "row": 1,
+      "trace_count": 3
+    }
+  ],
+  "status": "ACTUAL_ROUTER_SLOT_OBSERVER_RUN",
+  "wall_seconds": 7.243
+}

@@ -1,0 +1,471 @@
+{
+  "l0_projection_layouts": {
+    "blk.0.attn_k.weight": {
+      "shape": [
+        2048,
+        512
+      ],
+      "type": "F16"
+    },
+    "blk.0.attn_output.weight": {
+      "shape": [
+        4096,
+        2048
+      ],
+      "type": "F16"
+    },
+    "blk.0.attn_q.weight": {
+      "shape": [
+        2048,
+        4096
+      ],
+      "type": "F16"
+    },
+    "blk.0.attn_v.weight": {
+      "shape": [
+        2048,
+        512
+      ],
+      "type": "F16"
+    }
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "new_model_requests": 0,
+  "rows": [
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.0008138801980916016,
+          "original_ids": [
+            91,
+            61,
+            37,
+            52,
+            23,
+            46,
+            118,
+            17
+          ],
+          "slots": [
+            46,
+            28,
+            18,
+            23,
+            13,
+            21,
+            61,
+            9
+          ],
+          "trace_sha256": "ce518fc0ba264f8eb2c489fcde77f762a5bfa6c2b6b7147acae238bb6ae0d114"
+        },
+        "token": {
+          "boundary_margin": 0.0011357276708454933,
+          "original_ids": [
+            91,
+            61,
+            37,
+            52,
+            23,
+            46,
+            118,
+            75
+          ],
+          "slots": [
+            46,
+            28,
+            18,
+            23,
+            13,
+            21,
+            61,
+            38
+          ],
+          "trace_sha256": "7b6e0065c0f58ec18063e6ea0989a760374a693b2833cc597885e203d365ac34"
+        }
+      },
+      "chunk_only": [
+        9
+      ],
+      "common": 7,
+      "directions": "my-zh",
+      "layer": 9,
+      "max_abs_selection_score_delta": 0.0016377033623647674,
+      "native_layer_input_rel_l2": 0.0068017819723537945,
+      "native_routed_output_rel_l2": 0.35458086598351124,
+      "row": 0,
+      "token_only": [
+        38
+      ]
+    },
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.012077907824992379,
+          "original_ids": [
+            91,
+            61,
+            52,
+            103,
+            37,
+            17,
+            118,
+            19
+          ],
+          "slots": [
+            46,
+            28,
+            23,
+            54,
+            18,
+            9,
+            61,
+            11
+          ],
+          "trace_sha256": "09d66d611d1b188c5afad8dcc6dab2d1ca8e3df4440503ed7f08bb147a50467e"
+        },
+        "token": {
+          "boundary_margin": 0.011576382826144177,
+          "original_ids": [
+            91,
+            61,
+            52,
+            103,
+            37,
+            17,
+            118,
+            19
+          ],
+          "slots": [
+            46,
+            28,
+            23,
+            54,
+            18,
+            9,
+            61,
+            11
+          ],
+          "trace_sha256": "84766fb2033771eb0333dea9410407c28d4edf00a9bc516336353e2b550d8bd8"
+        }
+      },
+      "chunk_only": [],
+      "common": 8,
+      "directions": "zh-my",
+      "layer": 9,
+      "max_abs_selection_score_delta": 0.0008606862482501976,
+      "native_layer_input_rel_l2": 0.006823514516383344,
+      "native_routed_output_rel_l2": 0.015473771019495278,
+      "row": 1,
+      "token_only": []
+    },
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.000521973369805695,
+          "original_ids": [
+            115,
+            43,
+            61,
+            25,
+            77,
+            93,
+            70,
+            20
+          ],
+          "slots": [
+            58,
+            20,
+            27,
+            12,
+            39,
+            46,
+            34,
+            8
+          ],
+          "trace_sha256": "b75ceb98d6388a4b105525f88a08b53a0ae2561691b5586f523d55fb4352e135"
+        },
+        "token": {
+          "boundary_margin": 0.004348763917257775,
+          "original_ids": [
+            115,
+            43,
+            61,
+            25,
+            77,
+            93,
+            70,
+            74
+          ],
+          "slots": [
+            58,
+            20,
+            27,
+            12,
+            39,
+            46,
+            34,
+            37
+          ],
+          "trace_sha256": "5b7eda6609344a7ddb4224dc3775cc45838c7a14c6d858497fa34e5993835027"
+        }
+      },
+      "chunk_only": [
+        8
+      ],
+      "common": 7,
+      "directions": "my-zh",
+      "layer": 16,
+      "max_abs_selection_score_delta": 0.0058278633821149395,
+      "native_layer_input_rel_l2": 0.04921511594645414,
+      "native_routed_output_rel_l2": 0.22740352829262603,
+      "row": 0,
+      "token_only": [
+        37
+      ]
+    },
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.029659594228141517,
+          "original_ids": [
+            115,
+            43,
+            70,
+            25,
+            61,
+            77,
+            93,
+            110
+          ],
+          "slots": [
+            58,
+            20,
+            34,
+            12,
+            27,
+            39,
+            46,
+            55
+          ],
+          "trace_sha256": "8fe1cedb5b903f34496a6d6e9af300836435a4d003451a0f4d613bf618acfd57"
+        },
+        "token": {
+          "boundary_margin": 0.0305621993918489,
+          "original_ids": [
+            115,
+            43,
+            70,
+            25,
+            61,
+            77,
+            93,
+            110
+          ],
+          "slots": [
+            58,
+            20,
+            34,
+            12,
+            27,
+            39,
+            46,
+            55
+          ],
+          "trace_sha256": "3fc80686134da12a55059423fabe33d27e11a623c4b76d8507ed3351ed57ad45"
+        }
+      },
+      "chunk_only": [],
+      "common": 8,
+      "directions": "zh-my",
+      "layer": 16,
+      "max_abs_selection_score_delta": 0.0012981414500701505,
+      "native_layer_input_rel_l2": 0.009798437899739412,
+      "native_routed_output_rel_l2": 0.01740943835462446,
+      "row": 1,
+      "token_only": []
+    },
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.0007976314550662278,
+          "original_ids": [
+            98,
+            74,
+            57,
+            84,
+            92,
+            70,
+            104,
+            125
+          ],
+          "slots": [
+            48,
+            38,
+            29,
+            42,
+            47,
+            36,
+            50,
+            62
+          ],
+          "trace_sha256": "3e3ff535f384f490a73f4dea84a810c8e08a7daacad14e2cd3dc3a788f17fe42"
+        },
+        "token": {
+          "boundary_margin": 0.00037697922398016726,
+          "original_ids": [
+            98,
+            84,
+            57,
+            74,
+            92,
+            104,
+            118,
+            70
+          ],
+          "slots": [
+            48,
+            42,
+            29,
+            38,
+            47,
+            50,
+            59,
+            36
+          ],
+          "trace_sha256": "a9369dafd423e544f1eaaa8f775ad4c1cba7fc1cc5606dc32f2c76e97fdd8617"
+        }
+      },
+      "chunk_only": [
+        62
+      ],
+      "common": 7,
+      "directions": "my-zh",
+      "layer": 46,
+      "max_abs_selection_score_delta": 0.02274434116620122,
+      "native_layer_input_rel_l2": 0.0750467829116319,
+      "native_routed_output_rel_l2": 0.2871731863434406,
+      "row": 0,
+      "token_only": [
+        59
+      ]
+    },
+    {
+      "arms": {
+        "chunk": {
+          "boundary_margin": 0.00034059009292025655,
+          "original_ids": [
+            57,
+            98,
+            11,
+            15,
+            74,
+            60,
+            104,
+            45
+          ],
+          "slots": [
+            29,
+            48,
+            4,
+            6,
+            38,
+            30,
+            50,
+            24
+          ],
+          "trace_sha256": "f441dab0ec9910e0877c345725236eceff450c067950c1736cf5af1fd487b89b"
+        },
+        "token": {
+          "boundary_margin": 0.006671448114093204,
+          "original_ids": [
+            57,
+            98,
+            11,
+            15,
+            74,
+            60,
+            104,
+            45
+          ],
+          "slots": [
+            29,
+            48,
+            4,
+            6,
+            38,
+            30,
+            50,
+            24
+          ],
+          "trace_sha256": "9f52ba9bf60c4758c80d65e98c2e334120975f15ecda961e9ccaaa272665134b"
+        }
+      },
+      "chunk_only": [],
+      "common": 8,
+      "directions": "zh-my",
+      "layer": 46,
+      "max_abs_selection_score_delta": 0.005011252864122018,
+      "native_layer_input_rel_l2": 0.01951285897097067,
+      "native_routed_output_rel_l2": 0.028438418642964043,
+      "row": 1,
+      "token_only": []
+    }
+  ],
+  "scope": "FP64 reconstructed sigmoid plus bias, stable top8 from exact native observed hidden states; diagnostic only, not a direct native slot observation or a fix",
+  "status": "ACTUAL_ROUTER_CPU_REPLAY_OBSERVER_CONTROLLED_HIDDEN_STATES",
+  "trace_result_sha256": "c32ba255eccd4bb31d16185e7691ea563dce66e92e4ec67bb620298394776701",
+  "wall_seconds": 19.566,
+  "weight_sources": {
+    "16": {
+      "bias": {
+        "raw_sha256": "9235fd2f0b0950c427c5e23ab155e3fca3f02729b401cee4d214fa226377f5e4",
+        "shape": [
+          64
+        ],
+        "type": "F32"
+      },
+      "weight": {
+        "raw_sha256": "65ae23108e2951f3d8e4b6024f50a907b0160837e3b900fd12749a6f3ddedb39",
+        "shape": [
+          2048,
+          64
+        ],
+        "type": "F32"
+      }
+    },
+    "46": {
+      "bias": {
+        "raw_sha256": "2d77db6bfd7c9dfa84b425bb932b218c5dd0a1639f76a848837068ea71392fa1",
+        "shape": [
+          64
+        ],
+        "type": "F32"
+      },
+      "weight": {
+        "raw_sha256": "8d0461d3efc3ca4ae495885d7091a9daccdc2c736b009468af3003c823f03ef8",
+        "shape": [
+          2048,
+          64
+        ],
+        "type": "F32"
+      }
+    },
+    "9": {
+      "bias": {
+        "raw_sha256": "2dce3fd78f07e7b1069f0c82f5ee03759d62ce93e2b19e149e2f30b98e13f1c3",
+        "shape": [
+          64
+        ],
+        "type": "F32"
+      },
+      "weight": {
+        "raw_sha256": "c8b9cc65c29a0522880312965fe0879abd0adc3d079cf3520408497ec457243e",
+        "shape": [
+          2048,
+          64
+        ],
+        "type": "F32"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "causal_attribution": "MATCHED_OBSERVER_CONTROL_PASS_DIAGNOSTIC_NOT_REPAIR",
+  "exit": 0,
+  "log_sha256": "d47e9ea6df27c0aa92b23d2228fe762e21dfd37ca14f8a3abad69c21885d38e2",
+  "new_free_generation_requests": 0,
+  "observer_preserves_production": true,
+  "original_gate_waived": false,
+  "peak_sampled_mib": 11233,
+  "plan_sha256": "d84724f63d5fdd2ea43085dad11c367c43c2581693c64e4e66745bfe86d8bd39",
+  "rows": [
+    {
+      "all_hashes": {
+        "chunk": {
+          "Kcur-0": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429",
+          "Qcur-0": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936",
+          "Vcur-0": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f",
+          "attn_norm-0": "d44d4b79cc9cab609d8b1c8639c4d2adbc14c936265b208a8ff4b990ecf80ab5",
+          "attn_out-0": "8d216c0b8a1e05f15af033ae73193cd9e5bc4e9c72d4bfe73a2f96c6def10f19",
+          "kqv_out-0": "6ca609676d2ec0a988a50242eddc92adc45690ddb820032e1d5ba710eee598d3",
+          "logits": "d24c9f073d667cce5f1485b2719516c13d627dbee8dd94f3a1a336750f2243a6"
+        },
+        "token": {
+          "Kcur-0": "8ee4ec0638b3b2b0114bfe75e99dad1df41dd59f072356871102b7f49b3eac75",
+          "Qcur-0": "0b3b95b10361be509f86f003c5a74996d781965b971c851d1a7de1ae0d3832e9",
+          "Vcur-0": "4b252d6e309a3b59a6aea96ead8bc169faf2537a6e0b9f19dbfae7215f88c263",
+          "attn_norm-0": "d44d4b79cc9cab609d8b1c8639c4d2adbc14c936265b208a8ff4b990ecf80ab5",
+          "attn_out-0": "ba2a9ef1f467f0c2fb255811166a43afa7232f841e511c4ae62e626797e2f0b1",
+          "kqv_out-0": "29fd5e799f670bf93c97b711cdb7715c0245ae2f1498fcf04f78a437c986ab69",
+          "logits": "7e6119998bbc7799f579d8ffee41b17522b59e428ee2c7f928f51fcf8d476682"
+        }
+      },
+      "first_observed_relative_l2_gt_1e_5": "Qcur-0",
+      "observed_logits_chunk_token": {
+        "bit_exact": false,
+        "max_abs": 1.372101902961731,
+        "relative_l2": 0.13518012793266787
+      },
+      "observer_control": {
+        "chunk": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "token": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "row": 0,
+      "trace_comparisons": {
+        "Kcur-0": {
+          "bit_exact": false,
+          "max_abs": 4.120171070098877e-05,
+          "relative_l2": 0.00021306010320008639
+        },
+        "Qcur-0": {
+          "bit_exact": false,
+          "max_abs": 3.524124622344971e-05,
+          "relative_l2": 0.00025068326790858217
+        },
+        "Vcur-0": {
+          "bit_exact": false,
+          "max_abs": 1.8067657947540283e-05,
+          "relative_l2": 0.00021836420135994505
+        },
+        "attn_norm-0": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "attn_out-0": {
+          "bit_exact": false,
+          "max_abs": 0.00014787167310714722,
+          "relative_l2": 0.000527257710418568
+        },
+        "kqv_out-0": {
+          "bit_exact": false,
+          "max_abs": 0.0001436769962310791,
+          "relative_l2": 0.000661279366979449
+        }
+      },
+      "trace_count": 6
+    },
+    {
+      "all_hashes": {
+        "chunk": {
+          "Kcur-0": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429",
+          "Qcur-0": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936",
+          "Vcur-0": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f",
+          "attn_norm-0": "d44d4b79cc9cab609d8b1c8639c4d2adbc14c936265b208a8ff4b990ecf80ab5",
+          "attn_out-0": "05fd3787fa936e8edb3d626459af9e00a17db49b2a46c89e886f1a7af650b5a1",
+          "kqv_out-0": "16456eb4df10f6530bb1148b16239ccc95fe17c8dbc41ca164b553c259805380",
+          "logits": "a27e68d0420b7b0957945471b228b98c60756e8f38ccb4f64f73493e15fbd6d5"
+        },
+        "token": {
+          "Kcur-0": "8ee4ec0638b3b2b0114bfe75e99dad1df41dd59f072356871102b7f49b3eac75",
+          "Qcur-0": "0b3b95b10361be509f86f003c5a74996d781965b971c851d1a7de1ae0d3832e9",
+          "Vcur-0": "4b252d6e309a3b59a6aea96ead8bc169faf2537a6e0b9f19dbfae7215f88c263",
+          "attn_norm-0": "d44d4b79cc9cab609d8b1c8639c4d2adbc14c936265b208a8ff4b990ecf80ab5",
+          "attn_out-0": "65dd67103fed10e4d42cfbea97f5e4eacaaf57e4a3a6462cecfb9f6859109d70",
+          "kqv_out-0": "4b881be74ebf8cd1ae7c0c8296fb6e4b8f8571b9315c3a37b953fb9ae7c88327",
+          "logits": "9c758c64b992bfb8fe2cf83d23934537a5cb15122a468268a57e145ec06d53b5"
+        }
+      },
+      "first_observed_relative_l2_gt_1e_5": "Qcur-0",
+      "observed_logits_chunk_token": {
+        "bit_exact": false,
+        "max_abs": 0.36063052713871,
+        "relative_l2": 0.0318246555677771
+      },
+      "observer_control": {
+        "chunk": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "token": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "row": 1,
+      "trace_comparisons": {
+        "Kcur-0": {
+          "bit_exact": false,
+          "max_abs": 4.120171070098877e-05,
+          "relative_l2": 0.00021306010320008639
+        },
+        "Qcur-0": {
+          "bit_exact": false,
+          "max_abs": 3.524124622344971e-05,
+          "relative_l2": 0.00025068326790858217
+        },
+        "Vcur-0": {
+          "bit_exact": false,
+          "max_abs": 1.8067657947540283e-05,
+          "relative_l2": 0.00021836420135994505
+        },
+        "attn_norm-0": {
+          "bit_exact": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "attn_out-0": {
+          "bit_exact": false,
+          "max_abs": 0.0001543201506137848,
+          "relative_l2": 0.0005643987833372494
+        },
+        "kqv_out-0": {
+          "bit_exact": false,
+          "max_abs": 0.00021913275122642517,
+          "relative_l2": 0.0006609039644180141
+        }
+      },
+      "trace_count": 6
+    }
+  ],
+  "status": "ACTUAL_L0_ATTENTION_SUBPATH_OBSERVER_RUN",
+  "wall_seconds": 7.243
+}
