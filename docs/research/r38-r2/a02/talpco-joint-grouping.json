@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_PUBLIC_QUARANTINE_JOINT_GROUPING_NOT_ADMISSION",
+  "receipt_sha256": "4b1d94e93226958d0c54280c68ce472c1455576abcdb0efaed1a02f24476e855",
+  "candidate_aligned_rows": 1371,
+  "malformed_excluded": [
+    "3045"
+  ],
+  "language_metrics": {
+    "myn": {
+      "exact_unique": 1363,
+      "exact_excess": 8,
+      "near_pair_checks": 648176,
+      "near_pairs": 13,
+      "joint_components_after": 1358,
+      "component_sizes_after": {
+        "1": 1345,
+        "2": 13
+      }
+    },
+    "jpn": {
+      "exact_unique": 1370,
+      "exact_excess": 1,
+      "near_pair_checks": 87135,
+      "near_pairs": 3,
+      "joint_components_after": 1357,
+      "component_sizes_after": {
+        "1": 1343,
+        "2": 14
+      }
+    }
+  },
+  "joint_components": 1357,
+  "joint_component_sizes": {
+    "1": 1343,
+    "2": 14
+  },
+  "largest_component": 2,
+  "component_membership_sha256": "b843b1bca959a329407a566f70d8a22b51b458b71e154e92a270032691c09882",
+  "rule": "NFKC casefold remove P/Z/C; exact duplicates at all lengths, char trigram Jaccard >=0.8 for normalized length >=12; union connected components on either language. Original Japanese is source grouping evidence only, not Chinese reference.",
+  "new_fit_groups_admitted": 0,
+  "new_eval_groups_admitted": 0,
+  "new_model_calls": 0,
+  "new_updates": 0,
+  "held_raw_access": 0,
+  "limits": "Public candidate grouping only; no semantic/document independence, private or full historical near/variant clearance; no new fit/index/eval role. Keep entire joint component indivisible in future role freeze."
+}
