@@ -164,13 +164,13 @@ def score(work):
             "exact_repeats_all_equal": all(item["text_equal"] and item["tokens_equal"] for item in repeats.values()),
             "finish": {kind: sum(row["stop_type"] == kind for row in records) for kind in sorted({row["stop_type"] for row in records})},
             "flag_counts": {flag: sum(flag in output_flags(row) for row in records) for flag in sorted({flag for row in records for flag in output_flags(row)})},
-            "flag_ids": {flag: [row["id"] for row in unique if flag in output_flags(row)] for flag in sorted({flag for row in records for flag in output_flags(row)})},
+            "flag_ids": {flag: [row["id"] for row, _ in unique if flag in output_flags(row)] for flag in sorted({flag for row in records for flag in output_flags(row)})},
             "output_tokens": predicted_n,
             "decode_tokens_per_second": predicted_n / (sum(row["timings"]["predicted_ms"] for row in records) / 1000.0),
             "prefill_ms_per_token": sum(row["timings"]["prompt_ms"] for row in records) / prompt_n,
             "vram_peak_mib": complete["vram_peak_mib"],
             "wall_seconds": complete["wall_seconds"],
-            "text_sha256_by_id": {row["id"]: hashlib.sha256(row["text"].encode("utf-8")).hexdigest() for row in unique},
+            "text_sha256_by_id": {row["id"]: hashlib.sha256(row["text"].encode("utf-8")).hexdigest() for row, _ in unique},
         }
         inputs[arm + "/complete.json"], inputs[arm + "/runs.jsonl"] = arms[arm]["complete.json"], arms[arm]["runs.jsonl"]
     roles, comparisons = {}, {}
