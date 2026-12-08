@@ -1,0 +1,514 @@
+{
+  "log_sha256": "23eb059f79f4c4eb40356784e201e8867412877a011779c6311d586b837d0d9f",
+  "model_repair": "NOT_ESTABLISHED",
+  "new_generation": 0,
+  "plan_sha256": "453e5b2f5a0a1f588df13669715d36c4468d390138386b284cbdb9904c244e90",
+  "rows": {
+    "k": {
+      "default": {
+        "actual_trace_match": {
+          "0-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "0-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 5.9161983813560415e-05,
+            "relative_l2": 0.000279795855942526
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.6602946605003286e-05,
+            "relative_l2": 0.00015435126806920502
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.6602946605003286e-05,
+            "relative_l2": 0.00015435126806920502
+          }
+        },
+        "hashes": {
+          "1": "8ee4ec0638b3b2b0114bfe75e99dad1df41dd59f072356871102b7f49b3eac75",
+          "25": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429",
+          "29": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 4.120171070098877e-05,
+            "relative_l2": 0.00021305514898313017
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 4.120171070098877e-05,
+            "relative_l2": 0.00021305514898313017
+          }
+        }
+      },
+      "f32_acc": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 2.2426118906349046e-08,
+            "relative_l2": 6.773142821818641e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.9270200268817206e-08,
+            "relative_l2": 9.565032089374586e-08
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.9270200268817206e-08,
+            "relative_l2": 9.565032089374586e-08
+          }
+        },
+        "hashes": {
+          "1": "52eede3423d3c7fdc2d8d65615b90ee7c928d15fa3fc50fcb14bd7a192348139",
+          "25": "da2759cb066e8265cca18b927de6f351966ad996b7151b2b4efff7e6088a023b",
+          "29": "da2759cb066e8265cca18b927de6f351966ad996b7151b2b4efff7e6088a023b"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.9802322387695312e-08,
+            "relative_l2": 1.1641723724364191e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.9802322387695312e-08,
+            "relative_l2": 1.1641723724364191e-07
+          }
+        }
+      },
+      "f32_weight": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 2.2426118906349046e-08,
+            "relative_l2": 6.773142821818641e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.9270200268817206e-08,
+            "relative_l2": 9.565032089374586e-08
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.9270200268817206e-08,
+            "relative_l2": 9.565032089374586e-08
+          }
+        },
+        "hashes": {
+          "1": "52eede3423d3c7fdc2d8d65615b90ee7c928d15fa3fc50fcb14bd7a192348139",
+          "25": "da2759cb066e8265cca18b927de6f351966ad996b7151b2b4efff7e6088a023b",
+          "29": "da2759cb066e8265cca18b927de6f351966ad996b7151b2b4efff7e6088a023b"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.9802322387695312e-08,
+            "relative_l2": 1.1641723724364191e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.9802322387695312e-08,
+            "relative_l2": 1.1641723724364191e-07
+          }
+        }
+      },
+      "padded32": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 2.6602946605003286e-05,
+            "relative_l2": 0.00015435126806920502
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.6602946605003286e-05,
+            "relative_l2": 0.00015435126806920502
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.6602946605003286e-05,
+            "relative_l2": 0.00015435126806920502
+          }
+        },
+        "hashes": {
+          "1": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429",
+          "25": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429",
+          "29": "9f383f18605099d7bcc246eef38309f3fa8ea996a3d4698979e858fff87a2429"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "29": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    "q": {
+      "default": {
+        "actual_trace_match": {
+          "0-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "0-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 4.692190362692514e-05,
+            "relative_l2": 0.0003082700642957885
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.801646980671313e-05,
+            "relative_l2": 0.0001854117568769925
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.801646980671313e-05,
+            "relative_l2": 0.0001854117568769925
+          }
+        },
+        "hashes": {
+          "1": "0b3b95b10361be509f86f003c5a74996d781965b971c851d1a7de1ae0d3832e9",
+          "25": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936",
+          "29": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 3.524124622344971e-05,
+            "relative_l2": 0.0002506848119623115
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 3.524124622344971e-05,
+            "relative_l2": 0.0002506848119623115
+          }
+        }
+      },
+      "f32_acc": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 9.047792737248983e-09,
+            "relative_l2": 7.473088921510699e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.7643938955702598e-08,
+            "relative_l2": 1.420549273467692e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.7643938955702598e-08,
+            "relative_l2": 1.420549273467692e-07
+          }
+        },
+        "hashes": {
+          "1": "6a5c5e9a9278e79b09f888ce1733aa306a5ab9eb172a3115c63c832dd0f5d3cb",
+          "25": "e29151ecf6f208bcb9501e4cfaa6fa842e8d76703ec4515a2f80256e445057b3",
+          "29": "e29151ecf6f208bcb9501e4cfaa6fa842e8d76703ec4515a2f80256e445057b3"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.862645149230957e-08,
+            "relative_l2": 1.5865265736063742e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.862645149230957e-08,
+            "relative_l2": 1.5865265736063742e-07
+          }
+        }
+      },
+      "f32_weight": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 9.047792737248983e-09,
+            "relative_l2": 7.473088921510699e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.7643938955702598e-08,
+            "relative_l2": 1.420549273467692e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.7643938955702598e-08,
+            "relative_l2": 1.420549273467692e-07
+          }
+        },
+        "hashes": {
+          "1": "6a5c5e9a9278e79b09f888ce1733aa306a5ab9eb172a3115c63c832dd0f5d3cb",
+          "25": "e29151ecf6f208bcb9501e4cfaa6fa842e8d76703ec4515a2f80256e445057b3",
+          "29": "e29151ecf6f208bcb9501e4cfaa6fa842e8d76703ec4515a2f80256e445057b3"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.862645149230957e-08,
+            "relative_l2": 1.5865265736063742e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.862645149230957e-08,
+            "relative_l2": 1.5865265736063742e-07
+          }
+        }
+      },
+      "padded32": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 2.801646980671313e-05,
+            "relative_l2": 0.0001854117568769925
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 2.801646980671313e-05,
+            "relative_l2": 0.0001854117568769925
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 2.801646980671313e-05,
+            "relative_l2": 0.0001854117568769925
+          }
+        },
+        "hashes": {
+          "1": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936",
+          "25": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936",
+          "29": "59891d9266ed7213cf8a7f1d91335626f7c50a6b03947377788f8b6688c0c936"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "29": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    },
+    "v": {
+      "default": {
+        "actual_trace_match": {
+          "0-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "0-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-chunk": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "1-token": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        },
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 2.3738122645274723e-05,
+            "relative_l2": 0.00028280304037913925
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.5209965704476858e-05,
+            "relative_l2": 0.00017167714852798864
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.5209965704476858e-05,
+            "relative_l2": 0.00017167714852798864
+          }
+        },
+        "hashes": {
+          "1": "4b252d6e309a3b59a6aea96ead8bc169faf2537a6e0b9f19dbfae7215f88c263",
+          "25": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f",
+          "29": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.8067657947540283e-05,
+            "relative_l2": 0.000218363161260025
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.8067657947540283e-05,
+            "relative_l2": 0.000218363161260025
+          }
+        }
+      },
+      "f32_acc": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 6.546276604124657e-09,
+            "relative_l2": 7.094915838424533e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 9.933227074210293e-09,
+            "relative_l2": 1.0989268897966717e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 9.933227074210293e-09,
+            "relative_l2": 1.0989268897966717e-07
+          }
+        },
+        "hashes": {
+          "1": "3b79dc142227c8bb20b0aca9386151bf869863b71a2c8865f7d23ff2c1660fe2",
+          "25": "36b2f06fa81eebf15a02991d453fdb11efa89c6c2967f0f94683dd2c30937114",
+          "29": "36b2f06fa81eebf15a02991d453fdb11efa89c6c2967f0f94683dd2c30937114"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_l2": 1.2780319064569393e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_l2": 1.2780319064569393e-07
+          }
+        }
+      },
+      "f32_weight": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 6.546276604124657e-09,
+            "relative_l2": 7.094915838424533e-08
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 9.933227074210293e-09,
+            "relative_l2": 1.0989268897966717e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 9.933227074210293e-09,
+            "relative_l2": 1.0989268897966717e-07
+          }
+        },
+        "hashes": {
+          "1": "3b79dc142227c8bb20b0aca9386151bf869863b71a2c8865f7d23ff2c1660fe2",
+          "25": "36b2f06fa81eebf15a02991d453fdb11efa89c6c2967f0f94683dd2c30937114",
+          "29": "36b2f06fa81eebf15a02991d453fdb11efa89c6c2967f0f94683dd2c30937114"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_l2": 1.2780319064569393e-07
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_l2": 1.2780319064569393e-07
+          }
+        }
+      },
+      "padded32": {
+        "fp64_reference": {
+          "1": {
+            "bit_exact": false,
+            "max_abs": 1.5209965704476858e-05,
+            "relative_l2": 0.00017167714852798864
+          },
+          "25": {
+            "bit_exact": false,
+            "max_abs": 1.5209965704476858e-05,
+            "relative_l2": 0.00017167714852798864
+          },
+          "29": {
+            "bit_exact": false,
+            "max_abs": 1.5209965704476858e-05,
+            "relative_l2": 0.00017167714852798864
+          }
+        },
+        "hashes": {
+          "1": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f",
+          "25": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f",
+          "29": "b2a7f0ac2d7bc8fce3840567ddb64aca3ad83df0730e96c7977f535e37a2827f"
+        },
+        "shape_vs_1": {
+          "25": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "29": {
+            "bit_exact": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        }
+      }
+    }
+  },
+  "status": "ACTUAL_ISOLATED_F16_PROJECTION_REPLAY",
+  "wall_seconds": 21.256
+}

@@ -1,0 +1,105 @@
+{
+  "base": "9166a15ffd72a2627bb73e42e8a080dab730cf7b",
+  "canonical_ledger": "Do not mutate historical EXP001-305 or append outside accepted Z01/authorized integration. These records are staged for future canonical closeout.",
+  "claim": "#70/7526600445",
+  "limits": "No new training or generation, no changed acceptance, no product qualification.",
+  "records": [
+    {
+      "decision": "Use exact operator input/output bridge before claiming causal localization; distinguish identical arithmetic shape from numerical accuracy, and storage dtype from accumulation dtype.",
+      "evidence": [
+        "attention-trace-result.json",
+        "f16-probe-plan.json",
+        "f16-probe-result.json"
+      ],
+      "evidence_sha256": {
+        "attention-trace-result.json": "12d814057ec99edffb8fa702f9455ad4f705c53bd290a0087f79eb2ca88f6bc1",
+        "f16-probe-plan.json": "453e5b2f5a0a1f588df13669715d36c4468d390138386b284cbdb9904c244e90",
+        "f16-probe-result.json": "9a0cc604d1f55ca6a45e49a022ddf5b728d78018a4da1e24099b2f1eb01a839d"
+      },
+      "id": "R38-R1-L01-EXP-PROJECTION-01",
+      "not_established": [
+        "full model improvement",
+        "kernel timing benchmark",
+        "product quality"
+      ],
+      "observed": "Default isolated Q/K/V F16 matrix projection reproduces all twelve actual tensor comparisons bit-exact; FP32 accumulation decreases batch-shape L2 by about three orders of magnitude; fixed padded32 is exact across tested shapes only.",
+      "scope": "one shared real normalized activation, three exact F16 weights, shapes 1/25/29; no held data",
+      "topic": "same-input native operator replay"
+    },
+    {
+      "decision": "Reject this profile for deployment and extension adoption; no further blind precision sweep. Local accuracy and closed-loop model invariance are separate acceptance levels.",
+      "evidence": [
+        "f16-probe-result.json",
+        "attn-f32-build-plan.json",
+        "attn-f32-build-result.json",
+        "attn-f32-witness-plan.json",
+        "attn-f32-witness-result.json"
+      ],
+      "evidence_sha256": {
+        "attn-f32-build-plan.json": "506e0c9838532b42ba31739f48ae59602acbadc08f3557a9bde9ec18db7a83d6",
+        "attn-f32-build-result.json": "fb2d74b27d8a0cdf6ca563231b4fbbc4517ebc49729af659c5a5f241fc2d76e6",
+        "attn-f32-witness-plan.json": "533c0dd0a6a492d9a919aac370ea59254256712b999a40f355a9db70f33d9d4b",
+        "attn-f32-witness-result.json": "1da251762e13640235fec053beea4eaf7956da9b222542005115406cdaa56565",
+        "f16-probe-result.json": "9a0cc604d1f55ca6a45e49a022ddf5b728d78018a4da1e24099b2f1eb01a839d"
+      },
+      "id": "R38-R1-L01-EXP-PROJECTION-02",
+      "not_established": [
+        "translation quality",
+        "full performance",
+        "extension parity",
+        "universal impossibility"
+      ],
+      "observed": "Targeted Q/K/V/O FP32 projection profile builds and runs, original/off exact, same-schedule reset/rewind exact; full-model cross-shape gate fails both directions, worsens zh-my; preserve original default.",
+      "scope": "two fit-only original48 technical sequences, unchanged F16 weights and routing; no generation",
+      "topic": "local numerical repair versus end-to-end MoE behavior"
+    },
+    {
+      "decision": "Require observer/no-observer output match before route attribution; report exact IDs, 8th/9th margins and directional scope; keep Top8 and no speculative smoothing.",
+      "evidence": [
+        "layer-trace-result.json",
+        "router-trace-result.json",
+        "router-replay-result.json"
+      ],
+      "evidence_sha256": {
+        "layer-trace-result.json": "c32ba255eccd4bb31d16185e7691ea563dce66e92e4ec67bb620298394776701",
+        "router-replay-result.json": "b8336ec735df725062da8045ed20390bfa1d1c8b477e653379ac176117d729c7",
+        "router-trace-result.json": "e7c3e2a21691fea33bb4f7e7b1bce3fd683a5e7c49f2d474cbe28386ebeac8b6"
+      },
+      "id": "R38-R1-L01-EXP-ROUTE-03",
+      "not_established": [
+        "unperturbed native selected routes",
+        "general direction distribution"
+      ],
+      "observed": "Controlled layer observation and exact-source CPU replay support a route-boundary sensitivity mechanism; direct router observation failed its perturbation control and differs at L46.",
+      "scope": "two fit-only rows; CPU FP64 score reconstruction not an unperturbed native route",
+      "topic": "router discontinuity and observer side effects"
+    },
+    {
+      "decision": "Do not confuse baseline-relative difference with passing an absolute gate. Before spending further budget on whole-backend redesign, consider independently approved prospective targeted contract delta that separates base numerical drift, same-schedule extension identity, trained adapter parity, cache safety and end-to-end fresh/retention quality. No gate change, dispatch or approval by this record.",
+      "evidence": [
+        "native-cache-result.json",
+        "cuda-shape-diagnosis-result.json",
+        "native-cache-delta-result.json",
+        "attn-f32-witness-result.json"
+      ],
+      "evidence_sha256": {
+        "attn-f32-witness-result.json": "1da251762e13640235fec053beea4eaf7956da9b222542005115406cdaa56565",
+        "cuda-shape-diagnosis-result.json": "cd2cdbbf57cb8828460b7262576ccefaf18374f4a2b46d17a70cd26ae48407e5",
+        "native-cache-delta-result.json": "32c5117db4d8a5aa6f2728a2382ca382f4fe61952da1db7e1ebe88f9b47a3b10",
+        "native-cache-result.json": "0311a0bef1fec437752571d057387b64ecd0c9d9f01a3f7a3e8bf76b61fb69b1"
+      },
+      "id": "R38-R1-L01-EXP-GATE-04",
+      "not_established": [
+        "new acceptance threshold",
+        "C01/C02 readiness",
+        "product qualification"
+      ],
+      "observed": "Original runtime itself fails the prospective absolute cross-shape threshold; global flag and targeted projection repairs failed; N02 and L01 retain exact off and separate train-enabled initial-zero requirements.",
+      "scope": "existing frozen L01 gate remains failed; no N02 task mutation",
+      "topic": "research admission and inherited baseline failure"
+    }
+  ],
+  "schema": "r38-r1-task-experience-v1",
+  "status": "ACTUAL_EVIDENCE_BOUND_TASK_LOCAL_PENDING_CANONICAL_CLOSEOUT",
+  "task": "R38-R1-L01"
+}

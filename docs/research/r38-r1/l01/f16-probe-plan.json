@@ -1,0 +1,25 @@
+{
+  "backend_sha256": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+  "inputs": {
+    "k.f16": "66dba5bff2990cfcac9f84053e63a270e1f4b47970f3224c6b6c69709bcd8d02",
+    "q.f16": "fa5dffec8bfdf88fd53019c2d69df02485e4e56370a24dda8172695cdee4a73b",
+    "v.f16": "e3dfb1a87536923efe46383085938cb9f8cc51ddd525b567e3280d66bd0ccd24",
+    "x.f32": "d44d4b79cc9cab609d8b1c8639c4d2adbc14c936265b208a8ff4b990ecf80ab5"
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "modes": [
+    "default",
+    "f32_acc",
+    "f32_weight",
+    "padded32"
+  ],
+  "runner_sha256": "eeed6f02d4b64db02047b7a84122d5e5c1fd98114c6eed78d1ea47c0b6deb4ca",
+  "scope": "One observed activation (same all4), exact F16 Q/K/V, native GGML isolated matrix graph. F32 weight conversion and padding are diagnostic not deployment. Compare default to actual native trace and FP64 reference; no gate waiver.",
+  "shapes": [
+    1,
+    25,
+    29
+  ],
+  "source_sha256": "f2d8bb2a8435f79f47fde9f712d9d0aa2dbf5e2c7108b5aff9df1fb900d9a7ad",
+  "trace_result_sha256": "12d814057ec99edffb8fa702f9455ad4f705c53bd290a0087f79eb2ca88f6bc1"
+}
