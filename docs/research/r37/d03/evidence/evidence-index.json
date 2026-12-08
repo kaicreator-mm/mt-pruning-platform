@@ -1,4 +1,10 @@
 {
+  "controller_added_files": {
+    "host-disk-observation.json": {
+      "bytes": 961,
+      "sha256": "fd8674a2fc0824eb76e57b3dbbd6f5805a64deac1cfe2d867aa8553888a2f7bf"
+    }
+  },
   "deployed_operator_sources": {
     "d03_bootstrap.sh": {
       "bytes": 855,
@@ -163,8 +169,13 @@
       "sha256": "09cd839e5238470be96fd7a7181e381a42482a4be1c23e22fb8a59bac4e21b7a"
     },
     "lease-history.jsonl": {
-      "bytes": 18880,
-      "sha256": "229185c4e1525fca73a1c90615067a43a02e97c41dcdbff77b430ac04902817b"
+      "bytes": 19149,
+      "host_staging_copy": {
+        "bytes": 18880,
+        "sha256": "229185c4e1525fca73a1c90615067a43a02e97c41dcdbff77b430ac04902817b"
+      },
+      "note": "Verbatim rows of this holder and project. The staging copy on the host was taken while r37-d03-collect-r2 was still running. Before the commit, the intact acquire row that directly follows the 646 NUL bytes of the damaged ledger line was inserted in its place, so the committed file holds 59 rows; no row was edited.",
+      "sha256": "26dafac64e52484068b1cffd9cf6cc88cf2994c581507407addcbe68f2852c88"
     },
     "native-direct.log": {
       "bytes": 691,
@@ -223,6 +234,10 @@
       "sha256": "b458839db48df38f012167bc3d341d583200355653b4c5a68ed9d7abf374f131"
     }
   },
+  "post_collection_edits": [
+    "lease-history.jsonl: one intact acquire row inserted in place before the commit; see the note on that entry",
+    "host-disk-observation.json: added after the first independent review so the disk statement in execution-report.md is traceable"
+  ],
   "schema": "R37.1-D03-EVIDENCE-INDEX-v1",
   "source_root": "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1"
 }

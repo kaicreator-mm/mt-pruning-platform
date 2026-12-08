@@ -2,7 +2,7 @@
 
 Issue #49, branch `task/r37-d03-r37-1-local`, pack `R37-D03-33ee7a3bb23a`, base `33ee7a3bb23a974f067816af8306f97f69543d8b`, common contract `R37.1-COMMON-RESEARCH-CONTRACT-v1` (SHA256 `9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc`). Role: authorized local implementer on the V100 shared lease (#27). This report establishes training and export facts only; it makes no translation-quality, product-qualification or D04 claim.
 
-Every number below is printed from the files under `evidence/` by the script that produced the tables. `evidence/evidence-index.json` holds the SHA256 of each copied file as measured on the host; `evidence/shared-lease-ledger-damage.json` records the outage damage found in the shared lease ledger.
+Most numbers below are printed from the files under `evidence/` by the script that produced the tables; the host-disk figures come from `evidence/host-disk-observation.json`. `evidence/evidence-index.json` holds the SHA256 of each copied file as measured on the host, with two edits made after collection listed under `post_collection_edits`; `evidence/shared-lease-ledger-damage.json` records the outage damage found in the shared lease ledger.
 
 ## Result at a glance (`evidence/d03-execution-result.json`)
 
@@ -32,7 +32,7 @@ Sources present in `operator/` at collection time, from `evidence/evidence-index
 
 ## Lease timeline
 
-Verbatim copy of this holder's and project's rows in `evidence/lease-history.jsonl` (2026-12-07 19:58 UTC to 2026-12-08 07:15 UTC). All dates in the table are 2026-12-08.
+Verbatim copy of this holder's and project's rows in `evidence/lease-history.jsonl` (2026-12-07 19:58 UTC to 2026-12-08 07:15 UTC). All dates in the table are 2026-12-08. The staging copy on the host held 58 rows; before the commit, the intact acquire row that follows the NUL bytes of the damaged ledger line was inserted in place, so the committed file holds 59 rows. The evidence index records the hash of both.
 
 | batch | kind | lease unit | acquired (UTC) | released (UTC) | rc | held s |
 |---|---|---|---|---|---|---|
@@ -150,7 +150,7 @@ Bank shapes measured in the anchor and in both exports: gate and up `(64, 768, 1
 | new free generation requests | 0 | 0 | 0 |
 | longest GPU lease | 45 min | 43.5 min (`r37-d03-donor-0`) | — |
 
-Host disk: 147 GB free when the donor segment acquired its lease at 05:44:51 UTC, 135 GiB before the exports and 111 GiB after them. The 12 GiB hard floor was respected; the 15% management target was already out of reach before this task's exports began.
+Host disk: every D03 lease was acquired, and the shared lease tool refuses an acquisition below its floor of 12,884,901,888 bytes; the ledger holds no refused acquisition for this holder. `df` at 08:14:26 UTC, after both exports, reported 112,177,926,144 bytes available on the work filesystem of 1,508,372,086,784 bytes (`evidence/host-disk-observation.json`). The two exports are 22,588,005,952 bytes in total; even adding that back leaves the filesystem below the 15% management target, so the target was out of reach before the exports. Pre-export free space was not persisted and is not claimed.
 
 ## Code changes and repairs, in order
 
