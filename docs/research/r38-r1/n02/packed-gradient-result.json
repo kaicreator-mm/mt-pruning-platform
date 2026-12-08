@@ -1,0 +1,121 @@
+{
+  "asset_bytes": {
+    "projection_and_gate_f32": 2170884,
+    "table_fp16": 5242880
+  },
+  "evaluation_rows_consumed": 0,
+  "fit_groups": 110,
+  "frozen_buffer_versions_unchanged": true,
+  "identity": [
+    {
+      "candidate_residual_norm": 3.8293511867523193,
+      "direction": "my-zh",
+      "enabled_lookup": true,
+      "group": "ALT_ARTICLE:88841",
+      "initial_logits_bit_identity": true,
+      "off_no_lookup": true,
+      "response_tokens": 24,
+      "supported_positions": 221,
+      "supported_response_prediction_positions": 1,
+      "tokens": 253
+    },
+    {
+      "candidate_residual_norm": 3.889143943786621,
+      "direction": "zh-my",
+      "enabled_lookup": true,
+      "group": "ALT_ARTICLE:181212",
+      "initial_logits_bit_identity": true,
+      "off_no_lookup": true,
+      "response_tokens": 190,
+      "supported_positions": 221,
+      "supported_response_prediction_positions": 185,
+      "tokens": 249
+    }
+  ],
+  "layer": 15,
+  "lease_parse": "KNOWN_EMPTY_MT_UNITS_QUOTING_REPAIRED_IN_MEMORY",
+  "limits": "Transient real packed-model fit-only optimizer witness, no trained candidate or native parity. Support metadata deployment bytes not measured.",
+  "max_fit_sequence": 253,
+  "memory": {
+    "peak_allocated_mib": 11278.12646484375,
+    "peak_reserved_mib": 11522.0,
+    "reserved_mib": 11522.0
+  },
+  "model_quality": "NOT_RUN",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "native_runtime": "NOT_RUN",
+  "new_free_generation_requests": 0,
+  "no_memory_control_after_update": true,
+  "params": 3164161,
+  "status": "ACTUAL_PACKED_ENGRAM_GRADIENT_WITNESS",
+  "steps": [
+    {
+      "changed": {
+        "b": true,
+        "g": true,
+        "key.weight": false,
+        "query.weight": false,
+        "table.weight": false,
+        "value.weight": false
+      },
+      "direction": "my-zh",
+      "grads": {
+        "b": 0.0022891529370099306,
+        "g": 0.07220552116632462,
+        "key.weight": 0.0,
+        "query.weight": 0.0,
+        "table.weight": 0.0,
+        "value.weight": 0.0
+      },
+      "group": "ALT_ARTICLE:88841",
+      "loss": 0.3197166323661804,
+      "memory": {
+        "peak_allocated_mib": 11114.89892578125,
+        "peak_reserved_mib": 11342.0,
+        "reserved_mib": 11342.0
+      },
+      "step": 1
+    },
+    {
+      "changed": {
+        "b": true,
+        "g": true,
+        "key.weight": true,
+        "query.weight": true,
+        "table.weight": true,
+        "value.weight": true
+      },
+      "direction": "zh-my",
+      "grads": {
+        "b": 0.0004840093315578997,
+        "g": 0.035281579941511154,
+        "key.weight": 0.0017218730645254254,
+        "query.weight": 0.0075006671249866486,
+        "table.weight": 0.02464279532432556,
+        "value.weight": 0.010012476705014706
+      },
+      "group": "ALT_ARTICLE:181212",
+      "loss": 0.9763694405555725,
+      "memory": {
+        "peak_allocated_mib": 11278.12646484375,
+        "peak_reserved_mib": 11522.0,
+        "reserved_mib": 11522.0
+      },
+      "step": 2
+    }
+  ],
+  "support": {
+    "2": {
+      "ambiguous_signatures": 0,
+      "keys": 2636,
+      "supported_keys": 790
+    },
+    "3": {
+      "ambiguous_signatures": 0,
+      "keys": 5197,
+      "supported_keys": 1973
+    }
+  },
+  "technical_training_groups": 2,
+  "wall_seconds": 67.786
+}
