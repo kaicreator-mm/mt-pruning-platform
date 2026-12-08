@@ -1,0 +1,368 @@
+{
+  "status": "ACTUAL_ASSET_PREFLIGHT_PASS_WITNESS_BINDING_HOLD",
+  "review": "#30/7533679272",
+  "candidate": "d2f1180b66ee1ee0a1c8e9cf7e84f36a6f272ea2",
+  "pins": {
+    "model": {
+      "path": "r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+      "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "bytes": 11294002976
+    },
+    "candidate_base": {
+      "path": "r38-r2-t01-allocator-repair-v1/build-v1/libggml-base.so.1.1.0",
+      "sha256": "da15680a276a280fe2d090f1b8165d90a56fa842756984127a13250c4161a8e9",
+      "bytes": 960200
+    },
+    "original_base": {
+      "path": "r28-flex/build/bin/libggml-base.so.1.1.0",
+      "sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+      "bytes": 955920
+    },
+    "cuda": {
+      "path": "r28-flex/build/bin/libggml-cuda.so.1.1.0",
+      "sha256": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+      "bytes": 240869512
+    },
+    "panel": {
+      "path": "r38-r1-n02-v1/prospective-panel/plan.json",
+      "sha256": "dd5fefba93c58dfa84f999b09d3ecbc572352b766560e1f9fe7e175208ff18ce",
+      "bytes": 4126
+    },
+    "inputs": {
+      "path": "r38-r1-n02-v1/prospective-panel/inputs.txt",
+      "sha256": "41a08114c224f4dabee2634ce5212df302c102e681e0fdded4695c68b6d31577",
+      "bytes": 4936
+    }
+  },
+  "historical_receipts": {
+    "loop": {
+      "result": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/result.json",
+        "sha256": "01ecf2267cc19994973ffc115084a73f0a72609c206c2a70f7d87c305d8bba96",
+        "bytes": 161890
+      },
+      "plan": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/plan.json",
+        "sha256": "a431ee6521489d2377e63e6da5daa5fdd1312b1f6975de7bf3abafc017740adf",
+        "bytes": 3307
+      },
+      "bridge_result": {
+        "path": "r38-r1-l01-native-v1/trained-bridge-v1/result.json",
+        "sha256": "129dceb78859df2416ed59ee64e03314c98ec545a625ec1c1c2ea1971120bfbf",
+        "bytes": 274787
+      },
+      "bridge_plan": {
+        "path": "r38-r1-l01-native-v1/trained-bridge-v1/plan.json",
+        "sha256": "62ac0481b462ebd464f53c1a36136355db3ea2e04104b3fd4c10726b6ff61820",
+        "bytes": 2645
+      },
+      "bridge_eval_sha256": "626791cec0d8f1db2ab6f51ab596c12b2140e7a75050b7e6a7ea36aa6c12a2fe",
+      "bridge_library": {
+        "path": "r38-r1-l01-native-v1/trained-bridge-v1/build/libllama.so.1.1.0",
+        "sha256": "6c77b1b6daaac27f9dbe72bbc07b598f5e749b387600eaddd1554b2d995bcccf",
+        "bytes": 5879448
+      },
+      "bridge_runner": {
+        "path": "r38-r1-l01-native-v1/trained-bridge-v1/witness",
+        "sha256": "a04bf57b35a75dc2971b9e414493c6458ddd9bb10578e0372cba69a3dca1fee1",
+        "bytes": 73576
+      },
+      "plain_runner": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+        "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+        "bytes": 50648
+      },
+      "plain_library": {
+        "path": "r38-r1-l01-native-v1/build/libllama.so.1.1.0",
+        "sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+        "bytes": 5879448
+      }
+    },
+    "engram": {
+      "result": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/result.json",
+        "sha256": "759641db5534ff507f3fc9d62157cd4322a7d9ebcc8d3e313ffdfa270c8664b4",
+        "bytes": 216805
+      },
+      "plan": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/plan.json",
+        "sha256": "2b8a2bfb3fb4b23d496180fc592b3cf09b56363f7351f7f010472ab030f93796",
+        "bytes": 3799
+      },
+      "bridge_result": {
+        "path": "r38-r1-n02-v1/trained-bridge-v1/result.json",
+        "sha256": "4f259cd3188dc9e491de32f2c3d76b8159d9f93724ab20a69727ad65797b5723",
+        "bytes": 208402
+      },
+      "bridge_plan": {
+        "path": "r38-r1-n02-v1/trained-bridge-v1/plan.json",
+        "sha256": "17d3d501beb03ac021a74e55a12c5ed3765f85d11953869ac00d1a287da5504b",
+        "bytes": 2659
+      },
+      "bridge_eval_sha256": "0c3c50a01ded5c4b0122517b37bc602ce2ab56984fda999f35e0d8507219b024",
+      "bridge_library": {
+        "path": "r38-r1-n02-v1/trained-bridge-v1/build/libllama.so.1.1.0",
+        "sha256": "bc563e5193dc39598ede8ca9c1633b965217b98bbe5aaefe6acfaf219b9b5a00",
+        "bytes": 5906024
+      },
+      "bridge_runner": {
+        "path": "r38-r1-n02-v1/trained-bridge-v1/witness",
+        "sha256": "20c6e851b1aa5b310dfcc56915c7f132bcf53c68a2d46606b2eac35a9561b042",
+        "bytes": 73576
+      },
+      "plain_runner": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+        "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+        "bytes": 50648
+      },
+      "plain_library": {
+        "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+        "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+        "bytes": 5901928
+      }
+    }
+  },
+  "arms": [
+    {
+      "arm": "original_repaired",
+      "plain_library": {
+        "path": "r28-flex/build/bin/libllama.so.1.1.0",
+        "sha256": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
+        "bytes": 5866272
+      },
+      "plain_runner": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+        "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+        "bytes": 50648
+      },
+      "assets": {},
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": false,
+      "repaired_bridge_parity": "NOT_APPLICABLE",
+      "mode": "original"
+    },
+    {
+      "arm": "loop_off_repaired",
+      "plain_library": {
+        "path": "r38-r1-l01-native-v1/build/libllama.so.1.1.0",
+        "sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+        "bytes": 5879448
+      },
+      "plain_runner": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+        "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+        "bytes": 50648
+      },
+      "assets": {},
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": false,
+      "prior_bridge_exact_only_old_base": false,
+      "prior_bridge_observed_tensors": 0,
+      "repaired_bridge_parity": "NOT_APPLICABLE",
+      "mode": "off"
+    },
+    {
+      "arm": "loop_zero_repaired",
+      "plain_library": {
+        "path": "r38-r1-l01-native-v1/build/libllama.so.1.1.0",
+        "sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+        "bytes": 5879448
+      },
+      "plain_runner": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+        "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+        "bytes": 50648
+      },
+      "assets": {
+        "zero.f32": {
+          "path": "r38-r1-l01-native-v1/prospective-native-v1/zero.f32",
+          "sha256": "2ff9ed7f95d9b71419d76ea7b9c8d804d505f3fde6c1fae43c954d7f59c563f8",
+          "bytes": 73732
+        }
+      },
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": true,
+      "prior_bridge_exact_only_old_base": true,
+      "prior_bridge_observed_tensors": 1236,
+      "repaired_bridge_parity": "UNMEASURED",
+      "mode": "zero"
+    },
+    {
+      "arm": "loop_trained_repaired",
+      "plain_library": {
+        "path": "r38-r1-l01-native-v1/build/libllama.so.1.1.0",
+        "sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+        "bytes": 5879448
+      },
+      "plain_runner": {
+        "path": "r38-r1-l01-native-v1/prospective-native-v1/witness",
+        "sha256": "44a0926cdb54f0cdb3748f2a0238a30151adb7505311d2b87d1376490d3ff596",
+        "bytes": 50648
+      },
+      "assets": {
+        "loop.f32": {
+          "path": "r38-r1-l01-packed-v1/trained-v2/loop.f32",
+          "sha256": "2608cb13ff49d0ef8ad098dd22c1e2c9eecb3758cc9d4dac03d7c011b68d472a",
+          "bytes": 73732
+        }
+      },
+      "historical_outputs_verified": 326,
+      "full_context": true,
+      "bridge_required": true,
+      "prior_bridge_exact_only_old_base": true,
+      "prior_bridge_observed_tensors": 1236,
+      "repaired_bridge_parity": "UNMEASURED",
+      "mode": "trained"
+    },
+    {
+      "arm": "engram_off_repaired",
+      "plain_library": {
+        "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+        "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+        "bytes": 5901928
+      },
+      "plain_runner": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+        "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+        "bytes": 50648
+      },
+      "assets": {},
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": false,
+      "prior_bridge_exact_only_old_base": false,
+      "prior_bridge_observed_tensors": 0,
+      "repaired_bridge_parity": "NOT_APPLICABLE",
+      "mode": "off"
+    },
+    {
+      "arm": "engram_zero_repaired",
+      "plain_library": {
+        "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+        "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+        "bytes": 5901928
+      },
+      "plain_runner": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+        "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+        "bytes": 50648
+      },
+      "assets": {
+        "projection.f32": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/projection.f32",
+          "sha256": "005490f163325116319cd252701f8d0a25c83da33de20c4c35e12d9cd79e797f",
+          "bytes": 2170884
+        },
+        "support.txt": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/support.txt",
+          "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e",
+          "bytes": 105588
+        },
+        "table.f16": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/zero-assets/table.f16",
+          "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+          "bytes": 5242880
+        }
+      },
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": true,
+      "prior_bridge_exact_only_old_base": true,
+      "prior_bridge_observed_tensors": 618,
+      "repaired_bridge_parity": "UNMEASURED",
+      "mode": "zero"
+    },
+    {
+      "arm": "engram_reject_repaired",
+      "plain_library": {
+        "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+        "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+        "bytes": 5901928
+      },
+      "plain_runner": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+        "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+        "bytes": 50648
+      },
+      "assets": {
+        "projection.f32": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/projection.f32",
+          "sha256": "cd6649ab191dd440cfd8dfa6a1e89177fed58d419712ae7011b7ba653e7ef58b",
+          "bytes": 2170884
+        },
+        "support.txt": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/support.txt",
+          "sha256": "45a49bb4ac0569506d4528bb345eb72adb61bb2ba0e4dafae3317dfbc74b8997",
+          "bytes": 486
+        },
+        "table.f16": {
+          "path": "r38-r1-n02-v1/prospective-native-v1/reject-assets/table.f16",
+          "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+          "bytes": 5242880
+        }
+      },
+      "historical_outputs_verified": 325,
+      "full_context": false,
+      "bridge_required": true,
+      "prior_bridge_exact_only_old_base": true,
+      "prior_bridge_observed_tensors": 618,
+      "repaired_bridge_parity": "UNMEASURED",
+      "mode": "reject"
+    },
+    {
+      "arm": "engram_trained_repaired",
+      "plain_library": {
+        "path": "r38-r1-n02-v1/native-build/libllama.so.1.1.0",
+        "sha256": "13f738d4664df07f41a8957d1f6471530de258233b306cc6122c83e87aff1e8e",
+        "bytes": 5901928
+      },
+      "plain_runner": {
+        "path": "r38-r1-n02-v1/prospective-native-v1/witness",
+        "sha256": "73877761ada139ecdbf9afb19c63be610735415ff2f9dd7344f487e063f99794",
+        "bytes": 50648
+      },
+      "assets": {
+        "projection.f32": {
+          "path": "r38-r1-n02-v1/trained-v2-final/projection.f32",
+          "sha256": "cd6649ab191dd440cfd8dfa6a1e89177fed58d419712ae7011b7ba653e7ef58b",
+          "bytes": 2170884
+        },
+        "support.txt": {
+          "path": "r38-r1-n02-v1/trained-v2-final/support.txt",
+          "sha256": "07cd574aee532ece0b8e78728e3679fba45732103ddd5a960cb861548b42928e",
+          "bytes": 105588
+        },
+        "table.f16": {
+          "path": "r38-r1-n02-v1/trained-v2-final/table.f16",
+          "sha256": "fddebba855019ba18628b9ac1f9428f58ce8d03cb4213f433f99aedb62531f5c",
+          "bytes": 5242880
+        }
+      },
+      "historical_outputs_verified": 326,
+      "full_context": true,
+      "bridge_required": true,
+      "prior_bridge_exact_only_old_base": true,
+      "prior_bridge_observed_tensors": 618,
+      "repaired_bridge_parity": "UNMEASURED",
+      "mode": "trained"
+    }
+  ],
+  "historical_output_files_verified": 2602,
+  "historical_bridge_tensors_verified": 4326,
+  "positions": 103,
+  "base_outputs_per_arm": 325,
+  "trained_context_extra": 2,
+  "prior_bridge_pair_required_arms": 5,
+  "repaired_nonperturbation_not_established": true,
+  "model_configurations_new": 0,
+  "consumed": 9,
+  "cap": 17,
+  "reserved": 8,
+  "new_generation_requests": 0,
+  "new_updates": 0,
+  "model_execution_authorized": false,
+  "blocker": "Actual bridge callback changes scheduler compute ranges; five local bridge arms require repaired same-arm observer control; old base parity cannot prove new allocator parity. No extra hidden variants. Unchanged original CUDA alone supplies no full model route audit. Exact observer/route protocol and scoped configuration reconciliation required before model dispatch."
+}
