@@ -14,6 +14,12 @@ import urllib.request
 CONTRACT_SHA256 = "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc"
 ARMS = ("fusion", "direct", "donor")
 REQUESTS_PER_MODEL = 98
+# The frozen native profile is the launch the R34 native evaluation gave the same anchor with no extra argument;
+# scripts/r34/verify-d03-native200.py checks these flags on that recorded command.
+SERVER_PROFILE = {"--n-gpu-layers": "99", "--n-cpu-moe": "0", "--ctx-size": "2048", "--batch-size": "512", "--threads": "16", "--parallel": "1",
+                  "--cache-type-k": "f16", "--cache-type-v": "f16", "--temp": "0", "--top-k": "1", "--top-p": "1", "--seed": "0", "--n-predict": "640"}
+LAUNCH_FLAGS = ("--n-gpu-layers", "--n-cpu-moe", "--ctx-size", "--batch-size", "--threads", "--parallel", "--cache-type-k", "--cache-type-v")
+SAMPLER_FLAGS = ("--temp", "--top-k", "--top-p", "--seed", "--n-predict")
 
 
 def sha(path):
@@ -52,6 +58,26 @@ def write_json(path, value):
         json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
         handle.write("\n")
     return sha(path)
+
+
+def server_command(binary, model_path, port):
+    """The R34 driver's base command in its order: unchanged except the model path and the port."""
+    command = [str(binary / "llama-server"), "--model", str(model_path)]
+    for flag in LAUNCH_FLAGS:
+        command += [flag, SERVER_PROFILE[flag]]
+    command += ["--no-warmup", "--host", "127.0.0.1", "--port", str(port), "--log-verbosity", "2147483647"]
+    for flag in SAMPLER_FLAGS:
+        command += [flag, SERVER_PROFILE[flag]]
+    return command
+
+
+def profile_flags(command):
+    """The profile flags of a recorded server command; an absent or a repeated flag is an error."""
+    flags = {}
+    for flag in SERVER_PROFILE:
+        assert command.count(flag) == 1, flag
+        flags[flag] = command[command.index(flag) + 1]
+    return flags
 
 
 def lease(batch):
@@ -97,7 +123,18 @@ def record_from_response(index, request, response, raw, arm, model_sha256):
     }
 
 
-def journal_records(out, requests, arm, model_sha256):
+def response_matches(request, response, model_path):
+    """The server's own account of one request: it echoes the model path and the frozen sampling values of the body,
+    evaluated the whole prompt, reused no cached token and predicted exactly the tokens it returned.
+    Checked beforehand against the 202 recorded responses of the R34 baseline."""
+    settings = response["generation_settings"]
+    shared = [key for key in request if key in settings]
+    return (len(shared) >= 17 and all(settings[key] == request[key] for key in shared) and response["model"] == model_path
+            and response["tokens_evaluated"] == response["timings"]["prompt_n"] == len(request["prompt"])
+            and response["timings"]["cache_n"] == 0 and response["tokens_predicted"] == len(response["tokens"]))
+
+
+def journal_records(out, requests, arm, model_sha256, model_path):
     """Validated journal lines in order; then adopt a persisted response whose journal line was lost.
     A torn or inconsistent journal is an error, never skipped."""
     journal = out / "runs.jsonl"
@@ -117,7 +154,9 @@ def journal_records(out, requests, arm, model_sha256):
     if orphan.exists():
         # The server answered and the raw response was persisted before the process died.
         raw = orphan.read_bytes()
-        record = {**record_from_response(len(done), requests[len(done)], json.loads(raw), raw, arm, model_sha256), "wall_seconds": None, "adopted_after_interruption": True}
+        index = len(done)
+        assert response_matches(requests[index]["request"], json.loads(raw), model_path), index
+        record = {**record_from_response(index, requests[index], json.loads(raw), raw, arm, model_sha256), "wall_seconds": None, "adopted_after_interruption": True}
         append_jsonl(journal, record)
         done.append(record)
         adopted = 1
@@ -131,6 +170,7 @@ def generate(work, arm, batch):
     assert arm in ARMS
     preflight = load_json(work / "preflight-result.json")
     assert preflight["status"] == "PASS" and preflight["contract_sha256"] == CONTRACT_SHA256
+    assert preflight["native_profile"] == {"context": 2048, "batch": 512, "n_cpu_moe": 0, "extra_args": []}
     requests_path = work / "requests.jsonl"
     assert sha(requests_path) == preflight["requests_sha256"]
     requests = read_jsonl(requests_path)
@@ -143,14 +183,14 @@ def generate(work, arm, batch):
     assert {name: sha(binary / name) for name in preflight["native_runtime_hashes"]} == preflight["native_runtime_hashes"]
     out = work / arm
     out.mkdir(exist_ok=True)
-    done, adopted = journal_records(out, requests, arm, model["sha256"])
+    done, adopted = journal_records(out, requests, arm, model["sha256"], str(model_path))
     resumed_after, prior_sessions = len(done), read_jsonl(out / "sessions.jsonl")
     session = len(list(out.glob("props-*.json")))
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = dict(os.environ, LD_LIBRARY_PATH=str(binary), CUDA_VISIBLE_DEVICES="0")
-    command = [str(binary / "llama-server"), "-m", str(model_path), "--host", "127.0.0.1", "--port", str(port), "-c", "2048", "-b", "512"]
+    command = server_command(binary, model_path, port)
     peak, stop = [0], threading.Event()
 
     def watch():
@@ -163,6 +203,7 @@ def generate(work, arm, batch):
 
     with (out / "server.log").open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(f"\nR37D04_SESSION session={session} arm={arm} resumed_after={resumed_after} at={time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n")
+        handle.write("R37D04_SERVER_COMMAND " + json.dumps(command) + "\n")
         handle.flush()
         process = subprocess.Popen(command, cwd=out, env=env, stdout=handle, stderr=subprocess.STDOUT, start_new_session=True)
         watcher = threading.Thread(target=watch, daemon=True)
@@ -180,7 +221,8 @@ def generate(work, arm, batch):
                 except Exception:
                     time.sleep(1)
             assert props is not None, "native /props readiness timeout"
-            assert props["default_generation_settings"]["n_ctx"] == 2048 and props["total_slots"] == 1
+            # One slot of 2048, as in the R34 baseline; the pinned server opens four slots when started without --parallel 1.
+            assert props["default_generation_settings"]["n_ctx"] == 2048 and props["total_slots"] == 1 and props["model_path"] == str(model_path), props["total_slots"]
             write_json(out / f"props-{session:03d}.json", props)
             for index in range(resumed_after, len(requests)):
                 request = requests[index]
@@ -200,9 +242,12 @@ def generate(work, arm, batch):
                 except Exception as error:
                     append_jsonl(out / "failures.jsonl", {"index": index, "time": time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), "error": repr(error)[:500], "model_sha256": model["sha256"]})
                     raise
-                parsed = json.loads(raw)
-                assert parsed["timings"]["prompt_n"] == len(request["request"]["prompt"]) and parsed["tokens_predicted"] == len(parsed["tokens"]), index
+                # The raw bytes of every answered request are persisted before anything is judged about them.
                 (directory / "response.json").write_bytes(raw)
+                parsed = json.loads(raw)
+                if not response_matches(request["request"], parsed, str(model_path)):
+                    append_jsonl(out / "failures.jsonl", {"index": index, "time": time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), "error": "RESPONSE_CHECK_FAILED", "model_sha256": model["sha256"]})
+                    raise AssertionError(("response check", index))
                 append_jsonl(out / "runs.jsonl", {**record_from_response(index, request, parsed, raw, arm, model["sha256"]), "wall_seconds": time.monotonic() - began, "adopted_after_interruption": False})
             peak[0] = max(peak[0], gpu_used())
         finally:
@@ -215,10 +260,11 @@ def generate(work, arm, batch):
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait(timeout=10)
-    done, _ = journal_records(out, requests, arm, model["sha256"])
+    done, _ = journal_records(out, requests, arm, model["sha256"], str(model_path))
     append_jsonl(out / "sessions.jsonl", {"session": session, "requests_sent": len(done) - resumed_after, "resumed_after": resumed_after, "adopted": adopted, "wall_seconds": time.monotonic() - started, "vram_peak_mib": peak[0], "server_command": command})
     sessions = read_jsonl(out / "sessions.jsonl")
     failures = read_jsonl(out / "failures.jsonl")
+    props_files = sorted(out.glob("props-*.json"))
     complete = {
         "schema": "R37.1-D04-GENERATION-RESULT-v1",
         "status": "NATIVE_GREEDY_RECORDS_COMPLETE_NOT_QUALITY",
@@ -238,11 +284,16 @@ def generate(work, arm, batch):
         "sessions": len(sessions),
         "wall_seconds": sum(item["wall_seconds"] for item in sessions),
         "vram_peak_mib": max(item["vram_peak_mib"] for item in sessions),
+        "server_command": command,
+        "server_profile": profile_flags(command),
+        "server_warmup": "disabled by --no-warmup, as in the R34 native launch",
+        "total_slots_by_session": [load_json(path)["total_slots"] for path in props_files],
+        "props_sha256": {path.name: sha(path) for path in props_files},
         "server_log_sha256": sha(out / "server.log"),
-        "server_internal_warmup": True,
         "limits": "Actual greedy free generation records only. No score, gate or quality result.",
     }
     assert complete["requests"] == REQUESTS_PER_MODEL and complete["unique_ids"] == 96 and complete["repeats"] == 2 and complete["vram_peak_mib"] <= 16384
+    assert complete["total_slots_by_session"] == [1] * complete["sessions"]
     write_json(out / "complete.json", complete)
     print(json.dumps(complete, sort_keys=True), flush=True)
 

@@ -1,4 +1,5 @@
 """Unit tests for the D04 scoring, journal and blinded-review logic (no model, no GPU)."""
+import ast
 import json
 import pathlib
 import shutil
@@ -208,12 +209,96 @@ class PrepareTests(unittest.TestCase):
         self.assertFalse(prepare.request_body_matches(spec, {key: value for key, value in request.items() if key != "greedy"}))
 
 
+def source_path(repo_relative, deployed):
+    """A frozen input: from the repository tree, or from the deployed layout under the work directory."""
+    here = pathlib.Path(__file__).resolve()
+    for parent in here.parents:
+        candidate = parent / repo_relative
+        if candidate.is_file():
+            return candidate
+    deployed_path = here.parent.parent / deployed
+    assert deployed_path.is_file(), "frozen input not found: " + repo_relative
+    return deployed_path
+
+
+def contract_path():
+    return source_path("docs/research/r37/d02/common-research-contract.json", "inputs/common-research-contract.json")
+
+
+def frozen_spec():
+    return json.loads(contract_path().parent.joinpath("request-spec.json").read_text(encoding="utf-8"))
+
+
+def server_response(request, text, tokens, model="/models/k64-r37.gguf"):
+    """A response in the shape of the pinned server: the request's sampling values echoed, the whole prompt evaluated."""
+    settings = {key: value for key, value in request.items() if key not in ("cache_prompt", "return_tokens", "prompt")}
+    return {"content": text, "tokens": tokens, "model": model, "generation_settings": settings, "stop_type": "eos", "truncated": False, "stopping_word": "",
+            "tokens_predicted": len(tokens), "tokens_evaluated": len(request["prompt"]), "timings": {"prompt_n": len(request["prompt"]), "cache_n": 0}}
+
+
+class ServerLaunchTests(unittest.TestCase):
+    # The command recorded for the same anchor in the R34 native evaluation (r32-anchor-fusion-native200-v1/fusion/run-plan.json).
+    RECORDED = ["/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server", "--model", "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+                "--n-gpu-layers", "99", "--n-cpu-moe", "0", "--ctx-size", "2048", "--batch-size", "512", "--threads", "16", "--parallel", "1", "--cache-type-k", "f16",
+                "--cache-type-v", "f16", "--no-warmup", "--host", "127.0.0.1", "--port", "57065", "--log-verbosity", "2147483647",
+                "--temp", "0", "--top-k", "1", "--top-p", "1", "--seed", "0", "--n-predict", "640"]
+
+    def test_command_equals_the_recorded_r34_baseline_command(self):
+        self.assertEqual(generate.server_command(pathlib.Path(self.RECORDED[0]).parent, pathlib.Path(self.RECORDED[2]), 57065), self.RECORDED)
+        self.assertEqual(generate.profile_flags(self.RECORDED), generate.SERVER_PROFILE)
+        self.assertEqual(set(generate.LAUNCH_FLAGS) | set(generate.SAMPLER_FLAGS), set(generate.SERVER_PROFILE))
+
+    def test_profile_is_the_contract_profile_and_the_verifier_profile(self):
+        """Context, batch and n_cpu_moe are the frozen profile; the other flags are what the repository's R34 verifier demands."""
+        contract = json.loads(contract_path().read_text(encoding="utf-8"))
+        profile = contract["runtime"]["native"]["profile"]
+        self.assertEqual(profile, {"context": 2048, "batch": 512, "n_cpu_moe": 0, "extra_args": []})
+        self.assertEqual(generate.SERVER_PROFILE["--ctx-size"], str(profile["context"]))
+        self.assertEqual(generate.SERVER_PROFILE["--batch-size"], str(profile["batch"]))
+        self.assertEqual(generate.SERVER_PROFILE["--n-cpu-moe"], str(profile["n_cpu_moe"]))
+        verifier = ast.parse(source_path("scripts/r34/verify-d03-native200.py", "inputs/r34/verify-d03-native200.py").read_text(encoding="utf-8"))
+        demanded = [ast.literal_eval(node.iter.func.value) for node in ast.walk(verifier)
+                    if isinstance(node, ast.For) and isinstance(node.iter, ast.Call) and isinstance(node.iter.func, ast.Attribute) and isinstance(node.iter.func.value, ast.Dict)]
+        self.assertEqual(len(demanded), 1)
+        self.assertEqual(demanded[0], generate.SERVER_PROFILE)
+
+    def test_profile_flags_reject_an_absent_or_repeated_flag(self):
+        self.assertEqual(generate.profile_flags(self.RECORDED), generate.SERVER_PROFILE)
+        without_slot = [item for position, item in enumerate(self.RECORDED) if position not in (self.RECORDED.index("--parallel"), self.RECORDED.index("--parallel") + 1)]
+        with self.assertRaises(AssertionError):
+            generate.profile_flags(without_slot)
+
+
+class ResponseCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.model = "/models/k64-r37.gguf"
+        self.request = {**frozen_spec(), "prompt": [1, 2, 3]}
+
+    def test_server_account_of_the_frozen_request_is_accepted(self):
+        response = server_response(self.request, "x", [9, 120025])
+        self.assertEqual(len([key for key in self.request if key in response["generation_settings"]]), 17)
+        self.assertTrue(generate.response_matches(self.request, response, self.model))
+
+    def test_deviation_is_rejected(self):
+        response = server_response(self.request, "x", [9, 120025])
+        echo = {**response, "generation_settings": {**response["generation_settings"], "temperature": 0.7}}
+        cached = {**response, "timings": {**response["timings"], "cache_n": 2}}
+        short = {**response, "tokens_evaluated": 2}
+        count = {**response, "tokens_predicted": 1}
+        other = {**response, "model": "/models/other.gguf"}
+        for changed in (echo, cached, short, count, other):
+            self.assertFalse(generate.response_matches(self.request, changed, self.model))
+
+
 class JournalTests(unittest.TestCase):
     def setUp(self):
-        self.requests = [{"id": "a", "role": "fresh_zh-my", "direction": "zh-my", "repeat": False, "request_sha256": generate.sha_bytes(generate.canonical({"prompt": [1, 2]}))},
-                         {"id": "b", "role": "fresh_my-zh", "direction": "my-zh", "repeat": True, "request_sha256": generate.sha_bytes(generate.canonical({"prompt": [3]}))}]
-        self.raw = [json.dumps({"content": "x", "tokens": [9, 120025], "stop_type": "eos", "truncated": False, "stopping_word": "", "tokens_predicted": 2, "tokens_evaluated": 2, "timings": {"prompt_n": 2}}, sort_keys=True).encode(),
-                   json.dumps({"content": "y", "tokens": [5], "stop_type": "limit", "truncated": False, "stopping_word": "", "tokens_predicted": 1, "tokens_evaluated": 1, "timings": {"prompt_n": 1}}, sort_keys=True).encode()]
+        def row(row_id, role, direction, repeat, prompt):
+            request = {**frozen_spec(), "prompt": prompt}
+            return {"id": row_id, "role": role, "direction": direction, "repeat": repeat, "request": request, "request_sha256": generate.sha_bytes(generate.canonical(request))}
+        self.model = "/models/k64-r37.gguf"
+        self.requests = [row("a", "fresh_zh-my", "zh-my", False, [1, 2]), row("b", "fresh_my-zh", "my-zh", True, [3])]
+        self.raw = [json.dumps(server_response(self.requests[0]["request"], "x", [9, 120025]), sort_keys=True).encode(),
+                    json.dumps({**server_response(self.requests[1]["request"], "y", [5]), "stop_type": "limit"}, sort_keys=True).encode()]
 
     def test_canonical_request_hash(self):
         request = {"prompt": [1, 2], "temperature": 0.0, "top_k": 1}
@@ -222,17 +307,17 @@ class JournalTests(unittest.TestCase):
     def test_journal_validation_and_orphan_adoption(self):
         with tempfile.TemporaryDirectory() as directory:
             out = pathlib.Path(directory)
-            self.assertEqual(generate.journal_records(out, self.requests, "direct", "m"), ([], 0))
+            self.assertEqual(generate.journal_records(out, self.requests, "direct", "m", self.model), ([], 0))
             (out / "request-000").mkdir()
             (out / "request-000" / "response.json").write_bytes(self.raw[0])
-            done, adopted = generate.journal_records(out, self.requests, "direct", "m")
+            done, adopted = generate.journal_records(out, self.requests, "direct", "m", self.model)
             self.assertEqual((len(done), adopted), (1, 1))
             self.assertTrue(done[0]["adopted_after_interruption"] and done[0]["wall_seconds"] is None)
             record = {**generate.record_from_response(1, self.requests[1], json.loads(self.raw[1]), self.raw[1], "direct", "m"), "wall_seconds": 0.5, "adopted_after_interruption": False}
             (out / "request-001").mkdir()
             (out / "request-001" / "response.json").write_bytes(self.raw[1])
             generate.append_jsonl(out / "runs.jsonl", record)
-            done, adopted = generate.journal_records(out, self.requests, "direct", "m")
+            done, adopted = generate.journal_records(out, self.requests, "direct", "m", self.model)
             self.assertEqual((len(done), adopted), (2, 0))
             self.assertEqual(done[1], record)
 
@@ -241,29 +326,31 @@ class JournalTests(unittest.TestCase):
             out = pathlib.Path(directory)
             (out / "request-000").mkdir()
             (out / "request-000" / "response.json").write_bytes(self.raw[0])
-            generate.journal_records(out, self.requests, "direct", "m")
+            generate.journal_records(out, self.requests, "direct", "m", self.model)
             (out / "request-000" / "response.json").write_bytes(self.raw[0] + b" ")
             with self.assertRaises(AssertionError):
-                generate.journal_records(out, self.requests, "direct", "m")
+                generate.journal_records(out, self.requests, "direct", "m", self.model)
 
     def test_journal_rejects_arm_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:
             out = pathlib.Path(directory)
             (out / "request-000").mkdir()
             (out / "request-000" / "response.json").write_bytes(self.raw[0])
-            generate.journal_records(out, self.requests, "direct", "m")
+            generate.journal_records(out, self.requests, "direct", "m", self.model)
             with self.assertRaises(AssertionError):
-                generate.journal_records(out, self.requests, "donor", "m")
-def contract_path():
-    """The frozen contract: from the repository tree, or from the deployed sibling inputs/ directory."""
-    here = pathlib.Path(__file__).resolve()
-    for parent in here.parents:
-        candidate = parent / "docs/research/r37/d02/common-research-contract.json"
-        if candidate.is_file():
-            return candidate
-    sibling = here.parent.parent / "inputs/common-research-contract.json"
-    assert sibling.is_file(), "frozen contract not found"
-    return sibling
+                generate.journal_records(out, self.requests, "donor", "m", self.model)
+
+    def test_orphan_response_that_fails_the_response_check_is_not_adopted(self):
+        """A persisted answer the server's own account does not support is a stop, never a record."""
+        with tempfile.TemporaryDirectory() as directory:
+            out = pathlib.Path(directory)
+            cached = json.loads(self.raw[0])
+            cached["timings"]["cache_n"] = 2
+            (out / "request-000").mkdir()
+            (out / "request-000" / "response.json").write_bytes(json.dumps(cached, sort_keys=True).encode())
+            with self.assertRaises(AssertionError):
+                generate.journal_records(out, self.requests, "direct", "m", self.model)
+            self.assertFalse((out / "runs.jsonl").exists())
 
 
 class ScorePipelineTests(unittest.TestCase):
@@ -299,9 +386,12 @@ class ScorePipelineTests(unittest.TestCase):
                                 "tokens_sha256": generate.sha_bytes(generate.canonical(tokens)), "stop_type": "eos", "truncated": False, "tokens_predicted": len(tokens),
                                 "timings": {"prompt_n": 50, "prompt_ms": 100.0, "predicted_n": len(tokens), "predicted_ms": 500.0}})
             (work / arm / "runs.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in records), encoding="utf-8", newline="\n")
-            (work / arm / "complete.json").write_text(json.dumps({"status": "NATIVE_GREEDY_RECORDS_COMPLETE_NOT_QUALITY", "arm": arm, "preflight_sha256": generate.sha(work / "preflight-result.json"),
-                                                                   "requests_sha256": generate.sha(work / "requests.jsonl"), "model_sha256": generate.sha_bytes(arm.encode()), "model_bytes": 11294002976,
-                                                                   "generation_requests_sent": 98, "requests": 98, "failed_attempts": 0, "vram_peak_mib": 11265, "wall_seconds": 100.0}), encoding="utf-8")
+            complete = {"status": "NATIVE_GREEDY_RECORDS_COMPLETE_NOT_QUALITY", "arm": arm, "preflight_sha256": generate.sha(work / "preflight-result.json"),
+                        "requests_sha256": generate.sha(work / "requests.jsonl"), "model_sha256": generate.sha_bytes(arm.encode()), "model_bytes": 11294002976,
+                        "generation_requests_sent": 98, "requests": 98, "failed_attempts": 0, "vram_peak_mib": 11265, "wall_seconds": 100.0,
+                        "server_command": generate.server_command(pathlib.Path("/bin"), pathlib.Path(f"/models/{arm}.gguf"), 1000 + score.ARMS.index(arm)),
+                        "total_slots_by_session": [1], "sessions": 1}
+            (work / arm / "complete.json").write_text(json.dumps(complete), encoding="utf-8")
         return work
 
     def test_end_to_end_synthetic_scoring_directions_and_gates(self):
@@ -321,6 +411,22 @@ class ScorePipelineTests(unittest.TestCase):
             self.assertTrue(all(item["delta"] == 0.0 and item["ci95_low"] == 0.0 and item["ci95_high"] == 0.0 for item in donor["by_role"].values()))
             self.assertTrue(all(item["delta"] < 0 for item in result["comparisons"]["donor_vs_direct"]["by_role"].values()))
             self.assertEqual(result["arms"]["direct"]["corpus_chrf_pp"]["fresh_zh-my"], 100.0)
+            launch = result["launch"]["command_without_model_and_port"]
+            self.assertTrue(result["launch"]["identical_across_arms"] and result["launch"]["total_slots_per_session"] == 1)
+            self.assertEqual([launch[launch.index(flag) + 1] for flag in ("--ctx-size", "--batch-size", "--parallel")], ["2048", "512", "1"])
+            # a differently launched arm is refused: four slots, or another batch size
+            with tempfile.TemporaryDirectory() as other:
+                other_work = self.make_score_work(other)
+                path = other_work / "donor" / "complete.json"
+                complete = json.loads(path.read_text(encoding="utf-8"))
+                path.write_text(json.dumps({**complete, "total_slots_by_session": [4]}), encoding="utf-8")
+                with self.assertRaises(AssertionError):
+                    score.score(other_work)
+                command = list(complete["server_command"])
+                command[command.index("--batch-size") + 1] = "256"
+                path.write_text(json.dumps({**complete, "server_command": command}), encoding="utf-8")
+                with self.assertRaises(AssertionError):
+                    score.score(other_work)
             self.assertTrue(result["mechanical"]["all_exact_repeats_equal"] and result["mechanical"]["new_flag_ids_vs_fusion"] == [])
             self.assertTrue(all(result["resource_gate"][arm]["pass"] for arm in score.ARMS))
             self.assertEqual(result["resource_gate"]["direct"]["decode_tokens_per_second_relative_to_fusion"], 1.0)

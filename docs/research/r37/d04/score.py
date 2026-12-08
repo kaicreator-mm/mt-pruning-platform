@@ -106,6 +106,20 @@ def nondecreasing(deltas):
     return all(value >= 0 for value in deltas.values())
 
 
+def launch_signature(command):
+    """A recorded server command without its model path and its port, for comparing the launches of the arms."""
+    assert command.count("--model") == 1 and command.count("--port") == 1
+    return tuple(item for position, item in enumerate(command) if position not in (command.index("--model") + 1, command.index("--port") + 1))
+
+
+def check_launch(signature, profile):
+    """The launch the arms shared is the frozen native profile: its context, batch and n_cpu_moe, one slot, no warmup."""
+    for flag, key in (("--ctx-size", "context"), ("--batch-size", "batch"), ("--n-cpu-moe", "n_cpu_moe")):
+        assert signature.count(flag) == 1 and signature[signature.index(flag) + 1] == str(profile[key]), flag
+    assert signature.count("--parallel") == 1 and signature[signature.index("--parallel") + 1] == "1"
+    assert "--no-warmup" in signature
+
+
 def score(work):
     assert sacrebleu.__version__ == "2.6.0" and np.__version__ == "2.2.6", (sacrebleu.__version__, np.__version__)
     work = pathlib.Path(work)
@@ -122,7 +136,7 @@ def score(work):
     references = load_json(work / "references.json")
     assert sha(work / "requests.jsonl") == preflight["requests_sha256"] and sha(work / "references.json") == preflight["references_sha256"]
     chrf = metric()
-    arms, inputs = {}, {"preflight-result.json": sha(work / "preflight-result.json"), "requests.jsonl": sha(work / "requests.jsonl"), "references_sha256": preflight["references_sha256"]}
+    arms, inputs, launches = {}, {"preflight-result.json": sha(work / "preflight-result.json"), "requests.jsonl": sha(work / "requests.jsonl"), "references_sha256": preflight["references_sha256"]}, set()
     for arm in ARMS:
         out = work / arm
         complete = load_json(out / "complete.json")
@@ -130,6 +144,8 @@ def score(work):
         assert complete["preflight_sha256"] == inputs["preflight-result.json"] and complete["requests_sha256"] == inputs["requests.jsonl"]
         assert complete["model_sha256"] == preflight["models"][arm]["sha256"] and complete["model_bytes"] == preflight["models"][arm]["bytes"]
         assert complete["generation_requests_sent"] == complete["requests"] == 98 and complete["failed_attempts"] == 0
+        assert complete["total_slots_by_session"] == [1] * complete["sessions"], arm
+        launches.add(launch_signature(complete["server_command"]))
         records = read_jsonl(out / "runs.jsonl")
         assert len(records) == 98 and [row["index"] for row in records] == list(range(98))
         assert [row["request_sha256"] for row in records] == [row["request_sha256"] for row in requests]
@@ -173,6 +189,9 @@ def score(work):
             "text_sha256_by_id": {row["id"]: hashlib.sha256(row["text"].encode("utf-8")).hexdigest() for row, _ in unique},
         }
         inputs[arm + "/complete.json"], inputs[arm + "/runs.jsonl"] = arms[arm]["complete.json"], arms[arm]["runs.jsonl"]
+    assert len(launches) == 1, "the arms were not launched alike"
+    launch = next(iter(launches))
+    check_launch(launch, contract["runtime"]["native"]["profile"])
     roles, comparisons = {}, {}
     for candidate, control in COMPARISONS:
         entry = {}
@@ -213,6 +232,7 @@ def score(work):
         "metric": evaluation["metric"],
         "paired_bootstrap": BOOTSTRAP,
         "inputs": inputs,
+        "launch": {"identical_across_arms": True, "command_without_model_and_port": list(launch), "total_slots_per_session": 1},
         "arms": {arm: {key: value for key, value in arms[arm].items() if key not in ("hyps", "refs", "stats")} for arm in ARMS},
         "comparisons": comparisons,
         "resource_gate": resource,
