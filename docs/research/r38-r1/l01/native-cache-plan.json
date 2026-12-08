@@ -1,0 +1,41 @@
+{
+  "arms": [
+    "original",
+    "off",
+    "zero",
+    "nonzero"
+  ],
+  "cache_rel_l2_max": 0.02,
+  "chunk": 32,
+  "context": 2048,
+  "fit_rows": [
+    {
+      "direction": "my-zh",
+      "group": "ALT_ARTICLE:88841",
+      "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+      "tokens": 253
+    },
+    {
+      "direction": "zh-my",
+      "group": "ALT_ARTICLE:181212",
+      "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+      "tokens": 249
+    }
+  ],
+  "fixture_sidecars": {
+    "nonzero": "58d02d6260430574a0c90b72f9e269cf2f0671a16a8dc408e225fa7975f0a9df",
+    "zero": "0a8b2d711d4ba6a644337f2a50878c4542d7da35959c1a612d0ec1564ddcd624"
+  },
+  "inputs_sha256": "98f3229318cc85fccaa449461f867a7f928230d4c155b10a3e80f677487bbf8c",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "new_free_generation_requests": 0,
+  "new_sha256": "d4966833755243b395f29b77cffb2cb45813f92617dd6fc0d9de1cc0579b4e80",
+  "original_sha256": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110",
+  "reset": "BIT_EXACT",
+  "rewind_same_shape": "relative L2 <=.02",
+  "runner_sha256": "9c684434381eb16febbc35f34d0319f2de1e9067e89160ca38269714ae7114df",
+  "same_batch_off": "BIT_EXACT",
+  "same_batch_zero_rel_l2_max": 1e-05,
+  "scope": "technical teacher-forced native cache only; synthetic repeated admitted prefix for max context; not packed-vs-native trained sidecar numerical parity",
+  "source_sha256": "60d3359acc13adbfc2eace4e8dcc524c857fc849fa90e9476560f62f144141be"
+}
