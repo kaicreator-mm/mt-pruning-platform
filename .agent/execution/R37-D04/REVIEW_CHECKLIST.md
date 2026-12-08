@@ -1,0 +1,3 @@
+# Review
+
+Verify exact D03 inheritance and the compatibility gate; source hashes and the write set; 294 requests with identical order and hashes across arms; raw records and exact repeats; corpus chrF++, the frozen bootstrap draw and every gate recomputed from the records; resource ratios; that the blinded reviewers saw labels only and that each verdict file covers every row and label; the semantic gate rows and the outcome label; GPU/CPU/request caps; and that nothing here claims human gold, product qualification, a proven donor mechanism or a release. Independent exact-result review is required before merge.

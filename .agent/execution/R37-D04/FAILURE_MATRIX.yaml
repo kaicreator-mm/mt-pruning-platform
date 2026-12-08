@@ -1,0 +1,11 @@
+{
+  "compatibility_gate_failure": "NOT_RUN_UNTIL_COMPATIBLE_RUNTIME_BOUND",
+  "request_hash_mismatch": "NO_GENERATION",
+  "generation_failure_or_lease_timeout": "RESUME_FROM_VALIDATED_JOURNAL_NO_RESEND",
+  "request_cap_would_be_exceeded": "STOP",
+  "repeated_output_not_identical": "RECORDED_AS_FINDING_NO_RERUN",
+  "reviewer_unable_to_judge": "HOLD_RECORDED_GATE_FAILS_IF_OUTPUTS_DIFFER",
+  "output_available": "NO_SAMPLE_CHECKPOINT_METRIC_THRESHOLD_OR_PLAN_CHANGE",
+  "gpu_or_cpu_cap_exceeded": "STOP",
+  "review_pending": "no merge, no terminal PASS, no C01"
+}
