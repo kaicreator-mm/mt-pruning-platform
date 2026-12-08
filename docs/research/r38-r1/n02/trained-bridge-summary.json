@@ -1,0 +1,30 @@
+{
+  "active_ratio_by_direction": {
+    "my-zh": 0.024384005374618982,
+    "zh-my": 0.025819103260776004
+  },
+  "actual_lookup_records": 9899,
+  "cumulative_known_task_gpu_seconds": 352.575,
+  "evidence_sha256": {
+    "trained-bridge-bridge-evaluation.json": "0c3c50a01ded5c4b0122517b37bc602ce2ab56984fda999f35e0d8507219b024",
+    "trained-bridge-build-plan.json": "9413f311887896552d47e30838e5e7ed680c9114ee0900077a239449d276ec85",
+    "trained-bridge-build-result.json": "7c3f0322a3de4b8d9933861749c360f2e55a357e60d25d7b2820e63e2088698a",
+    "trained-bridge-plan.json": "17d3d501beb03ac021a74e55a12c5ed3765f85d11953869ac00d1a287da5504b",
+    "trained-bridge-result.json": "4f259cd3188dc9e491de32f2c3d76b8159d9f93724ab20a69727ad65797b5723"
+  },
+  "experience": [
+    "Name and capture actual pre-add residual, never infer small residual by subtracting rounded hidden outputs.",
+    "Use deployment-rounded table/weight reference and exact native accessed indices and masks, compare actual gathered vectors, not lookup counts.",
+    "Observer full-arm output equality mandatory; local correctness cannot waive the global shared FFN issue.",
+    "Masked rejected entries are not accessed and represented as -1; no claim of hypothetical rejected index parity."
+  ],
+  "gpu_lease_seconds": 58.827,
+  "job": "job_01M9BJMVB8002N7PK7Y3555PJ6",
+  "local_bridge_pass": true,
+  "local_residual_positions": 618,
+  "max_trained_residual_relative_l2": 3.752730890317988e-07,
+  "new_free_generation_requests": 0,
+  "observer_exact_outputs": 976,
+  "qualification": "HOLD_UNCHANGED_GLOBAL_NATIVE_ZERO_REJECT_GATE_FAIL",
+  "status": "ACTUAL_LOCAL_TRAINED_BRIDGE_PASS_GLOBAL_HOLD"
+}
