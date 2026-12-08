@@ -1,0 +1,1074 @@
+{
+  "counts_by_role_direction": [
+    {
+      "count": 7,
+      "direction": "my-zh",
+      "role": "retention_reserve"
+    },
+    {
+      "count": 7,
+      "direction": "zh-my",
+      "role": "retention_reserve"
+    },
+    {
+      "count": 8,
+      "direction": "my-zh",
+      "role": "retention_supplement"
+    },
+    {
+      "count": 8,
+      "direction": "zh-my",
+      "role": "retention_supplement"
+    }
+  ],
+  "document_groups": 30,
+  "excluded_document_representatives": [],
+  "file_hashes": {
+    "README.md": "3c1979db6944369f9444ac7e9b75b2ea0aa63b9d3ea0a5f6f88430492eadb097",
+    "dev/dev.en-my.tsv": "1363a6350aa91153394c53bba25b9f96ccf837f833ab0efffad5df98ac3e9ec8",
+    "dev/dev.en-zh.tsv": "c05e8bf1f7d4366009bf6c361816ad6817f1e089ebe7b88208938c85303cf29a",
+    "test/test.en-my.tsv": "d54508e12c99f06d3ddb50d99f40a51f04590079e7a6818056190dbc4719503c",
+    "test/test.en-zh.tsv": "ee4f3b54b0d33cb084677b594ab28db2e54ad29285cff49ff817936d0b6d9fd0"
+  },
+  "limits": [
+    "One representative per original URL/prefix connected group; lexical representative collision check only, not full document cross-history or semantic paraphrase clearance.",
+    "No semantic/fact accuracy adjudication, history or protected-custody attestation, actual tokenizer witness or final selection.",
+    "Supplement only: independent reviewer may replace at most eight of sixteen core retention rows per direction with independently qualified distinct document groups, before any outputs, retaining required exact quota. Do not change frozen original reservation silently. No training. No medical advice or model outputs."
+  ],
+  "omni_core_surface_coverage": [
+    {
+      "digit_sources": 0,
+      "direction": "my-zh",
+      "question_sources": 0,
+      "role": "calibration",
+      "rows": 8,
+      "source_chars_max": 125,
+      "source_chars_min": 67
+    },
+    {
+      "digit_sources": 0,
+      "direction": "zh-my",
+      "question_sources": 0,
+      "role": "calibration",
+      "rows": 8,
+      "source_chars_max": 32,
+      "source_chars_min": 17
+    },
+    {
+      "digit_sources": 0,
+      "direction": "my-zh",
+      "question_sources": 0,
+      "role": "fresh",
+      "rows": 32,
+      "source_chars_max": 199,
+      "source_chars_min": 54
+    },
+    {
+      "digit_sources": 2,
+      "direction": "zh-my",
+      "question_sources": 1,
+      "role": "fresh",
+      "rows": 32,
+      "source_chars_max": 42,
+      "source_chars_min": 14
+    },
+    {
+      "digit_sources": 1,
+      "direction": "my-zh",
+      "question_sources": 0,
+      "role": "pilot",
+      "rows": 8,
+      "source_chars_max": 84,
+      "source_chars_min": 43
+    },
+    {
+      "digit_sources": 1,
+      "direction": "zh-my",
+      "question_sources": 0,
+      "role": "pilot",
+      "rows": 8,
+      "source_chars_max": 31,
+      "source_chars_min": 16
+    },
+    {
+      "digit_sources": 0,
+      "direction": "my-zh",
+      "question_sources": 0,
+      "role": "retention",
+      "rows": 16,
+      "source_chars_max": 174,
+      "source_chars_min": 41
+    },
+    {
+      "digit_sources": 0,
+      "direction": "zh-my",
+      "question_sources": 1,
+      "role": "retention",
+      "rows": 16,
+      "source_chars_max": 43,
+      "source_chars_min": 15
+    },
+    {
+      "digit_sources": 0,
+      "direction": "my-zh",
+      "question_sources": 0,
+      "role": "selection",
+      "rows": 8,
+      "source_chars_max": 99,
+      "source_chars_min": 64
+    },
+    {
+      "digit_sources": 0,
+      "direction": "zh-my",
+      "question_sources": 0,
+      "role": "selection",
+      "rows": 8,
+      "source_chars_max": 66,
+      "source_chars_min": 16
+    }
+  ],
+  "paired_original_ids": 3071,
+  "rejected_pair_reasons": {
+    "UNCLEAR_ORIGINAL_LICENSE_PUBLIC": 141
+  },
+  "representative_candidates": [
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 15,
+      "document_prefixes": [
+        "Wikinews_1"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/Bangladesh_reports_five_new_deaths_due_to_COVID-19,_a_daily_highest"
+      ],
+      "group": "TICO19:ee70630b8f4052bbb5776564",
+      "my_sha256": "2d3c3c6bc38848c87d30ab4e4510814b2d59f1061ed51cb5751b4ab26bfadadc",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "8a20fbb20e314652e007d5cec5ccfd37164dd085c6eeb95059994accfa1be601",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "a071a081c9b1e2a00f863b4176453e29dfd7c6f37bb62a532bcba0fccf888c59",
+      "reference_sha256": "2a91368d9a6f4ab435cf4bcd562ef9f830e12d3f7bcd089ce6947ea63760ec02",
+      "source_id": "Wikinews_1:1092",
+      "source_normalized_sha256": "ab4a7ec8fcde6e8d45f61db04448f1ae60d093b688b997dc7a31d983f2c1536b",
+      "source_sha256": "2d3c3c6bc38848c87d30ab4e4510814b2d59f1061ed51cb5751b4ab26bfadadc",
+      "source_surface": {
+        "chars": 138,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/Bangladesh_reports_five_new_deaths_due_to_COVID-19,_a_daily_highest",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "2a91368d9a6f4ab435cf4bcd562ef9f830e12d3f7bcd089ce6947ea63760ec02"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 53,
+      "document_prefixes": [
+        "Wikipedia_handpicked_7"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Workplace_hazard_controls_for_COVID-19"
+      ],
+      "group": "TICO19:c14747cb6525a8273e19242a",
+      "my_sha256": "3cdc435f408dd6d43e68fe44033574aab5e0e10c29d1ed559e8ea71f8249021b",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "7dc828deee8bb0249b83f0335f93a817871f235b2f189a6c9b1fd3394c46e7c0",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "f4e661f16c28bcaf9b5fc0fe83db39a71ea6487c31f9f06e31948a7fd2953a09",
+      "reference_sha256": "3cdc435f408dd6d43e68fe44033574aab5e0e10c29d1ed559e8ea71f8249021b",
+      "source_id": "Wikipedia_handpicked_7:2021",
+      "source_normalized_sha256": "48453c043fefcdd1cde9b7f42fa1b397e564e5d7503da26a6307f4e2b1241b8b",
+      "source_sha256": "33735f0158ca10615041f4ddcdcd759bcf34c7237d5f221bb711d79d702a7868",
+      "source_surface": {
+        "chars": 127,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Workplace_hazard_controls_for_COVID-19",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "33735f0158ca10615041f4ddcdcd759bcf34c7237d5f221bb711d79d702a7868"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 243,
+      "document_prefixes": [
+        "Wikivoyage_1"
+      ],
+      "document_urls": [
+        "https://en.wikivoyage.org/wiki/2019%E2%80%932020_coronavirus_pandemic"
+      ],
+      "group": "TICO19:5ae1c6ace73d1aac93946b5a",
+      "my_sha256": "613435023619d46cb2afa4026ecd7c6a80256344eb3cfb9ffcb28bc963bf72e7",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "46a99d9d485ad7a5cd9b0f0180f61de1bf7b112eb6559c3dce35d21970b4a7d1",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "f66f8936faa838f9e2968411ad32f1d518060cf89ad4856207b375fdc3e87d17",
+      "reference_sha256": "e16c49984a5115b175ece97bc6de201cb9d244e6b60a7d0cb5d2956ff465955f",
+      "source_id": "Wikivoyage_1:2312",
+      "source_normalized_sha256": "180f0b9182d1aeb135a22b0c1c4ea1d221b605f9ad7a6112d776aba6dd4d5b41",
+      "source_sha256": "613435023619d46cb2afa4026ecd7c6a80256344eb3cfb9ffcb28bc963bf72e7",
+      "source_surface": {
+        "chars": 164,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikivoyage.org/wiki/2019%E2%80%932020_coronavirus_pandemic",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "e16c49984a5115b175ece97bc6de201cb9d244e6b60a7d0cb5d2956ff465955f"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 82,
+      "document_prefixes": [
+        "Wikipedia_handpicked_3"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_testing"
+      ],
+      "group": "TICO19:75a6f9ec6d0d75a501774439",
+      "my_sha256": "dfc4ad92d90bbf8aeb4ee569219ef861aebd19cdfc14e318bb53c1142e15f376",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "8f88f52144ef183fdec6a3a03a5e6293fcee1dda0c83ec12ffdf4e1c968b189c",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "d03e7ddfbcdf98757e2007fbc258d05ca9502c5a99f506ec224602b431fabe95",
+      "reference_sha256": "dfc4ad92d90bbf8aeb4ee569219ef861aebd19cdfc14e318bb53c1142e15f376",
+      "source_id": "Wikipedia_handpicked_3:1641",
+      "source_normalized_sha256": "b1040dd53bb21253e41d02259fa223161bac75140dd7a2108b2e3e56dcd34c5b",
+      "source_sha256": "7638bdaf890d3c97a000cf6c83dd6886e8124eaf605dd3f450998f0b3d1c8043",
+      "source_surface": {
+        "chars": 61,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_testing",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "7638bdaf890d3c97a000cf6c83dd6886e8124eaf605dd3f450998f0b3d1c8043"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 11,
+      "document_prefixes": [
+        "Wikinews_2"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/National_Basketball_Association_suspends_season_due_to_COVID-19_concerns"
+      ],
+      "group": "TICO19:9f6cdd8eb1f3ae1b2457b12a",
+      "my_sha256": "753af462c82ad67dddbb284e7fa2536ee1b505e421181f56d684b85e3968bc8d",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "7de96cacadf827a362d4275fc000be47ddd872cb9e5b4ca484abb176caf34f08",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "5a4767f9754d17669babb986c23df6a77764684a45715c5952593e49c7f676b0",
+      "reference_sha256": "4fa2a262a3f8f959c09e9ea9247059161ed06744a60b70344cc330157e4d081c",
+      "source_id": "Wikinews_2:1098",
+      "source_normalized_sha256": "286cf33bab5c8d27ae1c57b44e0760507bf46a3d96a22093ae76dc2401f1031e",
+      "source_sha256": "753af462c82ad67dddbb284e7fa2536ee1b505e421181f56d684b85e3968bc8d",
+      "source_surface": {
+        "chars": 99,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/National_Basketball_Association_suspends_season_due_to_COVID-19_concerns",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "4fa2a262a3f8f959c09e9ea9247059161ed06744a60b70344cc330157e4d081c"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 64,
+      "document_prefixes": [
+        "PubMed_9"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7119513"
+      ],
+      "group": "TICO19:6da8f22050382e55b21efe8d",
+      "my_sha256": "09824032f9365645f54641b78cd40a72bede7c3ed7799dca7622e28cf52616e9",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "06e3a1e3791e3baa1b754b477984b1c6cd08ff8b71385476c5beb35101c790a4",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "3435c21eb79450dc2b51fc30f2484c54b7758a6a8416040066af059e3d88a96e",
+      "reference_sha256": "09824032f9365645f54641b78cd40a72bede7c3ed7799dca7622e28cf52616e9",
+      "source_id": "PubMed_9:792",
+      "source_normalized_sha256": "e333a6cfb74d4f007578f9af0bab37ed4216af65fb78885a66e5eee8d1b72e88",
+      "source_sha256": "d07b9b7d203db72c52a196451873deedcd9e3d64ef28fc9ffa3eeb327e3057d2",
+      "source_surface": {
+        "chars": 54,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7119513",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "d07b9b7d203db72c52a196451873deedcd9e3d64ef28fc9ffa3eeb327e3057d2"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 329,
+      "document_prefixes": [
+        "PubMed_8"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7098031"
+      ],
+      "group": "TICO19:437b6fb69f49bce6cb9ec9f7",
+      "my_sha256": "2ad2424b12300aa6b651cf07e40ae5457215b7b574d7c5c5a30e33b0f50fd644",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "0308fc8a1198837ad09240b2d4112145603d2f0eda605f5c679f941ff58ecdc2",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "3a6c5990624d98a56505fb21d917f7dea0ec7190f40a0310bf9188a1cf015d64",
+      "reference_sha256": "91578a944678db984bf58eaef52c2aae95400f8a4d7e0e3d78fcf19daa10008d",
+      "source_id": "PubMed_8:743",
+      "source_normalized_sha256": "a3d7d8c154aeca203f60898f2be8a8fa38c72dde49520e54e3867dae4a6e81cc",
+      "source_sha256": "2ad2424b12300aa6b651cf07e40ae5457215b7b574d7c5c5a30e33b0f50fd644",
+      "source_surface": {
+        "chars": 291,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7098031",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "91578a944678db984bf58eaef52c2aae95400f8a4d7e0e3d78fcf19daa10008d"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 30,
+      "document_prefixes": [
+        "wiki_29"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_in_pregnancy"
+      ],
+      "group": "TICO19:32b4d8e692b5ef4fe3c44c4f",
+      "my_sha256": "9d6383079547de0a4c76a07bc865b52b7700d3ffd81f0b9fa64d31ec4d8441fe",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "e52c0b80a5762627f07abcadd9912547252eb00df39eb18241885ce3dcd5cba9",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "23bfeb1e5d4b647fd230de7e4fe6e58aee3f02065f72f6c3f5e1eac5a635e1c7",
+      "reference_sha256": "9d6383079547de0a4c76a07bc865b52b7700d3ffd81f0b9fa64d31ec4d8441fe",
+      "source_id": "wiki_29:2612",
+      "source_normalized_sha256": "49e4377e5c07ba3084afb2238e8abbe4bac76e471e7f24d05a008a8e2a451b90",
+      "source_sha256": "41a73c401c5916b7bed694e535dc5de3530b5746d897b9b9740837966691b7b0",
+      "source_surface": {
+        "chars": 58,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_in_pregnancy",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "41a73c401c5916b7bed694e535dc5de3530b5746d897b9b9740837966691b7b0"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 10,
+      "document_prefixes": [
+        "Wikinews_5"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/US_President_Trump_declares_COVID-19_national_emergency"
+      ],
+      "group": "TICO19:9e150644fa87152c8942fe29",
+      "my_sha256": "e3bda481b605821f57f75151f99af745dc15727dabea98c359fbc2546f27a3f2",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "983fb07de4506a223cd23b6f0e65de6835271696930c675d2ea321e5d33cc7b9",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "30f8b7e7460c1203a4def3f7064f2c99fb533700274819eb5243bb6f4ae31072",
+      "reference_sha256": "c8ee419ac6e466de2dcd65aac6e7c6f2b312be5690328d4f06acc7a3b1cc009f",
+      "source_id": "Wikinews_5:1148",
+      "source_normalized_sha256": "68c3bbc7314fe33504bd130bb4aa46ede5f8cdbc60217a2ad066492ea29e7507",
+      "source_sha256": "e3bda481b605821f57f75151f99af745dc15727dabea98c359fbc2546f27a3f2",
+      "source_surface": {
+        "chars": 181,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/US_President_Trump_declares_COVID-19_national_emergency",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "c8ee419ac6e466de2dcd65aac6e7c6f2b312be5690328d4f06acc7a3b1cc009f"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 125,
+      "document_prefixes": [
+        "wiki_5"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Coronavirus"
+      ],
+      "group": "TICO19:afa3e1a9ff88e96b9dd5781c",
+      "my_sha256": "59f31185f5b374d510711776f15be2e4c92931075bfc29d38e3e29243fdf9039",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "ed8ec48f6b5c8882972afc60794fbc2b641ea1485b89d1ada9eab64961e1294d",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "0b877c0d286e6d9ca0abcd194a7134a69f3ef71002b077957a35af225bfdeddd",
+      "reference_sha256": "59f31185f5b374d510711776f15be2e4c92931075bfc29d38e3e29243fdf9039",
+      "source_id": "wiki_5:2738",
+      "source_normalized_sha256": "c85d79a743912d84351849802ca5769760962434a27cd1e807fbc7c8b065038f",
+      "source_sha256": "611ec6ef1543002f3fe26cdd22668ccfb5160ff8bdd90cbb218561cac8bac807",
+      "source_surface": {
+        "chars": 30,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Coronavirus",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "611ec6ef1543002f3fe26cdd22668ccfb5160ff8bdd90cbb218561cac8bac807"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 159,
+      "document_prefixes": [
+        "Wikipedia_handpicked_4"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Hand_washing"
+      ],
+      "group": "TICO19:f61821839db72101e7354347",
+      "my_sha256": "7cd3caca0f29c1b01333b700af785f9f5c7e0b008ff6afb8663b2933476a078a",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "76d5d48a25a8493c2afc36b8e7b8ecaf80b80ee2b3a86be69e2f15c7de482f84",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "ed9cab843edbf47d3cd3416494741e94944d9b65983c628f2370c23e27dd8920",
+      "reference_sha256": "912377c37428443f0344bf8ffdf01b7b295e3f8d176cb214884b21b3e70c9d42",
+      "source_id": "Wikipedia_handpicked_4:1782",
+      "source_normalized_sha256": "8122f51dbf0d85302a4d71080c158a7b7525242c23189cbaa6f3f66834706fd1",
+      "source_sha256": "7cd3caca0f29c1b01333b700af785f9f5c7e0b008ff6afb8663b2933476a078a",
+      "source_surface": {
+        "chars": 42,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Hand_washing",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "912377c37428443f0344bf8ffdf01b7b295e3f8d176cb214884b21b3e70c9d42"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 13,
+      "document_prefixes": [
+        "Wikinews_6"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/World_Health_Organization_declares_COVID-19_pandemic"
+      ],
+      "group": "TICO19:5bb4159ae932d74e8cf63fca",
+      "my_sha256": "bf8516f9677fd9f186246cfea9b309614b60bab4b1af0782c30a82508ee98060",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "8406728021622777926304b7801108da5f5736ac517d7fe807155bdb21f6cb07",
+      "proposed_role": "retention_supplement",
+      "reference_digit": false,
+      "reference_normalized_sha256": "ce52935289c39470649d4c58aa5f334fb42fa7111afbf76ced9b7f295ba116fe",
+      "reference_sha256": "bf8516f9677fd9f186246cfea9b309614b60bab4b1af0782c30a82508ee98060",
+      "source_id": "Wikinews_6:1166",
+      "source_normalized_sha256": "803f7378c24c6b9f26a4200c1c5112f3e1690cc2b95de5f3e02c23c80b5fc30a",
+      "source_sha256": "e0a09c30ba73acd63871f8e97bfe4acd46bec3652f61399b4999b69ced2ead1e",
+      "source_surface": {
+        "chars": 39,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/World_Health_Organization_declares_COVID-19_pandemic",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "e0a09c30ba73acd63871f8e97bfe4acd46bec3652f61399b4999b69ced2ead1e"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 450,
+      "document_prefixes": [
+        "Wikipedia_handpicked_1"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/2019%E2%80%9320_coronavirus_pandemic"
+      ],
+      "group": "TICO19:177f7dd119f279475bc05906",
+      "my_sha256": "e69a7754656fa73ebe0016ba34c5b899b445c48d40f22e6a0e59a7a70e26064c",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "b948879028f4700f53f26de98b16d7ba90a63a4a0ead8fa23beb89ea6bb66777",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "2afd4c624313fa2c2075cd49133fb448e013f485d872a467106315f1c221b4f6",
+      "reference_sha256": "22b62d2117dd5a36b76644f7420b125c9a74c5866b31a932745e13b92b493e67",
+      "source_id": "Wikipedia_handpicked_1:1558",
+      "source_normalized_sha256": "871b4eb603575438b2cdd9d3b67743f0ba92ef7ddc36c0f9e07152fc6005ccd6",
+      "source_sha256": "e69a7754656fa73ebe0016ba34c5b899b445c48d40f22e6a0e59a7a70e26064c",
+      "source_surface": {
+        "chars": 78,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_coronavirus_pandemic",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "22b62d2117dd5a36b76644f7420b125c9a74c5866b31a932745e13b92b493e67"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 23,
+      "document_prefixes": [
+        "wiki_11"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_surveillance"
+      ],
+      "group": "TICO19:534305013ebeb317a79f090a",
+      "my_sha256": "9e726e3ae0210d95f7a8051b1c2337a7a4f095a00bcbf8ba0f5033f464c182c7",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "ff9809c32c07e033c8cc5f04a1292258136f29e777f7c5c4df3472c765c36573",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "ac08d252f78018468097cf7a1905bc6bd11b7389b0a6ba5b11dcbdeb56f2d8a8",
+      "reference_sha256": "9e726e3ae0210d95f7a8051b1c2337a7a4f095a00bcbf8ba0f5033f464c182c7",
+      "source_id": "wiki_11:2638",
+      "source_normalized_sha256": "cd30d0b71a8ed82b72f9f22c10ad25ee10e6c8783f30202a98926cc591293784",
+      "source_sha256": "56f221b7e7db59d780c80df840d7f6255e31c0a5f6374e8e6c50c206a61a27dd",
+      "source_surface": {
+        "chars": 43,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_surveillance",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "56f221b7e7db59d780c80df840d7f6255e31c0a5f6374e8e6c50c206a61a27dd"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 44,
+      "document_prefixes": [
+        "PubMed_6"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7096777"
+      ],
+      "group": "TICO19:8d3afd38159ae919cb74d9f8",
+      "my_sha256": "18a27a3e5876cc7bd90a199d95f0534596f2fad0e16a13ed874fd2b76f574b70",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "096b94f42b170562a39309862ad085e10b0c061cbf21a407df0f1b304a05ed66",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "a02e65c1f26b3aa1f259c262e47beccb0745ba5e38683fef6f10cc7744e5658b",
+      "reference_sha256": "ee9822c8fdee6a2b903a29f2f1aba4f2c30d171c2b66d27b631b1a36581d4bc6",
+      "source_id": "PubMed_6:146",
+      "source_normalized_sha256": "e341caaff2ebb68d3728852e68e85efb8f45b7e126193ffb1020ef4c0b5b7eb6",
+      "source_sha256": "18a27a3e5876cc7bd90a199d95f0534596f2fad0e16a13ed874fd2b76f574b70",
+      "source_surface": {
+        "chars": 279,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7096777",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "ee9822c8fdee6a2b903a29f2f1aba4f2c30d171c2b66d27b631b1a36581d4bc6"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 24,
+      "document_prefixes": [
+        "Wikisource_1"
+      ],
+      "document_urls": [
+        "https://en.wikisource.org/wiki/California_Executive_Order_N-33-20"
+      ],
+      "group": "TICO19:5d0da6aa90f82995f84ba0c7",
+      "my_sha256": "5d5979e6860789d01b4c177757cef8af6d35c14fc348cdca3fb2fffd58d8a0e6",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "caa5c750cccbaa5170d72ea5541069a28afd059a90caf99aa37122c28278a79b",
+      "proposed_role": "retention_supplement",
+      "reference_digit": true,
+      "reference_normalized_sha256": "2912468cae775cf3150e6957fd5c825d2ec284a53dcdfc8aaee0c147957f975b",
+      "reference_sha256": "5d5979e6860789d01b4c177757cef8af6d35c14fc348cdca3fb2fffd58d8a0e6",
+      "source_id": "Wikisource_1:2057",
+      "source_normalized_sha256": "23a13ad9eced6bcfbd455424e6a357171ea3bc9976598893db41f9d963d02994",
+      "source_sha256": "0b1de45ffce584b859c8297a50048b8ee1c2794270603562b643c496c57faa44",
+      "source_surface": {
+        "chars": 107,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikisource.org/wiki/California_Executive_Order_N-33-20",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "0b1de45ffce584b859c8297a50048b8ee1c2794270603562b643c496c57faa44"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 24,
+      "document_prefixes": [
+        "Wikinews_4"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/Stores_in_Australia_lower_toilet_paper_limits_per_transaction"
+      ],
+      "group": "TICO19:473096855113befc10aa0851",
+      "my_sha256": "b45be7f4d7c716244b63add8c3e850556622aaba784c6139cf3218f96ec824fa",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "96440cdc721bb44b0473509e7cb18510d14c314a5c5efce279ad3d5f3666e71c",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "26099a4878e137ee6554324677033baf8a0249634b1e1ab717495efa2374b3dc",
+      "reference_sha256": "242a02d9ecb399d8cdabbfe698956262b3264fc428530d4874482f82c4c468df",
+      "source_id": "Wikinews_4:1129",
+      "source_normalized_sha256": "fa44b13e8c8cacee715accaeee8ae6bb0cfa07c7b77b979a6bab81ab5d44bbb8",
+      "source_sha256": "b45be7f4d7c716244b63add8c3e850556622aaba784c6139cf3218f96ec824fa",
+      "source_surface": {
+        "chars": 343,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/Stores_in_Australia_lower_toilet_paper_limits_per_transaction",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "242a02d9ecb399d8cdabbfe698956262b3264fc428530d4874482f82c4c468df"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 50,
+      "document_prefixes": [
+        "wiki_7"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_apps"
+      ],
+      "group": "TICO19:0cd47a7b9af47c74b603002d",
+      "my_sha256": "b6f6b9f23442c6e888b6944fdb4dde9b858d51c6c4efcf5cadbb2be07fa51c3e",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "ee92d2cf60d8fda2066c7f88877acba6910169946bfccdc9b4ea2af726abe98f",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "2cbd1aca44747e3a815ef6831ded5da31a32b45a732635c1feea3138dbdce41b",
+      "reference_sha256": "b6f6b9f23442c6e888b6944fdb4dde9b858d51c6c4efcf5cadbb2be07fa51c3e",
+      "source_id": "wiki_7:2482",
+      "source_normalized_sha256": "5115250d8ca1ce699c2c2a5a806942b4548ce239fcdcf0431452899f40556000",
+      "source_sha256": "cdffc44d511284afcc9b645ff6fb8cb45c65651b3a23d55481b3dfceeaeb253f",
+      "source_surface": {
+        "chars": 97,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_apps",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "cdffc44d511284afcc9b645ff6fb8cb45c65651b3a23d55481b3dfceeaeb253f"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 231,
+      "document_prefixes": [
+        "wiki_9"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Coronavirus_disease_2019"
+      ],
+      "group": "TICO19:e372a8d68aabd0f1a1ea57a0",
+      "my_sha256": "b7ab3d272124d1f1db1940b628c0b2eba52b207e39e55764537ead3072eb36f8",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "3c44c190725b372c085afaed7a116a67dba9ed87cc0c6e5ab07ac46d22f5fa33",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "a7227dc5908743422e13c47e762908c1bcad6be52808561bfb7168c7333f12ec",
+      "reference_sha256": "c5b9380506a1754ba05e69c02a6c52756d9ee52ede0db31c0074775d716b4b15",
+      "source_id": "wiki_9:2972",
+      "source_normalized_sha256": "f712114c21f7691ca883521e5a89da094ef2738e9e529c1ff2a063584151ef2c",
+      "source_sha256": "b7ab3d272124d1f1db1940b628c0b2eba52b207e39e55764537ead3072eb36f8",
+      "source_surface": {
+        "chars": 216,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Coronavirus_disease_2019",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "c5b9380506a1754ba05e69c02a6c52756d9ee52ede0db31c0074775d716b4b15"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 27,
+      "document_prefixes": [
+        "PubMed_11"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7125052"
+      ],
+      "group": "TICO19:6e26fa4fa526eca7080c909c",
+      "my_sha256": "65079e46b4f898e598f1128c6d5202e287f5389889e34237ff6382e8511139ca",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "08b5474a2eff54946cf833e80432d129858cc996e1702ab3fa713698959b8557",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "5ebcc1147e266f087c2f232d556576688efdd398997781e5ef4bc4ee70a6d5dd",
+      "reference_sha256": "65079e46b4f898e598f1128c6d5202e287f5389889e34237ff6382e8511139ca",
+      "source_id": "PubMed_11:1060",
+      "source_normalized_sha256": "132191814f276a2495b9376ca67fdb812d31969a0d3f6c074440bcec5e865df0",
+      "source_sha256": "91857f1a369d4a0ad2d2633b8a50004423d64986061d88683598bbedbdc943a9",
+      "source_surface": {
+        "chars": 72,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7125052",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "91857f1a369d4a0ad2d2633b8a50004423d64986061d88683598bbedbdc943a9"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 98,
+      "document_prefixes": [
+        "Wikisource_2"
+      ],
+      "document_urls": [
+        "https://en.wikisource.org/wiki/Covid-19:_Lightening_the_load_and_preparing_for_the_future"
+      ],
+      "group": "TICO19:4c4fc599f995b5a7e7f9ccdd",
+      "my_sha256": "17e9689a28ebe994e50ecb8856ae3a227b513e2749e92e5adf04cc677c4169e9",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "d93a090a9ecfe4fd5604ff2ff4548b8cb0f49a3ec25afee5cafaff57564a0a2f",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "739b95fca20fc4e59288eac7453255dac402bd1d41843cb62557bde329fd8e5f",
+      "reference_sha256": "dd9a176f7d95d407b24feca88d1e13e1ccb3c46eb76fdceb344407425103820f",
+      "source_id": "Wikisource_2:2076",
+      "source_normalized_sha256": "05c30c14cf568076d9cb8c039746c863be1bbd848423d5989bc71032a757e9b2",
+      "source_sha256": "17e9689a28ebe994e50ecb8856ae3a227b513e2749e92e5adf04cc677c4169e9",
+      "source_surface": {
+        "chars": 160,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikisource.org/wiki/Covid-19:_Lightening_the_load_and_preparing_for_the_future",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "dd9a176f7d95d407b24feca88d1e13e1ccb3c46eb76fdceb344407425103820f"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 61,
+      "document_prefixes": [
+        "wiki_4"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_vaccine"
+      ],
+      "group": "TICO19:4617550f5b39ec273c7b6f74",
+      "my_sha256": "57fd9f19d5eda3fd7f54ce82eb788b6de60d7f79fc18c2ab16c234df94744df9",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "fc1817fdf3ab01deac22d46c60b84f363f3acce61559060022bd0b4745b6db57",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "ef0cb99eefae34f5b0ac870f4706d00f13ea2b7e5fa76863ae6f13d24874ac21",
+      "reference_sha256": "57fd9f19d5eda3fd7f54ce82eb788b6de60d7f79fc18c2ab16c234df94744df9",
+      "source_id": "wiki_4:2657",
+      "source_normalized_sha256": "abe3e14c1bef0dd7959188e259290d67215b9d66390c543f1701145cf5c0fecf",
+      "source_sha256": "2707c63f9ee1796370b10294cbd035083701ebfa3242656df34450920e1b8191",
+      "source_surface": {
+        "chars": 68,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_vaccine",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "2707c63f9ee1796370b10294cbd035083701ebfa3242656df34450920e1b8191"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 276,
+      "document_prefixes": [
+        "PubMed_7"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7098028"
+      ],
+      "group": "TICO19:20bf069f228e7385fab321e5",
+      "my_sha256": "54c26d8b082d84776d2a472be4990458ce6da1afe12bf58fffa9a5113838b8ac",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "5784e5fc5e7d71cb3dbf4a518438eac64cebadf00f99138a2a272b1e53bf8c0f",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "3fa7a3a8e8c4427e599f38ea02fec8cc401d9814080f933595c2bc9243add9b3",
+      "reference_sha256": "12f70ecc90c83d481d17a821a6a402df9a09671f0087c91406f087efba4bd785",
+      "source_id": "PubMed_7:354",
+      "source_normalized_sha256": "fb7bb7d1ef114e9df64f6b4ee9a2b48bd498593abb99c674540f309186576059",
+      "source_sha256": "54c26d8b082d84776d2a472be4990458ce6da1afe12bf58fffa9a5113838b8ac",
+      "source_surface": {
+        "chars": 137,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7098028",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "12f70ecc90c83d481d17a821a6a402df9a09671f0087c91406f087efba4bd785"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 24,
+      "document_prefixes": [
+        "wiki_20"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Angiotensin-converting_enzyme_2"
+      ],
+      "group": "TICO19:124605793614d510d74b828b",
+      "my_sha256": "9a93daf51f7bb85423aa14657261e9bec95b58f0dd117a6909b5e0ea508569dd",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "3088874e9c9665f2f2044e5ebcfccdba83694863bb3200796a224fafa81ef054",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "af86c78bd11908a4fd6df19f8b6ffc53bec7d67e89fdf120b4670de58d927029",
+      "reference_sha256": "9a93daf51f7bb85423aa14657261e9bec95b58f0dd117a6909b5e0ea508569dd",
+      "source_id": "wiki_20:2433",
+      "source_normalized_sha256": "b7d95a59530434c82405a0b3b7663fa256bcfd6f0f4bb4125af07627efdebd80",
+      "source_sha256": "487cb02707aa56ff07cad26bbbc4fd77ccc867247c17859c66cd7cea5029b26e",
+      "source_surface": {
+        "chars": 54,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Angiotensin-converting_enzyme_2",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "487cb02707aa56ff07cad26bbbc4fd77ccc867247c17859c66cd7cea5029b26e"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 68,
+      "document_prefixes": [
+        "wiki_13"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_drug_development"
+      ],
+      "group": "TICO19:e19dbc94b6225a1ab30be2e4",
+      "my_sha256": "c6d5052e8ac1ef9db1c2b0a52c927c101136dcfd33f33966ee2be48e384b0045",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "20ef51d135a0b4d3bdc04ccecc4a19a26cd6e3a40a2612ee5dd3fe754239ba55",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "afebfcc0a3a49ec2b236993731e9c99eec116c296564d27867de2dda3f1fe345",
+      "reference_sha256": "2d75693fda34779f089db296c7defe8edb3ddaf44b940f40503a1fa8b4068648",
+      "source_id": "wiki_13:2520",
+      "source_normalized_sha256": "a4122cb93b5cac40d885e07c3f980ec96f909f2a48b9d6f3ce4cd2014a4868c2",
+      "source_sha256": "c6d5052e8ac1ef9db1c2b0a52c927c101136dcfd33f33966ee2be48e384b0045",
+      "source_surface": {
+        "chars": 231,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_drug_development",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "2d75693fda34779f089db296c7defe8edb3ddaf44b940f40503a1fa8b4068648"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 15,
+      "document_prefixes": [
+        "Wikinews_3"
+      ],
+      "document_urls": [
+        "https://en.wikinews.org/wiki/SARS-CoV-2_surpasses_one_million_infections_worldwide"
+      ],
+      "group": "TICO19:d571a03e772b19d405b664e1",
+      "my_sha256": "8ba828e963e49abdcbea67067db123f492f9d08295fb8d0901672f7cd7abff7e",
+      "original_license": "CC_BY-SA_2.5",
+      "pivot_sha256": "ca6cf4d6df91a4c5c88505a604f38348f084d190d6d8647d6ba4f6ee83fccc85",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "1eb4f235c48cc99ecdaec9194d0e5eedad0053f1feec44ae382fed6e469f6489",
+      "reference_sha256": "8ba828e963e49abdcbea67067db123f492f9d08295fb8d0901672f7cd7abff7e",
+      "source_id": "Wikinews_3:1119",
+      "source_normalized_sha256": "4e5ed1bebccf41bcedf9132dcacfba9401f033c4270a1c0d364da1adc9cf5345",
+      "source_sha256": "2b7e81d885f3425d6cbf0e6da7774267f129faa4906b10572ad2fae037333bb5",
+      "source_surface": {
+        "chars": 48,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikinews.org/wiki/SARS-CoV-2_surpasses_one_million_infections_worldwide",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "2b7e81d885f3425d6cbf0e6da7774267f129faa4906b10572ad2fae037333bb5"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 199,
+      "document_prefixes": [
+        "PubMed_10"
+      ],
+      "document_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7124955"
+      ],
+      "group": "TICO19:3e82e573ed33eba28c7e977b",
+      "my_sha256": "a16ee3528305d8240fad93f1fe69482f16fc263e6da729a075e61132154afaa3",
+      "original_license": "CC BY 4.0",
+      "pivot_sha256": "f684b0ea11aaadd9c305fddb242f2b79100dc6992cf7895af4e82af137193d28",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "e0b04f3a27af79ad7dfbbe7f02ffc7a32079f36b9f7b5f50054d7975434eec09",
+      "reference_sha256": "e6b52932b6662c526ca0ec80bb13ac3b22e07542e524b3a3b76da5bae596d5e5",
+      "source_id": "PubMed_10:972",
+      "source_normalized_sha256": "dcf88d2c0c4b5f7d0c37e4a774a641ba2257361caff5fee093d66de5f057c311",
+      "source_sha256": "a16ee3528305d8240fad93f1fe69482f16fc263e6da729a075e61132154afaa3",
+      "source_surface": {
+        "chars": 214,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7124955",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "e6b52932b6662c526ca0ec80bb13ac3b22e07542e524b3a3b76da5bae596d5e5"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 4,
+      "document_prefixes": [
+        "wiki_26"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Bat_SARS-like_coronavirus_WIV1"
+      ],
+      "group": "TICO19:731ac7177be9d66586ef317e",
+      "my_sha256": "b69e6e02b5b7090e7f3b61ffbd9bd037211008ee6baa07d102e2c6d6c7019765",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "89f50fff45eed459b46ac0189b79a096ca2d2b098fcb305edab6a6af96bd35c5",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "78ed57a2a4d6a1facb57a3c77259985bfcd9bc68384034c5eb195700e373b1c9",
+      "reference_sha256": "b69e6e02b5b7090e7f3b61ffbd9bd037211008ee6baa07d102e2c6d6c7019765",
+      "source_id": "wiki_26:2435",
+      "source_normalized_sha256": "0043ac1d0bcbbda58ec5933af6cb39e1e1f2218b76448fcf0de24f63a6edf2c7",
+      "source_sha256": "e9998fa572303612e5743c7b8a76e2c2192b5f67271de5e22279103b2f1458f6",
+      "source_surface": {
+        "chars": 183,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Bat_SARS-like_coronavirus_WIV1",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "e9998fa572303612e5743c7b8a76e2c2192b5f67271de5e22279103b2f1458f6"
+    },
+    {
+      "direction": "my-zh",
+      "document_candidate_rows": 45,
+      "document_prefixes": [
+        "wiki_10"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/COVID-19_drug_repurposing_research"
+      ],
+      "group": "TICO19:7d067dae4f8a6d42f62d08e0",
+      "my_sha256": "24b8dd2618ef82fd0190b94f9c6d70d52c5478668f2243ba2d87b7cf6e743525",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "349ee1d1438a8c71bc23b17851a2cc34133a8957c730b0fa4dfb92303bbd238e",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "0fc2cb61962bfee6f130742d3a74e79270f4dd668c297084c6d8b6d46e51d5c7",
+      "reference_sha256": "bd4339160198b7540f37c27b587efe2b2673e2acd05891b5e847d0c060bbfec4",
+      "source_id": "wiki_10:2598",
+      "source_normalized_sha256": "a51864417a38485034cc5ddf93e6ab80ea50f5ed6edf77addfd0f7a6c56d3ebf",
+      "source_sha256": "24b8dd2618ef82fd0190b94f9c6d70d52c5478668f2243ba2d87b7cf6e743525",
+      "source_surface": {
+        "chars": 153,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/COVID-19_drug_repurposing_research",
+      "split": "test",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "bd4339160198b7540f37c27b587efe2b2673e2acd05891b5e847d0c060bbfec4"
+    },
+    {
+      "direction": "zh-my",
+      "document_candidate_rows": 133,
+      "document_prefixes": [
+        "Wikipedia_handpicked_5"
+      ],
+      "document_urls": [
+        "https://en.wikipedia.org/wiki/Impact_of_the_2019%E2%80%9320_coronavirus_pandemic_on_education"
+      ],
+      "group": "TICO19:c06e2e5c2d567cf076f733c0",
+      "my_sha256": "26ac1279b2a7132a6ec8c60ec30e8575ecc166eca9725b0ba08bcec24e6f0324",
+      "original_license": "CC_BY-SA_3.0",
+      "pivot_sha256": "35c0660a7e33e6efe882a94d06f8c15c7e70d88c7a183e98c90cfd0b281f64eb",
+      "proposed_role": "retention_reserve",
+      "reference_digit": true,
+      "reference_normalized_sha256": "bace171e0cdafdf79a09d5e99716c9fb851efd12f5e763b9552fae7c75e0e58a",
+      "reference_sha256": "26ac1279b2a7132a6ec8c60ec30e8575ecc166eca9725b0ba08bcec24e6f0324",
+      "source_id": "Wikipedia_handpicked_5:1868",
+      "source_normalized_sha256": "a3fa31a8cfb4ed47aee292590860880d731f283029ab88c7c8d4bd7158e4dcfe",
+      "source_sha256": "407745868443b477d0a84b152cb8b00c70888f928a7acc497731d80528fff22e",
+      "source_surface": {
+        "chars": 109,
+        "digit": true,
+        "has_question": false
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Impact_of_the_2019%E2%80%9320_coronavirus_pandemic_on_education",
+      "split": "dev",
+      "status": "CANDIDATE_ONLY_RETENTION_SUPPLEMENT",
+      "translation_license_declared": "CC0",
+      "zh_sha256": "407745868443b477d0a84b152cb8b00c70888f928a7acc497731d80528fff22e"
+    }
+  ],
+  "source": {
+    "license_note": "Publisher translations CC0; original per-row source licenses retained, unclear public rows excluded. CC BY/SA source attribution and applicable obligations must be honored; no assertion that original license becomes CC0. Pivot English alignment, not direct human zh-my translation or independent gold. Public benchmark pretraining exposure unknown. Eval only.",
+    "repo": "https://huggingface.co/datasets/gmnlp/tico19",
+    "revision": "55d70dc0b1d1d0b2151c5e22815d823fedac3f2f",
+    "upstream": "https://tico-19.github.io/testset.html"
+  },
+  "status": "ACTUAL_DOCUMENT_GROUPED_SUPPLEMENT_NOT_ADMITTED",
+  "structurally_eligible_pivot_pairs": 2930
+}

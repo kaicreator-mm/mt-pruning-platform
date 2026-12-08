@@ -14,3 +14,30 @@ Historical observations prioritize quantities, lexical sense, entity and relatio
 - Exact pinned CPU tokenizer (transformers5.12.1/tokenizers0.22.2/numpy2.2.6) actual candidate source/ref/prompt/request identity reconstruction 144/144, range44–275, no context-limit hold (job_01M9B35A00002AC6DHSWCMBJ13, 3.868s measured script; lease released). Candidate-only; ordinary prompt template/request reused as preflight, not final JIT freeze.
 - Shared interface contract and fail-closed candidate/admission validator implemented. Actual deterministic candidate-pool replay byte-identical, 26/26 focused tests passed including actual evidence structural tests. Initial exposure parser excluded two variant SNT suffix IDs, corrected against actual full253 before any remote write.
 - Still implementing: independently qualify core source/reference and provenance/role adequacy, bounded Wave01/other applicable history and custody separation without opening protected data, then exact final data binding/common contract and scoped review. No new model execution, GPU, data admission, successor dispatch, merge, or historical ledger append.
+
+## Actual retention-supplement and source-review entry
+
+Omni core surface check finds only 2/64 fresh, 0/32 retention, 2/16 pilot,
+0/32 calibration/selection explicit Unicode-digit source rows; this is a
+diagnostic, not semantic coverage. TICO19 independently downloaded pinned
+public files, 3071 English-pivot-aligned pairs, 141 unclear original-license
+public rows excluded, 2930 structurally valid pairs grouped into30 original
+document URL/prefix components. 16 balanced retention supplements and14
+reserve, each representative contains source-side digits. One proposed
+zh-my row lacks reference digit and must be semantically reviewed (could be
+spelled out). No automatic admission, core allocation unchanged. TICO19
+translation CC0 vs original per-row license distinguished; medical domain
+supplement only. Reconstructed actual 174/174 source/ref hashes, deterministic
+supplement replay identical; 32/32 cumulative tests before Wave01 check.
+Wave01 actual source-only projection 4000 rows (2000/direction), 10 exact
+registered panels, read-only nice/ionice projection .062s, no heavy source-host
+CPU or GPU, all overlap comparison executed on CPU temporary environment.
+First projection refused unexpected split field; exact registered source-only
+index confirmed source_panel (not train/dev), corrected parser and reran.
+988 Omni rows plus30 TICO reps per language vs 2000 Wave01 sources per
+language, 543855/734 candidate pair comparisons, zero collision groups, zero
+TICO exact known R37 raw-hash collisions. Bounded not all-history/private
+custody, TICO full ALT near overlap remains pending. No references/targets
+from Wave01 accessed as fields. Actual independent-source review handoff now
+available; no new data admitted, no model execution/GPU/teacher, no A01
+completion or downstream dispatch.
