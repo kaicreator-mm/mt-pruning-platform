@@ -7,3 +7,6 @@ Base 9166a15ffd72a2627bb73e42e8a080dab730cf7b; A01 #69/7524180373; active scope 
 
 Writes: docs/research/r38-r1/n02/, scripts/r38_r1/n02/, tests/r38_r1/n02/, mtpruning/r38_r1/engram/
 CPU/GPU caps include attempts; #27 separate actual lease; no protected data, no Omni training/table/parameter fitting. Eval roles only under exact original contract. No product qualification.
+
+## Active prospective runtime delta
+Base d80a0e63d1b96aec1282281e683bff9ca55b3b3f; #30/7527855094, independent #30/7527715976, owner time #30/7527785521. Prior claim superseded #67/7527883226. Previous GPU usage 131.607s preserved. No aggregate V100 wall-clock ceiling under owner resource-only authority; #27 per-batch exclusivity, all study/update/request/repair limits unchanged. Earlier technical failures preserved; new prospective four fit-only technical rows and exact positions, full per-position matched schedule gate, exact local/off/cache/causal controls and actual trained adapter serialization/reload/local bridge. No held data or new free generation. Old numerical criterion replaced only as explicitly stated in the active overlay, not retroactively. No further CUDA precision repair.

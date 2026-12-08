@@ -1,0 +1,118 @@
+{
+  "schema": "mt-pruning/r38-r1-runtime-task-overlay/v1",
+  "status": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+  "base_packs_blob": "4bf0d12c79768d5fd5a5db59596a0fa4e6c70029",
+  "owner": "#30/7527543083",
+  "entries": {
+    "L01": {
+      "task_id": "R38-R1-L01",
+      "native_issue": 70,
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-A01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/l01/",
+          "scripts/r38_r1/l01/",
+          "tests/r38_r1/l01/",
+          "mtpruning/r38_r1/loop/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 15,
+          "new_free_generation_requests": 0
+        },
+        "required_gates": [
+          "concern"
+        ],
+        "review_policy": "required",
+        "dependency_mode": "POSITIVE"
+      },
+      "supplement_or_replace_only": "Replace only pre-frozen absolute .02 cross-shape technical release criterion with prospective research-only matched-baseline gate; retain absolute diagnostic failure, exact original/off/local zero, cache, real gradient and trained bridge.",
+      "contract_ref": "runtime-delta.json#gates"
+    },
+    "N02": {
+      "task_id": "R38-R1-N02",
+      "native_issue": 67,
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-N01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/n02/",
+          "scripts/r38_r1/n02/",
+          "tests/r38_r1/n02/",
+          "mtpruning/r38_r1/engram/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 10,
+          "new_free_generation_requests": 0
+        },
+        "required_gates": [
+          "concern"
+        ],
+        "review_policy": "required",
+        "dependency_mode": "POSITIVE"
+      },
+      "supplement_or_replace_only": "Replace only controller whole-model native enabled-zero/reject exact diagnostic with prospective matched-baseline gate; preserve exact off/local zero/reject, gradients, actual per-position index/mask and trained reload.",
+      "contract_ref": "runtime-delta.json#gates"
+    },
+    "C02": {
+      "task_id": "R38-R1-C02",
+      "native_issue": 73,
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-N02",
+          "R38-R1-L01",
+          "R38-R1-C01"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c02/",
+          "scripts/r38_r1/c02/",
+          "tests/r38_r1/c02/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 25,
+          "gpu_min": 30,
+          "new_free_generation_requests": 16
+        },
+        "required_gates": [
+          "concern"
+        ],
+        "review_policy": "required",
+        "dependency_mode": "POSITIVE"
+      },
+      "supplement_or_replace_only": "Consume actual scoped accepted L01/N02 and positive C01 only. Record inherited baseline failure; no waiver of native bridge, intervention, four-arm budget or fit isolation.",
+      "contract_ref": "runtime-delta.json#gates"
+    },
+    "C04": {
+      "task_id": "R38-R1-C04",
+      "native_issue": 77,
+      "unchanged_identity": {
+        "dependencies": [
+          "R38-R1-C03"
+        ],
+        "allowed_write_set": [
+          "docs/research/r38-r1/c04/",
+          "scripts/r38_r1/c04/",
+          "tests/r38_r1/c04/",
+          "mtpruning/r38_r1/runtime/"
+        ],
+        "aggregate_task_cap": {
+          "cpu_min": 45,
+          "gpu_min": 25,
+          "new_free_generation_requests": 16
+        },
+        "required_gates": [
+          "concern"
+        ],
+        "review_policy": "required",
+        "dependency_mode": "POSITIVE"
+      },
+      "supplement_or_replace_only": "Consume actual C03; preserve original six-arm native bridge and exact loading. Explicitly bind inherited baseline drift and freeze actual trained-model numerical criteria before outputs, no gate bypass.",
+      "contract_ref": "runtime-delta.json#gates"
+    }
+  },
+  "apply_rule": "After independent exact acceptance and controller activation only. Add runtime delta authority and constraint to four effective packs. Original qualification packs and all other task fields retained. L01/N02 limited replacement only; C02/C04 supplements only."
+}

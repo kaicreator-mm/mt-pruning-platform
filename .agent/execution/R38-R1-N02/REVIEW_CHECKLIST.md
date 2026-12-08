@@ -1,2 +1,5 @@
 # Exact N02 result review
 Verify actual task-specific evidence, legal role isolation, resource cap, tests, allowed writes and exact identity. Do not repeat A01 review. No synthetic fixture as physical proof.
+
+## Active prospective runtime delta
+Base d80a0e63d1b96aec1282281e683bff9ca55b3b3f; #30/7527855094, independent #30/7527715976, owner time #30/7527785521. Prior claim superseded #67/7527883226. Previous GPU usage 131.607s preserved. No aggregate V100 wall-clock ceiling under owner resource-only authority; #27 per-batch exclusivity, all study/update/request/repair limits unchanged. Earlier technical failures preserved; new prospective four fit-only technical rows and exact positions, full per-position matched schedule gate, exact local/off/cache/causal controls and actual trained adapter serialization/reload/local bridge. No held data or new free generation. Old numerical criterion replaced only as explicitly stated in the active overlay, not retroactively. No further CUDA precision repair.

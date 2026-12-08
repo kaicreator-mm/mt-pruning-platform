@@ -1,0 +1,104 @@
+{
+  "schema": "mt-pruning/r38-r1-runtime-research-delta/v1",
+  "revision": "R38-R1-RUNTIME-RESEARCH-DELTA-1",
+  "status": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+  "base": "9166a15ffd72a2627bb73e42e8a080dab730cf7b",
+  "base_tree": "5d9951b6a08f5aab2743ea88fc393c1e7fd63e24",
+  "owner_direction": "#30/7527543083",
+  "ads": "4.19.0@933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "objective": "Hy-MT3-Loop-Engram Adaptive MoE; original Fusion K64 default backend, no general CUDA rewrite or new precision sweep.",
+  "immutable_blobs": {
+    "r38-r1-task-dag.json": "ea94d071f95df7f3b6443e24c34a7526ca2d8cde",
+    "qualification-delta/effective-task-packs.json": "4bf0d12c79768d5fd5a5db59596a0fa4e6c70029",
+    "qualification-delta/activation.json": "96296b85aa7a09ae719741fc20177aef55bdf7aa",
+    "a01/final-research-contract.json": "9b6e0f2475f1f5e9322f5a602608a3c143b6b612",
+    "../experience/hy-mt3-r27-r32.jsonl": "a5806f265021fdf864b28c9a475abd41d7b2a00a"
+  },
+  "negative_evidence": {
+    "L01": {
+      "head": "747500aa22bfdeda8e759e60fe59024c5d35bc95",
+      "tree": "1f12c904a9b3eb0bc699e2247568c6a795f53908",
+      "receipt": "#70/7527387921",
+      "claim": "#70/7526600445",
+      "gpu_seconds_used": 322.651,
+      "gpu_seconds_remaining_ceiling": 577.349,
+      "prior": "Original .02 absolute gate FAIL .13518012793/.03182465557; targeted FP32 profile FAIL, never adopt."
+    },
+    "N02": {
+      "head": "326253e155a598bbad3072f0a97ac94c4aa65d7a",
+      "tree": "fbf1b84b10d29b0712d6b5afd5e1cda1ee6a4aa1",
+      "receipt": "#67/7526742037",
+      "claim": "#67/7525639482",
+      "gpu_seconds_used": 131.607,
+      "gpu_seconds_remaining_ceiling": 468.393,
+      "prior": "Native enabled zero/reject exact-logit gate FAIL; packed initial identity and actual gradients positive but not task acceptance."
+    }
+  },
+  "affected_tasks": [
+    "L01",
+    "N02",
+    "C02",
+    "C04"
+  ],
+  "technical_panel": {
+    "role": "A01 admitted fit-only technical panel, not fresh/retention quality. No new source, no claimed absence of historical exposure.",
+    "selection": "Each direction sort by tokens descending then source_id; exclude previous longest group; select longest remaining, then median of remaining after excluding that group.",
+    "excluded_previous_longest_groups": [
+      "ALT_ARTICLE:88841",
+      "ALT_ARTICLE:181212"
+    ],
+    "rows": [
+      {
+        "kind": "long",
+        "direction": "my-zh",
+        "group": "ALT_ARTICLE:25404",
+        "source_id": "ALT:SNT.25404.4314",
+        "tokens": 251,
+        "token_record_sha256": "ea44bc8babaeee390c25f9cad2627ac04c6cc906ad649074dc20e0db593e525f"
+      },
+      {
+        "kind": "median",
+        "direction": "my-zh",
+        "group": "ALT_ARTICLE:170669",
+        "source_id": "ALT:SNT.170669.2118",
+        "tokens": 187,
+        "token_record_sha256": "27f6ca384e41022bc28850fbb79ffed123eb3b90c76e3e9d711eb374ea6b26d6"
+      },
+      {
+        "kind": "long",
+        "direction": "zh-my",
+        "group": "ALT_ARTICLE:9257",
+        "source_id": "ALT:SNT.9257.5948",
+        "tokens": 247,
+        "token_record_sha256": "8a4e51b91040006c8cc77ea0a562064d43378df5c012ca596892f1ffd93e9d39"
+      },
+      {
+        "kind": "median",
+        "direction": "zh-my",
+        "group": "ALT_ARTICLE:123966",
+        "source_id": "ALT:t:SNT.123966.10142",
+        "tokens": 182,
+        "token_record_sha256": "8b6c64133d8bb3079aaacadd898ada9d78bbde2f1bf0c436d35baa5d9128e15c"
+      }
+    ],
+    "schedule": "Same exact original default runtime, Top8, context2048, batch/ubatch32 and token1. Freeze exact response_start and tokens from admitted records, and full logits positions union of final chunk positions, response_start-1, middle response prediction position and final token; both schedules same positions, all frozen rows. Reset and rewind last4 positions; two distinct sequence boundaries and actual 2048-token repeated fit prefix context technical check. No held data, no free generation. Exact original arm reuse only if executable, backend, settings, model, positions and raw inputs/results match; no missing or dropped positions."
+  },
+  "gates": {
+    "definitions": "Per fixed position and row, Bc/Bt original full logits chunk32/token1; Ec/Et corresponding extension zero or reject. FP64 norm; R(x,y)=||x-y||/max(||x||,1e-12). A_c=R(Bc,Ec), A_t=R(Bt,Et); D=|| (Ec-Et)-(Bc-Bt) ||/max(||Bc||,||Bt||,1e-12). Nonfinite, missing or near-zero denominator HOLD unless exactly equal and all other checks pass; 120832 vocab, no averaging to hide failure.",
+    "baseline": "Keep original absolute R(Bc,Bt)<=.02 diagnostic and report per-position status; failure stays BASELINE_ABSOLUTE_FAIL, never relabel historic negative. If only inherited absolute criterion fails, new limited internal research gate may be positive after all other prospective checks. No permission to qualify product. Wrong baseline, invalid positions, nonfinite, causal/cache failure HOLD.",
+    "disabled": "Exact original/off same-schedule full logits and argmax; no additional visit/lookup. No changes.",
+    "local": "Real enabled candidate residual computed even at zero gate, nonzero candidate before gate; exact zero gated delta and local hidden identity; N02 all-reject exact local zero. Actual first gate nonzero gradient and later state/table parameter update, frozen backbone. Packed evidence reusable only with exact source/code/weights and receipt verification.",
+    "native_enabled_zero_reject": "Prospective native full logits only: every paired position A_c<=.002 and A_t<=.002 and D<=.002, same-schedule argmax equal. N02 zero and reject evaluated separately. No claim of bit-exact full native enabled path under tolerance; exact disabled and local algebra remain mandatory. Report cross-shape original and extension absolute values including original .02 failure. Engineering tolerance proposed by controller informed by historical diagnostics, not fitted on prospective panel; no after-output loosening.",
+    "cache": "Exact same-schedule reset and rewind logits for all arms; correct causal positions, sequence boundaries, separate logical KV for Loop, actual max context2048 and <=16GiB. Engram actual per-position index and reject mask equal to Python on frozen technical panel, not counts only. Observers require exact matched no-observer control; otherwise diagnostic only.",
+    "trained_bridge": "One actually trained nonzero adapter per module: serialize/reload exact layout, base/hash and metadata, finite params; if transient artifact not saved, repeat original bounded fit-only gradient witness within existing aggregate cap, not new optimization. Local same-input reference versus GGML on real captured h/u/v for Loop transition and writeback, Engram exact indices/masks, gathered FP16 table, K/V/query/gate. Use deployment-rounded PyTorch weights and compare actual gated residual vectors before addition; relative residual L2 <=.005 with denominator max(reference norm,1e-6*hidden norm,1e-12) at frozen active positions; require actual active residual >1e-6*hidden norm at least one admitted position in each direction. Unsupported/rejected exact local zero; exact serialized parameter identities. Actual native loaded trained adapter changes native model output, verifies reset/rewind/causal/VRAM; cross-backend full-model drift reported, not implied equal from local proof. C02/C04 retain original full native bridge gates and freeze actual numerical acceptance before outputs; C04 actual six-arm load/run. Not an alternative quality criterion.",
+    "result": "PASS_RESEARCH_TECHNICAL_WITH_BASELINE_ABSOLUTE_FAIL only if all prospective extension gates and unchanged hard checks pass, independent actual result acceptance and integration. If baseline passes, PASS_RESEARCH_TECHNICAL. Missing/failed HOLD or original lawful scoped NO_GO only. Prior negative runs not prospective pass."
+  },
+  "preserved": [
+    "20 task IDs and 47 edges; native issues/dependencies/write sets; aggregate 690 CPU min/600 GPU min/2750 generation requests; no transfer/reset",
+    "A01/N01/D01/M01/X01 accepted terminal results, original architecture, fixed Top8 and conditional optional branches",
+    "C01 pilot, C03 four-arm training, E01 all six arms and existing chrF++ retention/facts/EOS/repetition/resource gates, J01 eligibility",
+    "Q01 native200 39.069 zh-my/21.135 my-zh; Q02 actual private custody/two human reviewers/adjudication; no product release",
+    "All data isolation and Omni evaluation-only terms, no protected/teacher access, historical EXP001-305 unchanged"
+  ],
+  "activation": "Independent exact focused design ACCEPT_SCOPED then controller activation, actual native DAG readback, supersede old L01/N02 Claims, refresh exact JIT and unique claim. C02/C04 future JIT only. Account for every old attempt; actual remaining budget may be lower than ceilings. No new backend precision repair after consumed repair; no added repair allowance, no extra resources, #27 separately required. No dispatch or execution by this freeze."
+}
