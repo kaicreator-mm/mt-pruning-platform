@@ -233,13 +233,25 @@ class JournalTests(unittest.TestCase):
             generate.journal_records(out, self.requests, "direct", "m")
             with self.assertRaises(AssertionError):
                 generate.journal_records(out, self.requests, "donor", "m")
+def contract_path():
+    """The frozen contract: from the repository tree, or from the deployed sibling inputs/ directory."""
+    here = pathlib.Path(__file__).resolve()
+    for parent in here.parents:
+        candidate = parent / "docs/research/r37/d02/common-research-contract.json"
+        if candidate.is_file():
+            return candidate
+    sibling = here.parent.parent / "inputs/common-research-contract.json"
+    assert sibling.is_file(), "frozen contract not found"
+    return sibling
+
+
 class ScorePipelineTests(unittest.TestCase):
     """End-to-end synthetic scoring: needs the real sacrebleu 2.6.0 and numpy 2.2.6."""
 
     def make_score_work(self, directory):
         work = pathlib.Path(directory)
         (work / "inputs").mkdir()
-        shutil.copyfile(pathlib.Path(__file__).resolve().parents[4] / "docs/research/r37/d02/common-research-contract.json", work / "inputs/common-research-contract.json")
+        shutil.copyfile(contract_path(), work / "inputs/common-research-contract.json")
         roles = [role for role, count in (("fresh_zh-my", 32), ("fresh_my-zh", 32), ("retention_zh-my", 16), ("retention_my-zh", 16)) for _ in range(count)]
         ids = [f"SNT.1.{index}" for index in range(96)]
         references = {row_id: {"source": f"source number {i} with content {i % 7}", "reference": f"sentence number {i} talks about topic {i % 7} and ends with words alpha beta",
