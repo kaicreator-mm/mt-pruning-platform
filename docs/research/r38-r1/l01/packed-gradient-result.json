@@ -1,0 +1,112 @@
+{
+  "fit_groups": 2,
+  "frozen_buffer_versions_unchanged": true,
+  "identity": [
+    {
+      "candidate_delta_norm": 12.528029441833496,
+      "direction": "my-zh",
+      "disabled_extra_visits": 0,
+      "greedy_argmax_equal": true,
+      "group": "ALT_ARTICLE:88841",
+      "memory": {
+        "peak_allocated_mib": 10962.978515625,
+        "peak_reserved_mib": 11048.0,
+        "reserved_mib": 11048.0
+      },
+      "packed_hidden_identity": true,
+      "packed_logits_bit_identity": true,
+      "response_tokens": 24,
+      "tokens": 253,
+      "train_enabled_extra_visits": 1
+    },
+    {
+      "candidate_delta_norm": 10.638998031616211,
+      "direction": "zh-my",
+      "disabled_extra_visits": 0,
+      "greedy_argmax_equal": true,
+      "group": "ALT_ARTICLE:181212",
+      "memory": {
+        "peak_allocated_mib": 11191.92431640625,
+        "peak_reserved_mib": 11376.0,
+        "reserved_mib": 11376.0
+      },
+      "packed_hidden_identity": true,
+      "packed_logits_bit_identity": true,
+      "response_tokens": 190,
+      "tokens": 249,
+      "train_enabled_extra_visits": 1
+    }
+  ],
+  "lease_parse": "KNOWN_EMPTY_MT_UNITS_QUOTING_REPAIRED_IN_MEMORY",
+  "lease_unit": "lease-r38-r1-l01-packed-v2",
+  "limits": "Actual PyTorch packed frozen model, two transient fit-only optimizer updates, not native incremental KV/cache parity, native off identity, trained candidate, quality or max 2048 runtime context witness. L01 remains implementing.",
+  "logical_blocks_enabled": 52,
+  "max_fit_sequence": 253,
+  "memory": {
+    "peak_allocated_mib": 11230.75537109375,
+    "peak_reserved_mib": 11512.0,
+    "reserved_mib": 11512.0
+  },
+  "model_quality": "NOT_RUN",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "native_kv_and_native_logits": "NOT_RUN",
+  "new_free_generation_requests": 0,
+  "packed_bytes": 11288874752,
+  "params": 18433,
+  "physical_blocks": 48,
+  "status": "ACTUAL_PACKED_MODEL_FIXED_LOOP_GRADIENT_WITNESS_PASS_NATIVE_PENDING",
+  "steps": [
+    {
+      "changed": {
+        "A": false,
+        "B": false,
+        "b": true,
+        "g": true
+      },
+      "direction": "my-zh",
+      "grads": {
+        "A": 0.0,
+        "B": 0.0,
+        "b": 0.009378954768180847,
+        "g": 0.3355972170829773
+      },
+      "group": "ALT_ARTICLE:88841",
+      "loss": 0.3197166323661804,
+      "memory": {
+        "peak_allocated_mib": 11191.92431640625,
+        "peak_reserved_mib": 11424.0,
+        "reserved_mib": 11424.0
+      },
+      "step": 1
+    },
+    {
+      "changed": {
+        "A": true,
+        "B": true,
+        "b": true,
+        "g": true
+      },
+      "direction": "zh-my",
+      "grads": {
+        "A": 0.1254175454378128,
+        "B": 0.17388466000556946,
+        "b": 0.004991441965103149,
+        "g": 0.1930292397737503
+      },
+      "group": "ALT_ARTICLE:181212",
+      "loss": 0.9791795611381531,
+      "memory": {
+        "peak_allocated_mib": 11230.75537109375,
+        "peak_reserved_mib": 11512.0,
+        "reserved_mib": 11512.0
+      },
+      "step": 2
+    }
+  ],
+  "topk": 8,
+  "wall_seconds": 80.771,
+  "window": [
+    15,
+    19
+  ]
+}
