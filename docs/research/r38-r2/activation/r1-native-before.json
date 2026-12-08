@@ -1,0 +1,695 @@
+{
+  "A01": {
+    "number": 69,
+    "state": "closed",
+    "labels": [
+      "type:task",
+      "state:done",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7520626524,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-A01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7520627237,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-A01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7523624690,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": "R38-R1-A01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7523625425,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-A01-1",
+        "dispatch_state": "SUPERSEDED"
+      },
+      {
+        "comment": 7523656359,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7523659144,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-A01-2",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7523659890,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-A01-2",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7523741899,
+        "event": "IMPLEMENTATION_READY",
+        "dispatch_id": "R38-R1-A01-2",
+        "dispatch_state": null
+      },
+      {
+        "comment": 7524179011,
+        "event": "MERGE_RESULT",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7524179657,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-A01-2",
+        "dispatch_state": "DONE"
+      }
+    ],
+    "blocked_by": [],
+    "blocking": [
+      68,
+      70,
+      71,
+      72,
+      75,
+      74,
+      86
+    ]
+  },
+  "N01": {
+    "number": 68,
+    "state": "closed",
+    "labels": [
+      "type:task",
+      "state:done",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7524226290,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-N01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7524227291,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-N01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7524543844,
+        "event": "IMPLEMENTATION_READY",
+        "dispatch_id": "R38-R1-N01-1",
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525581131,
+        "event": "MERGE_RESULT",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525582006,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-N01-1",
+        "dispatch_state": "DONE"
+      }
+    ],
+    "blocked_by": [
+      69
+    ],
+    "blocking": [
+      67,
+      74,
+      86
+    ]
+  },
+  "N02": {
+    "number": 67,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:implementing",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7525638822,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-N02-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7525639482,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-N02-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7527882316,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": "R38-R1-N02-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7527883226,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-N02-1",
+        "dispatch_state": "SUPERSEDED"
+      },
+      {
+        "comment": 7527886361,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7527889755,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-N02-2",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7527890503,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-N02-2",
+        "dispatch_state": "CLAIMED"
+      }
+    ],
+    "blocked_by": [
+      68
+    ],
+    "blocking": [
+      73,
+      86
+    ]
+  },
+  "L01": {
+    "number": 70,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:implementing",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7524226223,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-L01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7524227195,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-L01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7526592558,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": "R38-R1-L01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7526593261,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-L01-1",
+        "dispatch_state": "SUPERSEDED"
+      },
+      {
+        "comment": 7526596765,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7526599560,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-L01-2",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7526600445,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-L01-2",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7527896098,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": "R38-R1-L01-2",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7527896801,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-L01-2",
+        "dispatch_state": "SUPERSEDED"
+      },
+      {
+        "comment": 7527899304,
+        "event": "EXECUTION_PACK_STATE_CHANGED",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7527902278,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-L01-3",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7527902948,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-L01-3",
+        "dispatch_state": "CLAIMED"
+      }
+    ],
+    "blocked_by": [
+      69
+    ],
+    "blocking": [
+      74,
+      73,
+      86
+    ]
+  },
+  "D01": {
+    "number": 71,
+    "state": "closed",
+    "labels": [
+      "type:task",
+      "state:done",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7524226471,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-D01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7524227425,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-D01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7525150409,
+        "event": "IMPLEMENTATION_READY",
+        "dispatch_id": "R38-R1-D01-1",
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525610048,
+        "event": "MERGE_RESULT",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525610683,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-D01-1",
+        "dispatch_state": "DONE"
+      }
+    ],
+    "blocked_by": [
+      69
+    ],
+    "blocking": [
+      80,
+      86
+    ]
+  },
+  "M01": {
+    "number": 72,
+    "state": "closed",
+    "labels": [
+      "type:task",
+      "state:done",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7524234524,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-M01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7524235545,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-M01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7525150429,
+        "event": "IMPLEMENTATION_READY",
+        "dispatch_id": "R38-R1-M01-1",
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525616588,
+        "event": "MERGE_RESULT",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525617321,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-M01-1",
+        "dispatch_state": "DONE"
+      }
+    ],
+    "blocked_by": [
+      69
+    ],
+    "blocking": [
+      79,
+      86
+    ]
+  },
+  "X01": {
+    "number": 75,
+    "state": "closed",
+    "labels": [
+      "type:task",
+      "state:done",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [
+      {
+        "comment": 7524234530,
+        "event": "DISPATCH_REQUEST",
+        "dispatch_id": "R38-R1-X01-1",
+        "dispatch_state": "QUEUED"
+      },
+      {
+        "comment": 7524235517,
+        "event": "DISPATCH_CLAIMED",
+        "dispatch_id": "R38-R1-X01-1",
+        "dispatch_state": "CLAIMED"
+      },
+      {
+        "comment": 7525150447,
+        "event": "IMPLEMENTATION_READY",
+        "dispatch_id": "R38-R1-X01-1",
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525622646,
+        "event": "MERGE_RESULT",
+        "dispatch_id": null,
+        "dispatch_state": null
+      },
+      {
+        "comment": 7525623299,
+        "event": "DISPATCH_STATE_CHANGED",
+        "dispatch_id": "R38-R1-X01-1",
+        "dispatch_state": "DONE"
+      }
+    ],
+    "blocked_by": [
+      69
+    ],
+    "blocking": [
+      82,
+      86
+    ]
+  },
+  "C01": {
+    "number": 74,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      69,
+      70,
+      68
+    ],
+    "blocking": [
+      73,
+      86
+    ]
+  },
+  "C02": {
+    "number": 73,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      74,
+      70,
+      67
+    ],
+    "blocking": [
+      76,
+      86
+    ]
+  },
+  "C03": {
+    "number": 76,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      73
+    ],
+    "blocking": [
+      77,
+      86
+    ]
+  },
+  "C04": {
+    "number": 77,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      76
+    ],
+    "blocking": [
+      78,
+      86
+    ]
+  },
+  "E01": {
+    "number": 78,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      77
+    ],
+    "blocking": [
+      79,
+      80,
+      82,
+      83,
+      86
+    ]
+  },
+  "D02": {
+    "number": 80,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      71,
+      78
+    ],
+    "blocking": [
+      83,
+      86
+    ]
+  },
+  "M02": {
+    "number": 79,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      78,
+      72
+    ],
+    "blocking": [
+      81,
+      86
+    ]
+  },
+  "P01": {
+    "number": 81,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      79
+    ],
+    "blocking": [
+      83,
+      86
+    ]
+  },
+  "X02": {
+    "number": 82,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      78,
+      75
+    ],
+    "blocking": [
+      83,
+      86
+    ]
+  },
+  "J01": {
+    "number": 83,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      80,
+      78,
+      81,
+      82
+    ],
+    "blocking": [
+      84,
+      86
+    ]
+  },
+  "Q01": {
+    "number": 84,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      83
+    ],
+    "blocking": [
+      85,
+      86
+    ]
+  },
+  "Q02": {
+    "number": 85,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      84
+    ],
+    "blocking": [
+      86
+    ]
+  },
+  "Z01": {
+    "number": 86,
+    "state": "open",
+    "labels": [
+      "type:task",
+      "state:planned",
+      "review:required",
+      "risk:medium"
+    ],
+    "events": [],
+    "blocked_by": [
+      69,
+      74,
+      73,
+      76,
+      77,
+      71,
+      80,
+      78,
+      83,
+      70,
+      72,
+      79,
+      68,
+      67,
+      81,
+      84,
+      85,
+      75,
+      82
+    ],
+    "blocking": []
+  }
+}
