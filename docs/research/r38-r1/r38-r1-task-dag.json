@@ -1,0 +1,593 @@
+{
+  "schema": "mt-pruning/r38-r1-design/v1",
+  "status": "DESIGN_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ADS_ADMISSION",
+  "target": "Hy-MT3-Loop-Engram Adaptive MoE",
+  "repo": "kaicreator-mm/mt-pruning-platform",
+  "parent_issue": 30,
+  "previous": "239fd3ad1b00c88c33f600c3d61fe1ae5fb369f6",
+  "terminal_base": "9701e06b79556a0d1a9fbfebeb401a64c5e6d483",
+  "ads": {
+    "version": "4.19.0",
+    "revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+    "release_authority": "https://github.com/kaicreator-mm/ai-development-standard/issues/1378#issuecomment-7048354001",
+    "adoption": "A1_MANUAL_PROTOCOL",
+    "native_dag": "required before dispatch",
+    "profiles": "delivery-first; WEB_BUILDER / lawful LOCAL_BUILDER / LOCAL_VALIDATION only validates",
+    "review": "independent exact design before native materialization; cumulative concern reviews; no re-review history",
+    "ci": "pre-PR affected tests; actual configured provider checks if applicable, no fabricated CI"
+  },
+  "architecture": {
+    "base": "Fusion K64 frozen, 48 physical blocks, Top8 per logical visit",
+    "memory": "Engram-Lite internal learned hashed token n-gram embedding table, hidden-conditioned gate and residual; N-gram only index, corpus statistics, low-cost controls; external bilingual source hints separate and not counted as Engram",
+    "loop": "One fixed two-visit block group; output bypass g=0, no unconditional extra residual; independent logical KV, causal prefix; learned state update conditioned by memory, separate parameter and compute accounting",
+    "stages": [
+      "quality recovery",
+      "compute reuse",
+      "physical parameter substitution only if qualified"
+    ],
+    "non_goals": [
+      "new base model",
+      "large memory table scaling",
+      "repeating archived negative configurations",
+      "K48 before K64 qualification",
+      "B reactivation"
+    ],
+    "adaptive": "Separate stored expert count from activated k, and physical blocks from logical visits. Initial quality test fixed Top8 and one/two visits. Conditional dynamic k∈{4,6,8}, 2 max visits, no arbitrary token-specific KV skip unless proven; sequence-consistent cache policy. Native true sparse calls.",
+    "mixed_quant": "static layout, actual high precision source and native support; no dynamic requant",
+    "migration": "one fit-supported function, actual counterfactual removal ± memory; teacher frozen, no hidden donor in deployment"
+  },
+  "constraints": {
+    "max_experts_per_physical_bank": 64,
+    "topk_reference": 8,
+    "physical_layers": 48,
+    "k128": "frozen teacher",
+    "native200_min": {
+      "zh_my": 39.069,
+      "my_zh": 21.135
+    },
+    "private_qualification": "#13",
+    "shared_lease": "#27",
+    "ledger": "EXP001–305 unchanged",
+    "route_B": "paused",
+    "stored_experts": "<=64 per bank, one conditional slot removal only, K48/K32 forbidden in R38-R1 until formal K64 qualification and separate new plan",
+    "lease": "GPU <=45min, source-host CPU <=30min or #27 stricter, floor 12GiB free + 15% management target, no other project interference",
+    "resource_gates": "VRAM<=16GiB, TG>=95% and PP latency<=110% exact Fusion; total deployable assets<=Fusion for formal candidate, quality-only research exception explicitly not formal qualification",
+    "teacher": "K128 frozen; no new K80/K96 physical models; extra donor/teacher calls need specific permission"
+  },
+  "budget": {
+    "status": "PROPOSED_HARD_CAPS_PENDING_INDEPENDENT_ACCEPTANCE_AND_AUTHORITY",
+    "aggregate_excluding_Q02": {
+      "cpu_min": 690,
+      "gpu_min": 600,
+      "new_free_generation_requests": 2654
+    },
+    "Q02": "separate exact authority and budget; zero cap means not authorized",
+    "rule": "per-task aggregate includes all attempts, preflights, repairs, controls, training, export, eval; one bounded technical repair; #27; no inter-task budget transfer without exact recorded approved delta, HOLD if insufficient. CPU analyses parallel when write sets disjoint; no GPU concurrency. Baseline training and all request caps not a GPU entitlement."
+  },
+  "common_contract": {
+    "roles": "fit/calibration/selection/pilot/fresh/retention and per-optional independent evaluation; group/near/reverse/variant disjoint; shared within arm only; output not used to fit or adjust thresholds. native200 and #13 protected.",
+    "metric": "chrF++ corpus per direction and paired source-group bootstrap, 95% uncertainty; fact/whole-sentence blinded independent research review, non-human if LLM; zero new severe errors, truncation/repetition/EOS defects, unresolved HOLD blocks. Distinguish empirical point gates from statistical claim.",
+    "adaptation": "within JIT freeze one justified candidate per mechanism based only on fit/cal before eval; bounded table geometry, exact single group, 2/3 gram, K4/6/8, static quant layout Q4/Q6/Q8, one removal slot; exact control count; no post-test search, no additional axes without approved delta.",
+    "artifact": "source, code, native runtime, teacher/student weight SHA, prompt/decoder/data/control, checkpoints, cost, actual output raw; exact reuse only per EXP125; disjoint task write sets; no writes outside except controller JIT; integration ownership C04/J01",
+    "native_gate": "POSITIVE requires all predecessors positive actual receipts not simply closed. TERMINAL_ONLY requires every predecessor closed with eligible actual terminal, then separate explicit task gate. NO_GO/SKIP propagate NOT_RUN with receipts, BLOCKED_RESUMABLE nonterminal."
+  },
+  "tasks": [
+    {
+      "id": "A01",
+      "dependencies": [],
+      "dependency_mode": "POSITIVE",
+      "title": "能力缺口、共同数据及接口合同",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 60,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/a01/",
+        "scripts/r38_r1/a01/",
+        "tests/r38_r1/a01/",
+        "mtpruning/r38_r1/contracts/"
+      ],
+      "deliverable": "继承EXP001–305与原架构；以真实错误类别数量、词义、实体、关系、重复为重点，不重做历史扫描。冻结Fusion/K128/原生runner身份，32–128独立合法fit源组/方向，校准、selection、pilot每方向8、fresh32、retention16分离；后续D/M/X/J使用另行冻结互不交叉的fit/cal/screen/eval组，至少32 fresh+16 retention/方向。统一源码/事实/严重性/EOS/缅语Unicode重复、盲评、paired source bootstrap、请求/资源计量合同与模块API。原生200/#13绝不训练、选择、建表。许可与反向/近重复/变体及私密隔离先核定。",
+      "gate": "共同合同及可用数据成立；不足HOLD，不补造标签。仅冻结方法边界，实际任务输入hash由JIT绑定。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "N01",
+      "dependencies": [
+        "A01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "Engram-Lite哈希和表容量设计",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/n01/",
+        "scripts/r38_r1/n01/",
+        "tests/r38_r1/n01/"
+      ],
+      "deliverable": "确定性token 2/3-gram多头哈希，保留缅语/中文token及数字等价规范，不修改基础tokenizer；统计频次、冲突、低频和语言方向；独立外部双语/事实提示库只作对照，不冒充Engram。选唯一表尺寸、层、维度和键空间。；统计每方向支持、碰撞、覆盖和活跃行，固定单表方案（2/3-gram，多头、FP16首选），不改变基础tokenizer；参数数目按全部表行而非活跃行记账。",
+      "gate": "真实fit统计、规范化与因果key测试、显存上界；无证据不扩大表。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "N02",
+      "dependencies": [
+        "N01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "Engram可训练模块及CPU技术验证",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 45,
+        "gpu_min": 10,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/n02/",
+        "scripts/r38_r1/n02/",
+        "tests/r38_r1/n02/",
+        "mtpruning/r38_r1/engram/"
+      ],
+      "deliverable": "实现独立模块：哈希表可训练embedding→K/V投影→hidden query门控→零输出残差；如使用因果卷积须显式测试；可拒绝门控、无支持键/冲突诊断；训练/原生runtime共同哈希测试向量。；共享哈希金样本、可访问但低支持key的reject policy；固定零输出与非零首步梯度契约、因果prefix和无记忆控制。",
+      "gate": "真实梯度及内存预检；CPU实现/测试可先做，任何GPU租约另行准入；不以命中代替可用知识。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "L01",
+      "dependencies": [
+        "A01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "Loop运行时与训练状态",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 45,
+        "gpu_min": 15,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/l01/",
+        "scripts/r38_r1/l01/",
+        "tests/r38_r1/l01/",
+        "mtpruning/r38_r1/loop/"
+      ],
+      "deliverable": "复用EXP279/281/282固定block基础；首轮默认L15–18两遍候选，A01冻结唯一配置；u=B(h), v=B(T(u,h,m)), output=u+g*(v-u)；g初始严格0，off绕过额外执行；适配器避免双零梯度；逻辑KV分离、位置/causal mask、cache reset、prefill/decode parity。；默认固定两遍L15–18，仅A01证据支持时更换一个窗口；动态退出暂关闭；预填/逐token、cache rewind/reset/序列边界、同位置逻辑KV隔离。",
+      "gate": "原始/off bit-exact greedy/logits见证及真实非零梯度，预冻结数值容差，真实最大序列<=16GiB；off不执行第二遍。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "D01",
+      "dependencies": [
+        "A01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "动态专家与Loop预算分析",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/d01/",
+        "scripts/r38_r1/d01/",
+        "tests/r38_r1/d01/",
+        "mtpruning/r38_r1/routing/"
+      ],
+      "deliverable": "复用EXP004、R29历史路由，分析Top8质量损失/互补及调用；提出一个训练/校准条件化K∈{4,6,8}、最多一次额外循环的规则，考虑上下文/记忆支持、输出幅度，真实稀疏kernel而非掩码。CPU完成调度API及fallback设计；此时不改E01。",
+      "gate": "明确区别旧router累计阈值；Top8/单次原路径fallback，完整per-token/层计数；无新证据NO_GO。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "M01",
+      "dependencies": [
+        "A01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "专家功能可记忆性与迁移选择",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 35,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/m01/",
+        "scripts/r38_r1/m01/",
+        "tests/r38_r1/m01/"
+      ],
+      "deliverable": "继承真实专家索引/EXP040/190/245/248/297/298/302；仅从fit旧轨迹和合法源找一个≤1层、≤1个专家slot的可检验功能；当前学生状态下冻结教师/学生实际输出，区分被删贡献D与其他路由差R；N-gram键支持/冲突、非记忆控制、全句事实风险；不作专家语义专属结论。",
+      "gate": "真实功能证据和可执行移除映射才允许M02；关联/局部重建不够证明；不重扫描专家。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "X01",
+      "dependencies": [
+        "A01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "混合精度物理布局与敏感度",
+      "priority": "P1",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/x01/",
+        "scripts/r38_r1/x01/",
+        "tests/r38_r1/x01/",
+        "mtpruning/r38_r1/quant/"
+      ],
+      "deliverable": "继承EXP264/287量化桥及原始权重身份；选择一个等/减总字节的静态Q4/Q6/Q8布局候选，优先原生tensor/bank粒度；同bank专家不同精度仅在实际kernel/布局支持且计入分组/索引开销后可用；保留router/adapter/gate精度；禁止从低精度反量化冒充高精原权重。",
+      "gate": "真实权重来源、净存储计数、数值与kernel支持；无真实布局NO_GO；不运行时动态切换量化。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "C01",
+      "dependencies": [
+        "A01",
+        "N01",
+        "L01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "低成本知识干预",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 25,
+        "gpu_min": 15,
+        "new_free_generation_requests": 64
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/c01/",
+        "scripts/r38_r1/c01/",
+        "tests/r38_r1/c01/"
+      ],
+      "deliverable": "冻结独立pilot每方向8组（非fresh/retention）；Fusion原始、正确源支持提示、错误/无关提示、Loop条件提示，最多4臂64请求；同模板长度控制、源支持审定且非完整目标句；比较事实、全句、拒绝。；Loop提示臂明确使用同一正确提示及固定非训练loop技术路径；不以零初始化off冒充启用；若不能合法打开非零loop则记录未运行，最多64，不称交互。",
+      "gate": "独立pilot正向或真实可训练缺口；负不机械否定内部机制，缺口无证据则NO_GO；不将pilot用于训练或最终选择。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "C02",
+      "dependencies": [
+        "N02",
+        "L01",
+        "C01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "最小联合训练、原生桥预检及预算",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 25,
+        "gpu_min": 30,
+        "new_free_generation_requests": 16
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/c02/",
+        "scripts/r38_r1/c02/",
+        "tests/r38_r1/c02/"
+      ],
+      "deliverable": "在fit-only真实模型上验证Engram向量有效、正确/错位/屏蔽embedding干预、循环状态条件化；固定训练目标CE+一项预冻结的记忆选择/拒绝或保持目标，其他仅诊断；训练前冻结实际参数、更新、token、梯度、VRAM、壁钟预算；禁止用pilot/selection作为训练。；训练目标CE+最多一项事先确定的辅助目标；明确源平均权重、方向token/梯度、实际冻结参数；先真实最大长度/步长估时及原生加载最小见证，禁止先完整训练再发现不可部署。",
+      "gate": "真实梯度/干预方向、原生桥最小可运行、所有四臂预算可行；若正向信号缺失仅有loss下降不得晋级；不足HOLD。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "C03",
+      "dependencies": [
+        "C02"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "四臂匹配训练",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 200,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/c03/",
+        "scripts/r38_r1/c03/",
+        "tests/r38_r1/c03/"
+      ],
+      "deliverable": "F00单次无记忆/F10循环无记忆/F01单次Engram/F11循环Engram；同冻结Fusion、数据/初始化policy、优化器/更新/response tokens；有效匹配的非记忆与非循环adapter控制，明确active trainable DOF及计算差异；保存4臂身份、checkpoint、训练日志。；固定单一配方，最多32更新/臂、512 prompt+response、384 response，microbatch1、累积≤16；若预算无法完成预先匹配的4臂，在输出前对称减fit剂量或HOLD；每≤45min保存/续训。",
+      "gate": "四臂完成、精确参数/数据/成本绑定，无隐藏额外有效参数；对照容量不能等价则仅描述不得宣称归因。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "C04",
+      "dependencies": [
+        "C03"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "原生量化集成与真实加载",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 45,
+        "gpu_min": 25,
+        "new_free_generation_requests": 16
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/c04/",
+        "scripts/r38_r1/c04/",
+        "tests/r38_r1/c04/",
+        "mtpruning/r38_r1/runtime/"
+      ],
+      "deliverable": "实现可加载Engram/Loop sidecar或原生格式；绑定基础GGUF、哈希、表、门控、KV/逻辑block、adapter；真实prefill/decode、off原始等价、量化误差及实际加载，所有6评价臂可运行。；唯一合并写者，核对数值桥、运行时cache、序列边界、真实原生输出；失败仅一次有界技术修复。",
+      "gate": "真实运行和冻结容差；无模型等价/加载不得进入评价。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "E01",
+      "dependencies": [
+        "C04"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "六臂真实翻译与交互评价",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 55,
+        "gpu_min": 35,
+        "new_free_generation_requests": 608
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/e01/",
+        "scripts/r38_r1/e01/",
+        "tests/r38_r1/e01/"
+      ],
+      "deliverable": "Fusion原始、Fusion普通合法提示注入、F00/F10/F01/F11；每方向32 fresh+16 retention=96源组×6=576主请求；提示对照只用预冻结自动可用知识，不能把oracle当部署；同源配对和盲审，单列no-hit/错位/碰撞/无关干预；记录事实、EOS、Unicode重复、PP/TG/VRAM/字节、训练和推理成本。；576主请求+32诊断/复跑；公开评估每方向paired source bootstrap、严重事实、EOS、重复、TG/PP、峰值、全部sidecar；仅一个F11候选进入后继，F00/F10/F01若较优仅记录非联合收益；普通提示若等效且成本更低，不称复杂架构净收益。",
+      "gate": "F11相对Fusion/F00/F10/F01各比较每方向fresh>=0且至少一方向+1，retention每方向>=0，新严重错误0、新截断/异常EOS/明确重复0、无未裁定HOLD；<=16GiB、TG>=95%、PP<=110% Fusion（质量研究可另标资源不足，不能晋级）；总资产>Fusion仅QUALITY_AUGMENTATION研究候选，可用于后继减少净字节，不得正式资格。交互独立按方向报告CI；未支持不称协同。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "D02",
+      "dependencies": [
+        "E01",
+        "D01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "动态K与循环单轴验证",
+      "priority": "P1",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 40,
+        "new_free_generation_requests": 384
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/d02/",
+        "scripts/r38_r1/d02/",
+        "tests/r38_r1/d02/",
+        "mtpruning/r38_r1/dynamic/"
+      ],
+      "deliverable": "在E01 exact F11上以独立预冻面板做固定/动态K×固定/动态Loop四臂（每臂96源组）；动态K只在有校准依据时选择4/6/8，最多两遍，回退到同checkpoint的固定Top8/原配置，记忆拒绝与计算节约不强制相关。实际路由调用、CUDA kernel、峰值、PP/TG、cache和方向。",
+      "gate": "相对固定anchor双向fresh/retention非降、无新增严重错误/异常终止；至少TG+5%或PP时延-5%且另一指标不退化、实际调用减少；硬资源门槛；只mask不晋级。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "M02",
+      "dependencies": [
+        "E01",
+        "M01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "Engram功能迁移训练",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 40,
+        "gpu_min": 90,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/m02/",
+        "scripts/r38_r1/m02/",
+        "tests/r38_r1/m02/"
+      ],
+      "deliverable": "一个候选slot，教师为冻结K128或E01/K64精确功能对照，学生当前状态贡献与路由尺度；同学生状态D/R分离，记录实际源支持。仅训练Engram/必要门控或匹配非记忆adapter；匹配full/removal×memory四臂（如已存在arm须满足EXP125，不能借用不同训练条件），完整模型臂非记忆控制保持相同参数预算；目标CE+一项预冻贡献/保持目标，供体渐退末期完全撤除。额外教师计算明确计费及另行授权。",
+      "gate": "一套训练配方，真实有效梯度/撤除验证、无隐藏供体/外部目标、预算与权限。没有真实迁移信号或授权HOLD/NO_GO；不得直接复制专家权重。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "P01",
+      "dependencies": [
+        "M02"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "功能替代与实际物理剪枝",
+      "priority": "P1",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 35,
+        "gpu_min": 35,
+        "new_free_generation_requests": 384
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/p01/",
+        "scripts/r38_r1/p01/",
+        "tests/r38_r1/p01/",
+        "mtpruning/r38_r1/pruning/"
+      ],
+      "deliverable": "原生真实移除≤1层一个原ID专家slot；最多K63单层，其他K64，保持Top8/48物理block；变宽bank若无原生布局或需复制padding则NO_GO，不将零mask当物理移除。四臂96组/臂，full/removal×memory（同fit、控制与预算），移除前后原ID/router映射、残差、无隐藏副本，净资产含全部表/adapter/index；检验removal×memory交互与恢复差。",
+      "gate": "必须证明removal-only有可测功能损失且memory恢复、pruned+memory相对full anchor双向/retention非降/无新增严重错误、净字节<未剪模型且最终正式门槛另行核验；否则仅增强或NO_GO。不做K48/K32。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "X02",
+      "dependencies": [
+        "E01",
+        "X01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "静态混合量化实际物理验证",
+      "priority": "P1",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 35,
+        "gpu_min": 35,
+        "new_free_generation_requests": 192
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/x02/",
+        "scripts/r38_r1/x02/",
+        "tests/r38_r1/x02/",
+        "mtpruning/r38_r1/quant_runtime/"
+      ],
+      "deliverable": "同F11 exact anchor，一套混合精度布局，真实原始高精权重源、原生加载/核算，96组×2 matched，逐方向对比事实、EOS、PP/TG；相同mask/adapter/记忆，原生实际精度而非标签。",
+      "gate": "双向fresh/retention非降、无新增严重错误/异常终止、净资产下降，TG/PP硬门槛且无额外复制；无收益NO_GO。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "J01",
+      "dependencies": [
+        "E01",
+        "D02",
+        "P01",
+        "X02"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "title": "单一候选综合与Pareto决策",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 35,
+        "gpu_min": 40,
+        "new_free_generation_requests": 384
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/j01/",
+        "scripts/r38_r1/j01/",
+        "tests/r38_r1/j01/",
+        "mtpruning/r38_r1/integration/"
+      ],
+      "deliverable": "terminal-only：E01必须实际合格质量候选，D/P/X允许NO_GO/SKIP，只有独立合格机制可选；先比较准确兼容anchor、参数/数据/运行时身份，最多一个新组合、一个已合格最佳单项与F11及Fusion（4×96）；不做全排列，使用独立冻结组合面板，缺兼容对照仅选已有候选或零候选；不得在同一面板反馈训练。",
+      "gate": "选择须满足双向fresh/retention、严重事实、EOS、TG/PP、<=16GiB、全部部署资产<=Fusion；组合比最佳单项非降且净bytes下降或实际TG+5%/PP-5%另一不降或一方向+1；不满足保留合格单项/零；相对Fusion确定性排序min方向delta,sum,bytes,TG,PP,SHA。研究增强但资源不达标不能正式晋级。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "Q01",
+      "dependencies": [
+        "J01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "native200正式质量门槛",
+      "priority": "P0",
+      "resource": "CPU_AND_CONDITIONAL_V100",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 30,
+        "new_free_generation_requests": 606
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/q01/",
+        "scripts/r38_r1/q01/",
+        "tests/r38_r1/q01/"
+      ],
+      "deliverable": "仅唯一实际合格资源及质量候选；原native200双向39.069/21.135，原始Fusion/K128参考各202请求上限，严格EXP125复用、不用于选择/优化；正式事实/资源及原#1要求。",
+      "gate": "无候选或不达标NO_GO/NOT_RUN；不得转而在native200选第二候选；#13仍待正式资格。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "Q02",
+      "dependencies": [
+        "Q01"
+      ],
+      "dependency_mode": "POSITIVE",
+      "title": "独立正式资格",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 0,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/q02/",
+        "scripts/r38_r1/q02/",
+        "tests/r38_r1/q02/"
+      ],
+      "deliverable": "#13私密独立人类控制、双人+裁决流程，单独冻结身份/权限/面板/预算；不读取私人控制或冒充人类；不自动发布。",
+      "gate": "未授权/未完成BLOCKED_RESUMABLE；明确授权未合格终止才终态；PASS只资格，不是release。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    },
+    {
+      "id": "Z01",
+      "dependencies": [
+        "A01",
+        "N01",
+        "N02",
+        "L01",
+        "D01",
+        "M01",
+        "X01",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "E01",
+        "D02",
+        "M02",
+        "P01",
+        "X02",
+        "J01",
+        "Q01",
+        "Q02"
+      ],
+      "dependency_mode": "TERMINAL_ONLY",
+      "title": "全终态经验及模型证据归档",
+      "priority": "P0",
+      "resource": "CPU_LOCAL",
+      "cap": {
+        "cpu_min": 30,
+        "gpu_min": 0,
+        "new_free_generation_requests": 0
+      },
+      "allowed_write_set": [
+        "docs/research/r38-r1/z01/",
+        "scripts/r38_r1/z01/",
+        "tests/r38_r1/z01/",
+        "docs/research/experience/hy-mt3-r27-r32.jsonl"
+      ],
+      "deliverable": "所有实际节点终态后追加EXP306 onward，原305字节前缀保持；真实代码/模型/日志/失败/资源、可转移经验；零候选允许；未执行/阻塞区分。",
+      "gate": "未解决的HOLD不结案；不得伪造PASS、重开R37.1、删除模型、发布或自动K48。",
+      "review": "required exact-head concern; group cumulative review of disjoint PRs permitted; pre-PR affected tests",
+      "execution": "JIT; no planning claim; stop on budget or authority; native gates plus actual receipts; learning append at Z01"
+    }
+  ]
+}

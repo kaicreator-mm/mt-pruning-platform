@@ -1,0 +1,218 @@
+{
+  "status": "ACTUAL_AUTHOR_STATIC_CHECKS_ONLY",
+  "base": "239fd3ad1b00c88c33f600c3d61fe1ae5fb369f6",
+  "ads": {
+    "version": "4.19.0",
+    "revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+    "release_authority": "https://github.com/kaicreator-mm/ai-development-standard/issues/1378#issuecomment-7048354001",
+    "adoption": "A1_MANUAL_PROTOCOL",
+    "native_dag": "required before dispatch",
+    "profiles": "delivery-first; WEB_BUILDER / lawful LOCAL_BUILDER / LOCAL_VALIDATION only validates",
+    "review": "independent exact design before native materialization; cumulative concern reviews; no re-review history",
+    "ci": "pre-PR affected tests; actual configured provider checks if applicable, no fabricated CI"
+  },
+  "task_count": 20,
+  "edge_count": 47,
+  "topological_order": [
+    "A01",
+    "N01",
+    "L01",
+    "D01",
+    "M01",
+    "X01",
+    "N02",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "E01",
+    "D02",
+    "M02",
+    "X02",
+    "P01",
+    "J01",
+    "Q01",
+    "Q02",
+    "Z01"
+  ],
+  "aggregate_excluding_Q02": {
+    "cpu_min": 690,
+    "gpu_min": 600,
+    "new_free_generation_requests": 2654
+  },
+  "checks": [
+    {
+      "name": "unique ids",
+      "pass": true
+    },
+    {
+      "name": "dependencies present",
+      "pass": true
+    },
+    {
+      "name": "topological layer 0",
+      "pass": true
+    },
+    {
+      "name": "topological layer 1",
+      "pass": true
+    },
+    {
+      "name": "topological layer 6",
+      "pass": true
+    },
+    {
+      "name": "topological layer 8",
+      "pass": true
+    },
+    {
+      "name": "topological layer 9",
+      "pass": true
+    },
+    {
+      "name": "topological layer 10",
+      "pass": true
+    },
+    {
+      "name": "topological layer 11",
+      "pass": true
+    },
+    {
+      "name": "topological layer 12",
+      "pass": true
+    },
+    {
+      "name": "topological layer 15",
+      "pass": true
+    },
+    {
+      "name": "topological layer 16",
+      "pass": true
+    },
+    {
+      "name": "topological layer 17",
+      "pass": true
+    },
+    {
+      "name": "topological layer 18",
+      "pass": true
+    },
+    {
+      "name": "topological layer 19",
+      "pass": true
+    },
+    {
+      "name": "disjoint writes",
+      "pass": true
+    },
+    {
+      "name": "Z01 all predecessors",
+      "pass": true
+    },
+    {
+      "name": "primary requests",
+      "pass": true
+    },
+    {
+      "name": "optional controls",
+      "pass": true
+    },
+    {
+      "name": "X02 controls",
+      "pass": true
+    },
+    {
+      "name": "Q02 not authorized",
+      "pass": true
+    },
+    {
+      "name": "sum cap",
+      "pass": true
+    },
+    {
+      "name": "J accepts optional negative",
+      "pass": true
+    },
+    {
+      "name": "J rejects core negative",
+      "pass": true
+    },
+    {
+      "name": "J rejects resumable",
+      "pass": true
+    },
+    {
+      "name": "M02 refuses unqualified E01",
+      "pass": true
+    },
+    {
+      "name": "Z refuses unresolved Q02",
+      "pass": true
+    },
+    {
+      "name": "Z all terminal including explicit skip",
+      "pass": true
+    },
+    {
+      "name": "Q01 cannot follow no candidate",
+      "pass": true
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "P1-01",
+      "risk": "旧方案将质量增强/压缩混同，新增记忆导致资产大于Fusion",
+      "mitigation": "E01研究增强允许但非正式；J01/Q01原资产门槛，P01净物理bytes含sidecar",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-02",
+      "risk": "动态k与物理剪枝、逻辑层与物理层混同；旧mask无实际加速",
+      "mitigation": "D01/D02真实稀疏kernel和调用、固定fallback；P01一slot物理删除、无隐藏padding",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-03",
+      "risk": "多机制全排列和正向强依赖导致零候选/无法归因",
+      "mitigation": "四臂主实验+六臂评价，D/P/X独立，J01终态-only并要求E01正向，最多一个组合",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-04",
+      "risk": "迁移容易把教师轨迹/额外容量当功能替代",
+      "mitigation": "M01/M02当前学生D/R、匹配full/removal×memory，P01真实消融与恢复",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-05",
+      "risk": "混合量化实际布局与原始精度来源未保证",
+      "mitigation": "X01/X02真实高精权重及bank布局/原生kernel，不运行时重配",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-06",
+      "risk": "旧768请求预算不能覆盖扩展，且私密资格未定",
+      "mitigation": "逐任务caps与实际校准，Q02单独预算及授权，#27，全部失败记账",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-07",
+      "risk": "共享代码写冲突及旧R37项目配置",
+      "mitigation": "disjoint write sets, C04/J01 owners, formal adoption updates overrides after review; no native tasks before approval",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-08",
+      "risk": "动态循环KV因果风险、训练到原生数值桥",
+      "mitigation": "L01/C02/C04实测因果cache及预训练最小桥；动态退出仅技术证据后启用",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "id": "P1-09",
+      "risk": "同一评价面板反复选择和优化",
+      "mitigation": "A01分组合同，optional/J独立新面板，native200/#13 never fit/select; no post-test tuning",
+      "status": "AUTHOR_DESIGN_MITIGATION_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "limits": "JS assertions executed on authored DAG and abstract decision fixtures only; not native graph, project verifier, actual model/CI, independent review or qualification. No GPU or experiment."
+}
