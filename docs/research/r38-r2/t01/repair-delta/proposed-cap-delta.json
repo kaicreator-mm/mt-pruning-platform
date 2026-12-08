@@ -1,0 +1,42 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "scope": "T01 only; no change to other tasks or edges or product gates",
+  "reviewed_r2_design": "53f9fe29e51621094dc41abfa76955ec43b94823",
+  "active_integration": "4a179bc8cf3429ef6faaa6fb13040e04f796b299",
+  "evidence_head": "206f275b7251e46893fdf4b4c6a1b9498988c9ad",
+  "actual_summary_sha256": "a12c6786e21fbe7b3af2774ed2d7e067166c60dcb38bf8cffc2ba39f969e5600",
+  "previous_cap": 6,
+  "consumed": 6,
+  "proposed_cumulative_cap": 17,
+  "additional_max": 11,
+  "diagnostic": {
+    "max_configurations": 3,
+    "arms": [
+      "original_predicate_observer",
+      "loop_zero_predicate_observer",
+      "engram_zero_predicate_observer"
+    ],
+    "requires": "Exact old source/build/models/panel/zero assets; log existing predicate truth values, no graph mutation or added tensor outputs; six failing/adjacent positions, all 325 same-arm hashes exact per arm; historical baseline reused only after exact identity. No new free generation or training. If ambiguous or parity fails, stop HOLD. No further diagnostic variants."
+  },
+  "repair": {
+    "max_candidates": 1,
+    "max_configurations": 8,
+    "arms": [
+      "original_repaired",
+      "loop_off_repaired",
+      "loop_zero_repaired",
+      "loop_trained_repaired",
+      "engram_off_repaired",
+      "engram_zero_repaired",
+      "engram_reject_repaired",
+      "engram_trained_repaired"
+    ],
+    "requires": "Positive nonperturbing predicate witness; safe exact source candidate restoring local L47 fusion eligibility without bypassing checks; separate implementation scope approval and independent exact candidate review BEFORE any repair execution. Existing historical 325-position baselines plus prior trained 2048 context, causal and local bridge evidence only on exact identities; actual repaired full required technical gates .002/.005, cache/causal/16GiB. If no safe local change or any gate fails, HOLD. No second candidate, no silent retry."
+  },
+  "new_optimizer_updates": 0,
+  "new_free_generation_requests": 0,
+  "aggregate_cpu_gpu_minutes": "unchanged unlimited authorized scope under #27 lease",
+  "approval": "Independent focused delta review + explicit owner activation required before diagnostic dispatch; separate exact candidate admission before repair; not authorization now",
+  "product_gates_unchanged": true,
+  "negative_results_retained": true
+}
