@@ -41,3 +41,31 @@ custody, TICO full ALT near overlap remains pending. No references/targets
 from Wave01 accessed as fields. Actual independent-source review handoff now
 available; no new data admitted, no model execution/GPU/teacher, no A01
 completion or downstream dispatch.
+
+## Independent review consumption and actual quota delta
+
+Read independent #69/7521937492 with both actual row ledgers. Exact replay
+174 identities and dispositions:108 acceptable,47 HOLD,15 REJECT,4 unread
+reserve; selected proposal107 (97 Omni+10 TICO), 37 vacancies. Retain 107
+unchanged; no re-review. From isolated452 Omni reserve prepare 83 bounded
+queue candidates across9 nonempty role/direction cells (2*gap+1),369 remain.
+First numeric cue pass had only one matched explicit decimal in reserve;
+improved deterministic pre-output ranking to include paired numeral-word
+surface cues (not semantic evidence), favor ordinary non-retention afterward.
+No old exposed or optional assigned groups reused. Actual exact replay
+of all83 source/ref+normalized hashes. Quota review stops per cell on
+actual accepted quota and adequate coverage; record extra exposed rows.
+New admitted0.
+
+Source-host CPU lease actual job_01M9B4XYS100XATVMJ310SRHQF exit0,
+8.046s measured script, released. TICO30 reps vs public ALT train1698
+articles and prior fit source/ref/targets both languages,152956 my/1837 zh
+Jaccard comparisons, zero collision groups. Exact actual tokenizer and
+request identities 113/113 (83 replacement+30 TICO),43–424 prompt tokens,
+context holds0, no model loading/execution. Inherit previous Omni all-member
+checks and Wave01; bounded history not universal. No protected data or GPU.
+Source provenance remains scoped conditional research-use, #13 private
+custody unverified. No automatic carryover of R37.1 owner's explicit
+private-qualification deferral to R38. Need independent quota data
+qualification and actual custodian receipt or separately authorized R38
+research-only scope delta, plus final exact A01 binding/review.
