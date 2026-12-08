@@ -1,0 +1,79 @@
+{
+  "actual_scoped_tasks": 8,
+  "anchor": {
+    "bytes": 11294002976,
+    "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "qualification": "UNQUALIFIED_RESEARCH_ANCHOR",
+    "selected_for_product": false
+  },
+  "append_ids": [
+    "EXP-296",
+    "EXP-297",
+    "EXP-298",
+    "EXP-299",
+    "EXP-300",
+    "EXP-301",
+    "EXP-302",
+    "EXP-303",
+    "EXP-304",
+    "EXP-305"
+  ],
+  "artifact_disposition": {
+    "direct": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44",
+    "donor": "d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd",
+    "fusion": "retain unqualified incumbent",
+    "new_models": "research-only, preserve evidence and current known persisted host artifacts; no deletion or fresh host verification"
+  },
+  "common_contract_sha256": "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc",
+  "formal_product_qualification": "NOT_ESTABLISHED",
+  "history_prefix_records": 295,
+  "history_prefix_sha256": "f0ac92723afc352fe13dd7515fa4040281312273687b4e5b65d7720ccc3445b1",
+  "new_generation_requests": 0,
+  "new_gpu_runs": 0,
+  "new_training_runs": 0,
+  "predecessor_terminal_count": 12,
+  "q02_formal_obligation": "RETAINED",
+  "qualified_candidates": 0,
+  "quality": {
+    "all_comparisons_no_go": true,
+    "comparisons": {
+      "direct_vs_fusion": {
+        "fresh_my-zh": 0.146492,
+        "fresh_zh-my": 0.539651,
+        "retention_my-zh": -0.06344,
+        "retention_zh-my": -0.616837
+      },
+      "donor_vs_direct": {
+        "fresh_my-zh": 0.512093,
+        "fresh_zh-my": -0.411635,
+        "retention_my-zh": -0.053938,
+        "retention_zh-my": -0.529039
+      },
+      "donor_vs_fusion": {
+        "fresh_my-zh": 0.658585,
+        "fresh_zh-my": 0.128016,
+        "retention_my-zh": -0.117378,
+        "retention_zh-my": -1.145877
+      }
+    },
+    "new_serious_errors": {
+      "direct_vs_fusion": 3,
+      "donor_vs_direct": 4,
+      "donor_vs_fusion": 6
+    }
+  },
+  "release": "NOT_CLAIMED",
+  "resource": {
+    "accounting_limits": "reported intact evidence, shared ledger damage, CPU collection/verification overhead disclosed",
+    "d03_gpu_lease_minutes_reported": 108.05,
+    "d03_gpu_verified_minutes": 104.64615738166665,
+    "d04_gpu_lease_minutes_reported": 5.834,
+    "peak_training_vram_mib": 13314.0,
+    "total_gpu_lease_minutes_reported": 113.884,
+    "training_wall_donor_over_direct": 2.1193831342974603
+  },
+  "skipped_not_run": 4,
+  "status": "COMPLETE_SCOPED_RESEARCH_NO_GO_PENDING_Z01_ACCEPTANCE",
+  "terminal_snapshot_sha256": "862a924ae5c77d6e6dec8f35953351c22bc1fd688bd68904b889c714423ffebb",
+  "z01_state": "PENDING_INDEPENDENT_ACCEPTANCE"
+}

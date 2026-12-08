@@ -1,0 +1,9 @@
+# R37.1 scoped research closeout (pending Z01 acceptance)
+
+All 12 native predecessors actually terminal; eight executed scoped tasks, four skipped without execution. C01 accepted zero candidate; original Fusion remains an unqualified research anchor. No combination, Q01 or Q02 execution, no human/product qualification. Preserve #13 formal obligation for any future candidate.
+
+D03 actual two-arm training and physical K64 exports succeeded; D04 matched 294 responses, zero failures, all comparisons NO_GO (fresh gain, retention and semantic), resources pass. Donor elapsed training wall 4106.450s versus direct 1937.569s, about 2.12x. No quality attribution to donor. Fixed shared bank and fixed memory eligibility negative at L01/N01, not universal family refutation. No new experiments.
+
+Ten append-only experiences EXP-296 through EXP-305 preserve prior 295 entries byte-for-byte. Closeout records research data qualification, real model preflight, matched training and export, quality and measurement limits, infrastructure outage and resource-accounting caveats, and terminal decisions. Preserve both research artifacts and actual evidence, without deleting models or claiming fresh V100 inspection. Repetition rule fails to distinguish Burmese repetition; quantity errors are a future research lead, not an established causal explanation or authorization for a new experiment.
+
+Actual native terminal receipt body digests captured in native-terminal-snapshot.json; verify live at independent review (offline validation checks exact identities, digest shape and state, not online authentication). Eight CPU tests passed; deterministic replay verifies complete ledger suffix and closeout result. Provider CI not configured; not PASS. Z01 remains pending normal independent concern acceptance and merge. No product release.
