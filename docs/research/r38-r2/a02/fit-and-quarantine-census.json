@@ -1,0 +1,73 @@
+{
+  "status": "ACTUAL_FIT_ONLY_AND_PUBLIC_QUARANTINE_GROUPING_NOT_ADMISSION",
+  "fit_reconstruction": {
+    "fit_directions": {
+      "my-zh": 55,
+      "zh-my": 55
+    },
+    "fit_mismatches": [],
+    "fit_rows": 110,
+    "fit_verified": 110,
+    "model_execution": "NOT_RUN",
+    "source_text_printed": false,
+    "status": "PASS"
+  },
+  "contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "candidate_receipt_sha256": "4b1d94e93226958d0c54280c68ce472c1455576abcdb0efaed1a02f24476e855",
+  "fit_direction_stats": {
+    "zh-my": {
+      "groups": 55,
+      "myanmar_reference_or_source_characters": 6106,
+      "median_myanmar_characters": 108,
+      "source_prompt_tokens": 2896,
+      "target_tokens": 7579,
+      "target_kind": {
+        "ALT_HUMAN_REFERENCE": 26,
+        "LOCAL_K128_ALT_DISTILLATION": 29
+      },
+      "myanmar_text_with_digits": 18,
+      "nfc_changes": 34,
+      "length_buckets": {
+        "65-128": 41,
+        "129+": 14
+      }
+    },
+    "my-zh": {
+      "groups": 55,
+      "myanmar_reference_or_source_characters": 5659,
+      "median_myanmar_characters": 99,
+      "source_prompt_tokens": 9776,
+      "target_tokens": 906,
+      "target_kind": {
+        "ALT_HUMAN_REFERENCE": 28,
+        "LOCAL_K128_ALT_DISTILLATION": 27
+      },
+      "myanmar_text_with_digits": 11,
+      "nfc_changes": 34,
+      "length_buckets": {
+        "65-128": 45,
+        "129+": 9,
+        "1-32": 1
+      }
+    }
+  },
+  "candidate_rows": 1371,
+  "candidate_exact_normalized_unique": 1363,
+  "candidate_near_pair_checks": 648176,
+  "candidate_near_pairs": 13,
+  "candidate_exact_near_components": 1358,
+  "candidate_largest_component": 2,
+  "candidate_component_size_histogram": {
+    "1": 1345,
+    "2": 13
+  },
+  "candidate_vs_110_fit_exact_rows": 0,
+  "candidate_vs_110_fit_near_rows": 0,
+  "near_rule": "NFKC casefold remove P/Z/C; exact equality all lengths; set char trigrams Jaccard >= .8, min normalized length12, connected components; within candidate and versus actual 110 authorized Myanmar source/reference only; heuristic not semantic or document independence",
+  "new_fit_groups_admitted": 0,
+  "new_eval_groups_admitted": 0,
+  "new_model_requests": 0,
+  "new_updates": 0,
+  "held_raw_rows_consumed": 0,
+  "limits": "No full history near/reverse/semantic/protected clearance. Existing 144 eval metadata exact-only checks unchanged. Candidate components not actual admitted groups, no index or fit. Myanmar character lengths from human source/reference, prompt tokens include formatting, not source language tokens."
+}
