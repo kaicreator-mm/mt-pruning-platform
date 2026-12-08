@@ -1,0 +1,43 @@
+{
+ "bytes": 13981736,
+ "key_lines": [
+  "R37D04_SESSION session=0 arm=fusion resumed_after=0 at=2026-12-08T09:25:13Z",
+  "0.01.898.695 I cmn          init: llama threadpool init, n_threads = 8",
+  "0.01.956.319 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 2048, kv_unified = 'true'",
+  "0.01.964.057 I srv  server_run_i: model loaded",
+  "0.01.964.248 I srv  server_on_li: listening on http://127.0.0.1:56521",
+  "R37D04_SESSION session=0 arm=fusion resumed_after=0 at=2026-12-08T10:59:23Z",
+  "R37D04_SERVER_COMMAND [\"/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server\", \"--model\", \"/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf\", \"--n-gpu-layers\", \"99\", \"--n-cpu-moe\", \"0\", \"--ctx-size\", \"2048\", \"--batch-size\", \"512\", \"--threads\", \"16\", \"--parallel\", \"1\", \"--cache-type-k\", \"f16\", \"--cache-type-v\", \"f16\", \"--no-warmup\", \"--host\", \"127.0.0.1\", \"--port\", \"41219\", \"--log-verbosity\", \"2147483647\", \"--temp\", \"0\", \"--top-k\", \"1\", \"--top-p\", \"1\", \"--seed\", \"0\", \"--n-predict\", \"640\"]",
+  "0.00.075.132 I cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 16 | CUDA : ARCHS = 700 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "0.00.212.986 I llama_context: n_ctx_seq             = 2048",
+  "0.00.212.988 I llama_context: kv_unified            = false",
+  "0.00.212.992 I llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized",
+  "0.01.941.768 I llama_context: n_ctx_seq             = 2048",
+  "0.01.941.769 I llama_context: kv_unified            = false",
+  "0.01.941.774 I llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized",
+  "0.01.961.703 I cmn          init: llama threadpool init, n_threads = 16",
+  "0.02.007.352 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'",
+  "0.02.015.839 I srv  server_run_i: model loaded",
+  "0.02.016.055 I srv  server_on_li: listening on http://127.0.0.1:41219"
+ ],
+ "level_counts": {
+  "D": 185815,
+  "I": 11716,
+  "W": 7,
+  "other": 409
+ },
+ "lines": 197947,
+ "path": "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/fusion/server.log",
+ "sha256": "96ee5024594d2f1be3a70fed4a482da6d14105e5f865bddd70b644f992abd725",
+ "warning_and_error_lines_first_80": [
+  "0.00.028.260 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)",
+  "0.00.369.380 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+  "0.01.884.226 W resolve_fused_ops: layer 0 is assigned to device CUDA0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)",
+  "0.01.884.230 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled",
+  "0.00.076.262 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)",
+  "0.00.193.531 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+  "0.00.350.001 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect"
+ ],
+ "warning_and_error_lines_kept": 7,
+ "warning_and_error_lines_total": 7
+}

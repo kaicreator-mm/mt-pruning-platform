@@ -1,0 +1,67 @@
+{
+  "schema": "R37.1-D04-REVIEW-PROCESS-v1",
+  "written_by": "controller (the implementer session, GLM-5.4); not a reviewer and not blinded",
+  "order_of_events": [
+    "score-result.json written under lease r37-d04-score (11:06:13-11:06:15 UTC)",
+    "reviewer agent type chosen from two competence pilots on self-composed, non-panel sentences (reviewer-competence-pilot.json)",
+    "four packets and blinding.json built under lease r37-d04-packet (11:06:58-11:06:59 UTC)",
+    "packets copied to the local review directory; digests equal to the host copies",
+    "four reviewers launched in parallel, one per role group, each in a fresh context",
+    "verdict files checked for structure; controller spot check of six rows against the packet text",
+    "verdict files and reviewer receipts uploaded; digests equal to the local copies",
+    "d04-execution-result.json bound under lease r37-d04-finalize (11:11:43-11:11:45 UTC)"
+  ],
+  "reviewer_directory": {
+    "path": "C:\\xDev\\kAiCreator\\_tmp\\r37-1-d04-review",
+    "before_launch": [
+      {"name": "fresh_my-zh-packet.md", "bytes": 40183, "sha256": "39faac951d40b2647ebd2ac859db3e597cf98934ffab5c8ef6d99197eb48deda"},
+      {"name": "fresh_zh-my-packet.md", "bytes": 64186, "sha256": "0d22eb1e6bda28de82e54ae5064b6f1f324c6fbd05f572d1458312f542bdd2d2"},
+      {"name": "retention_my-zh-packet.md", "bytes": 17077, "sha256": "33c0e0e183061cd0f1a6fe400ab47f3a70b3b7731612a6d51c4821a50577d64d"},
+      {"name": "retention_zh-my-packet.md", "bytes": 28418, "sha256": "23aa569fa6ab1193e07262b2b09a15dc7da38d7e75781d400cc302dccb7b77bb"}
+    ],
+    "after_all_reviews": {
+      "packets": "same four files, same bytes, same sha256",
+      "added": [
+        {"name": "fresh_my-zh-verdict.json", "bytes": 10880, "sha256": "f6ed5fb0a3fefed47156188446d0bea8d0ce064387ae6330115f158db8f11dfd", "local_mtime": "2026-12-08 19:10 (UTC+8)"},
+        {"name": "fresh_zh-my-verdict.json", "bytes": 11882, "sha256": "efcc18cf0289ab0e44c81a46b18792c03b11c42f4cb8f1453dc19b601018a5ed", "local_mtime": "2026-12-08 19:09 (UTC+8)"},
+        {"name": "retention_my-zh-verdict.json", "bytes": 6425, "sha256": "c6ea174820d10c8d5b6d43710f65bdc8a71302b0c276609e736c71b1a52d2411", "local_mtime": "2026-12-08 19:09 (UTC+8)"},
+        {"name": "retention_zh-my-verdict.json", "bytes": 4607, "sha256": "8dbbb23a5e63af07eda4db491a20a9d846576ca5ddb7c0838a4e821fe98e439e", "local_mtime": "2026-12-08 19:09 (UTC+8)"}
+      ],
+      "other_files": "none"
+    },
+    "blinding_key": "review/blinding.json stayed on the V100 host (sha256 e9b9852e623d7ca77ef7f1f3635d1ba7daaa8f1d6c953093f75a578af6245603); it was never copied into the reviewer directory",
+    "packet_content": "no arm name occurs in any packet (checked on the host with grep before the copy)"
+  },
+  "reviewers": [
+    {"role": "fresh_zh-my", "agent_type": "kimi-executor", "launch": "ZCode Agent tool, fresh context, run in parallel with the other three", "harness_reported_tool_uses": 3, "harness_reported_duration_ms": 92356,
+     "final_message": ["LAUNCH=ZCode Agent tool, kimi-executor subagent, fresh context, blinded", "MODEL=kimi-for-coding", "PROVIDER=UNKNOWN", "REVIEWED_AT=2026-12-08T00:00:00Z", "ROWS=32"]},
+    {"role": "fresh_my-zh", "agent_type": "kimi-executor", "launch": "ZCode Agent tool, fresh context, run in parallel with the other three", "harness_reported_tool_uses": 4, "harness_reported_duration_ms": 121297,
+     "final_message": ["LAUNCH=ZCode Agent tool, kimi-executor subagent, fresh context, blinded", "MODEL=a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding", "PROVIDER=UNKNOWN", "REVIEWED_AT=2026-12-08T11:09:58Z", "ROWS=32"]},
+    {"role": "retention_zh-my", "agent_type": "kimi-executor", "launch": "ZCode Agent tool, fresh context, run in parallel with the other three", "harness_reported_tool_uses": 4, "harness_reported_duration_ms": 91280,
+     "final_message": ["LAUNCH=ZCode Agent tool, kimi-executor subagent, fresh context, blinded", "MODEL=kimi-for-coding", "PROVIDER=UNKNOWN", "REVIEWED_AT=2026-12-08T11:09:38Z", "ROWS=16"]},
+    {"role": "retention_my-zh", "agent_type": "kimi-executor", "launch": "ZCode Agent tool, fresh context, run in parallel with the other three", "harness_reported_tool_uses": 4, "harness_reported_duration_ms": 60158,
+     "final_message": ["LAUNCH=ZCode Agent tool, kimi-executor subagent, fresh context, blinded", "MODEL=a30b918e-b92c-4f89-8246-affac11c5644/kimi-for-coding", "PROVIDER=UNKNOWN", "REVIEWED_AT=2026-12-08T11:09:05Z", "ROWS=16"]}
+  ],
+  "reviewer_prompt": {
+    "file": "review/<role>-prompt.txt, exact text sent",
+    "content": "judge every output against the source; categories limited to fact, entity, quantity, unit, role, negation; HOLD only when unable to judge; write one JSON file with the file-writing tool; no network, git, ssh or server; read no other file or directory; final message of five lines",
+    "sent_after_substitution_of": "PACKET_PATH, GROUP, DIRECTION, ROW_COUNT, OUTPUT_PATH"
+  },
+  "controller_checks": {
+    "structure": "for each verdict file: role and group equal the packet group; row count equals the packet; row ids equal the packet order; exactly the labels M1, M2 and M3 per row; output keys adequate, hold, note, serious; zero HOLD; all pass",
+    "digests": "the four verdict digests measured locally equal the digests measured on the host after upload and equal review_verdict_sha256 in d04-execution-result.json",
+    "spot_check": {
+      "rows": "fresh_zh-my: the first three rows where at least two outputs carry a serious error (SNT.10596.14271, SNT.112703.15029, SNT.20378.15603) and the first three rows where the labels disagree (SNT.141724.3185, SNT.23287.11543, SNT.41074.17865)",
+      "finding": "in five of the six sampled rows the flags are supported by differences the controller can read off the output text: wrong numbers (23,000 seats rendered as a seven-digit figure, 1,800 as 8,000 or 800, 30 million gallons as 3 million), sport names garbled where another output and the reference name them correctly, November rendered as mid-year, a four-month span for three months",
+      "row_not_independently_confirmed": "SNT.23287.11543: the flagged phrase of one output differs from the other two outputs and from the reference, as the note says, but the controller cannot independently confirm the Burmese reading of that phrase",
+      "inaccuracy_noted": "in SNT.10596.14271 the note for one output calls its first number 2,300,000 although the output reads 23,000; that output's other two numbers are wrong, so its quantity flag stands",
+      "effect": "none: no verdict was altered, re-requested or re-judged; the gate uses the verdict files exactly as delivered"
+    }
+  },
+  "not_verified": [
+    "the reviewers' internal tool calls were not inspected; the harness reported three or four tool uses per reviewer, and the review directory shows only the packets before and the packets plus four verdict files after",
+    "the fresh_zh-my reviewer reported REVIEWED_AT=2026-12-08T00:00:00Z, a placeholder; its verdict file was written at 19:09 local time (11:09 UTC) by the file's modification time",
+    "reviewer competence is established only by the two short pilots; the judgments are one model's reading, not human gold"
+  ],
+  "limits": "Research evidence. The semantic gate is defined by these four verdict files; it is not a human evaluation, a product gate or a release."
+}

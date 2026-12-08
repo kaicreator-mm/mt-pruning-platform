@@ -1,0 +1,34 @@
+{
+ "bytes": 13877423,
+ "key_lines": [
+  "R37D04_SESSION session=0 arm=donor resumed_after=0 at=2026-12-08T11:03:24Z",
+  "R37D04_SERVER_COMMAND [\"/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server\", \"--model\", \"/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/donor/k64-r37.gguf\", \"--n-gpu-layers\", \"99\", \"--n-cpu-moe\", \"0\", \"--ctx-size\", \"2048\", \"--batch-size\", \"512\", \"--threads\", \"16\", \"--parallel\", \"1\", \"--cache-type-k\", \"f16\", \"--cache-type-v\", \"f16\", \"--no-warmup\", \"--host\", \"127.0.0.1\", \"--port\", \"46931\", \"--log-verbosity\", \"2147483647\", \"--temp\", \"0\", \"--top-k\", \"1\", \"--top-p\", \"1\", \"--seed\", \"0\", \"--n-predict\", \"640\"]",
+  "0.00.076.971 I cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 16 | CUDA : ARCHS = 700 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "0.00.214.864 I llama_context: n_ctx_seq             = 2048",
+  "0.00.214.866 I llama_context: kv_unified            = false",
+  "0.00.214.869 I llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized",
+  "0.01.908.753 I llama_context: n_ctx_seq             = 2048",
+  "0.01.908.754 I llama_context: kv_unified            = false",
+  "0.01.908.759 I llama_context: n_ctx_seq (2048) < n_ctx_train (262144) -- the full capacity of the model will not be utilized",
+  "0.01.927.821 I cmn          init: llama threadpool init, n_threads = 16",
+  "0.01.973.439 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'",
+  "0.01.982.127 I srv  server_run_i: model loaded",
+  "0.01.982.338 I srv  server_on_li: listening on http://127.0.0.1:46931"
+ ],
+ "level_counts": {
+  "D": 184234,
+  "I": 11708,
+  "W": 3,
+  "other": 407
+ },
+ "lines": 196352,
+ "path": "/home/cc/.cache/mt-pruning/r37-d04-matched-eval-v1/donor/server.log",
+ "sha256": "7ca60af84f5e234a8cdf058dda9484f39e87855c5b518d228850bd18ddcf932a",
+ "warning_and_error_lines_first_80": [
+  "0.00.078.133 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)",
+  "0.00.195.127 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+  "0.00.349.808 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect"
+ ],
+ "warning_and_error_lines_kept": 3,
+ "warning_and_error_lines_total": 3
+}

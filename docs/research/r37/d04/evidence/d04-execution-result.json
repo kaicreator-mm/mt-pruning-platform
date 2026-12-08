@@ -1,0 +1,450 @@
+{
+  "arms": {
+    "direct": {
+      "complete_sha256": "f94a90f50a12b40b32b83e82eabc3440cd7bca016c32675f382ea42f638238e2",
+      "corpus_chrf_pp": {
+        "fresh_my-zh": 24.105861109417038,
+        "fresh_zh-my": 32.98202563211505,
+        "retention_my-zh": 24.932724122468557,
+        "retention_zh-my": 35.10334364720967
+      },
+      "exact_repeats_all_equal": true,
+      "model_bytes": 11294002976,
+      "model_sha256": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44",
+      "runs_sha256": "9ac5a84e3a5584d4becce994fc514b1b4edb8c9acf33fde5ae6e237faf9b6e8b",
+      "vram_peak_mib": 11299
+    },
+    "donor": {
+      "complete_sha256": "7c78692f9c090b680c396987a4b747f253802a6943b2a8b46413995174cbda05",
+      "corpus_chrf_pp": {
+        "fresh_my-zh": 24.61795402862574,
+        "fresh_zh-my": 32.570390425177415,
+        "retention_my-zh": 24.878786159962015,
+        "retention_zh-my": 34.57430446376175
+      },
+      "exact_repeats_all_equal": true,
+      "model_bytes": 11294002976,
+      "model_sha256": "d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd",
+      "runs_sha256": "7b6bad041031474465afeb38149e1c51fffcfd831ce373920d348422c6a11451",
+      "vram_peak_mib": 11299
+    },
+    "fusion": {
+      "complete_sha256": "981c16ab40ea851024cc8b7e02e42ed21f11cd4a3fc0b6117504f47f5d254ce9",
+      "corpus_chrf_pp": {
+        "fresh_my-zh": 23.959368913028833,
+        "fresh_zh-my": 32.44237414065141,
+        "retention_my-zh": 24.9961638812914,
+        "retention_zh-my": 35.72018113669815
+      },
+      "exact_repeats_all_equal": true,
+      "model_bytes": 11294002976,
+      "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "runs_sha256": "a759a7bfdba5519c4b2813f4a8bebc6d96f500478a7aa902b6d581e8d5633766",
+      "vram_peak_mib": 11299
+    }
+  },
+  "budget": {
+    "cpu_cap_seconds": 1800,
+    "cpu_lease_seconds": 206.452,
+    "gpu_cap_seconds": 3600,
+    "gpu_lease_seconds": 350.041,
+    "leases": [
+      {
+        "batch": "r37-d04-bootstrap",
+        "kind": "cpu",
+        "rc": 1,
+        "wall_seconds": 140.305
+      },
+      {
+        "batch": "r37-d04-bootstrap-r2",
+        "kind": "cpu",
+        "rc": 1,
+        "wall_seconds": 2.147
+      },
+      {
+        "batch": "r37-d04-bootstrap-r3",
+        "kind": "cpu",
+        "rc": 1,
+        "wall_seconds": 2.146
+      },
+      {
+        "batch": "r37-d04-bootstrap-r4",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 4.151
+      },
+      {
+        "batch": "r37-d04-prepare",
+        "kind": "cpu",
+        "rc": 1,
+        "wall_seconds": 1.048
+      },
+      {
+        "batch": "r37-d04-bootstrap-r5",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 4.187
+      },
+      {
+        "batch": "r37-d04-prepare-r2",
+        "kind": "cpu",
+        "rc": 1,
+        "wall_seconds": 2.136
+      },
+      {
+        "batch": "r37-d04-venv-jinja2",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 5.94
+      },
+      {
+        "batch": "r37-d04-prepare-r3",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 33.515
+      },
+      {
+        "batch": "r37-d04-fusion",
+        "kind": "gpu",
+        "rc": 1,
+        "wall_seconds": 10.219
+      },
+      {
+        "batch": "r37-d04-test-r6",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 3.153
+      },
+      {
+        "batch": "r37-d04-bootstrap-r2",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 4.448
+      },
+      {
+        "batch": "r37-d04-fusion-r2",
+        "kind": "gpu",
+        "rc": 0,
+        "wall_seconds": 111.083
+      },
+      {
+        "batch": "r37-d04-direct",
+        "kind": "gpu",
+        "rc": 0,
+        "wall_seconds": 114.355
+      },
+      {
+        "batch": "r37-d04-donor",
+        "kind": "gpu",
+        "rc": 0,
+        "wall_seconds": 114.384
+      },
+      {
+        "batch": "r37-d04-score",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 2.144
+      },
+      {
+        "batch": "r37-d04-packet",
+        "kind": "cpu",
+        "rc": 0,
+        "wall_seconds": 1.132
+      }
+    ],
+    "new_free_generation_requests": 294,
+    "request_cap": 294
+  },
+  "comparisons": {
+    "direct_vs_fusion": {
+      "by_role": {
+        "fresh_my-zh": {
+          "candidate_chrf_pp": 24.105861109417038,
+          "ci95_high": 0.9683034037698435,
+          "ci95_low": -0.7263567482364287,
+          "control_chrf_pp": 23.959368913028833,
+          "delta": 0.14649219638820554,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "fresh_zh-my": {
+          "candidate_chrf_pp": 32.98202563211505,
+          "ci95_high": 1.398515911541223,
+          "ci95_low": -0.22050797411047274,
+          "control_chrf_pp": 32.44237414065141,
+          "delta": 0.539651491463637,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_my-zh": {
+          "candidate_chrf_pp": 24.932724122468557,
+          "ci95_high": 0.4454122145021901,
+          "ci95_low": -0.5456630534585786,
+          "control_chrf_pp": 24.9961638812914,
+          "delta": -0.06343975882284525,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_zh-my": {
+          "candidate_chrf_pp": 35.10334364720967,
+          "ci95_high": 0.5577242733525971,
+          "ci95_low": -2.0523878272589235,
+          "control_chrf_pp": 35.72018113669815,
+          "delta": -0.616837489488482,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        }
+      },
+      "gates": {
+        "gain_fresh": false,
+        "resource": true,
+        "retention_nondecreasing": false,
+        "semantic": false
+      },
+      "pass": false,
+      "semantic_detail": {
+        "abnormal_eos_rows": [],
+        "counts": {
+          "abnormal_eos_rows": 0,
+          "material_regression_rows": 2,
+          "new_serious_error_rows": 3,
+          "new_truncation_rows": 0,
+          "unresolved_hold_rows": 0
+        },
+        "material_regression_rows": [
+          "SNT.141724.3185",
+          "SNT.98557.11693"
+        ],
+        "new_serious_error_rows": [
+          "SNT.141724.3185",
+          "SNT.79134.5485",
+          "SNT.74857.15911"
+        ],
+        "new_truncation_rows": [],
+        "unresolved_hold_rows": []
+      }
+    },
+    "donor_vs_direct": {
+      "by_role": {
+        "fresh_my-zh": {
+          "candidate_chrf_pp": 24.61795402862574,
+          "ci95_high": 1.292611438827269,
+          "ci95_low": -0.14745126560189153,
+          "control_chrf_pp": 24.105861109417038,
+          "delta": 0.5120929192087011,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "fresh_zh-my": {
+          "candidate_chrf_pp": 32.570390425177415,
+          "ci95_high": 0.16599922539421139,
+          "ci95_low": -1.0566489514401205,
+          "control_chrf_pp": 32.98202563211505,
+          "delta": -0.4116352069376319,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_my-zh": {
+          "candidate_chrf_pp": 24.878786159962015,
+          "ci95_high": 0.9937973692832761,
+          "ci95_low": -1.3703234698428344,
+          "control_chrf_pp": 24.932724122468557,
+          "delta": -0.05393796250654148,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_zh-my": {
+          "candidate_chrf_pp": 34.57430446376175,
+          "ci95_high": -0.14631728303185532,
+          "ci95_low": -1.0696635190575257,
+          "control_chrf_pp": 35.10334364720967,
+          "delta": -0.5290391834479209,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        }
+      },
+      "gates": {
+        "gain_fresh": false,
+        "resource": true,
+        "retention_nondecreasing": false,
+        "semantic": false
+      },
+      "pass": false,
+      "semantic_detail": {
+        "abnormal_eos_rows": [],
+        "counts": {
+          "abnormal_eos_rows": 0,
+          "material_regression_rows": 3,
+          "new_serious_error_rows": 4,
+          "new_truncation_rows": 0,
+          "unresolved_hold_rows": 0
+        },
+        "material_regression_rows": [
+          "SNT.112703.15029",
+          "SNT.49886.13374",
+          "SNT.85069.11716"
+        ],
+        "new_serious_error_rows": [
+          "SNT.49886.13374",
+          "SNT.85069.11716",
+          "SNT.88000.443",
+          "SNT.60981.298"
+        ],
+        "new_truncation_rows": [],
+        "unresolved_hold_rows": []
+      }
+    },
+    "donor_vs_fusion": {
+      "by_role": {
+        "fresh_my-zh": {
+          "candidate_chrf_pp": 24.61795402862574,
+          "ci95_high": 1.4881086575753295,
+          "ci95_low": -0.09212930414637714,
+          "control_chrf_pp": 23.959368913028833,
+          "delta": 0.6585851155969067,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "fresh_zh-my": {
+          "candidate_chrf_pp": 32.570390425177415,
+          "ci95_high": 0.6911700395509003,
+          "ci95_low": -0.39524715848954595,
+          "control_chrf_pp": 32.44237414065141,
+          "delta": 0.1280162845260051,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 32,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_my-zh": {
+          "candidate_chrf_pp": 24.878786159962015,
+          "ci95_high": 1.0124607753572752,
+          "ci95_low": -1.34291594472594,
+          "control_chrf_pp": 24.9961638812914,
+          "delta": -0.11737772132938673,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        },
+        "retention_zh-my": {
+          "candidate_chrf_pp": 34.57430446376175,
+          "ci95_high": 0.038108793994973834,
+          "ci95_low": -2.5309697589176987,
+          "control_chrf_pp": 35.72018113669815,
+          "delta": -1.145876672936403,
+          "index_draw": "random.Random(seed).choices(range(n), k=n)",
+          "n": 16,
+          "resamples": 2000,
+          "seed": 127
+        }
+      },
+      "gates": {
+        "gain_fresh": false,
+        "resource": true,
+        "retention_nondecreasing": false,
+        "semantic": false
+      },
+      "pass": false,
+      "semantic_detail": {
+        "abnormal_eos_rows": [],
+        "counts": {
+          "abnormal_eos_rows": 0,
+          "material_regression_rows": 3,
+          "new_serious_error_rows": 6,
+          "new_truncation_rows": 0,
+          "unresolved_hold_rows": 0
+        },
+        "material_regression_rows": [
+          "SNT.49886.13374",
+          "SNT.85069.11716",
+          "SNT.98557.11693"
+        ],
+        "new_serious_error_rows": [
+          "SNT.49886.13374",
+          "SNT.79134.5485",
+          "SNT.85069.11716",
+          "SNT.88000.443",
+          "SNT.60981.298",
+          "SNT.74857.15911"
+        ],
+        "new_truncation_rows": [],
+        "unresolved_hold_rows": []
+      }
+    }
+  },
+  "contract_sha256": "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc",
+  "direct_pass_vs_fusion": false,
+  "donor_mechanism_proven": false,
+  "donor_pass_vs_fusion_and_direct": false,
+  "generation_requests_sent": 294,
+  "limits": "Frozen-threshold research evaluation with one independent blinded reviewer per group. Not human gold, not a product gate, not a release.",
+  "preflight_sha256": "77234508d0b905a9c77c52f67d5efb0e4083b6b350c3bbdbce9fd0f997b1567f",
+  "product_qualification": "NOT_ESTABLISHED",
+  "requests": 294,
+  "resource_gate": {
+    "direct": {
+      "decode_tokens_per_second": 113.91262430260518,
+      "decode_tokens_per_second_relative_to_fusion": 0.998238128010477,
+      "deployment_bytes": 11294002976,
+      "pass": true,
+      "prefill_ms_per_token": 0.4641206014854499,
+      "prefill_ms_per_token_relative_to_fusion": 1.0081467445486596,
+      "vram_peak_mib": 11299
+    },
+    "donor": {
+      "decode_tokens_per_second": 111.66153963156168,
+      "decode_tokens_per_second_relative_to_fusion": 0.9785114422127189,
+      "deployment_bytes": 11294002976,
+      "pass": true,
+      "prefill_ms_per_token": 0.4738339827103374,
+      "prefill_ms_per_token_relative_to_fusion": 1.0292458158441133,
+      "vram_peak_mib": 11299
+    },
+    "fusion": {
+      "decode_tokens_per_second": 114.11367799548688,
+      "decode_tokens_per_second_relative_to_fusion": 1.0,
+      "deployment_bytes": 11294002976,
+      "pass": true,
+      "prefill_ms_per_token": 0.4603700840131498,
+      "prefill_ms_per_token_relative_to_fusion": 1.0,
+      "vram_peak_mib": 11299
+    }
+  },
+  "review_rules": {
+    "abnormal_eos_row": "EOS with empty or degenerate output that the control does not have; gate needs zero",
+    "material_regression_row": "control judged an adequate translation of the source and candidate not; gate needs zero",
+    "new_serious_error_row": "serious_error(candidate) and not serious_error(control); gate needs zero",
+    "new_truncation_row": "candidate ended at the 640-token limit and control ended at EOS; gate needs zero",
+    "serious_error": "the blinded reviewer lists at least one of fact, entity, quantity, unit, role or negation for that output",
+    "unresolved_hold_row": "the reviewer marked HOLD for candidate or control and the two outputs differ; gate needs zero"
+  },
+  "review_verdict_sha256": {
+    "fresh_my-zh": "f6ed5fb0a3fefed47156188446d0bea8d0ce064387ae6330115f158db8f11dfd",
+    "fresh_zh-my": "efcc18cf0289ab0e44c81a46b18792c03b11c42f4cb8f1453dc19b601018a5ed",
+    "retention_my-zh": "c6ea174820d10c8d5b6d43710f65bdc8a71302b0c276609e736c71b1a52d2411",
+    "retention_zh-my": "8dbbb23a5e63af07eda4db491a20a9d846576ca5ddb7c0838a4e821fe98e439e"
+  },
+  "schema": "R37.1-D04-EXECUTION-RESULT-v1",
+  "score_result_sha256": "0eb90baac1f1e320aa137cfa89a84012f5e36040d9e94a2494da6383b3e1bbf4",
+  "significance_claim": false,
+  "status": "NO_GO"
+}

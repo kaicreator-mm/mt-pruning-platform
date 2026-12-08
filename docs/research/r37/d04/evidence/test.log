@@ -1,0 +1,38 @@
+test_bootstrap_is_deterministic_and_contract_drawn (__main__.BootstrapTests) ... ok
+test_identical_arms_give_zero_delta_and_interval (__main__.BootstrapTests) ... ok
+test_resampled_statistics_equal_literal_corpus_score (__main__.BootstrapTests) ... ok
+test_seed_reset_per_comparison (__main__.BootstrapTests) ... ok
+test_statistics_sum_equals_corpus_score (__main__.BootstrapTests) ... ok
+test_gain_gate (__main__.GateTests) ... ok
+test_nondecreasing (__main__.GateTests) ... ok
+test_output_flags (__main__.GateTests) ... ok
+test_canonical_request_hash (__main__.JournalTests) ... ok
+test_journal_rejects_arm_mismatch (__main__.JournalTests) ... ok
+test_journal_rejects_tampered_response (__main__.JournalTests) ... ok
+test_journal_validation_and_orphan_adoption (__main__.JournalTests) ... ok
+test_orphan_response_that_fails_the_response_check_is_not_adopted (__main__.JournalTests)
+A persisted answer the server's own account does not support is a stop, never a record. ... ok
+test_frozen_request_spec_is_the_body_of_the_contract_request (__main__.PrepareTests) ... ok
+test_request_body_mismatch_is_rejected (__main__.PrepareTests) ... ok
+test_deviation_is_rejected (__main__.ResponseCheckTests) ... ok
+test_server_account_of_the_frozen_request_is_accepted (__main__.ResponseCheckTests) ... ok
+test_blinding_is_a_bijection_per_role_and_stable (__main__.ReviewTests) ... ok
+test_hold_on_identical_outputs_is_not_unresolved (__main__.ReviewTests) ... ok
+test_identical_arms_pass_the_semantic_gate (__main__.ReviewTests) ... ok
+test_packet_uses_labels_only (__main__.ReviewTests) ... {"role": "fresh_zh-my", "rows": 1, "packet_sha256": "ebe24605a47769dd72f63e2e8de351c77e7b68ff34cf745c7ebe2f20a25dde41"}
+ok
+test_semantic_gate_counts_each_rule (__main__.ReviewTests) ... ok
+test_verdict_validation_rejects_unknown_category_and_missing_label (__main__.ReviewTests) ... ok
+test_bootstrap_matches_corpus_score_on_resamples (__main__.ScorePipelineTests) ... ok
+test_end_to_end_synthetic_scoring_directions_and_gates (__main__.ScorePipelineTests) ... {"all_exact_repeats_equal": true, "gain": {"direct_vs_fusion": true, "donor_vs_direct": false, "donor_vs_fusion": false}, "new_flag_ids_vs_fusion": [], "resource": {"direct": true, "donor": true, "fusion": true}, "retention": {"direct_vs_fusion": true, "donor_vs_direct": false, "donor_vs_fusion": true}}
+{"direct": {"fresh_my-zh": 100.0, "fresh_zh-my": 100.0, "retention_my-zh": 100.0, "retention_zh-my": 100.0}, "donor": {"fresh_my-zh": 92.06010430501493, "fresh_zh-my": 92.0313900557743, "retention_my-zh": 92.06010430501493, "retention_zh-my": 92.06010430501493}, "fusion": {"fresh_my-zh": 92.06010430501493, "fresh_zh-my": 92.0313900557743, "retention_my-zh": 92.06010430501493, "retention_zh-my": 92.06010430501493}}
+ok
+test_command_equals_the_recorded_r34_baseline_command (__main__.ServerLaunchTests) ... ok
+test_profile_flags_reject_an_absent_or_repeated_flag (__main__.ServerLaunchTests) ... ok
+test_profile_is_the_contract_profile_and_the_verifier_profile (__main__.ServerLaunchTests)
+Context, batch and n_cpu_moe are the frozen profile; the other flags are what the repository's R34 verifier demands. ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.194s
+
+OK
