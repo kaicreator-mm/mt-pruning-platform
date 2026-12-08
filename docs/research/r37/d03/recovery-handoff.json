@@ -1,0 +1,58 @@
+{
+  "schema": "R37.1-D03-RECOVERY-HANDOFF-v1",
+  "status": "BLOCKED_RESUMABLE_POWER_OUTAGE",
+  "exact_head": "a5ededbb71ba3b6ec629591c8b68d3d1916dd5f2",
+  "exact_tree": "343f3d54566a32f915a2ea8e79143ce066ae4bff",
+  "integration_base": "33ee7a3bb23a974f067816af8306f97f69543d8b",
+  "common_contract_sha256": "9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc",
+  "pack_id": "R37-D03-33ee7a3bb23a",
+  "dispatch_id": "R37-D03-1",
+  "d02_terminal": "#48/7495304804",
+  "host": "cc@192.168.100.200 (owner confirmed power outage/shutdown)",
+  "remote_workdir": "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1",
+  "remote_mutation_reconciliation": "UNKNOWN_PENDING_READBACK; initial SCP workdir exists, exact bootstrap failure point and any partial artifacts must be read before resume",
+  "failed_bootstrap": {
+    "batch": "r37-d03-bootstrap",
+    "lease_unit": "lease-20261207T204308Z-2382680",
+    "rc": 1,
+    "journal_command": "journalctl --user -u lease-20261207T204308Z-2382680 --no-pager",
+    "log_readback": "BLOCKED_POWER_OUTAGE",
+    "model_execution_observed": false
+  },
+  "network_evidence": [
+    "ssh: connect to host 192.168.100.200 port 22: No route to host",
+    "ssh: connect to host 192.168.100.200 port 22: Connection timed out",
+    "ping replies from 192.168.100.10: destination host unreachable",
+    "user confirmed V100 power outage/shutdown"
+  ],
+  "local_validation": {
+    "unit_tests": 9,
+    "unit_exit_code": 0,
+    "ast_files": 5,
+    "static_review_findings_addressed": [
+      "optimizer CPU/CUDA state comparison canonicalization and restored-state recheck",
+      "native expert-bank axis0 and full gate/up/down geometry",
+      "isolated-mode verify_terminal import",
+      "partial-result checkpoint/steps/events/hash binding for 6+5 resume",
+      "setup and checkpoint-inclusive wall time and cumulative peak measurement",
+      "training/export/native cross-artifact hash bindings"
+    ]
+  },
+  "d03_preflight": "NOT_RUN",
+  "direct_training": "NOT_RUN",
+  "donor_training": "NOT_RUN",
+  "physical_export": "NOT_RUN",
+  "d04_actual_evaluation": "NOT_RUN",
+  "gpu_minutes_observed": 0,
+  "peak_vram_mib": "NOT_RUN",
+  "runtime_technical_repairs": 0,
+  "next_actions": [
+    "After power/SSH recovery, read the failed bootstrap journal and workdir before any new stage; do not assume an empty or clean remote state.",
+    "Deploy exact LF git-archive sources, not Windows CRLF worktree files; rerun only incomplete bootstrap steps and verify donor bridge/fit-plan hashes.",
+    "Run fit-only preflight within a <=45min GPU lease; do not start optimizer training unless every phase passes.",
+    "Run direct updates0..5 then6..10, donor updates0..5 then6..10 with partial-result/hash authentication at each resume.",
+    "Run CPU physical exports, native /props-only load checks with zero generation, then verify_terminal cross-evidence/resource checks.",
+    "Only after independent D03 acceptance, integration and native D04 dependency readback may D04 be dispatched."
+  ],
+  "prohibitions": ["no other GPU", "no host reboot/kill by agent", "no deleting unknown remote artifacts", "no adapter-only export claim", "no evaluation data in preflight/training", "no output-driven plan change", "no D04 before D03 acceptance"]
+}

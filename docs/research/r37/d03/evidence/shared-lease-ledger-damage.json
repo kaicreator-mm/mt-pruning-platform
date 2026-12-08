@@ -1,0 +1,24 @@
+{
+  "damaged_line_length": 914,
+  "damaged_line_surviving_tail": "{\"time\":\"2026-12-08T04:55:22Z\",\"event\":\"acquire\",\"holder\":\"mt-r37-1-k3\",\"project\":\"mt-pruning-platform\",\"batch\":\"r37-d03-recovery-bootstrap\",\"kind\":\"cpu\",\"unit\":\"lease-20261208T045522Z-21966\",\"max_minutes\":10,\"gpu_used_mib\":0,\"mt_units\":\"\"\"\",\"mt_procs\":0,\"load1\":1.39}",
+  "damaged_physical_line": 1087,
+  "evidence_copy_normalization": "evidence/lease-history.jsonl holds the same rows with the 646 NUL bytes dropped, so the intact acquire row that follows them on physical line 1087 is present",
+  "known_lost_d03_entry": "acquire of lease-20261207T204308Z-2382680 (r37-d03-bootstrap, 2026-12-07T20:43:08Z), documented in issue #49 receipts",
+  "last_readable_entry_before_damage": "2026-12-07T20:21:00Z",
+  "ledger_bytes_at_scan": 364735,
+  "ledger_modified_by_this_task": false,
+  "ledger_owner": "audio-kg shared V100 lease tooling; reported, not repaired",
+  "ledger_path": "/home/cc/.cache/v100-shared-lease/history.ndjson",
+  "ledger_sha256_at_scan": "5a416ed9fd6b01bd968b85ffa7b1472b3d6e8a3fb69e50f1e596b52bb340ff44",
+  "next_readable_entry_after_damage": "2026-12-08T04:55:23Z",
+  "nul_run_count": 1,
+  "nul_runs": [
+    {
+      "length": 646,
+      "offset": 348495
+    }
+  ],
+  "physical_lines": 1135,
+  "schema": "R37.1-SHARED-LEASE-LEDGER-DAMAGE-v1",
+  "unreadable_interval": "every ledger entry written between the two timestamps above"
+}

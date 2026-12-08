@@ -1,0 +1,33 @@
+CHECKPOINT PHASE_START direct-0
+LOAD 0 254.1181640625
+LOAD 8 2076.0673828125
+LOAD 16 3800.0166015625
+LOAD 24 5548.7158203125
+LOAD 32 7297.4150390625
+LOAD 40 9021.3642578125
+LOAD 47 10659.75732421875
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 558, in <module>
+    main()
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 554, in main
+    train_arm(args.inputs, args.work, args.mode, args.start, args.updates, args.batch)
+  File "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/operator/train.py", line 396, in train_arm
+    _, target_hashes = mapping_and_targets(direct=model, cache=CACHE)
+TypeError: mapping_and_targets() got an unexpected keyword argument 'direct'
+CHECKPOINT PHASE_END direct-0 RC=1
+CHECKPOINT PHASE_START direct-0
+LOAD 0 254.1181640625
+LOAD 8 2076.0673828125
+LOAD 16 3800.0166015625
+LOAD 24 5548.7158203125
+LOAD 32 7297.4150390625
+LOAD 40 9021.3642578125
+LOAD 47 10659.75732421875
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "36c6fd778be8d5428806ea01b3209ffa55bbb51f7a0eb0c2ac5334882d0cd9be", "direction_grad_norms": {"my-zh": 0.8885894417762756, "zh-my": 0.3775102496147156}, "donor_seconds": 174.97071969099898, "event": "UPDATE_COMPLETE", "grad_norm": 1.017250418663025, "peak": {"allocated_mib": 11071.53857421875, "peak_allocated_mib": 11339.134765625, "peak_reserved_mib": 12216.0, "reserved_mib": 12216.0}, "update": 1, "wall_seconds": 200.71502920500006}
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "3ed276de6afc8a25cff4dd628f9415b8b2360a04ec68d4d56869e4c4a324cbdb", "direction_grad_norms": {"my-zh": 1.0894622802734375, "zh-my": 0.28648966550827026}, "donor_seconds": 346.49750911999945, "event": "UPDATE_COMPLETE", "grad_norm": 1.1574996709823608, "peak": {"allocated_mib": 11068.08544921875, "peak_allocated_mib": 11435.322265625, "peak_reserved_mib": 12582.0, "reserved_mib": 12582.0}, "update": 2, "wall_seconds": 372.7026931129999}
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "c852452b9196f54aa47c0e219118074f4f035fc52a6a84c3f185af24a8129f18", "direction_grad_norms": {"my-zh": 0.8364152312278748, "zh-my": 0.2878807485103607}, "donor_seconds": 516.7651052609995, "event": "UPDATE_COMPLETE", "grad_norm": 0.9128090143203735, "peak": {"allocated_mib": 11071.48388671875, "peak_allocated_mib": 11462.837890625, "peak_reserved_mib": 12938.0, "reserved_mib": 12938.0}, "update": 3, "wall_seconds": 543.4184121899998}
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "1739d66b9c2d42335ff95ae558ae43efba1a8e82bcf2f9a118b0de8539fa4653", "direction_grad_norms": {"my-zh": 0.9250978231430054, "zh-my": 0.3019450306892395}, "donor_seconds": 688.1461076459991, "event": "UPDATE_COMPLETE", "grad_norm": 0.9935550093650818, "peak": {"allocated_mib": 11074.30419921875, "peak_allocated_mib": 11479.197265625, "peak_reserved_mib": 13314.0, "reserved_mib": 13314.0}, "update": 4, "wall_seconds": 715.2463999940001}
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "e6c579071142193090ac3a2bf532ce02b702ad94ddc92e70858e0b11a714e80a", "direction_grad_norms": {"my-zh": 1.296416997909546, "zh-my": 0.38431602716445923}, "donor_seconds": 861.14782225, "event": "UPDATE_COMPLETE", "grad_norm": 1.3905433416366577, "peak": {"allocated_mib": 11072.26513671875, "peak_allocated_mib": 11479.197265625, "peak_reserved_mib": 13314.0, "reserved_mib": 13314.0}, "update": 5, "wall_seconds": 888.6994178790001}
+{"alpha": 0.0, "arm": "direct", "checkpoint_sha256": "317e2ef9e8752409a627ee225908158c4d922148661390d3e46b326787e147b9", "direction_grad_norms": {"my-zh": 0.6472110152244568, "zh-my": 0.10001128911972046}, "donor_seconds": 1031.6103444670011, "event": "UPDATE_COMPLETE", "grad_norm": 0.6598403453826904, "peak": {"allocated_mib": 11066.60888671875, "peak_allocated_mib": 11479.197265625, "peak_reserved_mib": 13314.0, "reserved_mib": 13314.0}, "update": 6, "wall_seconds": 1059.603744292}
+{"arm": "direct", "changed": 672, "peak": {"peak_allocated_mib": 11479.197265625, "peak_reserved_mib": 13314.0}, "status": "PARTIAL", "updates": 6, "wall_seconds": 1059.987857384}
+CHECKPOINT PHASE_END direct-0 RC=0
