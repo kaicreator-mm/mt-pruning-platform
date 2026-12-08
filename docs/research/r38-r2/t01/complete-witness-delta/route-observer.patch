@@ -1,0 +1,48 @@
+--- a/ggml-cuda.cu
++++ b/ggml-cuda.cu
+@@ -0,0 +1,2 @@
++#include <cstdio>
++#include <cstring>
+@@ -3524,0 +3527,2 @@
++    std::fprintf(stderr, "R38T01 CAPTURE_LAUNCH handle=%p chunk=%zu\n",
++                 (void *) graph->instances[idx].handle, idx);
+@@ -5107,0 +5112,3 @@
++                if (std::strcmp(glu->name, "ffn_swiglu-47") == 0) {
++                    std::fprintf(stderr, "R38T01 FUSED_MMVF3 up=%s gate=%s glu=%s\n", up->name, gate->name, glu->name);
++                }
+@@ -5554,0 +5562,15 @@
++                    for (int j = i; j <= i + nodes_to_skip; ++j) {
++                        const ggml_tensor * rt = cgraph->nodes[j];
++                        std::fprintf(stderr, "R38T01 ROUTE %d|%d|%d|%s|%s|%lld|%lld|%lld|%lld|%d\n",
++                            nodes_to_skip+1, j-i, cuda_ctx->curr_stream_no, rt->name, ggml_op_name(rt->op),
++                            (long long)rt->ne[0], (long long)rt->ne[1], (long long)rt->ne[2], (long long)rt->ne[3], (int)rt->type);
++
++                        const char * name = cgraph->nodes[j]->name;
++                        if (std::strcmp(name, "ffn_up-47") == 0 ||
++                            std::strcmp(name, "ffn_gate-47") == 0 ||
++                            std::strcmp(name, "ffn_swiglu-47") == 0 ||
++                            std::strcmp(name, "ffn_shared_out-47") == 0) {
++                            std::fprintf(stderr, "R38T01 FUSED_RANGE node=%s count=%d first=%s last=%s\n",
++                                         name, nodes_to_skip + 1, node->name, cgraph->nodes[i + nodes_to_skip]->name);
++                        }
++                    }
+@@ -5581,0 +5604,12 @@
++                if (ok) {
++                    std::fprintf(stderr, "R38T01 ROUTE 1|0|%d|%s|%s|%lld|%lld|%lld|%lld|%d\n",
++                        cuda_ctx->curr_stream_no, node->name, ggml_op_name(node->op),
++                        (long long)node->ne[0], (long long)node->ne[1], (long long)node->ne[2], (long long)node->ne[3], (int)node->type);
++                }
++                if (ok && (std::strcmp(node->name, "ffn_up-47") == 0 ||
++                           std::strcmp(node->name, "ffn_gate-47") == 0 ||
++                           std::strcmp(node->name, "ffn_swiglu-47") == 0 ||
++                           std::strcmp(node->name, "ffn_shared_out-47") == 0)) {
++                    std::fprintf(stderr, "R38T01 ORDINARY node=%s op=%s cols=%lld\n",
++                                 node->name, ggml_op_name(node->op), (long long) node->ne[1]);
++                }
+@@ -5616,0 +5651 @@
++            std::fprintf(stderr, "R38T01 REPLAY_LAUNCH handle=%p\n", (void *) instance);
+@@ -5701,0 +5737,2 @@
++    std::fprintf(stderr, "R38T01 GRAPH_BEGIN graph=%d capture=%d\n",
++                 (int) use_cuda_graph, (int) cuda_graph_update_required);
+@@ -5702,0 +5740 @@
++    std::fprintf(stderr, "R38T01 GRAPH_END\n");
