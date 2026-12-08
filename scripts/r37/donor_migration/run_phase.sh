@@ -16,13 +16,15 @@ case "$phase" in
     "$P" -I "$W/operator/train.py" direct "$W/inputs" "$W" "$batch" --start 0 --updates 6 >>"$log" 2>&1
     ;;
   direct-1)
-    "$P" -I "$W/operator/train.py" direct "$W/inputs" "$W" "$batch" --start 6 --updates 5 >>"$log" 2>&1
+    start=$("$P" -I -c "import json; print(json.load(open('$W/direct/partial-result.json'))['completed_updates'])")
+    "$P" -I "$W/operator/train.py" direct "$W/inputs" "$W" "$batch" --start "$start" --updates "$((11-start))" >>"$log" 2>&1
     ;;
   donor-0)
     "$P" -I "$W/operator/train.py" donor "$W/inputs" "$W" "$batch" --start 0 --updates 6 >>"$log" 2>&1
     ;;
   donor-1)
-    "$P" -I "$W/operator/train.py" donor "$W/inputs" "$W" "$batch" --start 6 --updates 5 >>"$log" 2>&1
+    start=$("$P" -I -c "import json; print(json.load(open('$W/donor/partial-result.json'))['completed_updates'])")
+    "$P" -I "$W/operator/train.py" donor "$W/inputs" "$W" "$batch" --start "$start" --updates "$((11-start))" >>"$log" 2>&1
     ;;
   export-direct)
     export CUDA_VISIBLE_DEVICES=""

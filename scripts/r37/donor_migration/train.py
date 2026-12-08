@@ -47,6 +47,17 @@ def write_json(path, value):
     return sha(path)
 
 
+def write_json_replace(path, value):
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(path)
+    return sha(path)
+
+
 def append_jsonl(path, value):
     with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n")
@@ -480,6 +491,24 @@ def train_arm(inputs, work, arm, start, updates, batch):
         checkpoint_sha = save_checkpoint(checkpoint_path, index + 1, arm, params, optimizer, initial_adapters, initial_hashes, target_hashes, frozen_hashes, plan_sha, donor_accounting)
         event = {"event": "UPDATE_COMPLETE", "arm": arm, "update": index + 1, "alpha": alpha, "grad_norm": grad_norm, "direction_grad_norms": step["direction_grad_norms"], "peak": step["peak"], "checkpoint_sha256": checkpoint_sha, "wall_seconds": donor_accounting["wall_seconds"], "donor_seconds": donor_accounting["donor_seconds"]}
         append_jsonl(events, event)
+        if index + 1 < 11:
+            write_json_replace(output / "partial-result.json", {
+                "schema": "R37.1-D03-TRAIN-RESULT-v1",
+                "status": "PARTIAL",
+                "arm": arm,
+                "completed_updates": index + 1,
+                "plan_sha256": plan_sha,
+                "preflight_sha256": sha(work / "preflight-result.json"),
+                "initial_hashes": initial_hashes,
+                "target_hashes": target_hashes,
+                "frozen_hashes": frozen_hashes,
+                "steps_sha256": sha(steps_path),
+                "checkpoint_sha256": checkpoint_sha,
+                "events_sha256": sha(events),
+                "wall_seconds": donor_accounting["wall_seconds"],
+                "donor_accounting": donor_accounting,
+                "peak": {"peak_reserved_mib": donor_accounting.get("peak_reserved_mib", 0.0), "peak_allocated_mib": donor_accounting.get("peak_allocated_mib", 0.0)},
+            })
         print(json.dumps(event, sort_keys=True), flush=True)
     final_step = start + updates
     donor_accounting["wall_seconds"] = previous_wall + time.monotonic() - process_started
@@ -505,7 +534,7 @@ def train_arm(inputs, work, arm, start, updates, batch):
         "events_sha256": sha(events),
         "limits": "Actual fit-only matched training, not export or quality. No evaluation data consumed."
     }
-    write_json(output / ("result.json" if final_step == 11 else "partial-result.json"), result)
+    write_json_replace(output / ("result.json" if final_step == 11 else "partial-result.json"), result)
     print(json.dumps({"status": result["status"], "arm": arm, "updates": final_step, "changed": changed, "peak": result["peak"], "wall_seconds": result["wall_seconds"]}, sort_keys=True), flush=True)
     del model, reader, teacher_reader
 
