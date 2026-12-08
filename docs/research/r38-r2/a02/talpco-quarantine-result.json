@@ -1,0 +1,59 @@
+{
+  "status": "ACTUAL_PUBLIC_CORPUS_QUARANTINE_NOT_ADMITTED",
+  "publisher": "TUFS Asian Language Parallel Corpus, Nomoto et al.",
+  "source": "https://github.com/matbahasa/TALPCo",
+  "commit": "eb4746249830e2c0a8b192a464a74616da3e0453",
+  "license": "CC-BY-4.0 declared by pinned README, attribution retained",
+  "assets": {
+    "data_myn.txt": {
+      "git_blob": "9aaa24c213396dc2356335679c1f5514f79cf570",
+      "sha256": "4558bb66fb9df8c1ecd26793e12e51a037af9aabf5290ca29b386dcfc7fdafd5",
+      "bytes": 156103
+    },
+    "data_myn-token.txt": {
+      "git_blob": "f2dd669aef18491c778b1a0d1fd2bb92b9f56627",
+      "sha256": "8a1d57ef8c3f681ca091cae1773cadd86b75afefdbcfa0f0da5f67e84c6d9ad6",
+      "bytes": 188242
+    },
+    "data_jpn.txt": {
+      "git_blob": "1760abbe06f0482c204275b011782a62d16a139f",
+      "sha256": "8d8cda0ec259bd94c5b7aa7e1b590dadbf6491969a3e7d65ccb9f6fd8888d26c",
+      "bytes": 80569
+    },
+    "readme.md": {
+      "git_blob": "fa93acd626e8afbd4070515e7a3dc5f35de2152a",
+      "sha256": "47ea899b57b39fa3b6b0b2345cc8fb3f1040d624417ccd1e984b1ca55fa99a39",
+      "bytes": 13102
+    }
+  },
+  "raw_aligned_ids": 1372,
+  "malformed_ids": [
+    "3045"
+  ],
+  "valid_nonempty_rows": 1371,
+  "distinct_normalized_myanmar_sentences": 1363,
+  "duplicate_excess_rows": 8,
+  "current_contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "exact_normalized_overlap_unique_sentences_by_role": {
+    "fit": 0,
+    "pilot": 0,
+    "fresh": 0,
+    "retention": 0,
+    "calibration": 0,
+    "selection": 0
+  },
+  "myanmar_normalized_character_buckets": {
+    "33-64": 691,
+    "1-16": 55,
+    "17-32": 612,
+    "65+": 13
+  },
+  "median_normalized_characters": 33,
+  "group_status": "sentence IDs not independent document/semantic groups; near/reverse/variant and full history overlap not cleared",
+  "token_file_lines": 15911,
+  "new_fit_groups_admitted": 0,
+  "new_eval_groups_admitted": 0,
+  "index_built": false,
+  "new_model_requests": 0,
+  "limits": "S1 candidate only; Japanese-centered, not Chinese translation truth. No text exported; exact metadata hash overlap is not private or near duplicate clearance; no training, index construction, evaluation or held reuse. Quarantine malformed record; independent grouping and reference/role review before admission."
+}
