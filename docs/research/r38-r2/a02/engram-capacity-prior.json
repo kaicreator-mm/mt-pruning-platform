@@ -1,0 +1,182 @@
+{
+  "base_bytes": 11294002976,
+  "collision_evidence": {
+    "2": {
+      "all_keys": 2636,
+      "heads": [
+        {
+          "active_rows": 2259,
+          "head": 0,
+          "recurring_collision_fraction": 0.07088607594936709,
+          "recurring_collision_keys": 56,
+          "recurring_contaminated_fraction": 0.2468354430379747,
+          "recurring_contaminated_keys": 195
+        },
+        {
+          "active_rows": 2267,
+          "head": 1,
+          "recurring_collision_fraction": 0.06962025316455696,
+          "recurring_collision_keys": 55,
+          "recurring_contaminated_fraction": 0.26962025316455696,
+          "recurring_contaminated_keys": 213
+        }
+      ],
+      "joint_collision_keys": 0,
+      "joint_recurring_contaminated": 0,
+      "recurring_keys": 790
+    },
+    "3": {
+      "all_keys": 5197,
+      "heads": [
+        {
+          "active_rows": 4807,
+          "head": 0,
+          "recurring_collision_fraction": 0.06234161175874303,
+          "recurring_collision_keys": 123,
+          "recurring_contaminated_fraction": 0.15306639635073493,
+          "recurring_contaminated_keys": 302
+        },
+        {
+          "active_rows": 4807,
+          "head": 1,
+          "recurring_collision_fraction": 0.05676634566649772,
+          "recurring_collision_keys": 112,
+          "recurring_contaminated_fraction": 0.151545869234668,
+          "recurring_contaminated_keys": 299
+        }
+      ],
+      "joint_collision_keys": 0,
+      "joint_recurring_contaminated": 0,
+      "recurring_keys": 1973
+    }
+  },
+  "decision": "Prioritize directional support and index granularity before increasing capacity; first 2.62M reference, 16.78M as potentially compatible second tier only after full asset accounting and actual admissible data. 67.11M/134.22M FP16 table-only exceed the sole X01 projection; no final-feasible label. This is not a selection, arm allocation or new experiment authority.",
+  "fit_only_direction_support": {
+    "my-zh": {
+      "groups": 55,
+      "response_tokens": 906,
+      "support": {
+        "2": {
+          "cross_group": 105,
+          "cross_group_fraction": 0.11589403973509933,
+          "positions": 906,
+          "same_direction_cross_group": 95,
+          "same_direction_fraction": 0.10485651214128035,
+          "unsupported_positions": 801
+        },
+        "3": {
+          "cross_group": 76,
+          "cross_group_fraction": 0.08388520971302428,
+          "positions": 906,
+          "same_direction_cross_group": 74,
+          "same_direction_fraction": 0.08167770419426049,
+          "unsupported_positions": 830
+        }
+      },
+      "tokens": 10682
+    },
+    "zh-my": {
+      "groups": 55,
+      "response_tokens": 7579,
+      "support": {
+        "2": {
+          "cross_group": 7469,
+          "cross_group_fraction": 0.9854862119013063,
+          "positions": 7579,
+          "same_direction_cross_group": 7355,
+          "same_direction_fraction": 0.9704446496899327,
+          "unsupported_positions": 110
+        },
+        "3": {
+          "cross_group": 6759,
+          "cross_group_fraction": 0.8918063069006466,
+          "positions": 7579,
+          "same_direction_cross_group": 6227,
+          "same_direction_fraction": 0.8216123499142367,
+          "unsupported_positions": 820
+        }
+      },
+      "tokens": 10475
+    }
+  },
+  "limits": "No actual new data/index/model runs, no model or gate changes. X01 projected only; all calculations exclude additional adapters, projections, gate, index metadata, runtime copies, alignment, other assets and allocator costs. 18 B/parameter inherited conservative table-only training accounting, not measured process RAM/VRAM. Direction support is prior fit-only statistics; response token imbalance is an exposure risk, not a proof of direction-specific loss imbalance. Need actual held coverage and causal/semantic checks.",
+  "new_admitted_groups": 0,
+  "new_model_requests": 0,
+  "new_updates": 0,
+  "old_layout": {
+    "concatenated_width": 128,
+    "conservative_table_train_bytes": 47185920,
+    "dtype": "FP16",
+    "embedding_dim_per_row": 32,
+    "heads_per_order": 2,
+    "layer": 15,
+    "limits": "Table only; gate, projections, activations, KV, base model and allocator excluded; actual runtime preflight mandatory. Not savings.",
+    "orders": [
+      2,
+      3
+    ],
+    "partitions": 4,
+    "rows_per_partition_by_order": {
+      "2": 8192,
+      "3": 32768
+    },
+    "table_parameters": 2621440,
+    "table_weight_bytes": 5242880,
+    "total_rows": 81920
+  },
+  "qualified_saving_bytes": 0,
+  "response_token_dose_ratio_zhmy_over_myzh": 8.36534216335541,
+  "source_pins": {
+    "docs/research/r38-r1/n01/fit-census-partitioned-result.json": "7acc3a831c9512340804f37046b0e589cbe9c9bd02f0e944775a51e240c8a46d",
+    "docs/research/r38-r1/x01/value-q8-result.json": "c739b28e1b1759f49e5883c1c11e640f6e6f0c1e415fbcf96c2994f0c4cfd9b9",
+    "docs/research/r38-r2/review-delta.json": "1939b48dca62f497fedd0a9c3cae3e34129aaa7734bfac08ec8b003ef3bb7ea4"
+  },
+  "status": "HISTORICAL_EVIDENCE_DERIVED_CAPACITY_PRIOR_NOT_N03_EXECUTION",
+  "tiers": [
+    {
+      "fp16_table_bytes": 5242880,
+      "minimum_additional_savings_beyond_x01_bytes": 0,
+      "minimum_deficit_without_savings_bytes": 5242880,
+      "parameters": 2621440,
+      "projected_headroom_before_other_assets_bytes": 41943040,
+      "projected_table_only_total_with_x01_bytes": 11252059936,
+      "scope": "TABLE_ONLY_PROJECTION_NOT_QUALIFICATION",
+      "table_only_actual_no_savings_total_bytes": 11299245856,
+      "table_only_training_bytes_18_per_parameter": 47185920
+    },
+    {
+      "fp16_table_bytes": 33554432,
+      "minimum_additional_savings_beyond_x01_bytes": 0,
+      "minimum_deficit_without_savings_bytes": 33554432,
+      "parameters": 16777216,
+      "projected_headroom_before_other_assets_bytes": 13631488,
+      "projected_table_only_total_with_x01_bytes": 11280371488,
+      "scope": "TABLE_ONLY_PROJECTION_NOT_QUALIFICATION",
+      "table_only_actual_no_savings_total_bytes": 11327557408,
+      "table_only_training_bytes_18_per_parameter": 301989888
+    },
+    {
+      "fp16_table_bytes": 134217728,
+      "minimum_additional_savings_beyond_x01_bytes": 87031808,
+      "minimum_deficit_without_savings_bytes": 134217728,
+      "parameters": 67108864,
+      "projected_headroom_before_other_assets_bytes": -87031808,
+      "projected_table_only_total_with_x01_bytes": 11381034784,
+      "scope": "TABLE_ONLY_PROJECTION_NOT_QUALIFICATION",
+      "table_only_actual_no_savings_total_bytes": 11428220704,
+      "table_only_training_bytes_18_per_parameter": 1207959552
+    },
+    {
+      "fp16_table_bytes": 268435456,
+      "minimum_additional_savings_beyond_x01_bytes": 221249536,
+      "minimum_deficit_without_savings_bytes": 268435456,
+      "parameters": 134217728,
+      "projected_headroom_before_other_assets_bytes": -221249536,
+      "projected_table_only_total_with_x01_bytes": 11515252512,
+      "scope": "TABLE_ONLY_PROJECTION_NOT_QUALIFICATION",
+      "table_only_actual_no_savings_total_bytes": 11562438432,
+      "table_only_training_bytes_18_per_parameter": 2415919104
+    }
+  ],
+  "x01_projected_saving_bytes": 47185920
+}
