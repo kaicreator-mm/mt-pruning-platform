@@ -1,0 +1,90 @@
+{
+  "actual_calls": {
+    "cached": 2,
+    "comparisons": 2,
+    "full": 2
+  },
+  "candidate_adoption": "REJECT_THIS_CANDIDATE_UNDER_FROZEN_GATE",
+  "case_comparisons": [
+    {
+      "finite": true,
+      "kind": "main_0",
+      "max_abs_logit": 0.0,
+      "pass_gate": true,
+      "same_argmax": true
+    },
+    {
+      "finite": true,
+      "kind": "main_1",
+      "max_abs_logit": 0.4365234375,
+      "pass_gate": false,
+      "same_argmax": true
+    }
+  ],
+  "controller_admission": 7558411652,
+  "exit_code": 2,
+  "job": "job_01M9DTJ28M0033V73ZWXTR4Y65",
+  "lease_release": {
+    "active_state": "failed",
+    "batch": "r38-r2-l01-kv-forced-prefix-v1",
+    "control_pid": "0",
+    "cpu_nsec": 53735603000,
+    "event": "release",
+    "exec_status": "2",
+    "holder": "r38-r2-l01-kv-forced-prefix-v1",
+    "kind": "gpu",
+    "memory_peak_bytes": 875405312,
+    "project": "mt-pruning-platform",
+    "rc": 2,
+    "result": "exit-code",
+    "sub_state": "failed",
+    "time": "2026-12-09T16:38:23Z",
+    "tree_terminated": true,
+    "unit": "lease-20261209T163539Z-1859134",
+    "wall_ms": 163846
+  },
+  "limits": "No causal localization or all-arm parity/quality claim. Original full-prefix reference retained. Actual two timings only; no generalized speedup. Canonical diagnostic consumed, no rerun or changed threshold.",
+  "load_peak": {
+    "peak_allocated_mib": 10815.32763671875,
+    "peak_reserved_mib": 10858.0
+  },
+  "memory": {
+    "peak_allocated_mib": 10940.33935546875,
+    "peak_reserved_mib": 11028.0
+  },
+  "new_generation_requests": 0,
+  "original_caps": {
+    "cached": 84,
+    "comparisons": 72,
+    "full": 48
+  },
+  "planned_updates": 110,
+  "receipt_sha256": {
+    "FUSION_OFF-my-zh.json": "e0e0127bc4ec43d8ad69246e9d79790245465ffc8c9d339a67789ee292a1426a",
+    "attempt.json": "5d5b953a9f978c8a5b495e9b03791bdf7ac4dd4b43c5255720a2568cbc53774a",
+    "load-resource.json": "a95df4418c8324eb1416327c9f8485ea73890295b9db32f7c6f3b82261df37c7",
+    "op-001.attempt.json": "6a5f9f093ad2586d93b056e38831497e4f32bd12bea0cb6fc031e857c041e068",
+    "op-001.result.json": "b28b8cbffeaa9e6b55a89cc4cfc1fa2bf5d4ff530d86e264fa937b7ab60b8e68",
+    "op-002.attempt.json": "93f0449cdb7a312f91fb462fcacfc989292ce23e367f9eb62496d0c1d9dd8c2c",
+    "op-002.result.json": "1189d6fb44644ba64b1d75596b3857af0ca3a40d9f806f1c76551a7a64f0091a",
+    "op-003.attempt.json": "d865f0822b059398d9d1ea2c495439aec4fdd624af1ed7039134d909291bb588",
+    "op-003.result.json": "0ab8a30dd53a26ba50d8124aea5122de629ffd05043273938adc28825e1c9b65",
+    "op-004.attempt.json": "94852d5193a7f0889cbb660ae482dda104ac937f27909cea077e7e434cf89ac0",
+    "op-004.result.json": "b16f9c8b5f2474ef57c621e029da4ef65dee673407bd7e22eb95711007875d31",
+    "op-005.attempt.json": "e45e46a0d0e71e1b36fd80c6c96472c688117618dc803015172dad8952062cfe",
+    "op-005.result.json": "6c68235d09bc09f5ef61a17aa719b90dc1674f33254cc3de2eaf616e1e4a103b",
+    "op-006.attempt.json": "0f793cbc900dc92a7cf8bae3ae8f3ed432d492e706d143682137776e1537a4dc",
+    "op-006.result.json": "1e1273d106cb712c4d9401e05a032a545cddadb9d7430170ba11c5a9a740d6ef",
+    "runtime-identity.json": "67d38642b23ed9055a98131194d74ad9f45cde9efa666779f2b8b06420c18de2",
+    "terminal.json": "6319c3209c1a42f4c43be3258659e87fde7d198360ab83e5e90ae6fae74fb39e"
+  },
+  "remaining_training": "HOLD_EVALUATOR_FEASIBILITY",
+  "review": 7557898867,
+  "scope": "FUSION_OFF fixed fit group ALT_ARTICLE:141897 only; stop-first",
+  "status": "HOLD_NUMERICAL_OR_ARGMAX_MISMATCH",
+  "training_updates": 10,
+  "wall_seconds": {
+    "cached": 5.568952243003878,
+    "full": 10.000551668999833
+  }
+}
