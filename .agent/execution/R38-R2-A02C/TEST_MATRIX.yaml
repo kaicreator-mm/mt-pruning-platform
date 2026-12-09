@@ -1,0 +1,12 @@
+{
+  "actual_required": true,
+  "checks": [
+    "exact 12 metadata/evidence identities",
+    "110 fit and 144 eval roles, direction/group balance, no cross-role collision",
+    "reviewed request and reference binding",
+    "existing bounded historical evidence, no overclaim",
+    "current fit and existing evaluation source assets pinned, availability/rights conflict fail closed",
+    "negative tests for eval train/role promotion, collision, missing asset and rights"
+  ],
+  "no_provider_ci_claim": true
+}
