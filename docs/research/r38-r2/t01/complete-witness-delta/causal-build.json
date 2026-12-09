@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_CAUSAL_WITNESS_COMPILED_NOT_RUN",
+  "source_sha256": "926eb57d73a7ec387a1e8b60b8ae29c591affe3f92c2a21df21aa87ab38d5338",
+  "executable_sha256": "7e1bb3200ee02b5cbf15a98fdcafa205a6f472a5f99a1dc9ed7786a7a18bc787",
+  "command": [
+    "/home/cc/.cache/mt-pruning/r20-r1/conda/bin/x86_64-conda-linux-gnu-g++",
+    "-std=c++17",
+    "-O2",
+    "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/include",
+    "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/ggml/include",
+    "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/causal-build-v1/direct.cpp",
+    "-L/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+    "-lllama",
+    "-lggml",
+    "-lggml-cpu",
+    "-lggml-cuda",
+    "-lggml-base",
+    "-Wl,-rpath-link,/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+    "/home/cc/.cache/mt-pruning/r20-r1/conda/targets/x86_64-linux/lib/stubs/libcuda.so",
+    "-ldl",
+    "-o",
+    "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/causal-build-v1/direct"
+  ],
+  "compile_log_sha256": "4164c8047d26bac9defb43841f25e0425de7070726f3707666a2d06769e1bd7b",
+  "model_configs": 0
+}

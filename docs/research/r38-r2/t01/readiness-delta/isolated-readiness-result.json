@@ -1,0 +1,115 @@
+{
+  "kind": "isolated_actual_flock_mocked_resource_observations",
+  "cases": [
+    {
+      "mode": "pre",
+      "rc": 76,
+      "attempt_reserved": false,
+      "shared_history_unchanged": true,
+      "acquired_prefix_released": true,
+      "observation_rows": [
+        {
+          "ready": false,
+          "load1": 6.1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        }
+      ]
+    },
+    {
+      "mode": "post",
+      "rc": 76,
+      "attempt_reserved": false,
+      "shared_history_unchanged": true,
+      "acquired_prefix_released": true,
+      "observation_rows": [
+        {
+          "ready": true,
+          "load1": 1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        },
+        {
+          "ready": false,
+          "load1": 6.1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        }
+      ]
+    },
+    {
+      "mode": "lock",
+      "rc": 76,
+      "attempt_reserved": false,
+      "shared_history_unchanged": true,
+      "acquired_prefix_released": true,
+      "observation_rows": [
+        {
+          "ready": true,
+          "load1": 1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        },
+        {
+          "event": "LOCK_ACQUISITION_STOP",
+          "rc": 76
+        }
+      ]
+    },
+    {
+      "mode": "residual",
+      "rc": 75,
+      "attempt_reserved": false,
+      "shared_history_unchanged": true,
+      "acquired_prefix_released": true,
+      "observation_rows": [
+        {
+          "ready": true,
+          "load1": 1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        },
+        {
+          "event": "LOCK_ACQUISITION_STOP",
+          "rc": 1
+        }
+      ]
+    },
+    {
+      "mode": "ready",
+      "rc": 0,
+      "attempt_reserved": false,
+      "shared_history_unchanged": true,
+      "acquired_prefix_released": true,
+      "observation_rows": [
+        {
+          "ready": true,
+          "load1": 1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        },
+        {
+          "ready": true,
+          "load1": 1,
+          "gpu_used_mib": 0,
+          "gpu_apps": 0,
+          "mt_procs": 0,
+          "free_bytes": 20000000000
+        }
+      ]
+    }
+  ],
+  "model_configurations": 0
+}

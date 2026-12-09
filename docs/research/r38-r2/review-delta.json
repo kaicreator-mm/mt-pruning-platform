@@ -1,0 +1,195 @@
+{
+  "schema": "mt-pruning/r38-r2-focused-review-delta/v1",
+  "source_review": "#30/7530307041",
+  "status": "PENDING_FOCUSED_INDEPENDENT_ACCEPTANCE",
+  "p1_01": {
+    "local_receipt": "PROVISIONAL_LOCAL_PACKED_RESEARCH",
+    "whole_native_before_c01": "NOT_ESTABLISHED_OR_HOLD",
+    "required_local": [
+      "actual matched packed bidirectional results",
+      "actual isolated native operator on exact same inputs and deployment-rounded weights",
+      "actual causal index/mask/gather and pre-add residual",
+      "exact unsupported zero",
+      "exact matched observer/no-observer control",
+      "local resource receipts"
+    ],
+    "consume": "N04 to N05; N05 as candidate input to C01 only; no full native model admission",
+    "c01_required_positive": [
+      "L02",
+      "N05",
+      "T01"
+    ],
+    "c01_requires": "actual complete whole-native numerical/causal/cache/context/resource gates and independent exact result acceptance; local bridge never substitutes"
+  },
+  "p1_02": {
+    "recipe_matrix": {
+      "F00": {
+        "loop": false,
+        "engram": false,
+        "description": "single-pass no-memory matched training reference; declared common active adapter seam if required"
+      },
+      "F10": {
+        "loop": true,
+        "engram": false,
+        "description": "selected learned Loop, no memory"
+      },
+      "F01": {
+        "loop": false,
+        "engram": true,
+        "description": "selected Engram, single pass"
+      },
+      "F11": {
+        "loop": true,
+        "engram": true,
+        "description": "selected learned Loop and Engram"
+      },
+      "MC": {
+        "loop": true,
+        "engram": false,
+        "description": "F11 same Loop, replace learned memory with distinct nonmemory dense adapter; exact active trainable DOF matched to F11, no dormant/padding/frozen count; report actual compute difference"
+      },
+      "LC": {
+        "loop": false,
+        "engram": true,
+        "description": "F11 same Engram, replace recurrent block computation with one-pass nonrecurrent learned processing; match actual trainable adapter DOF to F11 and executed useful compute to F11, no repeated state/idle or dummy operations"
+      }
+    },
+    "matching": {
+      "all_six": "Same exact Fusion weights, common training source groups, token exposure, optimizer, update count and seeds/initialization policy; same prompt/decode, active parameter inventory and actual execution cost. Factorial arms differ in enabled mechanisms, document effective DOF/cost differences. MC and LC are distinct trained controls, not substitutes or duplicate labels.",
+      "parameter": "MC and LC exact unique trainable scalar DOF count equal F11, including allocated trainable table entries and projections, shared parameters counted once; no deliberately dormant padding or frozen weights counted. Record actual accessed/nonzero-gradient/updated coverage separately by direction (sparse entries need not all update). Freeze exact adapter shapes and identity at C02. If no genuine matched control feasible, HOLD.",
+      "compute": "LC matches F11 actual executed useful operator FLOPs on the same frozen lengths and positions within predeclared relative 5% per direction in both PP and TG, and training executed useful FLOPs within 5% on same token dose; derive from real executed op trace shapes/visits, report actual PP/TG/wall/VRAM and bytes separately. No dummy work, no masked calls counted as executed, no post-output tolerance change. MC compute not asserted equal; actual recorded. LC uses useful nonrecurrent one-pass processing on frozen backbone with trainable adapter, no extra backbone training, no hidden repeated state or padding. Count actual inference prefill/decode and training operator execution, not theoretical nominal FLOPs.",
+      "negative": "Unmeasured matching, unequal active parameters, non-useful work, failed compute tolerance or incomplete controls => HOLD; no capacity/compute attribution or C04 promotion."
+    },
+    "C02": {
+      "recipe_preflight": [
+        "F00",
+        "F10",
+        "F01",
+        "F11",
+        "MC",
+        "LC"
+      ],
+      "fit_interventions": [
+        "F11_WRONG",
+        "F11_MASKED"
+      ],
+      "fit_correct": "F11 itself",
+      "pilot_arms": [
+        "B",
+        "H",
+        "H_WRONG",
+        "LOOP_H"
+      ],
+      "pilot_groups_per_direction": 8,
+      "pilot_main_requests": 64,
+      "diagnostic_fit_requests_max": 16,
+      "configuration_ceiling": 12,
+      "outer_request_ceiling": 256,
+      "rule": "Actual fit-only teacher-forced preflight for six recipes and correct/wrong/masked memory; actual independent pilot 8 groups per direction, lawful source-supported hint H, unrelated/incorrect H_WRONG, LOOP_H fixed nontrained real enabled Loop path with same H, no zero-gate masquerade. If LOOP_H cannot legally run, record NOT_RUN and do not claim pilot interaction; original pilot positive or actual trainable gap must still be established, no absent mandatory recipe control. All failures count. Freeze six recipes, actual matching/steps/tokens and native feasibility before C03."
+    },
+    "C03": {
+      "trained_arms": [
+        "F00",
+        "F10",
+        "F01",
+        "F11",
+        "MC",
+        "LC"
+      ],
+      "configuration_ceiling": 6,
+      "optimizer_steps_ceiling": 6000,
+      "new_free_generation_requests": 0,
+      "rule": "Six complete checkpoints; same frozen training dose; no reuse unless exact identity, no post-output selection/swapping.",
+      "dose": "One common integer step count s>0 for each of six recipes, 6*s<=6000, same group/token exposure and <=4096 aggregate tokens/update; C02 fit preflight steps separately counted within 200. Actual allocation frozen before output."
+    },
+    "C04": {
+      "arms": [
+        "B",
+        "H",
+        "F00",
+        "F10",
+        "F01",
+        "F11",
+        "MC",
+        "LC"
+      ],
+      "B": "original frozen Fusion K64 no hint",
+      "H": "same B with pre-frozen ordinary lawful automated source-supported hint; same template and length controls, not complete reference answer or oracle",
+      "required_r1_arms": [
+        "B",
+        "H",
+        "F00",
+        "F10",
+        "F01",
+        "F11"
+      ],
+      "matched_controls": [
+        "MC",
+        "LC"
+      ],
+      "groups": {
+        "zh-my": {
+          "fresh": 32,
+          "retention": 16
+        },
+        "my-zh": {
+          "fresh": 32,
+          "retention": 16
+        }
+      },
+      "main_requests": 768,
+      "diagnostic_failure_retry_max": 32,
+      "effective_request_ceiling": 800,
+      "outer_request_ceiling": 1152,
+      "configuration_ceiling": 11,
+      "k128": "NOT_IN_C04; mandatory separately Q01, no substitution for H/MC/LC",
+      "required_comparators": [
+        "B",
+        "F00",
+        "F10",
+        "F01",
+        "MC",
+        "LC"
+      ],
+      "inherited_e01_gain_comparators": [
+        "B",
+        "F00",
+        "F10",
+        "F01"
+      ],
+      "rule": "All eight full matched rows on identical 96 groups, no absent/replaced or unlike arm, preserve original E01 fresh +1 one direction and nondecrease both for each inherited comparator, retention both nondecrease, factual/termination/no HOLD and resource gates. MC/LC also require paired fresh nondecrease both directions and >=+1 in at least one direction for each comparison, retention both nondecrease, same guards and witnessed matching; no mechanistic claim without control benefit. Compare H for ordinary lower-cost equivalent alternative: if H matches/exceeds F11 in both fresh and retention directions with same guards and lower measured end-to-end cost, no complex architecture net gain and no R2 positive C04. Incomplete/uncertain comparison HOLD. Separate predeclared four-group diagnostics (16) plus failure/retry (<=16) within <=32, do not omit main rows. Interaction only from F00/F10/F01/F11 with paired directional CI. No post-output swaps, no extra K128.",
+      "diagnostic_configurations": [
+        "F11_WRONG",
+        "F11_MASKED",
+        "F11_UNRELATED"
+      ],
+      "diagnostic_group_rule": "Freeze four separate diagnostic fit-only groups (2/direction), each with F11 correct plus the three named intervention variants; 16 requests, leaving at most 16 diagnostic failure/retry requests, all counted within inherited 32. No new training, no main-panel row replacement. Report natural no-hit/collision categories on the frozen main panel and exact causal probes; if category absent explicitly report absent, no new held samples. Diagnostic variants are configuration slots, not hidden free arms.",
+      "main_configuration_count": 8
+    }
+  },
+  "p2_01": {
+    "fusion_asset_bytes": 11294002976,
+    "k128_asset_bytes": 18236702240,
+    "x01_projected_saving_bytes": 47185920,
+    "x01_qualified_saving_bytes": 0,
+    "fp16_table_tiers_bytes": [
+      5242880,
+      33554432,
+      134217728,
+      268435456
+    ],
+    "rule": "Before each expensive tier, enumerate exact base, table, projection, adapters, indexes, metadata, runtime copies, other persistent assets, conservative alignment and uncertainty. Bind one lawful in-scope plausible physical savings route; calculate projected upper bound and actual verified asset bytes independently. Projected X01 45MiB is not measured deployment saving. Quant route requires source/layout/native numerical qualification; sparse calls do not save bytes. PROJECTED_FEASIBLE_NOT_QUALIFIED only if credible conservative projected total <=Fusion; otherwise QUALITY_ONLY_RESEARCH or scoped NO_GO. Actual complete asset gate later; no expanded removal or quant axes, no assumed savings."
+  },
+  "p2_02": {
+    "adaptive": "Actual useful executed expert/visit calls lower, both direction fresh/retention nondecrease, zero new severe/termination/repetition and no unresolved HOLD; TG>=1.05×fixed anchor and PP<=anchor OR PP<=.95×anchor and TG>=anchor. Original resource floors against Fusion unchanged. No joint interaction without matched factorial.",
+    "routing": {
+      "F01_FULL_TARGET": "Q01_ELIGIBLE_IF_ALL_OTHER_GATES",
+      "F01_PARTIAL_RESEARCH": "Q01_NOT_RUN_Q02_NOT_RUN",
+      "F01_NO_GO": "Q01_NOT_RUN_Q02_NOT_RUN",
+      "F01_HOLD": "Q01_BLOCKED_NONTERMINAL",
+      "Q01_TERMINAL_NEGATIVE": "Q02_NOT_RUN",
+      "Q01_HOLD": "Q02_BLOCKED_NONTERMINAL",
+      "Z01": "consume actual all terminal receipts including partial/NOT_RUN; HOLD never terminal"
+    }
+  }
+}

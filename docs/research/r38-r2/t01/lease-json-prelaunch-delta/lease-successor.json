@@ -1,0 +1,45 @@
+{
+  "status": "PROPOSED_T01_LEASE_SUCCESSOR_NOT_ACTIVE",
+  "original_claim": 7535430736,
+  "original_review": "#30/7535294409",
+  "original_owner": "#30/7535388132",
+  "original_integration": "3ab1c63835d50aa8801a02594c1e177fcdd67433",
+  "original_jit": "f1d47d6470622c53937c64fd11bccef16179c139",
+  "anchor_sha256": "e668cc882e57247c48ced0a384a7e10cd8932a8515b4df77f3da94efa680d774",
+  "initial_checkpoint_sha256": "121caf1fdbf1f745ffac6e6172cc3ad7a1b92dfe6307fdfc1a3b4c54bc7075e0",
+  "authority_sha256": "84bdf865a1ab5e14053d8f9fff5f3be96e2895d0e6ea0f6fc86be84d2c577ee0",
+  "initial_checkpoint_comment": 7535719480,
+  "bound_plan_sha256": "180bb06ce2096812645103bbec32a584deadc2ba5cb7c14ab6012c123456a752",
+  "old_lease_sha256": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+  "candidate_lease_sha256": "94d860a07defdbc509018b231def86be58ec115deacfda0503ec7d4bf59442e3",
+  "candidate_path": "/home/cc/.cache/mt-pruning/r38-r2-t01-lease-json-candidate-v1/candidate.sh",
+  "old_prelaunch_receipt_line_sha256": [
+    "018b49e0cdfd85631d9704ecc1a711865851a2788acf7c7569ef5018055f5ab0",
+    "d52c09117ba82c532ba042e988aa06a101fb6414ef71768d067d2bdbc4fbac91"
+  ],
+  "cap": 38,
+  "consumed_before": 9,
+  "remaining": 29,
+  "runtime_scripts": {
+    "lease_successor.py": "72e80d7d9fd124a7687857a6c6ba10e9d34297f96a9575816f61abaf78610d77",
+    "dispatch_lease_successor.py": "8195ae49baf808ad72b75803ed807d8999bfb044287cf93eafffc72025d21284",
+    "launch_lease_successor.py": "218403da3d4ab4c0e5d3472288b16bec4d6c1822986f15c70aabee3730c128bb"
+  },
+  "evidence_sha256": {
+    "lease-json.patch": "3d8b5d53be35e42ad69974abac6fc6c97884621b2e85a6a848de85472dd8e0c8",
+    "result.json": "14049fc96bb1cff4261f412d66b433d33ca52ab556aa5ff35522cfc9a86dd419",
+    "actual-fixture.json": "fd8f06af1915d68e40dd97c46d87989c22a36fa1892b40301ca194411162386c",
+    "actual_lease_fixture.py": "457b498164b95926c241d2fb34459cc8def7d7026964863596b3bca6a12629b2",
+    "actual-lease-receipts.ndjson": "881aa0ae0e43f05fcab8f1067e29c40538f23aaa2f4f62a3a71b3f639492eed6",
+    "exact_guard_fixture.py": "e57b8d271dfb7607a224ba092921b3f8b971384feb5e62e1da93e0174d54ac8c",
+    "exact-guard-result.json": "eee3fd86552f80a5a9db8c68fc9211061e47e39d26489d05ff0b9bad5a4513f8",
+    "exact-guard-release.json": "302b5b30628d4d62f69ffb4d9b856652b499b91096d36f5b2c3f8e8fc8693086"
+  },
+  "coordination": "#27/7535857074",
+  "model_candidate_changed": false,
+  "model_plan_changed": false,
+  "new_model_configurations": 0,
+  "new_updates": 0,
+  "new_generation_requests": 0,
+  "activation": "Exact independent ACCEPT_SCOPED, owner activation for maintenance only, live active-lease-successor.json on dedicated maintenance branch. Original integration/JIT/claim and genesis authority remain unchanged. Original trusted verifier required on both hosts plus maintenance verifier. No reinitialization; every unique -s1 unit may be attempted once only. Same neutral/project locks and 15-minute lease. Fail closed on missing or inconsistent receipts, previous failed attempt, any technical gate. No second candidate or budget change."
+}

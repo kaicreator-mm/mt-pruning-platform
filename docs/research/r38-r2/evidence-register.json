@@ -1,0 +1,195 @@
+{
+  "base": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+  "trees": {
+    "integration": "884a25939c42a6fde17a4247c130705b38f9a78f",
+    "L01": "9cbe8e2ea39b4c8a2ac3f0bd2d070af15b817cc3",
+    "N02": "8a88588b4cf148e6732e97430b34264a1e6c92e5"
+  },
+  "refs": {
+    "integration": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+    "L01": "e398118e60f5ce911937650dc41126829cb957c6",
+    "N02": "fc0c27b0a21c0e302077ae3f43ffed881a1459df"
+  },
+  "prior_terminal": {
+    "A01": {
+      "issue": 69,
+      "receipt": 7524180373
+    },
+    "N01": {
+      "issue": 68,
+      "receipt": 7525582745
+    },
+    "D01": {
+      "issue": 71,
+      "receipt": 7525611356,
+      "disposition": "NO_GO"
+    },
+    "M01": {
+      "issue": 72,
+      "receipt": 7525618019,
+      "disposition": "NO_GO"
+    },
+    "X01": {
+      "issue": 75,
+      "receipt": 7525623911
+    }
+  },
+  "prior_holds": {
+    "L01": 70,
+    "N02": 67,
+    "C01": "NOT_RELEASED",
+    "C02": "NOT_RELEASED"
+  },
+  "prior_receipts": [
+    7528791310,
+    7529010190,
+    7529294543
+  ],
+  "evidence": [
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r38-r1/r38-r1-task-dag.json",
+      "blob": "ea94d071f95df7f3b6443e24c34a7526ca2d8cde",
+      "sha256": "3e784d6cef6ce595ea7d2caa5efc22e7692f0f1c341c346b2c1ee079d7b4642b",
+      "use": "R1 contract immutable",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r38-r1/runtime-delta/runtime-delta.json",
+      "blob": "b1bf7caf44cdec74893b8d819fb2c09bca9e1f44",
+      "sha256": "2c1b7d51ace598819022dca384512ea3d65569664f9f7874cf69ea22ea9340bc",
+      "use": "strict technical gates",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r38-r1/runtime-delta/activation.json",
+      "blob": "873a45e9c168dcb23fc809b78b60e8eb65088f08",
+      "sha256": "b58c2d185bda249a03ec08065797bda234fdfc54153fcf22144821599c3d7855",
+      "use": "time/authority boundaries",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r38-r1/a01/final-research-contract.json",
+      "blob": "9b6e0f2475f1f5e9322f5a602608a3c143b6b612",
+      "sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+      "use": "data roles; 110 fit groups",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r38-r1/n01/result.md",
+      "blob": "7111db8cde485fcbd23c1ef93e7159b4dbb784cd",
+      "sha256": "87cbfb7bbb58bfcfc2b71cb9691972c639caf4d74560667e8007d933ac2397c9",
+      "use": "N01 index support/collision; one baseline geometry",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r34/a03-hy-mt3-architecture.md",
+      "blob": "6ae54cbc9a9963b355980d48886ed11b0a894843",
+      "sha256": "da1b2db515c9ae7cbd0b5e3cda91c630a668d4fb5fe56b815c99d363f517921b",
+      "use": "actual 48-layer geometry and bytes",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r34/wave03-task-mechanism-substitution.md",
+      "blob": "6aa87299612260bb93d84fe16f7e2502a947924a",
+      "sha256": "6852f975e78ea107db2f7a003065982e6551abca7a254245f3b07e782c18a0b0",
+      "use": "functional gap and cost evidence",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r33/wave19-full-block-loop-native-terminal.md",
+      "blob": "62c35fdee0316c637bb38654ae4822eda2445141",
+      "sha256": "bdd0bbb003bc516f8c23d2239ee4048918117a595a8ba6bda3cef9640130e61f",
+      "use": "untrained quality negative",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "integration",
+      "commit": "d80a0e63d1b96aec1282281e683bff9ca55b3b3f",
+      "path": "docs/research/r33/wave24-la2-directional-signal-audit.md",
+      "blob": "55be4715cd0d322b03ff6d9bdd29cd42b002c0ed",
+      "sha256": "5d4566053d5e08f392fbbfa6269a018f1e1787a09c8bb199a4196d683f5ef180",
+      "use": "trained direction evidence; not qualification",
+      "status": "ACCEPTED_INTEGRATION_INPUT"
+    },
+    {
+      "ref": "L01",
+      "commit": "e398118e60f5ce911937650dc41126829cb957c6",
+      "path": "docs/research/r38-r1/l01/prospective-native-result.json",
+      "blob": "71b33b869e245392068c036a30796ca9898104a2",
+      "sha256": "01ecf2267cc19994973ffc115084a73f0a72609c206c2a70f7d87c305d8bba96",
+      "use": "global numerical failure",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "L01",
+      "commit": "e398118e60f5ce911937650dc41126829cb957c6",
+      "path": "docs/research/r38-r1/l01/paired-zero-localization-summary.json",
+      "blob": "349c285e8252dd7dc4a46c5682a3adb49dcd1dae",
+      "sha256": "d8f522802f761211a152cf97945d5b01420846b9c65c8de02759026fec840730",
+      "use": "L47 observed boundary",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "L01",
+      "commit": "e398118e60f5ce911937650dc41126829cb957c6",
+      "path": "docs/research/r38-r1/l01/shared-ffn-diagnosis-summary.json",
+      "blob": "067fe689cb7fbf72161a3b3d65b358516bcd932d",
+      "sha256": "95dc1a5ad213fd984046d0cd7147a2c4f985c0a8b916e85ae335965d8b9f995a",
+      "use": "observer perturbation and FP64 reference",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "L01",
+      "commit": "e398118e60f5ce911937650dc41126829cb957c6",
+      "path": "docs/research/r38-r1/l01/trained-bridge-summary.json",
+      "blob": "9bf3f573b52dc1fb84179271c5edb899041eeec2",
+      "sha256": "43ce7eec3b1b9dc0c7ba5ab8f220c173ce69c43b5ce1d4926fa92074e8c089d7",
+      "use": "actual local bridge pass; global hold",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "N02",
+      "commit": "fc0c27b0a21c0e302077ae3f43ffed881a1459df",
+      "path": "docs/research/r38-r1/n02/trained-bridge-summary.json",
+      "blob": "99a58bf681f15fa8b8224d6cf7ceee8940dcbeb6",
+      "sha256": "b18d382786f9bd02d2fee7fd395c59edaac219ab88ea6a1f9831198e7435495a",
+      "use": "actual local bridge/index/gather pass; global hold",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "N02",
+      "commit": "fc0c27b0a21c0e302077ae3f43ffed881a1459df",
+      "path": "docs/research/r38-r1/n02/trained-export-result.json",
+      "blob": "1eef13932173deb49b1cb3cdbb20009f1295949b",
+      "sha256": "7a9f3f4750402a86c607cdd304117bb75cc6c82ab24b1b4a480f89e2632faec4",
+      "use": "two-step training; no quality proof",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    },
+    {
+      "ref": "N02",
+      "commit": "fc0c27b0a21c0e302077ae3f43ffed881a1459df",
+      "path": "docs/research/r38-r1/n02/prospective-native-result.json",
+      "blob": "f559e51cf0005aa9b322f141fd649eeb98e342a0",
+      "sha256": "759641db5534ff507f3fc9d62157cd4322a7d9ebcc8d3e313ffdfa270c8664b4",
+      "use": "global zero/reject failure",
+      "status": "UNMERGED_ACTUAL_RESEARCH_EVIDENCE_NOT_ACCEPTANCE"
+    }
+  ],
+  "rule": "R00 reconciles current native issues, pending branches, claims and budget; no historical rewrite, no automatic reuse of positive qualification, no merge of unreviewed branch, no duplicate execution. R1 remains active until explicit transition."
+}

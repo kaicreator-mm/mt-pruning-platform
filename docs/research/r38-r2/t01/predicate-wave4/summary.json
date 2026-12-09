@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_COMMON_L47_MEMORY_RANGE_REJECTION_ESTABLISHED_REPAIR_SCOPE_PENDING",
+  "activation": "ca20f5dd0b73dbcd0e228d5b167c9dd47668c196",
+  "claim": "#96/7533054269",
+  "build_job": "job_01M9BW6SX400N8FK8DQQ2BBSVG",
+  "build_lease_wall_ms": 12193,
+  "build_rc": 0,
+  "gpu_job": "job_01M9BWDYVW0093H6R9EYW02QFV",
+  "gpu_lease_wall_ms": 45678,
+  "gpu_rc": 0,
+  "leases_tree_terminated": true,
+  "failed_prelaunch_ssh_job": "job_01M9BW7PC800PRC8F3C2PGB1PB",
+  "prelaunch_readback_job": "job_01M9BWDG2800A8WKT4SH6KJZDG",
+  "prelaunch_readback": "WITNESS_DIR_ABSENT; no prior lease event or launch ledger",
+  "receipt_hashes": {
+    "build-v1/plan.json": "67e843e12e1c5cbff3c631582e8444ba0baf0faf307eb93c92d90c0cb7faa997",
+    "build-v1/result.json": "6bfce77c99ceeca4e35954c78ed46a932224a17064597a143f91edfd8eecd99f",
+    "witness-v1/plan.json": "5ab2ae841a8a9c52951827eeb9d6ff3b38cdf24686dc4954708cfc978ad1729a",
+    "witness-v1/result.json": "113ffa035b5b8af71275efb1bc7655a8f22adc72582afc7b5cd00f7d307bebb2",
+    "witness-v1/launch-ledger.ndjson": "f19e5171df1dca87ca2385596bfb675187b4a62253aad3576af7b1f805faf06b"
+  },
+  "consumed": 9,
+  "cap": 17,
+  "diagnostic_remaining": 0,
+  "repair_reserved_not_authorized": 8,
+  "actual_exact_output_hashes": 975,
+  "observed_positions_per_arm": 6,
+  "original_stage": "ELIGIBLE",
+  "loop_zero_stage": "MEMORY_RANGE",
+  "engram_zero_stage": "MEMORY_RANGE",
+  "overlap_input": "ffn_norm-47",
+  "overlap_output": "ffn_swiglu-47",
+  "consumers": [
+    "ffn_gate-47",
+    "ffn_up-47"
+  ],
+  "subgraph_and_shape_pass_all": true,
+  "repair_executed": false,
+  "new_training_updates": 0,
+  "new_free_generation_requests": 0,
+  "prior_global_gate": "HOLD .002 not repaired",
+  "limits": "Actual rejecting predicate at six positions per arm. Memory-range rejection explains dispatch choice; exact allocator origin and causal numerical repair not yet verified. No candidate execution, no model qualification. No diagnostic configurations remaining."
+}

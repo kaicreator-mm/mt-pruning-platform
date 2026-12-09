@@ -1,0 +1,2453 @@
+{
+  "status": "ACTUAL_HISTORICAL_EVIDENCE_INDEX_PARTIAL",
+  "source_hashes": {
+    "r34/wave02-functional-evidence.json": "42442134cfca86c62f55017d010782d1721aff913fe3a06c2c2ad39be1871d2f",
+    "r34/a03-hy-mt3-architecture.md": "da1b2db515c9ae7cbd0b5e3cda91c630a668d4fb5fe56b815c99d363f517921b",
+    "r34/wave03-task-and-cost-evidence.json": "4e6a13114980eb76f28ff82bfd120e1f21fb2f703ed1eedec51da56d0a56fd87",
+    "r33/wave24-la2-directional-signal-audit.md": "5d4566053d5e08f392fbbfa6269a018f1e1787a09c8bb199a4196d683f5ef180",
+    "r33/wave19-full-block-loop-native-terminal.md": "bdd0bbb003bc516f8c23d2239ee4048918117a595a8ba6bda3cef9640130e61f"
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "geometry": "dense",
+      "historical_route_associations": {},
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.094829,
+          "fusion": 0.128008,
+          "s214": 0.120205,
+          "s250": 0.11246
+        },
+        "zh-my/decode": {
+          "base": 0.063907,
+          "fusion": 0.097997,
+          "s214": 0.083688,
+          "s250": 0.098256
+        },
+        "my-zh/prefill": {
+          "base": 0.065719,
+          "fusion": 0.099267,
+          "s214": 0.085489,
+          "s250": 0.098683
+        },
+        "my-zh/decode": {
+          "base": 0.060652,
+          "fusion": 0.081042,
+          "s214": 0.073217,
+          "s250": 0.081041
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 1,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9876250629788077,
+          "layer": 1,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9972942530906829,
+          "layer": 1,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 2,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.972826755227429,
+          "layer": 2,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9943082183828517,
+          "layer": 2,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 3,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.942612667562037,
+          "layer": 3,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9830912486080746,
+          "layer": 3,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": {
+        "mean_error": 0.4960063702509396,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 1.0000000076478384,
+          "deleted": 0.6502249837929823,
+          "redistribution": 0.798004973813017,
+          "retained_representation": 1.0000000004328646
+        },
+        "sources": 4
+      },
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 4,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.970714258976544,
+          "layer": 4,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9989797628693535,
+          "layer": 4,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 5,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9642906794123902,
+          "layer": 5,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.98729495168635,
+          "layer": 5,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 6,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9700930656181713,
+          "layer": 6,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9990591426346231,
+          "layer": 6,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 7,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9710165486812289,
+          "layer": 7,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9962068301250789,
+          "layer": 7,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 8,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9715981315915343,
+          "layer": 8,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9972182442130458,
+          "layer": 8,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 9,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9485579034365013,
+          "layer": 9,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9993955204509003,
+          "layer": 9,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 10,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9353100937766764,
+          "layer": 10,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9902155955602456,
+          "layer": 10,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 11,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9732518201829388,
+          "layer": 11,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9953926557685725,
+          "layer": 11,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 12,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9445807491430518,
+          "layer": 12,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9956970450215644,
+          "layer": 12,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 13,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9680968890842844,
+          "layer": 13,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9966583512009761,
+          "layer": 13,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 14,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9523947823630822,
+          "layer": 14,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9755590286962834,
+          "layer": 14,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 15,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9563070031919224,
+          "layer": 15,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9961002843258138,
+          "layer": 15,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "historical_same_state_oracle": {
+        "mean_error": 0.37381394217000674,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 1.0000000136595228,
+          "deleted": 0.7383800571179517,
+          "redistribution": 0.6767888611158459,
+          "retained_representation": 0.9999999990820632
+        },
+        "sources": 4
+      },
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.232433,
+          "fusion": 0.276127,
+          "s214": 0.260815,
+          "s250": 0.260271
+        },
+        "zh-my/decode": {
+          "base": 0.243551,
+          "fusion": 0.312769,
+          "s214": 0.29391,
+          "s250": 0.280017
+        },
+        "my-zh/prefill": {
+          "base": 0.247996,
+          "fusion": 0.314329,
+          "s214": 0.291926,
+          "s250": 0.29016
+        },
+        "my-zh/decode": {
+          "base": 0.198131,
+          "fusion": 0.244677,
+          "s214": 0.228547,
+          "s250": 0.229865
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 16,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9560259415537752,
+          "layer": 16,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9936782738764561,
+          "layer": 16,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 17,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9470566701582879,
+          "layer": 17,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9985134580523292,
+          "layer": 17,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 18,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.8378045577868188,
+          "layer": 18,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9890727885097318,
+          "layer": 18,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 19,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.8643065711650525,
+          "layer": 19,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9247612388837879,
+          "layer": 19,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 20,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9186259968517011,
+          "layer": 20,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9236924253980452,
+          "layer": 20,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 21,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9485643244920334,
+          "layer": 21,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9944634480233107,
+          "layer": 21,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 22,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9263394382573231,
+          "layer": 22,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9604721962913204,
+          "layer": 22,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 23,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9535346463202183,
+          "layer": 23,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9837625844467189,
+          "layer": 23,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 24,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9550219431220981,
+          "layer": 24,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9179650403038098,
+          "layer": 24,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 25,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9738199512504262,
+          "layer": 25,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9421721372995627,
+          "layer": 25,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 26,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.970451381400933,
+          "layer": 26,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.4939957228484243,
+          "layer": 26,
+          "top8_abs_overlap": 4,
+          "top8_train_sign_agreement": 6
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 27,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9937003847524748,
+          "layer": 27,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.861439261712134,
+          "layer": 27,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 28,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9823951548311105,
+          "layer": 28,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9407640722527995,
+          "layer": 28,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 29,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9807095381950947,
+          "layer": 29,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.8719817414342141,
+          "layer": 29,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 30,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9826307298204227,
+          "layer": 30,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9130676683169746,
+          "layer": 30,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": {
+        "mean_error": 0.42908924434615026,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 0.9999999935677948,
+          "deleted": 0.4561674489813443,
+          "redistribution": 0.8876558970469199,
+          "retained_representation": 1.000000000533992
+        },
+        "sources": 4
+      },
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 31,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9881715022228236,
+          "layer": 31,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9829326289366289,
+          "layer": 31,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.27539,
+          "fusion": 0.323975,
+          "s214": 0.299481,
+          "s250": 0.335531
+        },
+        "zh-my/decode": {
+          "base": 0.311053,
+          "fusion": 0.36331,
+          "s214": 0.33868,
+          "s250": 0.363625
+        },
+        "my-zh/prefill": {
+          "base": 0.332228,
+          "fusion": 0.365886,
+          "s214": 0.34326,
+          "s250": 0.402141
+        },
+        "my-zh/decode": {
+          "base": 0.25438,
+          "fusion": 0.30143,
+          "s214": 0.264963,
+          "s250": 0.349886
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 32,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9897780431631968,
+          "layer": 32,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9123546649403544,
+          "layer": 32,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 33,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9876461128895158,
+          "layer": 33,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9439761567271113,
+          "layer": 33,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": {
+        "mean_error": 0.33769452661619315,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 0.8749999845593369,
+          "deleted": 0.5582740047257218,
+          "redistribution": 0.8846733548298933,
+          "retained_representation": 1.0000000000536864
+        },
+        "sources": 4
+      },
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 34,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9822244166620123,
+          "layer": 34,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9383073206005701,
+          "layer": 34,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 35,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9696656266913242,
+          "layer": 35,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.955033156437289,
+          "layer": 35,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 36,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9737545177953919,
+          "layer": 36,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9568685331274782,
+          "layer": 36,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 37,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9886358883688163,
+          "layer": 37,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9487418887561159,
+          "layer": 37,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 38,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9829660224300947,
+          "layer": 38,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9808599770132307,
+          "layer": 38,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 39,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9916336500848256,
+          "layer": 39,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9852508129169067,
+          "layer": 39,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 40,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9872155903566493,
+          "layer": 40,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9679871087888702,
+          "layer": 40,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 41,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9928812355248863,
+          "layer": 41,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.988082193039605,
+          "layer": 41,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 42,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9910097509097661,
+          "layer": 42,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9875044723677293,
+          "layer": 42,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 43,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9916428360969882,
+          "layer": 43,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9851414484396058,
+          "layer": 43,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 44,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9888802565433379,
+          "layer": 44,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9733210811780318,
+          "layer": 44,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 45,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9918872255006528,
+          "layer": 45,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9773517531159569,
+          "layer": 45,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 46,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9912403379182706,
+          "layer": 46,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.975655400933803,
+          "layer": 46,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    },
+    {
+      "layer": 47,
+      "geometry": "moe64_top8_shared",
+      "historical_route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9899239053749281,
+          "layer": 47,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9867636062283255,
+          "layer": 47,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "historical_same_state_oracle": null,
+      "teacher_relative_layer_metric": "PENDING_SOURCE_HOST_REAGGREGATION",
+      "teacher_relative_band_context": {
+        "zh-my/prefill": {
+          "base": 0.385717,
+          "fusion": 0.455291,
+          "s214": 0.429564,
+          "s250": 0.4518
+        },
+        "zh-my/decode": {
+          "base": 0.419594,
+          "fusion": 0.490816,
+          "s214": 0.451169,
+          "s250": 0.501285
+        },
+        "my-zh/prefill": {
+          "base": 0.43544,
+          "fusion": 0.538145,
+          "s214": 0.461232,
+          "s250": 0.617976
+        },
+        "my-zh/decode": {
+          "base": 0.289842,
+          "fusion": 0.377956,
+          "s214": 0.309567,
+          "s250": 0.479624
+        }
+      },
+      "band_context_not_layer_measurement": true,
+      "causal_language_function": "UNKNOWN",
+      "new_admitted_fit_cal_observations": 0
+    }
+  ],
+  "historical_layer_rows": 29184,
+  "historical_route_layer_count": 47,
+  "historical_same_state_oracle_layers": [
+    3,
+    15,
+    30,
+    33
+  ],
+  "candidate_hypotheses": {
+    "loop": [
+      {
+        "window": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "structure": "contiguous",
+        "why": "legacy actual fixed two-visit baseline with known mixed direction and prior negative quality"
+      },
+      {
+        "window": [
+          3
+        ],
+        "structure": "local_repeat",
+        "why": "early same-state oracle signal indicates a distinct region worth fit-only testing, not recurrence benefit"
+      },
+      {
+        "window": [
+          30,
+          31,
+          32,
+          33
+        ],
+        "structure": "contiguous",
+        "why": "late-middle oracle evidence at L30 and L33 suggests comparison of distinct state region, not proven window"
+      }
+    ],
+    "engram": [
+      {
+        "layout": [
+          4
+        ],
+        "why": "early Myanmar lexical/segmentation hypothesis, no causal ownership claim"
+      },
+      {
+        "layout": [
+          15
+        ],
+        "why": "legacy actual local trained memory bridge"
+      },
+      {
+        "layout": [
+          4,
+          15
+        ],
+        "why": "early+mid equal total table budget hypothesis"
+      }
+    ],
+    "selection_status": "HYPOTHESES_ONLY_NOT_ADMITTED_OR_RANKED_BY_HELD_OUTPUTS; final shortlist before L01/N04 requires lawful fit/cal and exact A01 gate"
+  },
+  "historical_limits": "Source-balanced historical exposed cohorts, no new inference, no raw payload rehash. Directional mass correlation is routing association only; no same-input cross-layer equivalence or semantic expert ownership.",
+  "new_teacher_calls": 0,
+  "new_model_requests": 0,
+  "new_training_updates": 0,
+  "new_fit_cal_groups": 0
+}

@@ -1,0 +1,128 @@
+{
+  "status": "EXACT_FORMAT_REPRODUCTION_CANDIDATE_PASS_NOT_DEPLOYED",
+  "original_sha256": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+  "candidate_sha256": "94d860a07defdbc509018b231def86be58ec115deacfda0503ec7d4bf59442e3",
+  "patch_sha256": "3d8b5d53be35e42ad69974abac6fc6c97884621b2e85a6a848de85472dd8e0c8",
+  "cases": [
+    {
+      "case": "empty",
+      "original": {
+        "\"locks_all_free\"": {
+          "valid": false,
+          "column": 74,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": false,
+          "column": 114,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": false,
+          "column": 334,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire\"": {
+          "valid": false,
+          "column": 187,
+          "error": "Expecting ',' delimiter"
+        }
+      },
+      "candidate": {
+        "\"locks_all_free\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": true
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire\"": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "case": "r38-a,r38-b",
+      "original": {
+        "\"locks_all_free\"": {
+          "valid": false,
+          "column": 74,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": false,
+          "column": 114,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": false,
+          "column": 334,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire\"": {
+          "valid": false,
+          "column": 187,
+          "error": "Expecting ',' delimiter"
+        }
+      },
+      "candidate": {
+        "\"locks_all_free\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": true
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire\"": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "case": "r38-\"x\"\\y",
+      "original": {
+        "\"locks_all_free\"": {
+          "valid": false,
+          "column": 74,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": false,
+          "column": 114,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": false,
+          "column": 334,
+          "error": "Expecting ',' delimiter"
+        },
+        "\"event\":\"acquire\"": {
+          "valid": false,
+          "column": 187,
+          "error": "Expecting ',' delimiter"
+        }
+      },
+      "candidate": {
+        "\"locks_all_free\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire_refused\"": {
+          "valid": true
+        },
+        "\"format\":\"v100-shared-lease/1\"": {
+          "valid": true
+        },
+        "\"event\":\"acquire\"": {
+          "valid": true
+        }
+      }
+    }
+  ],
+  "format_cases": 12,
+  "actual_lease_started": false,
+  "shared_script_modified": false
+}

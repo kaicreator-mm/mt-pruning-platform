@@ -1,0 +1,56 @@
+{
+  "status": "ACTUAL_READ_ONLY_HISTORICAL_LOOKUP_COVERAGE_PASS",
+  "rows": [
+    {
+      "arm": "zero",
+      "source": "prospective-native-v1",
+      "original_log_sha256": "5c127a8c1f7a6f67631252a9fa6c08c3ecbdc98f66d82c4382d3a0d8d9b30bb2",
+      "filtered_lookup_log_sha256": "41f13aa41d75ada8a192d32dd88fce3c443f1d5bc0dbc96998155334fadc12c3",
+      "lookup_batches": 939,
+      "accepted_indices": 4554
+    },
+    {
+      "arm": "zero",
+      "source": "trained-bridge-v1",
+      "original_log_sha256": "9e8ec7166afa456aea901c85001324d7017bbb56eb9b1bdbdccc046175afae21",
+      "filtered_lookup_log_sha256": "41f13aa41d75ada8a192d32dd88fce3c443f1d5bc0dbc96998155334fadc12c3",
+      "lookup_batches": 939,
+      "accepted_indices": 4554
+    },
+    {
+      "arm": "reject",
+      "source": "prospective-native-v1",
+      "original_log_sha256": "d30a245e768ba62485d5b2098d629aff4950dfc774f75d4a1ce571589892680f",
+      "filtered_lookup_log_sha256": "af9fbf2e47ef6ba8808661cb16b41e44151f8c6f4c62076594847904f87a34e5",
+      "lookup_batches": 939,
+      "accepted_indices": 0
+    },
+    {
+      "arm": "reject",
+      "source": "trained-bridge-v1",
+      "original_log_sha256": "db6fb14b6366128a409b5b85e38d5b6e6e8b8780748a7b5c801b148839ae018a",
+      "filtered_lookup_log_sha256": "af9fbf2e47ef6ba8808661cb16b41e44151f8c6f4c62076594847904f87a34e5",
+      "lookup_batches": 939,
+      "accepted_indices": 0
+    },
+    {
+      "arm": "trained",
+      "source": "prospective-native-v1",
+      "original_log_sha256": "fdfea0dc928b2fc209a2d96a086c239c0c10058cc17e030a17a9dae3d1420b4e",
+      "filtered_lookup_log_sha256": "7850deb4820dfc822afc4ab7a4acf407abdeb31241304855d195e9cca7f5e9fd",
+      "lookup_batches": 1003,
+      "accepted_indices": 8092
+    },
+    {
+      "arm": "trained",
+      "source": "trained-bridge-v1",
+      "original_log_sha256": "10516fb8f0e684378525e5a41d830fa4595ac3f8a8ca77c99d958f186dd6d786",
+      "filtered_lookup_log_sha256": "7850deb4820dfc822afc4ab7a4acf407abdeb31241304855d195e9cca7f5e9fd",
+      "lookup_batches": 1003,
+      "accepted_indices": 8092
+    }
+  ],
+  "panel_sha256": "dd5fefba93c58dfa84f999b09d3ecbc572352b766560e1f9fe7e175208ff18ce",
+  "model_configurations": 0,
+  "limits": "Source-host read-only hash and filtered technical log extraction; lightweight jump check, no model load. Historical coverage only."
+}

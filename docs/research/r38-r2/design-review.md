@@ -1,0 +1,25 @@
+# ADS 4.19.0 scoped independent review handoff
+
+Author is controller/designer, not independent reviewer. Owner direction #30/7529659498. Exact candidate subject = product-scope.md + architecture-research.md + task-dag.json/md + evidence-register.json + this handoff and affected tests. Integration base d80a0e63d1b96aec1282281e683bff9ca55b3b3f; no previous R1 contract, source or ledger modified. Material Product change requires Product Review; owner-authorized exact Product Freeze before L2 research; L2 research envelope does not freeze a winning architecture. F01 after actual evidence is final architecture freeze. No native issues/claims/merge/activation until acceptance and explicit transition. Existing R1 claims/holds not automatically closed. A1 manual, Delivery-First, actual native DAG forward/reverse readback, exact JIT/Claim and required concern review. Batch compatible evidence; no repeated historical review.
+
+## Designer self-adversarial check (not independent acceptance)
+- Wrong objective: successful model load/gradient not equivalent to translation quality; full target requires real adaptive compute and both learned mechanisms, final both-direction K128/Fusion comparison, original native200 and #13, total asset gate.
+- Prior evidence laundering: reference 16 immutable blobs; unmerged L01/N02 research results not accepted; original .002 fail and local .005 pass coexist; no retrospective relabel.
+- Unbounded scaling: row/dim/position and Loop window/depth axes sequential, finite candidates and update/request/token caps; larger memory beyond initial tiers separately reviewed; 10k/100k/1M corpus ceilings conditional, no claim data exists.
+- Confounded gains: equal data/parameter/compute controls, actual native and packed separate, same common panel; 2x2 ablation and interaction, no synergies inferred from local gain.
+- Myanmar asymmetry: explicit source/target phase, rare/common and directional coverage/gradient/quality, no pooled average. Myanmar normalization index only, no input tokenizer changes.
+- Data leakage: A02 source-group/near/reverse/variant disjoint; Omni eval-only, private #13/native200 protected; actual independent reference; no teacher-as-truth, no hidden donor.
+- False compression: actual total deployable bytes <=Fusion, less than K128; report active execution, KV, table/projection/runtime copy bytes, latency and VRAM, not theoretical sparse masks.
+- Runtime bypass: T01 diagnostic then one conditional repair only, no new repair authority until exact scoped admission; C01 all technical gates. Packed exploration can proceed without native adoption. No other backend precision sweep.
+- Optional-route deadlock/false success: explicit terminal-only M02/P01 at J01, C04 positive mandatory; optional M02 negative -> partial only, Q01 cannot promote. Z01 requires actual terminal; HOLD is nonterminal, no fake close.
+- Resource authority conflation: time unlimited only; #27 per-lease, no GPU concurrency, separate data/teacher/#13/release rights. Finite proposed request and training ceilings require independent review; no reset old spend, JIT exact allocation and failures count.
+- Adoption race: R00 current graph/claim reconciliation before model dispatch; old R1 live until authorized actual transition; independent review not replaced by author's tests. No unrelated source change.
+- Incomplete evidence: no model, runtime or corpus execution here. No actual claim of optimal architecture, candidate quality, native issue materialization, accepted review, CI or formal qualification.
+
+## Review request
+Reconstruct exact subject from GitHub, verify pinned ADS version, source hashes, branch diff, product gate semantics, evidence inheritance, material UNKNOWN research, mixed dependency graph, budgets and failure routing. Run tests/r38_r2/test_design.py at exact SHA (standard library only). Review only R2 affected scope; no repeating already accepted R1. Record P0/P1/P2 and ACCEPT_SCOPED or HOLD with precise findings, exact HEAD/TREE and separate logical reviewer context. If accepted, owner/authorized controller records Product Freeze and materializes R2 research DAG, reconciles/parks R1 claims, updates overrides and performs exact native dependency readback; only then dispatch. No final L2 freeze before F01.
+
+
+## Focused independent-review response
+
+Prior receipt #30/7530307041: objective ACCEPT_SCOPED_DIRECTION; activation HOLD, P0=0/P1=2/P2=2. Only these findings addressed by review-delta.json and affected DAG/L2 text; original product-scope.md, evidence-register.json and all R1 files unchanged. C02/C04 configuration ceilings corrected to count distinct controls AND diagnostic variants; outer request/update ceilings unchanged. No new model runs, no native materialization, no prior claim park. Review focused delta only on revised exact SHA/tree; do not repeat accepted scope. Execute python3 -B -m unittest discover -s tests/r38_r2 -v with exact evidence refs fetched. Decision fixtures are synthetic design contract checks, not actual model qualification.

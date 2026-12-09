@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_NONMODEL_LEASE_FIXTURE_PASS",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "r38-r2-t01-lease-json-fixture-v1",
+    "project": "mt-pruning-platform",
+    "batch": "r38-r2-t01-lease-json-fixture-v1",
+    "kind": "gpu",
+    "unit": "lease-r38-r2-t01-lease-json-fixture-v1",
+    "acquired_utc": "2026-12-09T00:26:21Z",
+    "max_minutes": 15,
+    "deadline_utc": "2026-12-09T00:41:21Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.07,
+      "free_bytes": 142070976512
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "lease_json_sha256": "5c2bcad725a5dc62490e157026a9158b1a5d17ddd5e8ab072339d7efa08a29b5",
+  "cgroup": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "MainPID": "955927",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/lease-r38-r2-t01-lease-json-fixture-v1.service",
+    "KillMode": "control-group"
+  },
+  "all_four_locks_held": true,
+  "gpu_used_mib": 0,
+  "gpu_compute_apps": 0,
+  "free_disk_bytes": 142070972416,
+  "memory_available_kib": 62035272,
+  "model_configurations": 0,
+  "model_subprocesses": 0
+}

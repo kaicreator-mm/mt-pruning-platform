@@ -1,0 +1,1582 @@
+{
+  "R00": {
+    "task_id": "R38-R2-R00",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [],
+    "dependency_modes": [],
+    "allowed_write_set": [
+      "docs/research/r38-r2/r00/",
+      "scripts/r38_r2/r00/",
+      "tests/r38_r2/r00/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Exact R1 20-node/47-edge status, terminal receipts, branches, claims, assets and budget inventory; reuse ledger; explicit R1 freeze/park transition after design admission",
+      "No duplicate writer, no retrospective PASS; preserve all five terminals and current global holds; exact native graph and claim reconciliation; actual R1 park/freeze and R2 native graph readback are controller activation prerequisites, not authority granted by self-claim.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "A01": {
+    "task_id": "R38-R2-A01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-R00"
+    ],
+    "dependency_modes": [
+      {
+        "task": "R00",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/a01/",
+      "scripts/r38_r2/a01/",
+      "tests/r38_r2/a01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Reuse R33/R34, compare actual K128/K64 same-prefix state, routing and teacher-correct/student-wrong categories; layer ranking with cost; no causal ownership inferred from correlation",
+      "All 48 layers represented by evidence or UNKNOWN; identify <=3 Loop and <=3 memory placements; actual fit/cal only, teacher permission before extra inference",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "A02": {
+    "task_id": "R38-R2-A02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-R00"
+    ],
+    "dependency_modes": [
+      {
+        "task": "R00",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/a02/",
+      "scripts/r38_r2/a02/",
+      "tests/r38_r2/a02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Myanmar monolingual and zh/my parallel rights/source inventory, normalization and semantic categories; disjoint fit/cal/selection/fresh/retention/final; stage <=10k/100k/1M groups only on admitted data; freeze direction and length buckets",
+      "Rights, dedup/near/reverse/group isolation; independent references and blinded eval, no Omni fit/native200/#13 access; no fabricated corpus availability",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "T01": {
+    "task_id": "R38-R2-T01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13",
+      "#30/7532953707",
+      "#30/7533023451",
+      "eab7fdbc64bb9654ba79c33577ad940fe9fa2e0d:docs/research/r38-r2/t01/repair-delta/proposed-cap-delta.json",
+      "#30/7535294409",
+      "#30/7535388132",
+      "14b1e004c0cb59ccf4802ffc4a6c665f94a58f0c:docs/research/r38-r2/t01/complete-witness-delta/frozen-execution-contract.json"
+    ],
+    "dependencies": [
+      "R38-R2-R00"
+    ],
+    "dependency_modes": [
+      {
+        "task": "R00",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/t01/",
+      "scripts/r38_r2/t01/",
+      "tests/r38_r2/t01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Nonperturbing dispatch proof then <=1 isolated candidate on L47 shared FFN route only; original/off/zero/reject/trained parity and actual context",
+      "All existing .002/.005, causal/cache/16GiB gates; separate implementation scope approval and independent review before change; fail preserves HOLD; no global precision/fusion change",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Cumulative cap38=9 consumed+29 exact further configs, 8 direct repaired/8 old route/8 repaired route/5 local callback; one accepted candidate unchanged, exact canonical authority and lease, first negative/incomplete HOLD, no retry or reset, zero new free generation or optimizer steps. All prior gates preserved."
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 38,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "L01": {
+    "task_id": "R38-R2-L01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-A01",
+      "R38-R2-A02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "A01",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "A02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/l01/",
+      "scripts/r38_r2/l01/",
+      "tests/r38_r2/l01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=3 trained structure/window candidates incl L15\u201318 baseline; contiguous/local repeat, matched nonloop parameter and compute controls; paired fit/cal then common selection",
+      "Actual gradient, held-out selection by direction, no new severe errors, cost; candidate chosen before fresh; native hold does not prevent packed study",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 1200, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 6,
+      "optimizer_steps_all_arms": 1200,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "L02": {
+    "task_id": "R38-R2-L02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-L01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "L01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/l02/",
+      "scripts/r38_r2/l02/",
+      "tests/r38_r2/l02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=3 single-axis candidates, rank4/16/32/64, 2/3/4 visits conditional, state/gate; freeze one selected config; record direction gradients",
+      "Compared to L01 winner, same data/steps, no full grid; actual residual/transition and logical KV preflight; no quality-only claim from CE",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 1800, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 6,
+      "optimizer_steps_all_arms": 1800,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "N01": {
+    "task_id": "R38-R2-N01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-A02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "A02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/n01/",
+      "scripts/r38_r2/n01/",
+      "tests/r38_r2/n01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=3 index families incl original token Ngram, normalized syllable/lexical, mixed; prefix safe, support/collision/rare common by direction and source/target phase",
+      "No tokenizer replacement; exact causal parity, ambiguity rejection, useful support on calibration; hit rate is not accuracy",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 3, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 3,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "N02": {
+    "task_id": "R38-R2-N02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-N01",
+      "R38-R2-A01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "N01",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "A01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/n02/",
+      "scripts/r38_r2/n02/",
+      "tests/r38_r2/n02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "S1 Myanmar mono representation; S2 bidirectional parallel; S3 teacher/student verified gap vs retention; data caps from A02, teacher authority before actual calls",
+      "No target leak, teacher correctness verified; no held data; curriculum/provenance/rights and source-group balance; only observed data admitted",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "N03": {
+    "task_id": "R38-R2-N03",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-N02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "N02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/n03/",
+      "scripts/r38_r2/n03/",
+      "tests/r38_r2/n03/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=3 table tiers including current 2.62M, 16.78/67.11/134.22M as initial options; 268M/1.074B deferred unless separate reviewed delta. fixed index/placement; equal-param control; compare active rows/optimizer/storage",
+      "Use same corpus and controlled budget; benefit vs matched adapter and current table; actual direction quality/coverage, stop on saturation; size not proportional to base Before any tier execution, bind full-asset conservative feasibility and explicit disposition per review-delta.json: projected route is not physical qualification; no credible route => QUALITY_ONLY_RESEARCH or scoped NO_GO, never final-feasible.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 2400, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 6,
+      "optimizer_steps_all_arms": 2400,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "N04": {
+    "task_id": "R38-R2-N04",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-N03",
+      "R38-R2-A01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "N03",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "A01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/n04/",
+      "scripts/r38_r2/n04/",
+      "tests/r38_r2/n04/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=3 layouts early L2\u20138, L15, early+mid L12\u201324; total table params fixed; shared/split projection costs included",
+      "PROVISIONAL_LOCAL_PACKED_RESEARCH only: matched packed quality and actual isolated native operator same-input deployment-rounded residual/index/gather bridge where applicable, exact observer control; access/cost and full-asset feasibility; freeze selected layout before fresh. Whole-native end-to-end NOT_ESTABLISHED/HOLD until T01 and independently accepted C01.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 1800, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 6,
+      "optimizer_steps_all_arms": 1800,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "N05": {
+    "task_id": "R38-R2-N05",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-N04"
+    ],
+    "dependency_modes": [
+      {
+        "task": "N04",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/n05/",
+      "scripts/r38_r2/n05/",
+      "tests/r38_r2/n05/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Selected memory S1/S2/S3 bounded staged learning, FP16 reference; actual isolated native operator and learned index/gather/residual witness; CPU-resident sparse updates and Q8/Q4 only if measured local cost/numerical benefit, full-asset feasibility label; no whole-native deployment claim or hidden donor.",
+      "PROVISIONAL_LOCAL_PACKED_RESEARCH only: matched packed bidirectional lexical/fact/fluency recovery vs equal-parameter control, actual isolated native index/mask/gather/pre-add residual and unsupported exact zero, deployment-rounded exact inputs/weights and observer controls, real local storage and optimizer RAM/VRAM; candidate for C01 only. Whole-native NOT_ESTABLISHED/HOLD, no native model PASS or deployment qualification.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 4, \"optimizer_steps_all_arms\": 4000, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 4,
+      "optimizer_steps_all_arms": 4000,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "M01": {
+    "task_id": "R38-R2-M01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-A01",
+      "R38-R2-A02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "A01",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "A02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/m01/",
+      "scripts/r38_r2/m01/",
+      "tests/r38_r2/m01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Reconcile R1 D01 NO_GO; actual routing margin, useful memory access, complexity and candidate policy evidence; Top4/6/8 hypothesis with equal compute",
+      "Distinct evidence before policy; no new policy if no positive signal; no claim of lower physical size from TopK",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 2, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 2,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "C01": {
+    "task_id": "R38-R2-C01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-L02",
+      "R38-R2-N05",
+      "R38-R2-T01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "L02",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "N05",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "T01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/c01/",
+      "scripts/r38_r2/c01/",
+      "tests/r38_r2/c01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Actual native trained Loop and Engram arms incl original/off/zero/reject and cache/causal controls, freeze candidate exact SHA",
+      "Both independent modules technically pass original .002/.005, argmax, reset/rewind, context2048, VRAM, index and local nonzero; original .02 diagnostic retained Independently accept exact full native evidence only with actual positive T01, L02 and N05; N05/L02 provisional receipts are inputs, not proof; complete native gate set and independent exact result review mandatory. Missing/HOLD blocks.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 8, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 8,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "C02": {
+    "task_id": "R38-R2-C02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C01",
+      "R38-R2-A02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C01",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "A02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/c02/",
+      "scripts/r38_r2/c02/",
+      "tests/r38_r2/c02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Freeze named six training recipes F00/F10/F01/F11/MC/LC, actual fit-only per-arm parameter/compute/step/memory and local/native preflight, F11 correct/wrong/masked interventions, independent R1 C01 four-arm hint pilot; see review-delta.json exact matrix and caps; CE + <=1 predeclared auxiliary, no pilot fit.",
+      "Actual C01 positive and all six recipes feasible with witnessed matching plan; fit-only actual intervention/gradient and original pilot positive or real trainable gap, no new severe issue, no false interaction; no absent-control promotion or unbounded retries; insufficient evidence HOLD, complete negative NO_GO.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 12, \"optimizer_steps_all_arms\": 200, \"new_free_generation_requests\": 256, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 12,
+      "optimizer_steps_all_arms": 200,
+      "new_free_generation_requests": 256,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "C03": {
+    "task_id": "R38-R2-C03",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C02",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/c03/",
+      "scripts/r38_r2/c03/",
+      "tests/r38_r2/c03/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Exactly six trained recipes F00/F10/F01/F11/MC/LC, same frozen backbone and matched training dose, active parameter and compute witness as defined in review-delta.json. Freeze one recipe per arm and exact checkpoints; no free generation.",
+      "Six actual trained recipes and complete controls, matched dose, exact active trainable DOF/compute evidence where required; if matching cannot be achieved HOLD, no post-output change or absent controls. Factorial interaction only four F arms; MC/LC matched controls not factorial cells.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 6000, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 6,
+      "optimizer_steps_all_arms": 6000,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "C04": {
+    "task_id": "R38-R2-C04",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C03"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C03",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/c04/",
+      "scripts/r38_r2/c04/",
+      "tests/r38_r2/c04/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Exactly eight main native arms B,H,F00,F10,F01,F11,MC,LC on common independent 96 groups (32 fresh +16 retention per direction), actual native integration and numerical qualification first. 768 main requests, four separate fit-only diagnostic groups (2/direction) \u00d7 F11 correct + three named variants =16, <=16 failure/retry requests (inherited 32 diagnostic/retry ceiling), 11 total configuration slots including three variants. See review-delta.json. K128 only Q01.",
+      "Original E01 full F11 vs B/F00/F10/F01 directional fresh nondecrease and >=+1 in at least one direction for each comparison, retention nondecrease, fact/EOS/repetition/no HOLD, <=16GiB/TG>=95%/PP<=110%; full paired MC/LC comparisons with measured matching, same directional fresh +1/nondecrease and retention/guards; no complexity net gain if lawful H equivalent at lower cost. Missing/unmatched control HOLD, complete negative NO_GO. Interaction only from four factorial arms and paired CI. All original resource/quality rules preserved, no quality-only formal qualification.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 11, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 1152, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 11,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 1152,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "M02": {
+    "task_id": "R38-R2-M02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C04",
+      "R38-R2-M01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C04",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "M01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/m02/",
+      "scripts/r38_r2/m02/",
+      "tests/r38_r2/m02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "<=2 new policies after evidence, fixed Top8/two visits and real native active calls, causal KV",
+      "Original R1 D02 quantitative gate: vs exact fixed anchor, BOTH directions fresh/retention nondecrease, zero new severe errors/termination/repetition, actual executed expert/visit calls reduced; TG >=1.05\u00d7 anchor and PP latency <=anchor OR PP latency <=.95\u00d7 anchor and TG>=anchor; formal resource floors vs Fusion remain. No mask-only savings, no unmatched interaction claim. M01 terminal NO_GO => explicit NOT_RUN.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 3, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 576, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 3,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 576,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "P01": {
+    "task_id": "R38-R2-P01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C04"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C04",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/p01/",
+      "scripts/r38_r2/p01/",
+      "tests/r38_r2/p01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Reuse R1 M01 negative; one distinct verified transfer/remove candidate (<=1 slot) or approved X01 static layout; matched four-arm transfer and full file cost; cross-layer sharing research only unless separate authorization",
+      "Original M02/P01 interaction/retention/net bytes criteria for removal, X02 gate for quant; no positive substitution signal => NO_GO; no masked compression",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 5, \"optimizer_steps_all_arms\": 2000, \"new_free_generation_requests\": 960, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 5,
+      "optimizer_steps_all_arms": 2000,
+      "new_free_generation_requests": 960,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "J01": {
+    "task_id": "R38-R2-J01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-C04",
+      "R38-R2-M02",
+      "R38-R2-P01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "C04",
+        "mode": "POSITIVE"
+      },
+      {
+        "task": "M02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "P01",
+        "mode": "TERMINAL_ONLY"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/j01/",
+      "scripts/r38_r2/j01/",
+      "tests/r38_r2/j01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "One compatible combination or single qualified route; all selected comparators on one common J panel; explicit target vs partial fallback; full byte, compute and quality accounting",
+      "Original J01 comparator gates preserved; no ranking across panels; both directions, real resources, one exact candidate or NO_GO; optional negative/not-run only after actual terminal disposition FULL_TARGET needs M02 actual positive adaptive compute, and revalidated joint candidate; optional negative M02 yields PARTIAL_RESEARCH only, not product target success. Optional M02 negative/not-run cannot yield FULL_TARGET. If complete eligible partial candidate exists, issue scoped PARTIAL_RESEARCH decision and F01 partial terminal artifact; no Q01 release. No candidate => NO_GO, missing evidence HOLD.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 4, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 4,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 768,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "F01": {
+    "task_id": "R38-R2-F01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-J01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "J01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/f01/",
+      "scripts/r38_r2/f01/",
+      "tests/r38_r2/f01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Freeze exact architecture, weights, runtime, datasets and deployment contract after material UNKNOWNs have dispositions; optional negative branches retained",
+      "Independent L2 decision and authorized exact freeze: FULL_TARGET positive receipt only with qualified all three mechanisms and full target gate. Complete PARTIAL_RESEARCH artifact is eligible terminal, explicitly nonpositive for FULL_TARGET-dependent Q01. No qualifying route => NO_GO; incomplete => HOLD. Partial not product qualification.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "Q01": {
+    "task_id": "R38-R2-Q01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-F01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "F01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/q01/",
+      "scripts/r38_r2/q01/",
+      "tests/r38_r2/q01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "New common final independent zh/my panel K128/Fusion/candidate plus original Q01 native200, strict disjointness; preserve original exact gate and human adjudication requirements",
+      ">=K128 and >=Fusion both directions, original native200 >=39.069/21.135 and all product gates; no new severe errors; power/uncertainty and actual resources, no extrapolation Only FULL_TARGET exact F01, no partial substitution. Final panel 400 groups prospective, 200 per direction plus original native200; verify power before execution and HOLD if insufficient. Explicit routing: F01 terminal PARTIAL_RESEARCH or NO_GO => NOT_RUN with receipt (no private/native200 access); F01 HOLD => blocked nonterminal; only actual FULL_TARGET positive enters Q01.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 3, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 1806, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "cap": {
+      "candidate_arms": 3,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 1806,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "Q02": {
+    "task_id": "R38-R2-Q02",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-Q01"
+    ],
+    "dependency_modes": [
+      {
+        "task": "Q01",
+        "mode": "POSITIVE"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/q02/",
+      "scripts/r38_r2/q02/",
+      "tests/r38_r2/q02/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Original #13/Q02 separate protected human process, no access from research",
+      "Actual independent #13 PASS only under separate authority, no synthetic replacement or release implication Q01 terminal NOT_RUN/NO_GO/FAIL => explicit NOT_RUN receipt, not private access. Q01 HOLD => blocked nonterminal.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  },
+  "Z01": {
+    "task_id": "R38-R2-Z01",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "version": "R38-R2",
+    "integration_target": "research/r38-r2-design",
+    "merge_target": "research/r38-r2-design",
+    "authority_refs": [
+      "#30/7530845673",
+      "#30/7530612373",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/product-scope.md",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json",
+      "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/review-delta.json",
+      "#27",
+      "#13"
+    ],
+    "dependencies": [
+      "R38-R2-R00",
+      "R38-R2-A01",
+      "R38-R2-A02",
+      "R38-R2-T01",
+      "R38-R2-L01",
+      "R38-R2-L02",
+      "R38-R2-N01",
+      "R38-R2-N02",
+      "R38-R2-N03",
+      "R38-R2-N04",
+      "R38-R2-N05",
+      "R38-R2-M01",
+      "R38-R2-C01",
+      "R38-R2-C02",
+      "R38-R2-C03",
+      "R38-R2-C04",
+      "R38-R2-M02",
+      "R38-R2-P01",
+      "R38-R2-J01",
+      "R38-R2-F01",
+      "R38-R2-Q01",
+      "R38-R2-Q02"
+    ],
+    "dependency_modes": [
+      {
+        "task": "R00",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "A01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "A02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "T01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "L01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "L02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "N01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "N02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "N03",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "N04",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "N05",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "M01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "C01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "C02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "C03",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "C04",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "M02",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "P01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "J01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "F01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "Q01",
+        "mode": "TERMINAL_ONLY"
+      },
+      {
+        "task": "Q02",
+        "mode": "TERMINAL_ONLY"
+      }
+    ],
+    "allowed_write_set": [
+      "docs/research/r38-r2/z01/",
+      "scripts/r38_r2/z01/",
+      "tests/r38_r2/z01/"
+    ],
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R1 historic evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "acceptance": [
+      "Append-only experience and full terminal disposition; positive and negative, exact code/model/data lineage, reused and rejected assets, real target/partial result",
+      "All predecessors actually terminal, unresolved HOLD remains nonterminal; no force-close, no fake PASS, no release Preserve F01 partial and Q01/Q02 NOT_RUN receipts; these are terminal-only inputs, never positive qualification. HOLD not terminal.",
+      "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+      "Outer cap {\"candidate_arms\": 0, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
+    ],
+    "required_gates": [
+      "concern"
+    ],
+    "validation_scope": "concern",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "review_policy": "required",
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and any material UNKNOWN evidence required",
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "jit_branch": true,
+    "execution_pack": "JIT",
+    "resource": "CPU",
+    "cap": {
+      "candidate_arms": 0,
+      "optimizer_steps_all_arms": 0,
+      "new_free_generation_requests": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true
+    },
+    "common_contract_ref": "53f9fe29e51621094dc41abfa76955ec43b94823:docs/research/r38-r2/task-dag.json#common_contract",
+    "conditional_admission": "Actual native dependency readback and positive/terminal-only receipt by mode, current exact JIT/Claim, resource/data/teacher rights; no planning dispatch; F01 partial not positive for Q01."
+  }
+}

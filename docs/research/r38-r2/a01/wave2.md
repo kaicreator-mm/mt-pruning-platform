@@ -1,0 +1,12 @@
+# A01 wave2 — actual per-layer reaggregation
+Source host CPU lease job_01M9BRJJM700JE06TVW3QNZEP3 exit0, release wall1.045s, tree terminated, raw source SHA256 a88b3f2093396e3ada03857f29f52e26fd62cf9ae05defe05a4a48829803e50d exact; 29,184 actual historical layer rows, 48 layers × four direction/phase combinations. Equal source weighting for 6 sources per cell, base and Fusion IDs matched. Result 1eaf01fa3a1e449f0a62f4d52906052d2f0f88ca01d98d4aa29acd8efce308b1 same on host and repo. No model inference, new teacher call, training or raw corpus access.
+
+Observed excess teacher-relative distance (Fusion minus historical base; not direct hidden vector distance or pure pruning effect):
+- L47 largest in all four cells: zh-my prefill .09272 / decode .21204; my-zh prefill .23224 / decode .24954.
+- Early zh-my decode L3=.08432 L4=.08182 L5=.08602 L6=.08091; L3 has historical same-state oracle evidence and distinct region. Early local repeat remains a hypothesis, not proven utility.
+- L15–18 descriptive gaps generally lower, legacy baseline retains actual trained and negative results. L30–33 has relatively larger zh-my prefill gap plus historical same-state oracle at30/33. Retain distinct candidate hypotheses (legacy, early local, late-middle block); no post-hoc architecture choice from exposed cohorts.
+- L47 should not be promoted as a loop simply because gap largest: prior fit-only native witness (exact parked L01 commit, six positions, 2925 observer parity output checks) localizes numerical differences to L47 shared FFN despite equal prior layer outputs. Native execution confounding and actual language recovery must remain separate.
+
+Historical evidence map now binds actual layer metrics and prior routing/same-state context, every physical layer represented. No new lawful matched teacher fit/cal evidence and no separate teacher authority, causal functions remain UNKNOWN. No final L01/N04 candidate freeze or A01 terminal. Next consume exact already-admitted fit groups and actual admissible retained teacher evidence; any missing new teacher run requires separate authority, no held reuse. Preserve all old negative results.
+
+Method: source-balanced per-layer gap and phase-wise routing are diagnostics, not causal utility. Cross-layer shortlist requires matched fit/control, actual transition/gradient and translation evaluation; treat large late-layer state divergence as potentially accumulated or numerical. No repeat blind layer sweep.

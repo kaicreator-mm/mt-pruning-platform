@@ -1,0 +1,258 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "candidate_count": 1,
+  "candidate_head": "d2f1180b66ee1ee0a1c8e9cf7e84f36a6f272ea2",
+  "candidate_review": "#30/7533679272",
+  "asset_preflight_sha256": "fd910f432493a9352c299ade8f3007f111435eab30cddefe02e2d88bad85c767",
+  "previous_cap": 17,
+  "consumed": 9,
+  "new_max": 29,
+  "proposed_cumulative_cap": 38,
+  "increment": 21,
+  "configurations": [
+    {
+      "id": "direct_repaired__original",
+      "base": "candidate",
+      "arm": "original",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__loop_off",
+      "base": "candidate",
+      "arm": "loop_off",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__loop_zero",
+      "base": "candidate",
+      "arm": "loop_zero",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__loop_trained",
+      "base": "candidate",
+      "arm": "loop_trained",
+      "observer": "none",
+      "outputs": 326,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__engram_off",
+      "base": "candidate",
+      "arm": "engram_off",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__engram_zero",
+      "base": "candidate",
+      "arm": "engram_zero",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__engram_reject",
+      "base": "candidate",
+      "arm": "engram_reject",
+      "observer": "none",
+      "outputs": 325,
+      "parity_reference": null
+    },
+    {
+      "id": "direct_repaired__engram_trained",
+      "base": "candidate",
+      "arm": "engram_trained",
+      "observer": "none",
+      "outputs": 326,
+      "parity_reference": null
+    },
+    {
+      "id": "route_old__original",
+      "base": "original",
+      "arm": "original",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__original"
+    },
+    {
+      "id": "route_old__loop_off",
+      "base": "original",
+      "arm": "loop_off",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__loop_off"
+    },
+    {
+      "id": "route_old__loop_zero",
+      "base": "original",
+      "arm": "loop_zero",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__loop_zero"
+    },
+    {
+      "id": "route_old__loop_trained",
+      "base": "original",
+      "arm": "loop_trained",
+      "observer": "host_route",
+      "outputs": 326,
+      "parity_reference": "historical__loop_trained"
+    },
+    {
+      "id": "route_old__engram_off",
+      "base": "original",
+      "arm": "engram_off",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__engram_off"
+    },
+    {
+      "id": "route_old__engram_zero",
+      "base": "original",
+      "arm": "engram_zero",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__engram_zero"
+    },
+    {
+      "id": "route_old__engram_reject",
+      "base": "original",
+      "arm": "engram_reject",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "historical__engram_reject"
+    },
+    {
+      "id": "route_old__engram_trained",
+      "base": "original",
+      "arm": "engram_trained",
+      "observer": "host_route",
+      "outputs": 326,
+      "parity_reference": "historical__engram_trained"
+    },
+    {
+      "id": "route_repaired__original",
+      "base": "candidate",
+      "arm": "original",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__original"
+    },
+    {
+      "id": "route_repaired__loop_off",
+      "base": "candidate",
+      "arm": "loop_off",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__loop_off"
+    },
+    {
+      "id": "route_repaired__loop_zero",
+      "base": "candidate",
+      "arm": "loop_zero",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__loop_zero"
+    },
+    {
+      "id": "route_repaired__loop_trained",
+      "base": "candidate",
+      "arm": "loop_trained",
+      "observer": "host_route",
+      "outputs": 326,
+      "parity_reference": "direct_repaired__loop_trained"
+    },
+    {
+      "id": "route_repaired__engram_off",
+      "base": "candidate",
+      "arm": "engram_off",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__engram_off"
+    },
+    {
+      "id": "route_repaired__engram_zero",
+      "base": "candidate",
+      "arm": "engram_zero",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__engram_zero"
+    },
+    {
+      "id": "route_repaired__engram_reject",
+      "base": "candidate",
+      "arm": "engram_reject",
+      "observer": "host_route",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__engram_reject"
+    },
+    {
+      "id": "route_repaired__engram_trained",
+      "base": "candidate",
+      "arm": "engram_trained",
+      "observer": "host_route",
+      "outputs": 326,
+      "parity_reference": "direct_repaired__engram_trained"
+    },
+    {
+      "id": "bridge_repaired__loop_zero",
+      "base": "candidate",
+      "arm": "loop_zero",
+      "observer": "local_callback",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__loop_zero"
+    },
+    {
+      "id": "bridge_repaired__loop_trained",
+      "base": "candidate",
+      "arm": "loop_trained",
+      "observer": "local_callback",
+      "outputs": 326,
+      "parity_reference": "direct_repaired__loop_trained"
+    },
+    {
+      "id": "bridge_repaired__engram_zero",
+      "base": "candidate",
+      "arm": "engram_zero",
+      "observer": "local_callback",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__engram_zero"
+    },
+    {
+      "id": "bridge_repaired__engram_reject",
+      "base": "candidate",
+      "arm": "engram_reject",
+      "observer": "local_callback",
+      "outputs": 325,
+      "parity_reference": "direct_repaired__engram_reject"
+    },
+    {
+      "id": "bridge_repaired__engram_trained",
+      "base": "candidate",
+      "arm": "engram_trained",
+      "observer": "local_callback",
+      "outputs": 326,
+      "parity_reference": "direct_repaired__engram_trained"
+    }
+  ],
+  "new_updates": 0,
+  "new_generation_requests": 0,
+  "candidate_bytes_unchanged": true,
+  "all_existing_gates_unchanged": true,
+  "execution_authorized": false,
+  "stop": "First unexpected route, missing observation, nonperturbation failure, numeric or resource failure: HOLD; no retry, second candidate or further configurations.",
+  "observer_source_sha256": "f3fc56b50966e563c2a50725d13b156cbbf423f31f596dc2af8c87e4619b5a4c",
+  "observer_patch_sha256": "8c0cfa79697829a6d3f18aff6487e03e13de3b21b1830a76734c524484dff109",
+  "observer_status": "ACTUAL_ISOLATED_BUILD_NOT_MODEL_VALIDATED",
+  "observer_build_job": "job_01M9BYD09B006GD7WMPMYEB8XG",
+  "observer_library_sha256": "bac17c9908c0d4419d7b3a05cb3c6aab5efd7348c3aa4ed87a8788ba394ecfc7",
+  "build_result_sha256": "3e15c73c103cc4e55900ee863398dde05141ab0e0183970d39ca7242f3c900db"
+}

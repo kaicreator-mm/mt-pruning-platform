@@ -1,0 +1,256 @@
+{
+  "activation_requires": [
+    "Owner approval of exact design delta",
+    "Independent scoped design acceptance",
+    "Controller active Product/L2/DAG overlay freeze and native graph forward/reverse readback, 24 nodes/57 edges, no duplicate claims",
+    "Exact A01 actual final independent acceptance and integration",
+    "Exact A02C JIT/Claim, active prior role/right receipts, actual qualification and independent acceptance",
+    "Exact successor JIT/resource/authorization gates"
+  ],
+  "added_edges": [
+    [
+      "A01",
+      "A02C",
+      "POSITIVE"
+    ],
+    [
+      "A02",
+      "N02",
+      "POSITIVE"
+    ],
+    [
+      "A02C",
+      "L01",
+      "POSITIVE"
+    ],
+    [
+      "A02C",
+      "M01",
+      "POSITIVE"
+    ],
+    [
+      "A02C",
+      "N01",
+      "POSITIVE"
+    ],
+    [
+      "A02C",
+      "Z01",
+      "TERMINAL_ONLY"
+    ],
+    [
+      "R00",
+      "A02C",
+      "POSITIVE"
+    ]
+  ],
+  "affected_dependencies": {
+    "L01": [
+      {
+        "mode": "POSITIVE",
+        "task": "A01"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "A02C"
+      }
+    ],
+    "M01": [
+      {
+        "mode": "POSITIVE",
+        "task": "A01"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "A02C"
+      }
+    ],
+    "N01": [
+      {
+        "mode": "POSITIVE",
+        "task": "A02C"
+      }
+    ],
+    "N02": [
+      {
+        "mode": "POSITIVE",
+        "task": "N01"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "A01"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "A02"
+      }
+    ],
+    "Z01": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "R00"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "A01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "A02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "T01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "L01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "L02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "N01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "N02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "N03"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "N04"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "N05"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "M01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "C01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "C02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "C03"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "C04"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "M02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "P01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "J01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "F01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "Q01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "Q02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "A02C"
+      }
+    ]
+  },
+  "base": "70cc7777dbdd42eb56cca0200b430b8fa8ccf837",
+  "base_tree": "3defc58806d2d4fd0da9c8947f20639a61e825e2",
+  "new_task": {
+    "acceptance": "CORE_RESEARCH_ONLY positive after actual independent exact result acceptance; HOLD if current authority, prior final acceptance/merge, actual role binding, measured isolation or permitted nontraining eval use is missing; no new data or waiver of existing controls. No model execution in A02C.",
+    "branch": "task/r38-r2-a02c",
+    "cap": {
+      "candidate_arms": 0,
+      "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "deliverable": "Bind existing exact ALT110 and unchanged 144 internal evaluation-only roles; verify prior accepted active binding and current authority, measured historical/group isolation, source rights and role integrity; zero new data.",
+    "dependencies": [
+      {
+        "mode": "POSITIVE",
+        "task": "R00"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "A01"
+      }
+    ],
+    "executor": "WEB_BUILDER or authorized LOCAL_BUILDER; V100 source host for actual heavy compute; independent LOCAL_VALIDATION only validates",
+    "failure": "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
+    "id": "A02C",
+    "input_contract": "Exact predecessor receipts + evidence-register + common contracts; JIT pins artifact hashes and scope",
+    "integration": "research/r38-r2-design (after authorized activation)",
+    "phase": "L2_RESEARCH",
+    "priority": "P0",
+    "resource": "CPU",
+    "review": "required",
+    "risk": "high",
+    "title": "已有语料限定机制验证资格",
+    "validation": "Actual boundary evidence, positive/negative controls, resource and provenance receipts; applicable pre-PR tests; no synthetic stand-in for real model",
+    "write_set": [
+      "docs/research/r38-r2/a02c/",
+      "scripts/r38_r2/a02c/",
+      "tests/r38_r2/a02c/"
+    ]
+  },
+  "old_edges": 53,
+  "old_nodes": 23,
+  "original_dag_sha256": "dedd690fe10c22d534fbd4fa57013e69b131a727b96e907796eb81ff22b47fdd",
+  "proposed_edges": 57,
+  "proposed_nodes": 24,
+  "removed_edges": [
+    [
+      "A02",
+      "L01",
+      "POSITIVE"
+    ],
+    [
+      "A02",
+      "M01",
+      "POSITIVE"
+    ],
+    [
+      "A02",
+      "N01",
+      "POSITIVE"
+    ]
+  ],
+  "role_contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "rules": {
+    "A02C": "Read and verify active prior R1 result acceptance and current scoped rights before positive; no authority inferred from pending manifest, owner conversation or synthetic review. A01 actual positive native acceptance+merge required. Metadata-only zero model/new data.",
+    "L01": "Only ALT110 fit; existing calibration/selection evaluation-only if exact current authority verified; no gradient, learned threshold/gate fitting, lookup-table population or target construction from eval. All original matched controls, per-direction held selection, quality/severe-error/cost gates unchanged; insufficient evidence HOLD. L02 inherits this restriction.",
+    "M01": "Only existing fit diagnostics and actual eligible N01 memory evidence if available; absent positive policy signal HOLD or scoped NO_GO per original rule. No new adaptive policy or deployment authorization.",
+    "N01": "Only ALT110 content under verified fit rights, <=3 original index families, no new raw sources. Cal eval-only, no table fitting or target leak. Original useful support, parity and ambiguity gates unchanged; insufficient support HOLD, not positive.",
+    "N02": "Explicit positive A02 expansion prerequisite added; original S1/S2/S3, rights, verified teacher correctness, no leakage and caps unchanged. Any index/corpus expansion must bind actual admitted sources and existing allowed budget in its approved JIT, never silently swap N01 artifacts.",
+    "all": "All existing 144 eval-only groups retain exact roles; no access to fresh/retention for tuning, final/native200/#13 access remains blocked; no new teacher call authorization. A02 remains HOLD, FT120 76 provisional semantic candidates/44 hold/0 admitted. No synthetic raw may enter core lane. Product scope, full L2/quality/resource thresholds, T01 result and negative history unchanged. No original cap reset or transfer. No positive receipt from static checks."
+  },
+  "status": "PROPOSED_NOT_ACTIVE"
+}

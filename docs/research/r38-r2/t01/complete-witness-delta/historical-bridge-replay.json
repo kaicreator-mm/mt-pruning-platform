@@ -1,0 +1,68 @@
+{
+  "status": "ACTUAL_HISTORICAL_BRIDGE_EVALUATOR_REPLAY_EXACT",
+  "results": {
+    "loop": {
+      "exact_previous_evaluation": true,
+      "prior_sha256": "626791cec0d8f1db2ab6f51ab596c12b2140e7a75050b7e6a7ea36aa6c12a2fe",
+      "new_sha256": "626791cec0d8f1db2ab6f51ab596c12b2140e7a75050b7e6a7ea36aa6c12a2fe",
+      "rows": 412,
+      "actual_access_count": 0,
+      "max_residual": 2.5651426994073304e-07,
+      "arms": {
+        "trained": {
+          "count": 206,
+          "failed": 0,
+          "observer_exact": true,
+          "active_both_directions": true,
+          "actual_access_indices_and_mask_exact": null,
+          "gather_exact": null
+        },
+        "zero": {
+          "count": 206,
+          "failed": 0,
+          "observer_exact": true,
+          "active_both_directions": false,
+          "actual_access_indices_and_mask_exact": null,
+          "gather_exact": null
+        }
+      }
+    },
+    "engram": {
+      "exact_previous_evaluation": true,
+      "prior_sha256": "0c3c50a01ded5c4b0122517b37bc602ce2ab56984fda999f35e0d8507219b024",
+      "new_sha256": "0c3c50a01ded5c4b0122517b37bc602ce2ab56984fda999f35e0d8507219b024",
+      "rows": 618,
+      "actual_access_count": 9899,
+      "max_residual": 3.752730890317988e-07,
+      "arms": {
+        "reject": {
+          "count": 206,
+          "failed": 0,
+          "observer_exact": true,
+          "active_both_directions": false,
+          "actual_access_indices_and_mask_exact": true,
+          "gather_exact": true
+        },
+        "trained": {
+          "count": 206,
+          "failed": 0,
+          "observer_exact": true,
+          "active_both_directions": true,
+          "actual_access_indices_and_mask_exact": true,
+          "gather_exact": true
+        },
+        "zero": {
+          "count": 206,
+          "failed": 0,
+          "observer_exact": true,
+          "active_both_directions": false,
+          "actual_access_indices_and_mask_exact": true,
+          "gather_exact": true
+        }
+      }
+    }
+  },
+  "model_configs_new": 0,
+  "repaired_bridge_parity": "NOT_RUN",
+  "new_updates": 0
+}
