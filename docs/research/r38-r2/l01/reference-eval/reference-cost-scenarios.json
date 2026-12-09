@@ -1,0 +1,40 @@
+{
+  "actual_observation": {
+    "prefix_lengths": [
+      150,
+      151
+    ],
+    "two_full_forward_seconds": 10.000551668999833
+  },
+  "lease_max_minutes": 180,
+  "limits": "Illustrative linear scaling only, not actual generation latency, wall time guarantee, or new request budget. Does not model length-dependent attention, fixed weight decode, load/release, device drift or early EOS. Existing 192 request cap and 640 max decisions unchanged.",
+  "linear_scenario_assumption_seconds_per_position": 0.03322442414950111,
+  "max_segment_entries_all_requests": 7680,
+  "max_segments_per_request": 40,
+  "proposed_segment_decisions": 16,
+  "remaining_optimizer_updates": 100,
+  "remaining_training_update_wall_projection_seconds": 15360.228517129872,
+  "scenarios": [
+    {
+      "full_prefix_positions": 1558656,
+      "hypothetical_decisions_per_request": 64,
+      "illustrative_hours": 14.384846679768
+    },
+    {
+      "full_prefix_positions": 3903744,
+      "hypothetical_decisions_per_request": 128,
+      "illustrative_hours": 36.02767956307501
+    },
+    {
+      "full_prefix_positions": 10953216,
+      "hypothetical_decisions_per_request": 256,
+      "illustrative_hours": 101.08730394030609
+    },
+    {
+      "full_prefix_positions": 50976000,
+      "hypothetical_decisions_per_request": 640,
+      "illustrative_hours": 470.4578459569357
+    }
+  ],
+  "status": "REFERENCE_ONLY_FALLBACK_PROPOSED_NOT_ACTIVATED"
+}
