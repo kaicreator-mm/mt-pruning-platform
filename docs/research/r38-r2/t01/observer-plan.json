@@ -1,0 +1,43 @@
+{
+  "status": "SOURCE_PINNED_OBSERVER_PREPARED_NOT_COMPILED_OR_RUN",
+  "claim": "#96/7531328580",
+  "source_sha256": "c683114b6b322828f77558350500d68c2af78bfe01cd6015876dd7a686b562c3",
+  "observer_source_sha256": "4a3e0a7cdd967523b84898721a45dec7812fc04b2be5dace31f97015fcc8591f",
+  "patch_sha256": "031c4e81d2af658b1019d2807026e77357416b7285141e3d8ea13f29226c3849",
+  "generator_sha256": "5f962cd22bc660022d6653b94601e2e181e43c4d119d8af181d10d9a4c682242",
+  "prior_l01": "e398118e60f5ce911937650dc41126829cb957c6",
+  "prior_n02": "fc0c27b0a21c0e302077ae3f43ffed881a1459df",
+  "baseline_arms": [
+    "original",
+    "loop_zero",
+    "engram_zero"
+  ],
+  "prospective_arms": [
+    "original_observer",
+    "loop_zero_observer",
+    "engram_zero_observer"
+  ],
+  "configuration_ceiling": 6,
+  "baseline_reuse": "Exact executable/backend/model/panel/settings/raw identity required; prior 325 hashes/arm only if verified; otherwise freeze six configurations and run under lease. No new free generation/training.",
+  "parity_gate": "For each of three observer arms, all 325 original same-arm full-vocab output hashes match no-observer exact; missing/changed/nonfinite => observer perturbation/HOLD, no dispatch proof. Compare route logs at all three failures and adjacent controls with actual position/capture association. Missing route or ambiguous capture/replay association => HOLD; do not infer fusion from log absence.",
+  "scope": "Host dispatch path only, not direct proof of GPU kernel identity. No graph tensor observation, allocation/compute/fusion decision/cache/precision modification or CUDA sync. Capture/replay distinction required. No production modification, no repair candidate, no native PASS.",
+  "profiler_availability": "nsys/nvprof not on PATH or checked standard locations; CUPTI header/library not found in checked pinned conda and training venv paths; not proof unavailable everywhere.",
+  "resource": "V100 CPU above shared lease threshold; no compile or model invocation in this wave.",
+  "new_model_runs": 0,
+  "new_training_updates": 0,
+  "new_free_generation_requests": 0,
+  "build_script_sha256": "56867c6c5075a65c5c7fc197f57c1ee788295cbff4770553f89d376a24c7e400",
+  "dispatch_witness_sha256": "183c6b87b612f1b2f5638633c93d26b086227711b0c54214ace0892d30ac1b65",
+  "capture_replay": "Host GRAPH_BEGIN/END, CAPTURE_LAUNCH executable handle, REPLAY_LAUNCH executable handle; exact DECODE position markers; no additional graph nodes or sync",
+  "trace_parser_sha256": "31fa4b704c9ae0d1e281a851309812bc0243175059e61efa2a2c869a5bfb989a",
+  "build_attempts": [
+    {
+      "job": "job_01M9BRPFJT00X86JDZQ4KM03K1",
+      "status": "PRE_DISPATCH_DIFF_CHECK_FAILED_FIXED_ZERO_CONTEXT_PATCH"
+    },
+    {
+      "job": "job_01M9BRQGYQ00QZBTDGVNED5DD7",
+      "status": "LEASE_BUSY_AUDIO_KG_LOCK_BEFORE_COMPILE"
+    }
+  ]
+}

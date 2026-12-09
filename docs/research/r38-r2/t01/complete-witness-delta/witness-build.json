@@ -1,0 +1,81 @@
+{
+  "status": "ACTUAL_WITNESSES_COMPILED_NO_MODEL_LAUNCH",
+  "witnesses": {
+    "direct": {
+      "source_sha256": "183c6b87b612f1b2f5638633c93d26b086227711b0c54214ace0892d30ac1b65",
+      "generated_sha256": "16442e0e890dd50036a87a7c844c297565df5d67dc99250ec849dcf772cc4265",
+      "executable_sha256": "c5faeb403e8d72fcc2d2b58b4a668e27f123d74a161a68754b3a02776a3658b5",
+      "compile_log_sha256": "716ee07a5ff4dfb5022cb252995d8194e1d150a419ec29686a15adef15aca582",
+      "command": [
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/include",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/ggml/include",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/direct.cpp",
+        "-L/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "-lllama",
+        "-lggml",
+        "-lggml-cpu",
+        "-lggml-cuda",
+        "-lggml-base",
+        "-Wl,-rpath-link,/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/targets/x86_64-linux/lib/stubs/libcuda.so",
+        "-ldl",
+        "-o",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/direct"
+      ]
+    },
+    "loop_bridge": {
+      "source_sha256": "f529bafe3699a5e4283a69ab938ba8898b9b1aaded3f8507f5881933ee2dbc07",
+      "generated_sha256": "ee2bf625c9733c113e3a5058c5a849ea019b16b4ad15ef206ca61b4461b8c5d3",
+      "executable_sha256": "3854aa806d19ea7c812b3d96e4a9dfeb99fa5b475c365d4148f39e0341abe2a9",
+      "compile_log_sha256": "5fd05a7144b749db70c3c0fa649f9993856a9473330821aff9352d8e2dc6c074",
+      "command": [
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/include",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/ggml/include",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/loop_bridge.cpp",
+        "-L/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "-lllama",
+        "-lggml",
+        "-lggml-cpu",
+        "-lggml-cuda",
+        "-lggml-base",
+        "-Wl,-rpath-link,/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/targets/x86_64-linux/lib/stubs/libcuda.so",
+        "-ldl",
+        "-o",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/loop_bridge"
+      ]
+    },
+    "engram_bridge": {
+      "source_sha256": "8d78d9b140bf628b5cb2a726558a227f1116d0927f19fe754cf2421b81c2a068",
+      "generated_sha256": "9e802154b35ee5e93a6503751bee04864f9d215150c2eca50babba851ae57e29",
+      "executable_sha256": "c7657dc39953bda22535f56316cb36117530ce35fd6b5019f686615f844f3622",
+      "compile_log_sha256": "e942792e815dab9c49f989bd356ebd7faf322737a59bebc71f309fd7bbd83a2b",
+      "command": [
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++17",
+        "-O2",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/include",
+        "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/ggml/include",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/engram_bridge.cpp",
+        "-L/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "-lllama",
+        "-lggml",
+        "-lggml-cpu",
+        "-lggml-cuda",
+        "-lggml-base",
+        "-Wl,-rpath-link,/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+        "/home/cc/.cache/mt-pruning/r20-r1/conda/targets/x86_64-linux/lib/stubs/libcuda.so",
+        "-ldl",
+        "-o",
+        "/home/cc/.cache/mt-pruning/r38-r2-t01-complete-witness-v1/build-v1/engram_bridge"
+      ]
+    }
+  },
+  "model_configs": 0
+}

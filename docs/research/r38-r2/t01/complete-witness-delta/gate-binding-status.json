@@ -1,0 +1,42 @@
+{
+  "status": "PARTIAL_EXECUTABLE_BINDING_NOT_ADMISSION",
+  "gates": {
+    "direct_full_vocab": {
+      "state": "BOUND",
+      "evidence": "repair_direct_gates.py; historical-loop-zero-gate.json exactly reproduces 3 failures and 100 absolute diagnostic failures"
+    },
+    "same_arm_observer_parity": {
+      "state": "BOUND",
+      "evidence": "bound-plan.json exact per-arm historical output hashes, compiled witnesses; output_identity rejects missing or different files"
+    },
+    "route_scope": {
+      "state": "PARTIAL",
+      "evidence": "Full expected decode-batch coverage check and route-only target delta gate implemented; actual repaired route and observer parity unmeasured."
+    },
+    "local_bridge": {
+      "state": "PARTIAL",
+      "evidence": "Single-arm evaluator integration implemented, exact previous trace identities and new direct parity mandatory. Actual single-arm historical replay refused before launch due GPU occupancy; grouped historical replay remains PASS."
+    },
+    "logical_kv_causal": {
+      "state": "PARTIAL",
+      "evidence": "Actual compiled same-context suffix intervention on four fixed fit rows, unchanged prefix full vocab and reset checks. Actual historical 8/8 logical KV layer and buffer log checks. Causal executable not yet run, no repaired qualification."
+    },
+    "off_visit_lookup": {
+      "state": "PARTIAL",
+      "evidence": "Exact 48 layer allocation, unchanged original/off outputs and no Engram lookup logs, exact old/new full route comparison. Actual repaired runs still pending."
+    },
+    "resource": {
+      "state": "BOUND",
+      "evidence": "Per-arm watchdog and positive sampled peak <=16384 MiB, no sample/timeout/failure terminates process; synthetic watchdog tests passed, actual repaired resource proof pending."
+    },
+    "exact_activation": {
+      "state": "NOT_ACTIVE",
+      "evidence": "active cap17/consumed9; proposed38 not approved"
+    }
+  },
+  "launch_allowed": false,
+  "candidate_changed": false,
+  "implementation": "Prospective per-arm dispatch_repaired_arm.py now implements pinning, ordered durable launch/result ledger, process monitoring, numeric/route/local gates; active exact contract + reviewed activation receipt mandatory; current partial contract cannot launch.",
+  "causal_runner_build_sha256": "437dcf2b9f9587a1ff602a49c054db91514c9478fcbe7ef2ed9949b5b61e1023",
+  "runtime_metadata_preflight_sha256": "e577fd21be0feae56d2c7643a5a79063d5a10dc4cda4ca970bab66c3c8606ad6"
+}

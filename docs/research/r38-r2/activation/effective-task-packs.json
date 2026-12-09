@@ -194,7 +194,10 @@
       "#13",
       "#30/7532953707",
       "#30/7533023451",
-      "eab7fdbc64bb9654ba79c33577ad940fe9fa2e0d:docs/research/r38-r2/t01/repair-delta/proposed-cap-delta.json"
+      "eab7fdbc64bb9654ba79c33577ad940fe9fa2e0d:docs/research/r38-r2/t01/repair-delta/proposed-cap-delta.json",
+      "#30/7535294409",
+      "#30/7535388132",
+      "14b1e004c0cb59ccf4802ffc4a6c665f94a58f0c:docs/research/r38-r2/t01/complete-witness-delta/frozen-execution-contract.json"
     ],
     "dependencies": [
       "R38-R2-R00"
@@ -220,7 +223,7 @@
       "Nonperturbing dispatch proof then <=1 isolated candidate on L47 shared FFN route only; original/off/zero/reject/trained parity and actual context",
       "All existing .002/.005, causal/cache/16GiB gates; separate implementation scope approval and independent review before change; fail preserves HOLD; no global precision/fusion change",
       "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
-      "Outer cap {\"candidate_arms\": 17, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 0, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}; cumulative 6 consumed, max 3 predicate observers, 8 reserved for one repair only after separate exact candidate admission; no reset or implicit retry."
+      "Cumulative cap38=9 consumed+29 exact further configs, 8 direct repaired/8 old route/8 repaired route/5 local callback; one accepted candidate unchanged, exact canonical authority and lease, first negative/incomplete HOLD, no retry or reset, zero new free generation or optimizer steps. All prior gates preserved."
     ],
     "required_gates": [
       "concern"
@@ -234,7 +237,7 @@
     "execution_pack": "JIT",
     "resource": "CPU_AND_CONDITIONAL_GPU",
     "cap": {
-      "candidate_arms": 17,
+      "candidate_arms": 38,
       "optimizer_steps_all_arms": 0,
       "new_free_generation_requests": 0,
       "cpu_gpu_aggregate_minutes": "NO_CEILING_FOR_AUTHORIZED_SCOPE",
@@ -284,7 +287,7 @@
       "threshold relaxation or post-output swaps"
     ],
     "acceptance": [
-      "<=3 trained structure/window candidates incl L15–18 baseline; contiguous/local repeat, matched nonloop parameter and compute controls; paired fit/cal then common selection",
+      "<=3 trained structure/window candidates incl L15\u201318 baseline; contiguous/local repeat, matched nonloop parameter and compute controls; paired fit/cal then common selection",
       "Actual gradient, held-out selection by direction, no new severe errors, cost; candidate chosen before fresh; native hold does not prevent packed study",
       "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
       "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 1200, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
@@ -604,7 +607,7 @@
       "threshold relaxation or post-output swaps"
     ],
     "acceptance": [
-      "<=3 layouts early L2–8, L15, early+mid L12–24; total table params fixed; shared/split projection costs included",
+      "<=3 layouts early L2\u20138, L15, early+mid L12\u201324; total table params fixed; shared/split projection costs included",
       "PROVISIONAL_LOCAL_PACKED_RESEARCH only: matched packed quality and actual isolated native operator same-input deployment-rounded residual/index/gather bridge where applicable, exact observer control; access/cost and full-asset feasibility; freeze selected layout before fresh. Whole-native end-to-end NOT_ESTABLISHED/HOLD until T01 and independently accepted C01.",
       "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
       "Outer cap {\"candidate_arms\": 6, \"optimizer_steps_all_arms\": 1800, \"new_free_generation_requests\": 768, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
@@ -996,7 +999,7 @@
       "threshold relaxation or post-output swaps"
     ],
     "acceptance": [
-      "Exactly eight main native arms B,H,F00,F10,F01,F11,MC,LC on common independent 96 groups (32 fresh +16 retention per direction), actual native integration and numerical qualification first. 768 main requests, four separate fit-only diagnostic groups (2/direction) × F11 correct + three named variants =16, <=16 failure/retry requests (inherited 32 diagnostic/retry ceiling), 11 total configuration slots including three variants. See review-delta.json. K128 only Q01.",
+      "Exactly eight main native arms B,H,F00,F10,F01,F11,MC,LC on common independent 96 groups (32 fresh +16 retention per direction), actual native integration and numerical qualification first. 768 main requests, four separate fit-only diagnostic groups (2/direction) \u00d7 F11 correct + three named variants =16, <=16 failure/retry requests (inherited 32 diagnostic/retry ceiling), 11 total configuration slots including three variants. See review-delta.json. K128 only Q01.",
       "Original E01 full F11 vs B/F00/F10/F01 directional fresh nondecrease and >=+1 in at least one direction for each comparison, retention nondecrease, fact/EOS/repetition/no HOLD, <=16GiB/TG>=95%/PP<=110%; full paired MC/LC comparisons with measured matching, same directional fresh +1/nondecrease and retention/guards; no complexity net gain if lawful H equivalent at lower cost. Missing/unmatched control HOLD, complete negative NO_GO. Interaction only from four factorial arms and paired CI. All original resource/quality rules preserved, no quality-only formal qualification.",
       "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
       "Outer cap {\"candidate_arms\": 11, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 1152, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
@@ -1064,7 +1067,7 @@
     ],
     "acceptance": [
       "<=2 new policies after evidence, fixed Top8/two visits and real native active calls, causal KV",
-      "Original R1 D02 quantitative gate: vs exact fixed anchor, BOTH directions fresh/retention nondecrease, zero new severe errors/termination/repetition, actual executed expert/visit calls reduced; TG >=1.05× anchor and PP latency <=anchor OR PP latency <=.95× anchor and TG>=anchor; formal resource floors vs Fusion remain. No mask-only savings, no unmatched interaction claim. M01 terminal NO_GO => explicit NOT_RUN.",
+      "Original R1 D02 quantitative gate: vs exact fixed anchor, BOTH directions fresh/retention nondecrease, zero new severe errors/termination/repetition, actual executed expert/visit calls reduced; TG >=1.05\u00d7 anchor and PP latency <=anchor OR PP latency <=.95\u00d7 anchor and TG>=anchor; formal resource floors vs Fusion remain. No mask-only savings, no unmatched interaction claim. M01 terminal NO_GO => explicit NOT_RUN.",
       "HOLD when missing/incomplete; scoped NO_GO only on complete negative evidence; no implicit retry or successor release",
       "Outer cap {\"candidate_arms\": 3, \"optimizer_steps_all_arms\": 0, \"new_free_generation_requests\": 576, \"cpu_gpu_aggregate_minutes\": \"NO_CEILING_FOR_AUTHORIZED_SCOPE\", \"jit_required\": true}"
     ],

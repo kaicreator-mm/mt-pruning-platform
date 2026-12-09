@@ -1,0 +1,3 @@
+# T01 current bounded diagnostic contract
+Active ca20f5dd0b73dbcd0e228d5b167c9dd47668c196; owner #30/7533023451; independent #30/7532953707; prior claim superseded #96/7533050892.
+6 configurations consumed; three new diagnostic configurations only: original_predicate_observer, loop_zero_predicate_observer, engram_zero_predicate_observer. Exact same 325-position historical parity per arm. Observe existing short-circuit decisions and actual range/liveness rejection only; no graph change or bypass. Any ambiguity, failed or partial launched arm consumes its slot and stops HOLD. 8 repair configurations reserved and not authorized; separate candidate scope and independent review. No new generation/training, .002/.005 gates and all original requirements unchanged.

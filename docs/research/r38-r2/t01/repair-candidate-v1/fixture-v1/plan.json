@@ -1,0 +1,26 @@
+{
+  "source_sha256": "ff5387d2559032ecd5b72a76dca344d2fd31c823a5c3e7a02cc482d9b9bde43e",
+  "exe_sha256": "e108cf877f633b74832d8b0328d06fd52fb0a73d0c11cc813ea3174ffa2a39ed",
+  "old_base": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+  "new_base": "da15680a276a280fe2d090f1b8165d90a56fa842756984127a13250c4161a8e9",
+  "cuda_unchanged": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+  "compile": [
+    "/home/cc/.cache/mt-pruning/r20-r1/conda/bin/x86_64-conda-linux-gnu-g++",
+    "-std=c++17",
+    "-O2",
+    "-I/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/ggml/include",
+    "/home/cc/.cache/mt-pruning/r38-r2-t01-allocator-repair-v1/allocator_fixture.cpp",
+    "-L/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+    "-lggml",
+    "-lggml-base",
+    "-lggml-cpu",
+    "-lggml-cuda",
+    "-Wl,-rpath-link,/home/cc/.cache/mt-pruning/r28-flex/build/bin",
+    "/home/cc/.cache/mt-pruning/r20-r1/conda/targets/x86_64-linux/lib/stubs/libcuda.so",
+    "-ldl",
+    "-o",
+    "/home/cc/.cache/mt-pruning/r38-r2-t01-allocator-repair-v1/fixture-v1/fixture"
+  ],
+  "build_result_sha256": "7c31aea3b78713136f38bdf9be065e619b5ae612d5958ad138d6bc7560cc53e1",
+  "model_configurations": 0
+}

@@ -1,0 +1,135 @@
+{
+  "status": "ACTUAL_NONPERTURBING_L47_HOST_DISPATCH_DIFFERENCE_ESTABLISHED_REPAIR_HOLD",
+  "claim": "#96/7531328580",
+  "build_job": "job_01M9BTHC4T00J3126J2BQN2H0D",
+  "build_lease": "lease-20261208T215649Z-771807",
+  "build_wall_ms": 12256,
+  "build_rc": 0,
+  "build_tree_terminated": true,
+  "gpu_job": "job_01M9BTNEMJ006KMNCXE1FPYZ1G",
+  "gpu_lease": "lease-r38-r2-t01-witness-wave3",
+  "gpu_wall_ms": 91185,
+  "gpu_rc": 0,
+  "gpu_tree_terminated": true,
+  "receipt_hashes": {
+    "build-result.json": "f1d4cd7947fc9e091b31dcb3eee639931f53a166bbcbea696545e973702351b2",
+    "witness-result.json": "4f38637374a3c6b31e87f77d8c034267f2b5a397c8ad60b90023c3509a13fc14",
+    "witness-plan.json": "c93794cca9fa56eb67ae692ca3931aeeb78338c6c7c53d7262e9892397cb9379",
+    "build-plan.json": "f3c53723eac0fcbf0bf00acf70d4bf140842445cab389b8cf9a8d62159371c06"
+  },
+  "source_host": "~/.cache/mt-pruning/r38-r2-t01-wave2/{build-v1,witness-v1}",
+  "six_configuration_cap_consumed": 6,
+  "new_free_generation_requests": 0,
+  "new_optimizer_updates": 0,
+  "actual_observer_same_arm_exact": 975,
+  "actual_historical_exact": 1950,
+  "per_arm_positions": 325,
+  "routes": {
+    "original": [
+      {
+        "row": 0,
+        "position": 227,
+        "route": "FUSED_MMVF3"
+      },
+      {
+        "row": 0,
+        "position": 228,
+        "route": "FUSED_MMVF3"
+      },
+      {
+        "row": 1,
+        "position": 184,
+        "route": "FUSED_MMVF3"
+      },
+      {
+        "row": 1,
+        "position": 185,
+        "route": "FUSED_MMVF3"
+      },
+      {
+        "row": 2,
+        "position": 243,
+        "route": "FUSED_MMVF3"
+      },
+      {
+        "row": 2,
+        "position": 244,
+        "route": "FUSED_MMVF3"
+      }
+    ],
+    "loop_zero": [
+      {
+        "row": 0,
+        "position": 227,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 0,
+        "position": 228,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 1,
+        "position": 184,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 1,
+        "position": 185,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 2,
+        "position": 243,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 2,
+        "position": 244,
+        "route": "ORDINARY"
+      }
+    ],
+    "engram_zero": [
+      {
+        "row": 0,
+        "position": 227,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 0,
+        "position": 228,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 1,
+        "position": 184,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 1,
+        "position": 185,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 2,
+        "position": 243,
+        "route": "ORDINARY"
+      },
+      {
+        "row": 2,
+        "position": 244,
+        "route": "ORDINARY"
+      }
+    ]
+  },
+  "peak_mib": {
+    "original": 11233,
+    "original_observer": 11233,
+    "loop_zero": 11253,
+    "loop_zero_observer": 11253,
+    "engram_zero": 11233,
+    "engram_zero_observer": 11233
+  },
+  "prior_global_gate": "HOLD unchanged .002 three positions (0,228),(1,185),(2,244); not repaired",
+  "limits": "Actual host route/capture/replay association, not GPU kernel identity or complete causation. Original FUSED_MMVF3 and both zero paths ORDINARY at all six positions; final shared_out ADD fusion remains in all. Route differs also at adjacent controls, so not sufficient to explain which positions exceed gate. No repair candidate executed or model qualification; cannot add configurations beyond approved six without exact scoped review and budget decision."
+}
