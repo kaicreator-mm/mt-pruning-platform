@@ -5,7 +5,7 @@ import argparse,hashlib,json,os,subprocess,sys,time
 from pathlib import Path
 import torch
 from torch.nn import functional as F
-from prepare_inputs import prepare,PLAN,ROLE,sha,canon
+from prepare_inputs import prepare,metric_call,PLAN,ROLE,sha,canon
 from matched_loop import WindowAdapter,window_forward
 RUNTIME_PINS={'i61_gguf_model.py':'a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35','i60_gguf_linear.py':'f36d237e38492f80fa64632998bc81aa0582f37cfb9e589c0f55fabfb28ba7c6'}
 def hash_file(p):
@@ -188,8 +188,7 @@ def run_eval(args):
     durable_json(a,dict(arm=arm['id'],group=args.group,request_sha256=q['request_sha256'],role=q['role'],plan_sha256=PLAN,lease=lease))
     t=time.monotonic();tokens,stop,calls=greedy(m,decode,adapter,arm,q['ids'],spec['n_predict'],120025)
     hyp=tok.decode(tokens,skip_special_tokens=True,clean_up_tokenization_spaces=False)
-    import sacrebleu
-    score=sacrebleu.sentence_chrf(hyp,[q['reference']],word_order=2).score
+    score=metric_call(hyp,q['reference'])['chrf2pp']
     # Raw predictions remain only in private source-host result, never GitHub or stdout.
     record=dict(arm=arm['id'],group=args.group,direction=q['direction'],role=q['role'],request_sha256=q['request_sha256'],prediction=hyp,prediction_tokens=tokens,prediction_sha256=sha(hyp.encode()),stop=stop,chrf2pp=score,wall_seconds=time.monotonic()-t,forward_routed_expert_calls=calls,memory=mem(),semantic_guards='PENDING_INDEPENDENT_REFERENCE_REVIEW',packed_only=True)
     assert hash_file(path)==p['base_sha256']

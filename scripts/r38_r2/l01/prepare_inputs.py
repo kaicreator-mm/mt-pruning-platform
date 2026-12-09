@@ -1,5 +1,5 @@
 """Pin actual source records and exact eval request identities; no raw export."""
-import collections,csv,hashlib,io,json,sys
+import collections,csv,hashlib,io,json,sys,subprocess
 from pathlib import Path
 ROLE='d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0'
 PLAN='ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802'
@@ -8,6 +8,15 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def file(p,pin):
     b=p.read_bytes();assert sha(b)==pin,str(p);return b
 def canon(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+def metric_call(hyp=None,ref=None):
+    # Keep the historical metric environment separate from the CUDA trainer.
+    exe=Path.home()/'.cache/mt-pruning/r37-d04-matched-eval-v1/venv/bin/python'
+    code="""import json,sys,numpy,sacrebleu
+assert numpy.__version__=='2.2.6' and sacrebleu.__version__=='2.6.0'
+x=json.load(sys.stdin)
+print(json.dumps({'numpy':numpy.__version__,'sacrebleu':sacrebleu.__version__} if x is None else {'chrf2pp':sacrebleu.sentence_chrf(x[0],[x[1]],word_order=2).score}))
+"""
+    return json.loads(subprocess.check_output([str(exe),'-I','-c',code],input=json.dumps(None if hyp is None else [hyp,ref],ensure_ascii=False),text=True))
 def prepare(stage,include_eval=True):
     root=Path.home()/'.cache/mt-pruning'
     c=json.loads(file(stage/'final-research-contract.json',ROLE))
@@ -35,9 +44,10 @@ def prepare(stage,include_eval=True):
                 seen.append(x['group'])
         assert len(seen)==len(set(seen))==110 and set(seen)==set(fit)
     if not include_eval:return p,c,fit,None,None,None,None
-    import numpy,tokenizers,transformers,sacrebleu
-    versions={x.__name__:x.__version__ for x in (numpy,tokenizers,transformers,sacrebleu)}
-    assert versions==dict(c['baseline']['runtime']['evaluation']['required_tokenizer_versions'],sacrebleu='2.6.0'),versions
+    import numpy,tokenizers,transformers
+    versions={x.__name__:x.__version__ for x in (numpy,tokenizers,transformers)}
+    assert versions==c['baseline']['runtime']['evaluation']['required_tokenizer_versions'],versions
+    metric_versions=metric_call();assert metric_versions=={'numpy':'2.2.6','sacrebleu':'2.6.0'}
     pin=c['baseline']['models']['tokenizer'];td=Path(pin['host_path'])
     file(td/'tokenizer.json',pin['tokenizer_json_sha256']);file(td/'tokenizer_config.json',pin['tokenizer_config_sha256'])
     cp=Path.home()/'mt-pruning-platform/mtpruning/corpus.py';file(cp,pin['corpus_py_sha256'])
@@ -61,6 +71,6 @@ def prepare(stage,include_eval=True):
     for role,items in p['eval_roles'].items():
         assert {x['group'] for x in items}=={g for g,x in ev.items() if x['role']==role}
         assert all(ev[x['group']]['request_sha256']==x['request_sha256'] for x in items)
-    report=dict(status='ACTUAL_INPUT_BINDINGS_PASS',fit_groups=110,calibration_groups=16,selection_groups=16,fit_token_records=110,eval_request_bindings=32,updates_per_trainable_arm=22,planned_total_updates=110,max_update_tokens=max(x['tokens'] for x in p['fit_schedule']),tokens_per_trainable_arm=sum(x['tokens'] for x in p['fit_schedule']),versions=versions,source_pins=PINS,role_sha256=ROLE,plan_sha256=PLAN,raw_data_export=False,model_execution='NOT_RUN',gpu_minutes=0)
+    report=dict(status='ACTUAL_INPUT_BINDINGS_PASS',fit_groups=110,calibration_groups=16,selection_groups=16,fit_token_records=110,eval_request_bindings=32,updates_per_trainable_arm=22,planned_total_updates=110,max_update_tokens=max(x['tokens'] for x in p['fit_schedule']),tokens_per_trainable_arm=sum(x['tokens'] for x in p['fit_schedule']),versions=versions,metric_versions=metric_versions,source_pins=PINS,role_sha256=ROLE,plan_sha256=PLAN,raw_data_export=False,model_execution='NOT_RUN',gpu_minutes=0)
     return p,c,fit,ev,tok,spec,report
 if __name__=='__main__':print(json.dumps(prepare(Path(sys.argv[1]))[-1],sort_keys=True,indent=2))
