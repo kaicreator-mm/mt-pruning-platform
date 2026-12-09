@@ -1,0 +1,51 @@
+{
+  "arm": "L15_18_LOOP",
+  "batch_job": "job_01M9DNP7SF005MYMKYRN0WPC96",
+  "checkpoint_sha256": [
+    "714c7954832db18ec7119cbe791c644ac8f6a4b6d5e204877df4d1bed75b5477",
+    "10b147b8084f0902b4546e6967c14acae8e0e22c429fc552f855720e93797081"
+  ],
+  "forward_calls_per_token": 408,
+  "identity": {
+    "arm": "L15_18_LOOP",
+    "lease": "lease-20261209T151659Z-1831046",
+    "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+    "rows": [
+      {
+        "candidate_delta_norm": 11.588953971862793,
+        "direction": "my-zh",
+        "extra_visits": 4,
+        "hidden_and_logits_bit_identity": true,
+        "memory": {
+          "peak_allocated_mib": 10944.033203125,
+          "peak_reserved_mib": 11044.0
+        }
+      },
+      {
+        "candidate_delta_norm": 10.884686470031738,
+        "direction": "zh-my",
+        "extra_visits": 4,
+        "hidden_and_logits_bit_identity": true,
+        "memory": {
+          "peak_allocated_mib": 11143.515625,
+          "peak_reserved_mib": 11366.0
+        }
+      }
+    ]
+  },
+  "peak_reserved_mib": 11498.0,
+  "quality": "NOT_RUN",
+  "readback": "job_01M9DPDC6B00PGVT68VSA7R3SQ",
+  "second_gradients": {
+    "A": 0.11492930352687836,
+    "B": 0.13052962720394135,
+    "b": 0.005649225320667028,
+    "g": 0.21295759081840515
+  },
+  "status": "ACTUAL_PACKED_PREFLIGHT_PASS",
+  "step_seconds": [
+    131.13921426198795,
+    130.83584854200308
+  ],
+  "updates": 2
+}
