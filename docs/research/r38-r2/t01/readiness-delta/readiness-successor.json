@@ -1,0 +1,41 @@
+{
+  "status": "PROPOSED_T01_READINESS_BEFORE_ATTEMPT_NOT_ACTIVE",
+  "anchor_sha256": "e668cc882e57247c48ced0a384a7e10cd8932a8515b4df77f3da94efa680d774",
+  "authority_sha256": "84bdf865a1ab5e14053d8f9fff5f3be96e2895d0e6ea0f6fc86be84d2c577ee0",
+  "checkpoint_sha256": "1df54ebf922c35d3e5737894db591b1be77386511ba26e47a153a73e37917b92",
+  "previous_successor_sha256": "e498e7a8d41a88999a8629c6c881ac0211f673588552d2142c8c3a1336cc735e",
+  "claim_id": 7535430736,
+  "cap": 38,
+  "consumed_before": 18,
+  "remaining": 20,
+  "checkpoint_comment": 7537365817,
+  "hold_comment": 7537435028,
+  "owner_comment": 7537495842,
+  "bound_plan_sha256": "180bb06ce2096812645103bbec32a584deadc2ba5cb7c14ab6012c123456a752",
+  "candidate_sha256": "e281a780eb97bcb79e95a6f7adfe1848fc6bf946838b7035355f88875db72ce8",
+  "old_slot19_attempt_sha256": "6310ef93e54fba751604754ba3878d13a1d82c02debf38866d3beb8d512e93b9",
+  "wait_seconds": 300,
+  "poll_seconds": 5,
+  "load_max": 6.0,
+  "min_free_bytes": 12884901888,
+  "lock_wait_ms": 30000,
+  "hold_body_sha256": "bbfd724e9fbd24f3864945fad51114211fbd9dfcfe860595ab610f7f258a47cd",
+  "runtime_scripts": {
+    "readiness_probe.py": "6a6ffd89dc24f585ee56db72c6120cd6f5c1df09e459d350c8fb236bac4b1750",
+    "readiness_successor.py": "a3107168c5d1d4944b97b48d9d26092b429b4ec453c6aba4d517aab63584d0d5",
+    "dispatch_readiness_successor.py": "f64656a00f675cdeea26e1dab1cbd81b961fa71310dd1a6b4682df63af1b7233",
+    "launch_readiness_successor.py": "e0004d90a0feecd80aa5044e78c53f1341f23ddfc6e660009dee097b1a5bcddd"
+  },
+  "evidence_sha256": {
+    "candidate.sh": "e281a780eb97bcb79e95a6f7adfe1848fc6bf946838b7035355f88875db72ce8",
+    "actual-readiness-observation.json": "35ceb227b7e3019287d8ae18e6ba121e30428ec1aa24e5a80a631e1aa4482a52",
+    "canonical-readback.json": "41f8a87fda213949483eb69f20834d33fe9dbbaa2146180fff49c785278f4b1e",
+    "source-preflight.txt": "ad97dee04582b185d42ebe3d0507a6d064506f567a3a883eb6d71cb56f054cd6",
+    "isolated_readiness_fixture.py": "892ace32e715704dcf5d4961ed9b7f609d0d4e1efc52e195faf17cedcc4a8697",
+    "isolated-readiness-result.json": "5ef2866123b8451c1c4853aa7c41325bbafb3eb1a0648cd1ef52478286ca2519",
+    "recovery-review.md": "97adac69c7fd4350f4795324ae6d1a7b993972bddaddc56af1957da345c6e310"
+  },
+  "model_candidate_changed": false,
+  "model_plan_changed": false,
+  "new_model_configurations": 0
+}

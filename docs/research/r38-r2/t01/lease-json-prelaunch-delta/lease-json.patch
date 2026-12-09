@@ -1,0 +1,33 @@
+--- v100_lease.sh.original
++++ v100_lease.sh.candidate
+@@ -66,7 +66,7 @@
+ }
+ status_json(){
+   local holder=null; [[ -s $STATE ]] && holder=$(cat "$STATE")
+-  printf '{"time":"%s","lease":%s,"locks_all_free":%s,"locks":"%s","gpu_used_mib":%s,"gpu_util_pct":%s,"gpu_compute_apps":%s,"mt_active_units":"%s","mt_procs":%s,"load1":%s,"free_bytes":%s}\n' \
++  printf '{"time":"%s","lease":%s,"locks_all_free":%s,"locks":%s,"gpu_used_mib":%s,"gpu_util_pct":%s,"gpu_compute_apps":%s,"mt_active_units":%s,"mt_procs":%s,"load1":%s,"free_bytes":%s}\n' \
+     "$(utc)" "$holder" "$LOCKS_FREE" "$(json_str "$LOCKS_DESC")" "$GPU_USED" "$GPU_UTIL" "$GPU_APPS" "$(json_str "${MT_UNITS:-}")" "$MT_PROCS" "$LOAD" "$FREE"
+ }
+ close_fds(){ local fd; for fd in "${HELD[@]:-}"; do [[ -n $fd ]] && eval "exec $fd>&-"; done; HELD=(); }
+@@ -119,7 +119,7 @@
+     awk -v l="$LOAD" -v m="$LOAD_MAX" 'BEGIN{exit !(l<m)}' || fail+=("CPU_BUSY load1=$LOAD>=$LOAD_MAX")
+   fi
+   if (( ${#fail[@]} )); then
+-    printf '{"time":"%s","event":"acquire_refused","holder":"%s","batch":"%s","kind":"%s","reasons":"%s","gpu_used_mib":%s,"gpu_apps":%s,"mt_units":"%s","mt_procs":%s,"load1":%s}\n' \
++    printf '{"time":"%s","event":"acquire_refused","holder":"%s","batch":"%s","kind":"%s","reasons":%s,"gpu_used_mib":%s,"gpu_apps":%s,"mt_units":%s,"mt_procs":%s,"load1":%s}\n' \
+       "$(utc)" "$holder" "$batch" "$kind" "$(json_str "${fail[*]}")" "$GPU_USED" "$GPU_APPS" "$(json_str "${MT_UNITS:-}")" "$MT_PROCS" "$LOAD" | tee -a "$HISTORY" >&2
+     exit 75
+   fi
+@@ -131,10 +131,10 @@
+   local props=(-p KillMode=control-group -p Restart=no -p NoNewPrivileges=yes -p RuntimeMaxSec=$((max_min*60)) -p MemorySwapMax=0)
+   [[ -n $mem ]] && props+=(-p "MemoryMax=$mem")
+   [[ -n $tasks ]] && props+=(-p "TasksMax=$tasks")
+-  printf '{"format":"v100-shared-lease/1","holder":"%s","project":"%s","batch":"%s","kind":"%s","unit":"%s","acquired_utc":"%s","max_minutes":%s,"deadline_utc":"%s","precheck":{"gpu_used_mib":%s,"gpu_apps":%s,"mt_units":"%s","mt_procs":%s,"load1":%s,"free_bytes":%s},"locks_held":["shared","mt-pipeline","mt-batch"%s]}\n' \
++  printf '{"format":"v100-shared-lease/1","holder":"%s","project":"%s","batch":"%s","kind":"%s","unit":"%s","acquired_utc":"%s","max_minutes":%s,"deadline_utc":"%s","precheck":{"gpu_used_mib":%s,"gpu_apps":%s,"mt_units":%s,"mt_procs":%s,"load1":%s,"free_bytes":%s},"locks_held":["shared","mt-pipeline","mt-batch"%s]}\n' \
+     "$holder" "$project" "$batch" "$kind" "$UNIT" "$(utc)" "$max_min" "$(date -u -d "+$max_min minutes" +%Y-%m-%dT%H:%M:%SZ)" "$GPU_USED" "$GPU_APPS" "$(json_str "${MT_UNITS:-}")" "$MT_PROCS" "$LOAD" "$FREE" "$([[ $HOLD_AKG == 1 ]] && printf ',"akg-manual-full"')" >"$STATE.tmp"
+   mv "$STATE.tmp" "$STATE"
+-  printf '{"time":"%s","event":"acquire","holder":"%s","project":"%s","batch":"%s","kind":"%s","unit":"%s","max_minutes":%s,"gpu_used_mib":%s,"mt_units":"%s","mt_procs":%s,"load1":%s}\n' \
++  printf '{"time":"%s","event":"acquire","holder":"%s","project":"%s","batch":"%s","kind":"%s","unit":"%s","max_minutes":%s,"gpu_used_mib":%s,"mt_units":%s,"mt_procs":%s,"load1":%s}\n' \
+     "$(utc)" "$holder" "$project" "$batch" "$kind" "$UNIT" "$max_min" "$GPU_USED" "$(json_str "${MT_UNITS:-}")" "$MT_PROCS" "$LOAD" >>"$HISTORY"
+   # 3. Bounded batch: the unit owns the whole process tree. RemainAfterExit keeps
+   #    MemoryPeak/TasksMax readable after a clean exit, so we poll for the

@@ -1,0 +1,35 @@
+{
+  "kind": "actual_isolated_linux_flock",
+  "cases": [
+    {
+      "case": "transient_shared",
+      "rc": 0,
+      "wall_ms": 302,
+      "all_locks_released": true,
+      "stale_preserved": false
+    },
+    {
+      "case": "persistent_shared",
+      "rc": 75,
+      "wall_ms": 227,
+      "all_locks_released": true,
+      "stale_preserved": false
+    },
+    {
+      "case": "third_lock_timeout",
+      "rc": 75,
+      "wall_ms": 226,
+      "all_locks_released": true,
+      "stale_preserved": false
+    },
+    {
+      "case": "stale_state",
+      "rc": 75,
+      "wall_ms": 97,
+      "all_locks_released": true,
+      "stale_preserved": true
+    }
+  ],
+  "model_configurations": 0,
+  "shared_lock_changes": 0
+}
