@@ -1,0 +1,28 @@
+{
+  "calibration": "read only exact16 Omni calibration rows, exact request identities, prefix-only reference teacher-forcing diagnostic, never populate index/thresholds with evaluation; no raw text export",
+  "calibration_groups": 16,
+  "decision": "no positive candidate if useful bidirectional held support or ambiguity/parity gates insufficient; no extra sweep; fixed layout, no new semantic sources",
+  "dtype": "FP16",
+  "families": [
+    "token_ngram",
+    "normalized_lexical",
+    "mixed_token2_lexical3"
+  ],
+  "fit_groups": 110,
+  "heads_per_order": 2,
+  "layout": {
+    "2": 8192,
+    "3": 32768
+  },
+  "new_generation_requests": 0,
+  "optimizer_steps": 0,
+  "row_dim": 32,
+  "segmentation": "NFKC, complete script-aware lexical/syllable-like units, defer unfinished last unit, causal prefix only; no tokenizer change",
+  "selection_fresh_retention_groups": 0,
+  "table_bytes": 5242880,
+  "thresholds": {
+    "ambiguity_reject": "joint signature collision or conflicting observed next token in same direction/phase; report support separately; no claim of semantic correctness",
+    "min_other_fit_groups": 2,
+    "recurring_head_collision_max": 0.1
+  }
+}
