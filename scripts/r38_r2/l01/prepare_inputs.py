@@ -8,11 +8,11 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def file(p,pin):
     b=p.read_bytes();assert sha(b)==pin,str(p);return b
 def canon(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
-def prepare(stage):
+def prepare(stage,include_eval=True):
     root=Path.home()/'.cache/mt-pruning'
     c=json.loads(file(stage/'final-research-contract.json',ROLE))
     p=json.loads(file(stage/'bounded-plan.json',PLAN))
-    raw={k:file(root/k,v) for k,v in PINS.items()}
+    raw={k:file(root/k,v) for k,v in PINS.items() if include_eval or k in list(PINS)[:3]}
     admitted={x['source_id'].removeprefix('ALT:'):x for x in c['rows'] if x['role']=='fit'}
     assert len(admitted)==110 and all(x['train_allowed'] and not x['protected'] for x in admitted.values())
     fit={}
@@ -34,6 +34,7 @@ def prepare(stage):
                 v=fit[x['group']];assert v['token_record_sha256']==x['token_record_sha256'] and v['direction']==x['direction']
                 seen.append(x['group'])
         assert len(seen)==len(set(seen))==110 and set(seen)==set(fit)
+    if not include_eval:return p,c,fit,None,None,None,None
     import numpy,tokenizers,transformers,sacrebleu
     versions={x.__name__:x.__version__ for x in (numpy,tokenizers,transformers,sacrebleu)}
     assert versions==dict(c['baseline']['runtime']['evaluation']['required_tokenizer_versions'],sacrebleu='2.6.0'),versions
