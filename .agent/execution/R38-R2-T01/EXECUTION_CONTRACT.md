@@ -1,3 +1,3 @@
-# T01 current bounded diagnostic contract
-Active ca20f5dd0b73dbcd0e228d5b167c9dd47668c196; owner #30/7533023451; independent #30/7532953707; prior claim superseded #96/7533050892.
-6 configurations consumed; three new diagnostic configurations only: original_predicate_observer, loop_zero_predicate_observer, engram_zero_predicate_observer. Exact same 325-position historical parity per arm. Observe existing short-circuit decisions and actual range/liveness rejection only; no graph change or bypass. Any ambiguity, failed or partial launched arm consumes its slot and stops HOLD. 8 repair configurations reserved and not authorized; separate candidate scope and independent review. No new generation/training, .002/.005 gates and all original requirements unchanged.
+# T01 exact complete witness execution
+
+Owner #30/7535388132; independent #30/7535294409; immutable reviewed HEAD 14b1e004c0cb59ccf4802ffc4a6c665f94a58f0c. Cumulative cap38, nine consumed, 29 further maximum. No training, free generation, second candidate, retry or threshold relaxation. Use only exact trusted_repair_launch.py with live GitHub authority, canonical anchor and shared #27 GPU lease. Stop on first negative/incomplete. No C01 release before independent actual technical acceptance.
