@@ -1,0 +1,2315 @@
+{
+  "status": "ACTUAL_HISTORICAL_LAYER_REAGGREGATION_WITH_FIT_TECHNICAL_CONTRAST_PARTIAL",
+  "raw_sha256": "a88b3f2093396e3ada03857f29f52e26fd62cf9ae05defe05a4a48829803e50d",
+  "aggregate_sha256": "1eaf01fa3a1e449f0a62f4d52906052d2f0f88ca01d98d4aa29acd8efce308b1",
+  "historical_raw_rows": 29184,
+  "physical_layers": 48,
+  "source_host_job": "job_01M9BRJJM700JE06TVW3QNZEP3",
+  "lease_wall_ms": 1045,
+  "lease_rc": 0,
+  "source_host_release_unit": "lease-20261208T212229Z-743794",
+  "layer_results": [
+    {
+      "layer": 0,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.12800760966896768,
+          "base_teacher_relative": 0.09482897068388738,
+          "fusion_minus_base": 0.033178638985080285
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.09799687368321026,
+          "base_teacher_relative": 0.06390677924399639,
+          "fusion_minus_base": 0.03409009443921387
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.09926699529127683,
+          "base_teacher_relative": 0.0657186982190749,
+          "fusion_minus_base": 0.03354829707220193
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.0810421906137859,
+          "base_teacher_relative": 0.060651841848358076,
+          "fusion_minus_base": 0.020390348765427814
+        }
+      },
+      "route_associations": {},
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 1,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.17988445261715214,
+          "base_teacher_relative": 0.13700433060634218,
+          "fusion_minus_base": 0.042880122010809964
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.20661565056418194,
+          "base_teacher_relative": 0.13725372793649918,
+          "fusion_minus_base": 0.06936192262768275
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2183836172112156,
+          "base_teacher_relative": 0.15448147979582433,
+          "fusion_minus_base": 0.06390213741539126
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.15143153218447658,
+          "base_teacher_relative": 0.10473632013471472,
+          "fusion_minus_base": 0.046695212049761875
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9876250629788077,
+          "layer": 1,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9972942530906829,
+          "layer": 1,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 2,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.21474623070294124,
+          "base_teacher_relative": 0.16612265865068596,
+          "fusion_minus_base": 0.048623572052255294
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2325140479246133,
+          "base_teacher_relative": 0.15962194767939336,
+          "fusion_minus_base": 0.07289210024521994
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.24243051161757617,
+          "base_teacher_relative": 0.16729862942800577,
+          "fusion_minus_base": 0.0751318821895704
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.18736999817171537,
+          "base_teacher_relative": 0.14048830452283423,
+          "fusion_minus_base": 0.046881693648881145
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.972826755227429,
+          "layer": 2,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9943082183828517,
+          "layer": 2,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 3,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2681873149345093,
+          "base_teacher_relative": 0.20595203657320935,
+          "fusion_minus_base": 0.06223527836129995
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26735725375005526,
+          "base_teacher_relative": 0.18304085166280312,
+          "fusion_minus_base": 0.08431640208725212
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.28768932645438616,
+          "base_teacher_relative": 0.1959773120844424,
+          "fusion_minus_base": 0.09171201436994375
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.21250336833263656,
+          "base_teacher_relative": 0.15731867456227855,
+          "fusion_minus_base": 0.05518469377035802
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.942612667562037,
+          "layer": 3,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9830912486080746,
+          "layer": 3,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": {
+        "mean_error": 0.4960063702509396,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 1.0000000076478384,
+          "deleted": 0.6502249837929823,
+          "redistribution": 0.798004973813017,
+          "retained_representation": 1.0000000004328646
+        },
+        "sources": 4
+      },
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 4,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2722080463825808,
+          "base_teacher_relative": 0.2146361686835277,
+          "fusion_minus_base": 0.05757187769905305
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.28041219482924734,
+          "base_teacher_relative": 0.19858945834193106,
+          "fusion_minus_base": 0.08182273648731628
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.29728324621598634,
+          "base_teacher_relative": 0.21092972230604815,
+          "fusion_minus_base": 0.0863535239099382
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.22614445018340187,
+          "base_teacher_relative": 0.1726289350809941,
+          "fusion_minus_base": 0.05351551510240774
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.970714258976544,
+          "layer": 4,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9989797628693535,
+          "layer": 4,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 5,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2979038304166793,
+          "base_teacher_relative": 0.24429120865623727,
+          "fusion_minus_base": 0.05361262176044201
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.30082416692386493,
+          "base_teacher_relative": 0.2147993358248661,
+          "fusion_minus_base": 0.0860248310989988
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3134234754405192,
+          "base_teacher_relative": 0.22323396484993172,
+          "fusion_minus_base": 0.09018951059058748
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.24261716147194046,
+          "base_teacher_relative": 0.18915394663155505,
+          "fusion_minus_base": 0.05346321484038543
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9642906794123902,
+          "layer": 5,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.98729495168635,
+          "layer": 5,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 6,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.280671720500728,
+          "base_teacher_relative": 0.22703581345674576,
+          "fusion_minus_base": 0.053635907043982196
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.31458402747303454,
+          "base_teacher_relative": 0.23367218896509123,
+          "fusion_minus_base": 0.08091183850794328
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3238834729778595,
+          "base_teacher_relative": 0.239183354179038,
+          "fusion_minus_base": 0.0847001187988215
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.25529517445028416,
+          "base_teacher_relative": 0.2036332770082201,
+          "fusion_minus_base": 0.0516618974420641
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9700930656181713,
+          "layer": 6,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9990591426346231,
+          "layer": 6,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 7,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.25726205333088314,
+          "base_teacher_relative": 0.22417512027141545,
+          "fusion_minus_base": 0.03308693305946769
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.32241195893982605,
+          "base_teacher_relative": 0.2514619751827681,
+          "fusion_minus_base": 0.07094998375705798
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3219210332835823,
+          "base_teacher_relative": 0.24539897215282314,
+          "fusion_minus_base": 0.07652206113075918
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2523595848624464,
+          "base_teacher_relative": 0.20181499492963836,
+          "fusion_minus_base": 0.05054458993280803
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9710165486812289,
+          "layer": 7,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9962068301250789,
+          "layer": 7,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 8,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.24930408777925112,
+          "base_teacher_relative": 0.20966023292532732,
+          "fusion_minus_base": 0.03964385485392379
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3306583658537549,
+          "base_teacher_relative": 0.2619968704132876,
+          "fusion_minus_base": 0.06866149544046729
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3262276532557726,
+          "base_teacher_relative": 0.2531974887202187,
+          "fusion_minus_base": 0.07303016453555392
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26287054477342436,
+          "base_teacher_relative": 0.21228399606201553,
+          "fusion_minus_base": 0.050586548711408795
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9715981315915343,
+          "layer": 8,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9972182442130458,
+          "layer": 8,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 9,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2788245017765473,
+          "base_teacher_relative": 0.241966440496105,
+          "fusion_minus_base": 0.03685806128044226
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3292342321251479,
+          "base_teacher_relative": 0.26396965568455955,
+          "fusion_minus_base": 0.06526457644058839
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3268378491694381,
+          "base_teacher_relative": 0.2634018477380422,
+          "fusion_minus_base": 0.06343600143139591
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2662795546620633,
+          "base_teacher_relative": 0.22082495592145898,
+          "fusion_minus_base": 0.04545459874060437
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9485579034365013,
+          "layer": 9,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9993955204509003,
+          "layer": 9,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 10,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.28814779297732174,
+          "base_teacher_relative": 0.25450720975000735,
+          "fusion_minus_base": 0.033640583227314384
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3385967614285652,
+          "base_teacher_relative": 0.274872167696814,
+          "fusion_minus_base": 0.06372459373175121
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3353621596178065,
+          "base_teacher_relative": 0.2752154487985134,
+          "fusion_minus_base": 0.06014671081929313
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2714719545628067,
+          "base_teacher_relative": 0.22671333661221302,
+          "fusion_minus_base": 0.04475861795059368
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9353100937766764,
+          "layer": 10,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9902155955602456,
+          "layer": 10,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 11,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34654755283224387,
+          "base_teacher_relative": 0.3045719359400559,
+          "fusion_minus_base": 0.04197561689218798
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3496748880598994,
+          "base_teacher_relative": 0.28783743882148777,
+          "fusion_minus_base": 0.06183744923841159
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3489515072990263,
+          "base_teacher_relative": 0.29411510462318025,
+          "fusion_minus_base": 0.05483640267584604
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.277567167195063,
+          "base_teacher_relative": 0.23295556638659715,
+          "fusion_minus_base": 0.04461160080846587
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9732518201829388,
+          "layer": 11,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9953926557685725,
+          "layer": 11,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 12,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3363268132739963,
+          "base_teacher_relative": 0.2943431788773089,
+          "fusion_minus_base": 0.04198363439668739
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.35752220667398366,
+          "base_teacher_relative": 0.2944377525497166,
+          "fusion_minus_base": 0.06308445412426704
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.35087510532451627,
+          "base_teacher_relative": 0.2990520764965421,
+          "fusion_minus_base": 0.05182302882797419
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.28280158622838186,
+          "base_teacher_relative": 0.23930607230828274,
+          "fusion_minus_base": 0.04349551392009911
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9445807491430518,
+          "layer": 12,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9956970450215644,
+          "layer": 12,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 13,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.31571944776683153,
+          "base_teacher_relative": 0.2743608917134,
+          "fusion_minus_base": 0.04135855605343153
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3602072749937885,
+          "base_teacher_relative": 0.2958572753609685,
+          "fusion_minus_base": 0.06434999963281998
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34665598549369897,
+          "base_teacher_relative": 0.2964366976060347,
+          "fusion_minus_base": 0.05021928788766432
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26880943047157535,
+          "base_teacher_relative": 0.2261985115676475,
+          "fusion_minus_base": 0.042610918903927826
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9680968890842844,
+          "layer": 13,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9966583512009761,
+          "layer": 13,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 14,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2844922023768008,
+          "base_teacher_relative": 0.24792943778991292,
+          "fusion_minus_base": 0.03656276458688787
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3553876659353765,
+          "base_teacher_relative": 0.29919334900904954,
+          "fusion_minus_base": 0.056194316926326975
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34149887786675387,
+          "base_teacher_relative": 0.3000509682439859,
+          "fusion_minus_base": 0.04144790962276793
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26028722465630616,
+          "base_teacher_relative": 0.22358731213218805,
+          "fusion_minus_base": 0.036699912524118146
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9523947823630822,
+          "layer": 14,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9755590286962834,
+          "layer": 14,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 15,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.27167824402553625,
+          "base_teacher_relative": 0.23994558219987713,
+          "fusion_minus_base": 0.03173266182565914
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3455288827430528,
+          "base_teacher_relative": 0.29665372774396065,
+          "fusion_minus_base": 0.048875154999092146
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.333518516040345,
+          "base_teacher_relative": 0.3019702344633693,
+          "fusion_minus_base": 0.031548281576975694
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.25235133313613156,
+          "base_teacher_relative": 0.220323846913622,
+          "fusion_minus_base": 0.03202748622250956
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9563070031919224,
+          "layer": 15,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9961002843258138,
+          "layer": 15,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "same_state_oracle": {
+        "mean_error": 0.37381394217000674,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 1.0000000136595228,
+          "deleted": 0.7383800571179517,
+          "redistribution": 0.6767888611158459,
+          "retained_representation": 0.9999999990820632
+        },
+        "sources": 4
+      },
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 16,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2830128640202754,
+          "base_teacher_relative": 0.2469735865850339,
+          "fusion_minus_base": 0.03603927743524149
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34029505937148186,
+          "base_teacher_relative": 0.2938732126582738,
+          "fusion_minus_base": 0.046421846713208016
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.33915671158642746,
+          "base_teacher_relative": 0.3098895232510156,
+          "fusion_minus_base": 0.029267188335411826
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26738753439967544,
+          "base_teacher_relative": 0.2337842312096968,
+          "fusion_minus_base": 0.03360330318997864
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9560259415537752,
+          "layer": 16,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9936782738764561,
+          "layer": 16,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 17,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2865191988708631,
+          "base_teacher_relative": 0.2505040163532095,
+          "fusion_minus_base": 0.03601518251765353
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.33780427648589245,
+          "base_teacher_relative": 0.29476417248099207,
+          "fusion_minus_base": 0.0430401040049004
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.33496555791018545,
+          "base_teacher_relative": 0.3068838099518567,
+          "fusion_minus_base": 0.028081747958328778
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.26940701573781345,
+          "base_teacher_relative": 0.23353437365749807,
+          "fusion_minus_base": 0.035872642080315396
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9470566701582879,
+          "layer": 17,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9985134580523292,
+          "layer": 17,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 18,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.29365315846302814,
+          "base_teacher_relative": 0.2534663272498392,
+          "fusion_minus_base": 0.04018683121318897
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.33524271317212667,
+          "base_teacher_relative": 0.28554771281966496,
+          "fusion_minus_base": 0.04969500035246169
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3292446591096115,
+          "base_teacher_relative": 0.29834834406588895,
+          "fusion_minus_base": 0.030896315043722523
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2679901642155897,
+          "base_teacher_relative": 0.22853260360218197,
+          "fusion_minus_base": 0.039457560613407744
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.8378045577868188,
+          "layer": 18,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9890727885097318,
+          "layer": 18,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 19,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2878178718351639,
+          "base_teacher_relative": 0.25134492940158293,
+          "fusion_minus_base": 0.03647294243358091
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34520103143097997,
+          "base_teacher_relative": 0.2906012379590753,
+          "fusion_minus_base": 0.054599793471904676
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.338393875570622,
+          "base_teacher_relative": 0.31150712913661033,
+          "fusion_minus_base": 0.02688674643401168
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.27865520258969917,
+          "base_teacher_relative": 0.2351209589530165,
+          "fusion_minus_base": 0.043534243636682686
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.8643065711650525,
+          "layer": 19,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9247612388837879,
+          "layer": 19,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 20,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2967401266882892,
+          "base_teacher_relative": 0.25708926349531824,
+          "fusion_minus_base": 0.03965086319297093
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3531630979648349,
+          "base_teacher_relative": 0.2982208174229064,
+          "fusion_minus_base": 0.05494228054192855
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3431156693568391,
+          "base_teacher_relative": 0.31962820311793,
+          "fusion_minus_base": 0.023487466238909117
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2849930320863775,
+          "base_teacher_relative": 0.23938275662301373,
+          "fusion_minus_base": 0.04561027546336379
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9186259968517011,
+          "layer": 20,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 7
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9236924253980452,
+          "layer": 20,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 21,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2796874392364868,
+          "base_teacher_relative": 0.2534606100899054,
+          "fusion_minus_base": 0.026226829146581424
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3525131126304395,
+          "base_teacher_relative": 0.30444047270761393,
+          "fusion_minus_base": 0.04807263992282556
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3440584469898265,
+          "base_teacher_relative": 0.3229067962399904,
+          "fusion_minus_base": 0.021151650749836087
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.29062274187749254,
+          "base_teacher_relative": 0.24491794301588476,
+          "fusion_minus_base": 0.04570479886160779
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9485643244920334,
+          "layer": 21,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9944634480233107,
+          "layer": 21,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 22,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2681172477392389,
+          "base_teacher_relative": 0.23725114010984882,
+          "fusion_minus_base": 0.03086610762939007
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3728784895227754,
+          "base_teacher_relative": 0.3207308108381736,
+          "fusion_minus_base": 0.0521476786846018
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3602720358527172,
+          "base_teacher_relative": 0.33592653064391675,
+          "fusion_minus_base": 0.024345505208800456
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.29854480861536337,
+          "base_teacher_relative": 0.25121712332362045,
+          "fusion_minus_base": 0.047327685291742895
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9263394382573231,
+          "layer": 22,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9604721962913204,
+          "layer": 22,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 23,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3068393944443735,
+          "base_teacher_relative": 0.26962794925029115,
+          "fusion_minus_base": 0.037211445194082406
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3714314259024399,
+          "base_teacher_relative": 0.31729601137752894,
+          "fusion_minus_base": 0.054135414524910906
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3496386871365163,
+          "base_teacher_relative": 0.3227042530346901,
+          "fusion_minus_base": 0.02693443410182624
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2974902150564684,
+          "base_teacher_relative": 0.24824611913892564,
+          "fusion_minus_base": 0.049244095917542724
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9535346463202183,
+          "layer": 23,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9837625844467189,
+          "layer": 23,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 24,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.29472522555445246,
+          "base_teacher_relative": 0.2566592236078076,
+          "fusion_minus_base": 0.03806600194664484
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.36607228160312966,
+          "base_teacher_relative": 0.3156622335868532,
+          "fusion_minus_base": 0.05041004801627644
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3466508977559585,
+          "base_teacher_relative": 0.31886890952146585,
+          "fusion_minus_base": 0.027781988234492596
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.30000532862960316,
+          "base_teacher_relative": 0.2566609058006548,
+          "fusion_minus_base": 0.0433444228289484
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9550219431220981,
+          "layer": 24,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9179650403038098,
+          "layer": 24,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 25,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.30431040678776844,
+          "base_teacher_relative": 0.26930598055627597,
+          "fusion_minus_base": 0.03500442623149248
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.37038826186106344,
+          "base_teacher_relative": 0.32038541801970055,
+          "fusion_minus_base": 0.05000284384136286
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3428511841411256,
+          "base_teacher_relative": 0.3155795245595474,
+          "fusion_minus_base": 0.027271659581578168
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2990370713436768,
+          "base_teacher_relative": 0.25356342125597875,
+          "fusion_minus_base": 0.045473650087698055
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9738199512504262,
+          "layer": 25,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9421721372995627,
+          "layer": 25,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 26,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.2995885492556068,
+          "base_teacher_relative": 0.26117970793847073,
+          "fusion_minus_base": 0.03840884131713606
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.37350813155765095,
+          "base_teacher_relative": 0.3268825158479369,
+          "fusion_minus_base": 0.04662561570971399
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3502191699529399,
+          "base_teacher_relative": 0.32793528782057074,
+          "fusion_minus_base": 0.02228388213236911
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.30348046583633004,
+          "base_teacher_relative": 0.2638881307515756,
+          "fusion_minus_base": 0.03959233508475444
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.970451381400933,
+          "layer": 26,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.4939957228484243,
+          "layer": 26,
+          "top8_abs_overlap": 4,
+          "top8_train_sign_agreement": 6
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 27,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34610606189759796,
+          "base_teacher_relative": 0.2722196188048653,
+          "fusion_minus_base": 0.07388644309273269
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3746957092374291,
+          "base_teacher_relative": 0.322058089101542,
+          "fusion_minus_base": 0.05263762013588711
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3738178600930661,
+          "base_teacher_relative": 0.3388077691962061,
+          "fusion_minus_base": 0.035010090896860045
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.33036338127303294,
+          "base_teacher_relative": 0.278468589886325,
+          "fusion_minus_base": 0.051894791386707925
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9937003847524748,
+          "layer": 27,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.861439261712134,
+          "layer": 27,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 28,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.38324603115874767,
+          "base_teacher_relative": 0.31024786040099,
+          "fusion_minus_base": 0.07299817075775768
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.37222384196754776,
+          "base_teacher_relative": 0.3212805906506228,
+          "fusion_minus_base": 0.05094325131692496
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3898638921691157,
+          "base_teacher_relative": 0.3464936908743775,
+          "fusion_minus_base": 0.04337020129473824
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3256098265321167,
+          "base_teacher_relative": 0.27383370518467987,
+          "fusion_minus_base": 0.051776121347436796
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9823951548311105,
+          "layer": 28,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9407640722527995,
+          "layer": 28,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 7
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 29,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.41633734146481344,
+          "base_teacher_relative": 0.34480589430551456,
+          "fusion_minus_base": 0.07153144715929889
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3600118897937183,
+          "base_teacher_relative": 0.30666110206162134,
+          "fusion_minus_base": 0.053350787732096956
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4188734837744389,
+          "base_teacher_relative": 0.3675390397343487,
+          "fusion_minus_base": 0.05133444404009015
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.329698196732475,
+          "base_teacher_relative": 0.2751831188508296,
+          "fusion_minus_base": 0.054515077881645446
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9807095381950947,
+          "layer": 29,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.8719817414342141,
+          "layer": 29,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 30,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4085664475092281,
+          "base_teacher_relative": 0.3294854677005268,
+          "fusion_minus_base": 0.07908097980870132
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3915856896512504,
+          "base_teacher_relative": 0.3288566878215805,
+          "fusion_minus_base": 0.06272900182966991
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4477273636657859,
+          "base_teacher_relative": 0.39148808899662635,
+          "fusion_minus_base": 0.056239274669159595
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3343509463942664,
+          "base_teacher_relative": 0.27577216576933,
+          "fusion_minus_base": 0.05857878062493637
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9826307298204227,
+          "layer": 30,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9130676683169746,
+          "layer": 30,
+          "top8_abs_overlap": 5,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": {
+        "mean_error": 0.42908924434615026,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 0.9999999935677948,
+          "deleted": 0.4561674489813443,
+          "redistribution": 0.8876558970469199,
+          "retained_representation": 1.000000000533992
+        },
+        "sources": 4
+      },
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 31,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4283250466446434,
+          "base_teacher_relative": 0.34261244370458144,
+          "fusion_minus_base": 0.08571260294006193
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3959456693562248,
+          "base_teacher_relative": 0.3295942282822574,
+          "fusion_minus_base": 0.06635144107396747
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4453238678558994,
+          "base_teacher_relative": 0.38114134020803536,
+          "fusion_minus_base": 0.06418252764786402
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34524302204477525,
+          "base_teacher_relative": 0.27798085876563794,
+          "fusion_minus_base": 0.06726216327913731
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9881715022228236,
+          "layer": 31,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9829326289366289,
+          "layer": 31,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 32,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4236323803044328,
+          "base_teacher_relative": 0.3439373695680931,
+          "fusion_minus_base": 0.07969501073633971
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4112504805802658,
+          "base_teacher_relative": 0.3504790936807111,
+          "fusion_minus_base": 0.060771386899554684
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4544660624694435,
+          "base_teacher_relative": 0.38701860882670386,
+          "fusion_minus_base": 0.06744745364273964
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34268200873433896,
+          "base_teacher_relative": 0.2759771193688663,
+          "fusion_minus_base": 0.06670488936547264
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9897780431631968,
+          "layer": 32,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9123546649403544,
+          "layer": 32,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 33,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4195873870357721,
+          "base_teacher_relative": 0.3402323434522787,
+          "fusion_minus_base": 0.07935504358349336
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4238757378077367,
+          "base_teacher_relative": 0.3631756798138264,
+          "fusion_minus_base": 0.06070005799391023
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.45549759963931064,
+          "base_teacher_relative": 0.38905380720089794,
+          "fusion_minus_base": 0.06644379243841268
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3403667938179109,
+          "base_teacher_relative": 0.27735976611179264,
+          "fusion_minus_base": 0.06300702770611827
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9876461128895158,
+          "layer": 33,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9439761567271113,
+          "layer": 33,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": {
+        "mean_error": 0.33769452661619315,
+        "source_balanced_oracle_remaining": {
+          "actual_route": 0.8749999845593369,
+          "deleted": 0.5582740047257218,
+          "redistribution": 0.8846733548298933,
+          "retained_representation": 1.0000000000536864
+        },
+        "sources": 4
+      },
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 34,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.42171441431408346,
+          "base_teacher_relative": 0.3430185204968555,
+          "fusion_minus_base": 0.07869589381722797
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.41783497448319695,
+          "base_teacher_relative": 0.35819134926834095,
+          "fusion_minus_base": 0.059643625214856034
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.45050004493438023,
+          "base_teacher_relative": 0.38032469904213473,
+          "fusion_minus_base": 0.0701753458922455
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.34366704482844707,
+          "base_teacher_relative": 0.27953480256644225,
+          "fusion_minus_base": 0.06413224226200484
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9822244166620123,
+          "layer": 34,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9383073206005701,
+          "layer": 34,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 35,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4213682004605057,
+          "base_teacher_relative": 0.33849619491843574,
+          "fusion_minus_base": 0.08287200554206997
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.42885444453617755,
+          "base_teacher_relative": 0.36589894511463494,
+          "fusion_minus_base": 0.0629554994215426
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4658215768390232,
+          "base_teacher_relative": 0.39365062224651454,
+          "fusion_minus_base": 0.07217095459250868
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3470280700770414,
+          "base_teacher_relative": 0.28070121018259814,
+          "fusion_minus_base": 0.06632685989444323
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9696656266913242,
+          "layer": 35,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.955033156437289,
+          "layer": 35,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 36,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4190277695384095,
+          "base_teacher_relative": 0.34172463515355966,
+          "fusion_minus_base": 0.07730313438484986
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.43915656398642205,
+          "base_teacher_relative": 0.3765438690148708,
+          "fusion_minus_base": 0.06261269497155127
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4626817482603109,
+          "base_teacher_relative": 0.38985818786795023,
+          "fusion_minus_base": 0.07282356039236065
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3426945596280586,
+          "base_teacher_relative": 0.27626871011111015,
+          "fusion_minus_base": 0.06642584951694844
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9737545177953919,
+          "layer": 36,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9568685331274782,
+          "layer": 36,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 37,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4276701540423361,
+          "base_teacher_relative": 0.3473503628970555,
+          "fusion_minus_base": 0.0803197911452806
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4540986597145671,
+          "base_teacher_relative": 0.3863214218173664,
+          "fusion_minus_base": 0.06777723789720072
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4714258391487025,
+          "base_teacher_relative": 0.3979565220718229,
+          "fusion_minus_base": 0.0734693170768796
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3447480757994923,
+          "base_teacher_relative": 0.27711968563847994,
+          "fusion_minus_base": 0.06762839016101238
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9886358883688163,
+          "layer": 37,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9487418887561159,
+          "layer": 37,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 38,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.43368783504377895,
+          "base_teacher_relative": 0.3595533898308872,
+          "fusion_minus_base": 0.07413444521289175
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4680197470621849,
+          "base_teacher_relative": 0.39636824078347527,
+          "fusion_minus_base": 0.07165150627870961
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.48014601435138193,
+          "base_teacher_relative": 0.40108765589204787,
+          "fusion_minus_base": 0.07905835845933407
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3489395031751741,
+          "base_teacher_relative": 0.27627205118140863,
+          "fusion_minus_base": 0.07266745199376544
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9829660224300947,
+          "layer": 38,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9808599770132307,
+          "layer": 38,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 39,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4568989744608602,
+          "base_teacher_relative": 0.3986361908976599,
+          "fusion_minus_base": 0.0582627835632003
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.49073022352299633,
+          "base_teacher_relative": 0.42911470634349497,
+          "fusion_minus_base": 0.06161551717950139
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5024253430145474,
+          "base_teacher_relative": 0.4190687819857796,
+          "fusion_minus_base": 0.08335656102876783
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.35092164803137427,
+          "base_teacher_relative": 0.27517695570171324,
+          "fusion_minus_base": 0.07574469232966101
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9916336500848256,
+          "layer": 39,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9852508129169067,
+          "layer": 39,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 40,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4513710001356675,
+          "base_teacher_relative": 0.39863728475915305,
+          "fusion_minus_base": 0.05273371537651442
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4737153410189431,
+          "base_teacher_relative": 0.41902957116975204,
+          "fusion_minus_base": 0.05468576984919105
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.504481373531857,
+          "base_teacher_relative": 0.41866248297372644,
+          "fusion_minus_base": 0.08581889055813045
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.35345016235747384,
+          "base_teacher_relative": 0.2793284655105241,
+          "fusion_minus_base": 0.07412169684694973
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9872155903566493,
+          "layer": 40,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9679871087888702,
+          "layer": 40,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 41,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.45877544220409355,
+          "base_teacher_relative": 0.3994660257387113,
+          "fusion_minus_base": 0.05930941646538226
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4847668079142137,
+          "base_teacher_relative": 0.43111353283405524,
+          "fusion_minus_base": 0.0536532750801585
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.528820833295117,
+          "base_teacher_relative": 0.43198295623291905,
+          "fusion_minus_base": 0.09683787706219793
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.360102318837568,
+          "base_teacher_relative": 0.2823201158256651,
+          "fusion_minus_base": 0.07778220301190296
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9928812355248863,
+          "layer": 41,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.988082193039605,
+          "layer": 41,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 42,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4748293909998091,
+          "base_teacher_relative": 0.41156740958062166,
+          "fusion_minus_base": 0.06326198141918746
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4887205187885319,
+          "base_teacher_relative": 0.4379452066750147,
+          "fusion_minus_base": 0.05077531211351724
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5609385353162596,
+          "base_teacher_relative": 0.4548445098417413,
+          "fusion_minus_base": 0.10609402547451832
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3693044761170053,
+          "base_teacher_relative": 0.28899023993064027,
+          "fusion_minus_base": 0.08031423618636505
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9910097509097661,
+          "layer": 42,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9875044723677293,
+          "layer": 42,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 43,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4626376405504282,
+          "base_teacher_relative": 0.4052767900844163,
+          "fusion_minus_base": 0.05736085046601192
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.49455389452650894,
+          "base_teacher_relative": 0.4426031453697155,
+          "fusion_minus_base": 0.05195074915679343
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5653933347257932,
+          "base_teacher_relative": 0.454409683736173,
+          "fusion_minus_base": 0.11098365098962015
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3707357151829289,
+          "base_teacher_relative": 0.2850855517636027,
+          "fusion_minus_base": 0.08565016341932624
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9916428360969882,
+          "layer": 43,
+          "top8_abs_overlap": 6,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9851414484396058,
+          "layer": 43,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 44,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4718312802779594,
+          "base_teacher_relative": 0.414641755016815,
+          "fusion_minus_base": 0.057189525261144424
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5148495407426762,
+          "base_teacher_relative": 0.4533686600901386,
+          "fusion_minus_base": 0.061480880652537574
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5739787753028044,
+          "base_teacher_relative": 0.4532728756759807,
+          "fusion_minus_base": 0.12070589962682367
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.3771172872049229,
+          "base_teacher_relative": 0.2890799036004613,
+          "fusion_minus_base": 0.08803738360446153
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9888802565433379,
+          "layer": 44,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9733210811780318,
+          "layer": 44,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 45,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4746555346104394,
+          "base_teacher_relative": 0.4105371102154063,
+          "fusion_minus_base": 0.06411842439503315
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5327321647307287,
+          "base_teacher_relative": 0.46353831885878627,
+          "fusion_minus_base": 0.06919384587194244
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.6057190486217248,
+          "base_teacher_relative": 0.4652516672265253,
+          "fusion_minus_base": 0.14046738139519954
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.38572753048489306,
+          "base_teacher_relative": 0.2904056052529438,
+          "fusion_minus_base": 0.09532192523194927
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9918872255006528,
+          "layer": 45,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9773517531159569,
+          "layer": 45,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 46,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4814041599858972,
+          "base_teacher_relative": 0.42555762846787537,
+          "fusion_minus_base": 0.055846531518021825
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5516665668567607,
+          "base_teacher_relative": 0.4736258636082961,
+          "fusion_minus_base": 0.07804070324846465
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.6644132710316751,
+          "base_teacher_relative": 0.49923299176038327,
+          "fusion_minus_base": 0.16518027927129186
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.4102220287597478,
+          "base_teacher_relative": 0.2937914178249872,
+          "fusion_minus_base": 0.11643061093476062
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9912403379182706,
+          "layer": 46,
+          "top8_abs_overlap": 7,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.975655400933803,
+          "layer": 46,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    },
+    {
+      "layer": 47,
+      "metrics": {
+        "zh-my/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.5855580504859453,
+          "base_teacher_relative": 0.4928388081750816,
+          "fusion_minus_base": 0.09271924231086372
+        },
+        "zh-my/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.7782294201974972,
+          "base_teacher_relative": 0.5661918964831498,
+          "fusion_minus_base": 0.21203752371434742
+        },
+        "my-zh/prefill": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.8636060552095345,
+          "base_teacher_relative": 0.6313706137231926,
+          "fusion_minus_base": 0.23223544148634181
+        },
+        "my-zh/decode": {
+          "sources": 6,
+          "fusion_teacher_relative": 0.6595954003924037,
+          "base_teacher_relative": 0.4100578799558664,
+          "fusion_minus_base": 0.24953752043653732
+        }
+      },
+      "route_associations": {
+        "forced_decode": {
+          "contrast_pearson": 0.9899239053749281,
+          "layer": 47,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        },
+        "prefill_last": {
+          "contrast_pearson": 0.9867636062283255,
+          "layer": 47,
+          "top8_abs_overlap": 8,
+          "top8_train_sign_agreement": 8
+        }
+      },
+      "same_state_oracle": null,
+      "causal_language_function": "UNKNOWN"
+    }
+  ],
+  "window_descriptive": {
+    "L03_local": {
+      "layers": [
+        3
+      ],
+      "mean_fusion_minus_base_by_direction_phase": {
+        "zh-my/prefill": 0.06223527836129995,
+        "zh-my/decode": 0.08431640208725212,
+        "my-zh/prefill": 0.09171201436994375,
+        "my-zh/decode": 0.05518469377035802
+      },
+      "evidence": "HISTORICAL_DESCRIPTIVE_ONLY"
+    },
+    "L15_18_block": {
+      "layers": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "mean_fusion_minus_base_by_direction_phase": {
+        "zh-my/prefill": 0.03599348824793579,
+        "zh-my/decode": 0.04700802651741556,
+        "my-zh/prefill": 0.029948383228609706,
+        "my-zh/decode": 0.03524024802655283
+      },
+      "evidence": "HISTORICAL_DESCRIPTIVE_ONLY"
+    },
+    "L30_33_block": {
+      "layers": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "mean_fusion_minus_base_by_direction_phase": {
+        "zh-my/prefill": 0.08096090926714908,
+        "zh-my/decode": 0.06263797194927558,
+        "my-zh/prefill": 0.06357826209954398,
+        "my-zh/decode": 0.06388821524391615
+      },
+      "evidence": "HISTORICAL_DESCRIPTIVE_ONLY"
+    }
+  },
+  "largest_gap_by_direction_phase": {
+    "zh-my/prefill": 47,
+    "zh-my/decode": 47,
+    "my-zh/prefill": 47,
+    "my-zh/decode": 47
+  },
+  "prior_fit_technical_witness": {
+    "commit": "e398118e60f5ce911937650dc41126829cb957c6",
+    "path": "docs/research/r38-r1/l01/paired-zero-localization-summary.json",
+    "sha256": "d8f522802f761211a152cf97945d5b01420846b9c65c8de02759026fec840730",
+    "positions": 6,
+    "observer_exact_outputs": 2925,
+    "first_differing_tensor": "ffn_shared_out-47",
+    "localization": "L0-L46 observed physical layer outputs identical; L47 attention, FFN input/norm, routed expert output exact. Shared expert output differs identically in both extensions. Loop zero writeback exact at six positions; Engram insertion output matches L14 across separate parity-preserving observers. Not proof of specific kernel, accumulation mode or causation.",
+    "status": "REUSED_ACTUAL_FIT_NATIVE_NEGATIVE_NOT_LAYER_UTILITY"
+  },
+  "candidate_hypotheses": {
+    "loop": [
+      {
+        "window": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "structure": "contiguous",
+        "why": "legacy actual fixed two-visit baseline with known mixed direction and prior negative quality"
+      },
+      {
+        "window": [
+          3
+        ],
+        "structure": "local_repeat",
+        "why": "early same-state oracle signal indicates a distinct region worth fit-only testing, not recurrence benefit"
+      },
+      {
+        "window": [
+          30,
+          31,
+          32,
+          33
+        ],
+        "structure": "contiguous",
+        "why": "late-middle oracle evidence at L30 and L33 suggests comparison of distinct state region, not proven window"
+      }
+    ],
+    "engram": [
+      {
+        "layout": [
+          4
+        ],
+        "why": "early Myanmar lexical/segmentation hypothesis, no causal ownership claim"
+      },
+      {
+        "layout": [
+          15
+        ],
+        "why": "legacy actual local trained memory bridge"
+      },
+      {
+        "layout": [
+          4,
+          15
+        ],
+        "why": "early+mid equal total table budget hypothesis"
+      }
+    ],
+    "selection_status": "HYPOTHESES_ONLY_NOT_ADMITTED_OR_RANKED_BY_HELD_OUTPUTS; final shortlist before L01/N04 requires lawful fit/cal and exact A01 gate"
+  },
+  "final_candidate_selection": "HOLD_PENDING_LAWFUL_MATCHED_FIT_CAL_EVIDENCE",
+  "teacher_calls_new": 0,
+  "model_calls_new": 0,
+  "updates_new": 0,
+  "new_data_admitted": 0,
+  "limits": "Exposed historical teacher-relative state distances, not a new matched fit/cal cohort or causal layer functions. K64 Fusion minus base is a difference of teacher-relative distances, not direct K128-K64 vector distance or pure pruning effect. L47 highest gap coincides with independently known execution sensitivity; not a Loop candidate solely on this metric. Prior fit-only technical witness contrasts same K64 arms, not new teacher-paired evidence. No use as held selection, no formal A01 positive."
+}
