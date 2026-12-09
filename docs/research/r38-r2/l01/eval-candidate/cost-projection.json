@@ -1,0 +1,155 @@
+{
+  "kv_payload_at_2048": [
+    {
+      "logical_layers": 48,
+      "persistent_payload_bytes": 201326592
+    },
+    {
+      "logical_layers": 49,
+      "persistent_payload_bytes": 205520896
+    },
+    {
+      "logical_layers": 52,
+      "persistent_payload_bytes": 218103808
+    }
+  ],
+  "limits": "Assumes same hypothetical number of generation steps for each request, not actual output lengths; no change to 640 maximum. Counts processed token positions and routed visits only, exclude dequantization, attention context cost, device kernel shape, temporary copies, allocator, model load, output projection and CPU metrics. Ratio is NOT speedup. KV payload only, no deployment memory or qualification.",
+  "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+  "prompt_tokens_max": 215,
+  "prompt_tokens_min": 45,
+  "prompt_tokens_sum": 3051,
+  "request_cap_all_arms": 192,
+  "requests_per_arm": 32,
+  "role_contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "scenarios": [
+    {
+      "all_six_arms_routed_visits": {
+        "FUSION_OFF": {
+          "cache_routed_visits": 1905192,
+          "full_prefix_routed_visits": 97675776
+        },
+        "L15_18_LOOP": {
+          "cache_routed_visits": 2067336,
+          "full_prefix_routed_visits": 105988608
+        },
+        "L15_18_PAR": {
+          "cache_routed_visits": 2067336,
+          "full_prefix_routed_visits": 105988608
+        },
+        "L3_LOOP": {
+          "cache_routed_visits": 1945728,
+          "full_prefix_routed_visits": 99753984
+        },
+        "L3_PAR": {
+          "cache_routed_visits": 1945728,
+          "full_prefix_routed_visits": 99753984
+        },
+        "L3_RESIDUAL": {
+          "cache_routed_visits": 1905192,
+          "full_prefix_routed_visits": 97675776
+        }
+      },
+      "cached_processed_positions_per_arm": 5067,
+      "full_processed_positions_per_arm": 259776,
+      "hypothetical_logits_steps_per_request": 64,
+      "position_visit_ratio": 51.268206039076375
+    },
+    {
+      "all_six_arms_routed_visits": {
+        "FUSION_OFF": {
+          "cache_routed_visits": 2675240,
+          "full_prefix_routed_visits": 244634624
+        },
+        "L15_18_LOOP": {
+          "cache_routed_visits": 2902920,
+          "full_prefix_routed_visits": 265454592
+        },
+        "L15_18_PAR": {
+          "cache_routed_visits": 2902920,
+          "full_prefix_routed_visits": 265454592
+        },
+        "L3_LOOP": {
+          "cache_routed_visits": 2732160,
+          "full_prefix_routed_visits": 249839616
+        },
+        "L3_PAR": {
+          "cache_routed_visits": 2732160,
+          "full_prefix_routed_visits": 249839616
+        },
+        "L3_RESIDUAL": {
+          "cache_routed_visits": 2675240,
+          "full_prefix_routed_visits": 244634624
+        }
+      },
+      "cached_processed_positions_per_arm": 7115,
+      "full_processed_positions_per_arm": 650624,
+      "hypothetical_logits_steps_per_request": 128,
+      "position_visit_ratio": 91.44399156711174
+    },
+    {
+      "all_six_arms_routed_visits": {
+        "FUSION_OFF": {
+          "cache_routed_visits": 4215336,
+          "full_prefix_routed_visits": 686401536
+        },
+        "L15_18_LOOP": {
+          "cache_routed_visits": 4574088,
+          "full_prefix_routed_visits": 744818688
+        },
+        "L15_18_PAR": {
+          "cache_routed_visits": 4574088,
+          "full_prefix_routed_visits": 744818688
+        },
+        "L3_LOOP": {
+          "cache_routed_visits": 4305024,
+          "full_prefix_routed_visits": 701005824
+        },
+        "L3_PAR": {
+          "cache_routed_visits": 4305024,
+          "full_prefix_routed_visits": 701005824
+        },
+        "L3_RESIDUAL": {
+          "cache_routed_visits": 4215336,
+          "full_prefix_routed_visits": 686401536
+        }
+      },
+      "cached_processed_positions_per_arm": 11211,
+      "full_processed_positions_per_arm": 1825536,
+      "hypothetical_logits_steps_per_request": 256,
+      "position_visit_ratio": 162.83435911158682
+    },
+    {
+      "all_six_arms_routed_visits": {
+        "FUSION_OFF": {
+          "cache_routed_visits": 8835624,
+          "full_prefix_routed_visits": 3194496000
+        },
+        "L15_18_LOOP": {
+          "cache_routed_visits": 9587592,
+          "full_prefix_routed_visits": 3466368000
+        },
+        "L15_18_PAR": {
+          "cache_routed_visits": 9587592,
+          "full_prefix_routed_visits": 3466368000
+        },
+        "L3_LOOP": {
+          "cache_routed_visits": 9023616,
+          "full_prefix_routed_visits": 3262464000
+        },
+        "L3_PAR": {
+          "cache_routed_visits": 9023616,
+          "full_prefix_routed_visits": 3262464000
+        },
+        "L3_RESIDUAL": {
+          "cache_routed_visits": 8835624,
+          "full_prefix_routed_visits": 3194496000
+        }
+      },
+      "cached_processed_positions_per_arm": 23499,
+      "full_processed_positions_per_arm": 8496000,
+      "hypothetical_logits_steps_per_request": 640,
+      "position_visit_ratio": 361.5472998851015
+    }
+  ],
+  "status": "ANALYTIC_ONLY_NOT_MEASURED_RUNTIME"
+}
