@@ -1,0 +1,67 @@
+{
+  "status": "ACTUAL_HISTORICAL_COHORT_COVERAGE_NEGATIVE_EXACT_MATCH_ONLY",
+  "fit_groups": 110,
+  "contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "fusion_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "receipts": [
+    {
+      "receipt": "i54-functional-composition-v1/fit-readback-v1/result.json",
+      "receipt_sha256": "3efcc09c14674544eb1c3fc54cb741c384fd1baff3dd6ffd9ee2d1290e2dc17b",
+      "plan_sha256": "04003e835a2d546ec5d144c7c62c2068aeb4925fff451c2e6599a2c008aba4fc",
+      "row_count": 8,
+      "source_hash_direction_matches": 0,
+      "matched_by_direction": {},
+      "plan_models": [
+        {
+          "name": "precision",
+          "sha256": "429f9d26c757a43f870886ae0b23c98aa7a4dc1a0388855c5dec4a95be20179a"
+        },
+        {
+          "name": "ordinary",
+          "sha256": "d2bd816e16614439bc9102a31810999188b797c08d260868f7f9d160e5c0d9ca"
+        }
+      ],
+      "plan_has_exact_fusion": false
+    },
+    {
+      "receipt": "i58-primary-cohort-v1/baseline-result.json",
+      "receipt_sha256": "78cfaf53367ea09a5fb27a1e4b93a211df33b7c28fa923d53712e0ee3efc4f9e",
+      "plan_sha256": "ffe96739353c4565ed97c30077000611793f03d2702562c593b7b41978bd2ee2",
+      "row_count": 40,
+      "source_hash_direction_matches": 0,
+      "matched_by_direction": {},
+      "plan_models": [
+        {
+          "name": "fusion",
+          "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+        },
+        {
+          "name": "primary_fusion",
+          "sha256": "14cc4dd490da88962e37d6dedce98a51ccc2d66fce17d5ad250e0a7fa5bf520e"
+        }
+      ],
+      "plan_has_exact_fusion": true
+    },
+    {
+      "receipt": "i59-primary-direct-v1/paired-result.json",
+      "receipt_sha256": "d593724fb03b28ee6f58632950ae6e3a9a6a108f80c6cafcb6de1f6a18f035ae",
+      "plan_sha256": "33f3095c4cff63dd76055e24428a8e0f194c28d8b1fc604d3e46639aabf93438",
+      "row_count": 40,
+      "source_hash_direction_matches": 0,
+      "matched_by_direction": {},
+      "plan_models": [
+        {
+          "name": "primary_direct",
+          "sha256": "318069d0ef1ad40048f162744e05d802179c9d8520219a5c43f10124bc1fa830"
+        }
+      ],
+      "plan_has_exact_fusion": false
+    }
+  ],
+  "new_same_prefix_pairs_established": 0,
+  "teacher_correctness": "NOT_ESTABLISHED",
+  "new_model_runs": 0,
+  "new_teacher_calls": 0,
+  "new_updates": 0,
+  "limits": "Three named historical receipts only; exact source hash and direction coverage, not full historical census or normalized/near independence. No text or scores used. Exact Fusion in I58 plan does not create a fit pair without matching source identity; output pair is not same-prefix layer state."
+}
