@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_FIT_RESPONSE_COMPLETION_AND_TARGET_PROVENANCE_PASS",
+  "contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "journal_sha256": "7b18c9c7c971e5a25bf636b18fb8642095f4b0f3cb71d9843c7367b39c26f238",
+  "source_panel_sha256": "304ec85ec33dea3007854234beda3862085d4ca6ce92b10aa15e739c368c2f5e",
+  "primary_groups": 110,
+  "repeat_requests": 1,
+  "repeat_text_and_token_identity_matches": 1,
+  "direction_counts": {
+    "zh-my": {
+      "primary_complete": 55,
+      "target_kind_LOCAL_K128_ALT_DISTILLATION": 29,
+      "teacher_equals_reference_exact": 0,
+      "teacher_equals_reference_normalized": 0,
+      "distillation_target_exact": 29,
+      "target_kind_ALT_HUMAN_REFERENCE": 26,
+      "human_target_exact": 26
+    },
+    "my-zh": {
+      "primary_complete": 55,
+      "target_kind_LOCAL_K128_ALT_DISTILLATION": 27,
+      "teacher_equals_reference_exact": 0,
+      "teacher_equals_reference_normalized": 0,
+      "distillation_target_exact": 27,
+      "target_kind_ALT_HUMAN_REFERENCE": 28,
+      "human_target_exact": 28
+    }
+  },
+  "teacher_correctness": "NOT_ESTABLISHED",
+  "fusion_same_prefix_states": "NOT_ESTABLISHED",
+  "new_model_runs": 0,
+  "new_teacher_calls": 0,
+  "new_updates": 0,
+  "limits": "Only exact fit rows; no text exported. EOS/nontruncation and target provenance are not correctness. Reference string equality is a descriptive check, not a translation quality metric; no new labels or data admission."
+}
