@@ -1,0 +1,14 @@
+# PREP-V1 five-track quarantine intake
+Drive taskbook https://docs.google.com/document/d/18lWXA8ZiK4dUZla2KNPb1KVMrFHJ4GJOEuvNUPAwjzU, issue #95/7541345319. Scope is deterministic metadata/schema and artificial fixture preparation within A02, not N01 dispatch, new corpus admission or training.
+
+Run:
+```
+python3 -B scripts/r38_r2/a02/audit_prep.py --contract docs/research/r38-r1/a01/final-research-contract.json --output NEW_REPORT.json BATCH_FOLDER [BATCH_FOLDER ...]
+```
+Each batch folder contains original manifest.json and JSONL files. Accept bounded partial batches, record shortfalls; compare original manifest counts and actual file hashes, reject duplicate IDs and split lineage within batch. First batch caps FT500/E1 500/E2 300/E3 200/L100. Same lineage across batches is shared, not independent. Report full-text normalized exact/reverse overlap across all supplied tracks and exact matches against 254 pinned metadata rows. No text or derived training targets in report. Full historical/pilot cross-corpus near and semantic overlap, rights, independent bilingual accuracy and role freeze are separate requirements; no blanket pass from empty flags. Nested counts separate from record counts. No actual data read or admitted in this implementation.
+
+E1 literal span checks (underspecified nested schema flagged), E2 3+ examples and literal alignment spans, E3 two accepted senses + negative + abstention; validate action/sense references and mark source-prefix/future target/context ambiguity; target-side synthetic prefix is always flagged as synthetic, never actual decoder prefix. Canonical phase vocabulary SOURCE_PREFIX/SOURCE_COMPLETE/TARGET_PREFIX; noncanonical or ambiguous representations require review rather than inferred visibility. L requires single-factor declaration consistent with declared factor count; actual semantic control remains review. No claim these syntactic checks validate linguistic correctness, causal parity, index accuracy, or absence of all leakage.
+
+R38-R1 index implementation scripts/r38_r1/n01/engram_index.py reused as reference, not modified: suffix-only 2/3-gram keys, two heads, disjoint partition offsets, decimal alias without tokenizer replacement. Historical reference layout 8192 rows/order2/head and 32768/order3/head, 81920 total rows, not chosen for new data. Original R1 fit census and collision evidence retained. N01 remains dependent on A02 positive acceptance; compare token/syllable-lexical/mixed under reviewed JIT only. No actual index built from quarantine.
+
+Actual deterministic tests job_01M9CMZ039003RNXSPSZNTE6M5 rc0: 38/38 A02 incl18 new, 6/6 R1 N01 regression. Fixtures are artificial parser strings only, not generated training corpus. No GPU or new model/teacher requests. A01 still requires explicit teacher evidence authority. Do not modify existing taskbook during active Gemini generation; reconcile actual schema variations as documented, bounded intake deltas.
