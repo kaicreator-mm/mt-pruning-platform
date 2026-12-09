@@ -1,0 +1,37 @@
+{
+  "status": "PROPOSED_T01_BOUNDED_PRELEASE_WAIT_NOT_ACTIVE",
+  "anchor_sha256": "e668cc882e57247c48ced0a384a7e10cd8932a8515b4df77f3da94efa680d774",
+  "authority_sha256": "84bdf865a1ab5e14053d8f9fff5f3be96e2895d0e6ea0f6fc86be84d2c577ee0",
+  "checkpoint_sha256": "b31dab75c18156914f797b3a07ce8f4e5f157dcd48d8532a38fc6b88fcf7f957",
+  "previous_successor_sha256": "0dc807cba1eb7f4a59b91b5370ebeec56a45824d158b37bac3655b2c86bfaa15",
+  "claim_id": 7535430736,
+  "cap": 38,
+  "consumed_before": 15,
+  "remaining": 23,
+  "checkpoint_comment": 7536602228,
+  "hold_comment": 7536661074,
+  "owner_comment": 7536693669,
+  "bound_plan_sha256": "180bb06ce2096812645103bbec32a584deadc2ba5cb7c14ab6012c123456a752",
+  "candidate_sha256": "c1db2fc8d5fe9409ad55d7a62d016321c8978542b0b7812b0da34dbebd2a4a6f",
+  "wait_ms": 30000,
+  "hold_body_sha256": "ea17d5e668846e00d8ca32c9fb43eb33a0d3a02ce94ada282b49b3fa15628af8",
+  "runtime_scripts": {
+    "lease_wait_successor.py": "65bde1d59c327c0cc548edfa2cbebf1154fa456abbf6d87f7c0dbde3f64eace2",
+    "dispatch_lease_wait_successor.py": "a4450666cd821b247c7b1743d312fa97d5e64bd5bb412770424a4f50bbae3e96",
+    "launch_lease_wait_successor.py": "a959317ca5851668acd69ed81f936866cd1ac8f28c4ae2339cade736edf789c7"
+  },
+  "evidence_sha256": {
+    "candidate.sh": "c1db2fc8d5fe9409ad55d7a62d016321c8978542b0b7812b0da34dbebd2a4a6f",
+    "isolated_lock_fixture.py": "d942cdc334c5908db90b64e10d07702555d96c5120dd17d442397d2020cd2c21",
+    "isolated-lock-result.json": "9ecc5065aad1d5a579d60774afbd3def0be07a132fc60bad0a2ce1317e04dc5e",
+    "canonical-readback.json": "2f76aeb88661e261aa7da272cccd08ad1708952fbac484cad2e5778c06172cfa",
+    "source-preflight.txt": "70eb694f7d26e75b1c75e6664ab54227a8928be3eb384947c57fdbfda38148ae",
+    "isolated_unit_fixture.py": "ed514a7e007c40c5160f187c812b766a01e7a6ca39449c85e001bec654a6fa8c",
+    "isolated-unit-result.json": "5fd12bdb18c460e2dd356810dab1bc06e2d83befbe8b5fe587bc9aa1330d8156",
+    "recovery-review.md": "4eb03899a5afde727c343dee80245481a9c501c283ab9bacc51bbd1eb3949203"
+  },
+  "model_candidate_changed": false,
+  "model_plan_changed": false,
+  "new_model_configurations": 0,
+  "activation": "Independent exact ACCEPT_SCOPED required; explicit owner conditional authorization already recorded. No model run or stage before manifest. Only s2 identities slots16..38, one durable attempt each, no retry even after refusal; no old s1 restart. Preserve six results and original canonical authority."
+}

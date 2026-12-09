@@ -1,0 +1,72 @@
+{
+  "kind": "actual_v100_isolated_user_unit",
+  "candidate_sha256": "c1db2fc8d5fe9409ad55d7a62d016321c8978542b0b7812b0da34dbebd2a4a6f",
+  "rc": 0,
+  "duplicate_rc": 75,
+  "child": {
+    "all_four_locks_held": true,
+    "actual_lease_json_valid": true,
+    "gpu_used_mib": 0,
+    "model_configurations": 0
+  },
+  "receipts": [
+    {
+      "time": "2026-12-09T01:14:01Z",
+      "event": "acquire",
+      "holder": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "project": "mt-pruning-platform",
+      "batch": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "kind": "gpu",
+      "unit": "lease-r38-r2-t01-wait-fixture-1f8e9333db",
+      "max_minutes": 15,
+      "gpu_used_mib": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.22
+    },
+    {
+      "time": "2026-12-09T01:14:03Z",
+      "event": "release",
+      "holder": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "project": "mt-pruning-platform",
+      "batch": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "kind": "gpu",
+      "unit": "lease-r38-r2-t01-wait-fixture-1f8e9333db",
+      "rc": 0,
+      "result": "success",
+      "exec_status": "0",
+      "active_state": "active",
+      "sub_state": "exited",
+      "control_pid": "0",
+      "memory_peak_bytes": 22208512,
+      "cpu_nsec": 66398000,
+      "wall_ms": 1391,
+      "tree_terminated": true
+    }
+  ],
+  "attempt_events": [
+    {
+      "time": "2026-12-09T01:14:01Z",
+      "event": "PRELEASE_BEGIN",
+      "unit": "lease-r38-r2-t01-wait-fixture-1f8e9333db",
+      "holder": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "reason": "bounded_wait_30s"
+    },
+    {
+      "time": "2026-12-09T01:14:01Z",
+      "event": "LOCKS_ACQUIRED",
+      "unit": "lease-r38-r2-t01-wait-fixture-1f8e9333db",
+      "holder": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "reason": "all_four_postlock_pass"
+    },
+    {
+      "time": "2026-12-09T01:14:03Z",
+      "event": "LEASE_TERMINAL",
+      "unit": "lease-r38-r2-t01-wait-fixture-1f8e9333db",
+      "holder": "r38-r2-t01-wait-fixture-1f8e9333db",
+      "reason": "rc=0 tree=true"
+    }
+  ],
+  "all_locks_released": true,
+  "production_locks_used": false
+}
