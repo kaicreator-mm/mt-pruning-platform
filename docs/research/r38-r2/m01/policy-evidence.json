@@ -1,0 +1,614 @@
+{
+  "default": "Top8_single_visit",
+  "disposition": "HOLD_NO_NEW_POLICY_WITHOUT_QUALIFIED_CAUSAL_CONDITION",
+  "fit38_positions": 2371,
+  "full_fit_groups": 110,
+  "full_fit_positions": 8818,
+  "gpu_minutes": 0,
+  "historical_actual_topk_negative": [
+    {
+      "direction": "my-zh",
+      "mean_error": 0.5349815798302492,
+      "min_error": 0.3698619604110718,
+      "omitted_mass_mean": 0.32839781666795415,
+      "pass_count": 0,
+      "positions": 24,
+      "threshold_inherited": 0.05,
+      "topk": 4
+    },
+    {
+      "direction": "my-zh",
+      "mean_error": 0.23992847030361494,
+      "min_error": 0.14016637206077576,
+      "omitted_mass_mean": 0.142612778271238,
+      "pass_count": 0,
+      "positions": 24,
+      "threshold_inherited": 0.05,
+      "topk": 6
+    },
+    {
+      "direction": "zh-my",
+      "mean_error": 0.628992802153031,
+      "min_error": 0.4322882294654846,
+      "omitted_mass_mean": 0.3621918385227521,
+      "pass_count": 0,
+      "positions": 24,
+      "threshold_inherited": 0.05,
+      "topk": 4
+    },
+    {
+      "direction": "zh-my",
+      "mean_error": 0.29023498483002186,
+      "min_error": 0.190177783370018,
+      "omitted_mass_mean": 0.16031791300823292,
+      "pass_count": 0,
+      "positions": 24,
+      "threshold_inherited": 0.05,
+      "topk": 6
+    }
+  ],
+  "input_pins": {
+    "docs/research/r38-r1/d01/replay-result.json": "caa62d70a407ebd7c587fe5ca70ca19eaa474a80725853c007e71569da0d28e8",
+    "docs/research/r38-r2/a01/final-fit110-layer-map.json": "df2e65095569f82a8949cc89aa017f9cf3bf1e3fde9a8f59238ade12f51533d7",
+    "docs/research/r38-r2/m01/fit38-router-input.json": "f2bf845b796037d14b08bf3c546e3a9fff06d9fa0bd1ec8e9dc11c364d9d7e47"
+  },
+  "limits": "Layer rank associations are descriptive on overlapping unequal cohorts; conditional group coverage differs, not paired position-level causal evidence. Diagnostic OFF differs from native OFF; score gaps not calibrated confidence. Historical L18 negative remains bounded. No current qualified memory or recurrence signal, no equal-compute policy replay, no inference of quality or actual reduced calls.",
+  "model_execution": "NOT_RUN",
+  "moe_layer_direction_phase_cells": 188,
+  "new_generation_requests": 0,
+  "optimizer_steps": 0,
+  "policy_candidates_executed": 0,
+  "status": "ACTUAL_ROUTING_EVIDENCE_ANALYSIS_NO_DISTINCT_POLICY_SIGNAL_YET",
+  "strata": [
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            2,
+            2
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": -0.004622563164918981,
+          "negative_cells": 27,
+          "paired_layer_cells": 47,
+          "positive_cells": 20,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            2,
+            2
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.004046505039676707,
+          "negative_cells": 21,
+          "paired_layer_cells": 47,
+          "positive_cells": 26,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            2,
+            2
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.00440609558148587,
+          "negative_cells": 19,
+          "paired_layer_cells": 47,
+          "positive_cells": 28,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "my-zh",
+      "fit38_group_count_range": [
+        8,
+        8
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.05041628122109158,
+        "student_margin6_7": 0.14697039777983348,
+        "student_margin8_9": 0.15460222016651248
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.03871236956341469,
+        "student_margin6_7": 0.017686300020308254,
+        "student_margin8_9": 0.01138337835114687
+      },
+      "phase": "prefill",
+      "target_kind": "ALT_HUMAN_REFERENCE"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": -0.008273097734333119,
+          "negative_cells": 34,
+          "paired_layer_cells": 47,
+          "positive_cells": 13,
+          "teacher_only_group_count_range": [
+            4,
+            4
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": -0.0009491643495551049,
+          "negative_cells": 28,
+          "paired_layer_cells": 47,
+          "positive_cells": 19,
+          "teacher_only_group_count_range": [
+            4,
+            4
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.0017444403748676225,
+          "negative_cells": 23,
+          "paired_layer_cells": 47,
+          "positive_cells": 24,
+          "teacher_only_group_count_range": [
+            4,
+            4
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "my-zh",
+      "fit38_group_count_range": [
+        8,
+        8
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.4588344125809436,
+        "student_margin6_7": 0.5637141535615171,
+        "student_margin8_9": 0.6145929694727105
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.04979516909019201,
+        "student_margin6_7": 0.021889773894001898,
+        "student_margin8_9": 0.0113708938395143
+      },
+      "phase": "decode",
+      "target_kind": "ALT_HUMAN_REFERENCE"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            9,
+            9
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": -0.00010467514430941224,
+          "negative_cells": 29,
+          "paired_layer_cells": 47,
+          "positive_cells": 18,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            9,
+            9
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.001819762645672399,
+          "negative_cells": 22,
+          "paired_layer_cells": 47,
+          "positive_cells": 25,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            9,
+            9
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": -0.0012125022903119983,
+          "negative_cells": 26,
+          "paired_layer_cells": 47,
+          "positive_cells": 21,
+          "teacher_only_group_count_range": [
+            2,
+            2
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "my-zh",
+      "fit38_group_count_range": [
+        11,
+        11
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": -0.010522664199814987,
+        "student_margin6_7": -0.0012719703977798335,
+        "student_margin8_9": 0.23462072155411656
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.039249862999031424,
+        "student_margin6_7": 0.018315499608580872,
+        "student_margin8_9": 0.011035843063830406
+      },
+      "phase": "prefill",
+      "target_kind": "LOCAL_K128_ALT_DISTILLATION"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": 0.005824860344327808,
+          "negative_cells": 14,
+          "paired_layer_cells": 47,
+          "positive_cells": 33,
+          "teacher_only_group_count_range": [
+            7,
+            7
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.0002725589418725364,
+          "negative_cells": 27,
+          "paired_layer_cells": 47,
+          "positive_cells": 20,
+          "teacher_only_group_count_range": [
+            7,
+            7
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.0011593908593428067,
+          "negative_cells": 18,
+          "paired_layer_cells": 47,
+          "positive_cells": 29,
+          "teacher_only_group_count_range": [
+            7,
+            7
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "my-zh",
+      "fit38_group_count_range": [
+        11,
+        11
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.4965309898242368,
+        "student_margin6_7": 0.6012950971322849,
+        "student_margin8_9": 0.5727335800185014
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.049150411297686984,
+        "student_margin6_7": 0.02429477577903973,
+        "student_margin8_9": 0.012412226000763346
+      },
+      "phase": "decode",
+      "target_kind": "LOCAL_K128_ALT_DISTILLATION"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": null,
+          "margin": "student_margin4_5",
+          "mean_difference": null,
+          "negative_cells": 0,
+          "paired_layer_cells": 0,
+          "positive_cells": 0,
+          "teacher_only_group_count_range": null,
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": null,
+          "margin": "student_margin6_7",
+          "mean_difference": null,
+          "negative_cells": 0,
+          "paired_layer_cells": 0,
+          "positive_cells": 0,
+          "teacher_only_group_count_range": null,
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": null,
+          "margin": "student_margin8_9",
+          "mean_difference": null,
+          "negative_cells": 0,
+          "paired_layer_cells": 0,
+          "positive_cells": 0,
+          "teacher_only_group_count_range": null,
+          "zero_cells": 0
+        }
+      ],
+      "direction": "zh-my",
+      "fit38_group_count_range": [
+        8,
+        8
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.05481036077705828,
+        "student_margin6_7": 0.35083256244218314,
+        "student_margin8_9": 0.5380434782608695
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.07394319559705068,
+        "student_margin6_7": 0.025783206078600376,
+        "student_margin8_9": 0.013544735300572628
+      },
+      "phase": "prefill",
+      "target_kind": "ALT_HUMAN_REFERENCE"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": 0.0005373180442185366,
+          "negative_cells": 22,
+          "paired_layer_cells": 47,
+          "positive_cells": 25,
+          "teacher_only_group_count_range": [
+            8,
+            8
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.0004754033557544817,
+          "negative_cells": 26,
+          "paired_layer_cells": 47,
+          "positive_cells": 21,
+          "teacher_only_group_count_range": [
+            8,
+            8
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            8,
+            8
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.0006291639078193036,
+          "negative_cells": 21,
+          "paired_layer_cells": 47,
+          "positive_cells": 26,
+          "teacher_only_group_count_range": [
+            8,
+            8
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "zh-my",
+      "fit38_group_count_range": [
+        8,
+        8
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.7117252543940795,
+        "student_margin6_7": 0.7527752081406105,
+        "student_margin8_9": 0.6892923219241444
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.046688778505847975,
+        "student_margin6_7": 0.016827504192704627,
+        "student_margin8_9": 0.009002145268588974
+      },
+      "phase": "decode",
+      "target_kind": "ALT_HUMAN_REFERENCE"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            10,
+            10
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": 0.005659207923615233,
+          "negative_cells": 25,
+          "paired_layer_cells": 47,
+          "positive_cells": 22,
+          "teacher_only_group_count_range": [
+            1,
+            1
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            10,
+            10
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.0033266972512640855,
+          "negative_cells": 23,
+          "paired_layer_cells": 47,
+          "positive_cells": 24,
+          "teacher_only_group_count_range": [
+            1,
+            1
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            10,
+            10
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.002114662559742623,
+          "negative_cells": 25,
+          "paired_layer_cells": 47,
+          "positive_cells": 22,
+          "teacher_only_group_count_range": [
+            1,
+            1
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "zh-my",
+      "fit38_group_count_range": [
+        11,
+        11
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.05816373728029602,
+        "student_margin6_7": 0.4660037002775208,
+        "student_margin8_9": 0.4515494912118409
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.07440518461729849,
+        "student_margin6_7": 0.026924137746630602,
+        "student_margin8_9": 0.014332106621572081
+      },
+      "phase": "prefill",
+      "target_kind": "LOCAL_K128_ALT_DISTILLATION"
+    },
+    {
+      "conditional_contrast": [
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin4_5",
+          "mean_difference": 0.011727268355730552,
+          "negative_cells": 21,
+          "paired_layer_cells": 47,
+          "positive_cells": 26,
+          "teacher_only_group_count_range": [
+            6,
+            6
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin6_7",
+          "mean_difference": 0.0019828254475740643,
+          "negative_cells": 23,
+          "paired_layer_cells": 47,
+          "positive_cells": 24,
+          "teacher_only_group_count_range": [
+            6,
+            6
+          ],
+          "zero_cells": 0
+        },
+        {
+          "both_match_group_count_range": [
+            11,
+            11
+          ],
+          "margin": "student_margin8_9",
+          "mean_difference": 0.001215067212770046,
+          "negative_cells": 24,
+          "paired_layer_cells": 47,
+          "positive_cells": 23,
+          "teacher_only_group_count_range": [
+            6,
+            6
+          ],
+          "zero_cells": 0
+        }
+      ],
+      "direction": "zh-my",
+      "fit38_group_count_range": [
+        11,
+        11
+      ],
+      "full_cohort_groups": 55,
+      "layer_count": 47,
+      "layer_rank_correlation_margin_to_full_overlap": {
+        "student_margin4_5": 0.7141535615171137,
+        "student_margin6_7": 0.6927613320999075,
+        "student_margin8_9": 0.6483580018501388
+      },
+      "mean_margins": {
+        "student_margin4_5": 0.04607419458858044,
+        "student_margin6_7": 0.01642962819086701,
+        "student_margin8_9": 0.008818245930172119
+      },
+      "phase": "decode",
+      "target_kind": "LOCAL_K128_ALT_DISTILLATION"
+    }
+  ]
+}
