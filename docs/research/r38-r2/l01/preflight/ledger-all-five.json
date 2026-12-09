@@ -1,0 +1,116 @@
+{
+  "arms": {
+    "L15_18_LOOP": {
+      "checkpoint_hashes": [
+        "714c7954832db18ec7119cbe791c644ac8f6a4b6d5e204877df4d1bed75b5477",
+        "10b147b8084f0902b4546e6967c14acae8e0e22c429fc552f855720e93797081"
+      ],
+      "completed": 2,
+      "forward_calls": 1609560,
+      "identity_sha256": "8364118056b986a98707ad9841f1fde86032b4f98522641432973bf2834a4f15",
+      "peak_reserved_mib": 11498.0,
+      "result_hashes": [
+        "80260b99fd7ed671eb2d41be3a28135283622b89813bbc97a0fc6fad1153c863",
+        "754921049825b5cfb7066900de116598fff94ae163483a250cfe187df4568463"
+      ],
+      "wall_seconds": 261.975062803991
+    },
+    "L15_18_PAR": {
+      "checkpoint_hashes": [
+        "3efce553d33c01538f2d90ef3ad942f2d64a3c534097f6a5a4fe710711b75ec8",
+        "e39ef44c85c3b7018c4f5a917cd80eca76b9ede62d8c131c1f7d4ecf52a09627"
+      ],
+      "completed": 2,
+      "forward_calls": 1609560,
+      "identity_sha256": "f7df4c2b2d121571d1e11e6e2b39b38b8e10944d6589a765cf017ad196b2643b",
+      "peak_reserved_mib": 11498.0,
+      "result_hashes": [
+        "e793020b11d87eb855f6f2f5e42c564f0c391eb138301b94e191c6b101e2109a",
+        "d47e75899c5eb13cb951b94845416b1c59cc90fc200ac4948bd48afd900651fe"
+      ],
+      "wall_seconds": 265.2208895799995
+    },
+    "L3_LOOP": {
+      "checkpoint_hashes": [
+        "720998b4d47cef01682514aee3e03c4307630804084c76ee124ee6f523266b5a",
+        "7942fcf2a6993426799921e03fad34229c7f0453d19bcf550b362851f2d1bf5d"
+      ],
+      "completed": 2,
+      "forward_calls": 1514880,
+      "identity_sha256": "58c35ad4acde4d13ae9df83c4de50c5943d670dd0492b9ec5b0f9d890d44aa15",
+      "peak_reserved_mib": 11508.0,
+      "result_hashes": [
+        "0c7b37c55327d4d86ffd04fcdd2b75855244b8635660a8956f792e066419281f",
+        "6ef70e5ed77082e439336e091e7e41c0fcee14e77f3bb1bf6c677bcf1efac6ef"
+      ],
+      "wall_seconds": 368.17563655998674
+    },
+    "L3_PAR": {
+      "checkpoint_hashes": [
+        "6ce80c0f3b412e435d0483a535d936634f130d2dbf2f8733d56495b7ca99bcc7",
+        "239dc8b72f7ec1967afc03f72c9730ed2af10bfcf1cecf6825e9c26988a8afd0"
+      ],
+      "completed": 2,
+      "forward_calls": 1514880,
+      "identity_sha256": "8560f1ef819f51204c8bfa515f8a806ac604a1e86b6f73ff87c3b265013dc7cf",
+      "peak_reserved_mib": 11508.0,
+      "result_hashes": [
+        "dbc64313f3f4a24617844791b1f987ab525aaa5d488ef2a9d200e75fe9cbdd85",
+        "5242676b3c1fbf8bbc4d04a17a860920d96fb97ca1a04774e071dc820439c46b"
+      ],
+      "wall_seconds": 327.9568799830013
+    },
+    "L3_RESIDUAL": {
+      "checkpoint_hashes": [
+        "ed753ebcea3100be30e744e6f8e5c59664ff643cdf8713ad6e877b73faa311d0",
+        "da6e1c4e214440352942b8b856e9248c6c65685ef0c760b52efde20ee238aff3"
+      ],
+      "completed": 2,
+      "forward_calls": 1483320,
+      "identity_sha256": "4dfa3687998a0cac5ad7e4f380b2900c843b3aa05fec94a8a61345da66a2fa74",
+      "peak_reserved_mib": 11508.0,
+      "result_hashes": [
+        "77446287efaeebf1ebcd17bfd2bf9d017bf6f183cc1a1b63e23be9675ebad49b",
+        "70814caeb6cbe2edcba343b9b69e54ffe25d346aadcf021e70476a9375ff551d"
+      ],
+      "wall_seconds": 312.69438278600865
+    }
+  },
+  "complete_arms": 5,
+  "completed_updates": 10,
+  "continuation_authority_created": false,
+  "first_loss_exact_for_available_arms": true,
+  "generation_requests": 0,
+  "limits": "Wall timings from separate leases; no equal-time or equal-kernel-cost qualification; checkpoint hashes from current source readback. No continuation until complete actual batch terminal/lease reconciliation, cost and evaluator feasibility accepted. No evaluation data or raw source content.",
+  "pairs": [
+    {
+      "control": "L3_PAR",
+      "forward_calls_matched": true,
+      "loop": "L3_LOOP",
+      "observed_wall_ratio": 1.1226342822235353,
+      "params_matched": true,
+      "peak_reserved_mib": [
+        11508.0,
+        11508.0
+      ]
+    },
+    {
+      "control": "L15_18_PAR",
+      "forward_calls_matched": true,
+      "loop": "L15_18_LOOP",
+      "observed_wall_ratio": 0.987761798170768,
+      "params_matched": true,
+      "peak_reserved_mib": [
+        11498.0,
+        11498.0
+      ]
+    }
+  ],
+  "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+  "planned_updates": 110,
+  "quality": "NOT_RUN",
+  "remaining_training_update_wall_seconds_projection": 15360.228517129872,
+  "remaining_update_wall_projection_basis": "Observed first2 update durations only, excludes model reload, lease setup, checkpoint overhead variability, other tasks, and evaluation; not measured remaining time.",
+  "remaining_updates": 100,
+  "status": "ACTUAL_PREFLIGHT_LEDGER_COMPLETE_CONTROLLER_GATE_PENDING"
+}
