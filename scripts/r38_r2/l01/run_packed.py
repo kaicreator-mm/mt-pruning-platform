@@ -9,7 +9,10 @@ from prepare_inputs import prepare,metric_call,PLAN,ROLE,sha,canon
 from matched_loop import WindowAdapter,window_forward
 RUNTIME_PINS={'i61_gguf_model.py':'a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35','i60_gguf_linear.py':'f36d237e38492f80fa64632998bc81aa0582f37cfb9e589c0f55fabfb28ba7c6'}
 def hash_file(p):
-    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for chunk in iter(lambda:f.read(8<<20),b''):h.update(chunk)
+    return h.hexdigest()
 def durable_json(p,d):
     # Exclusive create, no overwrite of an attempt or receipt.
     with p.open('x') as f:
