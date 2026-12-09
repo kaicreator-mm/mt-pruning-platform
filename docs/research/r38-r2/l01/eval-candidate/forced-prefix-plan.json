@@ -1,0 +1,49 @@
+{
+  "abs_logit_max": 0.002,
+  "arms": [
+    "FUSION_OFF",
+    "L3_LOOP",
+    "L3_PAR",
+    "L15_18_LOOP",
+    "L15_18_PAR",
+    "L3_RESIDUAL"
+  ],
+  "cached_append_calls_per_case": 7,
+  "case_count": 12,
+  "checkpoint": "preflight update2 for all trainable arms, exact checkpoint and result pins from completed batch required",
+  "evaluation_role_access": "NONE",
+  "fit": [
+    {
+      "direction": "my-zh",
+      "forced_response_tokens": 3,
+      "group": "ALT_ARTICLE:141897",
+      "prompt_length": 150,
+      "token_record_sha256": "56c877d60af22ad68e4b0f9f3c3c75772c90224b4cc1c76cd63ff0987f1bf8c5"
+    },
+    {
+      "direction": "zh-my",
+      "forced_response_tokens": 3,
+      "group": "ALT_ARTICLE:122440",
+      "prompt_length": 54,
+      "token_record_sha256": "c010cbc47ce7b06bac0a2b3e07deddd27250d8dac8a47691fcf3dda596c777e5"
+    }
+  ],
+  "full_forward_calls_per_case": 4,
+  "limits": "Fixed actual fit-only teacher-forced prefixes, 4 paired main decisions, 1 rewind and 1 split-reset comparison. No generated token or quality metric. Separate later exact final checkpoint qualification and actual evaluator activation required. Existing six arms, unchanged plan and thresholds; no execution authority from this file.",
+  "logit_comparisons_per_case": 6,
+  "max_cached_appends": 84,
+  "max_comparisons": 72,
+  "max_context": 2048,
+  "max_full_forwards": 48,
+  "max_new_generation_requests": 0,
+  "max_new_training_arms": 0,
+  "max_optimizer_updates": 0,
+  "max_reserved_mib": 15000,
+  "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+  "raw_export": false,
+  "require_finite": true,
+  "require_same_argmax": true,
+  "role_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_RUN",
+  "stop_on_first_failed_comparison": true
+}
