@@ -1,0 +1,1962 @@
+{
+  "arms": [
+    {
+      "extra_physical_block_visits": 1,
+      "id": "L3_LOOP",
+      "mode": "sequential_shared_block",
+      "params": 18433,
+      "updates": 22,
+      "window": [
+        3,
+        3
+      ]
+    },
+    {
+      "extra_physical_block_visits": 1,
+      "id": "L3_PAR",
+      "mode": "parallel_nonrecurrent_branch",
+      "params": 18433,
+      "updates": 22,
+      "window": [
+        3,
+        3
+      ]
+    },
+    {
+      "extra_physical_block_visits": 4,
+      "id": "L15_18_LOOP",
+      "mode": "sequential_shared_block",
+      "params": 18433,
+      "updates": 22,
+      "window": [
+        15,
+        18
+      ]
+    },
+    {
+      "extra_physical_block_visits": 4,
+      "id": "L15_18_PAR",
+      "mode": "parallel_nonrecurrent_branch",
+      "params": 18433,
+      "updates": 22,
+      "window": [
+        15,
+        18
+      ]
+    },
+    {
+      "extra_physical_block_visits": 0,
+      "id": "L3_RESIDUAL",
+      "mode": "parameter_only_nonrecurrent_residual",
+      "params": 18433,
+      "updates": 22,
+      "window": [
+        3,
+        3
+      ]
+    },
+    {
+      "extra_physical_block_visits": 0,
+      "id": "FUSION_OFF",
+      "mode": "frozen_matched_base",
+      "params": 0,
+      "updates": 0,
+      "window": null
+    }
+  ],
+  "base_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "controls": {
+    "freeze": "separate arms same base, fit schedule, seed, optimizer and eval; actual selection both dirs/no new severe errors/cost; no held training or thresholds learned from evaluation, no fresh/retention/native200/#13",
+    "loop": "reuse original TrainedLoopState h,u transition and gated second visit; no detached fake recurrence",
+    "parallel": "second branch input is a trainable bounded transition of pre-window h alone, independent of first visit output u; executes same frozen block(s) once with different input; gated fusion after both. Same rank4 adapter DOF and block visits, no dummy work; measure actual cost and match, HOLD if inequivalent",
+    "parameter_only": "bounded gated residual from u, same 18433 trainable DOF; no extra visits; lower compute explicitly reported"
+  },
+  "deferred": "L30–33 third hypothesis not run in this bounded screen to preserve meaningful controls. No additional arms without separately reviewed new scope. All source/runtime hashes, lease, exact pre-output training and evaluator code/actual preflight required; no GPU dispatch from this pack alone.",
+  "eval_roles": {
+    "calibration": [
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:e02109c8f397a50b27da5635",
+        "request_sha256": "a161258c3a387a74ffcf43a6b6db0203c83b3c499d0ca900ba97c7e943d30399"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:eb9aa4a6eadc0dec2bee6dc8",
+        "request_sha256": "a8d09ee4a21a4ab608f377b767766d76c3d13d56cbb52a75b47381c00829f2d0"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:8155e8216a3138fd6cca9086",
+        "request_sha256": "d12adaf5f049e2d84c11b30808da719a62ee1211a70af07abd2b949251a95fac"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:2e26857180de048a26852c3a",
+        "request_sha256": "98d790375530c636d4b595d38c2edd7f7fd6f04ecdfac1a7a3f160858711fec2"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:d710bb489422625f8171426d",
+        "request_sha256": "88ba268558996d38ebf76ddfd92381dd11f3afdc30b2a0d5ead6a83b46c202e7"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:63cc6cbf9ca2047242058db9",
+        "request_sha256": "65538ed6a2e3c3f401fc518997148654d056941baa894b35b600d5eff9d24c15"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:0c4aa68261eb7dd01d053f25",
+        "request_sha256": "aa90c8a44e5b8af904122fb18bc9797d09f91d6282aa17a9da59a9a256d4ccb1"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:690f9af0c63d883d3c9e2fe3",
+        "request_sha256": "2ebb6e59d39fe887cc37e05eb350c9cfc77e95f61d5c847c8b991a0f4b57a862"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:f459324a679ac2f1e5cc27e6",
+        "request_sha256": "e3008ce1660057693f58a1cb8a6b175081ed5495d2b3d965772389da89b7346f"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:6274c84b9ec7fccfc19353d3",
+        "request_sha256": "bf7085e698df8403aa09e474abe7c1b9382aefcdb38fe5107bc2c599027c16d0"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:f291aa41f2f39dd27a833cd9",
+        "request_sha256": "6ae1aed28c3586e807711504b118e9c712708a70c117c7664e1a9c6d3831c070"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:e80fa118755f1c53243b13f2",
+        "request_sha256": "ae9ecf8e7e4482b3ae41c153354c3b00c4eb30027dc8cc9c2f0772653ac2692c"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:7e7922f2d53db2edbccadd71",
+        "request_sha256": "75cb42bfdc34f7d0a321e6763493ccef2142ac6ceb83a8e2864ad6dfc23a27fe"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:0bc30684aeb249f6f38efd8f",
+        "request_sha256": "7c6b9131ce7973410076b1e96d6f65a3d069e256ff828431563f231dbd031969"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:8b7bbc2b3379d501262f647b",
+        "request_sha256": "3534dc99cafc36eab3fc7f54b922394bb8bc4defdc3e42b2972e8d0f531439e3"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:e72e2af0b8e331b7517af5da",
+        "request_sha256": "4e85abb39839740d222bd540b2b0d9cb2ea299e6780edef4fb539f3eb4d714a5"
+      }
+    ],
+    "selection": [
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:2aedc197d9cea94ed138c9de",
+        "request_sha256": "ed3a9ed5764fd432218b92b7ffb19f27ac99beeca5ae39c5b6132d52fbb205b7"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:c910acb35931ab7c29595d6b",
+        "request_sha256": "9e5e8c108751a33612e825649a7044b33c3d30bb6ab5d1a075825a4071c13a2e"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:0174f22a054c21e06fb84412",
+        "request_sha256": "22ffe67d8f25b2cba4312ef47a6863c4bda276fe6e08f34eb84f0dc9c835c12f"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:75ed0735073e4fe7bf37eef2",
+        "request_sha256": "76c72428a930d7f374f3938e38b53ac990058ff1d9fb14aa9997053f123740df"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:d78a51dd3e387dad7e676ded",
+        "request_sha256": "5741a004bde6b60426bfa4907915a2a74602725328724b730c9105e1e7e27699"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:59a0b2e2a2ec548c2995a87d",
+        "request_sha256": "fd3a013418f9c7fbc6af222b4f412aea5b308745c38a2f5be9be2cb8e7915719"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:35f25cb32bed4f0f6c9e05e6",
+        "request_sha256": "f353918d9112dc5ba80c3e783a2a83abfbc7f845e49cdce015b7cfac5a78eb5c"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:f94374bb0ce37e216422a47e",
+        "request_sha256": "366cd9ba3f02b0a0523054b1da37e7759125ffeb6c063ab511e60f8360c8de9b"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:e2a3b10865651bb7aaf8ccd2",
+        "request_sha256": "047ba4c00dec5a6b4f97bbb17ab3096f8727392f31aaf6c20c09bf6b43282978"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:3fb569384dae680f187f10c3",
+        "request_sha256": "77f7293e73014583912e2b08226717cca3cab1a4e82e6fc12e022748a5b605e0"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:d2f0bb2b92c76288ea6e956e",
+        "request_sha256": "38bbbd2742303965396ce83051b77d3d917a8e133070dfa61f58716ba29ff484"
+      },
+      {
+        "direction": "my-zh",
+        "group": "OMNIL2L:50096553bd4cdd1a2244c903",
+        "request_sha256": "c10418416bebea9b11a4bae095c1b9a21490d7949fc040f99230a3fa02803cdb"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:1520f6ce222033dcd298edac",
+        "request_sha256": "c5164fa9ed2adb89e71bda31ff790a0eabce0bbdb1bb4acf395e4df240990e6b"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:9831088bc5178dfe4f052b95",
+        "request_sha256": "83afcfbcead381bef8f541df09cd80cc2428d47f3d1c16928456ff31e3f4ef42"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:7f48f91477c29a2d4f97b25f",
+        "request_sha256": "9be09dd73e1dd758742decddc96afc555249b5d250a015a17549cc7c67a6bef4"
+      },
+      {
+        "direction": "zh-my",
+        "group": "OMNIL2L:8a5172f3f6d15fb83fa92665",
+        "request_sha256": "74ef6ef58dbdcbeda54028320c5d20f98884af2d0954947b62479f991c00273c"
+      }
+    ]
+  },
+  "fit_schedule": [
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:110057",
+          "response_tokens": 19,
+          "token_record_sha256": "01069a30d90bb311c81f2b4c534b7950fe1ae11567a901ea0caf7c57cb372bc8",
+          "tokens": 220
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:4050",
+          "response_tokens": 183,
+          "token_record_sha256": "a8d996b898a2fe0fb63acbe08f089ceab1bf919caa75eb9c0e5ef29bcebe9870",
+          "tokens": 235
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:103071",
+          "response_tokens": 16,
+          "token_record_sha256": "b84110ff64537f30ac3c4e393f14cdd7d53e8c570dee9cee28f08ed5530eb99a",
+          "tokens": 198
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:117461",
+          "response_tokens": 176,
+          "token_record_sha256": "61f44f2ce14176f301e65ff4d95eca17ebfe87ef5074019cf5e0af4da4f919fa",
+          "tokens": 231
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:141897",
+          "response_tokens": 12,
+          "token_record_sha256": "56c877d60af22ad68e4b0f9f3c3c75772c90224b4cc1c76cd63ff0987f1bf8c5",
+          "tokens": 162
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:53726",
+          "response_tokens": 124,
+          "token_record_sha256": "98333b350d2ffbbaaf9e6a0efada682a4a73443b9c9b9b4fc7d459657576941b",
+          "tokens": 179
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:118536",
+          "response_tokens": 19,
+          "token_record_sha256": "4ee0ebd2a5c9b8b1fb46fcef200217d1ce3965fdc28461e708d8beb713579044",
+          "tokens": 222
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:122440",
+          "response_tokens": 107,
+          "token_record_sha256": "c010cbc47ce7b06bac0a2b3e07deddd27250d8dac8a47691fcf3dda596c777e5",
+          "tokens": 161
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:61264",
+          "response_tokens": 23,
+          "token_record_sha256": "838ca429c5d69c3c590c0cb1355c1f6f740d1610d7229a210c29af79fdf6414e",
+          "tokens": 227
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:1022735",
+          "response_tokens": 122,
+          "token_record_sha256": "1a6715919463d9b14ae082bd7f8a355c20cf0698e8fd607080053807ab6f9b4c",
+          "tokens": 171
+        }
+      ],
+      "tokens": 2006,
+      "update": 1
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125172",
+          "response_tokens": 18,
+          "token_record_sha256": "6891a079b56d5df9decbf6c2dd04b865dc54e1d3a52f157e88da2e8f6dac4a3b",
+          "tokens": 206
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:112549",
+          "response_tokens": 133,
+          "token_record_sha256": "fb25d16147118cdea3425b27c060dd18711f44d8f29464f42d50a01befcea2ef",
+          "tokens": 192
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:8528",
+          "response_tokens": 20,
+          "token_record_sha256": "3e763ccf9e051bb8a1969f385c89487f73ed1424f807a817614f20cd275d576e",
+          "tokens": 237
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:25080",
+          "response_tokens": 168,
+          "token_record_sha256": "026019d3e9b24426216d7f23244a461be3138c01be8bdc03174318a161619dad",
+          "tokens": 225
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:194115",
+          "response_tokens": 20,
+          "token_record_sha256": "07ad500c5cd15af40ae5a1f16670d78b8c26d4852c71f0c912d8f842704782dc",
+          "tokens": 214
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:41134",
+          "response_tokens": 161,
+          "token_record_sha256": "6602a27209e73a50e8299bc38870551a9292ef9a9e26ba453441112ad587c928",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:58207",
+          "response_tokens": 10,
+          "token_record_sha256": "a8f402ce4e5a572e7b72ea434f18c97b4293b5dfbcead5aea1de0e1d5ef00432",
+          "tokens": 149
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:104087",
+          "response_tokens": 93,
+          "token_record_sha256": "1681e78b7a916494da9ddc72b4b498d3433a1476f753cb25809d176a0998369f",
+          "tokens": 140
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:102789",
+          "response_tokens": 20,
+          "token_record_sha256": "138f40c465b43432803372aa720b02d7bdcfa3ae8f3d412ae6d25201567d74aa",
+          "tokens": 182
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:630979",
+          "response_tokens": 134,
+          "token_record_sha256": "1f83b9af790b7a4366ea8a315df75aac9eefea68c75c35a137f111ecd91aaea6",
+          "tokens": 181
+        }
+      ],
+      "tokens": 1939,
+      "update": 2
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:53450",
+          "response_tokens": 14,
+          "token_record_sha256": "d06cb84d43a653f464cc1496c8537fe97d97734d1f2f3974bb37db97b92436c6",
+          "tokens": 163
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:102146",
+          "response_tokens": 116,
+          "token_record_sha256": "fdc7f88c3a70f19a66f55ff926cfb62ac920866acf3d87ef7ba06bbaa42c6b5f",
+          "tokens": 170
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:197073",
+          "response_tokens": 15,
+          "token_record_sha256": "9507cefba471e3ef2ad7ec1ab656ba37f0551cb81a20dbadf4ef508b7f6674c2",
+          "tokens": 175
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:19442",
+          "response_tokens": 161,
+          "token_record_sha256": "47bc0c43c951b71b7f1b8ca3065aa89a04bd545ed13c6df87296b608bb2f8d7a",
+          "tokens": 225
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:109599",
+          "response_tokens": 19,
+          "token_record_sha256": "b9a8355c7b4216dbd06014a8c231ebaca15a7605c7a534a1c62c35e04757ee8d",
+          "tokens": 204
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:45599",
+          "response_tokens": 139,
+          "token_record_sha256": "cdf3fdb093b2b930a6be0470ab02da070d0159235292cd5de97f6ec1b4cef358",
+          "tokens": 191
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:104176",
+          "response_tokens": 13,
+          "token_record_sha256": "85733adb62d2751a1e6e0307628caacc69eb39225c0042165049039017e9e632",
+          "tokens": 180
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:44178",
+          "response_tokens": 169,
+          "token_record_sha256": "47affcfa2f7afde30d7d6c92783edecad8f7ba0da4201de2d6aa009f1eb01dfc",
+          "tokens": 223
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:121330",
+          "response_tokens": 8,
+          "token_record_sha256": "27eb2d532f722034c33cb71bc2fb669e6a6d6b5ca058fbb186c213fbc7f79982",
+          "tokens": 92
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:54821",
+          "response_tokens": 135,
+          "token_record_sha256": "8e9cbbb72b0464f49d4d694dcba37b7195859ffb651a42d4bf2e9bd28defe511",
+          "tokens": 187
+        }
+      ],
+      "tokens": 1810,
+      "update": 3
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:32374",
+          "response_tokens": 12,
+          "token_record_sha256": "061752a7e8a97fc2eb702d690d5be6fccdc0d4e717f1533991da63f28b36877a",
+          "tokens": 164
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:132043",
+          "response_tokens": 153,
+          "token_record_sha256": "ef274ea9c4c6da2e8b9b41d6e532f16aa5b92afa15830d4210e7476d3af334cd",
+          "tokens": 207
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:127775",
+          "response_tokens": 24,
+          "token_record_sha256": "30c55b0a3e6bf367d9a3e73f10176a3776c37a8afa372933ff8f414d02bced2b",
+          "tokens": 244
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:53578",
+          "response_tokens": 93,
+          "token_record_sha256": "14eb1ca550a811d1a42a91a7d991570fba69c64970ab269e89d8bcbf4d2cec3c",
+          "tokens": 144
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:73263",
+          "response_tokens": 16,
+          "token_record_sha256": "f97011bca1ab165957453bc006abf111f5996cf009b34f44dc94308c0944a54b",
+          "tokens": 192
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:83075",
+          "response_tokens": 115,
+          "token_record_sha256": "45543f86a938c80c54afc72546f13a2bd2340aca4fc483fcdf3f977767524c83",
+          "tokens": 160
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:335883",
+          "response_tokens": 10,
+          "token_record_sha256": "1311e0f4083f5c0610ed80cb695fad5ef8e4487671892d185fe050dd58063753",
+          "tokens": 154
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:9257",
+          "response_tokens": 200,
+          "token_record_sha256": "8a4e51b91040006c8cc77ea0a562064d43378df5c012ca596892f1ffd93e9d39",
+          "tokens": 247
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:86038",
+          "response_tokens": 10,
+          "token_record_sha256": "a4dc1521c88a673dbc44db0f9d830885db6123862ddd91a60eabe8a6c0c7d165",
+          "tokens": 163
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:223324",
+          "response_tokens": 125,
+          "token_record_sha256": "2113fc3f0c84c50764059d52ba86896628ab5fe08c5b477e3bfb7bcdcf69385f",
+          "tokens": 178
+        }
+      ],
+      "tokens": 1853,
+      "update": 4
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:119310",
+          "response_tokens": 15,
+          "token_record_sha256": "206eb2447de830107e71957ee4241a7ce37d84e09574b8220a91f14b98e7ff71",
+          "tokens": 175
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:89154",
+          "response_tokens": 118,
+          "token_record_sha256": "9b10498a66a2e3370d400a6c9865e7d9b4fc1c20bc6b52c7a9e2d85791504a74",
+          "tokens": 164
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:114683",
+          "response_tokens": 16,
+          "token_record_sha256": "39187b3de8a197162fe8094e3d89cf95137cb182a2a5108a092aaf2451059901",
+          "tokens": 182
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:738548",
+          "response_tokens": 158,
+          "token_record_sha256": "b1ef56aca3b3378dda11b0531d5a9e68bbf68d91339a70f5518f25bcc7027482",
+          "tokens": 215
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:145278",
+          "response_tokens": 19,
+          "token_record_sha256": "dc8098949ef087670921180f3868a56ab6d2fd512a2aba226646e4c5979a0f5b",
+          "tokens": 181
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:89039",
+          "response_tokens": 115,
+          "token_record_sha256": "48ce69c4cfc94b2da687c2539814ab1a38d99ef4c5231dad23448b2381c25a9c",
+          "tokens": 167
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:62477",
+          "response_tokens": 15,
+          "token_record_sha256": "62c613aeb162e68ffffb86466876c4fc26ae854668b284be75c94073f2174937",
+          "tokens": 176
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:43032",
+          "response_tokens": 125,
+          "token_record_sha256": "def74ffe6b45552f99a91b508546eab49b2892e6cfea2ee46cbbe841b387c60f",
+          "tokens": 173
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:34871",
+          "response_tokens": 15,
+          "token_record_sha256": "a0164f53c07e690d0c04b865071b3645b3d2a3cf4154798a3b725827c9a9c0cc",
+          "tokens": 177
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:21240",
+          "response_tokens": 150,
+          "token_record_sha256": "81e870147de5c8f18f4d138df38b0bc34ac9d616c4265c40df749aa1ee1973ff",
+          "tokens": 202
+        }
+      ],
+      "tokens": 1812,
+      "update": 5
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:119974",
+          "response_tokens": 18,
+          "token_record_sha256": "0571652fef7e33c8eda66c5ed75ad8c915fc48d10938af26d0da5af9f112d810",
+          "tokens": 244
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:245885",
+          "response_tokens": 182,
+          "token_record_sha256": "44cf634da9132021d26e62586ce09880b507ad5d5a773669c3fecc743b9677d7",
+          "tokens": 241
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:62031",
+          "response_tokens": 20,
+          "token_record_sha256": "197f3f391fa872fc6a3ba072d5eacf330db49d72aa1a88e4965856980f9a481b",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:677055",
+          "response_tokens": 127,
+          "token_record_sha256": "f02bd8151c5a52ea592633b1d090d8630b74403c20c4c1314b4954e4afe7f0cb",
+          "tokens": 178
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:46870",
+          "response_tokens": 11,
+          "token_record_sha256": "1d9585207737caff782f0ae6d09eaa750e4864f488ab6e3eda9091b99743a5a8",
+          "tokens": 153
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:229932",
+          "response_tokens": 96,
+          "token_record_sha256": "1ff3580d9946562d7253c50d8a98072378d7439ec7dbe09aa605980a270e8177",
+          "tokens": 146
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:31106",
+          "response_tokens": 15,
+          "token_record_sha256": "3725cbb460da72298c75ff04010d52dc7bd722cab7792eaac46b96a00346bbaa",
+          "tokens": 231
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:47013",
+          "response_tokens": 127,
+          "token_record_sha256": "113c41791f4ecf2b13e0fa52c05fb9aec317def3342de0b02fc1ba677b667af9",
+          "tokens": 171
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:52445",
+          "response_tokens": 12,
+          "token_record_sha256": "38d0dc04a4d9dd750e4dca9be427222c09e3de93e3c311d46f3261e24d413e25",
+          "tokens": 167
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:129520",
+          "response_tokens": 123,
+          "token_record_sha256": "77aa78d526c8aa80b41410bee675d02ba71b4129d8e9d795ee8bf9d95c0d38e9",
+          "tokens": 176
+        }
+      ],
+      "tokens": 1906,
+      "update": 6
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:37639",
+          "response_tokens": 12,
+          "token_record_sha256": "9d235e192b2a9ab2865b01cba9cf5d885773d87ba54c120a754d83fa264e17bf",
+          "tokens": 171
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:181212",
+          "response_tokens": 190,
+          "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+          "tokens": 249
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:232054",
+          "response_tokens": 15,
+          "token_record_sha256": "f50d22118d23342e046c7cfb3c6955f4ca7eeff007179cd6ac0843f3af7aee89",
+          "tokens": 180
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:43120",
+          "response_tokens": 96,
+          "token_record_sha256": "af03507db09a15097ff3829244d291d0ff1ee7da86cc97c78ff87b0fa1d3a0a1",
+          "tokens": 143
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:21362",
+          "response_tokens": 15,
+          "token_record_sha256": "3d6934d5ae351d16c62a37610c3adcb070135ec9ecc6b738791330db4b3aba78",
+          "tokens": 193
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:39901",
+          "response_tokens": 164,
+          "token_record_sha256": "57aa1decd0ad273536481205bc87887f73629b968f6a585b7fc59cefb0b4f411",
+          "tokens": 224
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:144618",
+          "response_tokens": 12,
+          "token_record_sha256": "112dd8e6fa2452af6afe390e39c8195b2fe0a0e0eb84018d904bffbd0edb17fb",
+          "tokens": 151
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:144219",
+          "response_tokens": 117,
+          "token_record_sha256": "23e043c68f2b07154bf87ae1c4820e0e17c0e249ac3219b00691a3636f164c56",
+          "tokens": 168
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:88841",
+          "response_tokens": 24,
+          "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+          "tokens": 253
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:125188",
+          "response_tokens": 148,
+          "token_record_sha256": "185be17ab52cc4ad6972a4856ab2346891358e502c47149aea27c3fff237f8d1",
+          "tokens": 204
+        }
+      ],
+      "tokens": 1936,
+      "update": 7
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:57659",
+          "response_tokens": 15,
+          "token_record_sha256": "47613d0ec0054590fc202dddcc4927e2cc12c34138b2eaa8a5f0c6ddcfd946b6",
+          "tokens": 166
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:207717",
+          "response_tokens": 144,
+          "token_record_sha256": "21dbfbb793a8020af9276118afd583f5e646befb6482353154bde4326193a43e",
+          "tokens": 193
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:36310",
+          "response_tokens": 14,
+          "token_record_sha256": "1ba21302da074daecccd327e00ac153b6661a040e61b129c7c5303b43ec4f725",
+          "tokens": 160
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:48561",
+          "response_tokens": 163,
+          "token_record_sha256": "b16389bed240f8e35d3806748ea4890211e5222cadb819490b2b6e6946f0e379",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:25404",
+          "response_tokens": 22,
+          "token_record_sha256": "ea44bc8babaeee390c25f9cad2627ac04c6cc906ad649074dc20e0db593e525f",
+          "tokens": 251
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:123966",
+          "response_tokens": 132,
+          "token_record_sha256": "8b6c64133d8bb3079aaacadd898ada9d78bbde2f1bf0c436d35baa5d9128e15c",
+          "tokens": 182
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:6754",
+          "response_tokens": 12,
+          "token_record_sha256": "f83d1003d090ff9101807260f2396725682bdae486dc6513b6fd39894d9a4df7",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:132219",
+          "response_tokens": 101,
+          "token_record_sha256": "25e809b7f94aac5bcc6dbf2b88af9b3dd27aa9d2239af1798af5d0bb9fc542d1",
+          "tokens": 153
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125160",
+          "response_tokens": 13,
+          "token_record_sha256": "17613be900f0660473bdc7188a7b20121f6679a190bb6eb75b379b04bebe8442",
+          "tokens": 158
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:42817",
+          "response_tokens": 179,
+          "token_record_sha256": "1ead685287af62f4fd4c8650636a5ce4f20b265b5ba7beff36bc6c823afbead5",
+          "tokens": 231
+        }
+      ],
+      "tokens": 1906,
+      "update": 8
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:49042",
+          "response_tokens": 23,
+          "token_record_sha256": "e872269ed0d579e5d7586bae850bd846064f9b379139b6305ec0556f0a57f130",
+          "tokens": 243
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:2765",
+          "response_tokens": 119,
+          "token_record_sha256": "86c745cf6927bae8de9a222b18d2dd7a7c84f17fe32bb9d6c44bfb94560b2db0",
+          "tokens": 167
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:74295",
+          "response_tokens": 14,
+          "token_record_sha256": "17f42805ccf2fa8c37cc30b106921eeb6185953520a5598324d22bf515e85d21",
+          "tokens": 168
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:33276",
+          "response_tokens": 186,
+          "token_record_sha256": "44e91c9287e6df20d319fa4d9e76848620b8a8dfe7aae709f439ba16910b3493",
+          "tokens": 241
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125417",
+          "response_tokens": 13,
+          "token_record_sha256": "34e58d878d9d465ecd383db1d06580ebd2bd7c6cedbb5c56b50eea182ec9fe52",
+          "tokens": 158
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:107895",
+          "response_tokens": 120,
+          "token_record_sha256": "bbf2f19d66f7d35197c0d29ece45859007457cae1fed1d1852663c964dbdba2b",
+          "tokens": 175
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:9321",
+          "response_tokens": 21,
+          "token_record_sha256": "7d82c0dd8a43fdd3c7c7d8b3a8662eff75a432de7dc31e649453e208632566c4",
+          "tokens": 231
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:684742",
+          "response_tokens": 167,
+          "token_record_sha256": "6c293b80352a21cf98b039935884028dea8a1a88aec6235dbe6adb8d8e5b10e5",
+          "tokens": 235
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:170669",
+          "response_tokens": 15,
+          "token_record_sha256": "27f6ca384e41022bc28850fbb79ffed123eb3b90c76e3e9d711eb374ea6b26d6",
+          "tokens": 187
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:131244",
+          "response_tokens": 151,
+          "token_record_sha256": "eeff35eaa7eb9252a54ff61281a4cd93eb10ef076af484a2468255454ed4c4b7",
+          "tokens": 210
+        }
+      ],
+      "tokens": 2015,
+      "update": 9
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:394879",
+          "response_tokens": 22,
+          "token_record_sha256": "4f3cad745e4832af003d008d3d769faa9c9300a4285367ef472032680cabd44b",
+          "tokens": 226
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:117717",
+          "response_tokens": 148,
+          "token_record_sha256": "21dd2ee94a34160697ea0b067f93d057a5ea0bc1e324d26cd9074c471478cfb4",
+          "tokens": 202
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:82657",
+          "response_tokens": 20,
+          "token_record_sha256": "318f95be577103309050f4d2d2e6ca20d7c437994402984e8f205fe3c874c102",
+          "tokens": 222
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:65928",
+          "response_tokens": 174,
+          "token_record_sha256": "6384b3913ccb2120fe01618381e3eca74c117ef1ab39d69bf7c576ea1b7dd40b",
+          "tokens": 232
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:126661",
+          "response_tokens": 13,
+          "token_record_sha256": "6655dac1ec0cf7a9a51fe1f863612a231f0e0e3d9960bf429af815fc1b7cebfe",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:84134",
+          "response_tokens": 144,
+          "token_record_sha256": "4368ea8fba6aee8a00e80e3a10d3952afb1d7362e3f31bed41a7b7e270a2c04d",
+          "tokens": 197
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:50988",
+          "response_tokens": 18,
+          "token_record_sha256": "b20b5c0089ba40f4e3bdeaab0309a9f7b5f68c6b69265ea1d919a5e7b2a7beb5",
+          "tokens": 226
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:79375",
+          "response_tokens": 158,
+          "token_record_sha256": "0a2f9881dfc1e007746da6247098d13245b58de3cbca8bba0789eb17380f7ee3",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:30436",
+          "response_tokens": 19,
+          "token_record_sha256": "fd6763209c8a12f81a96050269b961da1a649d08387545c7637985aed2362235",
+          "tokens": 221
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:55354",
+          "response_tokens": 108,
+          "token_record_sha256": "3ba2cf8ba180a1bfe74a444a0a0ad871230849b7f10f6569d034d5fe6c636db6",
+          "tokens": 162
+        }
+      ],
+      "tokens": 2100,
+      "update": 10
+    },
+    {
+      "epoch": 1,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:52909",
+          "response_tokens": 22,
+          "token_record_sha256": "1549ac79fb994d14e42d100926891aafa0f4394092a2735193889fdbc9d9acd3",
+          "tokens": 234
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:73874",
+          "response_tokens": 116,
+          "token_record_sha256": "8cfe89502d96654ff97c41d41f462f481dcfa311617fc753fb1f9d453c8b1d91",
+          "tokens": 168
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:104305",
+          "response_tokens": 15,
+          "token_record_sha256": "495f109e35d2e1ef68cac4860f0fda11799b36e7b47b2f29cab3695b57eef9f7",
+          "tokens": 181
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:34512",
+          "response_tokens": 145,
+          "token_record_sha256": "23da8d73959f552722e2f2e08b575fbb38bffe5afe0da1c318a6942de7c16f79",
+          "tokens": 197
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:103562",
+          "response_tokens": 19,
+          "token_record_sha256": "0c96344555eee7a041a787c39ecc71f3ae075604085e0cd266b016f489e0213c",
+          "tokens": 235
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:66252",
+          "response_tokens": 115,
+          "token_record_sha256": "6126a2fa245c9745b4cb568b81b7e58db00d254cbf6c7bef04129a01ab9bffed",
+          "tokens": 166
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:22021",
+          "response_tokens": 22,
+          "token_record_sha256": "a374fe6e7eceaed1c50f515581ad30fec960f08fa1400f9285d50ca16485e3a6",
+          "tokens": 223
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:16671",
+          "response_tokens": 99,
+          "token_record_sha256": "4965c2136285f9505dd5efd0eec57b743f23bcc6d344b7afe24e269986d59191",
+          "tokens": 146
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:149987",
+          "response_tokens": 22,
+          "token_record_sha256": "697e15267104e0d0240822b16d1e2344dddf83c1847dad04fe908afadc699ed2",
+          "tokens": 213
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:47811",
+          "response_tokens": 67,
+          "token_record_sha256": "cd1330ca480361e09c6f60f06a79307bcc545ce3e79cda011dfe507cbc37b7f0",
+          "tokens": 111
+        }
+      ],
+      "tokens": 1874,
+      "update": 11
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:104176",
+          "response_tokens": 13,
+          "token_record_sha256": "85733adb62d2751a1e6e0307628caacc69eb39225c0042165049039017e9e632",
+          "tokens": 180
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:84134",
+          "response_tokens": 144,
+          "token_record_sha256": "4368ea8fba6aee8a00e80e3a10d3952afb1d7362e3f31bed41a7b7e270a2c04d",
+          "tokens": 197
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:119310",
+          "response_tokens": 15,
+          "token_record_sha256": "206eb2447de830107e71957ee4241a7ce37d84e09574b8220a91f14b98e7ff71",
+          "tokens": 175
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:89154",
+          "response_tokens": 118,
+          "token_record_sha256": "9b10498a66a2e3370d400a6c9865e7d9b4fc1c20bc6b52c7a9e2d85791504a74",
+          "tokens": 164
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:197073",
+          "response_tokens": 15,
+          "token_record_sha256": "9507cefba471e3ef2ad7ec1ab656ba37f0551cb81a20dbadf4ef508b7f6674c2",
+          "tokens": 175
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:132043",
+          "response_tokens": 153,
+          "token_record_sha256": "ef274ea9c4c6da2e8b9b41d6e532f16aa5b92afa15830d4210e7476d3af334cd",
+          "tokens": 207
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:37639",
+          "response_tokens": 12,
+          "token_record_sha256": "9d235e192b2a9ab2865b01cba9cf5d885773d87ba54c120a754d83fa264e17bf",
+          "tokens": 171
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:48561",
+          "response_tokens": 163,
+          "token_record_sha256": "b16389bed240f8e35d3806748ea4890211e5222cadb819490b2b6e6946f0e379",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125160",
+          "response_tokens": 13,
+          "token_record_sha256": "17613be900f0660473bdc7188a7b20121f6679a190bb6eb75b379b04bebe8442",
+          "tokens": 158
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:42817",
+          "response_tokens": 179,
+          "token_record_sha256": "1ead685287af62f4fd4c8650636a5ce4f20b265b5ba7beff36bc6c823afbead5",
+          "tokens": 231
+        }
+      ],
+      "tokens": 1871,
+      "update": 12
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:127775",
+          "response_tokens": 24,
+          "token_record_sha256": "30c55b0a3e6bf367d9a3e73f10176a3776c37a8afa372933ff8f414d02bced2b",
+          "tokens": 244
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:207717",
+          "response_tokens": 144,
+          "token_record_sha256": "21dbfbb793a8020af9276118afd583f5e646befb6482353154bde4326193a43e",
+          "tokens": 193
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:118536",
+          "response_tokens": 19,
+          "token_record_sha256": "4ee0ebd2a5c9b8b1fb46fcef200217d1ce3965fdc28461e708d8beb713579044",
+          "tokens": 222
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:79375",
+          "response_tokens": 158,
+          "token_record_sha256": "0a2f9881dfc1e007746da6247098d13245b58de3cbca8bba0789eb17380f7ee3",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:149987",
+          "response_tokens": 22,
+          "token_record_sha256": "697e15267104e0d0240822b16d1e2344dddf83c1847dad04fe908afadc699ed2",
+          "tokens": 213
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:43032",
+          "response_tokens": 125,
+          "token_record_sha256": "def74ffe6b45552f99a91b508546eab49b2892e6cfea2ee46cbbe841b387c60f",
+          "tokens": 173
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:82657",
+          "response_tokens": 20,
+          "token_record_sha256": "318f95be577103309050f4d2d2e6ca20d7c437994402984e8f205fe3c874c102",
+          "tokens": 222
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:9257",
+          "response_tokens": 200,
+          "token_record_sha256": "8a4e51b91040006c8cc77ea0a562064d43378df5c012ca596892f1ffd93e9d39",
+          "tokens": 247
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125172",
+          "response_tokens": 18,
+          "token_record_sha256": "6891a079b56d5df9decbf6c2dd04b865dc54e1d3a52f157e88da2e8f6dac4a3b",
+          "tokens": 206
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:181212",
+          "response_tokens": 190,
+          "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+          "tokens": 249
+        }
+      ],
+      "tokens": 2182,
+      "update": 13
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:50988",
+          "response_tokens": 18,
+          "token_record_sha256": "b20b5c0089ba40f4e3bdeaab0309a9f7b5f68c6b69265ea1d919a5e7b2a7beb5",
+          "tokens": 226
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:630979",
+          "response_tokens": 134,
+          "token_record_sha256": "1f83b9af790b7a4366ea8a315df75aac9eefea68c75c35a137f111ecd91aaea6",
+          "tokens": 181
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:46870",
+          "response_tokens": 11,
+          "token_record_sha256": "1d9585207737caff782f0ae6d09eaa750e4864f488ab6e3eda9091b99743a5a8",
+          "tokens": 153
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:4050",
+          "response_tokens": 183,
+          "token_record_sha256": "a8d996b898a2fe0fb63acbe08f089ceab1bf919caa75eb9c0e5ef29bcebe9870",
+          "tokens": 235
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:109599",
+          "response_tokens": 19,
+          "token_record_sha256": "b9a8355c7b4216dbd06014a8c231ebaca15a7605c7a534a1c62c35e04757ee8d",
+          "tokens": 204
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:19442",
+          "response_tokens": 161,
+          "token_record_sha256": "47bc0c43c951b71b7f1b8ca3065aa89a04bd545ed13c6df87296b608bb2f8d7a",
+          "tokens": 225
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:102789",
+          "response_tokens": 20,
+          "token_record_sha256": "138f40c465b43432803372aa720b02d7bdcfa3ae8f3d412ae6d25201567d74aa",
+          "tokens": 182
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:43120",
+          "response_tokens": 96,
+          "token_record_sha256": "af03507db09a15097ff3829244d291d0ff1ee7da86cc97c78ff87b0fa1d3a0a1",
+          "tokens": 143
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:21362",
+          "response_tokens": 15,
+          "token_record_sha256": "3d6934d5ae351d16c62a37610c3adcb070135ec9ecc6b738791330db4b3aba78",
+          "tokens": 193
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:73874",
+          "response_tokens": 116,
+          "token_record_sha256": "8cfe89502d96654ff97c41d41f462f481dcfa311617fc753fb1f9d453c8b1d91",
+          "tokens": 168
+        }
+      ],
+      "tokens": 1910,
+      "update": 14
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:57659",
+          "response_tokens": 15,
+          "token_record_sha256": "47613d0ec0054590fc202dddcc4927e2cc12c34138b2eaa8a5f0c6ddcfd946b6",
+          "tokens": 166
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:223324",
+          "response_tokens": 125,
+          "token_record_sha256": "2113fc3f0c84c50764059d52ba86896628ab5fe08c5b477e3bfb7bcdcf69385f",
+          "tokens": 178
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:145278",
+          "response_tokens": 19,
+          "token_record_sha256": "dc8098949ef087670921180f3868a56ab6d2fd512a2aba226646e4c5979a0f5b",
+          "tokens": 181
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:229932",
+          "response_tokens": 96,
+          "token_record_sha256": "1ff3580d9946562d7253c50d8a98072378d7439ec7dbe09aa605980a270e8177",
+          "tokens": 146
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:394879",
+          "response_tokens": 22,
+          "token_record_sha256": "4f3cad745e4832af003d008d3d769faa9c9300a4285367ef472032680cabd44b",
+          "tokens": 226
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:2765",
+          "response_tokens": 119,
+          "token_record_sha256": "86c745cf6927bae8de9a222b18d2dd7a7c84f17fe32bb9d6c44bfb94560b2db0",
+          "tokens": 167
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:232054",
+          "response_tokens": 15,
+          "token_record_sha256": "f50d22118d23342e046c7cfb3c6955f4ca7eeff007179cd6ac0843f3af7aee89",
+          "tokens": 180
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:33276",
+          "response_tokens": 186,
+          "token_record_sha256": "44e91c9287e6df20d319fa4d9e76848620b8a8dfe7aae709f439ba16910b3493",
+          "tokens": 241
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:86038",
+          "response_tokens": 10,
+          "token_record_sha256": "a4dc1521c88a673dbc44db0f9d830885db6123862ddd91a60eabe8a6c0c7d165",
+          "tokens": 163
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:112549",
+          "response_tokens": 133,
+          "token_record_sha256": "fb25d16147118cdea3425b27c060dd18711f44d8f29464f42d50a01befcea2ef",
+          "tokens": 192
+        }
+      ],
+      "tokens": 1840,
+      "update": 15
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:103071",
+          "response_tokens": 16,
+          "token_record_sha256": "b84110ff64537f30ac3c4e393f14cdd7d53e8c570dee9cee28f08ed5530eb99a",
+          "tokens": 198
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:47811",
+          "response_tokens": 67,
+          "token_record_sha256": "cd1330ca480361e09c6f60f06a79307bcc545ce3e79cda011dfe507cbc37b7f0",
+          "tokens": 111
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:88841",
+          "response_tokens": 24,
+          "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+          "tokens": 253
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:738548",
+          "response_tokens": 158,
+          "token_record_sha256": "b1ef56aca3b3378dda11b0531d5a9e68bbf68d91339a70f5518f25bcc7027482",
+          "tokens": 215
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:119974",
+          "response_tokens": 18,
+          "token_record_sha256": "0571652fef7e33c8eda66c5ed75ad8c915fc48d10938af26d0da5af9f112d810",
+          "tokens": 244
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:102146",
+          "response_tokens": 116,
+          "token_record_sha256": "fdc7f88c3a70f19a66f55ff926cfb62ac920866acf3d87ef7ba06bbaa42c6b5f",
+          "tokens": 170
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:22021",
+          "response_tokens": 22,
+          "token_record_sha256": "a374fe6e7eceaed1c50f515581ad30fec960f08fa1400f9285d50ca16485e3a6",
+          "tokens": 223
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:677055",
+          "response_tokens": 127,
+          "token_record_sha256": "f02bd8151c5a52ea592633b1d090d8630b74403c20c4c1314b4954e4afe7f0cb",
+          "tokens": 178
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:194115",
+          "response_tokens": 20,
+          "token_record_sha256": "07ad500c5cd15af40ae5a1f16670d78b8c26d4852c71f0c912d8f842704782dc",
+          "tokens": 214
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:144219",
+          "response_tokens": 117,
+          "token_record_sha256": "23e043c68f2b07154bf87ae1c4820e0e17c0e249ac3219b00691a3636f164c56",
+          "tokens": 168
+        }
+      ],
+      "tokens": 1974,
+      "update": 16
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:62477",
+          "response_tokens": 15,
+          "token_record_sha256": "62c613aeb162e68ffffb86466876c4fc26ae854668b284be75c94073f2174937",
+          "tokens": 176
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:104087",
+          "response_tokens": 93,
+          "token_record_sha256": "1681e78b7a916494da9ddc72b4b498d3433a1476f753cb25809d176a0998369f",
+          "tokens": 140
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:170669",
+          "response_tokens": 15,
+          "token_record_sha256": "27f6ca384e41022bc28850fbb79ffed123eb3b90c76e3e9d711eb374ea6b26d6",
+          "tokens": 187
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:125188",
+          "response_tokens": 148,
+          "token_record_sha256": "185be17ab52cc4ad6972a4856ab2346891358e502c47149aea27c3fff237f8d1",
+          "tokens": 204
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:32374",
+          "response_tokens": 12,
+          "token_record_sha256": "061752a7e8a97fc2eb702d690d5be6fccdc0d4e717f1533991da63f28b36877a",
+          "tokens": 164
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:44178",
+          "response_tokens": 169,
+          "token_record_sha256": "47affcfa2f7afde30d7d6c92783edecad8f7ba0da4201de2d6aa009f1eb01dfc",
+          "tokens": 223
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:110057",
+          "response_tokens": 19,
+          "token_record_sha256": "01069a30d90bb311c81f2b4c534b7950fe1ae11567a901ea0caf7c57cb372bc8",
+          "tokens": 220
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:132219",
+          "response_tokens": 101,
+          "token_record_sha256": "25e809b7f94aac5bcc6dbf2b88af9b3dd27aa9d2239af1798af5d0bb9fc542d1",
+          "tokens": 153
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:335883",
+          "response_tokens": 10,
+          "token_record_sha256": "1311e0f4083f5c0610ed80cb695fad5ef8e4487671892d185fe050dd58063753",
+          "tokens": 154
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:129520",
+          "response_tokens": 123,
+          "token_record_sha256": "77aa78d526c8aa80b41410bee675d02ba71b4129d8e9d795ee8bf9d95c0d38e9",
+          "tokens": 176
+        }
+      ],
+      "tokens": 1797,
+      "update": 17
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:31106",
+          "response_tokens": 15,
+          "token_record_sha256": "3725cbb460da72298c75ff04010d52dc7bd722cab7792eaac46b96a00346bbaa",
+          "tokens": 231
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:39901",
+          "response_tokens": 164,
+          "token_record_sha256": "57aa1decd0ad273536481205bc87887f73629b968f6a585b7fc59cefb0b4f411",
+          "tokens": 224
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:61264",
+          "response_tokens": 23,
+          "token_record_sha256": "838ca429c5d69c3c590c0cb1355c1f6f740d1610d7229a210c29af79fdf6414e",
+          "tokens": 227
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:1022735",
+          "response_tokens": 122,
+          "token_record_sha256": "1a6715919463d9b14ae082bd7f8a355c20cf0698e8fd607080053807ab6f9b4c",
+          "tokens": 171
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:126661",
+          "response_tokens": 13,
+          "token_record_sha256": "6655dac1ec0cf7a9a51fe1f863612a231f0e0e3d9960bf429af815fc1b7cebfe",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:55354",
+          "response_tokens": 108,
+          "token_record_sha256": "3ba2cf8ba180a1bfe74a444a0a0ad871230849b7f10f6569d034d5fe6c636db6",
+          "tokens": 162
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:9321",
+          "response_tokens": 21,
+          "token_record_sha256": "7d82c0dd8a43fdd3c7c7d8b3a8662eff75a432de7dc31e649453e208632566c4",
+          "tokens": 231
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:53578",
+          "response_tokens": 93,
+          "token_record_sha256": "14eb1ca550a811d1a42a91a7d991570fba69c64970ab269e89d8bcbf4d2cec3c",
+          "tokens": 144
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:53450",
+          "response_tokens": 14,
+          "token_record_sha256": "d06cb84d43a653f464cc1496c8537fe97d97734d1f2f3974bb37db97b92436c6",
+          "tokens": 163
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:117461",
+          "response_tokens": 176,
+          "token_record_sha256": "61f44f2ce14176f301e65ff4d95eca17ebfe87ef5074019cf5e0af4da4f919fa",
+          "tokens": 231
+        }
+      ],
+      "tokens": 1983,
+      "update": 18
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:114683",
+          "response_tokens": 16,
+          "token_record_sha256": "39187b3de8a197162fe8094e3d89cf95137cb182a2a5108a092aaf2451059901",
+          "tokens": 182
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:123966",
+          "response_tokens": 132,
+          "token_record_sha256": "8b6c64133d8bb3079aaacadd898ada9d78bbde2f1bf0c436d35baa5d9128e15c",
+          "tokens": 182
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:141897",
+          "response_tokens": 12,
+          "token_record_sha256": "56c877d60af22ad68e4b0f9f3c3c75772c90224b4cc1c76cd63ff0987f1bf8c5",
+          "tokens": 162
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:54821",
+          "response_tokens": 135,
+          "token_record_sha256": "8e9cbbb72b0464f49d4d694dcba37b7195859ffb651a42d4bf2e9bd28defe511",
+          "tokens": 187
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:144618",
+          "response_tokens": 12,
+          "token_record_sha256": "112dd8e6fa2452af6afe390e39c8195b2fe0a0e0eb84018d904bffbd0edb17fb",
+          "tokens": 151
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:117717",
+          "response_tokens": 148,
+          "token_record_sha256": "21dd2ee94a34160697ea0b067f93d057a5ea0bc1e324d26cd9074c471478cfb4",
+          "tokens": 202
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:58207",
+          "response_tokens": 10,
+          "token_record_sha256": "a8f402ce4e5a572e7b72ea434f18c97b4293b5dfbcead5aea1de0e1d5ef00432",
+          "tokens": 149
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:684742",
+          "response_tokens": 167,
+          "token_record_sha256": "6c293b80352a21cf98b039935884028dea8a1a88aec6235dbe6adb8d8e5b10e5",
+          "tokens": 235
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:125417",
+          "response_tokens": 13,
+          "token_record_sha256": "34e58d878d9d465ecd383db1d06580ebd2bd7c6cedbb5c56b50eea182ec9fe52",
+          "tokens": 158
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:53726",
+          "response_tokens": 124,
+          "token_record_sha256": "98333b350d2ffbbaaf9e6a0efada682a4a73443b9c9b9b4fc7d459657576941b",
+          "tokens": 179
+        }
+      ],
+      "tokens": 1787,
+      "update": 19
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:104305",
+          "response_tokens": 15,
+          "token_record_sha256": "495f109e35d2e1ef68cac4860f0fda11799b36e7b47b2f29cab3695b57eef9f7",
+          "tokens": 181
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:21240",
+          "response_tokens": 150,
+          "token_record_sha256": "81e870147de5c8f18f4d138df38b0bc34ac9d616c4265c40df749aa1ee1973ff",
+          "tokens": 202
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:34871",
+          "response_tokens": 15,
+          "token_record_sha256": "a0164f53c07e690d0c04b865071b3645b3d2a3cf4154798a3b725827c9a9c0cc",
+          "tokens": 177
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:41134",
+          "response_tokens": 161,
+          "token_record_sha256": "6602a27209e73a50e8299bc38870551a9292ef9a9e26ba453441112ad587c928",
+          "tokens": 213
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:121330",
+          "response_tokens": 8,
+          "token_record_sha256": "27eb2d532f722034c33cb71bc2fb669e6a6d6b5ca058fbb186c213fbc7f79982",
+          "tokens": 92
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:83075",
+          "response_tokens": 115,
+          "token_record_sha256": "45543f86a938c80c54afc72546f13a2bd2340aca4fc483fcdf3f977767524c83",
+          "tokens": 160
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:52445",
+          "response_tokens": 12,
+          "token_record_sha256": "38d0dc04a4d9dd750e4dca9be427222c09e3de93e3c311d46f3261e24d413e25",
+          "tokens": 167
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:45599",
+          "response_tokens": 139,
+          "token_record_sha256": "cdf3fdb093b2b930a6be0470ab02da070d0159235292cd5de97f6ec1b4cef358",
+          "tokens": 191
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:73263",
+          "response_tokens": 16,
+          "token_record_sha256": "f97011bca1ab165957453bc006abf111f5996cf009b34f44dc94308c0944a54b",
+          "tokens": 192
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:245885",
+          "response_tokens": 182,
+          "token_record_sha256": "44cf634da9132021d26e62586ce09880b507ad5d5a773669c3fecc743b9677d7",
+          "tokens": 241
+        }
+      ],
+      "tokens": 1816,
+      "update": 20
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:103562",
+          "response_tokens": 19,
+          "token_record_sha256": "0c96344555eee7a041a787c39ecc71f3ae075604085e0cd266b016f489e0213c",
+          "tokens": 235
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:66252",
+          "response_tokens": 115,
+          "token_record_sha256": "6126a2fa245c9745b4cb568b81b7e58db00d254cbf6c7bef04129a01ab9bffed",
+          "tokens": 166
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:49042",
+          "response_tokens": 23,
+          "token_record_sha256": "e872269ed0d579e5d7586bae850bd846064f9b379139b6305ec0556f0a57f130",
+          "tokens": 243
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:89039",
+          "response_tokens": 115,
+          "token_record_sha256": "48ce69c4cfc94b2da687c2539814ab1a38d99ef4c5231dad23448b2381c25a9c",
+          "tokens": 167
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:6754",
+          "response_tokens": 12,
+          "token_record_sha256": "f83d1003d090ff9101807260f2396725682bdae486dc6513b6fd39894d9a4df7",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:16671",
+          "response_tokens": 99,
+          "token_record_sha256": "4965c2136285f9505dd5efd0eec57b743f23bcc6d344b7afe24e269986d59191",
+          "tokens": 146
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:30436",
+          "response_tokens": 19,
+          "token_record_sha256": "fd6763209c8a12f81a96050269b961da1a649d08387545c7637985aed2362235",
+          "tokens": 221
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:47013",
+          "response_tokens": 127,
+          "token_record_sha256": "113c41791f4ecf2b13e0fa52c05fb9aec317def3342de0b02fc1ba677b667af9",
+          "tokens": 171
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:52909",
+          "response_tokens": 22,
+          "token_record_sha256": "1549ac79fb994d14e42d100926891aafa0f4394092a2735193889fdbc9d9acd3",
+          "tokens": 234
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:131244",
+          "response_tokens": 151,
+          "token_record_sha256": "eeff35eaa7eb9252a54ff61281a4cd93eb10ef076af484a2468255454ed4c4b7",
+          "tokens": 210
+        }
+      ],
+      "tokens": 1992,
+      "update": 21
+    },
+    {
+      "epoch": 2,
+      "groups": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:25404",
+          "response_tokens": 22,
+          "token_record_sha256": "ea44bc8babaeee390c25f9cad2627ac04c6cc906ad649074dc20e0db593e525f",
+          "tokens": 251
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:122440",
+          "response_tokens": 107,
+          "token_record_sha256": "c010cbc47ce7b06bac0a2b3e07deddd27250d8dac8a47691fcf3dda596c777e5",
+          "tokens": 161
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:74295",
+          "response_tokens": 14,
+          "token_record_sha256": "17f42805ccf2fa8c37cc30b106921eeb6185953520a5598324d22bf515e85d21",
+          "tokens": 168
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:25080",
+          "response_tokens": 168,
+          "token_record_sha256": "026019d3e9b24426216d7f23244a461be3138c01be8bdc03174318a161619dad",
+          "tokens": 225
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:8528",
+          "response_tokens": 20,
+          "token_record_sha256": "3e763ccf9e051bb8a1969f385c89487f73ed1424f807a817614f20cd275d576e",
+          "tokens": 237
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:107895",
+          "response_tokens": 120,
+          "token_record_sha256": "bbf2f19d66f7d35197c0d29ece45859007457cae1fed1d1852663c964dbdba2b",
+          "tokens": 175
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:62031",
+          "response_tokens": 20,
+          "token_record_sha256": "197f3f391fa872fc6a3ba072d5eacf330db49d72aa1a88e4965856980f9a481b",
+          "tokens": 199
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:34512",
+          "response_tokens": 145,
+          "token_record_sha256": "23da8d73959f552722e2f2e08b575fbb38bffe5afe0da1c318a6942de7c16f79",
+          "tokens": 197
+        },
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:36310",
+          "response_tokens": 14,
+          "token_record_sha256": "1ba21302da074daecccd327e00ac153b6661a040e61b129c7c5303b43ec4f725",
+          "tokens": 160
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:65928",
+          "response_tokens": 174,
+          "token_record_sha256": "6384b3913ccb2120fe01618381e3eca74c117ef1ab39d69bf7c576ea1b7dd40b",
+          "tokens": 232
+        }
+      ],
+      "tokens": 2005,
+      "update": 22
+    }
+  ],
+  "max_new_generation_requests": 192,
+  "optimizer": {
+    "clip_norm": 1.0,
+    "gradient_accumulation": "10 single-group microbatches, mean each group response CE then equal group weighting,5 per direction; fixed schedule",
+    "kind": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "zero_grad_each_update": true
+  },
+  "preflight": "first two actual updates of each trainable arm included in 22, require disabled/zero initial exact packed identity and nonzero first gate gradient and later A/B gradient, frozen buffers, real candidate contribution, actual peak VRAM and lease; fail-closed, no automatic retry",
+  "rank": 4,
+  "reused_evidence": {
+    "R1_L01_ref": "e398118e60f5ce911937650dc41126829cb957c6",
+    "packed_gradient_witness_blob": "df9ae985bcf194a1cb2631e0949099c34e803c8d",
+    "qualification": "prior local bridge evidence only; global native gate HOLD",
+    "trained_bridge_summary_sha256": "43ce7eec3b1b9dc0c7ba5ab8f220c173ce69c43b5ce1d4926fa92074e8c089d7",
+    "trained_export_blob": "7f2883efff6799097392eb979b98856af40376ac",
+    "trained_state_blob": "9f30682ded64227158537730a225b45079698969"
+  },
+  "role_contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+  "seed": 127,
+  "status": "EXACT_CPU_PREPARATION_BOUND_GPU_HOLD_IMPLEMENTATION_AND_JIT_CURRENTNESS",
+  "total_optimizer_steps": 110,
+  "trainable_parameters_per_adapter": 18433,
+  "width": 2048
+}
