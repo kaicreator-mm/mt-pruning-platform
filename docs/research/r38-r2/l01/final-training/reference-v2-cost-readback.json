@@ -1,0 +1,41 @@
+{
+  "decisions": 12,
+  "full_prefix_positions": 1866,
+  "limitations": "Short baseline only, two actual independent loads, both EOS before boundary; load-inclusive not pure token latency; all scenario numbers illustrative with fixed prompt150 and historical two-forward rate, not measured long-request latency or guarantee. No trained-arm timing and no all-panel estimate.",
+  "mean_controller_invocation_seconds": 122.07515133501147,
+  "mean_lease_seconds": 111.001,
+  "mean_load_inclusive_seconds": 83.52794731401082,
+  "observed_lease_seconds_per_decision": 9.250083333333334,
+  "observed_load_inclusive_seconds_per_decision": 6.960662276167568,
+  "old_two_forward_position_rate": 0.03322442414950111,
+  "output_tokens": 11,
+  "prompt_tokens": 150,
+  "scenarios": [
+    {
+      "decisions": 12,
+      "illustrative_hours_192": 3.30649469135835,
+      "illustrative_minutes_one_request": 1.0332795910494845
+    },
+    {
+      "decisions": 64,
+      "illustrative_hours_192": 20.583195249098928,
+      "illustrative_minutes_one_request": 6.432248515343415
+    },
+    {
+      "decisions": 128,
+      "illustrative_hours_192": 48.42437670173687,
+      "illustrative_minutes_one_request": 15.13261771929277
+    },
+    {
+      "decisions": 256,
+      "illustrative_hours_192": 125.8806982176298,
+      "illustrative_minutes_one_request": 39.337718193009316
+    },
+    {
+      "decisions": 640,
+      "illustrative_hours_192": 532.441331650245,
+      "illustrative_minutes_one_request": 166.38791614070155
+    }
+  ],
+  "status": "ACTUAL_SHORT_REFERENCE_COST_OBSERVATION_ONLY"
+}

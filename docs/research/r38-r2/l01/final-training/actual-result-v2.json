@@ -1,0 +1,162 @@
+{
+  "actual_decisions": 24,
+  "actual_generated_tokens": 22,
+  "actual_model_loads": 2,
+  "file_hashes": {
+    "01/attempt.json": "7066f72cb03d9b50c2d2aa1467efd91418965efb0d606716d92edb1bcac9f485",
+    "01/seal.json": "071d3bea9837d6b86d2b75e18884c611734639ea1aee437edef243540e674211",
+    "01/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/worker-attempt.json": "dc43d6c16ca88b08dcae03c0fa10cd76f128bcbb1a3751745c73cef5ad653800",
+    "01/worker.json": "2547afc857e2bb630c26c081e665d09088cde876f86d9b09d08168157af60364",
+    "02/attempt.json": "802afc0342853c826d6e724eaa27a30594a7093073b20ea79fcc9407a8a4d8d6",
+    "02/seal.json": "f36185d5c120c2edcb7cbe4aae120ee7b6e36d63919958fcfe6acf1e6d620266",
+    "02/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/worker-attempt.json": "21dbe098f7475ba952d24b72005cfd664b496ba4564f08ebd64b74357fd2ccd2",
+    "02/worker.json": "cd5f95e1caa29ebf7bf395cffc48dac552f7426d9810093bfa37924189b5ad59",
+    "dispatch.json": "145c2cdf9d8797b1933ed3b5ad0526970c2ecfe9ed542f83b661a8ad792ca61b",
+    "terminal.json": "ce3308b7bf605fc662dc1b18ca0f2b458881825c59fbb5ab9f6bd06e20bfe67a"
+  },
+  "formal_evaluation_requests": 0,
+  "prior_refusal_preserved": true,
+  "results": [
+    {
+      "release": {
+        "active_state": "active",
+        "batch": "r38-r2-l01-reference-parity-v2-01",
+        "control_pid": "0",
+        "cpu_nsec": 98862960000,
+        "event": "release",
+        "exec_status": "0",
+        "holder": "r38-r2-l01-reference-parity-v2-01",
+        "kind": "gpu",
+        "memory_peak_bytes": 12155621376,
+        "project": "mt-pruning-platform",
+        "rc": 0,
+        "result": "success",
+        "sub_state": "exited",
+        "time": "2026-12-10T11:12:02Z",
+        "tree_terminated": true,
+        "unit": "lease-20261210T111012Z-2327273",
+        "wall_ms": 110520
+      },
+      "routed_calls": 701616,
+      "seal": {
+        "batch": "r38-r2-l01-reference-parity-v2-01",
+        "cap": 17,
+        "decisions": 12,
+        "lease": "lease-20261210T111012Z-2327273",
+        "load_inclusive_seconds": 83.80420958600007,
+        "memory": {
+          "peak_allocated_mib": 10926.0244140625,
+          "peak_reserved_mib": 11002.0
+        },
+        "release_sha256": "37a8f6b57df9aa69d2594eec3e390cb233d9f61184423d135fdbdbab6a2e4f09",
+        "slot": 1,
+        "token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "worker_sha256": "2547afc857e2bb630c26c081e665d09088cde876f86d9b09d08168157af60364"
+      },
+      "stop": "EOS",
+      "token_count": 11
+    },
+    {
+      "release": {
+        "active_state": "active",
+        "batch": "r38-r2-l01-reference-parity-v2-02",
+        "control_pid": "0",
+        "cpu_nsec": 100176251000,
+        "event": "release",
+        "exec_status": "0",
+        "holder": "r38-r2-l01-reference-parity-v2-02",
+        "kind": "gpu",
+        "memory_peak_bytes": 17741107200,
+        "project": "mt-pruning-platform",
+        "rc": 0,
+        "result": "success",
+        "sub_state": "exited",
+        "time": "2026-12-10T11:14:04Z",
+        "tree_terminated": true,
+        "unit": "lease-20261210T111212Z-2328997",
+        "wall_ms": 111482
+      },
+      "routed_calls": 701616,
+      "seal": {
+        "batch": "r38-r2-l01-reference-parity-v2-02",
+        "cap": 16,
+        "decisions": 12,
+        "lease": "lease-20261210T111212Z-2328997",
+        "load_inclusive_seconds": 83.25168504202156,
+        "memory": {
+          "peak_allocated_mib": 10926.0244140625,
+          "peak_reserved_mib": 11002.0
+        },
+        "release_sha256": "a78ccc5bcbd82e9a64755456ea2297eecfa0138a0a265cf59607a99433b91bfb",
+        "slot": 2,
+        "token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "worker_sha256": "cd5f95e1caa29ebf7bf395cffc48dac552f7426d9810093bfa37924189b5ad59"
+      },
+      "stop": "EOS",
+      "token_count": 11
+    }
+  ],
+  "status": "ACTUAL_V2_EVIDENCE_VERIFIED_HOLD_NO_BOUNDARY",
+  "successful_releases": 2,
+  "terminal": {
+    "cases": [
+      {
+        "arm": "FUSION_OFF",
+        "full_decisions": 12,
+        "full_routed_calls": 701616,
+        "full_stop": "EOS",
+        "full_token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "full_wall_seconds": 122.38254982800572,
+        "group": "ALT_ARTICLE:141897",
+        "split_decisions": 12,
+        "split_routed_calls": 701616,
+        "split_stop": "EOS",
+        "split_token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "split_wall_seconds": 121.76775284201722,
+        "status": "HOLD_NO_BOUNDARY"
+      }
+    ],
+    "combined_reserved_decisions": 50,
+    "combined_reserved_invocations": 3,
+    "evaluation": "HOLD",
+    "invocations": 2,
+    "reserved_decisions": 33,
+    "seals": [
+      {
+        "batch": "r38-r2-l01-reference-parity-v2-01",
+        "cap": 17,
+        "decisions": 12,
+        "lease": "lease-20261210T111012Z-2327273",
+        "load_inclusive_seconds": 83.80420958600007,
+        "memory": {
+          "peak_allocated_mib": 10926.0244140625,
+          "peak_reserved_mib": 11002.0
+        },
+        "release_sha256": "37a8f6b57df9aa69d2594eec3e390cb233d9f61184423d135fdbdbab6a2e4f09",
+        "slot": 1,
+        "token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "worker_sha256": "2547afc857e2bb630c26c081e665d09088cde876f86d9b09d08168157af60364"
+      },
+      {
+        "batch": "r38-r2-l01-reference-parity-v2-02",
+        "cap": 16,
+        "decisions": 12,
+        "lease": "lease-20261210T111212Z-2328997",
+        "load_inclusive_seconds": 83.25168504202156,
+        "memory": {
+          "peak_allocated_mib": 10926.0244140625,
+          "peak_reserved_mib": 11002.0
+        },
+        "release_sha256": "a78ccc5bcbd82e9a64755456ea2297eecfa0138a0a265cf59607a99433b91bfb",
+        "slot": 2,
+        "token_sha256": "697d87d8b5e73384b5519c05d394363ce97b5ad1a87124c9a0e78c67b6267dd3",
+        "worker_sha256": "cd5f95e1caa29ebf7bf395cffc48dac552f7426d9810093bfa37924189b5ad59"
+      }
+    ],
+    "status": "HOLD_WITNESS"
+  }
+}
