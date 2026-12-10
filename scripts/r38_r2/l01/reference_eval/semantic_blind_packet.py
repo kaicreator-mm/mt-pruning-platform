@@ -89,3 +89,56 @@ def bind_judgments(packet,judgments):
         seen[i]=j['judgment']
     require(set(seen)==expected,'incomplete judgments')
     return {'schema':'l01-blind-judgment-coverage/v1','packet_sha256':digest(packet),'judgments_sha256':digest(seen),'count':len(seen),'status':'COVERAGE_ONLY_NOT_SEMANTIC_ACCEPTANCE'}
+
+
+def reconcile_blind_review(plan_bytes,packet,private_map,judgments,coverage,key,*,
+                           trusted_packet_sha, trusted_map_sha, trusted_coverage_sha,
+                           expected_plan_sha=PLAN_SHA):
+    """Pure reconciliation after independent judgments have been sealed.
+
+    Trusted hashes must come from separately authenticated, pre-unblinding
+    receipts, not from the supplied packet/map/coverage themselves. Caller
+    owns provenance, reviewer identity, authorization and semantic decision.
+    No output is written and no quality acceptance is computed here.
+    """
+    require(all(valid_sha(x) for x in (trusted_packet_sha,trusted_map_sha,trusted_coverage_sha)),'trusted receipt digests')
+    require(digest(packet)==trusted_packet_sha and digest(private_map)==trusted_map_sha and digest(coverage)==trusted_coverage_sha,'receipt drift')
+    require(hashlib.sha256(plan_bytes).hexdigest()==expected_plan_sha,'plan bytes')
+    require(isinstance(key,bytes) and len(key)>=32,'private blinding key')
+    role=packet['role']
+    require(role in ('calibration','selection'),'role')
+    require(packet['schema']=='l01-blind-semantic-packet/v1' and private_map['schema']=='l01-private-blind-map/v1','schema')
+    require(private_map['role']==role and private_map['plan_sha256']==expected_plan_sha and private_map['packet_sha256']==trusted_packet_sha,'map scope')
+    require(bind_judgments(packet,judgments)==coverage,'judgment seal drift')
+    rows=json.loads(plan_bytes)['rows']
+    require(len(rows)==192 and [r['index'] for r in rows]==list(range(1,193)),'plan shape')
+    expected={r['index']:r for r in rows if r['role']==role}
+    require(len(expected)==96,'role coverage')
+    mapping=private_map['mapping']
+    by_judgment={j['candidate_id']:j['judgment'] for j in judgments}
+    require(set(mapping)==set(by_judgment),'mapping coverage')
+    result=[];seen=set();group_ids=set()
+    for g in packet['groups']:
+        gid=g['group_id']
+        require(gid not in group_ids and len(g['candidates'])==6,'group shape')
+        group_ids.add(gid)
+        arms=set();source_groups=set()
+        for c in g['candidates']:
+            cid=c['candidate_id']; m=mapping[cid]; i=m['index']
+            require(i in expected and i not in seen,'index coverage')
+            r=expected[i]
+            require(all(m[k]==r[k] for k in ('role','direction','arm','request_sha256')),'frozen row binding')
+            require(m['group_id']==gid==opaque(key,'group',expected_plan_sha,role,r['group']) and g['direction']==r['direction'],'group binding')
+            require(valid_sha(m['terminal_sha256']) and valid_sha(m['prediction_sha256']),'prediction/terminal digest')
+            require(cid==opaque(key,'candidate',expected_plan_sha,role,i,m['terminal_sha256']),'candidate binding')
+            require(sha_text(c['translation'])==m['prediction_sha256'],'translation drift')
+            seen.add(i);arms.add(m['arm']);source_groups.add(r['group'])
+            result.append({'index':i,'role':role,'direction':r['direction'],'arm':r['arm'],
+                           'request_sha256':r['request_sha256'],'terminal_sha256':m['terminal_sha256'],
+                           'prediction_sha256':m['prediction_sha256'],'judgment':by_judgment[cid]})
+        require(arms==set(ARMS) and len(source_groups)==1,'matched review coverage')
+    require(len(group_ids)==16 and seen==set(expected),'complete role review')
+    result.sort(key=lambda x:x['index'])
+    return {'schema':'l01-reconciled-private-judgments/v1','role':role,'count':len(result),
+            'packet_sha256':trusted_packet_sha,'map_sha256':trusted_map_sha,'coverage_sha256':trusted_coverage_sha,
+            'records':result,'status':'IDENTITY_COVERAGE_ONLY_NOT_SEMANTIC_ACCEPTANCE'}
