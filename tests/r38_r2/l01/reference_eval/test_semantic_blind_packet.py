@@ -84,4 +84,30 @@ class TestBlind(unittest.TestCase):
         pins['trusted_map_sha']=b.digest(changed)
         with self.assertRaises(ValueError):b.reconcile_blind_review(p,packet,changed,j,cov,b'x'*32,**pins)
 
+    def test_end_to_end_both_roles_with_distinct_judgments(self):
+        p,r,d=fixture()
+        for x in r:
+            x['prediction']='synthetic prediction '+str(x['index'])
+            x['prediction_sha256']=b.sha_text(x['prediction'])
+        results={}
+        artifacts={}
+        for role,records in [('calibration',r[:96]),('selection',r[96:])]:
+            packet,m=self.build(p,list(reversed(records)),d,role=role)
+            j=[dict(candidate_id=c['candidate_id'],judgment={'synthetic_observation':c['translation']}) for g in packet['groups'] for c in g['candidates']]
+            cov=b.bind_judgments(packet,j)
+            pins=dict(trusted_packet_sha=b.digest(packet),trusted_map_sha=b.digest(m),trusted_coverage_sha=b.digest(cov),expected_plan_sha=d)
+            out=b.reconcile_blind_review(p,packet,m,list(reversed(j)),cov,b'x'*32,**pins)
+            self.assertEqual(out['count'],96)
+            for row in out['records']:
+                self.assertEqual(row['judgment']['synthetic_observation'],'synthetic prediction '+str(row['index']))
+                self.assertEqual(row['arm'],r[row['index']-1]['arm'])
+            results[role]=out
+            artifacts[role]=(packet,m,j,cov,pins)
+        self.assertEqual({x['index'] for out in results.values() for x in out['records']},set(range(1,193)))
+        self.assertEqual(len({x['index'] for out in results.values() for x in out['records']}),192)
+        packet,m,j,cov,pins=artifacts['calibration']
+        other=artifacts['selection'][1]
+        with self.assertRaises(ValueError):
+            b.reconcile_blind_review(p,packet,other,j,cov,b'x'*32,**dict(pins,trusted_map_sha=b.digest(other)))
+
 if __name__=='__main__':unittest.main()
