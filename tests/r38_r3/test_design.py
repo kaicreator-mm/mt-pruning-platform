@@ -52,4 +52,48 @@ class Design(unittest.TestCase):
         self.assertEqual(sum(t['cap']['optimizer_steps_all_arms'] for t in TASKS.values()),5400)
         self.assertEqual(sum(t['cap']['new_free_generation_requests'] for t in TASKS.values()),6158)
 
+    def test_exact_candidate_convergence(self):
+        c=D['common_contract']['candidate_convergence']
+        self.assertEqual(set(c['identity_fields']),{'architecture_sha256','weights_manifest_sha256','runtime_sha256','policy_sha256','physical_inventory_sha256','tokenizer_sha256','decoding_sha256'})
+        required={'exact_identity','native_receipt','quality_receipt','resource_receipt','adaptive_receipt','three_mechanism_ablation_receipt','exact_baseline_lineage'}
+        self.assertEqual(set(TASKS['X01']['candidate_handoff']['full_requires']),required)
+        f=TASKS['F01']['candidate_handoff']
+        self.assertEqual(set(f['requires']),required)
+        self.assertEqual(f['full_source'],'X01 FULL_TARGET_POSITIVE only')
+        self.assertEqual(f['identity_match'],'all receipts same exact candidate')
+        self.assertTrue(f['partial_not_positive'])
+        self.assertEqual(TASKS['EL08']['candidate_handoff']['output'],'distinct exact identity if physical change')
+        self.assertEqual(set(TASKS['EL08']['candidate_handoff']['positive_requires']),{'exact_identity','native_receipt','quality_receipt','resource_receipt'})
+        self.assertIn('no future implicit switch',TASKS['X01']['candidate_handoff']['baseline'])
+        self.assertTrue(TASKS['J01']['candidate_handoff']['no_full_target'])
+        self.assertTrue(TASKS['Q01']['candidate_handoff']['require_exact_match'])
+        self.assertTrue(TASKS['Q01']['candidate_handoff']['no_repair_on_holdout'])
+        self.assertEqual(TASKS['Q01']['dependencies'],[{'task':'F01','mode':'POSITIVE'}])
+    def test_data_authority_continuity(self):
+        a=D['common_contract']['data_authority']
+        self.assertEqual(a['transition']['A01']['issue'],94)
+        self.assertEqual(a['transition']['A02C']['issue'],120)
+        self.assertEqual(a['transition']['A02']['issue'],95)
+        self.assertIn('HOLD',a['transition']['A02']['current'])
+        self.assertIn('do not park/orphan',a['transition']['A02']['required'])
+        self.assertEqual(TASKS['R00']['data_entry']['handoff'],['A01','A02C','A02'])
+        for i in ('EL03','EL04','EL05','EL06'):
+            self.assertEqual(TASKS[i]['data_entry']['required'],['CORE_LIMITED'])
+            self.assertEqual(TASKS[i]['data_entry']['if_expansion'],['EXPANDED_FIT'])
+        for i in ('EL07','EL08'):
+            self.assertEqual(set(TASKS[i]['data_entry']['required']),{'CORE_LIMITED','FRESH_RETENTION'})
+            self.assertEqual(TASKS[i]['data_entry']['if_expansion'],['EXPANDED_FIT'])
+        self.assertEqual(set(TASKS['NG02']['data_entry']['before_actual_table_fit']),{'CORE_LIMITED','EXPANDED_FIT'})
+        for i in ('NG03','X01'):
+            self.assertEqual(set(TASKS[i]['data_entry']['required']),{'CORE_LIMITED','EXPANDED_FIT','FRESH_RETENTION'})
+        self.assertEqual(set(TASKS['Q01']['data_entry']['required']),{'FINAL_NEW','NATIVE200_PROTECTED'})
+        self.assertEqual(TASKS['Q02']['data_entry']['required'],['Q13_PRIVATE'])
+        for i in ('J01','F01','Z01'):
+            self.assertTrue(TASKS[i]['data_entry']['receipts_only'])
+        for t in TASKS.values():
+            for v in t['data_entry'].values():
+                if isinstance(v,list) and v!=['A01','A02C','A02']:
+                    self.assertTrue(set(v)<=set(a['receipt_types']))
+        self.assertIn('Missing authority HOLD',a['gate_rule'])
+
 if __name__=='__main__':unittest.main()
