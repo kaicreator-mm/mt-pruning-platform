@@ -1,6 +1,6 @@
-"""CPU incremental reference for the loop window only; not a native KV runtime."""
+"""CPU incremental reference for window or whole model; not a native KV runtime."""
 import torch
-from expert_tied_block import frozen_route
+from expert_tied_block import ExpertTiedBlock,frozen_route
 from visit_attention import VisitAttention
 from visit_router import moe_visit
 
@@ -8,25 +8,32 @@ from visit_router import moe_visit
 class CachedWindow:
     """Fixed two-visit, single-request, inference-only cache.
 
-    Pre/post-window blocks must be separately cached by a future full model driver.
+    Full-model mode includes all 48 physical layers and extra logical visits.
     All slots commit atomically per chunk; reset/rewind never retain future tokens.
     Trusted single writer, no persistent serialization or training support.
     """
-    def __init__(self,window,model,bridge,*,max_tokens=2048,repeat=True,specialize=True):
+    def __init__(self,window,model,bridge,*,max_tokens=2048,repeat=True,specialize=True,full_model=False):
         if type(max_tokens) is not int or not 1<=max_tokens<=2048:raise ValueError('context limit')
-        if type(repeat) is not bool or type(specialize) is not bool:raise ValueError('fixed policy')
+        if any(type(p) is not bool for p in (repeat,specialize,full_model)):raise ValueError('fixed policy')
         if len(model.blocks)!=48 or len({id(b) for b in model.blocks})!=48 or any(p.requires_grad for p in model.parameters()):raise ValueError('48 distinct frozen blocks')
         self.window=window;self.model=model;self.bridge=bridge
         self.max_tokens=max_tokens;self.repeat=repeat;self.specialize=specialize
-        self.lo,self.hi=window.window
+        self.lo,self.hi=window.window;self.full_model=full_model
+        self.control=ExpertTiedBlock('control')
         self.slots={(l,v) for l in range(self.lo,self.hi+1) for v in range(2 if repeat else 1)}
+        if full_model:self.slots.update((l,0) for l in range(48))
+        self._policy=self.policy()
         self.position=0;self.kv={};self._binding=self.binding()
+
+    def policy(self):
+        return (self.repeat,self.specialize,self.full_model,self.max_tokens,self.window.window,self.lo,self.hi,frozenset(self.slots),tuple((k,id(a),a.axis) for k,a in self.window.adapters.items()))
 
     def binding(self):
         modules=(self.window,self.model,self.bridge)
-        return (self.repeat,self.specialize,self.window.window,tuple(id(b) for b in self.model.blocks),tuple((id(m),tuple((n,id(t),t.data_ptr(),t._version,tuple(t.shape),t.dtype,t.device) for n,t in list(m.named_parameters())+list(m.named_buffers()))) for m in modules))
+        return (self.policy(),tuple(id(b) for b in self.model.blocks),tuple((id(m),tuple((n,id(t),t.data_ptr(),t._version,tuple(t.shape),t.dtype,t.device) for n,t in list(m.named_parameters())+list(m.named_buffers()))) for m in modules))
 
     def reset(self):
+        if self.policy()!=self._policy:raise ValueError('fixed policy drift')
         self.kv={};self.position=0;self._binding=self.binding()
 
     def rewind(self,position):
@@ -36,7 +43,8 @@ class CachedWindow:
         self.position=position
 
     @torch.no_grad()
-    def append(self,x):
+    def append(self,x,*,logits_vocab=None):
+        if logits_vocab is not None and (not self.full_model or type(logits_vocab) is not int or logits_vocab<2):raise ValueError('logits contract')
         if self.binding()!=self._binding:raise ValueError('cache binding drift')
         if x.ndim!=3 or x.shape[0]!=1 or x.shape[2]!=2048 or x.shape[1]<1 or self.position+x.shape[1]>self.max_tokens or not torch.isfinite(x).all():raise ValueError('chunk geometry or context')
         if set(self.kv)!=(self.slots if self.position else set()):raise ValueError('incomplete prefix slots')
@@ -64,15 +72,26 @@ class CachedWindow:
             scores=scores.masked_fill(mask,float('-inf'))
             z=(scores.softmax(-1,dtype=torch.float32).to(t.dtype)@v.repeat_interleave(8,dim=1)).transpose(1,2).contiguous().reshape(1,n,-1)
             return t+project('o',z)
+        def block(t,l,j):
+            b=self.model.blocks[l];a=self.window.adapters[str(l)] if str(l) in self.window.adapters else self.control
+            active=j==1 and self.specialize and a.axis!='control'
+            z=attention(l,j,b,a,t,active)
+            y=a.norm(b,'n2',z,visit=j) if active and a.norm is not None else b.n2(z)
+            if l==0:return z+b.mlp(y)
+            if active and a.router is not None:return z+moe_visit(b.mlp,y,a.router,visit=j)
+            return z+moe_visit(b.mlp,y,frozen_route,visit=j,enabled=False)
         def visit(t,j):
-            for l in range(self.lo,self.hi+1):
-                b=self.model.blocks[l];a=self.window.adapters[str(l)];active=j==1 and self.specialize and a.axis!='control'
-                z=attention(l,j,b,a,t,active)
-                y=a.norm(b,'n2',z,visit=j) if active and a.norm is not None else b.n2(z)
-                if active and a.router is not None:t=z+moe_visit(b.mlp,y,a.router,visit=j)
-                else:t=z+moe_visit(b.mlp,y,frozen_route,visit=j,enabled=False)
+            for l in range(self.lo,self.hi+1):t=block(t,l,j)
             return t
+        if self.full_model:
+            for l in range(self.lo):x=block(x,l,0)
         u=visit(x,0);out,_=self.bridge.branch(x,u,visit,'sequential_shared_block',self.repeat)
+        if self.full_model:
+            for l in range(self.hi+1,48):out=block(out,l,0)
+            out=self.model.norm(out)
+            if logits_vocab is not None:
+                out=self.model.logits(out[:,-1:])
+                if out.shape!=(1,1,logits_vocab):raise ValueError('logits shape')
         if set(staged)!=self.slots or not torch.isfinite(out).all() or any(not torch.isfinite(t).all() for pair in staged.values() for t in pair):raise ValueError('invalid staged chunk')
         self.kv=staged;self.position+=n
         return out
