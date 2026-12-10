@@ -1,0 +1,222 @@
+{
+  "schema": "r38-r2-l02-runtime-geometry-budget/v1",
+  "status": "SOURCE_PINNED_THEORETICAL_ONLY_NOT_NATIVE_MEASUREMENT",
+  "sources": {
+    "l01_head": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "runtime_path": "scripts/r32-recovery/i61_gguf_model.py",
+    "runtime_blob": "33f16e7efb4f4886f3a30ae8e1df4a766307ddc5",
+    "runtime_sha256": "a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35",
+    "runtime_pin_source": "scripts/r38_r2/l01/run_packed.py",
+    "budget_head": "f2044dbe7299ac32936dd3a7d1860957577d8323",
+    "actual_cpu_job": "job_01M9GH37MH00GF3F86F5TY1E2V"
+  },
+  "geometry": {
+    "physical_layers": 48,
+    "moe_layers": 47,
+    "query_heads": 32,
+    "kv_heads": 4,
+    "head_dim": 128,
+    "top_k": 8,
+    "hidden_size": 2048,
+    "physical_experts": 64
+  },
+  "assumptions": {
+    "batch": 1,
+    "kv_dtype": "FP16",
+    "bytes_per_element": 2,
+    "compact_unrepeated_gqa_kv": true,
+    "context_tokens": [
+      1024,
+      4096,
+      8192
+    ],
+    "fixed_per_request_visits": true
+  },
+  "rows": [
+    {
+      "context_tokens": 1024,
+      "window_layers": 1,
+      "total_visits": 2,
+      "logical_slots": 49,
+      "routed_expert_visits_per_token": 384,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 2097152,
+      "total_kv_payload_bytes": 102760448
+    },
+    {
+      "context_tokens": 1024,
+      "window_layers": 1,
+      "total_visits": 3,
+      "logical_slots": 50,
+      "routed_expert_visits_per_token": 392,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 4194304,
+      "total_kv_payload_bytes": 104857600
+    },
+    {
+      "context_tokens": 1024,
+      "window_layers": 1,
+      "total_visits": 4,
+      "logical_slots": 51,
+      "routed_expert_visits_per_token": 400,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 6291456,
+      "total_kv_payload_bytes": 106954752
+    },
+    {
+      "context_tokens": 1024,
+      "window_layers": 4,
+      "total_visits": 2,
+      "logical_slots": 52,
+      "routed_expert_visits_per_token": 408,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 8388608,
+      "total_kv_payload_bytes": 109051904
+    },
+    {
+      "context_tokens": 1024,
+      "window_layers": 4,
+      "total_visits": 3,
+      "logical_slots": 56,
+      "routed_expert_visits_per_token": 440,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 16777216,
+      "total_kv_payload_bytes": 117440512
+    },
+    {
+      "context_tokens": 1024,
+      "window_layers": 4,
+      "total_visits": 4,
+      "logical_slots": 60,
+      "routed_expert_visits_per_token": 472,
+      "base_kv_payload_bytes": 100663296,
+      "extra_kv_payload_bytes": 25165824,
+      "total_kv_payload_bytes": 125829120
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 1,
+      "total_visits": 2,
+      "logical_slots": 49,
+      "routed_expert_visits_per_token": 384,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 8388608,
+      "total_kv_payload_bytes": 411041792
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 1,
+      "total_visits": 3,
+      "logical_slots": 50,
+      "routed_expert_visits_per_token": 392,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 16777216,
+      "total_kv_payload_bytes": 419430400
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 1,
+      "total_visits": 4,
+      "logical_slots": 51,
+      "routed_expert_visits_per_token": 400,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 25165824,
+      "total_kv_payload_bytes": 427819008
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 4,
+      "total_visits": 2,
+      "logical_slots": 52,
+      "routed_expert_visits_per_token": 408,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 33554432,
+      "total_kv_payload_bytes": 436207616
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 4,
+      "total_visits": 3,
+      "logical_slots": 56,
+      "routed_expert_visits_per_token": 440,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 67108864,
+      "total_kv_payload_bytes": 469762048
+    },
+    {
+      "context_tokens": 4096,
+      "window_layers": 4,
+      "total_visits": 4,
+      "logical_slots": 60,
+      "routed_expert_visits_per_token": 472,
+      "base_kv_payload_bytes": 402653184,
+      "extra_kv_payload_bytes": 100663296,
+      "total_kv_payload_bytes": 503316480
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 1,
+      "total_visits": 2,
+      "logical_slots": 49,
+      "routed_expert_visits_per_token": 384,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 16777216,
+      "total_kv_payload_bytes": 822083584
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 1,
+      "total_visits": 3,
+      "logical_slots": 50,
+      "routed_expert_visits_per_token": 392,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 33554432,
+      "total_kv_payload_bytes": 838860800
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 1,
+      "total_visits": 4,
+      "logical_slots": 51,
+      "routed_expert_visits_per_token": 400,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 50331648,
+      "total_kv_payload_bytes": 855638016
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 4,
+      "total_visits": 2,
+      "logical_slots": 52,
+      "routed_expert_visits_per_token": 408,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 67108864,
+      "total_kv_payload_bytes": 872415232
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 4,
+      "total_visits": 3,
+      "logical_slots": 56,
+      "routed_expert_visits_per_token": 440,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 134217728,
+      "total_kv_payload_bytes": 939524096
+    },
+    {
+      "context_tokens": 8192,
+      "window_layers": 4,
+      "total_visits": 4,
+      "logical_slots": 60,
+      "routed_expert_visits_per_token": 472,
+      "base_kv_payload_bytes": 805306368,
+      "extra_kv_payload_bytes": 201326592,
+      "total_kv_payload_bytes": 1006632960
+    }
+  ],
+  "limitations": [
+    "Exact source bytes matched runtime SHA256 pinned by L01; static source inspection and CPU budget execution only, no actual GGUF or checkpoint read.",
+    "Context scenarios and compact FP16 GQA KV storage are proposed calculation assumptions, not proof of native runtime allocation. The actual packed reference repeats K/V across query heads and uses full-prefix attention, not persistent compact native cache.",
+    "No inference of actual memory ceiling, throughput, supported context capacity, translation gain or L02 qualification. No selection output or V100 access."
+  ]
+}
