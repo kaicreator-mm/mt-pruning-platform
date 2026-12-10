@@ -32,7 +32,11 @@ class SourceBackend:
             self.wait_key=key; self.wait_deadline=time.monotonic()+v.WAIT_CAP
         v.wait_admissible(self.elapsed,s.leases,row['index'],s.segments,s.decisions,s.completed,
                           DEADLINE,wait_deadline=self.wait_deadline)
-        v.progress(self.elapsed(),s.leases,s.completed)
+        # Match V3: project only at a new matched-group boundary, not after
+        # consuming a partial lease of the next request. All hard guards above
+        # still run for every group, including gi > 0.
+        if gi==0 and s.completed%6==0:
+            v.progress(self.elapsed(),s.leases,s.completed)
         v.base.snapshot()
 
     def segment(self,row):
