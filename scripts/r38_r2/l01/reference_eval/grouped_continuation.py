@@ -12,10 +12,25 @@ SEGMENT_CAP=7680
 GPU_CAP=15000
 EOS=120025
 
-def budget(elapsed,used,requests,segments,decisions,lease_seconds=10800):
+def budget(elapsed,used,requests,segments,decisions,lease_seconds=10800,*,completed):
     require(all(type(x)==int and x>=0 for x in (used,requests,segments,decisions)),'budget accounting')
     require(used<LEASE_CAP and 1<=requests<=REQUEST_CAP and segments<SEGMENT_CAP and decisions<REQUEST_CAP*DECISION_CAP,'aggregate budget')
+    require(type(completed)==int and 0<=completed<REQUEST_CAP and requests==completed+1,'completed/request accounting')
+    require(LEASE_CAP-used>=REQUEST_CAP-completed,'minimum remaining completion capacity')
     require(math.isfinite(elapsed) and 0<=elapsed<WALL_CAP and elapsed+lease_seconds+300<=WALL_CAP,'aggregate wall bound')
+
+def progress(elapsed,used,completed):
+    """Observed resource extrapolation, not a guaranteed remaining-work bound.
+    Evaluate at complete matched-group boundaries only; fail conservatively
+    if the observed average projects exhaustion. Never select a partial winner.
+    """
+    require(math.isfinite(elapsed) and elapsed>=0 and type(used)==int and used>=0 and type(completed)==int and 0<=completed<=192,'progress inputs')
+    x=dict(elapsed_seconds=elapsed,used_leases=used,completed_requests=completed,minimum_remaining_leases=192-completed)
+    if completed:
+        x.update(observed_projection_wall_seconds=elapsed*192/completed,observed_projection_leases=used*192/completed)
+    if completed and completed%6==0:
+        require(x['observed_projection_wall_seconds']<=WALL_CAP and x['observed_projection_leases']<=LEASE_CAP,'observed matched-group resource projection exceeds allocation')
+    return x
 
 def check_resource(memory,elapsed,maximum):
     a=memory['peak_allocated_mib'];r=memory['peak_reserved_mib']

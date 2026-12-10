@@ -26,3 +26,14 @@ class TestGroupedDriver(unittest.TestCase):
         self.assertEqual(d.plan_projection(a),d.plan_projection(b))
         b['rows']=[dict(lease_groups=[dict(scenario_seconds=300.100001)])]
         self.assertNotEqual(d.plan_projection(a),d.plan_projection(b))
+
+    def test_metric_pin_and_drift(self):
+        self.assertEqual(d.identity(dict(arm='FUSION_OFF',lease_groups=[]))['metric_sha256'],d.METRIC_PIN)
+        fixture={'metric_sha256':d.METRIC_PIN,'identity':{'versions':{'numpy':'2.2.6','sacrebleu':'2.6.0'}}}
+        with patch.object(d,'file_hash',return_value=d.METRIC_META_SHA),patch.object(d,'read',return_value=fixture),patch.object(d,'sha',return_value=d.METRIC_PIN):
+            with patch.object(d.subprocess,'check_output',return_value=b'{"metric_sha256":"wrong","chrf2pp":99}'):
+                with self.assertRaises(ValueError):d.metric_call('test','test')
+            with patch.object(d.subprocess,'check_output',return_value=b'{"metric_sha256":"wrong"}'):
+                with self.assertRaises(ValueError):d.metric_call()
+            with patch.object(d.subprocess,'check_output',return_value=__import__('json').dumps(dict(metric_sha256=d.METRIC_PIN,chrf2pp=99)).encode()):
+                self.assertEqual(d.metric_call('test','test')['chrf2pp'],99)

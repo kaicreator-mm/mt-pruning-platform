@@ -1,0 +1,62 @@
+{
+  "actual_gpu_loads": 0,
+  "coordinator_interpreter": "/usr/bin/python3",
+  "coordinator_model_import": false,
+  "formal_requests": 0,
+  "generated_tokens": 0,
+  "guard_after": {
+    "gpu_compute_apps": 0,
+    "gpu_used_mib": 0,
+    "lease": null,
+    "locks_all_free": 1,
+    "mt_procs": 0
+  },
+  "guard_before": {
+    "gpu_compute_apps": 0,
+    "gpu_used_mib": 0,
+    "lease": null,
+    "locks_all_free": 1,
+    "mt_procs": 0
+  },
+  "metric_synthetic_exact_match": 100.0,
+  "metric_wrong_digest_rejected": true,
+  "preflight": {
+    "cuda_initialized": false,
+    "final_checkpoint_pins": {
+      "L15_18_LOOP": "a2bf438624791f7c01ee8b58bac01e84ebddb500c31aad8ea9fb2d9ba393c116",
+      "L15_18_PAR": "63cc49b7f0b034c5f8e403b66ed782cd5bb88f7a493839cfb44a0d248a356805",
+      "L3_LOOP": "d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6",
+      "L3_PAR": "828b6bf11c976369dcea0b026d4400e7fee2101110cec7aa715be0f8c0a65881",
+      "L3_RESIDUAL": "a10476891d813fba61c0050795b6719e13d75ddbf103f77a501ace56fea0c1f3"
+    },
+    "host": {
+      "MemAvailable": 63349510144,
+      "MemTotal": 66142892032,
+      "free_bytes": 271837249536
+    },
+    "math_flags": {
+      "deterministic": false,
+      "dtype": "torch.float32",
+      "tf32_cudnn": true,
+      "tf32_matmul": false
+    },
+    "metric": {
+      "numpy": "2.2.6",
+      "sacrebleu": "2.6.0"
+    },
+    "metric_sha256": "730e75e91cf7bc3c2dfeb27fe8f93b3ab41ea980229b155310d898c9fe42f52f",
+    "requests": 192,
+    "resource_plan_sha256": "47cdfb66298cccc9324e8c6f5db1b56c706730da4e9ff4652faf86a3bcaa203c",
+    "runtime_sha256": "2c2d067a7328beedd74f95778adcee2637e13b3c9f4e734e51db29dd89355f56",
+    "status": "CPU_PREFLIGHT_ONLY",
+    "tokenizer": {
+      "numpy": "2.2.6",
+      "tokenizers": "0.22.2",
+      "transformers": "5.12.1"
+    },
+    "training_seal": "e74a2bf8309c9c364421343c12d87c2a613df1cc926ba297cd46e07305bedb62"
+  },
+  "release_verified": 110,
+  "source_utc": "2026-12-10T12:08:11.989084+00:00",
+  "status": "ACTUAL_GROUPED_P1_CPU_PREFLIGHT_PASS"
+}

@@ -33,6 +33,18 @@ class TestGrouped(unittest.TestCase):
         with self.assertRaises(ValueError):reconcile(self.seg,self.group,att,w,[],prior,sha(prior))
         with self.assertRaises(ValueError):reconcile(self.seg,self.group,att,w,rr,prior,'a'*64)
     def test_aggregate_cap(self):
-        budget(0,383,192,7679,122879)
-        with self.assertRaises(ValueError):budget(0,384,1,0,0)
-        with self.assertRaises(ValueError):budget(WALL_CAP-1,0,1,0,0)
+        budget(0,383,192,7679,122879,completed=191)
+        with self.assertRaises(ValueError):budget(0,384,1,0,0,completed=0)
+        with self.assertRaises(ValueError):budget(WALL_CAP-1,0,1,0,0,completed=0)
+
+    def test_minimum_completion_capacity(self):
+        with self.assertRaises(ValueError):budget(1000,383,100,100,1000,completed=99)
+        budget(1000,291,100,100,1000,completed=99)
+        with self.assertRaises(ValueError):budget(1000,292,100,100,1000,completed=99)
+        with self.assertRaises(ValueError):budget(1000,0,100,100,1000,completed=100)
+
+    def test_observed_projection_only_at_matched_boundary(self):
+        self.assertEqual(progress(100,6,6)['observed_projection_leases'],192)
+        with self.assertRaises(ValueError):progress(100,13,6)
+        with self.assertRaises(ValueError):progress(WALL_CAP/16,6,6)
+        self.assertEqual(progress(100,13,7)['completed_requests'],7)
