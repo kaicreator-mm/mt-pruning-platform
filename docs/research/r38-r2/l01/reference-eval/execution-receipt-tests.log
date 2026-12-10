@@ -1,0 +1,26 @@
+test_failure_and_memory (test_execution_receipt.TestReceipt.test_failure_and_memory) ... ok
+test_load_inclusive_time (test_execution_receipt.TestReceipt.test_load_inclusive_time) ... ok
+test_memory_and_registry_drift (test_execution_receipt.TestReceipt.test_memory_and_registry_drift) ... ok
+test_release_and_no_replay (test_execution_receipt.TestReceipt.test_release_and_no_replay) ... ok
+test_edited_valid_tokens_and_manifest_rejected (test_receipt_binding.TestBinding.test_edited_valid_tokens_and_manifest_rejected) ... ok
+test_terminal_and_request_binding (test_receipt_binding.TestBinding.test_terminal_and_request_binding) ... ok
+test_all_five_final_checkpoint_gate (test_reference_adapter.TestAdapter.test_all_five_final_checkpoint_gate) ... ok
+test_exact_original_callback_and_scoring (test_reference_adapter.TestAdapter.test_exact_original_callback_and_scoring) ... ok
+test_budget_and_role_order (test_request_registry.TestRegistry.test_budget_and_role_order) ... ok
+test_checkpoint_identity_and_duplicate_release (test_request_registry.TestRegistry.test_checkpoint_identity_and_duplicate_release) ... ok
+test_cross_request_identity_and_lease_reuse (test_request_registry.TestRegistry.test_cross_request_identity_and_lease_reuse) ... ok
+test_incomplete_no_retry (test_request_registry.TestRegistry.test_incomplete_no_retry) ... ok
+test_preflight_rejects_resume_drift_before_callback (test_request_registry.TestRegistry.test_preflight_rejects_resume_drift_before_callback) ... ok
+test_resume_exact_prefix_and_release (test_request_registry.TestRegistry.test_resume_exact_prefix_and_release) ... ok
+test_valid_shaped_edit_rejected (test_request_registry.TestRegistry.test_valid_shaped_edit_rejected) ... ok
+test_exact_full_prefix_eos (test_segments.TestSegments.test_exact_full_prefix_eos) ... ok
+test_exact_length_cap (test_segments.TestSegments.test_exact_length_cap) ... ok
+test_failure_consumed_no_retry (test_segments.TestSegments.test_failure_consumed_no_retry) ... ok
+test_future_and_modified_receipt (test_segments.TestSegments.test_future_and_modified_receipt) ... ok
+test_prompt_and_checkpoint_drift (test_segments.TestSegments.test_prompt_and_checkpoint_drift) ... ok
+test_zero_token_eos (test_segments.TestSegments.test_zero_token_eos) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.226s
+
+OK

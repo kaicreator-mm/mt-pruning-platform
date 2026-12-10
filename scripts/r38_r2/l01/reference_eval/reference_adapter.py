@@ -2,6 +2,7 @@
 Only a future exact-admitted controller may call run_reference_segment.
 """
 import hashlib,sys,time
+from execution_receipt import execute
 from pathlib import Path
 from segments import require
 from request_registry import Registry
@@ -47,25 +48,38 @@ def run_reference_segment(*,stage,plan,contract,ev,tok,spec,row,prior,prior_pin,
     registry=Registry(stage/'eval',plan,identity_pins['plan_sha256'])
     # Pre-model admission: no model load on altered registry or wrong order.
     registry.preflight(prior,prior_pin,releases,row,q['ids'],identity_pins,lease,batch)
-    torch=original.torch
-    torch.cuda.init();torch.cuda.reset_peak_memory_stats()
-    original.mem()
-    m,decode,path=original.model_load(contract);original.mem()
-    adapter=None
-    if arm['updates']:
-        adapter=original.WindowAdapter().cuda()
-        ck=stage/'runs'/arm['id']/'22.pt'
-        state=torch.load(ck,map_location='cpu',weights_only=True)
-        require(digest(ck)==expected_ck and state['arm']==arm['id'] and state['update']==22 and state['plan_sha256']==identity_pins['plan_sha256'],'loaded checkpoint drift')
-        adapter.load_state_dict(state['adapter'])
-    original.mem()
-    greedy,dec,score=callbacks(original,m,decode,adapter,arm,tok,q['reference'],metric)
-    def bounded(ids,n,eos):
+    # Canonical receipt is outside private request directory; outer controller
+    # must provision and protect this parent and independently retain seals.
+    from segments import sha
+    from request_registry import identity
+    ident=identity(row,q['ids'],identity_pins)
+    segment_number=1
+    if registry._dir(row['index']).exists():
+        segment_number=registry._seg(registry._dir(row['index'])).state()['segments']+1
+    receipt_parent=stage/'reference-execution-receipts'
+    require(receipt_parent.is_dir(),'controller receipt root missing')
+    receipt=receipt_parent/f"{row['index']:03}-{segment_number:03}"
+    def work():
+        torch=original.torch
+        torch.cuda.init();torch.cuda.reset_peak_memory_stats()
         original.mem()
-        result=greedy(ids,n,eos)
+        m,decode,path=original.model_load(contract);original.mem()
+        adapter=None
+        if arm['updates']:
+            adapter=original.WindowAdapter().cuda()
+            ck=stage/'runs'/arm['id']/'22.pt'
+            state=torch.load(ck,map_location='cpu',weights_only=True)
+            require(digest(ck)==expected_ck and state['arm']==arm['id'] and state['update']==22 and state['plan_sha256']==identity_pins['plan_sha256'],'loaded checkpoint drift')
+            adapter.load_state_dict(state['adapter'])
         original.mem()
-        return result
-    result=registry.run_next(prior,prior_pin,releases,row,q['ids'],identity_pins,lease,batch,bounded,dec,score,clock)
-    memory=original.mem()
-    require(digest(path)==plan['base_sha256'],'base drift')
-    return dict(provisional_registry=result,memory=memory,lease=lease,batch=batch,status='PENDING_ACTUAL_RELEASE_AND_CONTROLLER_SEAL')
+        greedy,dec,score=callbacks(original,m,decode,adapter,arm,tok,q['reference'],metric)
+        def bounded(ids,n,eos):
+            original.mem()
+            result=greedy(ids,n,eos)
+            original.mem()
+            return result
+        result=registry.run_next(prior,prior_pin,releases,row,q['ids'],identity_pins,lease,batch,bounded,dec,score,clock)
+        memory=original.mem()
+        require(digest(path)==plan['base_sha256'],'base drift')
+        return dict(provisional_registry=result,memory=memory,lease=lease,batch=batch,status='PENDING_ACTUAL_RELEASE_AND_CONTROLLER_SEAL')
+    return execute(receipt,ident,lease,batch,prior_pin,work,clock=clock)
