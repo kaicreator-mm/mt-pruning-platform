@@ -56,4 +56,32 @@ class TestBlind(unittest.TestCase):
         for x in (j[:-1],j[:-1]+[j[0]],j[:-1]+[dict(candidate_id='unknown',judgment={'note':'x'})]):
             with self.assertRaises(ValueError):b.bind_judgments(packet,x)
 
+    def review_fixture(self):
+        p,r,d=fixture()
+        packet,m=self.build(p,r[:96],d)
+        j=[dict(candidate_id=c['candidate_id'],judgment={'note':'synthetic only'}) for g in packet['groups'] for c in g['candidates']]
+        cov=b.bind_judgments(packet,j)
+        pins=dict(trusted_packet_sha=b.digest(packet),trusted_map_sha=b.digest(m),trusted_coverage_sha=b.digest(cov),expected_plan_sha=d)
+        return p,packet,m,j,cov,pins
+    def test_reconcile_exact_mapping(self):
+        p,packet,m,j,cov,pins=self.review_fixture()
+        out=b.reconcile_blind_review(p,packet,m,list(reversed(j)),cov,b'x'*32,**pins)
+        self.assertEqual([r['index'] for r in out['records']],list(range(1,97)))
+        self.assertEqual(out['status'],'IDENTITY_COVERAGE_ONLY_NOT_SEMANTIC_ACCEPTANCE')
+        self.assertEqual(out['records'][0]['arm'],b.ARMS[0])
+    def test_reconcile_rejects_post_seal_drift(self):
+        p,packet,m,j,cov,pins=self.review_fixture()
+        changed=deepcopy(j);changed[0]['judgment']['note']='changed'
+        with self.assertRaises(ValueError):b.reconcile_blind_review(p,packet,m,changed,cov,b'x'*32,**pins)
+        changed=deepcopy(m);changed['mapping'][next(iter(changed['mapping']))]['index']=999
+        with self.assertRaises(ValueError):b.reconcile_blind_review(p,packet,changed,j,cov,b'x'*32,**pins)
+        changed=deepcopy(packet);changed['groups'][0]['source']='changed'
+        with self.assertRaises(ValueError):b.reconcile_blind_review(p,changed,m,j,cov,b'x'*32,**pins)
+        with self.assertRaises(ValueError):b.reconcile_blind_review(p,packet,m,j,cov,b'y'*32,**pins)
+    def test_reconcile_rejects_inconsistent_mapping_even_with_new_hash(self):
+        p,packet,m,j,cov,pins=self.review_fixture()
+        changed=deepcopy(m);ids=list(changed['mapping']);changed['mapping'][ids[0]],changed['mapping'][ids[1]]=changed['mapping'][ids[1]],changed['mapping'][ids[0]]
+        pins['trusted_map_sha']=b.digest(changed)
+        with self.assertRaises(ValueError):b.reconcile_blind_review(p,packet,changed,j,cov,b'x'*32,**pins)
+
 if __name__=='__main__':unittest.main()
