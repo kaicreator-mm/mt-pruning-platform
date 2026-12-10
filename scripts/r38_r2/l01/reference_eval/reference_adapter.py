@@ -3,6 +3,7 @@ Only a future exact-admitted controller may call run_reference_segment.
 """
 import hashlib,sys,time
 from execution_receipt import execute
+from training_evidence import verify as verify_training_evidence
 from pathlib import Path
 from segments import require
 from request_registry import Registry
@@ -30,7 +31,7 @@ def callbacks(original,m,decode,adapter,arm,tok,reference,metric):
     return (lambda ids,n,eos:original.greedy(m,decode,adapter,arm,ids,n,eos),
             lambda ids:tok.decode(ids,skip_special_tokens=True,clean_up_tokenization_spaces=False),
             lambda hyp:metric(hyp,reference)['chrf2pp'])
-def run_reference_segment(*,stage,plan,contract,ev,tok,spec,row,prior,prior_pin,releases,expected_final_pins,identity_pins,batch,original,metric,clock=time.monotonic):
+def run_reference_segment(*,stage,plan,contract,ev,tok,spec,row,prior,prior_pin,releases,expected_final_pins,training_seal,training_seal_pin,identity_pins,batch,original,metric,clock=time.monotonic):
     # This callable is not itself an admission authority. No CLI or deployable
     # service exists. Future admission must verify current exact controller
     # receipt, all code/runtime pins, trusted prior manifest and actual release
@@ -39,7 +40,7 @@ def run_reference_segment(*,stage,plan,contract,ev,tok,spec,row,prior,prior_pin,
     for name,pin in PINS.items():
         require(digest(TRAINER/name)==pin,'reference code drift '+name)
     require(spec['n_predict']==640 and spec['temperature']==0 and spec['top_k']==1 and spec['repeat_penalty']==1,'reference decoder drift')
-    require(final_checkpoint_pins(stage,plan,original.contiguous_receipts)==expected_final_pins,'all-arm final pins drift')
+    require(verify_training_evidence(stage,plan,identity_pins['plan_sha256'],releases,original.contiguous_receipts,training_seal,training_seal_pin)==expected_final_pins,'all-arm final release pins drift')
     arm=next(a for a in plan['arms'] if a['id']==row['arm']);q=ev[row['group']]
     require(q['role']==row['role'] and q['direction']==row['direction'] and q['request_sha256']==row['request_sha256'],'request drift')
     expected_ck=expected_final_pins[arm['id']] if arm['updates'] else plan['base_sha256']
