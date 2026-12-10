@@ -24,10 +24,10 @@ REVIEW=7581559244
 REVIEW_HEAD='8e0e790866e9e7197b3aae8da1d0406c392ff234'
 BRANCH='research/r38-r2-l01-final-training-evidence'
 OWNER=274507369
-FILES=('parity_driver.py','parity_witness.py','training_evidence.py','segments.py','receipt_binding.py')
+FILES=('parity_driver.py','parity_witness.py','training_evidence.py','segments.py','receipt_binding.py','runtime-fingerprint/runtime_identity.py','runtime-fingerprint/admission.py')
 ORIGINAL={'run_packed.py':'87712dd5abc4445d0c2a7d13f059436f7160d494f3526feaf7216ddb1a8e2077','prepare_inputs.py':'9ec5619ffef6016c844063453828432110c3b3275cdf2738dde50915437155d4','matched_loop.py':'4bad225ee64cd1810c9f733734413f6fa6e8274aaa9c58764cdc5188149f6660'}
 MONITOR='5342757034e0245717a224e7ab8ea07e5ccb13ad397e166c2d862323554e2cfa'
-RUNTIME_FILES={'runtime_identity.py':'b8e35b9a4bd44f47db83e0635b10303cd6828a399f3921c6370197a142e0e59b','admission.py':'3433fc521d251edce651291bff2890163bfa7a79efcce4fb0fcde33c71e39fe4'}
+RUNTIME_FILES={'runtime_identity.py':'b8e35b9a4bd44f47db83e0635b10303cd6828a399f3921c6370197a142e0e59b','admission.py':'23c982611cbf59a96ab84b141deae95ff53fcfab0f15929f2eed62b91bd0101e'}
 LABEL='OUTPUT_LABEL=MT_PRUNING_R38_R2_L01_REFERENCE_PARITY_EXACT_DRIVER_ADMISSION\n'
 def api(path):
     return json.loads(subprocess.check_output(['/usr/local/bin/gh','api','--hostname','github.com','--method','GET','repos/'+REPO+'/'+path],timeout=30))
@@ -65,7 +65,7 @@ def snapshot():
     require(x['status']=='IDLE_OR_OTHER_WORK' and x['gpu_used_mib']==0 and not x['active_lease'] and not x['other_lease'] and not x['errors'] and not x['pending'] and x['verified_updates']==x['attempted_updates']==x['release_verified_updates']==110,'source not idle/sealed')
     return x
 def runtime_pin():
-    d=STAGE/'kv-candidate-v1'
+    d=CODE/'runtime-fingerprint'
     for f,h in RUNTIME_FILES.items():require(file_hash(d/f)==h,'runtime fingerprint tool drift')
     raw=subprocess.check_output([str(PYTHON),'-I','-B','-X','pycache_prefix='+str(STAGE/'kv-no-pyc-v1'),str(d/'runtime_identity.py')],timeout=180)
     return hashlib.sha256(raw.rstrip(b'\n')).hexdigest()
