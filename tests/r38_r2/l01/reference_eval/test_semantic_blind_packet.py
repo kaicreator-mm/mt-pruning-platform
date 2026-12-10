@@ -1,4 +1,6 @@
-import unittest,json,hashlib
+import unittest,json,hashlib,sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()/'scripts/r38_r2/l01/reference_eval'))
 from copy import deepcopy
 import semantic_blind_packet as b
 
