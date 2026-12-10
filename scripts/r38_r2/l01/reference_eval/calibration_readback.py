@@ -11,6 +11,7 @@ PLAN_SHA = '47cdfb66298cccc9324e8c6f5db1b56c706730da4e9ff4652faf86a3bcaa203c'
 METRIC_SHA = '730e75e91cf7bc3c2dfeb27fe8f93b3ab41ea980229b155310d898c9fe42f52f'
 ARMS = ('L3_LOOP','L3_PAR','L15_18_LOOP','L15_18_PAR','L3_RESIDUAL','FUSION_OFF')
 DIRECTIONS = ('my-zh','zh-my')
+TEXT_PAIRS = (('L3_LOOP','L3_PAR'),('L15_18_LOOP','L15_18_PAR'),('L3_LOOP','FUSION_OFF'),('L15_18_LOOP','FUSION_OFF'),('L3_RESIDUAL','FUSION_OFF'))
 
 def require(ok, why):
     if not ok:
@@ -50,6 +51,7 @@ def report(rows, records):
         require(x['stop'] in ('EOS','LENGTH') and x['semantic_guards']=='PENDING_INDEPENDENT_REFERENCE_REVIEW','unexpected terminal state')
         require(math.isfinite(x['chrf2pp']) and 0<=x['chrf2pp']<=100,'metric range')
         require(0<x['peak_reserved_mib']<=15000 and 0<x['max_lease_seconds']<=10800 and x['lease_seconds']>=x['max_lease_seconds'] and x['decisions']>0,'resource range')
+        require(isinstance(x.get('prediction_sha256'),str) and len(x['prediction_sha256'])==64 and all(ch in '0123456789abcdef' for ch in x['prediction_sha256']),'prediction digest')
         seen[i]=x
     output={}
     for d in DIRECTIONS:
@@ -70,7 +72,14 @@ def report(rows, records):
             deltas=[next(x['chrf2pp'] for x in g if x['arm']==loop)-next(x['chrf2pp'] for x in g if x['arm']==par) for g in full]
             if deltas:
                 comparisons[loop]={'mean_paired_delta':mean(deltas),'wins':sum(x>0 for x in deltas),'ties':sum(x==0 for x in deltas),'losses':sum(x<0 for x in deltas)}
-        output[d]={'complete_matched_groups':len(full),'planned_groups':8,'partial_group_result_counts':incomplete,'arms':arms,'paired':comparisons}
+        equivalence={}
+        for a,b in TEXT_PAIRS:
+            matches=[next(x for x in g if x['arm']==a)['prediction_sha256']==next(x for x in g if x['arm']==b)['prediction_sha256'] for g in full]
+            if matches:
+                equivalence[a+'/'+b]={'identical':sum(matches),'changed':len(matches)-sum(matches),'matched_groups':len(matches)}
+        diversity=Counter(len({x['prediction_sha256'] for x in g}) for g in full)
+        output[d]={'complete_matched_groups':len(full),'planned_groups':8,'partial_group_result_counts':incomplete,'arms':arms,'paired':comparisons,
+                   'decoded_text_equivalence':equivalence,'distinct_decoded_texts_per_group_histogram':dict(sorted(diversity.items()))}
     return {'status':'DESCRIPTIVE_CALIBRATION_ONLY_NO_SELECTION','sealed_calibration_requests':len(seen),'planned_calibration_requests':96,
             'semantic_quality':'PENDING_INDEPENDENT_REFERENCE_REVIEW','metric_aggregation':'arithmetic mean of sentence chrF++ (not corpus chrF++)','directions':output}
 
@@ -109,12 +118,13 @@ def collect(stage,ops,rows):
             r=rows[i-1]
             require(q['index']==i and all(q[k]==r[k] for k in ('group','arm','role','direction')),'plan binding')
             require(t['metric_sha256']==METRIC_SHA and t['stop']==z['manifest']['stop'],'terminal metric/stop')
+            require(hashlib.sha256(t['prediction'].encode('utf-8')).hexdigest()==t['prediction_sha256'],'decoded prediction digest')
             # Earlier continuation groups can have distinct leases. Sum only
             # immutable sealed groups belonging to the same request.
             groups=by_request[i]
             require([g['group_index'] for g in groups]==list(range(len(groups))) and groups[-1]==z,'group order')
             records.append(dict(index=i,group=r['group'],arm=r['arm'],role=r['role'],direction=r['direction'],
-                chrf2pp=t['chrf2pp'],stop=t['stop'],semantic_guards=t['semantic_guards'],
+                chrf2pp=t['chrf2pp'],stop=t['stop'],semantic_guards=t['semantic_guards'],prediction_sha256=t['prediction_sha256'],
                 peak_reserved_mib=max(g['memory']['peak_reserved_mib'] for g in groups),
                 lease_seconds=sum(g['actual_lease_wall_ms'] for g in groups)/1000,
                 max_lease_seconds=max(g['actual_lease_wall_ms'] for g in groups)/1000,
