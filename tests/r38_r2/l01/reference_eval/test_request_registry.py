@@ -51,3 +51,14 @@ class TestRegistry(unittest.TestCase):
         with self.assertRaises(ValueError):self.run_segment(x,pins={**self.pins,'checkpoint_sha256':'b'*64},lease='l2',batch='b2')
         self.release()
         with self.assertRaises(ValueError):self.run_segment(x,lease='l2',batch='b2')
+
+    def test_cross_request_identity_and_lease_reuse(self):
+        x=self.run_segment(self.r.snapshot(),greedy=lambda *_:([],'EOS',1));self.release()
+        for pins,lease,batch in [({**self.pins,'runtime_sha256':'b'*64},'l2','b2'),(self.pins,'l1','b2'),(self.pins,'l2','b1')]:
+            with self.assertRaises(ValueError):self.run_segment(x,row=self.rows[1],pins=pins,lease=lease,batch=batch)
+        self.assertFalse((self.root/'002').exists())
+    def test_preflight_rejects_resume_drift_before_callback(self):
+        x=self.run_segment(self.r.snapshot());self.release()
+        with self.assertRaises(ValueError):
+            self.r.preflight(x,sha(x),self.releases,self.rows[0],self.prompt,{**self.pins,'checkpoint_sha256':'b'*64},'l2','b2')
+        self.assertFalse((self.root/'001/002.lease-attempt.json').exists())

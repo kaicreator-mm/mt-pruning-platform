@@ -23,9 +23,11 @@ def schedule(plan):
                 rows.append(dict(index=len(rows)+1,arm=arm,group=q['group'],role=role,direction=q['direction'],request_sha256=q['request_sha256']))
     require(len(rows)==192,'registry cardinality')
     return rows
-def identity(row,prompt,pins):
+def validate_pins(pins):
     require(set(pins)=={'plan_sha256','role_sha256','base_sha256','checkpoint_sha256','runtime_sha256','decoder_sha256','tokenizer_sha256','reference_code_sha256'},'identity closure')
     require(all(isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v) for v in pins.values()),'invalid pins')
+def identity(row,prompt,pins):
+    validate_pins(pins)
     require(isinstance(prompt,list) and 0<len(prompt)<=1408 and all(type(t)==int and 0<=t<120832 for t in prompt),'prompt token scope')
     return {**row,'prompt_ids_sha256':sha(prompt),'pins':pins}
 def release_ok(receipt,releases):
@@ -41,13 +43,20 @@ class Registry:
     def snapshot(self,*,releases=None):
         if not self.root.exists():
             return dict(plan_sha256=self.plan_pin,requests=[],completed=0)
-        entries=[];completed=0
+        entries=[];completed=0;common=None;checkpoints={};units=set();batches=set()
         dirs=sorted(self.root.iterdir())
         for i,d in enumerate(dirs,1):
             require(i<=192 and d==self._dir(i) and d.is_dir(),'noncanonical request registry')
             require(i==1 or entries[-1]['terminal_sha256'] is not None,'request before preceding terminal')
             s=self._seg(d);row=self.rows[i-1]
             require(all(s.identity.get(k)==v for k,v in row.items()),'request identity/order drift')
+            pins=s.identity['pins'];validate_pins(pins)
+            require(pins['plan_sha256']==self.plan_pin,'registry plan drift')
+            shared={k:v for k,v in pins.items() if k!='checkpoint_sha256'}
+            if common is None:common=shared
+            require(shared==common,'cross-request runtime/code/role drift')
+            require(checkpoints.setdefault(row['arm'],pins['checkpoint_sha256'])==pins['checkpoint_sha256'],'cross-request checkpoint drift')
+            if row['arm']=='FUSION_OFF':require(pins['checkpoint_sha256']==pins['base_sha256'],'frozen baseline drift')
             require(s.limit==640 and s.eos==120025 and s.vocab==120832,'decoder cap drift')
             state=s.state();m=manifest(s)
             files={};allowed={'segments'}
@@ -57,6 +66,8 @@ class Registry:
                 require(a.is_file() and r.is_file(),'unreconciled lease segment')
                 att=read(a);res=read(r)
                 require(att['index']==n and res['lease']==att['lease'] and res['batch']==att['batch'],'lease identity drift')
+                require(res['lease'] not in units and res['batch'] not in batches,'reused lease or batch')
+                units.add(res['lease']);batches.add(res['batch'])
                 require(res['attempt_sha256']==file_hash(a),'lease attempt pin drift')
                 require(res['segment_attempt_sha256']==file_hash(s.root/f'{n:03}.attempt.json') and res['segment_result_sha256']==file_hash(s.root/f'{n:03}.result.json'),'lease result byte drift')
                 if releases is not None:require(release_ok(res,releases),'missing successful lease release')
@@ -73,7 +84,7 @@ class Registry:
             require({p.name for p in d.iterdir()}==allowed,'unexpected/partial request artifacts')
             entries.append(dict(index=i,identity_sha256=sha(s.identity),segment_manifest=m,lease_receipt_hashes=files,terminal_sha256=th))
         return dict(plan_sha256=self.plan_pin,requests=entries,completed=completed)
-    def run_next(self,prior,prior_pin,releases,row,prompt,pins,lease,batch,greedy,decode,score,clock):
+    def preflight(self,prior,prior_pin,releases,row,prompt,pins,lease,batch):
         # prior manifest MUST be captured/pinned by controller outside this
         # mutable source directory after actual successful lease release.
         require(sha(prior)==prior_pin,'external prior pin drift')
@@ -86,6 +97,20 @@ class Registry:
         d=self._dir(idx)
         if d.exists():
             s=self._seg(d);require(s.identity==ident,'resume identity drift')
+        for entry in prior['requests']:
+            existing=self._seg(self._dir(entry['index']))
+            old=existing.identity['pins']
+            require(all(v==old[k] for k,v in pins.items() if k!='checkpoint_sha256'),'cross-request runtime/code/role drift')
+            if existing.identity['arm']==row['arm']:
+                require(old['checkpoint_sha256']==pins['checkpoint_sha256'],'cross-request checkpoint drift')
+            for f in self._dir(entry['index']).glob('*.lease-attempt.json'):
+                x=read(f);require(x['lease']!=lease and x['batch']!=batch,'reused lease or batch')
+        if row['arm']=='FUSION_OFF':require(pins['checkpoint_sha256']==pins['base_sha256'],'frozen baseline drift')
+        return d,ident
+    def run_next(self,prior,prior_pin,releases,row,prompt,pins,lease,batch,greedy,decode,score,clock):
+        d,ident=self.preflight(prior,prior_pin,releases,row,prompt,pins,lease,batch)
+        if d.exists():
+            s=self._seg(d)
         else:
             self.root.mkdir(mode=0o700,exist_ok=True)
             d.mkdir(mode=0o700,exist_ok=False);sync(self.root)

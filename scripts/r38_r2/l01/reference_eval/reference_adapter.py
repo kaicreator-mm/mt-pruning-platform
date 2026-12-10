@@ -46,12 +46,7 @@ def run_reference_segment(*,stage,plan,contract,ev,tok,spec,row,prior,prior_pin,
     lease=original.validate_lease(batch)
     registry=Registry(stage/'eval',plan,identity_pins['plan_sha256'])
     # Pre-model admission: no model load on altered registry or wrong order.
-    from segments import sha
-    require(sha(prior)==prior_pin and registry.snapshot(releases=releases)==prior,'prior registry drift')
-    idx=prior['completed']
-    require(idx<192 and row==registry.rows[idx],'canonical request order')
-    from request_registry import identity
-    identity(row,q['ids'],identity_pins)
+    registry.preflight(prior,prior_pin,releases,row,q['ids'],identity_pins,lease,batch)
     torch=original.torch
     torch.cuda.init();torch.cuda.reset_peak_memory_stats()
     original.mem()
