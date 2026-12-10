@@ -1,0 +1,46 @@
+{
+  "actual_generation": 0,
+  "actual_gpu_loads": 0,
+  "cases": [
+    {
+      "arm": "FUSION_OFF",
+      "checkpoint_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "direction": "my-zh",
+      "fit_token_sha256": "56c877d60af22ad68e4b0f9f3c3c75772c90224b4cc1c76cd63ff0987f1bf8c5",
+      "group": "ALT_ARTICLE:141897",
+      "prompt_length": 150,
+      "prompt_sha256": "38f411476951cff9ea4e380abb3de3cd3921c30409fcbafa99e62551ecaabd16"
+    },
+    {
+      "arm": "L15_18_LOOP",
+      "checkpoint_sha256": "a2bf438624791f7c01ee8b58bac01e84ebddb500c31aad8ea9fb2d9ba393c116",
+      "direction": "zh-my",
+      "fit_token_sha256": "c010cbc47ce7b06bac0a2b3e07deddd27250d8dac8a47691fcf3dda596c777e5",
+      "group": "ALT_ARTICLE:122440",
+      "prompt_length": 54,
+      "prompt_sha256": "a6138c4da5692d8905032d316c4fa6d02cde141a8e7540a672c1edcd9b96fa69"
+    }
+  ],
+  "coordinator_interpreter": "/usr/bin/python3",
+  "coordinator_model_import": false,
+  "guard_after": {
+    "gpu_compute_apps": 0,
+    "gpu_used_mib": 0,
+    "lease": null,
+    "locks_all_free": 1,
+    "mt_procs": 0
+  },
+  "guard_before": {
+    "gpu_compute_apps": 0,
+    "gpu_used_mib": 0,
+    "lease": null,
+    "locks_all_free": 1,
+    "mt_procs": 0
+  },
+  "prior_refusal_preserved": true,
+  "release_verified": 110,
+  "runtime_sha256": "2c2d067a7328beedd74f95778adcee2637e13b3c9f4e734e51db29dd89355f56",
+  "source_utc": "2026-12-10T10:17:05.685979+00:00",
+  "status": "ACTUAL_CPU_GPU_ROLE_SEPARATION_PREFLIGHT_PASS",
+  "training_seal": "e74a2bf8309c9c364421343c12d87c2a613df1cc926ba297cd46e07305bedb62"
+}
