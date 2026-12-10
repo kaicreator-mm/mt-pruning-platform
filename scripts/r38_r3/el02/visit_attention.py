@@ -40,13 +40,15 @@ class VisitAttention(nn.Module):
             y=y+delta.to(y.dtype)
         return y
 
-    def forward(self, block, x, *, visit, enabled=True, observe=None):
+    def forward(self, block, x, *, visit, enabled=True, observe=None, normalize=None):
         if x.ndim!=3 or x.shape[-1]!=2048 or x.shape[1]<1:raise ValueError('HyV3 input shape')
         if type(visit) is not int or visit not in (0,1):raise ValueError('only two fixed visits')
-        b,n,_=x.shape;y=block.n1(x)
+        b,n,_=x.shape
+        def norm(name,z):return getattr(block,name)(z) if normalize is None else normalize(name,z)
+        y=norm('n1',x)
         def project(name,z):return self.project(block,name,z,visit=visit,enabled=enabled)
-        q=block.qn(project('q',y).reshape(b,n,32,128).transpose(1,2))
-        k=block.kn(project('k',y).reshape(b,n,4,128).transpose(1,2))
+        q=norm('qn',project('q',y).reshape(b,n,32,128).transpose(1,2))
+        k=norm('kn',project('k',y).reshape(b,n,4,128).transpose(1,2))
         v=project('v',y).reshape(b,n,4,128).transpose(1,2)
         inv=1./(11158840.0**(torch.arange(0,128,2,device=x.device,dtype=torch.float32)/128))
         t=torch.arange(n,device=x.device,dtype=torch.float32)[:,None]*inv;emb=torch.cat((t,t),-1)
