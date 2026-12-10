@@ -61,4 +61,34 @@ class Tests(unittest.TestCase):
     def test_separate_root_never_reopened(self):
         with self.assertRaises(FileExistsError):SourceBackend(self.v,self.j,self.h,100,self.a,lambda:30890)
 
+    def test_partial_group_does_not_project_incomplete_matched_group(self):
+        from dataclasses import replace
+        from grouped_continuation import progress
+        self.b.elapsed=lambda:100000
+        self.v.progress=Mock(side_effect=progress)
+        row=dict(index=67,prompt_tokens=10)
+        initial=replace(Boundary(),completed=66,reserved_requests=67,leases=132)
+        self.b.guard(initial,row,0)
+        partial=replace(initial,reserved_requests=68,leases=133,segments=278,
+                        decisions=4018,request_decisions=128)
+        self.assertGreaterEqual(384-partial.leases,192-partial.completed)
+        with self.assertRaises(ValueError):progress(100000,133,66)
+        self.b.guard(partial,row,1)
+        self.v.progress.assert_called_once_with(100000,132,66)
+        self.assertEqual(self.v.wait_admissible.call_count,2)
+        self.assertEqual(self.v.base.snapshot.call_count,2)
+
+    def test_new_matched_group_overprojection_still_holds(self):
+        from dataclasses import replace
+        from grouped_continuation import progress
+        self.b.elapsed=lambda:100000
+        self.v.progress=Mock(side_effect=progress)
+        state=replace(Boundary(),completed=72,reserved_requests=73,leases=145)
+        self.assertGreaterEqual(384-state.leases,192-state.completed)
+        with self.assertRaises(ValueError):
+            self.b.guard(state,dict(index=73,prompt_tokens=10),0)
+        self.v.progress.assert_called_once_with(100000,145,72)
+        self.v.wait_admissible.assert_called_once()
+        self.v.base.snapshot.assert_not_called()
+
 if __name__=='__main__':unittest.main()
