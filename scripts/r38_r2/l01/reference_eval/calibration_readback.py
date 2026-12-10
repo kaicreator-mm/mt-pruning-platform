@@ -49,7 +49,7 @@ def report(rows, records):
         require(all(x[k]==r[k] for k in ('group','arm','direction','role')),'identity mismatch')
         require(x['stop'] in ('EOS','LENGTH') and x['semantic_guards']=='PENDING_INDEPENDENT_REFERENCE_REVIEW','unexpected terminal state')
         require(math.isfinite(x['chrf2pp']) and 0<=x['chrf2pp']<=100,'metric range')
-        require(0<x['peak_reserved_mib']<=15000 and 0<x['lease_seconds']<=10800 and x['decisions']>0,'resource range')
+        require(0<x['peak_reserved_mib']<=15000 and 0<x['max_lease_seconds']<=10800 and x['lease_seconds']>=x['max_lease_seconds'] and x['decisions']>0,'resource range')
         seen[i]=x
     output={}
     for d in DIRECTIONS:
@@ -81,10 +81,10 @@ def collect(stage,ops,rows):
            ('reference-formal-recovery-v2',range(12,20),7588164338),
            ('reference-formal-recovery-v3',range(20,97),7591505732)]
     records=[]
-    prior=None
     for name, indices, authority in roots:
         control=ops/name
         if not control.exists():continue
+        by_request=defaultdict(list)
         for folder in sorted(control.iterdir()):
             if not folder.is_dir() or not folder.name.isdecimal():continue
             att=folder/'attempt.json'; seal=folder/'seal.json'; ext=folder/'external.json'
@@ -98,6 +98,8 @@ def collect(stage,ops,rows):
             require(e['seal_sha256']==canonical_hash(z) and isinstance(e['comment'],int) and e['comment']>0,'local external seal binding')
             require(z['metric_sha256']==METRIC_SHA and digest(att)==z['attempt_sha256'],'metric/attempt digest')
             require(digest(folder/'worker.json')==z['worker_sha256'] and digest(folder/'worker-attempt.json')==z['worker_attempt_sha256'],'worker digest')
+            require(0<z['actual_lease_wall_ms']<=10800000 and 0<z['memory']['peak_reserved_mib']<=15000,'group resource limits')
+            by_request[i].append(z)
             if z['terminal_sha256'] is None:continue
             term=stage/name/f'{i:03}'/'terminal.json'
             require(digest(term)==z['terminal_sha256'],'terminal digest')
@@ -109,16 +111,13 @@ def collect(stage,ops,rows):
             require(t['metric_sha256']==METRIC_SHA and t['stop']==z['manifest']['stop'],'terminal metric/stop')
             # Earlier continuation groups can have distinct leases. Sum only
             # immutable sealed groups belonging to the same request.
-            groups=[]
-            for other in sorted(control.iterdir()):
-                if not other.is_dir() or not (other/'seal.json').is_file() or not (other/'external.json').is_file():continue
-                ss=read(other/'seal.json')
-                if ss['index']==i:groups.append(ss)
+            groups=by_request[i]
             require([g['group_index'] for g in groups]==list(range(len(groups))) and groups[-1]==z,'group order')
             records.append(dict(index=i,group=r['group'],arm=r['arm'],role=r['role'],direction=r['direction'],
                 chrf2pp=t['chrf2pp'],stop=t['stop'],semantic_guards=t['semantic_guards'],
                 peak_reserved_mib=max(g['memory']['peak_reserved_mib'] for g in groups),
                 lease_seconds=sum(g['actual_lease_wall_ms'] for g in groups)/1000,
+                max_lease_seconds=max(g['actual_lease_wall_ms'] for g in groups)/1000,
                 load_inclusive_seconds=sum(g['load_inclusive_seconds'] for g in groups),
                 decisions=sum(g['actual_decisions'] for g in groups)))
     return records
