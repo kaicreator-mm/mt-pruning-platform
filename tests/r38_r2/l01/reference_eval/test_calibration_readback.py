@@ -14,7 +14,7 @@ def fixture():
     return rows
 
 def record(r,score=20):
-    return dict(r,chrf2pp=score,stop='EOS',semantic_guards='PENDING_INDEPENDENT_REFERENCE_REVIEW',peak_reserved_mib=11000,lease_seconds=120,max_lease_seconds=120,load_inclusive_seconds=100,decisions=16)
+    return dict(r,chrf2pp=score,prediction_sha256='a'*64,stop='EOS',semantic_guards='PENDING_INDEPENDENT_REFERENCE_REVIEW',peak_reserved_mib=11000,lease_seconds=120,max_lease_seconds=120,load_inclusive_seconds=100,decisions=16)
 
 class CalibrationReadbackTest(unittest.TestCase):
     def test_plan_shape(self):
@@ -50,6 +50,22 @@ class CalibrationReadbackTest(unittest.TestCase):
     def test_multiple_leases_not_single_cap(self):
         rows=fixture();r=record(rows[0])
         self.assertEqual(c.report(rows,[dict(r,lease_seconds=15000,max_lease_seconds=8000)])['sealed_calibration_requests'],1)
+    def test_equivalence_independent_of_scores_and_no_digest_export(self):
+        rows=fixture()
+        records=[record(r,20) for r in rows[:6]]
+        records[0]['prediction_sha256']='b'*64
+        records[2]['chrf2pp']=30
+        # Equal score can still have different text. A score is not a digest.
+        records.append(dict(record(rows[6]),prediction_sha256='c'*64))
+        out=c.report(rows,records)
+        d=out['directions']['my-zh']
+        self.assertEqual(d['decoded_text_equivalence']['L3_LOOP/L3_PAR'],dict(identical=0,changed=1,matched_groups=1))
+        self.assertEqual(d['decoded_text_equivalence']['L15_18_LOOP/L15_18_PAR'],dict(identical=1,changed=0,matched_groups=1))
+        self.assertEqual(d['distinct_decoded_texts_per_group_histogram'],{2:1})
+        self.assertNotIn('a'*64,str(out))
+        self.assertNotIn('b'*64,str(out))
+        self.assertNotIn('c'*64,str(out))
+        with self.assertRaises(ValueError):c.report(rows,[dict(records[0],prediction_sha256='invalid')])
     def test_empty_snapshot(self):
         rows=fixture()
         with tempfile.TemporaryDirectory() as t:
