@@ -1,0 +1,57 @@
+{
+  "limits": "Fresh source snapshot, exact controller admission and per-segment terminal reconciliation required. Stop on resource refusal, failed or incomplete attempt, deadline; never replay. No eval.",
+  "max_new_updates": 12,
+  "outer_effective_seconds": 3600,
+  "projected_counts": {
+    "L15_18_LOOP": 10,
+    "L15_18_PAR": 10,
+    "L3_LOOP": 10,
+    "L3_PAR": 8,
+    "L3_RESIDUAL": 8
+  },
+  "segment_lease_seconds": 1500,
+  "segments": [
+    {
+      "arm": "L3_PAR",
+      "end": 4,
+      "start": 3,
+      "updates": 2
+    },
+    {
+      "arm": "L3_RESIDUAL",
+      "end": 4,
+      "start": 3,
+      "updates": 2
+    },
+    {
+      "arm": "L3_PAR",
+      "end": 6,
+      "start": 5,
+      "updates": 2
+    },
+    {
+      "arm": "L3_RESIDUAL",
+      "end": 6,
+      "start": 5,
+      "updates": 2
+    },
+    {
+      "arm": "L3_PAR",
+      "end": 8,
+      "start": 7,
+      "updates": 2
+    },
+    {
+      "arm": "L3_RESIDUAL",
+      "end": 8,
+      "start": 7,
+      "updates": 2
+    }
+  ],
+  "source_currentness": "HISTORICAL_ONLY_SSH_CURRENTNESS_HOLD",
+  "source_readback_job": "job_01M9F3B15N004M4ARDNK61397Z",
+  "source_utc": "2026-12-10T04:28:20.119393+00:00",
+  "starting_updates": 34,
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_DISPATCHED",
+  "stop_starting_after_seconds": 1950
+}
