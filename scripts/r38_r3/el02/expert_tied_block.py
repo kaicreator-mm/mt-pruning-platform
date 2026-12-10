@@ -1,10 +1,11 @@
 """R3 preactivation: explicit visit-aware composition; no base module ownership.
 
-The caller supplies the frozen HyV3 Block and uses one adapter per physical layer.
-The first visit and disabled path invoke the original Block verbatim.
+Unobserved baseline invokes the original Block verbatim. Observed baseline uses
+source-aligned explicit operations; its parity must be qualified independently.
 """
 import torch
 from torch import nn
+from torch.nn import functional as F
 from visit_attention import VisitAttention
 from visit_router import VisitRouter,moe_visit
 
@@ -24,6 +25,13 @@ class VisitNorm(nn.Module):
         z=x.float()
         return (z*torch.rsqrt(z.square().mean(-1,keepdim=True)+1e-5)*(w+self.delta[name])).to(x.dtype)
 
+
+def frozen_route(x,router,bias,*,visit,enabled=False):
+    if enabled:raise ValueError('frozen route only')
+    # Reuse the validated source-aligned routing operation without adapter state.
+    return VisitRouter.forward(None,x,router,bias,visit=visit,enabled=False)
+
+
 class ExpertTiedBlock(nn.Module):
     """Single physical block, optional single-axis or combined visit-1 deltas."""
     def __init__(self,axis,rank=4,*,seed=0):
@@ -36,19 +44,20 @@ class ExpertTiedBlock(nn.Module):
 
     def forward(self,block,x,*,visit,enabled=True,observe_kv=None,observe_route=None):
         if type(visit) is not int or visit not in (0,1):raise ValueError('only two fixed visits')
-        if visit==0 or not enabled or self.axis=='control':return block(x)
+        active=visit==1 and enabled and self.axis!='control'
+        if not active and observe_kv is None and observe_route is None:return block(x)
         if any(p.requires_grad for p in block.parameters()):raise ValueError('frozen base required')
-        if self.attention is None:
-            # Explicit source-aligned frozen attention, no additional parameters.
-            z=VisitAttention.forward(self,block,x,visit=0,enabled=False,observe=observe_kv)
+        if not active or self.attention is None:
+            z=VisitAttention.forward(self,block,x,visit=visit,enabled=False,observe=observe_kv)
         else:
-            normalize=None if self.norm is None else lambda name,t:self.norm(block,name,t,visit=1)
-            z=self.attention(block,x,visit=1,observe=observe_kv,normalize=normalize)
-        y=block.n2(z) if self.norm is None else self.norm(block,'n2',z,visit=1)
-        if self.router is None:return z+block.mlp(y)
-        return z+moe_visit(block.mlp,y,self.router,visit=1,observe=observe_route)
+            normalize=None if self.norm is None else lambda name,t:self.norm(block,name,t,visit=visit)
+            z=self.attention(block,x,visit=visit,observe=observe_kv,normalize=normalize)
+        y=block.n2(z) if not active or self.norm is None else self.norm(block,'n2',z,visit=visit)
+        if active and self.router is not None:
+            return z+moe_visit(block.mlp,y,self.router,visit=visit,observe=observe_route)
+        if observe_route is None:return z+block.mlp(y)
+        return z+moe_visit(block.mlp,y,frozen_route,visit=visit,enabled=False,observe=observe_route)
 
     def project(self,block,name,x,*,visit,enabled=True):
-        # Used only by the router-only frozen attention path.
-        if visit!=0 or enabled:raise ValueError('frozen projection only')
-        return VisitAttention.project(self,block,name,x,visit=0,enabled=False)
+        if enabled:raise ValueError('frozen projection only')
+        return VisitAttention.project(self,block,name,x,visit=visit,enabled=False)
