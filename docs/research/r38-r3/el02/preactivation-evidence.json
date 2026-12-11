@@ -1,0 +1,111 @@
+{
+  "schema": "mt-pruning/r38-r3/el02-preactivation-evidence/v1",
+  "status": "CPU_REFERENCE_PREPARATION_COMPLETE_NOT_TASK_ACCEPTED",
+  "reviewed_design": {
+    "head": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "tree": "3da63be58c34b28c7f61114fe8f92015f70d5651",
+    "review": "#30/7600034658"
+  },
+  "tested_subject": {
+    "head": "19baa186e9e60bc8504bf6e1ef986524aa793e06",
+    "tree": "9779f08e34701e4770d5a94649c6aa7cdbb9ba89",
+    "files": [
+      {
+        "path": "scripts/r38_r3/el02/cached_generation.py",
+        "git_blob_sha1": "435c833fdf2329ff8a950f65d246b44d0867e74e"
+      },
+      {
+        "path": "scripts/r38_r3/el02/cached_window.py",
+        "git_blob_sha1": "0fe85a51e9f62089b7919b864a2bf9842c5456ed"
+      },
+      {
+        "path": "scripts/r38_r3/el02/expert_tied_block.py",
+        "git_blob_sha1": "e58a06b372b75eafb62cff41867cbe88f4aad843"
+      },
+      {
+        "path": "scripts/r38_r3/el02/loop_window.py",
+        "git_blob_sha1": "56b850859efdb01f0206d15eb078a3d56481f5dc"
+      },
+      {
+        "path": "scripts/r38_r3/el02/visit_attention.py",
+        "git_blob_sha1": "12d0d567772dba5b2627e062c37eef8ba59218f0"
+      },
+      {
+        "path": "scripts/r38_r3/el02/visit_router.py",
+        "git_blob_sha1": "1f3f270a25a3e3fbb2f1a6b869dc6bbd5ccb930e"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_bridge_window.py",
+        "git_blob_sha1": "9025f2e3775eb42ed31191370e3f27760006b690"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_cached_generation.py",
+        "git_blob_sha1": "33e3ac6363832cbd6c923f993010bf67136243d7"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_cached_window.py",
+        "git_blob_sha1": "3c01b888cb3d2496b6ae7886a76bbcaaba06aead"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_expert_tied_block.py",
+        "git_blob_sha1": "1d69959dfcefc94a13420d22c94e0eb637744433"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_loop_window.py",
+        "git_blob_sha1": "d33bf2f8c9dbefe78a2d19a023f81c0265e5c6fd"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_visit_attention.py",
+        "git_blob_sha1": "fa52a4cecb3bbd5c4dbb93263f74e348da92eaa4"
+      },
+      {
+        "path": "tests/r38_r3/el02/test_visit_router.py",
+        "git_blob_sha1": "d0c278b9ab7137f5adf306c445de5b767230a164"
+      }
+    ]
+  },
+  "external_dependency": {
+    "path": "scripts/r38_r2/l01/matched_loop.py",
+    "commit": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "git_blob_sha1": "93ce46cee72fd04e50b51defd13cd39a78076bd6",
+    "usage": "Stage verified predecessor file on PYTHONPATH; no copying into R3 runtime without review."
+  },
+  "runtime_source": {
+    "path": "scripts/r32-recovery/i61_gguf_model.py",
+    "commit": "1490a8b8d3374bfbc73371582508c35a98eb48ef",
+    "git_blob_sha1": "33f16e7efb4f4886f3a30ae8e1df4a766307ddc5"
+  },
+  "actual_cpu_regression": {
+    "environment": "Local isolated torch 2.10.0+cpu, OMP_NUM_THREADS=1",
+    "command": "python -B -m unittest -v test_visit_router test_visit_attention test_expert_tied_block test_loop_window test_bridge_window test_cached_window test_cached_generation",
+    "count": 29,
+    "passed": 29,
+    "failed": 0,
+    "wall_seconds": 13.477,
+    "groups": {
+      "test_visit_router": 4,
+      "test_visit_attention": 4,
+      "test_expert_tied_block": 4,
+      "test_loop_window": 4,
+      "test_bridge_window": 5,
+      "test_cached_window": 4,
+      "test_cached_generation": 4
+    },
+    "local_blob_readback": "13/13 exact Git blob identities matched plus external dependency; test_expert_tied_block retrieved exact source and verified",
+    "note": "Stage exactly listed 13 files by basename in an isolated import directory together with the pinned matched_loop.py. Do not discover stray local files."
+  },
+  "limits": [
+    "Synthetic full-width fixtures; 48-block test uses simplified rank-one projections and expert functions, vocab17, short contexts; not actual model",
+    "CPU reference, no real GGUF, quantized kernels, native cache allocator, 2048-context or deployment numerical qualification",
+    "Plain repeat is distinct from original L01 bridge; EL03 must pin actual baseline and bridge identity",
+    "No causal language function or translation quality, parameter replacement, performance or VRAM proven",
+    "No R3 task claim/acceptance; no GPU or real data; R00 waiting for legitimate L01 terminal"
+  ],
+  "l01": {
+    "latest_external": "#97/7600559053",
+    "requests": 61,
+    "total": 192,
+    "terminal": false,
+    "live_source_verified": false
+  }
+}

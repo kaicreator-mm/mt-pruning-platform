@@ -1,0 +1,175 @@
+{
+  "schema": "mt-pruning/r38-r3/el03/preactivation-evidence/v1",
+  "status": "CPU_REFERENCE_CONSOLIDATED_NOT_TASK_ACCEPTED",
+  "subject_head": "2c0d0cdec71621e45cbd5865b08d6743c1fe835e",
+  "reviewed_design": {
+    "head": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "tree": "3da63be58c34b28c7f61114fe8f92015f70d5651",
+    "review": "#30/7600034658"
+  },
+  "el02_manifest": {
+    "path": "docs/research/r38-r3/el02/preactivation-evidence.json",
+    "blob": "4293ebbb21f20ab2cc6e65b4dce8586de687ece9"
+  },
+  "files": [
+    {
+      "path": "scripts/r38_r3/el02/cached_generation.py",
+      "git_blob_sha1": "435c833fdf2329ff8a950f65d246b44d0867e74e"
+    },
+    {
+      "path": "scripts/r38_r3/el02/cached_window.py",
+      "git_blob_sha1": "0fe85a51e9f62089b7919b864a2bf9842c5456ed"
+    },
+    {
+      "path": "scripts/r38_r3/el02/expert_tied_block.py",
+      "git_blob_sha1": "e58a06b372b75eafb62cff41867cbe88f4aad843"
+    },
+    {
+      "path": "scripts/r38_r3/el02/loop_window.py",
+      "git_blob_sha1": "56b850859efdb01f0206d15eb078a3d56481f5dc"
+    },
+    {
+      "path": "scripts/r38_r3/el02/visit_attention.py",
+      "git_blob_sha1": "12d0d567772dba5b2627e062c37eef8ba59218f0"
+    },
+    {
+      "path": "scripts/r38_r3/el02/visit_router.py",
+      "git_blob_sha1": "1f3f270a25a3e3fbb2f1a6b869dc6bbd5ccb930e"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_bridge_window.py",
+      "git_blob_sha1": "9025f2e3775eb42ed31191370e3f27760006b690"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_cached_generation.py",
+      "git_blob_sha1": "33e3ac6363832cbd6c923f993010bf67136243d7"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_cached_window.py",
+      "git_blob_sha1": "3c01b888cb3d2496b6ae7886a76bbcaaba06aead"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_expert_tied_block.py",
+      "git_blob_sha1": "1d69959dfcefc94a13420d22c94e0eb637744433"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_loop_window.py",
+      "git_blob_sha1": "d33bf2f8c9dbefe78a2d19a023f81c0265e5c6fd"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_visit_attention.py",
+      "git_blob_sha1": "fa52a4cecb3bbd5c4dbb93263f74e348da92eaa4"
+    },
+    {
+      "path": "tests/r38_r3/el02/test_visit_router.py",
+      "git_blob_sha1": "d0c278b9ab7137f5adf306c445de5b767230a164"
+    },
+    {
+      "path": "scripts/r38_r3/el03/bridge_checkpoint.py",
+      "git_blob_sha1": "3a5ad64bf5f2e596854bc3e2b13b92e82e78b7d9"
+    },
+    {
+      "path": "scripts/r38_r3/el03/frozen_bridge.py",
+      "git_blob_sha1": "7f3de5046d770c935adb9dac02b4456cfa00a364"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_frozen_bridge_integration.py",
+      "git_blob_sha1": "f009144f906f8df4b9360bbe3dffb69840cec975"
+    },
+    {
+      "path": "scripts/r38_r3/el03/preflight_evidence.py",
+      "git_blob_sha1": "c9482767e0a643b14c8f28975cb2f5cdc0fe98ee"
+    },
+    {
+      "path": "scripts/r38_r3/el03/parallel_control.py",
+      "git_blob_sha1": "d9c0dd4ae02ccdf52d79b7306aac155b114d43aa"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_parallel_control.py",
+      "git_blob_sha1": "bb9da5bf1e5a3e358fbb7986d0edb35ba18e5930"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_parallel_integration.py",
+      "git_blob_sha1": "b64145b0fa3b11828d4dfe731bd5906a01cbb7db"
+    }
+  ],
+  "external_dependency": {
+    "path": "scripts/r38_r2/l01/matched_loop.py",
+    "commit": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "git_blob_sha1": "93ce46cee72fd04e50b51defd13cd39a78076bd6",
+    "usage": "Stage verified predecessor file on PYTHONPATH; no copying into R3 runtime without review."
+  },
+  "readback": {
+    "repository_blob_matches": 20,
+    "external_blob_matches": 1,
+    "method": "exact subject ref GitHub file SHA equality against previously recorded local Git blob pins; not a new local execution"
+  },
+  "historical_test_receipts": [
+    {
+      "issue_comment": 7600821963,
+      "new_cases": 29,
+      "scope": "EL02 seven-module synthetic suite"
+    },
+    {
+      "issue_comment": 7600983078,
+      "new_cases": 10,
+      "scope": "bridge checkpoint self-test"
+    },
+    {
+      "issue_comment": 7601218750,
+      "new_cases": 5,
+      "scope": "frozen bridge self-test"
+    },
+    {
+      "issue_comment": 7601384312,
+      "new_cases": 2,
+      "scope": "composed recurrent window"
+    },
+    {
+      "issue_comment": 7601455610,
+      "new_cases": 3,
+      "scope": "structural evidence accounting"
+    },
+    {
+      "issue_comment": 7601566637,
+      "new_cases": 3,
+      "scope": "parallel control fixture"
+    },
+    {
+      "issue_comment": 7601610588,
+      "new_cases": 2,
+      "scope": "composed parallel control"
+    }
+  ],
+  "reproduction": {
+    "environment": "isolated CPU torch 2.10.0+cpu; OMP_NUM_THREADS=1; stage only listed files and exact external dependency by basename after blob verification",
+    "commands": [
+      "python -B -m unittest -v test_visit_router test_visit_attention test_expert_tied_block test_loop_window test_bridge_window test_cached_window test_cached_generation test_frozen_bridge_integration test_parallel_control test_parallel_integration",
+      "python -B bridge_checkpoint.py --self-test",
+      "python -B frozen_bridge.py --self-test",
+      "python -B preflight_evidence.py --self-test"
+    ],
+    "expected_distinct_cases": 54,
+    "current_combined_run": "NOT_RUN; inherited per-module receipts only"
+  },
+  "control_classification": {
+    "recurrent": "full-prefix and reference incremental cache synthetic evidence",
+    "parallel_nonrecurrent": "full-prefix only; same parameter/visit counts do not establish actual FLOPs or wall-clock equality",
+    "single_pass": "different visit count; not equal-compute control",
+    "decision": "For actual EL03 use a common full-prefix path for paired comparison; separately qualify recurrent cache parity. No parallel-cache implementation unless reviewed need arises; no premature window/axis/arm selection."
+  },
+  "limits": [
+    "No actual model/checkpoint/data reads, GPU dispatch, actual optimizer updates or free generation from this preparation",
+    "No evidence of actual translation gain, deployment memory/latency, native parity or parameter replacement",
+    "Structural accounting is not authenticity or semantic acceptance",
+    "Preserve negative/HOLD receipts and all R2 budget; formal R00/EL01/EL02/EL03 remain gated"
+  ],
+  "l01_external_snapshot": {
+    "issue": 97,
+    "comment": 7601423126,
+    "slot": 65,
+    "total": 192,
+    "terminal": false,
+    "live_source_verified": false
+  }
+}

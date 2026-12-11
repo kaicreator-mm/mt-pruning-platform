@@ -1,0 +1,212 @@
+{
+  "schema": "mt-pruning/r38-r3/r00-preactivation-inventory/v1",
+  "status": "READ_ONLY_SNAPSHOT_NOT_TRANSITION",
+  "reviewed_design": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+  "cpu_preparation": "b156e39028ac85c85147e6d63795fef86829384a",
+  "l01": {
+    "issue": 97,
+    "comment": 7601706334,
+    "slot": 66,
+    "total": 192,
+    "terminal": false,
+    "live_process_verified": false,
+    "action": "preserve existing evaluation; no interrupt or duplicate"
+  },
+  "counts": {
+    "state:done": 4,
+    "state:implementing": 4,
+    "state:planned": 16
+  },
+  "tasks": [
+    {
+      "issue": 93,
+      "title": "[R38-R2-R00] 历史承接与执行切换",
+      "state": "closed",
+      "workflow": "state:done"
+    },
+    {
+      "issue": 94,
+      "title": "[R38-R2-A01] 48层功能与剪枝损失地图",
+      "state": "closed",
+      "workflow": "state:done"
+    },
+    {
+      "issue": 95,
+      "title": "[R38-R2-A02] 缅语语料、分组及评价合同",
+      "state": "open",
+      "workflow": "state:implementing"
+    },
+    {
+      "issue": 96,
+      "title": "[R38-R2-T01] L47数值偏差与限定修复",
+      "state": "closed",
+      "workflow": "state:done"
+    },
+    {
+      "issue": 97,
+      "title": "[R38-R2-L01] Loop窗口与结构筛选",
+      "state": "open",
+      "workflow": "state:implementing"
+    },
+    {
+      "issue": 98,
+      "title": "[R38-R2-L02] Loop状态、Rank及深度",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 99,
+      "title": "[R38-R2-N02] 缅语专用知识与蒸馏数据",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 100,
+      "title": "[R38-R2-N01] 缅语语义单元和索引",
+      "state": "open",
+      "workflow": "state:implementing"
+    },
+    {
+      "issue": 101,
+      "title": "[R38-R2-N03] Engram容量单轴实验",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 102,
+      "title": "[R38-R2-N04] Engram注入层和多层组织",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 103,
+      "title": "[R38-R2-N05] 缅语知识恢复训练与局部部署桥接",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 104,
+      "title": "[R38-R2-M01] Adaptive MoE计算分配分析",
+      "state": "open",
+      "workflow": "state:implementing"
+    },
+    {
+      "issue": 105,
+      "title": "[R38-R2-C03] 联合四臂训练与消融",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 106,
+      "title": "[R38-R2-C01] 独立候选原生技术资格",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 107,
+      "title": "[R38-R2-C02] 联合干预和最小训练预检",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 108,
+      "title": "[R38-R2-C04] 联合原生集成与独立双向质量",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 109,
+      "title": "[R38-R2-M02] 动态专家和循环联合调度",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 110,
+      "title": "[R38-R2-J01] Pareto架构选择",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 111,
+      "title": "[R38-R2-P01] 真实容量替代与压缩",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 112,
+      "title": "[R38-R2-F01] 最终架构冻结",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 113,
+      "title": "[R38-R2-Q01] 独立K128对照及原native200质量",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 114,
+      "title": "[R38-R2-Q02] 独立正式私密人类资格",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 115,
+      "title": "[R38-R2-Z01] 经验、资产与终态收敛",
+      "state": "open",
+      "workflow": "state:planned"
+    },
+    {
+      "issue": 120,
+      "title": "[R38-R2-A02C] 已有语料限定机制验证资格",
+      "state": "closed",
+      "workflow": "state:done"
+    }
+  ],
+  "authority": [
+    {
+      "issue": 94,
+      "receipt": 7552719856,
+      "review": 7552434436,
+      "merge": "503f323c3f0032b5872905946121e48ab44d323d",
+      "scope": "positive scoped layer map; causal functions UNKNOWN, not native equivalence or data admission"
+    },
+    {
+      "issue": 120,
+      "receipt": 7554178279,
+      "review": 7554110717,
+      "merge": "1490a8b8d3374bfbc73371582508c35a98eb48ef",
+      "scope": "ALT110 fit; 144 nontraining eval-only roles; exact task subsets and current JIT required"
+    },
+    {
+      "issue": 95,
+      "receipt": 7594104143,
+      "scope": "HOLD; source recovery and independent qualification pending; keep live authority and claims, no expansion"
+    }
+  ],
+  "preserve": [
+    {
+      "issue": 100,
+      "review": 7576535623,
+      "disposition": "accepted negative evidence only; useful-support HOLD; no N02 release"
+    },
+    {
+      "issue": 104,
+      "review": 7576536346,
+      "disposition": "accepted negative evidence only; policy HOLD; Top8 single visit; no M02 release"
+    },
+    {
+      "issue": 98,
+      "receipt": 7598638046,
+      "head": "0a68499e817358e71329e8a54496c898401d9809",
+      "disposition": "89 CPU fixtures reported; no dispatch/positive qualification"
+    }
+  ],
+  "limitations": [
+    "Search snapshot of 24 matching task issues, not exact native dependency/claim readback or exhaustive budget reconciliation",
+    "GitHub labels and dispositions are separate; open implementing negative-evidence nodes are not positive or automatically terminal",
+    "No claims, issues, labels, roles, DAG or branch activation changed",
+    "Actual R00 must refresh all evidence and claims, reconcile exact budgets, verify authenticated scope and applicability, perform reviewed forward/reverse native DAG materialization after L01 legitimate terminal"
+  ],
+  "experience": "Preserve ongoing authority independently from implementation state; retain negative dispositions without converting evidence acceptance to successor eligibility; stale preactivation snapshots must never be used as transition receipts."
+}
