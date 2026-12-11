@@ -1,0 +1,203 @@
+"""EL03 source-host one-shot controller and worker entry.
+
+No admission receipt is issued here. Only an externally independently reviewed
+exact bundle, current native Claim and authenticated receipt pins may enter.
+The shared lease wrapper owns the transient unit and all cross-project locks.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from packed_entry import digest,pin_file,need
+from bounded_witness_run import durable_json
+
+REPO='kaicreator-mm/mt-pruning-platform'
+LEASE=Path('/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh')
+LEASE_SHA='29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8'
+ROOT=Path('/home/cc/.cache/mt-pruning')
+STATE=ROOT.parent/'v100-shared-lease/lease.json'
+HISTORY=STATE.with_name('history.ndjson')
+LOCKS=(STATE.with_name('lease.lock'),ROOT/'r23-admissions/pipeline.lock',ROOT/'r23-admissions/batch.lock',Path('/home/cc/audio-kg-full-two-r10/manual-full.lock'))
+PLAN_SHA='39cd57ca21a8599405c59b45e9f08658d9e9b548dad46adca5dc55fd5409fca7'
+MAX_MIN=120
+WORKER_SECONDS=6600
+FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930)
+
+def api(path):
+    return json.loads(subprocess.check_output(['gh','api','repos/'+REPO+'/'+path],timeout=20))
+
+def comments(issue):
+    result=[]
+    for page in range(1,11):
+        chunk=api(f'issues/{issue}/comments?per_page=100&page={page}')
+        result.extend(chunk)
+        if len(chunk)<100:return result
+    raise ValueError('comment page limit')
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+def legacy_lease_json(raw):
+    # Known upstream serializer emits extra quotes for empty mt_units only.
+    try:return json.loads(raw)
+    except json.JSONDecodeError:
+        for key in ('mt_units','mt_active_units'):
+            bad='"'+key+'":'+chr(34)*4
+            if raw.count(bad)==1:raw=raw.replace(bad,'"'+key+'":'+chr(34)*2)
+        # status_json also double-quotes the known lock description.
+        raw=re.sub(r'("locks":)""([^"\\\r\n]*)""(?=,)',r'\1"\2"',raw,count=1)
+        return json.loads(raw)
+
+def sha_text(body):
+    import hashlib
+    return hashlib.sha256(body.encode()).hexdigest()
+
+def claim_data(body):
+    prefix='<!-- ads:github -->\n```yaml\n'
+    need(body.startswith(prefix) and body.endswith('\n```'),'claim format')
+    obj=json.loads(body[len(prefix):-4])
+    need(obj['schema']=='ads/github/v3' and obj['kind']=='event','claim envelope')
+    return obj['data']
+
+def validate_ticket(t):
+    need(set(t)=={'head','tree','bundle','bundle_sha256','bundle_files','stage','batch','unit','holder','review_id','claim_id','receipt_pins','native_body_sha256','tokenizer_files'},'ticket schema')
+    for k in ('head','tree'):need(re.fullmatch('[0-9a-f]{40}',t[k]) is not None,'exact git identity')
+    for k in ('bundle_sha256','native_body_sha256'):need(re.fullmatch('[0-9a-f]{64}',t[k]) is not None,'exact digest')
+    for k in ('batch','unit','holder'):need(re.fullmatch('[a-zA-Z0-9_-]{1,100}',t[k]) is not None,'execution identity')
+    need(t['batch'].startswith('r38-r3-el03-') and t['unit']==t['batch'],'unique unit')
+    need(type(t['review_id']) is int and type(t['claim_id']) is int and t['review_id']!=t['claim_id'],'receipt IDs')
+    need(set(t['receipt_pins'])=={str(i) for i in (*FIXED_REFS,t['review_id'],t['claim_id'])},'exact receipt coverage')
+    from hashlib import sha256
+    def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    need(sha256(canonical(t['bundle'])).hexdigest()==t['bundle_sha256'],'bundle digest')
+    need(type(t['bundle_files']) is dict and all(re.fullmatch(r'[a-zA-Z0-9_]+\.py',k) and re.fullmatch('[0-9a-f]{64}',v) for k,v in t['bundle_files'].items()),'manifest syntax')
+    from fit_witness_input import validate_plan
+    b=t['bundle'];need(validate_plan(b['plan'])==PLAN_SHA,'exact plan hash');need(b['plan_sha256']==PLAN_SHA and b['required_context']==253 and b['reserved_limit_mib']==15000,'accepted bounded plan')
+    need(b['plan']['seed']==20261211 and b['plan']['atol']==.002 and b['plan']['rtol']==0 and [r['tokens'] for r in b['plan']['rows']]==[253,249],'fixed rows and tolerances')
+    need(b['assets']['model_sha256']=='a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170' and b['assets']['model_bytes']==11294002976,'model identity')
+    need(b['bridge']['sha256']=='d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6','bridge identity')
+    need(Path(t['stage']).is_absolute() and Path(t['stage']).is_relative_to(ROOT) and Path(__file__).resolve().parent==Path(t['stage']),'source stage')
+    need(set(t['tokenizer_files'].values())=={'ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7','3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f'},'tokenizer pins')
+    return t
+
+def authenticate(t):
+    validate_ticket(t)
+    issue=api('issues/127')
+    need(issue['state']=='open' and 'state:implementing' in [x['name'] for x in issue['labels']] and sha_text(issue['body'])==t['native_body_sha256'],'live task contract')
+    deps=api('issues/127/dependencies/blocked_by')
+    need([x['number'] for x in deps]==[126] and api('issues/126')['state']=='closed','EL02 terminal dependency')
+    head=api('git/ref/heads/task/r38-r3-el03')['object']['sha']
+    need(head==t['head'] and api('git/commits/'+head)['tree']['sha']==t['tree'],'current exact head/tree')
+    bodies={}
+    for k,h in t['receipt_pins'].items():
+        v=api('issues/comments/'+k);need(sha_text(v['body'])==h,'receipt drift '+k);bodies[k]=v['body']
+    review=bodies[str(t['review_id'])]
+    import hashlib
+    manifest_sha=hashlib.sha256(json.dumps(t['bundle_files'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    need('STAGE_MANIFEST_SHA256='+manifest_sha in review.splitlines(),'reviewed stage manifest')
+    need('SOURCE_STAGE='+t['stage'] in review.splitlines(),'reviewed source stage')
+    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
+    claim=claim_data(bodies[str(t['claim_id'])])
+    need(claim['event']=='DISPATCH_CLAIMED' and claim['dispatch_state']=='CLAIMED' and claim['sha']==head and claim['task']=='#127','exact live claim')
+    need(claim['dispatch']['repository']==REPO and claim['dispatch']['branch']=='task/r38-r3-el03' and claim['dispatch']['requested_head_sha']==head,'claim target')
+    need('BUNDLE_SHA256='+t['bundle_sha256'] in claim['reason'] and 'BATCH='+t['batch'] in claim['reason'],'claim scope')
+    # No newer event for this dispatch may terminate or supersede the claim.
+    for c in comments(127):
+        if c['id']>t['claim_id'] and c['body'].startswith('<!-- ads:github -->'):
+            d=claim_data(c['body'])
+            need(d.get('dispatch_id')!=claim['dispatch_id'],'later dispatch event')
+    hold=api('issues/95')
+    need(hold['state']=='open' and 'state:implementing' in [x['name'] for x in hold['labels']],'A02 live authority')
+    need(comments(95)[-1]['id']==7594104143,'A02 authority changed')
+    for n in (94,120):
+        x=api(f'issues/{n}')
+        need(x['state']=='closed' and 'state:done' in [a['name'] for a in x['labels']],'CORE_LIMITED authority changed')
+    return True
+
+def verify_stage(t):
+    stage=Path(t['stage'])
+    need(stage.resolve()==stage and stage.is_dir(),'immutable stage directory')
+    files=t['bundle_files']
+    need(type(files) is dict and bool(files) and set(files)=={p.name for p in stage.glob('*.py')},'complete staged Python manifest')
+    for name,h in sorted(files.items()):pin_file(stage/name,h)
+    for path,h in t['tokenizer_files'].items():pin_file(Path(path).resolve(),h)
+    pin_file(LEASE,LEASE_SHA)
+    return True
+
+def lease_live(t):
+    try:
+        a=legacy_lease_json(STATE.read_text())
+        need(a['project']=='mt-pruning-platform' and a['kind']=='gpu' and a['batch']==t['batch'] and a['unit']==t['unit'] and a['holder']==t['holder'] and a['max_minutes']==MAX_MIN,'live lease identity')
+        need(set(a['locks_held'])=={'shared','mt-pipeline','mt-batch','akg-manual-full'},'lease lock contract')
+        need('/'+t['unit']+'.service' in Path('/proc/self/cgroup').read_text(),'worker unit identity')
+        for lock in LOCKS:need(lock.is_file() and subprocess.run(['flock','-n',str(lock),'true'],timeout=3).returncode==1,'live lock')
+        deadline=datetime.datetime.fromisoformat(a['deadline_utc'].replace('Z','+00:00')).timestamp()
+        need(time.time()<deadline,'lease deadline')
+        return True
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError):return False
+
+def matching_release(t,lines):
+    events=[]
+    for line in lines:
+        if not line.strip():continue
+        # Ignore unrelated historical records before parsing.
+        if '"batch":"'+t['batch']+'"' not in line:continue
+        a=legacy_lease_json(line)
+        need(a.get('batch')==t['batch'] and a.get('unit')==t['unit'] and a.get('holder')==t['holder'] and a.get('project')=='mt-pruning-platform' and a.get('kind')=='gpu','release identity')
+        events.append(a)
+    need([x['event'] for x in events]==['acquire','release'],'exact one acquire and release')
+    a,r=events
+    need(a['max_minutes']==MAX_MIN and a['gpu_used_mib']==0,'lease acquire')
+    need(r['tree_terminated'] is True and r['control_pid']=='0' and r['sub_state'] in ('exited','dead','failed'),'release tree')
+    need(type(r['wall_ms']) is int and 0<=r['wall_ms']<=MAX_MIN*60000,'lease wall bound')
+    return r
+
+def worker(t,ticket,expected,out):
+    need(authenticate(t) and verify_stage(t) and lease_live(t),'worker authority')
+    from technical_worker import run_worker
+    began=time.monotonic()
+    a=legacy_lease_json(STATE.read_text())
+    lease_remaining=datetime.datetime.fromisoformat(a['deadline_utc'].replace('Z','+00:00')).timestamp()-time.time()
+    deadline=began+min(WORKER_SECONDS-15,lease_remaining-120)
+    need(deadline>began,'worker deadline')
+    # Remote receipts verified at entry, exact local ticket and lease at each
+    # checkpoint; controller reauthenticates GitHub after worker exits.
+    def auth():return digest(ticket)==expected and lease_live(t)
+    return run_worker(t['bundle'],expected_bundle_sha256=t['bundle_sha256'],authenticate=auth,lease_check=lambda:lease_live(t),deadline_monotonic=deadline,output=out)
+
+def controller(t,ticket,expected,out):
+    need(authenticate(t) and verify_stage(t),'controller authority')
+    # Check unique unit and batch before reservation; no automatic reacquire.
+    need(not any('"batch":"'+t['batch']+'"' in line for line in HISTORY.read_text().splitlines()),'batch already consumed')
+    out.mkdir(mode=0o700,parents=False,exist_ok=False)
+    durable_json(out/'controller-attempt.json',dict(batch=t['batch'],ticket_sha256=expected,status='RESERVED_NO_REPLAY'))
+    command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',sys.executable,'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
+    rc=None
+    try:
+        rc=subprocess.run(command).returncode
+        release=matching_release(t,HISTORY.read_text().splitlines())
+        status=legacy_lease_json(subprocess.check_output([str(LEASE),'status'],text=True,timeout=20))
+        need(status['lease'] is None and status['locks_all_free']==1 and status['gpu_used_mib']==0 and status['gpu_compute_apps']==0 and status['mt_procs']==0 and status['mt_active_units']=='','post-release resource not quiescent')
+        need(rc==0 and release['rc']==0,'worker nonzero')
+        terminal=read_json(out/'worker/terminal.json')
+        need(terminal['status']=='COMPUTE_COMPLETE_RELEASE_UNVERIFIED' and terminal['bundle_sha256']==t['bundle_sha256'] and terminal['completed_rows']==2 and terminal['observed_max_context']==253,'worker result')
+        need(authenticate(t),'post-run authority drift')
+        durable_json(out/'controller-terminal.json',dict(status='ACTUAL_COMPUTE_AND_RELEASE_EVIDENCE_PENDING_INDEPENDENT_ACCEPTANCE',release=release,post_release=status,worker_terminal_sha256=digest(out/'worker/terminal.json')))
+    except Exception as e:
+        durable_json(out/'controller-terminal.json',dict(status='HOLD_NO_REPLAY',return_code=rc,error_type=type(e).__name__,reason=str(e)))
+        raise
+
+def main():
+    a=argparse.ArgumentParser()
+    a.add_argument('mode',choices=['controller','worker'])
+    a.add_argument('--ticket',type=Path,required=True);a.add_argument('--sha256',required=True);a.add_argument('--output',type=Path,required=True)
+    x=a.parse_args();os.umask(0o077)
+    ticket=pin_file(x.ticket,x.sha256);t=validate_ticket(read_json(ticket))
+    (controller if x.mode=='controller' else worker)(t,ticket,x.sha256,x.output)
+if __name__=='__main__':main()

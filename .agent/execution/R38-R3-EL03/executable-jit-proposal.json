@@ -1,0 +1,161 @@
+{
+  "bundle": {
+    "assets": {
+      "model_bytes": 11294002976,
+      "model_path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+      "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "parser_dir": "/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/gguf-py",
+      "parser_pins": {
+        "gguf/__init__.py": "3ccfc0104cd7ea88c6028743b7bf3f2c89b5f474425de03a217a6072320d7c2f",
+        "gguf/constants.py": "3e637e339284da81df558c83b9aa4efb9ca3106cf983da15da67766a5d9118db",
+        "gguf/gguf.py": "f0c0eeedad0911784b52ffed8e162a0eb5ae6d535ce35705bc16196e46597a72",
+        "gguf/gguf_reader.py": "9501f9df1f81ba5697600e5ee668c82588945d558e0974e506011af64cd76e7c",
+        "gguf/gguf_writer.py": "f3f74557d3cba35956b3f233b57c3f7cc8837a14799c12bdd284073621d70830",
+        "gguf/lazy.py": "dbcf8b7376284ab2d920103657cc52c1c62e93fec3856a08a1ae638394e6a7c1",
+        "gguf/metadata.py": "7cedac3b8457271a3f58e5531a7e6958fdecb9ea072f7895ba5d7f6693c9db29",
+        "gguf/quants.py": "f896726209ba8c91afd083dd87031c2d39dc4ef6a78e8a6c12763eeb8ed6ff84",
+        "gguf/scripts/gguf_convert_endian.py": "6ecc8d50c30fa0f3056c666795bcb23ed1de82aad45f86433b9855ce9b546c31",
+        "gguf/scripts/gguf_dump.py": "d8b8fc28e96d15d8a4d6f05cdff4a747f5a06f31172efee9dfc971998ed0203f",
+        "gguf/scripts/gguf_editor_gui.py": "6e9d70e850268fff5d4108d9ecbc2b4d90e70b61f08e71f7d37ac20916d854bb",
+        "gguf/scripts/gguf_hash.py": "9f277c9338d12a73857a4e54683d7da4d5de01531751f14401267c9289e4197f",
+        "gguf/scripts/gguf_new_metadata.py": "972499d35957b4721b9243828d5547d1c84def8d4e6fc641887c6578bf765255",
+        "gguf/scripts/gguf_set_metadata.py": "c8612a7109428a677ea55976dd5eeed6088934ddef7ef01246a5bc7a6e585b3b",
+        "gguf/tensor_mapping.py": "2556159a10103798e0eb8ff043a37fed657d2efc188754433e8ce457303fbf6f",
+        "gguf/utility.py": "da920e2c62166ec9f30e407e9fb35ec29fda671310ffbf0f8ce856b62f1c70d7",
+        "gguf/vocab.py": "fce519b621f873213973c8186b010d7c41d6bb22134e411c8d47bf3a3e63f807"
+      },
+      "runtime_dir": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2"
+    },
+    "bridge": {
+      "arm": "L3_LOOP",
+      "path": "/home/cc/.cache/mt-pruning/r38-r2-l01-matched-v1/runs/L3_LOOP/22.pt",
+      "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+      "sha256": "d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6"
+    },
+    "fit_source": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v1/prepare_inputs.py",
+    "fit_stage": "/home/cc/.cache/mt-pruning/r38-r2-l01-matched-v1",
+    "plan": {
+      "arms": [
+        "SINGLE",
+        "SHARED",
+        "PAR_ROUTER",
+        "LOOP_ROUTER"
+      ],
+      "atol": 0.002,
+      "axis": "router",
+      "max_context": 2048,
+      "rank": 4,
+      "rows": [
+        {
+          "direction": "my-zh",
+          "group": "ALT_ARTICLE:88841",
+          "response_start": 229,
+          "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+          "tokens": 253
+        },
+        {
+          "direction": "zh-my",
+          "group": "ALT_ARTICLE:181212",
+          "response_start": 59,
+          "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+          "tokens": 249
+        }
+      ],
+      "rtol": 0.0,
+      "scope": "CORE_LIMITED",
+      "seed": 20261211,
+      "source_plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+      "source_role_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+      "window": "L3"
+    },
+    "plan_sha256": "39cd57ca21a8599405c59b45e9f08658d9e9b548dad46adca5dc55fd5409fca7",
+    "required_context": 253,
+    "reserved_limit_mib": 15000
+  },
+  "bundle_files": {
+    "arm_meter.py": "0f23ac5e5a5c6b0c3c322f296f5624376860c32d16d92ba0173e094230fb6ab7",
+    "bounded_witness_run.py": "51c0f5b38f2bbbe02ac0c888d439bfd7da42a69542364d7f2ecc53116b6ae26d",
+    "bridge_checkpoint.py": "d5cd3f4acee1687bfd7e6bedb7cb0745af347380c8fb26e9962344b33b8283fe",
+    "cached_generation.py": "e5262fb4fd35c80b67364af03b7db7e476f6e0478567edc70c51a5772eadb6be",
+    "cached_window.py": "9b4da2bbcaffd80b6fc8dafca281356c6087cd399fcbe8e04fe550172a7a70cc",
+    "el03_zero_update.py": "8707541a2a0822358205e5e500f8e160761625d1633e53eb85a6ae4881859675",
+    "expert_tied_block.py": "b6d8b290187612ddf127c01e8c8c2da247c30457050e93ebba3cb5cb20605bb7",
+    "fit_witness_input.py": "6c86b868a5b37b1d52f21807643afe5e6966c8c4f1e7a6f17cef7d04ad70e119",
+    "four_arm_witness.py": "3f62bcbe2377970de761be551600de1288639373c25a0f269361e053c249a444",
+    "frozen_bridge.py": "9ac09e268ac8993fdad249036c4107aa0e88abe7da7edcb8c2b650246ae92e0e",
+    "live_entry.py": "dc37b9edbcea3f48c490117bf7cc447d6759d045f10281582ffee9c685bddb99",
+    "loop_window.py": "28f1668dad892864bd44ac75cac528bb4493156ce158c289d137f49c2d4ce461",
+    "matched_loop.py": "4bad225ee64cd1810c9f733734413f6fa6e8274aaa9c58764cdc5188149f6660",
+    "packed_entry.py": "07a256d4421e2b07a7fb65dd432ba049d8be26a7e1dc3eb290701b18d07bb528",
+    "parallel_control.py": "81688a5e58a837059f704d985a2a2f130e5ac3ce2ce0391d4b5bf1309605685a",
+    "preflight_evidence.py": "17cf896491835169c4b3528868844a596f14fa6234587980e456dc9e3dc802e9",
+    "prepare_inputs.py": "9ec5619ffef6016c844063453828432110c3b3275cdf2738dde50915437155d4",
+    "route_storage_witness.py": "f28d7904c2446ddd76cca7daf992dc1fb914c125f02765cc84934c0461198925",
+    "technical_worker.py": "53c4ab64ff728fbc8028adc3d3bcaacf15a7d7cf0d67146b7ad7900c36c2e3d6",
+    "test_arm_meter.py": "68952fbc907ca6045ed20a81c457fe6aa3d962b4e207c9ee302804d51fb8ccda",
+    "test_bounded_witness_run.py": "3ea968a497260c50c3014d9295fc7736f56453a1a6b8da7040954c88ae15a75d",
+    "test_bridge_window.py": "592773378df53fa329bfcb5f197f2882264d5b8e2257a394d35a098af4ee13cc",
+    "test_cached_generation.py": "62a92b0c8093948122a0a86c64a0926c0bdfa96276d43a72cffa2dbec0909670",
+    "test_cached_window.py": "26d2e576559ad23534d8d91d61a4f80c87fcbe9d4b8ca14a57338d51b2a8b465",
+    "test_checkpoint_window.py": "b9855560a56f676d9f406a45ce23afa82922ea6202a84c5da60de79b6967aec0",
+    "test_el03_zero_update.py": "e41973e1b8d0af5338cdaa1ddbc4341a98a0559353a542feeeffac5c406b7be3",
+    "test_expert_tied_block.py": "4a8ad3e672913168ccc1eaab098e2724215d32749f9637870adea481055a0454",
+    "test_fit_witness_input.py": "ea6e6a60ab8464c74ab79d511dc623ee70c9aae6d1a829970cd46bcc7ac5de88",
+    "test_four_arm_witness.py": "ed7a493cf6e8e829fc86856cf9ec5999521ac785a8bec165840e2a0e6802f379",
+    "test_frozen_bridge_integration.py": "15be0d853930b3ac94b34590324ea44ec9b18d5411c62d441e505650008906aa",
+    "test_live_entry.py": "6594d01b6018ea2cc0c86e9028698f56fe6567d2edd464f229569b2b0939b1c9",
+    "test_loop_window.py": "805b0c7a82bee8006ebdca1e3bee39fd4bb05de970f347aa05f6ae99f08bc128",
+    "test_packed_entry.py": "c33312e5cadeba51072316bcb81f0c4885b7081eb1811f7a47d42eee84aac3ff",
+    "test_parallel_control.py": "daa15e896b05d09253b1c95fc2ba9072f03c1941d8a63c6d2a741be1922fb4e7",
+    "test_parallel_integration.py": "f8e68a7d6977696904c89803265353fd26358549dcf7648aeb0e9d60eac1ca9e",
+    "test_route_storage_witness.py": "5f9d7c77cdae1df6752e1bab3d9d5ab3213fa76a173fef0087abbd5315fa807f",
+    "test_technical_worker.py": "6a1ffaf9fd840dbbe62bd5734d4c861197a76d7fab83b36cb7cd4944a374d206",
+    "test_visit_attention.py": "4bf96893d814270f83b4506e251d41b4f2d26c8afdc7d154764d34c3388bdafd",
+    "test_visit_router.py": "1d73e676ff537e3eaa93b6524aa0773c9b564ed4a2212714d555e8a6cd928afe",
+    "visit_attention.py": "25e5662b7d0c01c875e79bcc914286de65646b7f012edc33ef960347b378cd2a",
+    "visit_router.py": "16955e738c90a5b77aadf82125b1fc4589692d20661355a1427d15896961eabc"
+  },
+  "bundle_sha256": "367e2d495d77bcf7a2ee027fde4ed7c934bf950574469dc92598eda926148f99",
+  "caps": {
+    "arms": 4,
+    "free_generation": 0,
+    "rows": 2,
+    "updates": 0
+  },
+  "hard_worker_seconds": 6600,
+  "lease_minutes": 120,
+  "lease_script": "/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh",
+  "lease_sha256": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+  "native_body_sha256": "99cd02b3ef95240d11e03b32c49c7d81e0f67db35782e1921bbcf862b1f06888",
+  "python": "/home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
+  "receipt_pins": {
+    "7552719856": "864d6ba29c5a3690cc2233424da4882caa8c66e649f128adff5efd1fefdbdf66",
+    "7554178279": "eefa319e07ce6ab3696edb59d13a7b691a3167597ceb17fe387bbf0a6c3b8bbb",
+    "7594104143": "36862c61373324464d9deb26bfd085b0340643afc37545141e3842e136e08d7c",
+    "7611284674": "65ed4a7076392b205e284b48e2b2bbc566bcd9642040815eae91957d40834a63",
+    "7613248930": "f14db9eddcf266878bf6026de8849f0cf1096beb69f0b123163e6050be125c73",
+    "7616129933": "b176ffd36701db2c1466d6f020262d4b355b547e66064de03cbce27c84256f8d",
+    "7616252652": "02898bdf48329e1cb67ec5d5698a9958598bc24dca98bf271b5eb64b9e4194f0",
+    "7616484355": "cde37c4499a2d2742f39d17155f86c557aaa3beb13c970d7f64c185fc26978a2"
+  },
+  "required_live": [
+    "independent exact final review; live exact claim binds bundle and batch",
+    "append review/claim receipt pins and final head/tree to ticket",
+    "unique non-existing batch and output root",
+    "source live locks and GPU quiescent",
+    "actual source fit file SHA checks only inside admitted worker",
+    "actual external release receipt and independent actual technical result"
+  ],
+  "source_SHA256SUMS_sha256": "8cd21834622b0c6b3dc6f07c666a0f745de03f0e5b369c9d1a374688dfbb53bc",
+  "source_identity_jobs": [
+    "job_01M9J90JRS00F3XSH6WSZ5CCSB",
+    "job_01M9J94FJJ00R3PTBATR0E9RB7"
+  ],
+  "stage": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v1",
+  "stage_manifest_sha256": "693f72dace806192956dcb38e7dd0d3f736542ada2fc5af2cf3db3b90ac12645",
+  "status": "EXECUTABLE_JIT_PROPOSED_PENDING_INDEPENDENT_REVIEW_NO_CLAIM",
+  "tokenizer_files": {
+    "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06/tokenizer.json": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+    "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06/tokenizer_config.json": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f"
+  }
+}
