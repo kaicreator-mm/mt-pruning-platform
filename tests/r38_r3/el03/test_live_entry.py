@@ -22,3 +22,8 @@ class Tests(unittest.TestCase):
         body='<!-- ads:github -->\n```yaml\n'+json.dumps(dict(schema='ads/github/v3',kind='event',data=d))+'\n```'
         self.assertEqual(claim_data(body),d)
         with self.assertRaises(ValueError):claim_data('fixture')
+    def test_worker_and_controller_are_distinct(self):
+        from live_entry import CONTROLLER_PYTHON,WORKER_PYTHON
+        self.assertEqual(str(CONTROLLER_PYTHON),'/usr/bin/python3')
+        self.assertTrue(str(WORKER_PYTHON).startswith('/home/cc/.cache/mt-pruning/'))
+        self.assertNotEqual(CONTROLLER_PYTHON,WORKER_PYTHON)

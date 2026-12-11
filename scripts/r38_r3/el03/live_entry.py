@@ -25,6 +25,10 @@ STATE=ROOT.parent/'v100-shared-lease/lease.json'
 HISTORY=STATE.with_name('history.ndjson')
 LOCKS=(STATE.with_name('lease.lock'),ROOT/'r23-admissions/pipeline.lock',ROOT/'r23-admissions/batch.lock',Path('/home/cc/audio-kg-full-two-r10/manual-full.lock'))
 PLAN_SHA='39cd57ca21a8599405c59b45e9f08658d9e9b548dad46adca5dc55fd5409fca7'
+CONTROLLER_PYTHON=Path('/usr/bin/python3')
+CONTROLLER_PYTHON_SHA='52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'
+WORKER_PYTHON=ROOT/'r29-k64-qlora-feas-v1/venv/bin/python'
+WORKER_PYTHON_SHA='859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c'
 MAX_MIN=120
 WORKER_SECONDS=6600
 FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930)
@@ -128,6 +132,8 @@ def verify_stage(t):
     for name,h in sorted(files.items()):pin_file(stage/name,h)
     for path,h in t['tokenizer_files'].items():pin_file(Path(path).resolve(),h)
     pin_file(LEASE,LEASE_SHA)
+    pin_file(CONTROLLER_PYTHON.resolve(),CONTROLLER_PYTHON_SHA)
+    pin_file(WORKER_PYTHON.resolve(),WORKER_PYTHON_SHA)
     return True
 
 def lease_live(t):
@@ -158,7 +164,15 @@ def matching_release(t,lines):
     need(type(r['wall_ms']) is int and 0<=r['wall_ms']<=MAX_MIN*60000,'lease wall bound')
     return r
 
+def check_interpreter(mode):
+    expected=CONTROLLER_PYTHON if mode=='controller' else WORKER_PYTHON
+    sha=CONTROLLER_PYTHON_SHA if mode=='controller' else WORKER_PYTHON_SHA
+    need(Path(sys.executable)==expected,'exact mode interpreter')
+    pin_file(expected.resolve(),sha)
+    if mode=='controller':need('torch' not in sys.modules,'controller must remain CPU-only')
+
 def worker(t,ticket,expected,out):
+    check_interpreter('worker')
     need(authenticate(t) and verify_stage(t) and lease_live(t),'worker authority')
     from technical_worker import run_worker
     began=time.monotonic()
@@ -172,12 +186,13 @@ def worker(t,ticket,expected,out):
     return run_worker(t['bundle'],expected_bundle_sha256=t['bundle_sha256'],authenticate=auth,lease_check=lambda:lease_live(t),deadline_monotonic=deadline,output=out)
 
 def controller(t,ticket,expected,out):
+    check_interpreter('controller')
     need(authenticate(t) and verify_stage(t),'controller authority')
     # Check unique unit and batch before reservation; no automatic reacquire.
     need(not any('"batch":"'+t['batch']+'"' in line for line in HISTORY.read_text().splitlines()),'batch already consumed')
     out.mkdir(mode=0o700,parents=False,exist_ok=False)
     durable_json(out/'controller-attempt.json',dict(batch=t['batch'],ticket_sha256=expected,status='RESERVED_NO_REPLAY'))
-    command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',sys.executable,'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
+    command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',str(WORKER_PYTHON),'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
     rc=None
     try:
         rc=subprocess.run(command).returncode
@@ -193,7 +208,19 @@ def controller(t,ticket,expected,out):
         durable_json(out/'controller-terminal.json',dict(status='HOLD_NO_REPLAY',return_code=rc,error_type=type(e).__name__,reason=str(e)))
         raise
 
+def controller_probe():
+    # Read-only live guard probe; no ticket/Claim, no lease acquisition.
+    check_interpreter('controller')
+    pin_file(LEASE,LEASE_SHA)
+    before=legacy_lease_json(subprocess.check_output([str(LEASE),'status'],text=True,timeout=20))
+    argv=Path('/proc/self/cmdline').read_bytes().split(b'\0')
+    need(argv[0].decode()==str(CONTROLLER_PYTHON),'actual controller argv')
+    after=legacy_lease_json(subprocess.check_output([str(LEASE),'status'],text=True,timeout=20))
+    print(json.dumps(dict(pid=os.getpid(),argv0=argv[0].decode(),executable=sys.executable,pre=before,post=after,torch_imported='torch' in sys.modules),sort_keys=True))
+
 def main():
+    if sys.argv[1:]==['controller-probe']:
+        controller_probe();return
     a=argparse.ArgumentParser()
     a.add_argument('mode',choices=['controller','worker'])
     a.add_argument('--ticket',type=Path,required=True);a.add_argument('--sha256',required=True);a.add_argument('--output',type=Path,required=True)

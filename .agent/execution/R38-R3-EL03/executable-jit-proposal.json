@@ -32,7 +32,7 @@
       "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
       "sha256": "d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6"
     },
-    "fit_source": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v1/prepare_inputs.py",
+    "fit_source": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v2/prepare_inputs.py",
     "fit_stage": "/home/cc/.cache/mt-pruning/r38-r2-l01-matched-v1",
     "plan": {
       "arms": [
@@ -83,7 +83,7 @@
     "fit_witness_input.py": "6c86b868a5b37b1d52f21807643afe5e6966c8c4f1e7a6f17cef7d04ad70e119",
     "four_arm_witness.py": "3f62bcbe2377970de761be551600de1288639373c25a0f269361e053c249a444",
     "frozen_bridge.py": "9ac09e268ac8993fdad249036c4107aa0e88abe7da7edcb8c2b650246ae92e0e",
-    "live_entry.py": "dc37b9edbcea3f48c490117bf7cc447d6759d045f10281582ffee9c685bddb99",
+    "live_entry.py": "aa29aea455ce55559ca3c8fa27c5f417dd72206b05af95dc845a47832e00cdb8",
     "loop_window.py": "28f1668dad892864bd44ac75cac528bb4493156ce158c289d137f49c2d4ce461",
     "matched_loop.py": "4bad225ee64cd1810c9f733734413f6fa6e8274aaa9c58764cdc5188149f6660",
     "packed_entry.py": "07a256d4421e2b07a7fb65dd432ba049d8be26a7e1dc3eb290701b18d07bb528",
@@ -103,7 +103,7 @@
     "test_fit_witness_input.py": "ea6e6a60ab8464c74ab79d511dc623ee70c9aae6d1a829970cd46bcc7ac5de88",
     "test_four_arm_witness.py": "ed7a493cf6e8e829fc86856cf9ec5999521ac785a8bec165840e2a0e6802f379",
     "test_frozen_bridge_integration.py": "15be0d853930b3ac94b34590324ea44ec9b18d5411c62d441e505650008906aa",
-    "test_live_entry.py": "6594d01b6018ea2cc0c86e9028698f56fe6567d2edd464f229569b2b0939b1c9",
+    "test_live_entry.py": "c5a5966de4eae1cda7efcb8aa527d287b45ed35c1a29678938bd97b89f34ea30",
     "test_loop_window.py": "805b0c7a82bee8006ebdca1e3bee39fd4bb05de970f347aa05f6ae99f08bc128",
     "test_packed_entry.py": "c33312e5cadeba51072316bcb81f0c4885b7081eb1811f7a47d42eee84aac3ff",
     "test_parallel_control.py": "daa15e896b05d09253b1c95fc2ba9072f03c1941d8a63c6d2a741be1922fb4e7",
@@ -115,18 +115,21 @@
     "visit_attention.py": "25e5662b7d0c01c875e79bcc914286de65646b7f012edc33ef960347b378cd2a",
     "visit_router.py": "16955e738c90a5b77aadf82125b1fc4589692d20661355a1427d15896961eabc"
   },
-  "bundle_sha256": "367e2d495d77bcf7a2ee027fde4ed7c934bf950574469dc92598eda926148f99",
+  "bundle_sha256": "2b90468a2749ead1d823e1f9e92a3bdcf646805e05f6754b53c7e24879c34864",
   "caps": {
     "arms": 4,
     "free_generation": 0,
     "rows": 2,
     "updates": 0
   },
+  "controller_python": "/usr/bin/python3",
+  "controller_python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
   "hard_worker_seconds": 6600,
   "lease_minutes": 120,
   "lease_script": "/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh",
   "lease_sha256": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
   "native_body_sha256": "99cd02b3ef95240d11e03b32c49c7d81e0f67db35782e1921bbcf862b1f06888",
+  "p1_review": "#127/7617193274",
   "python": "/home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
   "receipt_pins": {
     "7552719856": "864d6ba29c5a3690cc2233424da4882caa8c66e649f128adff5efd1fefdbdf66",
@@ -146,16 +149,17 @@
     "actual source fit file SHA checks only inside admitted worker",
     "actual external release receipt and independent actual technical result"
   ],
-  "source_SHA256SUMS_sha256": "8cd21834622b0c6b3dc6f07c666a0f745de03f0e5b369c9d1a374688dfbb53bc",
+  "source_SHA256SUMS_sha256": "3c2866ad5272a8ab01b5286d213639fdca6eab7b80006f7320fd29e0176714e6",
   "source_identity_jobs": [
     "job_01M9J90JRS00F3XSH6WSZ5CCSB",
     "job_01M9J94FJJ00R3PTBATR0E9RB7"
   ],
-  "stage": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v1",
-  "stage_manifest_sha256": "693f72dace806192956dcb38e7dd0d3f736542ada2fc5af2cf3db3b90ac12645",
-  "status": "EXECUTABLE_JIT_PROPOSED_PENDING_INDEPENDENT_REVIEW_NO_CLAIM",
+  "stage": "/home/cc/.cache/mt-pruning/r38-r3-el03-executable-v2",
+  "stage_manifest_sha256": "e809a4caa9e7e7156d37f9f747207f203fc20d6810988ccd48b4f8e2351f0e48",
+  "status": "EXECUTABLE_JIT_P1_DELTA_PROPOSED_NO_CLAIM",
   "tokenizer_files": {
     "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06/tokenizer.json": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
     "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06/tokenizer_config.json": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f"
-  }
+  },
+  "worker_python_sha256": "859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c"
 }
