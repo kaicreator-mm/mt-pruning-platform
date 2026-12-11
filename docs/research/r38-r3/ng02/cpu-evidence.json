@@ -1,0 +1,50 @@
+{
+  "accounting": {
+    "cpu_fp16_resident_if_single_copy": 6295552,
+    "cpu_fp32_resident_if_single_copy": 12591104,
+    "cpu_plus_gpu_mixed_if_separate_fp32_cpu_copy": 69251072,
+    "excludes": [
+      "allocator/serialization overhead",
+      "activation/checkpoint workspace",
+      "index and segment tensors",
+      "base model and optimizer framework metadata"
+    ],
+    "fp16_weights": 6295552,
+    "fp32_adam_moments": 25182208,
+    "fp32_gradient": 12591104,
+    "fp32_master": 12591104,
+    "fp32_training_state": 50364416,
+    "fp32_weights": 12591104,
+    "history_max_token_ids_per_sequence": 2,
+    "linear_macs_per_token": 524288,
+    "minimum_deploy_reclaim_fp16": 6295552,
+    "mixed_training_state_conservative": 56659968,
+    "parameters": 3147776,
+    "table_parameters": 2621440
+  },
+  "actual_data_qualification": "HOLD",
+  "actual_fit_rows_read": 0,
+  "actual_model_arms": 0,
+  "claim": "#134/7619428775",
+  "files": [
+    {
+      "path": "scripts/r38_r3/ng02/memory.py",
+      "sha256": "21e4951736789a9bdf3effadc11b736dffd48e783b8c31cbb35c011a6c323abb"
+    },
+    {
+      "path": "tests/r38_r3/ng02/test_memory.py",
+      "sha256": "e600d1fc63fc3fbd97d30c3920c4abfb224acd206da4e683b366c1b4de1ca810"
+    }
+  ],
+  "free_generation_requests": 0,
+  "gpu_used": false,
+  "ng01_terminal": "#133/7619390979",
+  "ng03_admission": "HOLD",
+  "optimizer_updates": 0,
+  "source_job": "job_01M9JF1T5V00Z5BV5S475RKY2S",
+  "source_log_sha256": "3b604e70e5bc63621ebace8f20220f875c528ea4f479ae42da3eb763b390e83c",
+  "status": "ACTUAL_SYNTHETIC_CPU_IMPLEMENTATION_PASS_ACTUAL_DATA_HOLD",
+  "test_passed": 7,
+  "test_total": 7,
+  "wall_seconds": 0.069
+}
