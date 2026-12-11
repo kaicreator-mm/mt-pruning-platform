@@ -1,0 +1,110 @@
+{
+  "actual_free_generation_requests": 0,
+  "actual_model_loaded": false,
+  "actual_optimizer_updates": 0,
+  "checkpoint_reuse": "0c32e4b50cc87bc298b263b1519aa90a087794ca",
+  "claim": {
+    "claim": 7614111857,
+    "jit_head": "b0b7cd26e19de08c8ff2ad9dedeac7b006494813",
+    "request": 7614111390
+  },
+  "cpu_environment": "V100 host CPU only; CUDA_VISIBLE_DEVICES empty; PyTorch 2.5.1+cu121; OMP/MKL=1; nice10; separate temporary import directory",
+  "cpu_regression": {
+    "log_sha256": "6ddf0a0f12e683abfe2b8e36901bfacf15c6bc7c844f60c0440778ef0c407d5c",
+    "passed": 31,
+    "total": 31,
+    "wall_seconds": 14.29
+  },
+  "design_regression": {
+    "passed": 7,
+    "total": 7
+  },
+  "external_dependency": {
+    "blob": "93ce46cee72fd04e50b51defd13cd39a78076bd6",
+    "commit": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "path": "scripts/r38_r2/l01/matched_loop.py"
+  },
+  "files": [
+    {
+      "git_blob_sha1": "435c833fdf2329ff8a950f65d246b44d0867e74e",
+      "path": "scripts/r38_r3/el02/cached_generation.py",
+      "sha256": "e5262fb4fd35c80b67364af03b7db7e476f6e0478567edc70c51a5772eadb6be"
+    },
+    {
+      "git_blob_sha1": "0fe85a51e9f62089b7919b864a2bf9842c5456ed",
+      "path": "scripts/r38_r3/el02/cached_window.py",
+      "sha256": "9b4da2bbcaffd80b6fc8dafca281356c6087cd399fcbe8e04fe550172a7a70cc"
+    },
+    {
+      "git_blob_sha1": "e58a06b372b75eafb62cff41867cbe88f4aad843",
+      "path": "scripts/r38_r3/el02/expert_tied_block.py",
+      "sha256": "b6d8b290187612ddf127c01e8c8c2da247c30457050e93ebba3cb5cb20605bb7"
+    },
+    {
+      "git_blob_sha1": "eb73bd5f89861580bc9a0598d34acd1a78c0b954",
+      "path": "scripts/r38_r3/el02/loop_window.py",
+      "sha256": "28f1668dad892864bd44ac75cac528bb4493156ce158c289d137f49c2d4ce461"
+    },
+    {
+      "git_blob_sha1": "12d0d567772dba5b2627e062c37eef8ba59218f0",
+      "path": "scripts/r38_r3/el02/visit_attention.py",
+      "sha256": "25e5662b7d0c01c875e79bcc914286de65646b7f012edc33ef960347b378cd2a"
+    },
+    {
+      "git_blob_sha1": "1f3f270a25a3e3fbb2f1a6b869dc6bbd5ccb930e",
+      "path": "scripts/r38_r3/el02/visit_router.py",
+      "sha256": "16955e738c90a5b77aadf82125b1fc4589692d20661355a1427d15896961eabc"
+    },
+    {
+      "git_blob_sha1": "9025f2e3775eb42ed31191370e3f27760006b690",
+      "path": "tests/r38_r3/el02/test_bridge_window.py",
+      "sha256": "592773378df53fa329bfcb5f197f2882264d5b8e2257a394d35a098af4ee13cc"
+    },
+    {
+      "git_blob_sha1": "33e3ac6363832cbd6c923f993010bf67136243d7",
+      "path": "tests/r38_r3/el02/test_cached_generation.py",
+      "sha256": "62a92b0c8093948122a0a86c64a0926c0bdfa96276d43a72cffa2dbec0909670"
+    },
+    {
+      "git_blob_sha1": "3c01b888cb3d2496b6ae7886a76bbcaaba06aead",
+      "path": "tests/r38_r3/el02/test_cached_window.py",
+      "sha256": "26d2e576559ad23534d8d91d61a4f80c87fcbe9d4b8ca14a57338d51b2a8b465"
+    },
+    {
+      "git_blob_sha1": "4ce392cabdac05936a8239776fcee896a056bc50",
+      "path": "tests/r38_r3/el02/test_checkpoint_window.py",
+      "sha256": "b9855560a56f676d9f406a45ce23afa82922ea6202a84c5da60de79b6967aec0"
+    },
+    {
+      "git_blob_sha1": "1d69959dfcefc94a13420d22c94e0eb637744433",
+      "path": "tests/r38_r3/el02/test_expert_tied_block.py",
+      "sha256": "4a8ad3e672913168ccc1eaab098e2724215d32749f9637870adea481055a0454"
+    },
+    {
+      "git_blob_sha1": "d33bf2f8c9dbefe78a2d19a023f81c0265e5c6fd",
+      "path": "tests/r38_r3/el02/test_loop_window.py",
+      "sha256": "805b0c7a82bee8006ebdca1e3bee39fd4bb05de970f347aa05f6ae99f08bc128"
+    },
+    {
+      "git_blob_sha1": "fa52a4cecb3bbd5c4dbb93263f74e348da92eaa4",
+      "path": "tests/r38_r3/el02/test_visit_attention.py",
+      "sha256": "4bf96893d814270f83b4506e251d41b4f2d26c8afdc7d154764d34c3388bdafd"
+    },
+    {
+      "git_blob_sha1": "d0c278b9ab7137f5adf306c445de5b767230a164",
+      "path": "tests/r38_r3/el02/test_visit_router.py",
+      "sha256": "1d73e676ff537e3eaa93b6524aa0773c9b564ed4a2212714d555e8a6cd928afe"
+    }
+  ],
+  "gpu_used_by_task": false,
+  "limits": [
+    "synthetic full-width rank-one fixtures; no real GGUF/packed kernels or native parity",
+    "short context fixture, not measured 2048-token or V100 resource qualification",
+    "fixture SGD steps and greedy tokens are not actual model training or generation",
+    "EL03 must pin actual independent new hypothesis, matched controls and frozen bridge/runtime/data/lease; no optimizer before independent actual qualification"
+  ],
+  "model_arms": 0,
+  "predecessor_terminal": "#125/7614082686",
+  "source_job": "job_01M9J2524900WHB3N51GWY33BH",
+  "status": "ACTUAL_CPU_REFERENCE_IMPLEMENTATION_PASS_PENDING_INDEPENDENT_ACCEPTANCE"
+}

@@ -1,0 +1,33 @@
+{
+  "authority": {
+    "7613118238": {
+      "issue_url": "https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/123",
+      "sha256": "742040d1069549e2eca94955cf8840d0738c0a53aa0450cb75d55f09b9b8d4d5"
+    },
+    "7614022720": {
+      "issue_url": "https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/125",
+      "sha256": "5a738f4bbeb1a760276fa6ebb4a203c1a8a05620dc1acca0bc0002347da8f264"
+    },
+    "7614082686": {
+      "issue_url": "https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/125",
+      "sha256": "51b0b314071987bc5ed8aec980910c5de9da695a2e9d21a5e2ed5fde8ad37efc"
+    }
+  },
+  "base": "c0c5aaea033890d1810d20fd169c726b00f8677a",
+  "cap": {
+    "candidate_arms": 0,
+    "new_free_generation_requests": 0,
+    "optimizer_steps_all_arms": 0
+  },
+  "dependency": "EL01 positive #125/7614082686",
+  "native_body_sha256": "25ba36088ad79c902331f59c0b0c55890ed327bec4fb7bf784fde2cdb25fd8e7",
+  "p2_mac_accounting": "carry to EL03 matching controls",
+  "reuse": [
+    "af95243ce30d103443036ca6c9187a79ed1b1c2a EL02 preactivation",
+    "0c32e4b50cc87bc298b263b1519aa90a087794ca checkpointed LoopWindow",
+    "3525dc8289c0afb1ef3347d444da9cc7bb2f849f matched_loop.py"
+  ],
+  "schema": "r38-r3-el02-jit/v1",
+  "scope": "CPU synthetic exact reference implementation; no actual model, training, data, generation or GPU admission",
+  "task": 126
+}
