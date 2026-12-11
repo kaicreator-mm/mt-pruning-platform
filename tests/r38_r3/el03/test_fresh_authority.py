@@ -33,4 +33,3 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_pins(lambda p:dict(id=7552719856,body='fixture',issue_url='https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/127'),sha,{'7552719856':sha('fixture')})
 if __name__=='__main__':unittest.main()
-

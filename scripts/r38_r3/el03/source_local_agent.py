@@ -1,4 +1,4 @@
-"""Source-local EL03 V4 admission and one invocation. No SSH inside the agent.
+"""Source-local EL03 V5 admission and one invocation. No SSH inside the agent.
 Run only as the reviewed persistent user service, not in a remote shell.
 Any ambiguity after journal reservation stops without retry.
 """
@@ -10,14 +10,15 @@ from refusal_collect import history_snapshot,no_unit_or_worker
 from bounded_witness_run import durable_json
 from fit_witness_input import validate_plan
 from fresh_authority import read_pins
+from quiet_window import verify_window
 
-PROPOSAL_PATH='.agent/execution/R38-R3-EL03/executable-jit-v4-proposal.json'
-REVIEW_LABEL='MT_PRUNING_R38_R3_EL03_V4_SOURCE_LOCAL_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE'
-AGENT_UNIT='el03-admission-v4-7624394493'
+PROPOSAL_PATH='.agent/execution/R38-R3-EL03/executable-jit-v5-proposal.json'
+REVIEW_LABEL='MT_PRUNING_R38_R3_EL03_V5_EXECUTABLE_QUIET_WINDOW_JIT_INDEPENDENT_ACCEPTANCE'
+AGENT_UNIT='el03-admission-v5-7626074059'
 JOURNAL=l.ROOT/(l.SUCCESSOR_BATCH+'-agent')
 TICKET=l.ROOT/(l.SUCCESSOR_BATCH+'-ticket.json')
 OUTPUT=l.ROOT/l.SUCCESSOR_BATCH
-OLD_EVENTS=[7618134096,7618134464,7621240329,7623649363,7623649910,7624313955]
+OLD_EVENTS=[7618134096,7618134464,7621240329,7623649363,7623649910,7624313955,7625092632,7625094140,7625380173]
 V2_HEAD='46b5bf529cb7f092a8751b9138fac18b8d0a7f17'
 OLD_PATH='.agent/execution/R38-R3-EL03/executable-jit-proposal.json'
 OP='chatgpt-web:r38-r3-el03-source-local-agent'
@@ -38,7 +39,7 @@ def proposal(raw,original_raw):
     l.need(q['caps']==old['caps'] and q['lease_minutes']==l.MAX_MIN and q['hard_worker_seconds']==l.WORKER_SECONDS,'frozen limits')
     for k in ('lease_script','lease_sha256','controller_python','controller_python_sha256','python','worker_python_sha256','tokenizer_files','native_body_sha256'):
         l.need(q[k]==old[k],'inherited '+k)
-    l.need(q['stage']==str(l.SUCCESSOR_STAGE) and q['successor']['batch']==l.SUCCESSOR_BATCH and q['successor']['generation']==3,'v4 identity')
+    l.need(q['stage']==str(l.SUCCESSOR_STAGE) and q['successor']['batch']==l.SUCCESSOR_BATCH and q['successor']['generation']==4,'v5 identity')
     l.need(q['bundle_sha256']==sha(canonical(q['bundle'])) and q['stage_manifest_sha256']==sha(canonical(q['bundle_files'])),'bundle and manifest digests')
     l.need(set(q['receipt_pins'])=={str(i) for i in l.FIXED_REFS},'fixed receipt coverage')
     return q
@@ -72,7 +73,7 @@ def exact_authority(head,tree,review_id,q):
     read_pins(l.api,l.sha_text,q['receipt_pins'])
     rv=l.api('issues/comments/'+str(review_id))
     l.need(rv['issue_url'].endswith('/127'),'review issue')
-    for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
+    for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','P1_LOCAL_EVIDENCE_ORDER=CLOSED','QUIET_WINDOW_GATE=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
         l.need(line in rv['body'].splitlines(),'review '+line)
     return rv
 def check_resources():
@@ -92,8 +93,8 @@ def post_event(q,head,review_id,event,state,role,request_id=None):
     pack='https://github.com/'+l.REPO+'/blob/6d379d771eb0c4409aa241af8db72e8b7d8b43a1/docs/research/r38-r3/activation/effective-task-packs.json (key EL03)'
     jit='https://github.com/'+l.REPO+'/blob/'+head+'/'+PROPOSAL_PATH
     rev='933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c'
-    disp=dict(dispatch_id=l.SUCCESSOR_DISPATCH,repository=l.REPO,version='R38-R3',task='R38-R3-EL03',issue='#127',role='builder',execution_profile='WEB_BUILDER',branch=l.SUCCESSOR_BRANCH,expected_base_sha='e835caed70b478d8a7f45efe5d815117acbc8960',requested_head_sha=head,task_pack_ref=pack,execution_pack_ref=jit,pinned_standard_revision=rev,agent_freedom='F1_BOUNDED_IMPLEMENTATION',created_by=OP,created_at=now,execution_environment='WEB',admission_generation=3,scheduler_origin='WEB',dispatch_state=state)
-    d=dict(schema='ai-dev/event-v2',operator_kind='chatgpt-web',operator_id=OP,session_ref=AGENT_UNIT,transport_actor='kaicreator-mm',task='#127',issue='#127',sha=head,standard_revision=rev,dispatch_id=l.SUCCESSOR_DISPATCH,execution_profile='WEB_BUILDER',expected_base_sha=disp['expected_base_sha'],task_pack_ref=pack,execution_pack_ref=jit,protected_claim_key=l.REPO+'#127:builder:__default__',admission_mode='SINGLE_WRITER_ADMISSION',claim_generation=3,event=event,actor_role=role,dispatch_state=state,occurred_at=now,reason='Owner #127/7624394493; independent #127/'+str(review_id)+'; BUNDLE_SHA256='+q['bundle_sha256']+' BATCH='+l.SUCCESSOR_BATCH+'; 2 fit rows, 4 arms, zero optimizer/generation, one attempt.',dispatch=disp)
+    disp=dict(dispatch_id=l.SUCCESSOR_DISPATCH,repository=l.REPO,version='R38-R3',task='R38-R3-EL03',issue='#127',role='builder',execution_profile='WEB_BUILDER',branch=l.SUCCESSOR_BRANCH,expected_base_sha='1bc61ae3ca45bcea842e5fc8b4c5a0b9e8f5c853',requested_head_sha=head,task_pack_ref=pack,execution_pack_ref=jit,pinned_standard_revision=rev,agent_freedom='F1_BOUNDED_IMPLEMENTATION',created_by=OP,created_at=now,execution_environment='WEB',admission_generation=4,scheduler_origin='WEB',dispatch_state=state)
+    d=dict(schema='ai-dev/event-v2',operator_kind='chatgpt-web',operator_id=OP,session_ref=AGENT_UNIT,transport_actor='kaicreator-mm',task='#127',issue='#127',sha=head,standard_revision=rev,dispatch_id=l.SUCCESSOR_DISPATCH,execution_profile='WEB_BUILDER',expected_base_sha=disp['expected_base_sha'],task_pack_ref=pack,execution_pack_ref=jit,protected_claim_key=l.REPO+'#127:builder:__default__',admission_mode='SINGLE_WRITER_ADMISSION',claim_generation=4,event=event,actor_role=role,dispatch_state=state,occurred_at=now,reason='Owner #127/7626074059; independent #127/'+str(review_id)+'; BUNDLE_SHA256='+q['bundle_sha256']+' BATCH='+l.SUCCESSOR_BATCH+'; 2 fit rows, 4 arms, zero optimizer/generation, one attempt.',dispatch=disp)
     if request_id is not None:
         d['canonical_admission_ref']='#127@'+str(request_id);disp['claimed_by']=OP
     body='<!-- ads:github -->\n```yaml\n'+json.dumps(dict(schema='ads/github/v3',kind='event',data=d),ensure_ascii=False,indent=2)+'\n```'
@@ -108,7 +109,7 @@ def durable_bytes(path,raw):
     try:os.fsync(fd)
     finally:os.close(fd)
 
-def run(head,tree,review_id):
+def run(head,tree,review_id,window_id,window_sha):
     l.check_interpreter('controller')
     l.need('/'+AGENT_UNIT+'.service' in Path('/proc/self/cgroup').read_text(),'persistent source-local agent unit required')
     q=proposal(raw_git(PROPOSAL_PATH,head),raw_git(OLD_PATH,V2_HEAD))
@@ -116,6 +117,7 @@ def run(head,tree,review_id):
     raw=preclaim_ticket(q,head,tree,review_id,l.sha_text(rv['body']))
     t=strict(raw);l.verify_stage(t)
     unique_source()
+    window=verify_window(window_id,window_sha,head)
     resource=check_resources()
     # Journal mkdir is the exclusive source-local one-shot reservation.
     # No preclaim busy or bad-ticket failure creates a journal or a Claim.
@@ -123,11 +125,12 @@ def run(head,tree,review_id):
     fd=os.open(JOURNAL.parent,os.O_RDONLY)
     try:os.fsync(fd)
     finally:os.close(fd)
-    durable_json(JOURNAL/'reservation.json',dict(status='RESERVED_NO_REPLAY',head=head,tree=tree,review_id=review_id,preclaim_ticket_sha256=sha(raw),resource=resource))
+    durable_json(JOURNAL/'reservation.json',dict(status='RESERVED_NO_REPLAY',head=head,tree=tree,review_id=review_id,preclaim_ticket_sha256=sha(raw),resource=resource,quiet_window=window))
     phase='pre-request'
     try:
         rv=exact_authority(head,tree,review_id,q)
         unique_source()
+        verify_window(window_id,window_sha,head)
         check_resources()
         phase='request'
         request=post_event(q,head,review_id,'DISPATCH_REQUEST','QUEUED','scheduler')
@@ -145,7 +148,7 @@ def run(head,tree,review_id):
         durable_json(JOURNAL/'invocation.json',dict(ticket_sha256=expected,status='INVOCATION_RESERVED_NO_REPLAY'))
         phase='controller'
         # Direct local call in the same durable process; no second SSH connection.
-        rc=l.controller(t,TICKET,expected,OUTPUT)
+        rc=l.controller(t,TICKET,expected,OUTPUT,window_check=lambda:bool(verify_window(window_id,window_sha,head)))
         phase='terminal'
         durable_json(JOURNAL/'terminal.json',dict(status='CONTROLLER_RETURNED_NO_REPLAY',return_code=0 if rc is None else rc,controller_terminal_sha256=l.digest(OUTPUT/'controller-terminal.json')))
         return 0 if rc is None else rc
@@ -154,8 +157,7 @@ def run(head,tree,review_id):
         raise
 
 def main():
-    raise RuntimeError('V5 engineering proposal only; no executable authority')
-    a=argparse.ArgumentParser();a.add_argument('--head',required=True);a.add_argument('--tree',required=True);a.add_argument('--review-id',required=True,type=int);x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--head',required=True);a.add_argument('--tree',required=True);a.add_argument('--review-id',required=True,type=int);a.add_argument('--window-id',required=True,type=int);a.add_argument('--window-sha256',required=True);x=a.parse_args()
     os.umask(0o077)
-    sys.exit(run(x.head,x.tree,x.review_id))
+    sys.exit(run(x.head,x.tree,x.review_id,x.window_id,x.window_sha256))
 if __name__=='__main__':main()

@@ -33,11 +33,11 @@ WORKER_PYTHON=ROOT/'r29-k64-qlora-feas-v1/venv/bin/python'
 WORKER_PYTHON_SHA='859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c'
 MAX_MIN=120
 WORKER_SECONDS=6600
-FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493)
-SUCCESSOR_BRANCH='task/r38-r3-el03-v4'
-SUCCESSOR_DISPATCH='R38-R3-EL03-3'
-SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v4'
-SUCCESSOR_BATCH='r38-r3-el03-v4-7624394493-once'
+FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493,7625347004,7625380173,7625497460,7625772911,7626074059)
+SUCCESSOR_BRANCH='task/r38-r3-el03-v5'
+SUCCESSOR_DISPATCH='R38-R3-EL03-4'
+SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v5'
+SUCCESSOR_BATCH='r38-r3-el03-v5-7626074059-once'
 
 def api(path):
     return json.loads(subprocess.check_output(['gh','api','repos/'+REPO+'/'+path],timeout=20))
@@ -112,15 +112,17 @@ def authenticate(t):
     manifest_sha=hashlib.sha256(json.dumps(t['bundle_files'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
     need('STAGE_MANIFEST_SHA256='+manifest_sha in review.splitlines(),'reviewed stage manifest')
     need('SOURCE_STAGE='+t['stage'] in review.splitlines(),'reviewed source stage')
-    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_V4_SOURCE_LOCAL_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
+    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_V5_EXECUTABLE_QUIET_WINDOW_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
     claim=claim_data(bodies[str(t['claim_id'])])
     need(claim['event']=='DISPATCH_CLAIMED' and claim['dispatch_state']=='CLAIMED' and claim['sha']==head and claim['task']=='#127','exact live claim')
     need(claim['dispatch']['repository']==REPO and claim['dispatch']['branch']==SUCCESSOR_BRANCH and claim['dispatch']['requested_head_sha']==head,'claim target')
-    need(claim['dispatch_id']==SUCCESSOR_DISPATCH and claim['claim_generation']==3 and claim['dispatch']['admission_generation']==3,'successor generation')
+    need(claim['dispatch_id']==SUCCESSOR_DISPATCH and claim['claim_generation']==4 and claim['dispatch']['admission_generation']==4,'successor generation')
     previous=claim_data(bodies['7621240329'])
     need(previous['dispatch_id']=='R38-R3-EL03-1' and previous['dispatch_state']=='SUPERSEDED','consumed dispatch terminal')
     previous3=claim_data(bodies['7624313955'])
     need(previous3['dispatch_id']=='R38-R3-EL03-2' and previous3['dispatch_state']=='SUPERSEDED','consumed v3 terminal')
+    previous4=claim_data(bodies['7625380173'])
+    need(previous4['dispatch_id']=='R38-R3-EL03-3' and previous4['dispatch_state']=='SUPERSEDED','consumed v4 terminal')
     need('BUNDLE_SHA256='+t['bundle_sha256'] in claim['reason'] and 'BATCH='+t['batch'] in claim['reason'],'claim scope')
     # No newer event for this dispatch may terminate or supersede the claim.
     for c in comments(127):
@@ -196,9 +198,11 @@ def worker(t,ticket,expected,out):
     def auth():return digest(ticket)==expected and lease_live(t)
     return run_worker(t['bundle'],expected_bundle_sha256=t['bundle_sha256'],authenticate=auth,lease_check=lambda:lease_live(t),deadline_monotonic=deadline,output=out)
 
-def controller(t,ticket,expected,out):
+def controller(t,ticket,expected,out,*,window_check):
     check_interpreter('controller')
     need(authenticate(t) and verify_stage(t),'controller authority')
+    # Fresh window verification after authority, immediately before shared wrapper.
+    need(window_check(),'confirmed quiet window')
     # Check unique unit and batch before reservation; no automatic reacquire.
     before=history_snapshot(HISTORY)
     need(t['batch'].encode() not in before[1],'batch already consumed')
@@ -249,7 +253,6 @@ def controller_probe():
     print(json.dumps(dict(pid=os.getpid(),argv0=argv[0].decode(),executable=sys.executable,pre=before,post=after,torch_imported='torch' in sys.modules),sort_keys=True))
 
 def main():
-    raise RuntimeError('V5 engineering proposal only; no executable authority')
     if sys.argv[1:]==['controller-probe']:
         controller_probe();return
     a=argparse.ArgumentParser()
@@ -259,6 +262,6 @@ def main():
     need(x.ticket==ROOT/(SUCCESSOR_BATCH+'-ticket.json'),'exact successor ticket path')
     need(x.output==(ROOT/SUCCESSOR_BATCH if x.mode=='controller' else ROOT/SUCCESSOR_BATCH/'worker'),'exact successor output path')
     ticket=pin_file(x.ticket,x.sha256);t=validate_ticket(read_json(ticket))
-    if x.mode=='controller':sys.exit(controller(t,ticket,x.sha256,x.output))
+    need(x.mode=='worker','controller requires source-local quiet-window agent')
     worker(t,ticket,x.sha256,x.output)
 if __name__=='__main__':main()
