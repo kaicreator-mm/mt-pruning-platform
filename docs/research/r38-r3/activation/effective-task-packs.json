@@ -1,0 +1,1388 @@
+{
+  "EL01": {
+    "acceptance": [
+      "以精确Hy-MT3 runtime源码、A01及MiMiMo v1为据，逐层拆分attention Q/K/V/O、norm、router、shared FFN、routed expert；实测/未知分离。复用L01和L02准备资产；明确整体共享、expert-tied、低秩阶段专用的参数/计算/KV差异，最多两种窗口供选择，实际只选一种。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"if_data\": [\"CORE_LIMITED\"], \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el01/",
+      "scripts/r38_r3/el01/",
+      "tests/r38_r3/el01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el01",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_data": [
+        "CORE_LIMITED"
+      ],
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-R00"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "R00"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Loop 机制与48层结构研究",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL02": {
+    "acceptance": [
+      "实现visit-aware router/attention/norm接口，冻结专家权重且同层两次访问同一物理存储；保持Top8 sigmoid/bias语义、shared FFN身份、初始等价、off/zero、有限梯度、逻辑KV(layer,visit)、独立prefill/decode；先CPU精确对照，禁止假装GPU资格。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"if_data\": [\"CORE_LIMITED\"], \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el02/",
+      "scripts/r38_r3/el02/",
+      "tests/r38_r3/el02/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el02",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_data": [
+        "CORE_LIMITED"
+      ],
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-EL01"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "EL01"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "循环阶段专用运行时及共享专家",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL02",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL03": {
+    "acceptance": [
+      "按L01终态及A01因果证据选唯一窗口，若L01负/未证实则只允许独立新假设及匹配非Loop对照经JIT审定，非自动继承正向；真实GGUF数值、梯度、VRAM、路由、KV检查，先两次visit。必须同数据和compute/parameter control，验证非零有效梯度，最多一次限定修复另审。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el03/",
+      "scripts/r38_r3/el03/",
+      "tests/r38_r3/el03/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el03",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL02"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "EL02"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "真实最小预检与实验选窗",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL03",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL04": {
+    "acceptance": [
+      "优先E0整体共享、E1仅router、E2仅attention、E3组合+norm；对照含匹配非循环参数/计算；最多6配置且控制计数，先单轴有证据才组合；低秩零增量复制初始化，真正阶段专用参数，实际fit训练、自由生成、独立双向语义。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 6, \"jit_required\": true, \"new_free_generation_requests\": 768, \"optimizer_steps_all_arms\": 1200}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el04/",
+      "scripts/r38_r3/el04/",
+      "tests/r38_r3/el04/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el04",
+    "cap": {
+      "candidate_arms": 6,
+      "jit_required": true,
+      "new_free_generation_requests": 768,
+      "optimizer_steps_all_arms": 1200
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL03"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "EL03"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "专家共享Loop阶段特化消融",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL04",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL05": {
+    "acceptance": [
+      "仅在EL04产生可证伪具体缺口且EL03技术正向后，选最多一项：状态传递/同前缀隐藏蒸馏/学生前缀纠正；复用R2 L02清单与检查点，固定两次visit，不盲扫rank。含同预算对照。若无信息增益合法NOT_RUN，不将EL04负当正。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 512, \"optimizer_steps_all_arms\": 800}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el05/",
+      "scripts/r38_r3/el05/",
+      "tests/r38_r3/el05/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el05",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 512,
+      "optimizer_steps_all_arms": 800
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL04"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL04"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "循环状态与训练策略",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL05",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL06": {
+    "acceptance": [
+      "只对至少一个经独立接受的正向Loop候选，先固定2→3 visits或有界逐请求调度之一；不做逐token可变深度直至前缀KV因果等价通过。实际高/低需求分层、路由互补/停止、同预算Top8对照；历史M01负不得直接复跑。无正向NOT_RUN。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 512, \"optimizer_steps_all_arms\": 600}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el06/",
+      "scripts/r38_r3/el06/",
+      "tests/r38_r3/el06/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el06",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 512,
+      "optimizer_steps_all_arms": 600
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL04",
+      "R38-R3-EL05"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL04"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL05"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "循环深度和自适应利用边界",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL06",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL07": {
+    "acceptance": [
+      "至少一个独立正向Loop候选才进入；冻结单候选和对照，继承T01/原生C01技术资格及.002/.005门槛，真实量化部署、完整前缀与cache parity、独立fresh/retention双向质量和严重语义保护；packed结果不是native资格。 Publish exact candidate identity and authenticated native/quality/resource receipts, actual adaptive evidence only if that identity executed conditional policy.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 768, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\", \"FRESH_RETENTION\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el07/",
+      "scripts/r38_r3/el07/",
+      "tests/r38_r3/el07/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el07",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 768,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED",
+        "FRESH_RETENTION"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL04",
+      "R38-R3-EL05",
+      "R38-R3-EL06"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL04"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL05"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL06"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Loop候选真实原生与质量资格",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL07",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "EL08": {
+    "acceptance": [
+      "真实证据支持才研究跨层专家共享或单个物理槽移除候选，先证明共享是物理去重，重复执行不自动减参数；选择一条非笛卡尔路线，等预算蒸馏与原模型对照；保持每bank<=64，K48/K32不准入。无可行字节路线保留质量研究标签。 Any physical change is a new identity; requalify affected native, independent fresh/retention and actual bytes/VRAM/PP/TG within existing cap before eligible downstream use; no automatic EL07 receipt inheritance.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 512, \"optimizer_steps_all_arms\": 800}",
+      "Exact typed data entry {\"if_expansion\": [\"EXPANDED_FIT\"], \"required\": [\"CORE_LIMITED\", \"FRESH_RETENTION\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/el08/",
+      "scripts/r38_r3/el08/",
+      "tests/r38_r3/el08/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-el08",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 512,
+      "optimizer_steps_all_arms": 800
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": [
+        "CORE_LIMITED",
+        "FRESH_RETENTION"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL07"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "EL07"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Loop替代参数容量验证",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-EL08",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "F01": {
+    "acceptance": [
+      "完整目标必须Loop+记忆+真实自适应计算均独立及联合正向；若NG/X终态负，允许PARTIAL_RESEARCH而非完整产品。HOLD不当终态；若X01 HOLD，J01可交付Loop研究但不得F01完整冻结。独立审核精确最终L2。 FULL_TARGET freeze only the exact accepted X01 combined identity with all bound native/quality/resource/adaptive/ablation receipts; J01 Loop anchor may differ but cannot supply missing qualification. Preserve exact X01 baseline lineage. No actual candidate construction in F01. Freeze immutable identity into Q01 handoff, otherwise PARTIAL_RESEARCH/HOLD/NO_GO.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"receipts_only\": true, \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/f01/",
+      "scripts/r38_r3/f01/",
+      "tests/r38_r3/f01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-f01",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "receipts_only": true,
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-J01",
+      "R38-R3-X01"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "J01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "X01"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "最终架构范围冻结",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-F01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "J01": {
+    "acceptance": [
+      "至少一个实际原生正向才可选择，否则完整负证据NO_GO或缺证HOLD。质量第一、资源硬约束，不等NG支线即可收敛Loop研究。若X01有独立正向可另按已冻结候选纳入，不在此隐式开启；本节点选择仅Loop研究候选，非完整三机制资格。 Select exact qualified Loop identity from eligible EL07/EL08 receipts; report lineage and scope only, not authorization to transfer its qualification to X01 combined candidate.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"receipts_only\": true, \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/j01/",
+      "scripts/r38_r3/j01/",
+      "tests/r38_r3/j01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-j01",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "receipts_only": true,
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-EL07",
+      "R38-R3-EL08",
+      "R38-R3-EL06"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL07"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL08"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL06"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Loop主线候选选择和部分研究交付",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-J01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "NG01": {
+    "acceptance": [
+      "读取官方Qwen4与Flash-Next模型/配置及实现，区别PLE和DeepSeek Engram，不推断所有门控/卷积相同；继承N01负结果，分析Myanmar token和双向覆盖，设计可训练多头哈希而非重复静态规则。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"if_data\": [\"CORE_LIMITED\"], \"if_expansion\": [\"EXPANDED_FIT\"], \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/ng01/",
+      "scripts/r38_r3/ng01/",
+      "tests/r38_r3/ng01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-ng01",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "if_data": [
+        "CORE_LIMITED"
+      ],
+      "if_expansion": [
+        "EXPANDED_FIT"
+      ],
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-R00"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "R00"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Qwen PLE与Engram机制对照",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-NG01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "NG02": {
+    "acceptance": [
+      "CPU实现多头2/3-gram、因果索引、可训练embedding与条件注入；大小与训练/优化器/CPU驻留字节全计；实际数据必须A02独立准入，ALT110仅限定既有研究权限，不能默认足够训练新表。数据缺失HOLD；合成fixture不构成语义收益。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"before_actual_table_fit\": [\"CORE_LIMITED\", \"EXPANDED_FIT\"], \"if_actual_diagnostics\": [\"CORE_LIMITED\"], \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/ng02/",
+      "scripts/r38_r3/ng02/",
+      "tests/r38_r3/ng02/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-ng02",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "before_actual_table_fit": [
+        "CORE_LIMITED",
+        "EXPANDED_FIT"
+      ],
+      "if_actual_diagnostics": [
+        "CORE_LIMITED"
+      ],
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-NG01"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "NG01"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "轻量可训练记忆及数据资格",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-NG02",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "NG03": {
+    "acceptance": [
+      "仅新机制与足够独立数据获资格后，单一容量/注入组合与匹配无记忆控制，双向自由生成和独立语义；不把静态N01负证据删除。小表优先，不复制Qwen权重。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 512, \"optimizer_steps_all_arms\": 800}",
+      "Exact typed data entry {\"required\": [\"CORE_LIMITED\", \"EXPANDED_FIT\", \"FRESH_RETENTION\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/ng03/",
+      "scripts/r38_r3/ng03/",
+      "tests/r38_r3/ng03/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-ng03",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 512,
+      "optimizer_steps_all_arms": 800
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "required": [
+        "CORE_LIMITED",
+        "EXPANDED_FIT",
+        "FRESH_RETENTION"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-NG02"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "NG02"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "N-gram独立训练和质量评价",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-NG03",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "Q01": {
+    "acceptance": [
+      "仅F01 FULL_TARGET正向；继承R2 Q01原面板/预算1806、独立角色与双方向门槛。若仅PARTIAL_RESEARCH，不自动发布或新评估。 Only exact F01 FULL_TARGET identity, with actual FINAL_NEW and NATIVE200_PROTECTED role releases. No modification or qualification repair on protected final panel; identity drift HOLD.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 3, \"jit_required\": true, \"new_free_generation_requests\": 1806, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"required\": [\"FINAL_NEW\", \"NATIVE200_PROTECTED\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/q01/",
+      "scripts/r38_r3/q01/",
+      "tests/r38_r3/q01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-q01",
+    "cap": {
+      "candidate_arms": 3,
+      "jit_required": true,
+      "new_free_generation_requests": 1806,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "required": [
+        "FINAL_NEW",
+        "NATIVE200_PROTECTED"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-F01"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "F01"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "独立K128/Fusion和native200评价",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-Q01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "Q02": {
+    "acceptance": [
+      "沿用#13，另行权限，原保护集不可训练；不以模拟/模型判断替代原正式人类资格。 Require actual separately authorized #13 private release.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"required\": [\"Q13_PRIVATE\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/q02/",
+      "scripts/r38_r3/q02/",
+      "tests/r38_r3/q02/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-q02",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "required": [
+        "Q13_PRIVATE"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-Q01"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "Q01"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "独立私密正式资格",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-Q02",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "R00": {
+    "acceptance": [
+      "L01 #97 允许原合同完整结束；核对最终192请求或合法终态、独立语义/质量结论、已消耗预算、所有R2 claims和资产。不得中断、复制或提前宣布winner。冻结迁移映射并执行原生DAG正反向回读。 Preserve A02 #95 live HOLD rights authority or separately authorized equivalent successor; record A01/A02C exact positive current scope and actual data authority mapping/readback before park; no expansion authority by migration.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"handoff\": [\"A01\", \"A02C\", \"A02\"], \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/r00/",
+      "scripts/r38_r3/r00/",
+      "tests/r38_r3/r00/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-r00",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "handoff": [
+        "A01",
+        "A02C",
+        "A02"
+      ],
+      "required": []
+    },
+    "dependencies": [],
+    "dependency_modes": [],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "实际版本交接与历史证据承接",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-R00",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "X01": {
+    "acceptance": [
+      "两者独立正向才做四臂2x2，固定同fit/steps与参考，报告交互与双向质量；仅另有实际自适应计算正向才完整三机制标签。原生资格与fresh/retention独立审核。 Freeze one eligible exact native Loop baseline in JIT: EL07, or EL08 only with actual separately accepted affected requalification already available; no dependency on future EL08 receipt. Execute same exact joint candidate with Loop+memory and actual adaptive policy if FULL_TARGET claimed, four-arm matched ablation and applicable fixed-compute controls counted within existing cap. Actual affected native/independent fresh-retention/resource qualification after combination or physical change. If cap insufficient narrow before output or HOLD; no implicit extra work.",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 4, \"jit_required\": true, \"new_free_generation_requests\": 768, \"optimizer_steps_all_arms\": 1200}",
+      "Exact typed data entry {\"required\": [\"CORE_LIMITED\", \"EXPANDED_FIT\", \"FRESH_RETENTION\"]}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/x01/",
+      "scripts/r38_r3/x01/",
+      "tests/r38_r3/x01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-x01",
+    "cap": {
+      "candidate_arms": 4,
+      "jit_required": true,
+      "new_free_generation_requests": 768,
+      "optimizer_steps_all_arms": 1200
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "required": [
+        "CORE_LIMITED",
+        "EXPANDED_FIT",
+        "FRESH_RETENTION"
+      ]
+    },
+    "dependencies": [
+      "R38-R3-EL07",
+      "R38-R3-NG03"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "POSITIVE",
+        "task": "EL07"
+      },
+      {
+        "mode": "POSITIVE",
+        "task": "NG03"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "Loop与可训练记忆联合消融",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P1",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU_AND_CONDITIONAL_GPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-X01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  },
+  "Z01": {
+    "acceptance": [
+      "完整记录所有正/负/NOT_RUN/HOLD与预算消耗、资产重用、复现实验、实际质量/字节/速度。不伪造终态，HOLD保持未收敛。",
+      "HOLD missing/incomplete; complete negative NO_GO; explicit NOT_RUN for ineligible successor only; no automatic retry; independent exact-SHA acceptance.",
+      "Exact cap {\"candidate_arms\": 0, \"jit_required\": true, \"new_free_generation_requests\": 0, \"optimizer_steps_all_arms\": 0}",
+      "Exact typed data entry {\"receipts_only\": true, \"required\": []}"
+    ],
+    "agent_freedom": "F1_BOUNDED_IMPLEMENTATION",
+    "allowed_write_set": [
+      "docs/research/r38-r3/z01/",
+      "scripts/r38_r3/z01/",
+      "tests/r38_r3/z01/"
+    ],
+    "authority_refs": [
+      "#30/7600034658",
+      "#30/7600112384",
+      "#97/7611284674",
+      "#30/7611291090",
+      "#27",
+      "#13"
+    ],
+    "baseline_sha": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "branch": "task/r38-r3-z01",
+    "cap": {
+      "candidate_arms": 0,
+      "jit_required": true,
+      "new_free_generation_requests": 0,
+      "optimizer_steps_all_arms": 0
+    },
+    "common_contract_ref": "12f68bfe2846ba4e5687db033fb521b5c0db48ea:docs/research/r38-r3/task-dag.json#common_contract",
+    "conditional_admission": "Native dependencies and exact applicable typed receipt by mode; current exact JIT/Claim and resource/data/rights. No scientific dispatch before actual independently accepted R00. EL03 owner-stopped incomplete route remains HOLD pending independently accepted focused delta.",
+    "data_entry": {
+      "receipts_only": true,
+      "required": []
+    },
+    "dependencies": [
+      "R38-R3-R00",
+      "R38-R3-EL01",
+      "R38-R3-EL02",
+      "R38-R3-EL03",
+      "R38-R3-EL04",
+      "R38-R3-EL05",
+      "R38-R3-EL06",
+      "R38-R3-EL07",
+      "R38-R3-EL08",
+      "R38-R3-NG01",
+      "R38-R3-NG02",
+      "R38-R3-NG03",
+      "R38-R3-X01",
+      "R38-R3-J01",
+      "R38-R3-F01",
+      "R38-R3-Q01",
+      "R38-R3-Q02"
+    ],
+    "dependency_modes": [
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "R00"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL03"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL04"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL05"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL06"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL07"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "EL08"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "NG01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "NG02"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "NG03"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "X01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "J01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "F01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "Q01"
+      },
+      {
+        "mode": "TERMINAL_ONLY",
+        "task": "Q02"
+      }
+    ],
+    "execution_pack": "JIT",
+    "forbidden_scope": [
+      "outside exact reviewed write set except controller JIT pack",
+      "R2 historical evidence mutation",
+      "unapproved data/teacher/private/model scope",
+      "threshold relaxation or post-output swaps"
+    ],
+    "goal": "证据与终态归档",
+    "integration_target": "research/r38-r3-design",
+    "jit_branch": true,
+    "l3_requirement": "not-required for frozen research envelope; JIT actual contract and material UNKNOWN evidence required",
+    "merge_target": "research/r38-r3-design",
+    "priority": "P0",
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "required_gates": [
+      "concern"
+    ],
+    "resource": "CPU",
+    "review_policy": "required",
+    "task_id": "R38-R3-Z01",
+    "validation_owner": "exact evidence validator and independent required reviewer",
+    "validation_scope": "concern",
+    "version": "R38-R3"
+  }
+}
