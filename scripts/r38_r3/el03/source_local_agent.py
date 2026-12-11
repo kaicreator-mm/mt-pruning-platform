@@ -120,6 +120,9 @@ def run(head,tree,review_id):
     # Journal mkdir is the exclusive source-local one-shot reservation.
     # No preclaim busy or bad-ticket failure creates a journal or a Claim.
     JOURNAL.mkdir(mode=0o700,parents=False,exist_ok=False)
+    fd=os.open(JOURNAL.parent,os.O_RDONLY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
     durable_json(JOURNAL/'reservation.json',dict(status='RESERVED_NO_REPLAY',head=head,tree=tree,review_id=review_id,preclaim_ticket_sha256=sha(raw),resource=resource))
     phase='pre-request'
     try:

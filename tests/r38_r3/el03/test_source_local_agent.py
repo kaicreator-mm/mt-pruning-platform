@@ -1,4 +1,5 @@
 import json,unittest,copy, tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 import live_entry as l
@@ -38,4 +39,47 @@ class Tests(unittest.TestCase):
             p=Path(d)/'ticket';a.durable_bytes(p,b'one')
             with self.assertRaises(FileExistsError):a.durable_bytes(p,b'two')
             self.assertEqual(p.read_bytes(),b'one')
+    def run_fixture(self,mode):
+        with tempfile.TemporaryDirectory() as d, ExitStack() as st:
+            root=Path(d);journal=root/'journal';ticket=root/'ticket';out=root/'out'
+            for name,value in [('JOURNAL',journal),('TICKET',ticket),('OUTPUT',out)]:
+                st.enter_context(patch.object(a,name,value))
+            st.enter_context(patch.object(l,'__file__',str(l.SUCCESSOR_STAGE/'live_entry.py')))
+            st.enter_context(patch.object(l,'check_interpreter'))
+            st.enter_context(patch.object(a.Path,'read_text',return_value='/user.slice/'+a.AGENT_UNIT+'.service'))
+            st.enter_context(patch.object(a,'raw_git',side_effect=lambda path,head:self.old if head==a.V2_HEAD else self.raw))
+            st.enter_context(patch.object(a,'exact_authority',return_value={'body':'review fixture'}))
+            st.enter_context(patch.object(l,'verify_stage',return_value=True))
+            st.enter_context(patch.object(a,'unique_source'))
+            resource=st.enter_context(patch.object(a,'check_resources',return_value={'gpu_used_mib':0}))
+            event=st.enter_context(patch.object(a,'post_event',side_effect=[{'id':101,'body':'request fixture'},{'id':102,'body':'claim fixture'}]))
+            def execute(t,p,h,o):
+                self.assertEqual(a.sha(p.read_bytes()),h)
+                self.assertEqual(t['claim_id'],102)
+                self.assertTrue((journal/'invocation.json').exists())
+                o.mkdir();(o/'controller-terminal.json').write_bytes(b'{}')
+                return 0
+            controller=st.enter_context(patch.object(l,'controller',side_effect=execute))
+            if mode=='busy':
+                resource.side_effect=ValueError('busy')
+                with self.assertRaises(ValueError):a.run(self.head,self.tree,123)
+                self.assertFalse(journal.exists());event.assert_not_called();controller.assert_not_called()
+            elif mode=='ambiguous':
+                event.side_effect=TimeoutError('ambiguous POST')
+                with self.assertRaises(TimeoutError):a.run(self.head,self.tree,123)
+                self.assertTrue((journal/'reservation.json').exists())
+                self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['phase'],'request')
+                controller.assert_not_called();self.assertFalse(ticket.exists())
+                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
+                self.assertEqual(event.call_count,1)
+            else:
+                self.assertEqual(a.run(self.head,self.tree,123),0)
+                self.assertEqual(event.call_count,2);controller.assert_called_once()
+                self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['status'],'CONTROLLER_RETURNED_NO_REPLAY')
+                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
+                self.assertEqual(event.call_count,2);controller.assert_called_once()
+    def test_source_local_single_invocation(self):self.run_fixture('success')
+    def test_busy_preclaim_no_attempt(self):self.run_fixture('busy')
+    def test_ambiguous_post_no_replay(self):self.run_fixture('ambiguous')
 if __name__=='__main__':unittest.main()
+
