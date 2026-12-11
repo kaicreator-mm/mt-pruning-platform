@@ -78,8 +78,12 @@ class Tests(unittest.TestCase):
         from subprocess import CompletedProcess,CalledProcessError
         import hashlib
         out=self.root/'out'
+        # Exact V4 archived refusal bytes, not reconstructed JSON.
+        raw=base64.b64decode('eyJ0aW1lIjoiMjAyNi0xMi0xMVQxNToyMDoxM1oiLCJldmVudCI6ImFjcXVpcmVfcmVmdXNlZCIsImhvbGRlciI6InIzOC1yMy1lbDAzLWNvbnRyb2xsZXIiLCJiYXRjaCI6InIzOC1yMy1lbDAzLXY0LTc2MjQzOTQ0OTMtb25jZSIsImtpbmQiOiJncHUiLCJyZWFzb25zIjoiIkdQVV9CVVNZX09SX1VOS05PV04gdXNlZD0zMjlNaUIgYXBwcz0xIiIsImdwdV91c2VkX21pYiI6MzI5LCJncHVfYXBwcyI6MSwibXRfdW5pdHMiOiIiIiIsIm10X3Byb2NzIjowLCJsb2FkMSI6MC41Mn0K')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'4b1572f70e38752e005956793825c72af9c3ee264f2049e41387ec8d3a3fcdb3')
+        t=dict(batch='r38-r3-el03-v4-7624394493-once',unit='r38-r3-el03-v4-7624394493-once',holder='r38-r3-el03-controller')
         def invoke(command):
-            self.append(RAW)
+            self.append(raw.decode().rstrip('\n'))
             return CompletedProcess(command,75)
         calls=0
         def auth(t):
@@ -88,17 +92,17 @@ class Tests(unittest.TestCase):
             if calls==1:return True
             local=json.loads((out/'controller-local-evidence.json').read_bytes())
             self.assertEqual(local['status'],'LOCAL_REFUSAL_EVIDENCE_AUTHORITY_PENDING')
-            self.assertEqual(local['evidence']['exact_raw_sha256'],hashlib.sha256(RAW.encode()+b'\n').hexdigest())
+            self.assertEqual(local['evidence']['exact_raw_sha256'],hashlib.sha256(raw).hexdigest())
             raise CalledProcessError(1,['gh','api','claim'])
         with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',side_effect=auth),patch.object(l,'verify_stage',return_value=True),patch.object(l,'HISTORY',self.h),patch.object(l,'STATE',self.s),patch.object(l,'no_unit_or_worker',return_value=UNIT),patch.object(c,'no_unit_or_worker',return_value=UNIT),patch.object(l.subprocess,'run',side_effect=invoke):
-            with self.assertRaises(CalledProcessError):l.controller(T,self.root/'ticket','digest',out)
+            with self.assertRaises(CalledProcessError):l.controller(t,self.root/'ticket','digest',out)
         local=json.loads((out/'controller-local-evidence.json').read_bytes())
         term=json.loads((out/'controller-terminal.json').read_bytes())
         self.assertEqual(term['status'],'HOLD_NO_REPLAY')
         self.assertEqual(term['return_code'],75)
         self.assertEqual(term['authority_status'],'NOT_CONFIRMED')
         self.assertEqual(term['local_evidence_sha256'],l.digest(out/'controller-local-evidence.json'))
-        self.assertEqual(base64.b64decode(local['evidence']['exact_raw_b64']),RAW.encode()+b'\n')
+        self.assertEqual(base64.b64decode(local['evidence']['exact_raw_b64']),raw)
         self.assertFalse(local['evidence']['worker_started'])
     def test_compute_evidence_before_tls_failure(self):
         from subprocess import CompletedProcess,CalledProcessError

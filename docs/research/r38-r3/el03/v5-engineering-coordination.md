@@ -1,0 +1,5 @@
+# EL03 V5 engineering-only coordination and evidence
+
+- Owner direction #127/7625497460; V4 terminal #127/7625380173. No new launch budget.
+- Candidate 427906b initial CPU 40/40 job_01M9JVTFYZ0096YK4J5CVK4JET. Live 14/14 fixed receipt exact hash and issue identities benchmark on aliyun-sg job_01M9JVV0VQ00AKKZS5YQH6PXWE: sequential 8.575s, bounded four concurrent 2.858s, 3.001x. This is single jump-host sample, not V100 admission end-to-end or a guaranteed speedup. No GET retries, no POST or skipped checks. Follow-up strengthens exact historical issue identities and tests exact archived V4 refusal raw bytes.
+- Dedicated quiet window requests actually posted GPU-AV1 #28/7625587558, Audio-KG #402/7625589119, Domain-Harness #1847/7625590323. Proposed 150 minutes (10 preparation,120 unchanged lease ceiling,20 release/readback). All ACKs, common explicit UTC interval, naturally drained other jobs, new explicit execution budget, exact independent JIT required before confirmation. No enforced pause, preemption, reservation or schedule change; requests only. No V100 source deployment or GPU run.

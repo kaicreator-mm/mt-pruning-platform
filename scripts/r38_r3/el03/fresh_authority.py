@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 import re
 
 MAX_READERS=4
+# Exact historical issue identities independently confirmed on live GETs.
+FIXED_ISSUES={'7552719856':94,'7554178279':120,'7594104143':95,'7611284674':97,'7613248930':124,'7616252652':126,**{str(k):127 for k in (7616129933,7616484355,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493,7625347004,7625380173,7625497460)}}
 def read_pins(api,sha_text,pins):
     # Every pin gets its own fresh GET, including latest Claim. No substitution
     # with a previous snapshot. Any exception or missing/mismatched identity fails.
@@ -14,6 +16,8 @@ def read_pins(api,sha_text,pins):
             raise ValueError('receipt drift '+k)
         if not re.fullmatch(r'https://api\.github\.com/repos/kaicreator-mm/mt-pruning-platform/issues/[1-9][0-9]*',x.get('issue_url','')):
             raise ValueError('receipt issue identity '+k)
+        if k in FIXED_ISSUES and x['issue_url']!='https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/'+str(FIXED_ISSUES[k]):
+            raise ValueError('receipt exact issue drift '+k)
         return x
     with ThreadPoolExecutor(max_workers=MAX_READERS) as pool:
         result=dict(zip(pins,pool.map(read,pins)))

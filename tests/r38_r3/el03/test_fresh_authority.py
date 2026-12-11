@@ -29,4 +29,8 @@ class Tests(unittest.TestCase):
             return dict(id=1,body='1',issue_url='https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/127')
         for i in range(2):read_pins(api,sha,{'1':sha('1')})
         self.assertEqual(calls,['issues/comments/1']*2)
+    def test_historical_pin_wrong_issue(self):
+        with self.assertRaises(ValueError):
+            read_pins(lambda p:dict(id=7552719856,body='fixture',issue_url='https://api.github.com/repos/kaicreator-mm/mt-pruning-platform/issues/127'),sha,{'7552719856':sha('fixture')})
 if __name__=='__main__':unittest.main()
+
