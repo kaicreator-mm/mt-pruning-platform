@@ -6,6 +6,7 @@ import math
 import torch
 from torch.nn import functional as F
 from cached_window import CachedWindow
+from route_storage_witness import witness_router_window
 
 def need(ok,reason):
     if not ok: raise ValueError(reason)
@@ -53,7 +54,11 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
         observer_error=compare(ref,observed,atol,rtol)
         expected={(l,j,k) for l in range(window.window[0],window.window[1]+1) for j in (0,1) for k in ('kv','route')}
         need(len(events)==len(expected) and set(events)==expected,'logical observer coverage')
-        cand=window(model,x,bridge=bridge,repeat=True,specialize=True)
+        route_storage=None; full_kv=None
+        if all(a.axis=='router' for a in window.adapters.values()):
+            cand,route_storage,full_kv=witness_router_window(window,model,x,bridge)
+        else:
+            cand=window(model,x,bridge=bridge,repeat=True,specialize=True)
         initial_error=compare(ref,cand,atol,rtol)
         # Full-prefix vs one fixed continuation; no argmax token is fed back.
         full=model.logits(cand[:,-1:])
@@ -65,6 +70,13 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
         need(bool(torch.equal(full.argmax(-1),inc.argmax(-1))),'cache argmax')
         need(set(cache.kv)==set(window.schedule(True)) and cache.position==len(ids),'cache slots')
         slots=len(cache.kv)
+        slot_errors=None
+        if full_kv is not None:
+            slot_errors={}
+            for key,(k,v) in full_kv.items():
+                ck,cv=cache.kv[key]
+                slot_errors[f'{key[0]}:{key[1]}']={'k_max_abs':compare(k,ck,atol,rtol),'v_max_abs':compare(v,cv,atol,rtol)}
+            del full_kv
         cache.rewind(cut)
         rewound=cache.append(x[:,cut:],logits_vocab=vocab)
         rewind_error=compare(inc,rewound,atol,rtol)
@@ -89,6 +101,7 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
         check_resource()
         result=dict(baseline_max_abs=baseline_error,checkpoint_gradient=True,observer_max_abs=observer_error,initial_max_abs=initial_error,cache_max_abs=cache_error,
                     rewind_max_abs=rewind_error,logical_slots=slots,observations=len(events),
+                    route_storage=route_storage,window_kv_slot_errors=slot_errors,
                     gradient_norms=grads,loss=float(loss.detach()),fit_tokens=len(ids),
                     optimizer_updates=0,free_generation_requests=0)
     finally:

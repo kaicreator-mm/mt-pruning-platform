@@ -1,0 +1,30 @@
+{
+  "base": "0c32e4b50cc87bc298b263b1519aa90a087794ca",
+  "files": [
+    {
+      "path": "scripts/r38_r3/el03/route_storage_witness.py",
+      "sha256": "f28d7904c2446ddd76cca7daf992dc1fb914c125f02765cc84934c0461198925"
+    },
+    {
+      "path": "scripts/r38_r3/el03/el03_zero_update.py",
+      "sha256": "d069d10b9cf03e1db8471bed0f8254bb0dcc09631cc1c7ed2201b8974f98a8e1"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_route_storage_witness.py",
+      "sha256": "5f9d7c77cdae1df6752e1bab3d9d5ab3213fa76a173fef0087abbd5315fa807f"
+    }
+  ],
+  "focused_passed": 8,
+  "focused_total": 8,
+  "limitations": [
+    "Actual packed runtime not run; no actual context/peak/release evidence.",
+    "Selected-window router-only witness, not whole-model routing or other axes.",
+    "Caller still must authenticate exact JIT, source, data, resource, real baseline and matched controls."
+  ],
+  "log_sha256": "c34bda54d1b18b846997b9f71ab377543d42a653db88afd197b6c6840db2c088",
+  "scope": "Synthetic CPU full-width fixtures; CUDA hidden, no actual model/data/GPU, no optimizer or free generation in witness. Parallel integration fixture uses synthetic SGD only.",
+  "source_job": "job_01M9J44WFM00GQB5B2VKR9SV7D",
+  "staged_file_hashes_passed": 25,
+  "status": "CPU_PREPARATION_ONLY_NOT_EL03_ADMISSION",
+  "wall_seconds": 7.506
+}
