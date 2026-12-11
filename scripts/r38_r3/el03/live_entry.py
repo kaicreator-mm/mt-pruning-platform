@@ -32,11 +32,11 @@ WORKER_PYTHON=ROOT/'r29-k64-qlora-feas-v1/venv/bin/python'
 WORKER_PYTHON_SHA='859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c'
 MAX_MIN=120
 WORKER_SECONDS=6600
-FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329)
-SUCCESSOR_BRANCH='task/r38-r3-el03-v3'
-SUCCESSOR_DISPATCH='R38-R3-EL03-2'
-SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v3'
-SUCCESSOR_BATCH='r38-r3-el03-v3-7621201457-once'
+FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493)
+SUCCESSOR_BRANCH='task/r38-r3-el03-v4'
+SUCCESSOR_DISPATCH='R38-R3-EL03-3'
+SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v4'
+SUCCESSOR_BATCH='r38-r3-el03-v4-7624394493-once'
 
 def api(path):
     return json.loads(subprocess.check_output(['gh','api','repos/'+REPO+'/'+path],timeout=20))
@@ -111,13 +111,15 @@ def authenticate(t):
     manifest_sha=hashlib.sha256(json.dumps(t['bundle_files'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
     need('STAGE_MANIFEST_SHA256='+manifest_sha in review.splitlines(),'reviewed stage manifest')
     need('SOURCE_STAGE='+t['stage'] in review.splitlines(),'reviewed source stage')
-    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_V3_BOUNDED_SUCCESSOR_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
+    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_V4_SOURCE_LOCAL_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
     claim=claim_data(bodies[str(t['claim_id'])])
     need(claim['event']=='DISPATCH_CLAIMED' and claim['dispatch_state']=='CLAIMED' and claim['sha']==head and claim['task']=='#127','exact live claim')
     need(claim['dispatch']['repository']==REPO and claim['dispatch']['branch']==SUCCESSOR_BRANCH and claim['dispatch']['requested_head_sha']==head,'claim target')
-    need(claim['dispatch_id']==SUCCESSOR_DISPATCH and claim['claim_generation']==2 and claim['dispatch']['admission_generation']==2,'successor generation')
+    need(claim['dispatch_id']==SUCCESSOR_DISPATCH and claim['claim_generation']==3 and claim['dispatch']['admission_generation']==3,'successor generation')
     previous=claim_data(bodies['7621240329'])
     need(previous['dispatch_id']=='R38-R3-EL03-1' and previous['dispatch_state']=='SUPERSEDED','consumed dispatch terminal')
+    previous3=claim_data(bodies['7624313955'])
+    need(previous3['dispatch_id']=='R38-R3-EL03-2' and previous3['dispatch_state']=='SUPERSEDED','consumed v3 terminal')
     need('BUNDLE_SHA256='+t['bundle_sha256'] in claim['reason'] and 'BATCH='+t['batch'] in claim['reason'],'claim scope')
     # No newer event for this dispatch may terminate or supersede the claim.
     for c in comments(127):
