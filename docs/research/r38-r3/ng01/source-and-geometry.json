@@ -1,0 +1,147 @@
+{
+  "actual_fit_rows_read": 0,
+  "actual_model_arms": 0,
+  "claim": {
+    "claim": 7618269399,
+    "jit_head": "bc5f35e09ff6293f08ff1dbe0b23b12d6253e435",
+    "request": 7618268940
+  },
+  "free_generation_requests": 0,
+  "gpu_used": false,
+  "models": {
+    "Qwen3.8-Flash-Next": {
+      "config": {
+        "heads_per_ngram": 8,
+        "hidden_size": 2560,
+        "make_ngram_vocab_size_divisible_by": 128,
+        "ngram_size": 3,
+        "ngram_vocab_size_base": 20000000,
+        "ple_conv_kernel_size": 4,
+        "ple_embed_dim": 2560,
+        "ple_layer_ids": [
+          2
+        ],
+        "vocab_size": 248320
+      },
+      "table": {
+        "fp16_bytes": 102400491520,
+        "head_dim": 160,
+        "heads": 16,
+        "padded_rows": 320001536,
+        "parameters": 51200245760,
+        "prime_sizes": [
+          20000003,
+          20000023,
+          20000033,
+          20000047,
+          20000059,
+          20000063,
+          20000069,
+          20000077,
+          20000081,
+          20000093,
+          20000107,
+          20000147,
+          20000153,
+          20000159,
+          20000161,
+          20000171
+        ]
+      }
+    },
+    "Qwen4-35B-A3B": {
+      "config": {
+        "heads_per_ngram": 8,
+        "hidden_size": 2048,
+        "make_ngram_vocab_size_divisible_by": 512,
+        "ngram_size": 3,
+        "ngram_vocab_size_base": 10000000,
+        "ple_conv_kernel_size": 4,
+        "ple_embed_dim": 2048,
+        "ple_layer_ids": [
+          2
+        ],
+        "vocab_size": 248320
+      },
+      "table": {
+        "fp16_bytes": 40960917504,
+        "head_dim": 128,
+        "heads": 16,
+        "padded_rows": 160003584,
+        "parameters": 20480458752,
+        "prime_sizes": [
+          10000019,
+          10000079,
+          10000103,
+          10000121,
+          10000139,
+          10000141,
+          10000169,
+          10000189,
+          10000223,
+          10000229,
+          10000247,
+          10000253,
+          10000261,
+          10000271,
+          10000303,
+          10000339
+        ]
+      }
+    }
+  },
+  "optimizer_updates": 0,
+  "prior_negative": "#100/7576535623",
+  "proposed_geometry": {
+    "baseline_deployed_bytes": 11294002976,
+    "deployed_bytes_with_fp16_payload": 11300298528,
+    "fp16_payload_bytes": 6295552,
+    "fp32_payload_bytes": 12591104,
+    "hash_heads": 4,
+    "head_dim": 32,
+    "key_value_parameters": 524288,
+    "linear_macs_per_token": 524288,
+    "minimum_reclaimed_bytes": 6295552,
+    "query_norm_parameters": 2048,
+    "rows": 81920,
+    "table_parameters": 2621440,
+    "total_parameters": 3147776
+  },
+  "source_job": "job_01M9JC431M00VSMPQ1WM1790T5",
+  "source_pins": [
+    {
+      "blob": "bf02ceff172caacf1f0cfa8964b335d33f2d17eb",
+      "path": "src/transformers/models/qwen4_exp/modeling_qwen4_exp.py",
+      "repo": "huggingface/transformers",
+      "sha256": "ad7c9dc694b3613fffa554cfb302dbb478c816a4fb9ca7246f544caecd65f470"
+    },
+    {
+      "blob": "fe235a05243dfd4528be778d0f64379a605afc6c",
+      "path": "src/transformers/models/qwen4_moe/modeling_qwen4_moe.py",
+      "repo": "huggingface/transformers",
+      "sha256": "60b91eb57edd0dde61a7d5921fe01fe97487324f5a29bd69a193c802d930d98e"
+    },
+    {
+      "blob": "f3ce993dee7c6b2e89c102f367f777926dba016e",
+      "path": "engram_demo_v1.py",
+      "repo": "deepseek-ai/Engram",
+      "sha256": "9d082070654df217e21bbca9926a4267bdf2cce7777aa6739747c24de30d2044"
+    },
+    {
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json"
+    },
+    {
+      "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+      "sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json"
+    }
+  ],
+  "source_read_jobs": [
+    "job_01M9JC5E690056NFQ3K9EHMM6S",
+    "job_01M9JC608Y00MK8KGTZMV77TVH",
+    "job_01M9JC6K9J006QZWW1EP7YEVMM"
+  ],
+  "status": "ACTUAL_PUBLIC_SOURCE_STATIC_RESEARCH_PENDING_REVIEW"
+}
