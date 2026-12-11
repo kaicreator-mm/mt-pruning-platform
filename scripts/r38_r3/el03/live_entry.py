@@ -16,6 +16,7 @@ from pathlib import Path
 
 from packed_entry import digest,pin_file,need
 from bounded_witness_run import durable_json
+from refusal_collect import history_snapshot,no_unit_or_worker,collect
 
 REPO='kaicreator-mm/mt-pruning-platform'
 LEASE=Path('/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh')
@@ -31,7 +32,11 @@ WORKER_PYTHON=ROOT/'r29-k64-qlora-feas-v1/venv/bin/python'
 WORKER_PYTHON_SHA='859cbadfb597ccfd15156304d3b42b0479983f1b7fc43d7467a0559337159f1c'
 MAX_MIN=120
 WORKER_SECONDS=6600
-FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930)
+FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329)
+SUCCESSOR_BRANCH='task/r38-r3-el03-v3'
+SUCCESSOR_DISPATCH='R38-R3-EL03-2'
+SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v3'
+SUCCESSOR_BATCH='r38-r3-el03-v3-7621201457-once'
 
 def api(path):
     return json.loads(subprocess.check_output(['gh','api','repos/'+REPO+'/'+path],timeout=20))
@@ -74,7 +79,7 @@ def validate_ticket(t):
     for k in ('head','tree'):need(re.fullmatch('[0-9a-f]{40}',t[k]) is not None,'exact git identity')
     for k in ('bundle_sha256','native_body_sha256'):need(re.fullmatch('[0-9a-f]{64}',t[k]) is not None,'exact digest')
     for k in ('batch','unit','holder'):need(re.fullmatch('[a-zA-Z0-9_-]{1,100}',t[k]) is not None,'execution identity')
-    need(t['batch'].startswith('r38-r3-el03-') and t['unit']==t['batch'],'unique unit')
+    need(t['batch']==SUCCESSOR_BATCH and t['unit']==t['batch'],'unique unit')
     need(type(t['review_id']) is int and type(t['claim_id']) is int and t['review_id']!=t['claim_id'],'receipt IDs')
     need(set(t['receipt_pins'])=={str(i) for i in (*FIXED_REFS,t['review_id'],t['claim_id'])},'exact receipt coverage')
     from hashlib import sha256
@@ -86,7 +91,7 @@ def validate_ticket(t):
     need(b['plan']['seed']==20261211 and b['plan']['atol']==.002 and b['plan']['rtol']==0 and [r['tokens'] for r in b['plan']['rows']]==[253,249],'fixed rows and tolerances')
     need(b['assets']['model_sha256']=='a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170' and b['assets']['model_bytes']==11294002976,'model identity')
     need(b['bridge']['sha256']=='d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6','bridge identity')
-    need(Path(t['stage']).is_absolute() and Path(t['stage']).is_relative_to(ROOT) and Path(__file__).resolve().parent==Path(t['stage']),'source stage')
+    need(Path(t['stage'])==SUCCESSOR_STAGE and Path(b['fit_source'])==SUCCESSOR_STAGE/'prepare_inputs.py' and Path(__file__).resolve().parent==Path(t['stage']),'source stage')
     need(set(t['tokenizer_files'].values())=={'ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7','3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f'},'tokenizer pins')
     return t
 
@@ -96,7 +101,7 @@ def authenticate(t):
     need(issue['state']=='open' and 'state:implementing' in [x['name'] for x in issue['labels']] and sha_text(issue['body'])==t['native_body_sha256'],'live task contract')
     deps=api('issues/127/dependencies/blocked_by')
     need([x['number'] for x in deps]==[126] and api('issues/126')['state']=='closed','EL02 terminal dependency')
-    head=api('git/ref/heads/task/r38-r3-el03')['object']['sha']
+    head=api('git/ref/heads/'+SUCCESSOR_BRANCH)['object']['sha']
     need(head==t['head'] and api('git/commits/'+head)['tree']['sha']==t['tree'],'current exact head/tree')
     bodies={}
     for k,h in t['receipt_pins'].items():
@@ -106,10 +111,13 @@ def authenticate(t):
     manifest_sha=hashlib.sha256(json.dumps(t['bundle_files'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
     need('STAGE_MANIFEST_SHA256='+manifest_sha in review.splitlines(),'reviewed stage manifest')
     need('SOURCE_STAGE='+t['stage'] in review.splitlines(),'reviewed source stage')
-    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
+    need(all(s in review.splitlines() for s in ('OUTPUT_LABEL=MT_PRUNING_R38_R3_EL03_V3_BOUNDED_SUCCESSOR_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','EXACT_HEAD='+t['head'],'EXACT_TREE='+t['tree'],'BUNDLE_SHA256='+t['bundle_sha256'])),'independent exact execution review')
     claim=claim_data(bodies[str(t['claim_id'])])
     need(claim['event']=='DISPATCH_CLAIMED' and claim['dispatch_state']=='CLAIMED' and claim['sha']==head and claim['task']=='#127','exact live claim')
-    need(claim['dispatch']['repository']==REPO and claim['dispatch']['branch']=='task/r38-r3-el03' and claim['dispatch']['requested_head_sha']==head,'claim target')
+    need(claim['dispatch']['repository']==REPO and claim['dispatch']['branch']==SUCCESSOR_BRANCH and claim['dispatch']['requested_head_sha']==head,'claim target')
+    need(claim['dispatch_id']==SUCCESSOR_DISPATCH and claim['claim_generation']==2 and claim['dispatch']['admission_generation']==2,'successor generation')
+    previous=claim_data(bodies['7621240329'])
+    need(previous['dispatch_id']=='R38-R3-EL03-1' and previous['dispatch_state']=='SUPERSEDED','consumed dispatch terminal')
     need('BUNDLE_SHA256='+t['bundle_sha256'] in claim['reason'] and 'BATCH='+t['batch'] in claim['reason'],'claim scope')
     # No newer event for this dispatch may terminate or supersede the claim.
     for c in comments(127):
@@ -189,13 +197,21 @@ def controller(t,ticket,expected,out):
     check_interpreter('controller')
     need(authenticate(t) and verify_stage(t),'controller authority')
     # Check unique unit and batch before reservation; no automatic reacquire.
-    need(not any('"batch":"'+t['batch']+'"' in line for line in HISTORY.read_text().splitlines()),'batch already consumed')
+    before=history_snapshot(HISTORY)
+    need(t['batch'].encode() not in before[1],'batch already consumed')
+    unit_before=no_unit_or_worker(t,out/'worker')
     out.mkdir(mode=0o700,parents=False,exist_ok=False)
     durable_json(out/'controller-attempt.json',dict(batch=t['batch'],ticket_sha256=expected,status='RESERVED_NO_REPLAY'))
     command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',str(WORKER_PYTHON),'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
     rc=None
     try:
         rc=subprocess.run(command).returncode
+        if rc==75:
+            # A refusal is not a release; ambiguous or acquired rc75 remains HOLD.
+            evidence=collect(t,out/'worker',HISTORY,STATE,before,unit_before,rc)
+            need(authenticate(t),'post-refusal authority drift')
+            durable_json(out/'controller-terminal.json',evidence)
+            return 75
         release=matching_release(t,HISTORY.read_text().splitlines())
         status=legacy_lease_json(subprocess.check_output([str(LEASE),'status'],text=True,timeout=20))
         need(status['lease'] is None and status['locks_all_free']==1 and status['gpu_used_mib']==0 and status['gpu_compute_apps']==0 and status['mt_procs']==0 and status['mt_active_units']=='','post-release resource not quiescent')
@@ -226,5 +242,6 @@ def main():
     a.add_argument('--ticket',type=Path,required=True);a.add_argument('--sha256',required=True);a.add_argument('--output',type=Path,required=True)
     x=a.parse_args();os.umask(0o077)
     ticket=pin_file(x.ticket,x.sha256);t=validate_ticket(read_json(ticket))
-    (controller if x.mode=='controller' else worker)(t,ticket,x.sha256,x.output)
+    if x.mode=='controller':sys.exit(controller(t,ticket,x.sha256,x.output))
+    worker(t,ticket,x.sha256,x.output)
 if __name__=='__main__':main()
