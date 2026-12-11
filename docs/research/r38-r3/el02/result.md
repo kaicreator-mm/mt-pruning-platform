@@ -1,0 +1,13 @@
+# EL02 actual CPU reference implementation
+
+EL01 independent acceptance #125/7614022720, actual positive terminal #125/7614082686; EL02 JIT and claim #126/7614111857. Reuse existing six visit-aware reference modules and seven regression suites; exact checkpointed LoopWindow imported from prior CPU preparation 0c32e4b. New checkpoint-specific tests verify both retained windows on 48 synthetic physical blocks, exact output and gradient parity vs noncheckpointed, finite nonzero effective router B gradient, unchanged base buffer storage/version and frozen bridge; reject observers during backward checkpoint recomputation and no-grad checkpoint request. No new actual model arms, optimizer updates or free generation.
+
+Actual source-host CPU run job_01M9J2524900WHB3N51GWY33BH: 15/15 staged source/test/dependency file hashes verified; 31/31 CPU reference tests and 7/7 design regression pass. CUDA hidden, no model load, no GPU lease. Exact source/test hashes and test-log digest in actual-cpu-evidence.json. Prior EL02 preactivation evidence is historical preparation, not task acceptance.
+
+## Coverage and limits
+- Visit-specific router, attention Q/K/V/O and norm, exact original top8 score/bias/weight semantics and shared FFN/physical expert storage; off/zero initial equivalence, finite gradient and prefix causality.
+- Fixed 48 physical blocks; 49 or 52 logical visits for L3/L15–18. Original matched_loop.py bridge separately pinned; plain repeat is not equivalent to gated recurrence.
+- Independent full-prefix vs chunk prefill and incremental decode, logical KV identity (layer,visit), atomic commit, rewind/reset, binding drift rejection; bounded synthetic greedy EOS/LENGTH parity. Short fixture contexts and simplified rank-one projections/expert functions are not actual quantized model or native numerical evidence.
+- Nonreentrant activation checkpointing uses fixed layer/visit closures and avoids observation duplication on backward. Actual memory savings unmeasured.
+- EL01 P2: rank4 added linear MAC/token/extra layer router8448, attention69632, combined78080; excludes norm/casts/nonlinear/overhead. Carry to EL03 exact matched compute/parameter accounting, not a claim of equal FLOPs. EL03 selects one independently approved new hypothesis, not a partial L01 winner. Real GGUF technical witness and independent acceptance required before EL04.
+- Experience: separate source-aligned explicit reference from actual quantized runtime; validate observer and checkpoint parity before GPU admission, retain immutable weights, verify logical cache identities and atomicity. Source CPU-only fixtures can run without occupying V100 GPU.

@@ -1,0 +1,33 @@
+{
+  "status": "PRODUCT_RESEARCH_ENVELOPE_FROZEN_TRANSITION_PENDING",
+  "owner_direction": "2026-12-11: MT_PRUNING_R38_R3_TWO_P1_FOCUSED_DELTA_INDEPENDENT_ACCEPTANCE 完成，继续推进 (continuation interpreted as exact accepted design freeze, consistent with R2 #30/7530845673; not authority to interrupt L01 or expand execution)",
+  "reviewed_head": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+  "reviewed_tree": "3da63be58c34b28c7f61114fe8f92015f70d5651",
+  "product_blob": "0e03d6183b02b9ff01b2057ad91fb4e772f98cdc",
+  "research_dag_blob": "cc880d07d2365b5d1f4762ba73f9d2775db8c14e",
+  "test_blob": "c6f9f199dfaacf030f5f1e89e42bcffec27f7b27",
+  "independent_acceptance": "#30/7600034658",
+  "prior_review": "#30/7599877704",
+  "verdict": "ACCEPT_SCOPED P0=0 P1=0 P2=0",
+  "ads": "4.19.0@933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "prior_integration": "1490a8b8d3374bfbc73371582508c35a98eb48ef",
+  "design_pr": 122,
+  "final_L2_freeze": false,
+  "model_qualified": 0,
+  "active_version": "R38-R2",
+  "activation": "HOLD_UNTIL_LEGITIMATE_L01_TERMINAL_INDEPENDENT_DISPOSITION_AND_ACTUAL_R00_NATIVE_READBACK",
+  "l01": {
+    "issue": 97,
+    "last_external_receipt": 7599922999,
+    "requests": 58,
+    "total": 192,
+    "terminal": false,
+    "live_status_verified": false
+  },
+  "data_authority": {
+    "A02": "#95 HOLD; preserve live authority",
+    "A01": "#94 exact scoped positive currentness required",
+    "A02C": "#120 exact scoped positive currentness required"
+  },
+  "scope": "No native graph change, merge, claim, GPU dispatch, budget reset, new data/protected access; only non-data CPU preparation on isolated branch."
+}

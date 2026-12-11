@@ -1,17 +1,8 @@
-# Project Overrides — R38-R2 research branch
-
-- Repository: kaicreator-mm/mt-pruning-platform; monorepo.
-- Product: Myanmar-focused Hy-MT3-Loop-Engram Adaptive MoE (#30); owner exact product freeze #30/7530845673, independent ACCEPT_SCOPED #30/7530612373.
-- Integration mode: version-branch research; target research/r38-r2-design; R1 historical integration untouched, remaining tasks parked. Actual final L2 freeze F01 is later.
-- Native Issue DAG: active core-lane overlay 24 tasks/57 edges, actual forward/reverse readback under docs/research/r38-r2/activation/core-lane/; original reviewed 23/53 DAG immutable. A02C #120 requires positive R00 and A01, independent actual bounded-role acceptance before core successors; A02 #95 remains HOLD for expansion.
-- Standard: pinned ADS 4.19.0 933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c.
-- v4.adoption_level: A1_MANUAL_PROTOCOL; v4.compatibility_mode: native-v4; manual-minimum; exact task concern evidence; independent where required; no controller qualification by planning.
-- v4.interchange: disabled; v4.reducer: disabled; manual authorized single-writer; materiality-driven execution packs; Delivery-First; pre-PR affected tests, real provider checks when applicable, no fabricated CI.
-- R2 prospective research contract and focused delta immutable; effective Task Packs in docs/research/r38-r2/activation/; exact JIT/Claim/currentness and data/teacher rights required. No R1 claim reuse.
-- Preserve all original native .002/.005/quality/resource gates and private #13; no hidden teacher or full-target claim from partial research; V100 aggregate time unrestricted only for admitted scope, shared #27 per-lease and nonconcurrency unchanged.
-- No new training, model generation, GPU or protected access by activation; actual independent R00 result acceptance releases first three research lanes. No product release.
-
-## Active core-lane overlay
-- Exact independent design #30/7552474157, Owner #30/7553632619, candidate f8801aa441565e519042d1e822c8cadc9a77db1f; A01 merged positive #94/7552719856.
-- Effective DAG, typed dependency packs, native map and actual readback: docs/research/r38-r2/activation/core-lane/. These supersede only changed dependencies; original Product/L2/quality gates and T01 effective cap38 successor receipts remain binding. No new budget.
-- A02C qualification first: ALT110 fit,144 nontraining evaluation-only; exact authority, license, attribution, isolation, source assets and independent actual acceptance required. No FT120/E4 or private/native200 use, new teacher calls, or dispatch before qualification; no product qualification.
+# Project Overrides — R38-R3 active research
+- Repository: kaicreator-mm/mt-pruning-platform; monorepo. Product: Myanmar-focused Hy-MT3-Loop-Engram Adaptive MoE (#30).
+- Exact frozen R3 research envelope 12f68bfe2846ba4e5687db033fb521b5c0db48ea; independent #30/7600034658, owner #30/7600112384. Focused routing exact 93953761ff2a22f35e5be2e02dd680070c4e3ab2, independent #123/7613118238. Actual R00 result exact 578e0ae0b29fabe761f0bd8b213b5a0f89059088 independent #124/7612651788.
+- Integration target research/r38-r3-design. R2 old native 24/57/57 preserved; 19 parked, three claims superseded; only A02 #95 live HOLD data authority retained. R2 no further model dispatch, no replay, no transfer or reset. R3 native18/40/40, #124–141; effective packs and readback docs/research/r38-r3/activation/.
+- Standard pinned ADS 4.19.0 933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c; A1_MANUAL_PROTOCOL, native-v4, manual-minimum, exact task concern and independent review; interchange/reducer disabled, manual authorized single writer, pre-PR affected tests, real provider checks where applicable.
+- R00 administrative finalization complete; actual terminal and native readback in docs/research/r38-r3/activation/activation-final.json. Pre-activation code is preparation only, not completed EL01/EL02/EL03 or scientific acceptance. EL01/NG01 eligible only after separate exact JIT/Claim; other dependencies and scientific gates unchanged.
+- CORE_LIMITED: current exact A01 #94 and A02C #120 receipt/source/role authority only ALT110 fit and approved existing subsets of144 eval-only. A02 #95 live HOLD, zero expansion; no fresh/final/native200/#13/teacher authority by migration.
+- EL03 owner-stopped incomplete UNPROVEN solely new independently approved hypothesis, matched nonloop/shared-loop controls and separate exact JIT. No positive inheritance, no replay of87. EL03 zero optimizer/free generation; actual technical independent receipt before EL04. All quality/directional/severe-error/native .002/.005/resource/candidate-identity/protected gates unchanged; shared #27 lease and V100 resource release required. No product release or final L2 freeze.

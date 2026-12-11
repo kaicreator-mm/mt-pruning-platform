@@ -1,0 +1,1128 @@
+{
+  "authority_mapping": {
+    "A01": {
+      "issue": 94,
+      "review": 7552434436,
+      "scope": "accepted fit110 layer map only, causal UNKNOWN",
+      "terminal": 7552719856
+    },
+    "A02": {
+      "claim": 7531328605,
+      "hold_receipt": 7594104143,
+      "issue": 95,
+      "scope": "preserve live HOLD authority, zero expansion, no parking"
+    },
+    "A02C": {
+      "issue": 120,
+      "review": 7554110717,
+      "scope": "ALT110 fit and144 eval-only exact subsets; current JIT source/role readback required",
+      "terminal": 7554178279
+    }
+  },
+  "authority_receipt_pins": {
+    "7552434436": {
+      "body_sha256": "c819315f6daadaf4bc53c050f3d0a916929525ea73d816dc754ee9803c887c63",
+      "created_at": "2026-12-09T13:23:35Z",
+      "issue": 94
+    },
+    "7552719856": {
+      "body_sha256": "864d6ba29c5a3690cc2233424da4882caa8c66e649f128adff5efd1fefdbdf66",
+      "created_at": "2026-12-09T13:34:03Z",
+      "issue": 94
+    },
+    "7554110717": {
+      "body_sha256": "ffe5282b0a361d043dc0b1e6c60f5d2eb1f89a0dd1279ecccb8b459c532b65fe",
+      "created_at": "2026-12-09T14:22:51Z",
+      "issue": 120
+    },
+    "7554178279": {
+      "body_sha256": "eefa319e07ce6ab3696edb59d13a7b691a3167597ceb17fe387bbf0a6c3b8bbb",
+      "created_at": "2026-12-09T14:25:11Z",
+      "issue": 120
+    },
+    "7576535623": {
+      "body_sha256": "6cee407f11ad0cf99445571a15427407c4b269a8e66937da489ce4b1ee9403f9",
+      "created_at": "2026-12-10T05:49:49Z",
+      "issue": 100
+    },
+    "7576536346": {
+      "body_sha256": "04bd0d2e9d5fe0fee6caef5bd86a94702abdb44739a425486ca74b685b0749e9",
+      "created_at": "2026-12-10T05:49:52Z",
+      "issue": 104
+    },
+    "7594104143": {
+      "body_sha256": "36862c61373324464d9deb26bfd085b0340643afc37545141e3842e136e08d7c",
+      "created_at": "2026-12-10T17:13:48Z",
+      "issue": 95
+    },
+    "7600034658": {
+      "body_sha256": "606d139023b3b3b1c73cd017a7b6ee93efa91ebc48fd7ccd1e7a6b59830ceb9f",
+      "created_at": "2026-12-10T20:50:16Z",
+      "issue": 30
+    },
+    "7600112384": {
+      "body_sha256": "6586da830c34fbc609b58c0fa26d26d25c796d3c0878ba12042747da34500250",
+      "created_at": "2026-12-10T20:53:22Z",
+      "issue": 30
+    },
+    "7610609099": {
+      "body_sha256": "5583454d20b70732d8feaca7ca3d8004613074f313e760f4cc3a9d396685c036",
+      "created_at": "2026-12-11T05:07:39Z",
+      "issue": 97
+    },
+    "7611284674": {
+      "body_sha256": "65ed4a7076392b205e284b48e2b2bbc566bcd9642040815eae91957d40834a63",
+      "created_at": "2026-12-11T05:43:17Z",
+      "issue": 97
+    },
+    "7611291090": {
+      "body_sha256": "5c8d220b3110402b6ae7928b32ecaa4d04bd717539cbabad88451424e05ecbc4",
+      "created_at": "2026-12-11T05:43:35Z",
+      "issue": 30
+    }
+  },
+  "branch_heads": {
+    "research/r38-r2-a02-admission-gap-readback": "b8a07e63ba03fd397f4976387b39307a4498ec3f",
+    "research/r38-r2-core-lane-delta": "f8801aa441565e519042d1e822c8cadc9a77db1f",
+    "research/r38-r2-design": "1490a8b8d3374bfbc73371582508c35a98eb48ef",
+    "research/r38-r2-l01-calibration-readback": "0a68499e817358e71329e8a54496c898401d9809",
+    "research/r38-r2-l01-final-training-evidence": "0e9db01b16e15104af9a04b49adba22945b09a9f",
+    "research/r38-r2-l01-packed-kv-candidate": "9fbd7cdbc8a205453fa9d9f26273beee697778d0",
+    "research/r38-r2-l01-recovery-v3": "eacecbea2ff3b095fa1e3f3042bc5fb232809d15",
+    "research/r38-r2-l01-reference-eval-integration": "e9c77ab419052c38d68817e2c6fb7b0487316790",
+    "research/r38-r2-t01-actual-result-v1": "0675d6fc02a6f23e516471ff1f71ff3238e3bf00",
+    "research/r38-r2-t01-lease-json-delta-v1": "e79b6553c11689280f2976a659b9a492ffcfd532",
+    "research/r38-r2-t01-lease-wait-v1": "766566e7caac9fc93f8192b8eb46f540ec045c4f",
+    "research/r38-r2-t01-readiness-v1": "6d1ab9010f0903b4cc5ecfbb790da70636c017da",
+    "research/r38-r3-design": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "research/r38-r3-el03-zero-update-preparation": "0c32e4b50cc87bc298b263b1519aa90a087794ca",
+    "research/r38-r3-preactivation": "af95243ce30d103443036ca6c9187a79ed1b1c2a",
+    "task/r38-r2-a01": "fabd20df31e6b5710aa49d2952fe85b388e2fe5b",
+    "task/r38-r2-a02": "dd054e29ca97ec06dcb9ecb1443fbc0ab7f3f603",
+    "task/r38-r2-a02c": "6703e50ef99f81c78c9c73825bf69b3b674538a4",
+    "task/r38-r2-l01": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "task/r38-r2-m01": "6c34e9a24a327e51fdd8eb3a011e0ae2b4987206",
+    "task/r38-r2-n01": "ea92ad63dedbf31ec250b64b21f36ca4a9cad869",
+    "task/r38-r2-r00": "04268c66327328696913d97903ecba810afedabc",
+    "task/r38-r2-t01": "f1d47d6470622c53937c64fd11bccef16179c139"
+  },
+  "dispatch_event_metadata": {
+    "A01": [
+      {
+        "body_sha256": "09e6e5af57cd617051f7dc3555cae03106601c880e231a11d1a2aa78e3e23cb9",
+        "claim_generation": 1,
+        "comment": 7531328157,
+        "dispatch_id": "R38-R2-A01-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-a01-controller",
+        "sha": "cd92ef572482648fbb02e1751fdf0cb299e168ac",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "3ad9643ca6c259171e4f9aecc6d863b5b76bd02c1bc3d2ce24947e0ac862b252",
+        "claim_generation": 1,
+        "comment": 7531328813,
+        "dispatch_id": "R38-R2-A01-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-a01-controller",
+        "sha": "cd92ef572482648fbb02e1751fdf0cb299e168ac",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "d90e022bb79e0e4320c70bda61a3dc2d38a9dafc46332559c3b627b280c6a5e3",
+        "claim_generation": null,
+        "comment": 7552717309,
+        "dispatch_id": "R38-R2-A01-1",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-a01-controller",
+        "sha": "fabd20df31e6b5710aa49d2952fe85b388e2fe5b",
+        "state": "DONE"
+      }
+    ],
+    "A02": [
+      {
+        "body_sha256": "97153f028022d7f20d5e0ac8bff1e0029ba0461f2d315c4510d4990eae3c6414",
+        "claim_generation": 1,
+        "comment": 7531327972,
+        "dispatch_id": "R38-R2-A02-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-a02-controller",
+        "sha": "39c01cf205a0267c2240eaa68711e336b0909263",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "85168b20a32b4589d6d71b47bd947f7c9ff0f7859c31a0c4de9940561058c781",
+        "claim_generation": 1,
+        "comment": 7531328605,
+        "dispatch_id": "R38-R2-A02-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-a02-controller",
+        "sha": "39c01cf205a0267c2240eaa68711e336b0909263",
+        "state": "CLAIMED"
+      }
+    ],
+    "A02C": [
+      {
+        "body_sha256": "e8716888e5b39efc33e3b8d078f0af9aabc5faf395ce351c45c106035d287ac3",
+        "claim_generation": 1,
+        "comment": 7553871532,
+        "dispatch_id": "R38-R2-A02C-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-a02c-controller",
+        "sha": "757351d9675ad022b302770cbb12fe2b8e4465bf",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "c1b66236b8e4456deb7e5207aedca83eaf7c7ae33ae4b5a69ee8014824f757ac",
+        "claim_generation": 1,
+        "comment": 7553872667,
+        "dispatch_id": "R38-R2-A02C-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-a02c-controller",
+        "sha": "757351d9675ad022b302770cbb12fe2b8e4465bf",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "5366316d1191b91285d28d935336d4f34ef76b8d5cdd7c727fee04fec2d3386d",
+        "claim_generation": null,
+        "comment": 7554175607,
+        "dispatch_id": "R38-R2-A02C-1",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-a02c-controller",
+        "sha": "6703e50ef99f81c78c9c73825bf69b3b674538a4",
+        "state": "DONE"
+      }
+    ],
+    "C01": [],
+    "C02": [],
+    "C03": [],
+    "C04": [],
+    "F01": [],
+    "J01": [],
+    "L01": [
+      {
+        "body_sha256": "1c207647bde526a91ab19871f38b64d2bdaa2ea910adf1335901df01ed53e8d9",
+        "claim_generation": 1,
+        "comment": 7554554108,
+        "dispatch_id": "R38-R2-L01-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-l01-controller",
+        "sha": "38c3a7c3cd2c1d5fc15b6dba1df1e8d20776988c",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "4dbbe41ff53c728cb308e5f5cf1c9451d473f45682e471dd485af0f67da26637",
+        "claim_generation": 1,
+        "comment": 7554555568,
+        "dispatch_id": "R38-R2-L01-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-l01-controller",
+        "sha": "38c3a7c3cd2c1d5fc15b6dba1df1e8d20776988c",
+        "state": "CLAIMED"
+      }
+    ],
+    "L02": [],
+    "M01": [
+      {
+        "body_sha256": "444610fb3f120cd31d20b06a052b87fc95450d253f1124b8b28ccf6cc275626d",
+        "claim_generation": 1,
+        "comment": 7554270296,
+        "dispatch_id": "R38-R2-M01-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-m01-controller",
+        "sha": "2118bbf4ee1c201477d52d7eefc59b16bd41aeeb",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "a23780f5d044922fdc377e6ebc222c5e76718b7c1e9c2fba805207b41293599c",
+        "claim_generation": 1,
+        "comment": 7554271748,
+        "dispatch_id": "R38-R2-M01-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-m01-controller",
+        "sha": "2118bbf4ee1c201477d52d7eefc59b16bd41aeeb",
+        "state": "CLAIMED"
+      }
+    ],
+    "M02": [],
+    "N01": [
+      {
+        "body_sha256": "c264ca6f30fbbaa8ff929ca0f71c91467eba96f5f5101f4d161bab4cbf245f6f",
+        "claim_generation": 1,
+        "comment": 7554266160,
+        "dispatch_id": "R38-R2-N01-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-n01-controller",
+        "sha": "5b71540f18fecf3e21f4e2cd54e7361a314e76a9",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "76d57dc3585734a436826d953e81a6960715142f3a389fdbcaadade4557e8072",
+        "claim_generation": 1,
+        "comment": 7554267279,
+        "dispatch_id": "R38-R2-N01-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-n01-controller",
+        "sha": "5b71540f18fecf3e21f4e2cd54e7361a314e76a9",
+        "state": "CLAIMED"
+      }
+    ],
+    "N02": [],
+    "N03": [],
+    "N04": [],
+    "N05": [],
+    "P01": [],
+    "Q01": [],
+    "Q02": [],
+    "R00": [
+      {
+        "body_sha256": "ce2a3ff002070313fbfc5613e3d0ec534e57896a200e89b03bf82e7362baa550",
+        "claim_generation": 1,
+        "comment": 7531008442,
+        "dispatch_id": "R38-R2-R00-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-r00-controller",
+        "sha": "375f99aed8bb4353ec872230d6ba772455913a46",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "7e0ca46a465e8d79dd97f308b3b69e7bf1103cd6273db8af51bdc5c291ed5f6f",
+        "claim_generation": 1,
+        "comment": 7531009225,
+        "dispatch_id": "R38-R2-R00-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-r00-controller",
+        "sha": "375f99aed8bb4353ec872230d6ba772455913a46",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "f002dd6a84613f8a81f53b273a3fe41d18e3fad32d31e05ae9aab592a7530686",
+        "claim_generation": null,
+        "comment": 7531285875,
+        "dispatch_id": "R38-R2-R00-1",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-r00-controller",
+        "sha": "04268c66327328696913d97903ecba810afedabc",
+        "state": "DONE"
+      }
+    ],
+    "T01": [
+      {
+        "body_sha256": "feaa3da7392981f88e5bd1495b63c52695180be87e56301031b892043b4e1965",
+        "claim_generation": 1,
+        "comment": 7531327935,
+        "dispatch_id": "R38-R2-T01-1",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "099cfaeb720120fe1aa387e73ce5978281159525",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "91361a387a388b8ab9104b1fa40234c7fa1bf629691c6f2a43b7f80a9bad9d3a",
+        "claim_generation": 1,
+        "comment": 7531328580,
+        "dispatch_id": "R38-R2-T01-1",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "099cfaeb720120fe1aa387e73ce5978281159525",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "4b11098ecca56df9605d1309fc6d1708919e854c419674ed640899c3de8756d2",
+        "claim_generation": 1,
+        "comment": 7533050892,
+        "dispatch_id": "R38-R2-T01-1",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "eab7fdbc64bb9654ba79c33577ad940fe9fa2e0d",
+        "state": "SUPERSEDED"
+      },
+      {
+        "body_sha256": "7ed1712158e6122613d51d91f14a4438de057974925f15428ad0eeee263fb553",
+        "claim_generation": 2,
+        "comment": 7533053734,
+        "dispatch_id": "R38-R2-T01-2",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "a698501614adce33e8975dfe49c2eb9d526e51b4",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "1b04daa3a5c0e047a9ce18b3f78235eef3876dd3b1ce4f69c97b4d8cc2409234",
+        "claim_generation": 2,
+        "comment": 7533054269,
+        "dispatch_id": "R38-R2-T01-2",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "a698501614adce33e8975dfe49c2eb9d526e51b4",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "38881142d97ce335c71f16deaca79448a9c4c944ac5b9c5374dea4e0edbb5f8f",
+        "claim_generation": 2,
+        "comment": 7535429890,
+        "dispatch_id": "R38-R2-T01-2",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "a698501614adce33e8975dfe49c2eb9d526e51b4",
+        "state": "SUPERSEDED"
+      },
+      {
+        "body_sha256": "a7b1a225b670cd4e91abf96a23eab1c31aee01b06c3c18c7956dff6fc70548a9",
+        "claim_generation": 3,
+        "comment": 7535430444,
+        "dispatch_id": "R38-R2-T01-3",
+        "event": "DISPATCH_REQUEST",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "f1d47d6470622c53937c64fd11bccef16179c139",
+        "state": "QUEUED"
+      },
+      {
+        "body_sha256": "4181251a64445d7a4de9963c080d0e49e319c286986b0e1cf084d38d636bb2a1",
+        "claim_generation": 3,
+        "comment": 7535430736,
+        "dispatch_id": "R38-R2-T01-3",
+        "event": "DISPATCH_CLAIMED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "f1d47d6470622c53937c64fd11bccef16179c139",
+        "state": "CLAIMED"
+      },
+      {
+        "body_sha256": "4365cc11112613fb5ed3dd649cf99ec12488493a233edb115c507a397407533b",
+        "claim_generation": null,
+        "comment": 7540303287,
+        "dispatch_id": "R38-R2-T01-3",
+        "event": "DISPATCH_STATE_CHANGED",
+        "operator_id": "chatgpt-web:r38-r2-t01-controller",
+        "sha": "0675d6fc02a6f23e516471ff1f71ff3238e3bf00",
+        "state": "DONE"
+      }
+    ],
+    "Z01": []
+  },
+  "experience": "Separate independently accepted administrative supersession from scientific qualification; native workflow labels, claim states, actual GPU terminal, budget and data rights must be reconciled individually. Snapshot is not activation.",
+  "l01": {
+    "budget_transfer": false,
+    "conservative_active_seconds": 47593,
+    "decisions": 5954,
+    "disposition": "OWNER_STOPPED_INCOMPLETE_SUPERSEDED",
+    "outer_reservations": 107,
+    "physical_reservations": 107,
+    "raw_terminal_sha256": "89330ad65f581449e717b6113bd9b134bfdd1e94584c17a1b39ae2ed84bb0a22",
+    "receipt": 7611284674,
+    "replay": false,
+    "scientific_completed": 105,
+    "segments": 419,
+    "slot107_realized_work": 0,
+    "unfinished": 87
+  },
+  "old_native": {
+    "forward_edges": 57,
+    "issues": {
+      "A01": {
+        "assignees": [],
+        "blocked_by": [
+          93
+        ],
+        "blocking": [
+          97,
+          99,
+          102,
+          104,
+          115,
+          120
+        ],
+        "id": 6880873030,
+        "labels": [
+          "type:task",
+          "state:done",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 94,
+        "state": "closed"
+      },
+      "A02": {
+        "assignees": [],
+        "blocked_by": [
+          93
+        ],
+        "blocking": [
+          99,
+          107,
+          115
+        ],
+        "id": 6880873043,
+        "labels": [
+          "type:task",
+          "state:implementing",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 95,
+        "state": "open"
+      },
+      "A02C": {
+        "assignees": [],
+        "blocked_by": [
+          93,
+          94
+        ],
+        "blocking": [
+          97,
+          100,
+          104,
+          115
+        ],
+        "id": 6897326519,
+        "labels": [
+          "type:task",
+          "state:done",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 120,
+        "state": "closed"
+      },
+      "C01": {
+        "assignees": [],
+        "blocked_by": [
+          96,
+          98,
+          103
+        ],
+        "blocking": [
+          107,
+          115
+        ],
+        "id": 6880873976,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 106,
+        "state": "open"
+      },
+      "C02": {
+        "assignees": [],
+        "blocked_by": [
+          95,
+          106
+        ],
+        "blocking": [
+          105,
+          115
+        ],
+        "id": 6880873991,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 107,
+        "state": "open"
+      },
+      "C03": {
+        "assignees": [],
+        "blocked_by": [
+          107
+        ],
+        "blocking": [
+          108,
+          115
+        ],
+        "id": 6880874014,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 105,
+        "state": "open"
+      },
+      "C04": {
+        "assignees": [],
+        "blocked_by": [
+          105
+        ],
+        "blocking": [
+          109,
+          110,
+          111,
+          115
+        ],
+        "id": 6880874063,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 108,
+        "state": "open"
+      },
+      "F01": {
+        "assignees": [],
+        "blocked_by": [
+          110
+        ],
+        "blocking": [
+          113,
+          115
+        ],
+        "id": 6880874511,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 112,
+        "state": "open"
+      },
+      "J01": {
+        "assignees": [],
+        "blocked_by": [
+          108,
+          109,
+          111
+        ],
+        "blocking": [
+          112,
+          115
+        ],
+        "id": 6880874324,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 110,
+        "state": "open"
+      },
+      "L01": {
+        "assignees": [],
+        "blocked_by": [
+          94,
+          120
+        ],
+        "blocking": [
+          98,
+          115
+        ],
+        "id": 6880873325,
+        "labels": [
+          "type:task",
+          "state:implementing",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 97,
+        "state": "open"
+      },
+      "L02": {
+        "assignees": [],
+        "blocked_by": [
+          97
+        ],
+        "blocking": [
+          106,
+          115
+        ],
+        "id": 6880873334,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 98,
+        "state": "open"
+      },
+      "M01": {
+        "assignees": [],
+        "blocked_by": [
+          94,
+          120
+        ],
+        "blocking": [
+          109,
+          115
+        ],
+        "id": 6880873798,
+        "labels": [
+          "type:task",
+          "state:implementing",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 104,
+        "state": "open"
+      },
+      "M02": {
+        "assignees": [],
+        "blocked_by": [
+          104,
+          108
+        ],
+        "blocking": [
+          110,
+          115
+        ],
+        "id": 6880874320,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 109,
+        "state": "open"
+      },
+      "N01": {
+        "assignees": [],
+        "blocked_by": [
+          120
+        ],
+        "blocking": [
+          99,
+          115
+        ],
+        "id": 6880873368,
+        "labels": [
+          "type:task",
+          "state:implementing",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 100,
+        "state": "open"
+      },
+      "N02": {
+        "assignees": [],
+        "blocked_by": [
+          94,
+          95,
+          100
+        ],
+        "blocking": [
+          101,
+          115
+        ],
+        "id": 6880873359,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 99,
+        "state": "open"
+      },
+      "N03": {
+        "assignees": [],
+        "blocked_by": [
+          99
+        ],
+        "blocking": [
+          102,
+          115
+        ],
+        "id": 6880873662,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 101,
+        "state": "open"
+      },
+      "N04": {
+        "assignees": [],
+        "blocked_by": [
+          94,
+          101
+        ],
+        "blocking": [
+          103,
+          115
+        ],
+        "id": 6880873683,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 102,
+        "state": "open"
+      },
+      "N05": {
+        "assignees": [],
+        "blocked_by": [
+          102
+        ],
+        "blocking": [
+          106,
+          115
+        ],
+        "id": 6880873709,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 103,
+        "state": "open"
+      },
+      "P01": {
+        "assignees": [],
+        "blocked_by": [
+          108
+        ],
+        "blocking": [
+          110,
+          115
+        ],
+        "id": 6880874352,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 111,
+        "state": "open"
+      },
+      "Q01": {
+        "assignees": [],
+        "blocked_by": [
+          112
+        ],
+        "blocking": [
+          114,
+          115
+        ],
+        "id": 6880874700,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 113,
+        "state": "open"
+      },
+      "Q02": {
+        "assignees": [],
+        "blocked_by": [
+          113
+        ],
+        "blocking": [
+          115
+        ],
+        "id": 6880874702,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 114,
+        "state": "open"
+      },
+      "R00": {
+        "assignees": [],
+        "blocked_by": [],
+        "blocking": [
+          94,
+          95,
+          96,
+          115,
+          120
+        ],
+        "id": 6880873023,
+        "labels": [
+          "type:task",
+          "state:done",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 93,
+        "state": "closed"
+      },
+      "T01": {
+        "assignees": [],
+        "blocked_by": [
+          93
+        ],
+        "blocking": [
+          106,
+          115
+        ],
+        "id": 6880873048,
+        "labels": [
+          "type:task",
+          "state:done",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 96,
+        "state": "closed"
+      },
+      "Z01": {
+        "assignees": [],
+        "blocked_by": [
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          120
+        ],
+        "blocking": [],
+        "id": 6880874757,
+        "labels": [
+          "type:task",
+          "state:planned",
+          "review:required",
+          "risk:high"
+        ],
+        "number": 115,
+        "state": "open"
+      }
+    },
+    "nodes": 24,
+    "reverse_edges": 57
+  },
+  "outstanding": [
+    "Actual authorized single-writer native transition; currentness re-read before mutations",
+    "Reconcile all historical R2 spent/asset/claim evidence without reset/transfer, including T01 and L01 training/parity; this snapshot does not certify exhaustive spend",
+    "Supersede L01 and park other18 superseded tasks (19 total including L01), preserve A02 live authority; release only authorized three old active claims, not A02",
+    "Materialize exact R3 typed task packs and native18/40 forward/reverse graph, record actual R00 evidence and independent acceptance",
+    "EL03 focused routing delta independent acceptance, actual R00/EL01/EL02 positive, exact JIT and data/lease gates"
+  ],
+  "proposed_actions": {
+    "A01": {
+      "active_dispatches": [],
+      "issue": 94,
+      "proposed_action": "PRESERVE_EXISTING_TERMINAL"
+    },
+    "A02": {
+      "active_dispatches": [
+        {
+          "body_sha256": "85168b20a32b4589d6d71b47bd947f7c9ff0f7859c31a0c4de9940561058c781",
+          "claim_generation": 1,
+          "comment": 7531328605,
+          "dispatch_id": "R38-R2-A02-1",
+          "event": "DISPATCH_CLAIMED",
+          "operator_id": "chatgpt-web:r38-r2-a02-controller",
+          "sha": "39c01cf205a0267c2240eaa68711e336b0909263",
+          "state": "CLAIMED"
+        }
+      ],
+      "issue": 95,
+      "proposed_action": "KEEP_LIVE_HOLD_AUTHORITY_AND_CLAIM"
+    },
+    "A02C": {
+      "active_dispatches": [],
+      "issue": 120,
+      "proposed_action": "PRESERVE_EXISTING_TERMINAL"
+    },
+    "C01": {
+      "active_dispatches": [],
+      "issue": 106,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "C02": {
+      "active_dispatches": [],
+      "issue": 107,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "C03": {
+      "active_dispatches": [],
+      "issue": 105,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "C04": {
+      "active_dispatches": [],
+      "issue": 108,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "F01": {
+      "active_dispatches": [],
+      "issue": 112,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "J01": {
+      "active_dispatches": [],
+      "issue": 110,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "L01": {
+      "active_dispatches": [
+        {
+          "body_sha256": "4dbbe41ff53c728cb308e5f5cf1c9451d473f45682e471dd485af0f67da26637",
+          "claim_generation": 1,
+          "comment": 7554555568,
+          "dispatch_id": "R38-R2-L01-1",
+          "event": "DISPATCH_CLAIMED",
+          "operator_id": "chatgpt-web:r38-r2-l01-controller",
+          "sha": "38c3a7c3cd2c1d5fc15b6dba1df1e8d20776988c",
+          "state": "CLAIMED"
+        }
+      ],
+      "issue": 97,
+      "proposed_action": "SUPERSEDE_OWNER_STOPPED_INCOMPLETE"
+    },
+    "L02": {
+      "active_dispatches": [],
+      "issue": 98,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "M01": {
+      "active_dispatches": [
+        {
+          "body_sha256": "a23780f5d044922fdc377e6ebc222c5e76718b7c1e9c2fba805207b41293599c",
+          "claim_generation": 1,
+          "comment": 7554271748,
+          "dispatch_id": "R38-R2-M01-1",
+          "event": "DISPATCH_CLAIMED",
+          "operator_id": "chatgpt-web:r38-r2-m01-controller",
+          "sha": "2118bbf4ee1c201477d52d7eefc59b16bd41aeeb",
+          "state": "CLAIMED"
+        }
+      ],
+      "issue": 104,
+      "proposed_action": "PARK_NEGATIVE_EVIDENCE_WITH_HOLD"
+    },
+    "M02": {
+      "active_dispatches": [],
+      "issue": 109,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "N01": {
+      "active_dispatches": [
+        {
+          "body_sha256": "76d57dc3585734a436826d953e81a6960715142f3a389fdbcaadade4557e8072",
+          "claim_generation": 1,
+          "comment": 7554267279,
+          "dispatch_id": "R38-R2-N01-1",
+          "event": "DISPATCH_CLAIMED",
+          "operator_id": "chatgpt-web:r38-r2-n01-controller",
+          "sha": "5b71540f18fecf3e21f4e2cd54e7361a314e76a9",
+          "state": "CLAIMED"
+        }
+      ],
+      "issue": 100,
+      "proposed_action": "PARK_NEGATIVE_EVIDENCE_WITH_HOLD"
+    },
+    "N02": {
+      "active_dispatches": [],
+      "issue": 99,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "N03": {
+      "active_dispatches": [],
+      "issue": 101,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "N04": {
+      "active_dispatches": [],
+      "issue": 102,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "N05": {
+      "active_dispatches": [],
+      "issue": 103,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "P01": {
+      "active_dispatches": [],
+      "issue": 111,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "Q01": {
+      "active_dispatches": [],
+      "issue": 113,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "Q02": {
+      "active_dispatches": [],
+      "issue": 114,
+      "proposed_action": "PARK_NOT_RUN"
+    },
+    "R00": {
+      "active_dispatches": [],
+      "issue": 93,
+      "proposed_action": "PRESERVE_EXISTING_TERMINAL"
+    },
+    "T01": {
+      "active_dispatches": [],
+      "issue": 96,
+      "proposed_action": "PRESERVE_EXISTING_TERMINAL"
+    },
+    "Z01": {
+      "active_dispatches": [],
+      "issue": 115,
+      "proposed_action": "PARK_NOT_RUN"
+    }
+  },
+  "r3_proposed_graph": {
+    "edges": 40,
+    "free_generation_requests": 6158,
+    "inherited_q01_requests": 1806,
+    "nodes": 18,
+    "optimizer_steps": 5400
+  },
+  "reviewed_design": {
+    "freeze": 7600112384,
+    "head": "12f68bfe2846ba4e5687db033fb521b5c0db48ea",
+    "receipt": 7600034658,
+    "tree": "3da63be58c34b28c7f61114fe8f92015f70d5651"
+  },
+  "schema": "mt-pruning/r38-r3/r00-owner-stop-handoff-preparation/v1",
+  "source_jobs": [
+    "job_01M9HT8N4F00V013ED8RBRGV6P",
+    "job_01M9HTBCA4009M7HE8Z2VRA85Y",
+    "job_01M9HTCNVK00HSAXB1G7GWBXWT"
+  ],
+  "source_observation": {
+    "free_bytes": 255568642048,
+    "gpu_compute_apps": 0,
+    "gpu_used_mib": 0,
+    "gpu_util_pct": 0,
+    "load1": 0.34,
+    "locks_all_free": 1,
+    "main_pid": 0,
+    "mt_procs": 0,
+    "scope": "read-only snapshot; no live dispatch authority; lease status lock-list malformed JSON, scalars only",
+    "service": "failed",
+    "time": "2026-12-11T05:49:40Z"
+  },
+  "status": "ACTUAL_READBACK_COMPLETE_PREPARATION_ONLY_NOT_ACTIVATED"
+}
