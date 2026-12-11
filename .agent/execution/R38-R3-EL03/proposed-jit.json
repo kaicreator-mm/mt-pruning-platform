@@ -1,0 +1,110 @@
+{
+  "actual_input_tokens": 502,
+  "actual_row_count": 2,
+  "authority": {
+    "a01": "#94/7552719856",
+    "a02": "#95/7594104143",
+    "a02c": "#120/7554178279",
+    "el02": "#126/7616252652",
+    "hypothesis": "#127/7616129933",
+    "source_read_scope": "Propose exact predecessor fit-only input verification: final-research-contract.json, bounded-plan.json, r29-alt-scale-v1/train.tokens.jsonl, r30-distill-v3/data/train.jsonl, r38-r1-a01-data-v1/conditional-fit-binding.json; exact file pins in reviewed prepare_inputs.py; no eval/tokenizer generation/teacher/protected access"
+  },
+  "authorized_fit_max_tokens": 253,
+  "bridge": {
+    "arm": "L3_LOOP",
+    "plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+    "sha256": "d55b61e610df4fb0582463df6d5a5b7014f3aa9d68f3a3054d51fd8cd62023f6",
+    "update": 22
+  },
+  "configuration_cap": 4,
+  "context_disposition": "253_TOKEN_MAX_IN_FROZEN_FIT_METADATA; REQUIRED_2048_NOT_ESTABLISHED; NO_ACTUAL_DISPATCH_UNTIL_REVIEW_DECIDES_EXACT_LAWFUL_CONTEXT_WITNESS_OR_HOLD",
+  "free_generation_requests": 0,
+  "model": {
+    "bytes": 11294002976,
+    "dense_first_layer": true,
+    "experts_per_moe_layer": 64,
+    "host_path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+    "logical_layers": 48,
+    "moe_layers": 47,
+    "name": "K64 Fusion",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "target_f16_tensors": 336,
+    "tensors": 766,
+    "top_k": 8,
+    "untouched_tensors": 430
+  },
+  "native_thresholds": {
+    "original_abs": 0.002,
+    "original_other": 0.005,
+    "scope": "retain exact existing metric semantics; not interchangeable with proposed packed-reference tolerance"
+  },
+  "optimizer_updates": 0,
+  "plan": {
+    "arms": [
+      "SINGLE",
+      "SHARED",
+      "PAR_ROUTER",
+      "LOOP_ROUTER"
+    ],
+    "atol": 0.002,
+    "axis": "router",
+    "max_context": 2048,
+    "rank": 4,
+    "rows": [
+      {
+        "direction": "my-zh",
+        "group": "ALT_ARTICLE:88841",
+        "response_start": 229,
+        "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+        "tokens": 253
+      },
+      {
+        "direction": "zh-my",
+        "group": "ALT_ARTICLE:181212",
+        "response_start": 59,
+        "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+        "tokens": 249
+      }
+    ],
+    "rtol": 0.0,
+    "scope": "CORE_LIMITED",
+    "seed": 20261211,
+    "source_plan_sha256": "ae76b29ca2d19a73ce0716790d6ca1f79689720fd51db20bcb0b43f6b3889802",
+    "source_role_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+    "window": "L3"
+  },
+  "plan_sha256": "39cd57ca21a8599405c59b45e9f08658d9e9b548dad46adca5dc55fd5409fca7",
+  "required_before_claim": [
+    "independent actual JIT scope and context disposition",
+    "current source assets including parser manifest and tokenizer bytes",
+    "authenticated live controller and external release; actual per-arm wall/peak evidence",
+    "shared lease available, no interruption",
+    "exact row authority/source/seed/tolerances/operation budget/worker bundle"
+  ],
+  "resource": {
+    "hard_supervision_required": true,
+    "one_attempt": true,
+    "proposed_max_lease_minutes": 120,
+    "proposed_worker_wall_seconds": 6600,
+    "reserved_mib": 15000
+  },
+  "row_arm_pairs": 8,
+  "selection_rule": "Longest already admitted fit row per direction, lexicographic group tie break; no outcomes used",
+  "status": "PROPOSED_JIT_METADATA_ONLY_NOT_ADMITTED",
+  "tokenizer": {
+    "actual_freeze_validation": {
+      "exit_code": 0,
+      "job": "job_01M98VRRQG00NQ6JEDXTHVVTTV",
+      "numpy": "2.2.6",
+      "tokenizers": "0.22.2",
+      "transformers": "5.12.1"
+    },
+    "corpus_py_sha256": "5d536eaa8cd5e1a1b6798dbc89469349033ede228b083f88ef0bbd95b1c3d183",
+    "eos_token": 120025,
+    "host_path": "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06",
+    "snapshot": "08ae9acea91abe265c6236e757e49d8851e1ce06",
+    "tokenizer_config_sha256": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f",
+    "tokenizer_json_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+    "vocab_size": 120832
+  }
+}
