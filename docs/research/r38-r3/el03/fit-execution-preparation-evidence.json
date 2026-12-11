@@ -1,0 +1,41 @@
+{
+  "actual_fit_rows_read": 0,
+  "actual_gpu_jobs": 0,
+  "actual_model_loads": 0,
+  "base": "611707cb222b056863c501b38e32e191179602b7",
+  "distinct_tests_passed": 7,
+  "distinct_tests_total": 7,
+  "files": [
+    {
+      "path": "scripts/r38_r3/el03/fit_witness_input.py",
+      "sha256": "6c86b868a5b37b1d52f21807643afe5e6966c8c4f1e7a6f17cef7d04ad70e119"
+    },
+    {
+      "path": "scripts/r38_r3/el03/bounded_witness_run.py",
+      "sha256": "51c0f5b38f2bbbe02ac0c888d439bfd7da42a69542364d7f2ecc53116b6ae26d"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_fit_witness_input.py",
+      "sha256": "ea6e6a60ab8464c74ab79d511dc623ee70c9aae6d1a829970cd46bcc7ac5de88"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_bounded_witness_run.py",
+      "sha256": "3ea968a497260c50c3014d9295fc7736f56453a1a6b8da7040954c88ae15a75d"
+    }
+  ],
+  "free_generation_requests": 0,
+  "limits": [
+    "Pure validator consumes externally verified inputs; actual fit-only verifier integration pending",
+    "Witness callback identity and external authority must be authenticated at actual entry",
+    "No real context/resource/release evidence; compute terminal is not acceptance",
+    "No EL02 independent terminal, EL03 hypothesis or JIT admission"
+  ],
+  "optimizer_updates": 0,
+  "predecessor_fit_verifier": {
+    "blob": "5cbcaf1179177b7891c25b28e54e9bccf23683a6",
+    "commit": "3525dc8289c0afb1ef3347d444da9cc7bb2f849f",
+    "sha256": "9ec5619ffef6016c844063453828432110c3b3275cdf2738dde50915437155d4"
+  },
+  "source_job": "job_01M9J51YEZ00D31HT7DR1BH5TN",
+  "status": "CPU_PREPARATION_NOT_ACTUAL_EL03_ADMISSION"
+}
