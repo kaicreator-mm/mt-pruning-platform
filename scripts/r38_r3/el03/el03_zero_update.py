@@ -19,7 +19,7 @@ def compare(a,b,atol,rtol):
     need(bool(torch.allclose(a,b,atol=atol,rtol=rtol)),'numerical parity')
     return float((a.float()-b.float()).abs().max())
 
-def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_resource):
+def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_resource,baseline_hidden=None):
     """One externally admitted fit row; returns diagnostics, not acceptance.
     Tolerances and row identity must be fixed in actual reviewed JIT.
     """
@@ -41,6 +41,13 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
         def observe(l,j,k,*payload):
             need(all(bool(torch.isfinite(z).all()) for z in payload if isinstance(z,torch.Tensor)),'finite observation')
             events.append((l,j,k))
+        baseline_error=None
+        if baseline_hidden is not None:
+            base=baseline_hidden(t.reshape(1,-1))
+            off=window(model,x,bridge=bridge,repeat=False,specialize=False)
+            baseline_error=compare(base,off,atol,rtol)
+            compare(model.logits(base[:,-1:]),model.logits(off[:,-1:]),atol,rtol)
+            del base,off
         ref=window(model,x,bridge=bridge,repeat=True,specialize=False)
         observed=window(model,x,bridge=bridge,repeat=True,specialize=False,observe=observe)
         observer_error=compare(ref,observed,atol,rtol)
@@ -65,7 +72,7 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
         del ref,observed,cand,full,inc,rewound,cache
     check_resource()
     try:
-        y=window(model,x,bridge=bridge,repeat=True,specialize=True)
+        y=window(model,x,bridge=bridge,repeat=True,specialize=True,checkpoint_grad=True)
         # Last admitted response token only; bounded gradient witness, not training.
         logits=model.logits(y[:,-2:-1]).reshape(1,vocab)
         loss=F.cross_entropy(logits,t[-1:].reshape(1))
@@ -80,7 +87,7 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
                     need(grads.get(key,0)>0,'effective B gradient: '+key)
         need(any(v>0 for v in grads.values()),'effective gradient')
         check_resource()
-        result=dict(observer_max_abs=observer_error,initial_max_abs=initial_error,cache_max_abs=cache_error,
+        result=dict(baseline_max_abs=baseline_error,checkpoint_gradient=True,observer_max_abs=observer_error,initial_max_abs=initial_error,cache_max_abs=cache_error,
                     rewind_max_abs=rewind_error,logical_slots=slots,observations=len(events),
                     gradient_norms=grads,loss=float(loss.detach()),fit_tokens=len(ids),
                     optimizer_updates=0,free_generation_requests=0)
