@@ -96,4 +96,19 @@ class Design(unittest.TestCase):
                     self.assertTrue(set(v)<=set(a['receipt_types']))
         self.assertIn('Missing authority HOLD',a['gate_rule'])
 
+    def test_owner_stop_unproven_route(self):
+        r=D['common_contract']['l01_owner_stop_routing']
+        self.assertEqual(r['administrative_terminal'],'OWNER_STOPPED_INCOMPLETE_SUPERSEDED')
+        self.assertEqual(r['runtime_terminal'],'HOLD_NO_REPLAY_IMMUTABLE')
+        self.assertEqual((r['completed'],r['unfinished']),(105,87))
+        self.assertFalse(r['positive_inheritance'])
+        self.assertFalse(r['replay_discontinued_panel'])
+        self.assertEqual(set(r['matched_controls']),{'nonloop','shared-loop'})
+        self.assertIn('PENDING_INDEPENDENT_ACCEPTANCE',r['status'])
+        self.assertIn('OWNER_STOPPED_INCOMPLETE_SUPERSEDED',D['common_contract']['routing'])
+        self.assertEqual(TASKS['EL03']['dependencies'],[{'task':'EL02','mode':'POSITIVE'}])
+        self.assertEqual(TASKS['EL03']['cap']['optimizer_steps_all_arms'],0)
+        self.assertEqual(TASKS['EL03']['cap']['new_free_generation_requests'],0)
+        self.assertEqual(TASKS['EL03']['data_entry']['required'],['CORE_LIMITED'])
+
 if __name__=='__main__':unittest.main()
