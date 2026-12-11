@@ -1,0 +1,11 @@
+# EL03 offline refusal-classification proposal — not executable JIT
+
+Basis: #127/7619993664 independently accepted V2 preworker refusal, P1 successor-only. V2 attempt consumed=1, actual scientific consumption=0. Prior execution identity is immutable. This separate proposal is not an admitted repair, successor execution, native Claim, stage, ticket or authorization.
+
+Actual isolated assistant Python 3.13.5 stdlib CPU test: python -m unittest -v in a temporary directory containing exact refusal.py and test_refusal.py, 11/11 pass. Raw archived refusal fixture #127/7619922276; source-proof fields are fixture inputs, not a new source-host observation. Exact SHA256 source 6d0db83cbed0462d300b054193b472308283c13ea7014eb20fe4e000f80e7ff2, test 122445fbe91bb1dfbfaf66ad1e3aeb4b651fe7de4f4cb02bdc0302ae33101c93, log bcf69a316d6f4a6e40ece0d55bd352bb6c65bba711e5ee6bcef2cb233a4e474a. No model/data/GPU/optimizer or generation.
+
+Design: typed refusal classification separate from acquired release. Exact one batch record, exact holder/batch/kind/event, rc75, no worker directory, inactive service, zero main/control PID and complete history. Narrow legacy reasons/empty mt_units decoding; reject duplicate keys, malformed or mismatched/ambiguous records; no generic quote stripping. Always NO_REPLAY; neither output is success, release, or dispatch authorization. Preserve raw record and original receipts. This pure function intentionally does not collect or authenticate live evidence; caller integration, exact immutable source collector, existing release-path regression checks, new stage/ticket/authority and review remain future bounded successor work.
+
+Budget: existing V1 repair history and V2 one-shot consumption preserved; explicit Owner/controller budget disposition needed before second repair or new attempt. Do not modify shared lease script or guard, do not replay V1/V2, do not close EL03 or admit EL04. Preserve original rows 253/249, four arms, 8 row-arm pairs, 0 optimizer/generation, 15000MiB, 120min/6600s if a successor is subsequently authorized. A02/NG02 actual data and NG03 remain HOLD.
+
+Experience: separate attempted dispatch from scientific spend; classify refusal from a verified absence of worker/lease events, not an assumed release; test malformed source serialization and contradictory evidence before live integration.
