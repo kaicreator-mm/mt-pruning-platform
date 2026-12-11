@@ -25,7 +25,7 @@ def history_snapshot(path):
 
 def no_unit_or_worker(t,worker):
     require(not os.path.lexists(worker), 'worker path exists')
-    p=subprocess.run(['systemctl','show','--no-pager','--property=LoadState,ActiveState,SubState,MainPID,ControlPID,ExecMainStartTimestampMonotonic,ExecMainExitTimestampMonotonic,InvocationID',t['unit']+'.service'],
+    p=subprocess.run(['systemctl','--user','show','--no-pager','--property=LoadState,ActiveState,SubState,MainPID,ControlPID,ExecMainStartTimestampMonotonic,ExecMainExitTimestampMonotonic,InvocationID',t['unit']+'.service'],
                      capture_output=True,text=True,timeout=20)
     fields={}
     for line in p.stdout.splitlines():

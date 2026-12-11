@@ -79,7 +79,7 @@ def validate_ticket(t):
     for k in ('head','tree'):need(re.fullmatch('[0-9a-f]{40}',t[k]) is not None,'exact git identity')
     for k in ('bundle_sha256','native_body_sha256'):need(re.fullmatch('[0-9a-f]{64}',t[k]) is not None,'exact digest')
     for k in ('batch','unit','holder'):need(re.fullmatch('[a-zA-Z0-9_-]{1,100}',t[k]) is not None,'execution identity')
-    need(t['batch']==SUCCESSOR_BATCH and t['unit']==t['batch'],'unique unit')
+    need(t['batch']==SUCCESSOR_BATCH and t['unit']==t['batch'] and t['holder']=='r38-r3-el03-controller','unique unit')
     need(type(t['review_id']) is int and type(t['claim_id']) is int and t['review_id']!=t['claim_id'],'receipt IDs')
     need(set(t['receipt_pins'])=={str(i) for i in (*FIXED_REFS,t['review_id'],t['claim_id'])},'exact receipt coverage')
     from hashlib import sha256
@@ -241,6 +241,8 @@ def main():
     a.add_argument('mode',choices=['controller','worker'])
     a.add_argument('--ticket',type=Path,required=True);a.add_argument('--sha256',required=True);a.add_argument('--output',type=Path,required=True)
     x=a.parse_args();os.umask(0o077)
+    need(x.ticket==ROOT/(SUCCESSOR_BATCH+'-ticket.json'),'exact successor ticket path')
+    need(x.output==(ROOT/SUCCESSOR_BATCH if x.mode=='controller' else ROOT/SUCCESSOR_BATCH/'worker'),'exact successor output path')
     ticket=pin_file(x.ticket,x.sha256);t=validate_ticket(read_json(ticket))
     if x.mode=='controller':sys.exit(controller(t,ticket,x.sha256,x.output))
     worker(t,ticket,x.sha256,x.output)
