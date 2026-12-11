@@ -5,6 +5,7 @@ import torch
 from test_fit_witness_input import Tests as FitFixture
 from fit_witness_input import validate_plan,ARMS,PLAN
 from technical_worker import run_worker,validate_bundle
+from arm_meter import EXPECTED
 
 class Tests(unittest.TestCase):
     def setup(self):
@@ -27,10 +28,13 @@ class Tests(unittest.TestCase):
         model=Mock();model.emb=torch.zeros(1,1)
         def fit(*args):events.append('fit');return c,f
         def read(*args,**kw):events.append('bridge');return {}
-        def load(*args,**kw):events.append('model');return model,None,lambda:dict(peak_reserved_mib=12000,peak_allocated_mib=11000)
+        def load(*args,**kw):events.append('model');return model,None,Mock(return_value=dict(peak_reserved_mib=12000,peak_allocated_mib=11000),overall=lambda:dict(peak_reserved_mib=12000,peak_allocated_mib=11000))
         def freeze(*args,**kw):events.append('freeze');return object()
         def witness(m,bridge,decode,ids,start,**kw):
             events.append('witness')
+            for arm in ARMS:
+                kw['arm_event'](arm,'attempt',None)
+                kw['arm_event'](arm,'result',dict(measurement=dict(resource_scope='ARM_CUDA_PEAK',operations=EXPECTED[arm],resource=dict(peak_allocated_mib=11000,peak_reserved_mib=12000),wall_seconds=.1)))
             return dict(status='TECHNICAL_WITNESS_ONLY_NOT_ACCEPTANCE',fit_tokens=len(ids),response_start=start,
                 arms={a:dict(optimizer_updates=0,free_generation_requests=0) for a in ARMS},optimizer_updates=0,free_generation_requests=0)
         with tempfile.TemporaryDirectory() as d,patch('technical_worker.fit_only',side_effect=fit),patch('technical_worker.read_bridge',side_effect=read),patch('technical_worker.load_packed',side_effect=load),patch('technical_worker.freeze_bridge',side_effect=freeze),patch('technical_worker.four_arm_witness',side_effect=witness):
@@ -40,6 +44,8 @@ class Tests(unittest.TestCase):
             self.assertEqual(result['status'],'COMPUTE_COMPLETE_RELEASE_UNVERIFIED')
             self.assertFalse(result['release_verified'])
             self.assertEqual(result['completed_rows'],2)
+            self.assertEqual(len(list((out/'arms').glob('*.attempt.json'))),8)
+            self.assertEqual(len(list((out/'arms').glob('*.result.json'))),8)
             self.assertEqual(json.loads((out/'terminal.json').read_text()),result)
             with self.assertRaises(FileExistsError):run_worker(b,**args)
             self.assertEqual(len(events),6)

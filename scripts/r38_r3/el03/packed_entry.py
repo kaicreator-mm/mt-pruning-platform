@@ -50,7 +50,7 @@ class ResourceGuard:
         need(type(deadline_monotonic) in (int,float) and math.isfinite(deadline_monotonic),'deadline')
         need(callable(lease_check),'lease callback')
         self.cuda=cuda;self.lease_check=lease_check;self.limit=reserved_limit_mib
-        self.deadline=deadline_monotonic;self.samples=[]
+        self.deadline=deadline_monotonic;self.samples=[];self.arm=None;self.global_peak=dict(peak_allocated_mib=0.,peak_reserved_mib=0.)
     def precheck(self):
         need(time.monotonic()<self.deadline,'deadline exceeded')
         need(self.lease_check() is True,'live lease lost')
@@ -61,8 +61,23 @@ class ResourceGuard:
         a=self.cuda.max_memory_allocated()/2**20
         need(math.isfinite(a) and math.isfinite(r) and 0<=a<=r<=self.limit,'peak memory bound')
         self.samples.append(dict(peak_allocated_mib=a,peak_reserved_mib=r))
+        for k,v in self.samples[-1].items():self.global_peak[k]=max(self.global_peak[k],v)
         self.precheck()
         return self.samples[-1]
+
+    def begin_arm(self,arm):
+        need(self.arm is None,'overlapping arm')
+        self()
+        self.cuda.reset_peak_memory_stats()
+        self.arm=arm
+    def end_arm(self,arm):
+        need(self.arm==arm,'arm identity')
+        peak=self()
+        self.arm=None
+        return dict(peak)
+    def overall(self):
+        self()
+        return dict(self.global_peak)
 
 def load_packed(assets,*,authenticate,lease_check,reserved_limit_mib,deadline_monotonic):
     """Load the same frozen GGUF geometry as the inherited L01 reference.

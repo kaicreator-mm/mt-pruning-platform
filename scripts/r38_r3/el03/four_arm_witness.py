@@ -10,6 +10,7 @@ from matched_loop import WindowAdapter,window_forward
 from loop_window import LoopWindow
 from cached_window import CachedWindow
 from el03_zero_update import zero_update_witness,compare,storage,need
+from arm_meter import ArmMeter
 
 ARMS=('SINGLE','SHARED','PAR_ROUTER','LOOP_ROUTER')
 
@@ -27,34 +28,34 @@ class ParallelWitnessBridge(nn.Module):
         return self.original.branch(h,u,visit,'parallel_nonrecurrent_branch',enabled)
 
 @torch.no_grad()
-def control_witness(model,window,bridge,x,t,baseline_hidden,*,repeat,atol,rtol,check_resource):
+def control_witness(model,window,bridge,x,t,baseline_hidden,*,repeat,atol,rtol,check_resource,meter):
     check_resource()
     need(not list(window.parameters()),'inactive control has no trainable sidecar')
-    ref=(window_forward(model,x,bridge,dict(window=(3,3),mode='sequential_shared_block'))
-         if repeat else baseline_hidden(t.reshape(1,-1)))
-    candidate=window(model,x,bridge=bridge,repeat=repeat,specialize=False)
+    ref=(meter.call('reference',window_forward,model,x,bridge,dict(window=(3,3),mode='sequential_shared_block'))
+         if repeat else meter.call('reference',baseline_hidden,t.reshape(1,-1)))
+    candidate=meter.call("window",window,model,x,bridge=bridge,repeat=repeat,specialize=False)
     parity=compare(ref,candidate,atol,rtol)
-    full=model.logits(candidate[:,-1:])
+    full=meter.call("logits",model.logits,candidate[:,-1:])
     cache=CachedWindow(window,model,bridge,full_model=True,repeat=repeat,specialize=False,max_tokens=len(t))
     cut=len(t)-1
-    cache.append(x[:,:cut])
-    inc=cache.append(x[:,cut:],logits_vocab=int(model.emb.shape[0]))
+    meter.call("cache_append",cache.append,x[:,:cut])
+    inc=meter.call("cache_append",cache.append,x[:,cut:],logits_vocab=int(model.emb.shape[0]))
     cache_error=compare(full,inc,atol,rtol)
     need(torch.equal(full.argmax(-1),inc.argmax(-1)),'control cache argmax')
     need(set(cache.kv)==set(window.schedule(repeat)),'control logical slots')
     slots=len(cache.kv)
-    cache.rewind(cut)
-    rewind=compare(inc,cache.append(x[:,cut:],logits_vocab=int(model.emb.shape[0])),atol,rtol)
-    cache.reset()
+    meter.call("rewind",cache.rewind,cut)
+    rewind=compare(inc,meter.call("cache_append",cache.append,x[:,cut:],logits_vocab=int(model.emb.shape[0])),atol,rtol)
+    meter.call("reset",cache.reset)
     need(cache.position==0 and not cache.kv,'control cache reset')
-    ce=F.cross_entropy(model.logits(candidate[:,-2:-1]).reshape(1,-1),t[-1:])
+    ce=F.cross_entropy(meter.call("logits",model.logits,candidate[:,-2:-1]).reshape(1,-1),t[-1:])
     need(bool(torch.isfinite(ce)),'control CE')
     check_resource()
     return dict(baseline_max_abs=parity,cache_max_abs=cache_error,rewind_max_abs=rewind,
         logical_slots=slots,loss=float(ce),gradient_status='NO_ACTIVE_PARAMETERS_EXPECTED',
         gradient_norms={},active_parameters=0,optimizer_updates=0,free_generation_requests=0)
 
-def four_arm_witness(model,bridge,decode,ids,start,*,seed,atol,rtol,check_resource,baseline_hidden):
+def four_arm_witness(model,bridge,decode,ids,start,*,seed,atol,rtol,check_resource,baseline_hidden,arm_event=None):
     need(type(seed) is int and 0<=seed<2**31,'pinned seed')
     need(callable(baseline_hidden) and callable(check_resource),'mandatory reference/resource callbacks')
     vocab=int(model.emb.shape[0])
@@ -70,10 +71,11 @@ def four_arm_witness(model,bridge,decode,ids,start,*,seed,atol,rtol,check_resour
     rows={}
     # Separate objects, same seed/initial weights; no trained state transferred.
     for arm in ARMS:
-        check_resource()
+        if arm_event is not None:arm_event(arm,"attempt",None)
+        meter=ArmMeter(arm,check_resource)
         if arm in ('SINGLE','SHARED'):
             w=LoopWindow((3,3),'control').to(device)
-            got=control_witness(model,w,bridge,x,t,baseline_hidden,repeat=arm=='SHARED',atol=atol,rtol=rtol,check_resource=check_resource)
+            got=control_witness(model,w,bridge,x,t,baseline_hidden,repeat=arm=='SHARED',atol=atol,rtol=rtol,check_resource=check_resource,meter=meter)
             got['routed_assignments_per_token']=376 if arm=='SINGLE' else 384
             got['added_router_macs_per_token']=0
         else:
@@ -89,11 +91,11 @@ def four_arm_witness(model,bridge,decode,ids,start,*,seed,atol,rtol,check_resour
             if arm=='LOOP_ROUTER':need(init==rows['PAR_ROUTER']['initial_sidecar_sha256'],'matched initialization')
             chosen=ParallelWitnessBridge(bridge) if arm=='PAR_ROUTER' else bridge
             with torch.no_grad():
-                orig=window_forward(model,x,bridge,dict(window=(3,3),mode='parallel_nonrecurrent_branch' if arm=='PAR_ROUTER' else 'sequential_shared_block'))
-                observed=w(model,x,bridge=chosen,specialize=False)
+                orig=meter.call("reference",window_forward,model,x,bridge,dict(window=(3,3),mode='parallel_nonrecurrent_branch' if arm=='PAR_ROUTER' else 'sequential_shared_block'))
+                observed=meter.call("window",w,model,x,bridge=chosen,specialize=False)
                 reference_error=compare(orig,observed,atol,rtol)
                 del orig,observed
-            got=zero_update_witness(model,w,chosen,decode,ids,start,atol=atol,rtol=rtol,check_resource=check_resource,baseline_hidden=baseline_hidden)
+            got=zero_update_witness(model,w,chosen,decode,ids,start,atol=atol,rtol=rtol,check_resource=check_resource,baseline_hidden=baseline_hidden,meter=meter)
             need(got['gradient_norms'].get('adapters.3.router.B',0)>0,'independent effective gradient')
             got.update(gradient_status='FINITE_EFFECTIVE_B',active_parameters=8448,routed_assignments_per_token=384,
                        added_router_macs_per_token=8448,initial_sidecar_sha256=init,original_bridge_max_abs=reference_error)
@@ -101,7 +103,8 @@ def four_arm_witness(model,bridge,decode,ids,start,*,seed,atol,rtol,check_resour
         rows[arm]=got
         del w
         need(before==(storage(model),storage(bridge)),'immutable base/bridge')
-        check_resource()
+        got["measurement"]=meter.finish()
+        if arm_event is not None:arm_event(arm,"result",got)
     need(tuple(rows)==ARMS,'four-arm exact coverage')
     return dict(status='TECHNICAL_WITNESS_ONLY_NOT_ACCEPTANCE',arms=rows,fit_tokens=len(ids),response_start=start,
                 target_policy='LAST_ADMITTED_RESPONSE_TOKEN_ONLY',optimizer_updates=0,free_generation_requests=0)

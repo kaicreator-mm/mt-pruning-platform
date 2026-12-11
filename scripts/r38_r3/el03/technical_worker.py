@@ -14,6 +14,7 @@ from packed_entry import pin_file,load_packed
 from bridge_checkpoint import read_bridge
 from frozen_bridge import freeze_bridge
 from four_arm_witness import four_arm_witness
+from arm_meter import EXPECTED
 
 FIT_SOURCE_SHA='9ec5619ffef6016c844063453828432110c3b3275cdf2738dde50915437155d4'
 
@@ -74,11 +75,31 @@ def run_worker(bundle,*,expected_bundle_sha256,authenticate,lease_check,deadline
         del state
         guard()
         phase='witness'
+        arm_root=out/'arms';arm_root.mkdir(mode=0o700)
+        index=0
         def witness(ids,start,**kw):
-            return four_arm_witness(model,bridge,decode,ids,start,baseline_hidden=lambda t:model.hidden(t,grad=False),**kw)
+            nonlocal index
+            seen=[]
+            def arm_event(arm,event,result):
+                need(live(),'admission drift')
+                need(arm in EXPECTED,'arm identity')
+                if event=='attempt':
+                    need(len(seen)<8 and len(seen)%2==0 and arm==list(EXPECTED)[len(seen)//2],'arm attempt order')
+                    durable_json(arm_root/f'{index:03d}.{arm}.attempt.json',dict(row=index,arm=arm,status='RESERVED_NO_REPLAY'))
+                else:
+                    need(event=='result' and seen[-1:]==[(arm,'attempt')],'arm result order')
+                    m=result['measurement'];r=m['resource']
+                    need(m['resource_scope']=='ARM_CUDA_PEAK' and m['operations']==EXPECTED[arm] and r is not None,'actual arm measurement')
+                    need(0<r['peak_allocated_mib']<=r['peak_reserved_mib']<=bundle['reserved_limit_mib'] and m['wall_seconds']>0,'arm resource bound')
+                    durable_json(arm_root/f'{index:03d}.{arm}.result.json',dict(row=index,arm=arm,witness=result))
+                seen.append((arm,event))
+            result=four_arm_witness(model,bridge,decode,ids,start,baseline_hidden=lambda t:model.hidden(t,grad=False),arm_event=arm_event,**kw)
+            need(seen==[(arm,event) for arm in EXPECTED for event in ('attempt','result')],'arm receipt coverage')
+            index+=1
+            return result
         completed=run_bound_rows(bundle['plan'],contract,fit,expected_plan_sha256=ph,authenticate=live,
             check_resource=guard,witness=witness,output=out/'rows')
-        metrics=guard()
+        metrics=guard.overall()
         need(live(),'admission drift after witness')
         # A worker cannot attest its own external process/lease release.
         terminal=dict(status='COMPUTE_COMPLETE_RELEASE_UNVERIFIED',bundle_sha256=bh,completed_rows=completed,

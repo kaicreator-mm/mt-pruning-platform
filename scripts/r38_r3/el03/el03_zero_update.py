@@ -20,10 +20,11 @@ def compare(a,b,atol,rtol):
     need(bool(torch.allclose(a,b,atol=atol,rtol=rtol)),'numerical parity')
     return float((a.float()-b.float()).abs().max())
 
-def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_resource,baseline_hidden=None):
+def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_resource,baseline_hidden=None,meter=None):
     """One externally admitted fit row; returns diagnostics, not acceptance.
     Tolerances and row identity must be fixed in actual reviewed JIT.
     """
+    call=meter.call if meter is not None else lambda name,fn,*args,**kw:fn(*args,**kw)
     vocab=int(model.emb.shape[0])
     need(type(ids) is list and 2<=len(ids)<=2048 and
          all(type(t) is int and 0<=t<vocab for t in ids),'fit token IDs')
@@ -44,28 +45,28 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
             events.append((l,j,k))
         baseline_error=None
         if baseline_hidden is not None:
-            base=baseline_hidden(t.reshape(1,-1))
-            off=window(model,x,bridge=bridge,repeat=False,specialize=False)
+            base=call("reference",baseline_hidden,t.reshape(1,-1))
+            off=call("window",window,model,x,bridge=bridge,repeat=False,specialize=False)
             baseline_error=compare(base,off,atol,rtol)
-            compare(model.logits(base[:,-1:]),model.logits(off[:,-1:]),atol,rtol)
+            compare(call("logits",model.logits,base[:,-1:]),call("logits",model.logits,off[:,-1:]),atol,rtol)
             del base,off
-        ref=window(model,x,bridge=bridge,repeat=True,specialize=False)
-        observed=window(model,x,bridge=bridge,repeat=True,specialize=False,observe=observe)
+        ref=call("window",window,model,x,bridge=bridge,repeat=True,specialize=False)
+        observed=call("window",window,model,x,bridge=bridge,repeat=True,specialize=False,observe=observe)
         observer_error=compare(ref,observed,atol,rtol)
         expected={(l,j,k) for l in range(window.window[0],window.window[1]+1) for j in (0,1) for k in ('kv','route')}
         need(len(events)==len(expected) and set(events)==expected,'logical observer coverage')
         route_storage=None; full_kv=None
         if all(a.axis=='router' for a in window.adapters.values()):
-            cand,route_storage,full_kv=witness_router_window(window,model,x,bridge)
+            cand,route_storage,full_kv=call("window",witness_router_window,window,model,x,bridge)
         else:
-            cand=window(model,x,bridge=bridge,repeat=True,specialize=True)
+            cand=call("window",window,model,x,bridge=bridge,repeat=True,specialize=True)
         initial_error=compare(ref,cand,atol,rtol)
         # Full-prefix vs one fixed continuation; no argmax token is fed back.
-        full=model.logits(cand[:,-1:])
+        full=call("logits",model.logits,cand[:,-1:])
         cache=CachedWindow(window,model,bridge,full_model=True,max_tokens=len(ids))
         cut=len(ids)-1
-        cache.append(x[:,:cut])
-        inc=cache.append(x[:,cut:],logits_vocab=vocab)
+        call("cache_append",cache.append,x[:,:cut])
+        inc=call("cache_append",cache.append,x[:,cut:],logits_vocab=vocab)
         cache_error=compare(full,inc,atol,rtol)
         need(bool(torch.equal(full.argmax(-1),inc.argmax(-1))),'cache argmax')
         need(set(cache.kv)==set(window.schedule(True)) and cache.position==len(ids),'cache slots')
@@ -77,19 +78,19 @@ def zero_update_witness(model,window,bridge,decode,ids,start,*,atol,rtol,check_r
                 ck,cv=cache.kv[key]
                 slot_errors[f'{key[0]}:{key[1]}']={'k_max_abs':compare(k,ck,atol,rtol),'v_max_abs':compare(v,cv,atol,rtol)}
             del full_kv
-        cache.rewind(cut)
-        rewound=cache.append(x[:,cut:],logits_vocab=vocab)
+        call("rewind",cache.rewind,cut)
+        rewound=call("cache_append",cache.append,x[:,cut:],logits_vocab=vocab)
         rewind_error=compare(inc,rewound,atol,rtol)
-        cache.reset();need(cache.position==0 and not cache.kv,'reset')
+        call("reset",cache.reset);need(cache.position==0 and not cache.kv,'reset')
         del ref,observed,cand,full,inc,rewound,cache
     check_resource()
     try:
-        y=window(model,x,bridge=bridge,repeat=True,specialize=True,checkpoint_grad=True)
+        y=call("window",window,model,x,bridge=bridge,repeat=True,specialize=True,checkpoint_grad=True)
         # Last admitted response token only; bounded gradient witness, not training.
-        logits=model.logits(y[:,-2:-1]).reshape(1,vocab)
+        logits=call("logits",model.logits,y[:,-2:-1]).reshape(1,vocab)
         loss=F.cross_entropy(logits,t[-1:].reshape(1))
         need(bool(torch.isfinite(loss)),'finite CE')
-        loss.backward()
+        call("backward",loss.backward)
         grads={n:float(p.grad.float().norm()) for n,p in params.items() if p.grad is not None}
         need(grads and all(math.isfinite(v) for v in grads.values()),'finite gradients')
         for layer,adapter in window.adapters.items():
