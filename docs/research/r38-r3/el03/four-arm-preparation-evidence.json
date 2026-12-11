@@ -1,0 +1,35 @@
+{
+  "arms": [
+    "SINGLE",
+    "SHARED",
+    "PAR_ROUTER",
+    "LOOP_ROUTER"
+  ],
+  "base": "f3d879f80a33410901379d05b2b687abf8653678",
+  "files": [
+    {
+      "path": "scripts/r38_r3/el03/four_arm_witness.py",
+      "sha256": "6e7170302603fe14649393e171cfe3a9d5ebcc4b3c9cce8ed8dc0f322c052b2b"
+    },
+    {
+      "path": "tests/r38_r3/el03/test_four_arm_witness.py",
+      "sha256": "ed7a493cf6e8e829fc86856cf9ec5999521ac785a8bec165840e2a0e6802f379"
+    }
+  ],
+  "focused_passed": 10,
+  "focused_total": 10,
+  "limits": [
+    "No actual model loader/JIT/Claim/lease or full context qualification.",
+    "Resource callback is caller-supplied; no measured V100 admission, peak or release evidence.",
+    "Single admitted response-token CE witness, not training or full response quality.",
+    "Independent hypothesis and bridge eligibility, fit rows, tolerances and actual EL02 positive terminal required."
+  ],
+  "log_sha256": "d72d0a171a313abe6abc98217c0186d06c843e71f76f2d5b1d8a90031567ae45",
+  "matched_active_parameters": 8448,
+  "matched_added_linear_macs_per_token": 8448,
+  "scope": "CPU synthetic short full-width fixtures, no model/data/GPU access, zero actual arms/optimizer updates/free generation. Independently constructed same-seed sidecars; separate effective B gradients, fixed-token cache and original reference comparison, preserved model/bridge storage.",
+  "source_job": "job_01M9J4HMBQ004ZXQ2FV6BJN737",
+  "staged_hash_checks": 27,
+  "status": "CPU_PREPARATION_ONLY_NOT_EL03_ADMISSION",
+  "wall_seconds": 12.164
+}
