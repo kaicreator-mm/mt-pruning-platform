@@ -3,6 +3,8 @@ Fixed original-ID addressing, no tokenizer, corpus, model loader or optimizer.
 """
 from dataclasses import dataclass
 import math
+import hashlib
+import struct
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -16,8 +18,8 @@ ORDERS=(2,2,3,3)
 ROWS=sum(SIZES)
 WIDTH=32
 HIDDEN=2048
-MOD=2147483647
-SEEDS=(1376312589,1743138053,12582917,982451653)
+ADDRESS_ID="ng02-blake2b64-keyed-le-v2"
+HASH_PERSON=b"MT-NG02-HASH-v2"
 
 @dataclass(frozen=True)
 class History:
@@ -40,10 +42,13 @@ def addresses(ids,segments,history=History(),*,seed=20261211):
         if seg!=prev:last=()
         suffix=(PAD,PAD)+last+(token,)
         row=[]
-        for order,size,off,s in zip(ORDERS,SIZES,OFFSETS,SEEDS):
-            v=(s+seed)%MOD
-            for t in suffix[-order:]:v=(v*65599+t+1)%MOD
-            row.append(off+v%size)
+        for head,(order,size,off) in enumerate(zip(ORDERS,SIZES,OFFSETS)):
+            # Full causal suffix, uint32 LE IDs; keyed by uint32 LE seed/head.
+            # BLAKE2b-64 uses its specified arithmetic; no host integer overflow.
+            key=struct.pack("<II",seed,head)
+            msg=struct.pack("<"+"I"*order,*suffix[-order:])
+            digest=hashlib.blake2b(msg,key=key,digest_size=8,person=HASH_PERSON).digest()
+            row.append(off+int.from_bytes(digest,"little")%size)
         result.append(row)
         last=() if token==EOS else (last+(token,))[-2:]
         prev=seg

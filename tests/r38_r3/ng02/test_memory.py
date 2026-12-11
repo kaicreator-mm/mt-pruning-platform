@@ -61,3 +61,15 @@ class Tests(unittest.TestCase):
         m=Memory();h=torch.zeros(1,1,HIDDEN);ix=torch.tensor([[[0,0,16384,49152]]])
         with self.assertRaisesRegex(ValueError,'partition'):m(h,ix)
         with self.assertRaisesRegex(ValueError,'mode'):m(h,ix,mode='unknown')
+    def test_head_mixing_breaks_old_offset_relation(self):
+        for seed in (20261211,8):
+            for j,k,n in ((0,1,8192),(2,3,32768)):
+                rows=[addresses([10,10,t],[0,0,0],seed=seed)[0][-1] for t in range(64)]
+                delta={(r[k]-OFFSETS[k]-r[j]+OFFSETS[j])%n for r in rows}
+                self.assertGreater(len(delta),2)
+    def test_review_collision_witnesses_and_address_identity(self):
+        self.assertEqual(ADDRESS_ID,"ng02-blake2b64-keyed-le-v2")
+        for a,b,j in (([10,0],[10,8192],0),([10,10,0],[10,10,32768],2)):
+            ra=addresses(a,[0]*len(a))[0][-1]
+            rb=addresses(b,[0]*len(b))[0][-1]
+            self.assertNotEqual(ra[j:j+2],rb[j:j+2])
