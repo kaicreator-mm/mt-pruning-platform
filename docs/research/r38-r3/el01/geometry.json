@@ -1,0 +1,3514 @@
+{
+  "coverage": {
+    "cells": 192,
+    "dense": 1,
+    "fit_groups": 110,
+    "layers": 48,
+    "moe": 47,
+    "observer_comparisons": 17636,
+    "positions": 8818,
+    "tensors": 766
+  },
+  "data_scope": "Inherited fit-only aggregate metadata; no sample text; no model, optimizer, generation or GPU work.",
+  "layers": [
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.08302793473978283,
+          "current_distance_rank": 48,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": null,
+          "historical_excess": 0.020390348765427814
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.09642780241255024,
+          "current_distance_rank": 48,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": null,
+          "historical_excess": 0.03354829707220193
+        },
+        "zh-my/decode": {
+          "current_distance": 0.10143197125148412,
+          "current_distance_rank": 48,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": null,
+          "historical_excess": 0.03409009443921387
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.13117813454827892,
+          "current_distance_rank": 48,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": null,
+          "historical_excess": 0.033178638985080285
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 42467328,
+      "kind": "dense",
+      "layer": 0,
+      "linear_macs_per_token": 61341696,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 0,
+      "routed_expert_elements": 0,
+      "router": null,
+      "selection_bias": 0,
+      "shared_ffn_elements": 0,
+      "tensor_count": 11
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.1424830059088068,
+          "current_distance_rank": 47,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.841699400601981,
+          "historical_excess": 0.046695212049761875
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.2081079846306554,
+          "current_distance_rank": 47,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.3364069264069265,
+          "historical_excess": 0.06390213741539126
+        },
+        "zh-my/decode": {
+          "current_distance": 0.20390278586192861,
+          "current_distance_rank": 47,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.3494155293912105,
+          "historical_excess": 0.06936192262768275
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.1793782837114453,
+          "current_distance_rank": 47,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.9363636363636365,
+          "historical_excess": 0.042880122010809964
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 1,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.16667225932989113,
+          "current_distance_rank": 46,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.964091658697197,
+          "historical_excess": 0.046881693648881145
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.22569237736133815,
+          "current_distance_rank": 46,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.20969696969697,
+          "historical_excess": 0.0751318821895704
+        },
+        "zh-my/decode": {
+          "current_distance": 0.23290330092884265,
+          "current_distance_rank": 46,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.337178506092039,
+          "historical_excess": 0.07289210024521994
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.21424781104520668,
+          "current_distance_rank": 46,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.239393939393939,
+          "historical_excess": 0.048623572052255294
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 2,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.1930865529265655,
+          "current_distance_rank": 45,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.743655550916776,
+          "historical_excess": 0.05518469377035802
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.26114148617483396,
+          "current_distance_rank": 45,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.050194805194805,
+          "historical_excess": 0.09171201436994375
+        },
+        "zh-my/decode": {
+          "current_distance": 0.27729084097753764,
+          "current_distance_rank": 45,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.875147150870349,
+          "historical_excess": 0.08431640208725212
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.264895557874621,
+          "current_distance_rank": 41,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.012121212121212,
+          "historical_excess": 0.06223527836129995
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 3,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.206091593499233,
+          "current_distance_rank": 44,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.119394047882527,
+          "historical_excess": 0.05351551510240774
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.2757965637355091,
+          "current_distance_rank": 44,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.276103896103896,
+          "historical_excess": 0.0863535239099382
+        },
+        "zh-my/decode": {
+          "current_distance": 0.29260906327920966,
+          "current_distance_rank": 44,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.12061967873725,
+          "historical_excess": 0.08182273648731628
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.26719797779757964,
+          "current_distance_rank": 39,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 7.1,
+          "historical_excess": 0.05757187769905305
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 4,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.22706820361070676,
+          "current_distance_rank": 43,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.955476081464652,
+          "historical_excess": 0.05346321484038543
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.2895258845943556,
+          "current_distance_rank": 43,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.42987012987013,
+          "historical_excess": 0.09018951059058748
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3138927571224677,
+          "current_distance_rank": 43,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.129120371135257,
+          "historical_excess": 0.0860248310989988
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.29197134759383603,
+          "current_distance_rank": 27,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.157575757575757,
+          "historical_excess": 0.05361262176044201
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 5,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.24296755467705067,
+          "current_distance_rank": 41,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.495341373901073,
+          "historical_excess": 0.0516618974420641
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.30119528384811295,
+          "current_distance_rank": 42,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.616623376623377,
+          "historical_excess": 0.0847001187988215
+        },
+        "zh-my/decode": {
+          "current_distance": 0.33138572345418876,
+          "current_distance_rank": 42,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.0686634217292745,
+          "historical_excess": 0.08091183850794328
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.27706186435916824,
+          "current_distance_rank": 35,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.224242424242425,
+          "historical_excess": 0.053635907043982196
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 6,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.23950961136901258,
+          "current_distance_rank": 42,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.956872785637333,
+          "historical_excess": 0.05054458993280803
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.30228487470397125,
+          "current_distance_rank": 41,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.439307359307359,
+          "historical_excess": 0.07652206113075918
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3380921859329011,
+          "current_distance_rank": 41,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.143923926372479,
+          "historical_excess": 0.07094998375705798
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2517427422302498,
+          "current_distance_rank": 44,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.2272727272727275,
+          "historical_excess": 0.03308693305946769
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 7,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.25098875685979,
+          "current_distance_rank": 40,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.341977250713407,
+          "historical_excess": 0.050586548711408795
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.30955129303165113,
+          "current_distance_rank": 40,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.181471861471861,
+          "historical_excess": 0.07303016453555392
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3480145831248932,
+          "current_distance_rank": 40,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.853228029323379,
+          "historical_excess": 0.06866149544046729
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.24561098693706476,
+          "current_distance_rank": 45,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.5212121212121215,
+          "historical_excess": 0.03964385485392379
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 8,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.2588467203432998,
+          "current_distance_rank": 39,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.280349837973646,
+          "historical_excess": 0.04545459874060437
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3193555206708442,
+          "current_distance_rank": 39,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.467597402597403,
+          "historical_excess": 0.06343600143139591
+        },
+        "zh-my/decode": {
+          "current_distance": 0.35133816591402084,
+          "current_distance_rank": 39,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.016444679171814,
+          "historical_excess": 0.06526457644058839
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.27307676167004624,
+          "current_distance_rank": 38,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.006060606060606,
+          "historical_excess": 0.03685806128044226
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 9,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.26994130978645703,
+          "current_distance_rank": 37,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.537573115721772,
+          "historical_excess": 0.04475861795059368
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.33488133143680104,
+          "current_distance_rank": 38,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.358679653679654,
+          "historical_excess": 0.06014671081929313
+        },
+        "zh-my/decode": {
+          "current_distance": 0.36395823106514025,
+          "current_distance_rank": 34,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.065662456672836,
+          "historical_excess": 0.06372459373175121
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2815090888291783,
+          "current_distance_rank": 32,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.6878787878787875,
+          "historical_excess": 0.033640583227314384
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 10,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.2792733180416326,
+          "current_distance_rank": 34,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.755342807629302,
+          "historical_excess": 0.04461160080846587
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3518320099657643,
+          "current_distance_rank": 32,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.4789393939393936,
+          "historical_excess": 0.05483640267584604
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37304589143352423,
+          "current_distance_rank": 30,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.356812325078029,
+          "historical_excess": 0.06183744923841159
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.3403223307261327,
+          "current_distance_rank": 22,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.454545454545454,
+          "historical_excess": 0.04197561689218798
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 11,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.2823633355250888,
+          "current_distance_rank": 32,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.5226638227416505,
+          "historical_excess": 0.04349551392009911
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.350348211483696,
+          "current_distance_rank": 34,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.580021645021645,
+          "historical_excess": 0.05182302882797419
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37609209211530553,
+          "current_distance_rank": 27,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.076902066706924,
+          "historical_excess": 0.06308445412426704
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.3278618595245189,
+          "current_distance_rank": 23,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.5,
+          "historical_excess": 0.04198363439668739
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 12,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.27639047271782685,
+          "current_distance_rank": 35,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.620482521512637,
+          "historical_excess": 0.042610918903927826
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.35475563616749667,
+          "current_distance_rank": 30,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.787445887445887,
+          "historical_excess": 0.05021928788766432
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37574675048801853,
+          "current_distance_rank": 28,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.374226815666713,
+          "historical_excess": 0.06434999963281998
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.30718675659970135,
+          "current_distance_rank": 24,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 7.433333333333334,
+          "historical_excess": 0.04135855605343153
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 13,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.27426810253370015,
+          "current_distance_rank": 36,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.842615138926156,
+          "historical_excess": 0.036699912524118146
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3503744104605327,
+          "current_distance_rank": 33,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.596082251082251,
+          "historical_excess": 0.04144790962276793
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37651789139608527,
+          "current_distance_rank": 26,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.224898893505319,
+          "historical_excess": 0.056194316926326975
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.27515325383204936,
+          "current_distance_rank": 37,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.912121212121212,
+          "historical_excess": 0.03656276458688787
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 14,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.26744640652690305,
+          "current_distance_rank": 38,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.473743953413308,
+          "historical_excess": 0.03202748622250956
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3377148943074204,
+          "current_distance_rank": 37,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.8013419913419915,
+          "historical_excess": 0.031548281576975694
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3629310067635512,
+          "current_distance_rank": 35,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.0853195512428275,
+          "historical_excess": 0.048875154999092146
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2620299465459024,
+          "current_distance_rank": 42,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 7.009090909090909,
+          "historical_excess": 0.03173266182565914
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 15,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.2822941232112852,
+          "current_distance_rank": 33,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.973485094129253,
+          "historical_excess": 0.03360330318997864
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.34829917238573976,
+          "current_distance_rank": 35,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.038939393939394,
+          "historical_excess": 0.029267188335411826
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37256561950776523,
+          "current_distance_rank": 31,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.574522279486176,
+          "historical_excess": 0.046421846713208016
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2751650229492097,
+          "current_distance_rank": 36,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.051515151515152,
+          "historical_excess": 0.03603927743524149
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 16,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.2862808010323935,
+          "current_distance_rank": 30,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.1530986754937125,
+          "historical_excess": 0.035872642080315396
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.35186150930574694,
+          "current_distance_rank": 31,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.710627705627705,
+          "historical_excess": 0.028081747958328778
+        },
+        "zh-my/decode": {
+          "current_distance": 0.36457942039813585,
+          "current_distance_rank": 33,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.2854463695614236,
+          "historical_excess": 0.0430401040049004
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2793154167731628,
+          "current_distance_rank": 33,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.33030303030303,
+          "historical_excess": 0.03601518251765353
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 17,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.28440980171537217,
+          "current_distance_rank": 31,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.6493180479664655,
+          "historical_excess": 0.039457560613407744
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3473947648705466,
+          "current_distance_rank": 36,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.632034632034632,
+          "historical_excess": 0.030896315043722523
+        },
+        "zh-my/decode": {
+          "current_distance": 0.35661137665034504,
+          "current_distance_rank": 37,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.175180296073503,
+          "historical_excess": 0.04969500035246169
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.28848488173765113,
+          "current_distance_rank": 29,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 7.484848484848484,
+          "historical_excess": 0.04018683121318897
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 18,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.29546004320913877,
+          "current_distance_rank": 29,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.571774136850802,
+          "historical_excess": 0.043534243636682686
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3594919475747357,
+          "current_distance_rank": 29,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.388138528138528,
+          "historical_excess": 0.02688674643401168
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3551786504053581,
+          "current_distance_rank": 38,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.219170330681747,
+          "historical_excess": 0.054599793471904676
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2786578298342209,
+          "current_distance_rank": 34,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.803030303030303,
+          "historical_excess": 0.03647294243358091
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 19,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3018898234860392,
+          "current_distance_rank": 28,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.646100515421848,
+          "historical_excess": 0.04561027546336379
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.363649204477765,
+          "current_distance_rank": 28,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.692878787878787,
+          "historical_excess": 0.023487466238909117
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3601907418714052,
+          "current_distance_rank": 36,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.455173333261647,
+          "historical_excess": 0.05494228054192855
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2868769350325655,
+          "current_distance_rank": 30,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.9787878787878785,
+          "historical_excess": 0.03965086319297093
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 20,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.31271514369086684,
+          "current_distance_rank": 27,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.739379599259187,
+          "historical_excess": 0.04570479886160779
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.36678679272591835,
+          "current_distance_rank": 27,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.366515151515151,
+          "historical_excess": 0.021151650749836087
+        },
+        "zh-my/decode": {
+          "current_distance": 0.36804535956391626,
+          "current_distance_rank": 32,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.331308659654758,
+          "historical_excess": 0.04807263992282556
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2670325851202843,
+          "current_distance_rank": 40,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.960606060606061,
+          "historical_excess": 0.026226829146581424
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 21,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.32366231078458074,
+          "current_distance_rank": 26,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.853845898089097,
+          "historical_excess": 0.047327685291742895
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.38629529184154465,
+          "current_distance_rank": 22,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.76495670995671,
+          "historical_excess": 0.024345505208800456
+        },
+        "zh-my/decode": {
+          "current_distance": 0.38619430401859584,
+          "current_distance_rank": 19,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.297274605320358,
+          "historical_excess": 0.0521476786846018
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2539298042203895,
+          "current_distance_rank": 43,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.303030303030303,
+          "historical_excess": 0.03086610762939007
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 22,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3247901145820099,
+          "current_distance_rank": 25,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.054065161144176,
+          "historical_excess": 0.049244095917542724
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3817890613995228,
+          "current_distance_rank": 24,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.525476190476191,
+          "historical_excess": 0.02693443410182624
+        },
+        "zh-my/decode": {
+          "current_distance": 0.389141444424511,
+          "current_distance_rank": 18,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.536195621878264,
+          "historical_excess": 0.054135414524910906
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.2965237570107315,
+          "current_distance_rank": 25,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.403030303030303,
+          "historical_excess": 0.037211445194082406
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 23,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3395734631987873,
+          "current_distance_rank": 24,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.437445099066509,
+          "historical_excess": 0.0433444228289484
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3804496917810015,
+          "current_distance_rank": 26,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.671536796536796,
+          "historical_excess": 0.027781988234492596
+        },
+        "zh-my/decode": {
+          "current_distance": 0.38298742662890856,
+          "current_distance_rank": 23,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.120314477772554,
+          "historical_excess": 0.05041004801627644
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.28453071134636826,
+          "current_distance_rank": 31,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.133333333333334,
+          "historical_excess": 0.03806600194664484
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 24,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3445290336593926,
+          "current_distance_rank": 23,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.162486155952302,
+          "historical_excess": 0.045473650087698055
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.3817307542505889,
+          "current_distance_rank": 25,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.674848484848485,
+          "historical_excess": 0.027271659581578168
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3947914478505939,
+          "current_distance_rank": 15,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.2900146364916605,
+          "historical_excess": 0.05000284384136286
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.29440472788625344,
+          "current_distance_rank": 26,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.263636363636364,
+          "historical_excess": 0.03500442623149248
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 25,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.349041450652679,
+          "current_distance_rank": 22,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.696601967737934,
+          "historical_excess": 0.03959233508475444
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.38473600393965984,
+          "current_distance_rank": 23,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.258744588744589,
+          "historical_excess": 0.02228388213236911
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4003672199061138,
+          "current_distance_rank": 12,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.755545787590777,
+          "historical_excess": 0.04662561570971399
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.28942597752135374,
+          "current_distance_rank": 28,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.815151515151515,
+          "historical_excess": 0.03840884131713606
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 26,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.37110583075158876,
+          "current_distance_rank": 18,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.1656006665554015,
+          "historical_excess": 0.051894791386707925
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.40020676934487925,
+          "current_distance_rank": 21,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.74547619047619,
+          "historical_excess": 0.035010090896860045
+        },
+        "zh-my/decode": {
+          "current_distance": 0.395421573321948,
+          "current_distance_rank": 14,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.085277511068781,
+          "historical_excess": 0.05263762013588711
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.34708077645485447,
+          "current_distance_rank": 21,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.475757575757576,
+          "historical_excess": 0.07388644309273269
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 27,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3614620527828748,
+          "current_distance_rank": 21,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.184209528131137,
+          "historical_excess": 0.051776121347436796
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.40770850100549927,
+          "current_distance_rank": 20,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.558311688311688,
+          "historical_excess": 0.04337020129473824
+        },
+        "zh-my/decode": {
+          "current_distance": 0.38405640002062186,
+          "current_distance_rank": 22,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.189444008472668,
+          "historical_excess": 0.05094325131692496
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.38842301041026717,
+          "current_distance_rank": 20,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.039393939393939,
+          "historical_excess": 0.07299817075775768
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 28,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.36722372583037455,
+          "current_distance_rank": 20,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.006236159964424,
+          "historical_excess": 0.054515077881645446
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.42622526857202236,
+          "current_distance_rank": 19,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.535367965367965,
+          "historical_excess": 0.05133444404009015
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3753466689645998,
+          "current_distance_rank": 29,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.497180211797891,
+          "historical_excess": 0.053350787732096956
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.42433133197670087,
+          "current_distance_rank": 18,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.16060606060606,
+          "historical_excess": 0.07153144715929889
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 29,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3705191693907473,
+          "current_distance_rank": 19,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.888825415458757,
+          "historical_excess": 0.05857878062493637
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.44659182038138767,
+          "current_distance_rank": 15,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.369675324675325,
+          "historical_excess": 0.056239274669159595
+        },
+        "zh-my/decode": {
+          "current_distance": 0.38579630361543393,
+          "current_distance_rank": 20,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.66297339381213,
+          "historical_excess": 0.06272900182966991
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4148076132016743,
+          "current_distance_rank": 19,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.681818181818182,
+          "historical_excess": 0.07908097980870132
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 30,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3774269921521958,
+          "current_distance_rank": 15,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.693531598787048,
+          "historical_excess": 0.06726216327913731
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.4429275401615727,
+          "current_distance_rank": 18,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.901926406926407,
+          "historical_excess": 0.06418252764786402
+        },
+        "zh-my/decode": {
+          "current_distance": 0.37831173033587173,
+          "current_distance_rank": 25,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.560147604416935,
+          "historical_excess": 0.06635144107396747
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.43216766393109574,
+          "current_distance_rank": 13,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.275757575757575,
+          "historical_excess": 0.08571260294006193
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 31,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.37927918169393116,
+          "current_distance_rank": 13,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.712665322171557,
+          "historical_excess": 0.06670488936547264
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.44330606474199263,
+          "current_distance_rank": 17,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.045909090909091,
+          "historical_excess": 0.06744745364273964
+        },
+        "zh-my/decode": {
+          "current_distance": 0.38556120715831127,
+          "current_distance_rank": 21,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.792027585072406,
+          "historical_excess": 0.060771386899554684
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.42662349441500397,
+          "current_distance_rank": 16,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.406060606060606,
+          "historical_excess": 0.07969501073633971
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 32,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3765651648116406,
+          "current_distance_rank": 16,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.9673853985860985,
+          "historical_excess": 0.06300702770611827
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.4509741587724691,
+          "current_distance_rank": 14,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.603463203463203,
+          "historical_excess": 0.06644379243841268
+        },
+        "zh-my/decode": {
+          "current_distance": 0.39268285050192575,
+          "current_distance_rank": 16,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.3400974471947285,
+          "historical_excess": 0.06070005799391023
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4297093857011607,
+          "current_distance_rank": 15,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.745454545454545,
+          "historical_excess": 0.07935504358349336
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 33,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.37552345925504654,
+          "current_distance_rank": 17,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.636467390395975,
+          "historical_excess": 0.06413224226200484
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.4459659105435652,
+          "current_distance_rank": 16,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.093549783549784,
+          "historical_excess": 0.0701753458922455
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3801685288966351,
+          "current_distance_rank": 24,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.489249071455708,
+          "historical_excess": 0.059643625214856034
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.43112591440371767,
+          "current_distance_rank": 14,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.53030303030303,
+          "historical_excess": 0.07869589381722797
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 34,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3844202832265339,
+          "current_distance_rank": 12,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.841875294627775,
+          "historical_excess": 0.06632685989444323
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.46589082977208024,
+          "current_distance_rank": 12,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.8786796536796535,
+          "historical_excess": 0.07217095459250868
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3915094108035018,
+          "current_distance_rank": 17,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.749395281165293,
+          "historical_excess": 0.0629554994215426
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.433994166063443,
+          "current_distance_rank": 12,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.972727272727273,
+          "historical_excess": 0.08287200554206997
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 35,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.37745859789441044,
+          "current_distance_rank": 14,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.097902137741465,
+          "historical_excess": 0.06642584951694844
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.46221223677787976,
+          "current_distance_rank": 13,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.044047619047619,
+          "historical_excess": 0.07282356039236065
+        },
+        "zh-my/decode": {
+          "current_distance": 0.3975449703459033,
+          "current_distance_rank": 13,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.500303721851754,
+          "historical_excess": 0.06261269497155127
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4246403284103611,
+          "current_distance_rank": 17,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.418181818181818,
+          "historical_excess": 0.07730313438484986
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 36,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.38508371892653165,
+          "current_distance_rank": 11,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.245983217784023,
+          "historical_excess": 0.06762839016101238
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.4720860744480988,
+          "current_distance_rank": 11,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.203181818181818,
+          "historical_excess": 0.0734693170768796
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4150852467477627,
+          "current_distance_rank": 11,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.433867979421007,
+          "historical_excess": 0.06777723789720072
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4343596680399622,
+          "current_distance_rank": 11,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.239393939393939,
+          "historical_excess": 0.0803197911452806
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 37,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3917202429854324,
+          "current_distance_rank": 10,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.265936628652644,
+          "historical_excess": 0.07266745199376544
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.47649290597376914,
+          "current_distance_rank": 10,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.238787878787878,
+          "historical_excess": 0.07905835845933407
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4292499338343218,
+          "current_distance_rank": 10,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.607268263458515,
+          "historical_excess": 0.07165150627870961
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.45052420209043215,
+          "current_distance_rank": 5,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.451515151515151,
+          "historical_excess": 0.07413444521289175
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 38,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3932549636051583,
+          "current_distance_rank": 8,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.233831153027179,
+          "historical_excess": 0.07574469232966101
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.5028121958783459,
+          "current_distance_rank": 8,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.009740259740259,
+          "historical_excess": 0.08335656102876783
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4411474612959244,
+          "current_distance_rank": 8,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.416748596571738,
+          "historical_excess": 0.06161551717950139
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4540505671111673,
+          "current_distance_rank": 4,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.096969696969697,
+          "historical_excess": 0.0582627835632003
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 39,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.3924314942304985,
+          "current_distance_rank": 9,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.281061669763563,
+          "historical_excess": 0.07412169684694973
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.5001378214691867,
+          "current_distance_rank": 9,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.319090909090909,
+          "historical_excess": 0.08581889055813045
+        },
+        "zh-my/decode": {
+          "current_distance": 0.43514595060588046,
+          "current_distance_rank": 9,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.506928717159412,
+          "historical_excess": 0.05468576984919105
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.45668596525406246,
+          "current_distance_rank": 2,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.46969696969697,
+          "historical_excess": 0.05273371537651442
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 40,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.39899093250863377,
+          "current_distance_rank": 7,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.80521185058967,
+          "historical_excess": 0.07778220301190296
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.521369607641122,
+          "current_distance_rank": 7,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 4.96965367965368,
+          "historical_excess": 0.09683787706219793
+        },
+        "zh-my/decode": {
+          "current_distance": 0.44319857553415415,
+          "current_distance_rank": 7,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.333093667136647,
+          "historical_excess": 0.0536532750801585
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4467389837513709,
+          "current_distance_rank": 7,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.984848484848484,
+          "historical_excess": 0.05930941646538226
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 41,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.40330449183826633,
+          "current_distance_rank": 6,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.053433988452405,
+          "historical_excess": 0.08031423618636505
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.5568269846933963,
+          "current_distance_rank": 6,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.190930735930736,
+          "historical_excess": 0.10609402547451832
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4526109491621655,
+          "current_distance_rank": 6,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.718288825495054,
+          "historical_excess": 0.05077531211351724
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4555553550633104,
+          "current_distance_rank": 3,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.706060606060606,
+          "historical_excess": 0.06326198141918746
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 42,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.4062461717806246,
+          "current_distance_rank": 5,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.130928941060612,
+          "historical_excess": 0.08565016341932624
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.5612229297196192,
+          "current_distance_rank": 5,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.129199134199134,
+          "historical_excess": 0.11098365098962015
+        },
+        "zh-my/decode": {
+          "current_distance": 0.45432693358455895,
+          "current_distance_rank": 5,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.646250154285147,
+          "historical_excess": 0.05195074915679343
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.43724903543089,
+          "current_distance_rank": 10,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.363636363636363,
+          "historical_excess": 0.05736085046601192
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 43,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.4127503565989531,
+          "current_distance_rank": 4,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.111611721380808,
+          "historical_excess": 0.08803738360446153
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.5784664752461552,
+          "current_distance_rank": 4,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.189761904761904,
+          "historical_excess": 0.12070589962682367
+        },
+        "zh-my/decode": {
+          "current_distance": 0.4756964943519494,
+          "current_distance_rank": 4,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.720601590040767,
+          "historical_excess": 0.061480880652537574
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.44730245975967897,
+          "current_distance_rank": 6,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.4787878787878785,
+          "historical_excess": 0.057189525261144424
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 44,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.4190969134149242,
+          "current_distance_rank": 3,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.207620405743486,
+          "historical_excess": 0.09532192523194927
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.6091536025117733,
+          "current_distance_rank": 3,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.1947835497835495,
+          "historical_excess": 0.14046738139519954
+        },
+        "zh-my/decode": {
+          "current_distance": 0.48140386885768527,
+          "current_distance_rank": 3,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.826145050934027,
+          "historical_excess": 0.06919384587194244
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4386171212280312,
+          "current_distance_rank": 9,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.5,
+          "historical_excess": 0.06411842439503315
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 45,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.4425444347534412,
+          "current_distance_rank": 2,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.020778264145412,
+          "historical_excess": 0.11643061093476062
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.6603111116938004,
+          "current_distance_rank": 2,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.030627705627706,
+          "historical_excess": 0.16518027927129186
+        },
+        "zh-my/decode": {
+          "current_distance": 0.49570969025462697,
+          "current_distance_rank": 2,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.497116660659426,
+          "historical_excess": 0.07804070324846465
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.4405869763962788,
+          "current_distance_rank": 8,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.712121212121212,
+          "historical_excess": 0.055846531518021825
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 46,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    },
+    {
+      "a01_diagnostic_cells": {
+        "my-zh/decode": {
+          "current_distance": 0.696183966661548,
+          "current_distance_rank": 1,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 6.097087293640482,
+          "historical_excess": 0.24953752043653732
+        },
+        "my-zh/prefill": {
+          "current_distance": 0.855020163787808,
+          "current_distance_rank": 1,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.381969696969697,
+          "historical_excess": 0.23223544148634181
+        },
+        "zh-my/decode": {
+          "current_distance": 0.7124706684416421,
+          "current_distance_rank": 1,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.521424703259089,
+          "historical_excess": 0.21203752371434742
+        },
+        "zh-my/prefill": {
+          "current_distance": 0.5381222279675537,
+          "current_distance_rank": 1,
+          "current_groups": 55,
+          "current_mapped_top8_overlap": 5.554545454545455,
+          "historical_excess": 0.09271924231086372
+        }
+      },
+      "attention": {
+        "k": [
+          512,
+          2048
+        ],
+        "o": [
+          2048,
+          4096
+        ],
+        "q": [
+          4096,
+          2048
+        ],
+        "v": [
+          512,
+          2048
+        ]
+      },
+      "causal_language_function": "UNKNOWN",
+      "dense_ffn_elements": 0,
+      "kind": "moe",
+      "layer": 47,
+      "linear_macs_per_token": 61472768,
+      "norm": {
+        "kn": 128,
+        "n1": 2048,
+        "n2": 2048,
+        "qn": 128
+      },
+      "routed_active": 8,
+      "routed_expert_elements": 301989888,
+      "router": [
+        64,
+        2048
+      ],
+      "selection_bias": 64,
+      "shared_ffn_elements": 4718592,
+      "tensor_count": 16
+    }
+  ],
+  "profile_drift": {
+    "argmax_same": 17465,
+    "positions": 17636,
+    "within_abs_002": 0
+  },
+  "scientific_l01": "UNPROVEN_INCOMPLETE_105_OF_192",
+  "selection": "NONE_EL03_INDEPENDENT_NEW_HYPOTHESIS_REQUIRED",
+  "source_sha256": "a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35",
+  "status": "STATIC_ACTUAL_SOURCE_AND_INHERITED_AGGREGATE_RESEARCH_ONLY",
+  "window_hypotheses": [
+    {
+      "a01": {
+        "added_logical_kv_mib_at_2048": 4,
+        "added_routed_visit_percent": 2.127659574468085,
+        "added_routed_visits": 8,
+        "cells": {
+          "my-zh/decode": {
+            "current_mean_distance": 0.1930865529265655,
+            "historical_mean_excess": 0.05518469377035802,
+            "mapped_top8_overlap": 5.743655550916776
+          },
+          "my-zh/prefill": {
+            "current_mean_distance": 0.26114148617483396,
+            "historical_mean_excess": 0.09171201436994375,
+            "mapped_top8_overlap": 5.050194805194805
+          },
+          "zh-my/decode": {
+            "current_mean_distance": 0.27729084097753764,
+            "historical_mean_excess": 0.08431640208725212,
+            "mapped_top8_overlap": 4.875147150870349
+          },
+          "zh-my/prefill": {
+            "current_mean_distance": 0.264895557874621,
+            "historical_mean_excess": 0.06223527836129995,
+            "mapped_top8_overlap": 5.012121212121212
+          }
+        },
+        "layers": [
+          3
+        ],
+        "name": "L3",
+        "reason": "early zh-my decode relative excess and low mapped overlap; historical same-state oracle"
+      },
+      "arithmetic": {
+        "added_tensor_payload_bytes": {
+          "attention_lora_fp32": 278528,
+          "both_lora_fp32": 312320,
+          "both_lora_plus_norm_fp32": 329728,
+          "expert_and_shared_ffn_tied_full_nonexpert_copy": 38290688,
+          "fully_shared": 0,
+          "independent_upcycling_q4k_lower": 217597184,
+          "independent_upcycling_q6k_upper": 295453952,
+          "routed_experts_only_tied_full_nonrouted_copy": 47727872,
+          "router_lora_fp32": 33792
+        },
+        "assumptions": "Tensor payload arithmetic only; excludes metadata, allocator, bridge, optimizer, activation and native performance. Full nonrouted copy distinct from R3 shared-FFN-preserving low-rank variant.",
+        "baseline_routed_visits": 376,
+        "extra_attention_macs_per_token_at_context": 16777216,
+        "extra_linear_macs_per_token": 61472768,
+        "extra_routed_visits": 8,
+        "fp16_compact_extra_kv_bytes": 4194304,
+        "layers": 1,
+        "logical_blocks": 49,
+        "physical_blocks": 48,
+        "window": [
+          3,
+          3
+        ]
+      },
+      "window": [
+        3,
+        3
+      ]
+    },
+    {
+      "a01": {
+        "added_logical_kv_mib_at_2048": 16,
+        "added_routed_visit_percent": 8.51063829787234,
+        "added_routed_visits": 32,
+        "cells": {
+          "my-zh/decode": {
+            "current_mean_distance": 0.2801077831214885,
+            "historical_mean_excess": 0.03524024802655283,
+            "mapped_top8_overlap": 5.812411442750685
+          },
+          "my-zh/prefill": {
+            "current_mean_distance": 0.34631758521736344,
+            "historical_mean_excess": 0.029948383228609706,
+            "mapped_top8_overlap": 5.795735930735931
+          },
+          "zh-my/decode": {
+            "current_mean_distance": 0.3641718558299493,
+            "historical_mean_excess": 0.04700802651741556,
+            "mapped_top8_overlap": 5.2801171240909825
+          },
+          "zh-my/prefill": {
+            "current_mean_distance": 0.2762488170014815,
+            "historical_mean_excess": 0.03599348824793579,
+            "mapped_top8_overlap": 6.468939393939394
+          }
+        },
+        "layers": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "name": "L15-18",
+        "reason": "actual historical trained comparator; mixed directional recurrence and negative global qualification"
+      },
+      "arithmetic": {
+        "added_tensor_payload_bytes": {
+          "attention_lora_fp32": 1114112,
+          "both_lora_fp32": 1249280,
+          "both_lora_plus_norm_fp32": 1318912,
+          "expert_and_shared_ffn_tied_full_nonexpert_copy": 153162752,
+          "fully_shared": 0,
+          "independent_upcycling_q4k_lower": 870388736,
+          "independent_upcycling_q6k_upper": 1181815808,
+          "routed_experts_only_tied_full_nonrouted_copy": 190911488,
+          "router_lora_fp32": 135168
+        },
+        "assumptions": "Tensor payload arithmetic only; excludes metadata, allocator, bridge, optimizer, activation and native performance. Full nonrouted copy distinct from R3 shared-FFN-preserving low-rank variant.",
+        "baseline_routed_visits": 376,
+        "extra_attention_macs_per_token_at_context": 67108864,
+        "extra_linear_macs_per_token": 245891072,
+        "extra_routed_visits": 32,
+        "fp16_compact_extra_kv_bytes": 16777216,
+        "layers": 4,
+        "logical_blocks": 52,
+        "physical_blocks": 48,
+        "window": [
+          15,
+          18
+        ]
+      },
+      "window": [
+        15,
+        18
+      ]
+    }
+  ]
+}
