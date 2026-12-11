@@ -1,0 +1,3 @@
+# V5 engineering-only proposal
+
+Owner direction #127/7625497460. No new execution authority. Both entry-point mains disabled; no V5 executable JIT, Claim or source staging. Preserve V4 exactly. Local refusal and validated compute/release evidence written exclusively with fsync before post-run GitHub auth; final terminal links digest and separate authority status, HOLD if external verification fails. Four concurrent fresh GETs for exact receipt bodies, no cache/no retry/no change to dependency/latest-event/Claim checks. Original scientific worker and lease unchanged. Dedicated window requires scheduler acknowledgements, no preemption or actual reservation here.

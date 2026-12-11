@@ -17,6 +17,7 @@ from pathlib import Path
 from packed_entry import digest,pin_file,need
 from bounded_witness_run import durable_json
 from refusal_collect import history_snapshot,no_unit_or_worker,collect
+from fresh_authority import read_pins
 
 REPO='kaicreator-mm/mt-pruning-platform'
 LEASE=Path('/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh')
@@ -103,9 +104,9 @@ def authenticate(t):
     need([x['number'] for x in deps]==[126] and api('issues/126')['state']=='closed','EL02 terminal dependency')
     head=api('git/ref/heads/'+SUCCESSOR_BRANCH)['object']['sha']
     need(head==t['head'] and api('git/commits/'+head)['tree']['sha']==t['tree'],'current exact head/tree')
-    bodies={}
-    for k,h in t['receipt_pins'].items():
-        v=api('issues/comments/'+k);need(sha_text(v['body'])==h,'receipt drift '+k);bodies[k]=v['body']
+    receipts=read_pins(api,sha_text,t['receipt_pins'])
+    bodies={k:v['body'] for k,v in receipts.items()}
+    need(all(receipts[str(k)]['issue_url'].endswith('/127') for k in (t['review_id'],t['claim_id'],7621240329,7624313955)),'task receipt issue')
     review=bodies[str(t['review_id'])]
     import hashlib
     manifest_sha=hashlib.sha256(json.dumps(t['bundle_files'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -206,13 +207,18 @@ def controller(t,ticket,expected,out):
     durable_json(out/'controller-attempt.json',dict(batch=t['batch'],ticket_sha256=expected,status='RESERVED_NO_REPLAY'))
     command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',str(WORKER_PYTHON),'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
     rc=None
+    local_evidence_sha=None
     try:
         rc=subprocess.run(command).returncode
         if rc==75:
             # A refusal is not a release; ambiguous or acquired rc75 remains HOLD.
             evidence=collect(t,out/'worker',HISTORY,STATE,before,unit_before,rc)
+            # Preserve local raw evidence before any external authority read.
+            local=out/'controller-local-evidence.json'
+            durable_json(local,dict(status='LOCAL_REFUSAL_EVIDENCE_AUTHORITY_PENDING',evidence=evidence,ticket_sha256=expected,return_code=rc))
+            local_evidence_sha=digest(local)
             need(authenticate(t),'post-refusal authority drift')
-            durable_json(out/'controller-terminal.json',evidence)
+            durable_json(out/'controller-terminal.json',dict(evidence,authority_status='REAUTHENTICATED',local_evidence_sha256=local_evidence_sha))
             return 75
         release=matching_release(t,HISTORY.read_text().splitlines())
         status=legacy_lease_json(subprocess.check_output([str(LEASE),'status'],text=True,timeout=20))
@@ -220,10 +226,16 @@ def controller(t,ticket,expected,out):
         need(rc==0 and release['rc']==0,'worker nonzero')
         terminal=read_json(out/'worker/terminal.json')
         need(terminal['status']=='COMPUTE_COMPLETE_RELEASE_UNVERIFIED' and terminal['bundle_sha256']==t['bundle_sha256'] and terminal['completed_rows']==2 and terminal['observed_max_context']==253,'worker result')
+        local=out/'controller-local-evidence.json'
+        evidence=dict(release=release,post_release=status,worker_terminal_sha256=digest(out/'worker/terminal.json'))
+        durable_json(local,dict(status='LOCAL_COMPUTE_RELEASE_EVIDENCE_AUTHORITY_PENDING',evidence=evidence,ticket_sha256=expected,return_code=rc))
+        local_evidence_sha=digest(local)
         need(authenticate(t),'post-run authority drift')
-        durable_json(out/'controller-terminal.json',dict(status='ACTUAL_COMPUTE_AND_RELEASE_EVIDENCE_PENDING_INDEPENDENT_ACCEPTANCE',release=release,post_release=status,worker_terminal_sha256=digest(out/'worker/terminal.json')))
+        durable_json(out/'controller-terminal.json',dict(status='ACTUAL_COMPUTE_AND_RELEASE_EVIDENCE_PENDING_INDEPENDENT_ACCEPTANCE',authority_status='REAUTHENTICATED',local_evidence_sha256=local_evidence_sha,**evidence))
     except Exception as e:
-        durable_json(out/'controller-terminal.json',dict(status='HOLD_NO_REPLAY',return_code=rc,error_type=type(e).__name__,reason=str(e)))
+        failure=dict(status='HOLD_NO_REPLAY',return_code=rc,error_type=type(e).__name__,reason=str(e))
+        if local_evidence_sha is not None:failure.update(authority_status='NOT_CONFIRMED',local_evidence_sha256=local_evidence_sha)
+        durable_json(out/'controller-terminal.json',failure)
         raise
 
 def controller_probe():
@@ -237,6 +249,7 @@ def controller_probe():
     print(json.dumps(dict(pid=os.getpid(),argv0=argv[0].decode(),executable=sys.executable,pre=before,post=after,torch_imported='torch' in sys.modules),sort_keys=True))
 
 def main():
+    raise RuntimeError('V5 engineering proposal only; no executable authority')
     if sys.argv[1:]==['controller-probe']:
         controller_probe();return
     a=argparse.ArgumentParser()

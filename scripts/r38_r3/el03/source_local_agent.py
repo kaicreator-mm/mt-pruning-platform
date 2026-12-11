@@ -9,6 +9,7 @@ from refusal import unique
 from refusal_collect import history_snapshot,no_unit_or_worker
 from bounded_witness_run import durable_json
 from fit_witness_input import validate_plan
+from fresh_authority import read_pins
 
 PROPOSAL_PATH='.agent/execution/R38-R3-EL03/executable-jit-v4-proposal.json'
 REVIEW_LABEL='MT_PRUNING_R38_R3_EL03_V4_SOURCE_LOCAL_EXECUTABLE_JIT_INDEPENDENT_ACCEPTANCE'
@@ -68,8 +69,7 @@ def exact_authority(head,tree,review_id,q):
     a=l.api('issues/95');l.need(a['state']=='open' and 'state:implementing' in [x['name'] for x in a['labels']] and l.comments(95)[-1]['id']==7594104143,'A02')
     events=[x for x in l.comments(127) if x['body'].startswith('<!-- ads:github -->')]
     l.need([x['id'] for x in events]==OLD_EVENTS,'native ledger drift')
-    for k,h in q['receipt_pins'].items():
-        x=l.api('issues/comments/'+k);l.need(l.sha_text(x['body'])==h,'receipt '+k)
+    read_pins(l.api,l.sha_text,q['receipt_pins'])
     rv=l.api('issues/comments/'+str(review_id))
     l.need(rv['issue_url'].endswith('/127'),'review issue')
     for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
@@ -154,6 +154,7 @@ def run(head,tree,review_id):
         raise
 
 def main():
+    raise RuntimeError('V5 engineering proposal only; no executable authority')
     a=argparse.ArgumentParser();a.add_argument('--head',required=True);a.add_argument('--tree',required=True);a.add_argument('--review-id',required=True,type=int);x=a.parse_args()
     os.umask(0o077)
     sys.exit(run(x.head,x.tree,x.review_id))

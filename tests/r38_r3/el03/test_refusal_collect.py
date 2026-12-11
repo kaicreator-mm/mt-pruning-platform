@@ -51,7 +51,7 @@ class Tests(unittest.TestCase):
         ev=dict(status='PREWORKER_RESOURCE_REFUSED_NO_REPLAY',return_code=75)
         with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',return_value=True),patch.object(l,'verify_stage',return_value=True),patch.object(l,'HISTORY',self.h),patch.object(l,'STATE',self.s),patch.object(l,'no_unit_or_worker',return_value=UNIT),patch.object(l.subprocess,'run',return_value=CompletedProcess([],75)),patch.object(l,'collect',return_value=ev),patch.object(l,'matching_release') as release:
             self.assertEqual(l.controller(T,self.root/'ticket','digest',out),75);release.assert_not_called()
-            self.assertEqual(json.loads((out/'controller-terminal.json').read_text()),ev)
+            terminal=json.loads((out/'controller-terminal.json').read_text());self.assertEqual(terminal['status'],ev['status']);self.assertEqual(terminal['authority_status'],'REAUTHENTICATED');self.assertEqual(terminal['local_evidence_sha256'],l.digest(out/'controller-local-evidence.json'))
     def test_controller_ambiguous_hold(self):
         from subprocess import CompletedProcess
         out=self.root/'out'
@@ -74,4 +74,57 @@ class Tests(unittest.TestCase):
         with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',return_value=True),patch.object(l,'verify_stage',return_value=True),patch.object(l,'HISTORY',self.h),patch.object(l,'STATE',self.s),patch.object(l,'no_unit_or_worker',return_value=UNIT),patch.object(l.subprocess,'run',side_effect=invoke),patch.object(l.subprocess,'check_output',return_value=json.dumps(status)),patch.object(l,'collect') as collect:
             self.assertIsNone(l.controller(t,self.root/'ticket','digest',out));collect.assert_not_called()
             self.assertEqual(json.loads((out/'controller-terminal.json').read_text())['status'],'ACTUAL_COMPUTE_AND_RELEASE_EVIDENCE_PENDING_INDEPENDENT_ACCEPTANCE')
+    def test_refusal_evidence_before_tls_failure(self):
+        from subprocess import CompletedProcess,CalledProcessError
+        import hashlib
+        out=self.root/'out'
+        def invoke(command):
+            self.append(RAW)
+            return CompletedProcess(command,75)
+        calls=0
+        def auth(t):
+            nonlocal calls
+            calls+=1
+            if calls==1:return True
+            local=json.loads((out/'controller-local-evidence.json').read_bytes())
+            self.assertEqual(local['status'],'LOCAL_REFUSAL_EVIDENCE_AUTHORITY_PENDING')
+            self.assertEqual(local['evidence']['exact_raw_sha256'],hashlib.sha256(RAW.encode()+b'\n').hexdigest())
+            raise CalledProcessError(1,['gh','api','claim'])
+        with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',side_effect=auth),patch.object(l,'verify_stage',return_value=True),patch.object(l,'HISTORY',self.h),patch.object(l,'STATE',self.s),patch.object(l,'no_unit_or_worker',return_value=UNIT),patch.object(c,'no_unit_or_worker',return_value=UNIT),patch.object(l.subprocess,'run',side_effect=invoke):
+            with self.assertRaises(CalledProcessError):l.controller(T,self.root/'ticket','digest',out)
+        local=json.loads((out/'controller-local-evidence.json').read_bytes())
+        term=json.loads((out/'controller-terminal.json').read_bytes())
+        self.assertEqual(term['status'],'HOLD_NO_REPLAY')
+        self.assertEqual(term['return_code'],75)
+        self.assertEqual(term['authority_status'],'NOT_CONFIRMED')
+        self.assertEqual(term['local_evidence_sha256'],l.digest(out/'controller-local-evidence.json'))
+        self.assertEqual(base64.b64decode(local['evidence']['exact_raw_b64']),RAW.encode()+b'\n')
+        self.assertFalse(local['evidence']['worker_started'])
+    def test_compute_evidence_before_tls_failure(self):
+        from subprocess import CompletedProcess,CalledProcessError
+        out=self.root/'out';t=dict(T,bundle_sha256='fixture')
+        base=dict(**T,project='mt-pruning-platform',kind='gpu')
+        a=dict(**base,event='acquire',max_minutes=120,gpu_used_mib=0)
+        r=dict(**base,event='release',tree_terminated=True,control_pid='0',sub_state='exited',wall_ms=10,rc=0)
+        status=dict(lease=None,locks_all_free=1,gpu_used_mib=0,gpu_compute_apps=0,mt_procs=0,mt_active_units='')
+        def invoke(command):
+            self.append(json.dumps(a,separators=(',',':')));self.append(json.dumps(r,separators=(',',':')))
+            (out/'worker').mkdir()
+            (out/'worker/terminal.json').write_text(json.dumps(dict(status='COMPUTE_COMPLETE_RELEASE_UNVERIFIED',bundle_sha256='fixture',completed_rows=2,observed_max_context=253)))
+            return CompletedProcess(command,0)
+        def failed():
+            self.assertTrue((out/'controller-local-evidence.json').is_file())
+            return CalledProcessError(1,['gh','api','claim'])
+        calls=0
+        def auth(t):
+            nonlocal calls
+            calls+=1
+            if calls==1:return True
+            raise failed()
+        with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',side_effect=auth),patch.object(l,'verify_stage',return_value=True),patch.object(l,'HISTORY',self.h),patch.object(l,'STATE',self.s),patch.object(l,'no_unit_or_worker',return_value=UNIT),patch.object(l.subprocess,'run',side_effect=invoke),patch.object(l.subprocess,'check_output',return_value=json.dumps(status)):
+            with self.assertRaises(CalledProcessError):l.controller(t,self.root/'ticket','digest',out)
+        self.assertEqual(json.loads((out/'controller-local-evidence.json').read_bytes())['status'],'LOCAL_COMPUTE_RELEASE_EVIDENCE_AUTHORITY_PENDING')
+        term=json.loads((out/'controller-terminal.json').read_bytes())
+        self.assertEqual(term['status'],'HOLD_NO_REPLAY');self.assertEqual(term['authority_status'],'NOT_CONFIRMED')
 if __name__=='__main__':unittest.main()
+
