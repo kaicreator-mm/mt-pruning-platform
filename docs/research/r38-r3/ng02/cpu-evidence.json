@@ -1,0 +1,136 @@
+{
+  "accounting": {
+    "cpu_fp16_resident_if_single_copy": 6295552,
+    "cpu_fp32_resident_if_single_copy": 12591104,
+    "cpu_plus_gpu_mixed_if_separate_fp32_cpu_copy": 69251072,
+    "excludes": [
+      "allocator/serialization overhead",
+      "activation/checkpoint workspace",
+      "index and segment tensors",
+      "base model and optimizer framework metadata"
+    ],
+    "fp16_weights": 6295552,
+    "fp32_adam_moments": 25182208,
+    "fp32_gradient": 12591104,
+    "fp32_master": 12591104,
+    "fp32_training_state": 50364416,
+    "fp32_weights": 12591104,
+    "history_max_token_ids_per_sequence": 2,
+    "linear_macs_per_token": 524288,
+    "minimum_deploy_reclaim_fp16": 6295552,
+    "mixed_training_state_conservative": 56659968,
+    "parameters": 3147776,
+    "table_parameters": 2621440
+  },
+  "actual_data_qualification": "HOLD",
+  "actual_fit_rows_read": 0,
+  "actual_model_arms": 0,
+  "claim": "#134/7619428775",
+  "files": [
+    {
+      "path": "scripts/r38_r3/ng02/memory.py",
+      "sha256": "21e4951736789a9bdf3effadc11b736dffd48e783b8c31cbb35c011a6c323abb"
+    },
+    {
+      "path": "tests/r38_r3/ng02/test_memory.py",
+      "sha256": "e600d1fc63fc3fbd97d30c3920c4abfb224acd206da4e683b366c1b4de1ca810"
+    }
+  ],
+  "free_generation_requests": 0,
+  "gpu_used": false,
+  "ng01_terminal": "#133/7619390979",
+  "ng03_admission": "HOLD",
+  "optimizer_updates": 0,
+  "source_job": "job_01M9JF1T5V00Z5BV5S475RKY2S",
+  "source_log_sha256": "3b604e70e5bc63621ebace8f20220f875c528ea4f479ae42da3eb763b390e83c",
+  "status": "ACTUAL_SYNTHETIC_CPU_IMPLEMENTATION_PASS_ACTUAL_DATA_HOLD",
+  "test_passed": 7,
+  "test_total": 7,
+  "wall_seconds": 0.069,
+  "p1_delta": {
+    "status": "SYNTHETIC_CPU_P1_REMEDIATION_PASS_PENDING_INDEPENDENT_REVIEW",
+    "review": "#134/7619585920",
+    "parent_head": "52904b38548e541bcd885540636a59398b26af6b",
+    "address_id": "ng02-blake2b64-keyed-le-v2",
+    "execution": "isolated assistant CPU container; not Gateway",
+    "torch": "2.10.0+cpu",
+    "cuda_available": false,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest -v test_memory",
+    "files": [
+      {
+        "path": "scripts/r38_r3/ng02/memory.py",
+        "git_blob": "3c1786ac5d0fdd2f2dc9611e3c2470ddaa05708a",
+        "sha256": "e718c14593558dfb145689f4846043111401ffd270263642e572f09f949f3b0a"
+      },
+      {
+        "path": "tests/r38_r3/ng02/test_memory.py",
+        "git_blob": "d37d652c9b4c674a565675097f6cbd925763a9b1",
+        "sha256": "a94b721702f71a35d8f0ccb0255fef99b971bad1c524225eab98ac38b3eab8f5"
+      }
+    ],
+    "test_passed": 9,
+    "test_total": 9,
+    "wall_seconds": 0.081,
+    "log_sha256": "8b4ad36da2d9573674d3d58d67897e5ac436762ee4b8e6ed95ce3c56037e7d4f",
+    "test_log": "test_address_partitions_and_boundary (test_memory.Tests.test_address_partitions_and_boundary) ... ok\ntest_causal_prefix_and_incremental (test_memory.Tests.test_causal_prefix_and_incremental) ... ok\ntest_context_gate_gradient_nonzero_fixture (test_memory.Tests.test_context_gate_gradient_nonzero_fixture) ... ok\ntest_full_vs_incremental_output (test_memory.Tests.test_full_vs_incremental_output) ... ok\ntest_head_mixing_breaks_old_offset_relation (test_memory.Tests.test_head_mixing_breaks_old_offset_relation) ... ok\ntest_parameter_and_byte_accounting (test_memory.Tests.test_parameter_and_byte_accounting) ... ok\ntest_reject_cross_partition_and_mode (test_memory.Tests.test_reject_cross_partition_and_mode) ... ok\ntest_review_collision_witnesses_and_address_identity (test_memory.Tests.test_review_collision_witnesses_and_address_identity) ... ok\ntest_zero_identity_effective_table_gradient (test_memory.Tests.test_zero_identity_effective_table_gradient) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.081s\n\nOK\n",
+    "review_witnesses": [
+      {
+        "suffix": [
+          10,
+          0
+        ],
+        "rows": [
+          1338,
+          12060,
+          18456,
+          50705
+        ]
+      },
+      {
+        "suffix": [
+          10,
+          8192
+        ],
+        "rows": [
+          865,
+          11100,
+          41154,
+          76470
+        ]
+      },
+      {
+        "suffix": [
+          10,
+          10,
+          0
+        ],
+        "rows": [
+          1338,
+          12060,
+          39989,
+          62191
+        ]
+      },
+      {
+        "suffix": [
+          10,
+          10,
+          32768
+        ],
+        "rows": [
+          1820,
+          9790,
+          31578,
+          54458
+        ]
+      }
+    ],
+    "actual_fit_rows_read": 0,
+    "optimizer_updates": 0,
+    "actual_model_arms": 0,
+    "free_generation_requests": 0,
+    "gpu_used": false,
+    "actual_data_qualification": "HOLD",
+    "ng03_admission": "HOLD"
+  }
+}
