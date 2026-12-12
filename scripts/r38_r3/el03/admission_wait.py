@@ -28,7 +28,11 @@ def snapshot(l):
 def wait_gate(l,deadline,record,*,clock=time.monotonic,sleep=time.sleep,probe=None):
     latest=[]
     def read():
-        s=(probe or (lambda:snapshot(l)))()
+        try:
+            s=(probe or (lambda:snapshot(l)))()
+        except (ValueError,KeyError,TypeError,subprocess.SubprocessError,OSError) as exc:
+            record(dict(event='RESOURCE_SNAPSHOT_UNAVAILABLE',error_type=type(exc).__name__,reason=str(exc)))
+            raise
         latest[:]=[s]
         return s
     if clock()>deadline:raise TimeoutError('resource wait deadline')

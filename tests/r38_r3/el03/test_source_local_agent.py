@@ -7,7 +7,7 @@ import source_local_agent as a
 class Tests(unittest.TestCase):
     def setUp(self):
         self.old=Path('v2-authoritative.json').read_bytes()
-        self.raw=Path('v6-proposal.json').read_bytes()
+        self.raw=Path('v7-proposal.json').read_bytes()
         self.q=a.proposal(self.raw,self.old)
         self.head='a'*40;self.tree='b'*40
     def validate(self,q):
@@ -82,7 +82,7 @@ class Tests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()
     def test_unbound_candidate_cannot_dispatch(self):
-        with patch.object(a,'api_post') as post:
+        with patch.object(a,'DRAFT_ONLY',True),patch.object(a,'api_post') as post:
             with self.assertRaisesRegex(ValueError,'unbound successor draft'):a.run(self.head,self.tree,123)
             post.assert_not_called()
     def test_source_local_single_invocation(self):self.run_fixture('success')
