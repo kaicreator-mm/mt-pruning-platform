@@ -87,24 +87,39 @@
     }
   ],
   "owner_policy": "127/7653714983",
+  "owner_recovery_direction": "Try to continue on recoverable problems; do not exit entire queue because one task is blocked.",
   "policy": {
+    "ambiguous_write": "RECONCILE_EXISTING_NO_REPOST",
     "automatic_model_retry": false,
+    "busy_timeout": "DEFER_RESOURCE_NO_SCIENCE_SPEND_REVISIT_IF_AUTHORIZED_AND_WITHIN_WINDOW",
     "checkpoint_per_arm": true,
     "gpu_free_mib_min": 15000,
+    "hard_stop": "integrity/rights/unsafe_resource/unknown_execution_state/authorization",
     "hold_gpu_while_waiting": false,
+    "interrupted_training": "RESUME_ONLY_VERIFIED_CHECKPOINT_WITH_EXACT_AUTHORITY",
     "launch_requires_exact_authority": true,
+    "persist_resource_snapshots": true,
     "preempt": false,
     "probe_interval_proposed_seconds": 10,
     "quality": "zh-my and my-zh separately; original frozen thresholds and data rights remain",
+    "read_retry_backoff_seconds": [
+      2,
+      5,
+      10
+    ],
+    "recovery": "bounded_per_item_not_global_exit",
     "release_after_batch": true,
     "reservation_required": false,
     "resource_wait_proposed_seconds": 900,
     "serial_gpu": true,
-    "shared_guard": "existing"
+    "shared_guard": "existing",
+    "task_failure": "HOLD_FAILED_ITEM_CONTINUE_INDEPENDENT_READY_ITEMS"
   },
   "prior_admission_attempts_consumed": 4,
+  "recovery_helper": "recovery_policy.py",
+  "recovery_helper_status": "CPU_TESTED_NOT_WIRED_TO_LIVE_DISPATCH",
   "remaining_admission_authority": 0,
-  "schema": "mt-pruning/night-queue-draft/v1",
+  "schema": "mt-pruning/night-queue-draft/v2",
   "science_spend": 0,
   "status": "PREPARED_NOT_ARMED",
   "suggested_window": {
