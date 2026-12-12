@@ -7,7 +7,7 @@ import source_local_agent as a
 class Tests(unittest.TestCase):
     def setUp(self):
         self.old=Path('v2-authoritative.json').read_bytes()
-        self.raw=Path('v5-proposal.json').read_bytes()
+        self.raw=Path('v6-proposal.json').read_bytes()
         self.q=a.proposal(self.raw,self.old)
         self.head='a'*40;self.tree='b'*40
     def validate(self,q):
@@ -51,11 +51,10 @@ class Tests(unittest.TestCase):
             st.enter_context(patch.object(a,'exact_authority',return_value={'body':'review fixture'}))
             st.enter_context(patch.object(l,'verify_stage',return_value=True))
             st.enter_context(patch.object(a,'unique_source'))
-            st.enter_context(patch.object(a,'verify_window',return_value={'window':'fixture'}))
             resource=st.enter_context(patch.object(a,'check_resources',return_value={'gpu_used_mib':0}))
             event=st.enter_context(patch.object(a,'post_event',side_effect=[{'id':101,'body':'request fixture'},{'id':102,'body':'claim fixture'}]))
-            def execute(t,p,h,o,*,window_check):
-                self.assertTrue(window_check())
+            def execute(t,p,h,o,*,resource_check):
+                self.assertTrue(resource_check())
                 self.assertEqual(a.sha(p.read_bytes()),h)
                 self.assertEqual(t['claim_id'],102)
                 self.assertTrue((journal/'invocation.json').exists())
@@ -64,21 +63,22 @@ class Tests(unittest.TestCase):
             controller=st.enter_context(patch.object(l,'controller',side_effect=execute))
             if mode=='busy':
                 resource.side_effect=ValueError('busy')
-                with self.assertRaises(ValueError):a.run(self.head,self.tree,123,456,'d'*64)
+                with self.assertRaises(ValueError):a.run(self.head,self.tree,123)
                 self.assertFalse(journal.exists());event.assert_not_called();controller.assert_not_called()
             elif mode=='ambiguous':
                 event.side_effect=TimeoutError('ambiguous POST')
-                with self.assertRaises(TimeoutError):a.run(self.head,self.tree,123,456,'d'*64)
+                with self.assertRaises(TimeoutError):a.run(self.head,self.tree,123)
                 self.assertTrue((journal/'reservation.json').exists())
                 self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['phase'],'request')
                 controller.assert_not_called();self.assertFalse(ticket.exists())
-                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123,456,'d'*64)
+                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
                 self.assertEqual(event.call_count,1)
             else:
-                self.assertEqual(a.run(self.head,self.tree,123,456,'d'*64),0)
+                self.assertEqual(a.run(self.head,self.tree,123),0)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()
+                self.assertEqual(resource.call_count,3)
                 self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['status'],'CONTROLLER_RETURNED_NO_REPLAY')
-                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123,456,'d'*64)
+                with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()
     def test_source_local_single_invocation(self):self.run_fixture('success')
     def test_busy_preclaim_no_attempt(self):self.run_fixture('busy')

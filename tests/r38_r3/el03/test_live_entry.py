@@ -27,3 +27,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(str(CONTROLLER_PYTHON),'/usr/bin/python3')
         self.assertTrue(str(WORKER_PYTHON).startswith('/home/cc/.cache/mt-pruning/'))
         self.assertNotEqual(CONTROLLER_PYTHON,WORKER_PYTHON)
+
+    def test_live_capacity(self):
+        from unittest.mock import patch
+        import live_entry as l
+        for row,apps,ok in [('0, 16384, 16384','',True),('0, 14999, 16384','',False),('329, 16055, 16384','',False),('0, 16384, 16384','123',False),('N/A, 16384, 16384','',False),('0, 16384, 16384\n0, 16384, 16384','',False)]:
+            with patch.object(l.subprocess,'check_output',side_effect=[row,apps]):
+                if ok:self.assertEqual(l.check_gpu_capacity()['free_mib'],16384)
+                else:
+                    with self.assertRaises(ValueError):l.check_gpu_capacity()
+    def test_worker_capacity_before_model_import(self):
+        from unittest.mock import patch
+        import live_entry as l
+        with patch.object(l,'check_interpreter'),patch.object(l,'authenticate',return_value=True),patch.object(l,'verify_stage',return_value=True),patch.object(l,'lease_live',return_value=True),patch.object(l,'check_gpu_capacity',side_effect=ValueError('busy')) as cap:
+            with self.assertRaisesRegex(ValueError,'busy'):l.worker({},None,None,None)
+            cap.assert_called_once()
