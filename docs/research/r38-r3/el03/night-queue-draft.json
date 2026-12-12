@@ -1,0 +1,116 @@
+{
+  "base": "20496cbc205841219df18f29b97907c0a221974e",
+  "date": "2026-12-13",
+  "entries": [
+    {
+      "cap": {
+        "candidate_arms": 4,
+        "jit_required": true,
+        "new_free_generation_requests": 0,
+        "optimizer_steps_all_arms": 0
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-EL02"
+      ],
+      "gate": "technical witness; new admission authority and V6 terminal disposition required",
+      "issue": 127,
+      "status": "HOLD",
+      "task": "EL03"
+    },
+    {
+      "cap": {
+        "candidate_arms": 6,
+        "jit_required": true,
+        "new_free_generation_requests": 768,
+        "optimizer_steps_all_arms": 1200
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-EL03"
+      ],
+      "gate": "matched shared-loop/router first; attention/combination only evidence-driven; EL03 positive plus own exact JIT",
+      "issue": 128,
+      "status": "HOLD",
+      "task": "EL04"
+    },
+    {
+      "cap": {
+        "candidate_arms": 4,
+        "jit_required": true,
+        "new_free_generation_requests": 512,
+        "optimizer_steps_all_arms": 800
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-EL04"
+      ],
+      "gate": "one specific state/hidden-distillation/student-prefix gap only; EL03 positive and EL04 actual terminal plus own exact JIT",
+      "issue": 129,
+      "status": "HOLD",
+      "task": "EL05"
+    },
+    {
+      "cap": {
+        "candidate_arms": 4,
+        "jit_required": true,
+        "new_free_generation_requests": 512,
+        "optimizer_steps_all_arms": 600
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-EL04",
+        "R38-R3-EL05"
+      ],
+      "gate": "one fixed depth or request policy; accepted positive candidate and EL04/EL05 terminals plus own exact JIT",
+      "issue": 130,
+      "status": "HOLD",
+      "task": "EL06"
+    },
+    {
+      "cap": {
+        "candidate_arms": 4,
+        "jit_required": true,
+        "new_free_generation_requests": 768,
+        "optimizer_steps_all_arms": 0
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-EL04",
+        "R38-R3-EL05",
+        "R38-R3-EL06"
+      ],
+      "gate": "one selected candidate, native parity and bilingual fresh/retention; EL04/05/06 terminals and positive candidate, FRESH_RETENTION and exact JIT",
+      "issue": 131,
+      "status": "HOLD",
+      "task": "EL07"
+    }
+  ],
+  "owner_policy": "127/7653714983",
+  "policy": {
+    "automatic_model_retry": false,
+    "checkpoint_per_arm": true,
+    "gpu_free_mib_min": 15000,
+    "hold_gpu_while_waiting": false,
+    "launch_requires_exact_authority": true,
+    "preempt": false,
+    "probe_interval_proposed_seconds": 10,
+    "quality": "zh-my and my-zh separately; original frozen thresholds and data rights remain",
+    "release_after_batch": true,
+    "reservation_required": false,
+    "resource_wait_proposed_seconds": 900,
+    "serial_gpu": true,
+    "shared_guard": "existing"
+  },
+  "prior_admission_attempts_consumed": 4,
+  "remaining_admission_authority": 0,
+  "schema": "mt-pruning/night-queue-draft/v1",
+  "science_spend": 0,
+  "status": "PREPARED_NOT_ARMED",
+  "suggested_window": {
+    "end": "2026-12-13T08:00:00+08:00",
+    "start": "2026-12-13T00:00:00+08:00"
+  },
+  "time_zone": "Asia/Shanghai (V100 host)",
+  "v6_terminal": "127/7653985068"
+}

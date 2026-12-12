@@ -1,0 +1,7 @@
+# R38-R3 night Loop training queue — prepared, not armed
+
+Suggested window: Dec 13 00:00–08:00 China/V100 time (Dec 12 22:30–Dec 13 06:30 Yangon). This is a preferred time of execution, not a GPU reservation. The queue is serial, resource-aware, uses the existing exclusive guard, releases GPU after each batch and stops if prerequisites fail. No new scheduler, no cross-project ACK. All caps are read from current native contracts and are upper bounds, not planned mandatory spend.
+
+EL03 is a zero-update technical witness. The four exhausted admissions are retained. It cannot launch until V6 generation4 is independently dispositioned and a new successor is authorized and exact-JIT qualified. EL04 is the first actual fine-tuning stage. EL05/06 only promote on evidence, no blind sweeps; EL07 requires independent fresh/retention data. None of these dependent tasks is eligible now; commands are intentionally null until pinned execution packs exist. Do not arm a timer from this draft, nor treat an idle snapshot as a reservation. Separate resource waiting from scientific spend only after owner confirms successor budget. No automatic model retries. Preserve original quality, data rights, budgets, and historical receipts.
+
+Operational lesson: prepare matched training and evaluation inputs ahead of GPU availability; use a bounded local service and short resource probes, not repeated scheduling negotiations. Publish actual logs, paired translations, checkpoints and resource release before promotion.
