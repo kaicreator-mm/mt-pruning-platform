@@ -18,6 +18,7 @@ from packed_entry import digest,pin_file,need
 from bounded_witness_run import durable_json
 from refusal_collect import history_snapshot,no_unit_or_worker,collect
 from fresh_authority import read_pins
+from admission_wait import settle as admission_settle
 
 REPO='kaicreator-mm/mt-pruning-platform'
 LEASE=Path('/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh')
@@ -36,7 +37,7 @@ WORKER_SECONDS=6600
 FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493,7625347004,7625380173,7625497460,7625772911,7626074059,7626387980,7653714983,7653871204,7653944669,7653945824,7654877245,7654913046,7654532188,7654926551)
 SUCCESSOR_BRANCH='task/r38-r3-el03-v7'
 SUCCESSOR_DISPATCH='R38-R3-EL03-5'
-SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v7'
+SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v7-p1'
 SUCCESSOR_BATCH='r38-r3-el03-v7-7654926551-once'
 
 def api(path):
@@ -215,11 +216,18 @@ def worker(t,ticket,expected,out):
     def auth():return digest(ticket)==expected and lease_live(t)
     return run_worker(t['bundle'],expected_bundle_sha256=t['bundle_sha256'],authenticate=auth,lease_check=lambda:lease_live(t),deadline_monotonic=deadline,output=out)
 
-def controller(t,ticket,expected,out,*,resource_check):
+def controller(t,ticket,expected,out,*,resource_check,quick_check,deadline,record):
     check_interpreter('controller')
     need(authenticate(t) and verify_stage(t),'controller authority')
-    # Fresh resource check after authority, immediately before shared wrapper.
-    need(resource_check(),'live resource admission')
+    # P1-01: after the bounded resource wait, authority and stage files are
+    # re-verified before the shared wrapper; resources re-occupied during the
+    # authority reads rewait under the same original deadline, and an expired
+    # deadline forbids the wrapper launch. No duplicate Claim is created here.
+    def reauth():
+        need(authenticate(t) and verify_stage(t),'post-wait controller authority')
+        return True
+    admission_settle(deadline,record,gate=resource_check,quick=quick_check,reauth=reauth,clock=time.monotonic)
+    need(time.monotonic()<deadline,'admission deadline before wrapper')
     # Check unique unit and batch before reservation; no automatic reacquire.
     before=history_snapshot(HISTORY)
     need(t['batch'].encode() not in before[1],'batch already consumed')

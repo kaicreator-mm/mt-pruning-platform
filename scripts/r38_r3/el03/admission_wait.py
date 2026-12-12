@@ -40,3 +40,32 @@ def wait_gate(l,deadline,record,*,clock=time.monotonic,sleep=time.sleep,probe=No
     if result!='READY_FOR_GUARD' or clock()>deadline:
         raise TimeoutError('resource deferred, no model attempt')
     return latest[0]
+
+def quick_blockers(l,deadline,record,*,clock=time.monotonic,probe=None):
+    # Single non-waiting admission probe with the same fail-closed posture:
+    # transient or malformed reads raise (the bounded gate owns read retries).
+    if clock()>deadline:raise TimeoutError('resource wait deadline')
+    s=(probe or (lambda:snapshot(l)))()
+    blockers=resource_blockers(s)
+    record(dict(event='RESOURCE_SNAPSHOT',blockers=blockers,snapshot=s))
+    return blockers
+
+def settle(deadline,record,*,reauth,gate,quick,clock=time.monotonic):
+    """P1-01: no side effect may run on authority observed before a resource wait.
+
+    gate() is the bounded resource wait. After EVERY return from it, reauth()
+    re-verifies exact authority, ledger and uniqueness while the resources are
+    still free, and quick() then runs one non-waiting admission probe. If the
+    resources were re-occupied during the authority reads, the SAME original
+    deadline governs a return to gate(); an expired deadline fails closed
+    before any dispatch. No lock or GPU is held while waiting, the deadline is
+    never recomputed, and nothing here POSTs, retries or replays a write.
+    Returns (reauth_result, last ready snapshot).
+    """
+    while True:
+        if clock()>deadline:raise TimeoutError('resource wait deadline')
+        s=gate()
+        fresh=reauth()
+        blockers=quick()
+        if not blockers:return fresh,s
+        record(dict(event='ADMISSION_REOCCUPIED',blockers=blockers,reason='resource re-occupied after post-wait authority refresh; bounded rewait within original deadline'))

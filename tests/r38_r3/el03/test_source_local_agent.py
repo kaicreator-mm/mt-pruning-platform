@@ -53,9 +53,12 @@ class Tests(unittest.TestCase):
             st.enter_context(patch.object(l,'verify_stage',return_value=True))
             st.enter_context(patch.object(a,'unique_source'))
             resource=st.enter_context(patch.object(a,'check_resources',return_value={'gpu_used_mib':0}))
+            quick=st.enter_context(patch.object(a,'check_resources_once',return_value=[]))
             event=st.enter_context(patch.object(a,'post_event',side_effect=[{'id':101,'body':'request fixture'},{'id':102,'body':'claim fixture'}]))
-            def execute(t,p,h,o,*,resource_check):
+            def execute(t,p,h,o,*,resource_check,quick_check,deadline,record):
                 self.assertTrue(resource_check())
+                self.assertEqual(quick_check(),[])
+                self.assertTrue(deadline>0)
                 self.assertEqual(a.sha(p.read_bytes()),h)
                 self.assertEqual(t['claim_id'],102)
                 self.assertTrue((journal/'invocation.json').exists())
@@ -78,6 +81,7 @@ class Tests(unittest.TestCase):
                 self.assertEqual(a.run(self.head,self.tree,123),0)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()
                 self.assertEqual(resource.call_count,3)
+                self.assertEqual(quick.call_count,3)
                 self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['status'],'CONTROLLER_RETURNED_NO_REPLAY')
                 with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()

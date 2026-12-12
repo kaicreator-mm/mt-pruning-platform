@@ -3,7 +3,7 @@ Run only as the reviewed persistent user service, not in a remote shell.
 Any ambiguity after journal reservation stops without retry.
 """
 import argparse, datetime, hashlib, json, os, subprocess, sys, time
-from admission_wait import wait_gate
+from admission_wait import wait_gate,quick_blockers,settle
 from pathlib import Path
 import live_entry as l
 from refusal import unique
@@ -74,7 +74,7 @@ def exact_authority(head,tree,review_id,q):
     read_pins(l.api,l.sha_text,q['receipt_pins'])
     rv=l.api('issues/comments/'+str(review_id))
     l.need(rv['issue_url'].endswith('/127'),'review issue')
-    for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','P1_LOCAL_EVIDENCE_ORDER=CLOSED','LIVE_RESOURCE_GATE=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
+    for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','P1_POST_WAIT_AUTHORITY=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','P1_LOCAL_EVIDENCE_ORDER=CLOSED','LIVE_RESOURCE_GATE=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
         l.need(line in rv['body'].splitlines(),'review '+line)
     return rv
 def resource_record(event):
@@ -89,6 +89,9 @@ def resource_record(event):
 
 def check_resources(*,deadline=None,record=resource_record):
     return wait_gate(l,time.monotonic()+1 if deadline is None else deadline,record)
+
+def check_resources_once(*,deadline=None,record=resource_record):
+    return quick_blockers(l,time.monotonic()+1 if deadline is None else deadline,record)
 
 def unique_source():
     l.need(not os.path.lexists(OUTPUT) and not os.path.lexists(TICKET),'output or ticket exists')
@@ -120,15 +123,24 @@ def durable_bytes(path,raw):
 def run(head,tree,review_id):
     l.need(not DRAFT_ONLY,'unbound successor draft: no dispatch')
     deadline=time.monotonic()+900
-    def resource_gate():return check_resources(deadline=deadline)
+    def resource_gate(record=resource_record):return check_resources(deadline=deadline,record=record)
+    def resource_quick(record=resource_record):return check_resources_once(deadline=deadline,record=record)
     l.check_interpreter('controller')
     l.need('/'+AGENT_UNIT+'.service' in Path('/proc/self/cgroup').read_text(),'persistent source-local agent unit required')
     q=proposal(raw_git(PROPOSAL_PATH,head),raw_git(OLD_PATH,V2_HEAD))
     rv=exact_authority(head,tree,review_id,q)
+    def refresh():
+        # P1-01: binding re-verification after any actual resource wait and
+        # before the quick recheck or any side effect: current exact HEAD,
+        # tree, review receipt, dependencies, ledger pins and uniqueness.
+        fresh=exact_authority(head,tree,review_id,q)
+        unique_source()
+        return fresh
     raw=preclaim_ticket(q,head,tree,review_id,l.sha_text(rv['body']))
     t=strict(raw);l.verify_stage(t)
     unique_source()
-    resource=resource_gate()
+    fresh,resource=settle(deadline,resource_record,gate=resource_gate,quick=resource_quick,reauth=refresh,clock=time.monotonic)
+    if fresh is not None:rv=fresh
     # Journal mkdir is the exclusive source-local one-shot reservation.
     # No preclaim busy or bad-ticket failure creates a journal or a Claim.
     JOURNAL.mkdir(mode=0o700,parents=False,exist_ok=False)
@@ -140,8 +152,10 @@ def run(head,tree,review_id):
     try:
         rv=exact_authority(head,tree,review_id,q)
         unique_source()
-        resource_gate()
+        fresh,ready=settle(deadline,resource_record,gate=resource_gate,quick=resource_quick,reauth=refresh,clock=time.monotonic)
+        if fresh is not None:rv=fresh
         phase='request'
+        l.need(time.monotonic()<deadline,'admission deadline before dispatch')
         request=post_event(q,head,review_id,'DISPATCH_REQUEST','QUEUED','scheduler')
         durable_json(JOURNAL/'request.json',dict(id=request['id'],body_sha256=l.sha_text(request['body'])))
         phase='claim'
@@ -157,7 +171,7 @@ def run(head,tree,review_id):
         durable_json(JOURNAL/'invocation.json',dict(ticket_sha256=expected,status='INVOCATION_RESERVED_NO_REPLAY'))
         phase='controller'
         # Direct local call in the same durable process; no second SSH connection.
-        rc=l.controller(t,TICKET,expected,OUTPUT,resource_check=resource_gate)
+        rc=l.controller(t,TICKET,expected,OUTPUT,resource_check=resource_gate,quick_check=resource_quick,deadline=deadline,record=resource_record)
         phase='terminal'
         durable_json(JOURNAL/'terminal.json',dict(status='CONTROLLER_RETURNED_NO_REPLAY',return_code=0 if rc is None else rc,controller_terminal_sha256=l.digest(OUTPUT/'controller-terminal.json')))
         return 0 if rc is None else rc
