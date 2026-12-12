@@ -35,19 +35,20 @@ def wait_gate(l,deadline,record,*,clock=time.monotonic,sleep=time.sleep,probe=No
             raise
         latest[:]=[s]
         return s
-    if clock()>deadline:raise TimeoutError('resource wait deadline')
+    if clock()>=deadline:raise TimeoutError('resource wait deadline')
     result=wait_for_resources(read,record,seconds=max(0,min(900,deadline-clock())),interval=10,clock=clock,sleep=sleep)
-    if result!='READY_FOR_GUARD' or clock()>deadline:
+    if result!='READY_FOR_GUARD' or clock()>=deadline:
         raise TimeoutError('resource deferred, no model attempt')
     return latest[0]
 
 def quick_blockers(l,deadline,record,*,clock=time.monotonic,probe=None):
     # Single non-waiting admission probe with the same fail-closed posture:
     # transient or malformed reads raise (the bounded gate owns read retries).
-    if clock()>deadline:raise TimeoutError('resource wait deadline')
+    if clock()>=deadline:raise TimeoutError('resource wait deadline')
     s=(probe or (lambda:snapshot(l)))()
     blockers=resource_blockers(s)
     record(dict(event='RESOURCE_SNAPSHOT',blockers=blockers,snapshot=s))
+    if clock()>=deadline:raise TimeoutError('resource wait deadline after quick probe')
     return blockers
 
 def settle(deadline,record,*,reauth,gate,quick,clock=time.monotonic):
@@ -63,9 +64,12 @@ def settle(deadline,record,*,reauth,gate,quick,clock=time.monotonic):
     Returns (reauth_result, last ready snapshot).
     """
     while True:
-        if clock()>deadline:raise TimeoutError('resource wait deadline')
+        if clock()>=deadline:raise TimeoutError('resource wait deadline')
         s=gate()
+        if clock()>=deadline:raise TimeoutError('resource wait deadline after gate')
         fresh=reauth()
+        if clock()>=deadline:raise TimeoutError('resource wait deadline after authority')
         blockers=quick()
+        if clock()>=deadline:raise TimeoutError('resource wait deadline after quick probe')
         if not blockers:return fresh,s
         record(dict(event='ADMISSION_REOCCUPIED',blockers=blockers,reason='resource re-occupied after post-wait authority refresh; bounded rewait within original deadline'))

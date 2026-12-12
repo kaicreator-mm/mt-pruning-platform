@@ -143,6 +143,7 @@ def run(head,tree,review_id):
     if fresh is not None:rv=fresh
     # Journal mkdir is the exclusive source-local one-shot reservation.
     # No preclaim busy or bad-ticket failure creates a journal or a Claim.
+    l.need(time.monotonic()<deadline,'admission deadline before reservation')
     JOURNAL.mkdir(mode=0o700,parents=False,exist_ok=False)
     fd=os.open(JOURNAL.parent,os.O_RDONLY)
     try:os.fsync(fd)
@@ -159,6 +160,7 @@ def run(head,tree,review_id):
         request=post_event(q,head,review_id,'DISPATCH_REQUEST','QUEUED','scheduler')
         durable_json(JOURNAL/'request.json',dict(id=request['id'],body_sha256=l.sha_text(request['body'])))
         phase='claim'
+        l.need(time.monotonic()<deadline,'admission deadline before claim')
         claim=post_event(q,head,review_id,'DISPATCH_CLAIMED','CLAIMED','builder',request['id'])
         durable_json(JOURNAL/'claim.json',dict(id=claim['id'],body_sha256=l.sha_text(claim['body'])))
         phase='ticket'

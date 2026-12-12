@@ -145,8 +145,14 @@ class Agent(unittest.TestCase):
             st.enter_context(patch.object(a,'unique_source'))
             st.enter_context(patch.object(a,'check_resources',return_value={'gpu_used_mib':0}))
             st.enter_context(patch.object(a,'check_resources_once',return_value=[]))
-            ticks=iter([0,1,2,901])
-            st.enter_context(patch.object(a,'time',SimpleNamespace(monotonic=lambda:next(ticks))))
+            clock=[0];calls=[0];original=a.settle
+            def settle_then_expire(*args,**kw):
+                result=original(*args,**kw)
+                calls[0]+=1
+                if calls[0]==2:clock[0]=901
+                return result
+            st.enter_context(patch.object(a,'time',SimpleNamespace(monotonic=lambda:clock[0])))
+            st.enter_context(patch.object(a,'settle',side_effect=settle_then_expire))
             post=st.enter_context(patch.object(a,'post_event'))
             controller=st.enter_context(patch.object(l,'controller'))
             with self.assertRaisesRegex(ValueError,'admission deadline before dispatch'):a.run(self.head,self.tree,123)

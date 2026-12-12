@@ -37,7 +37,7 @@ WORKER_SECONDS=6600
 FIXED_REFS=(7616252652,7616129933,7616484355,7552719856,7554178279,7594104143,7611284674,7613248930,7619993664,7621201457,7621240329,7624110983,7624313955,7624394493,7625347004,7625380173,7625497460,7625772911,7626074059,7626387980,7653714983,7653871204,7653944669,7653945824,7654877245,7654913046,7654532188,7654926551)
 SUCCESSOR_BRANCH='task/r38-r3-el03-v7'
 SUCCESSOR_DISPATCH='R38-R3-EL03-5'
-SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v7-p1'
+SUCCESSOR_STAGE=ROOT/'r38-r3-el03-executable-v7-deadline'
 SUCCESSOR_BATCH='r38-r3-el03-v7-7654926551-once'
 
 def api(path):
@@ -232,12 +232,14 @@ def controller(t,ticket,expected,out,*,resource_check,quick_check,deadline,recor
     before=history_snapshot(HISTORY)
     need(t['batch'].encode() not in before[1],'batch already consumed')
     unit_before=no_unit_or_worker(t,out/'worker')
+    need(time.monotonic()<deadline,'admission deadline before controller reservation')
     out.mkdir(mode=0o700,parents=False,exist_ok=False)
     durable_json(out/'controller-attempt.json',dict(batch=t['batch'],ticket_sha256=expected,status='RESERVED_NO_REPLAY'))
     command=[str(LEASE),'run','--holder',t['holder'],'--project','mt-pruning-platform','--batch',t['batch'],'--kind','gpu','--max-minutes',str(MAX_MIN),'--unit',t['unit'],'--hold-akg-lock','--','/usr/bin/timeout','--signal=TERM','--kill-after=10s','6590s',str(WORKER_PYTHON),'-B',str(Path(__file__).resolve()),'worker','--ticket',str(ticket),'--sha256',expected,'--output',str(out/'worker')]
     rc=None
     local_evidence_sha=None
     try:
+        need(time.monotonic()<deadline,'admission deadline before wrapper invocation')
         rc=subprocess.run(command).returncode
         if rc==75:
             # A refusal is not a release; ambiguous or acquired rc75 remains HOLD.
