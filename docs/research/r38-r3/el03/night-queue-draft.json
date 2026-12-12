@@ -84,20 +84,61 @@
       "issue": 131,
       "status": "HOLD",
       "task": "EL07"
+    },
+    {
+      "cap": {
+        "candidate_arms": 0,
+        "jit_required": true,
+        "new_free_generation_requests": 0,
+        "optimizer_steps_all_arms": 0
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-NG01"
+      ],
+      "gate": "A02 separate data eligibility; exact authority; independent of Loop",
+      "issue": 134,
+      "status": "HOLD",
+      "task": "NG02"
+    },
+    {
+      "cap": {
+        "candidate_arms": 4,
+        "jit_required": true,
+        "new_free_generation_requests": 512,
+        "optimizer_steps_all_arms": 800
+      },
+      "command": null,
+      "dependencies": [
+        "R38-R3-NG02"
+      ],
+      "gate": "A02 separate data eligibility; exact authority; independent of Loop",
+      "issue": 135,
+      "status": "HOLD",
+      "task": "NG03"
     }
+  ],
+  "independent_lanes": [
+    "LOOP_EL03_TO_EL07",
+    "MEMORY_NG02_TO_NG03"
   ],
   "owner_policy": "127/7653714983",
   "owner_recovery_direction": "Try to continue on recoverable problems; do not exit entire queue because one task is blocked.",
   "policy": {
     "ambiguous_write": "RECONCILE_EXISTING_NO_REPOST",
     "automatic_model_retry": false,
+    "budget_scope": "native_task_total_not_per_segment",
     "busy_timeout": "DEFER_RESOURCE_NO_SCIENCE_SPEND_REVISIT_IF_AUTHORIZED_AND_WITHIN_WINDOW",
     "checkpoint_per_arm": true,
+    "checkpoint_scope": "same_exact_arm_and_optimizer_state",
     "gpu_free_mib_min": 15000,
     "hard_stop": "integrity/rights/unsafe_resource/unknown_execution_state/authorization",
     "hold_gpu_while_waiting": false,
     "interrupted_training": "RESUME_ONLY_VERIFIED_CHECKPOINT_WITH_EXACT_AUTHORITY",
     "launch_requires_exact_authority": true,
+    "mandatory_direction_join": true,
+    "matched_group_atomic_acceptance": true,
+    "optional_segment_disposition": "NOT_RUN_ONLY_WHEN_NATIVE_CONTRACT_ALLOWS_WITH_EVIDENCE_OTHERWISE_HOLD",
     "persist_resource_snapshots": true,
     "preempt": false,
     "probe_interval_proposed_seconds": 10,
@@ -113,14 +154,218 @@
     "resource_wait_proposed_seconds": 900,
     "serial_gpu": true,
     "shared_guard": "existing",
+    "skip_scope": "segment_and_dependent_only",
     "task_failure": "HOLD_FAILED_ITEM_CONTINUE_INDEPENDENT_READY_ITEMS"
   },
   "prior_admission_attempts_consumed": 4,
   "recovery_helper": "recovery_policy.py",
   "recovery_helper_status": "CPU_TESTED_NOT_WIRED_TO_LIVE_DISPATCH",
   "remaining_admission_authority": 0,
-  "schema": "mt-pruning/night-queue-draft/v2",
+  "schema": "mt-pruning/night-queue-draft/v3",
   "science_spend": 0,
+  "segments": [
+    {
+      "command": null,
+      "id": "EL03.WITNESS",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "NEW_EXACT_EL03_AUTHORITY"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL03",
+      "work": "Two fixed fit rows x four arms; retain completed row-arm evidence on interruption; all eight required for positive receipt"
+    },
+    {
+      "command": null,
+      "id": "EL04.CORE",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL03_POSITIVE",
+        "EL04_EXACT_JIT"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL04",
+      "work": "One matched block: E0 shared Loop, E1 router-only, matched non-Loop parameter and compute controls; actual train and paired evaluation"
+    },
+    {
+      "command": null,
+      "id": "EL04.ATTN",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": false,
+      "requires": [
+        "EL04_CORE_EVIDENCE",
+        "EL04_ATTN_JIT_ELIGIBLE"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL04",
+      "work": "Optional E2 attention-only block; reuse frozen controls only if exact matching holds, otherwise HOLD or narrow before output"
+    },
+    {
+      "command": null,
+      "id": "EL04.COMBO",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": false,
+      "requires": [
+        "EL04_SINGLE_AXIS_POSITIVE",
+        "EL04_COMBO_JIT_ELIGIBLE"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL04",
+      "work": "Optional E3 combination only after single-axis support; never assume E1 or E2 positive"
+    },
+    {
+      "command": null,
+      "id": "EL05.TRAIN",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL03_POSITIVE",
+        "EL04_TERMINAL_WITH_SPECIFIC_GAP",
+        "EL05_EXACT_JIT"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL05",
+      "work": "One evidence-selected state transfer or distillation route, matched control; sequential checkpoints, no skipping intermediate optimizer state"
+    },
+    {
+      "command": null,
+      "id": "EL05.EVAL",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL05_TRAIN_COMPLETE"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL05",
+      "work": "Paired bilingual quality of exact trained candidate and controls"
+    },
+    {
+      "command": null,
+      "id": "EL06.TRAIN",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL04_TERMINAL",
+        "EL05_TERMINAL",
+        "POSITIVE_LOOP_CANDIDATE",
+        "EL06_EXACT_JIT"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL06",
+      "work": "One eligible fixed depth or request-policy route and matched control; checkpointed if training is required"
+    },
+    {
+      "command": null,
+      "id": "EL06.EVAL",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL06_TRAIN_COMPLETE"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL06",
+      "work": "Depth/policy quality and resource boundary evidence"
+    },
+    {
+      "command": null,
+      "id": "EL07.NATIVE",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL04_TERMINAL",
+        "EL05_TERMINAL",
+        "EL06_TERMINAL",
+        "POSITIVE_LOOP_CANDIDATE",
+        "EL07_EXACT_JIT",
+        "FRESH_RETENTION"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL07",
+      "work": "Exact frozen candidate and control, native parity and resource tests"
+    },
+    {
+      "command": null,
+      "id": "EL07.ZH_MY",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL07_NATIVE_PASS"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL07",
+      "work": "Independent Chinese-to-Burmese paired quality"
+    },
+    {
+      "command": null,
+      "id": "EL07.MY_ZH",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL07_NATIVE_PASS"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "EL07",
+      "work": "Independent Burmese-to-Chinese paired quality"
+    },
+    {
+      "command": null,
+      "id": "EL07.JOIN",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "EL07_NATIVE_PASS",
+        "EL07_ZH_MY_PASS",
+        "EL07_MY_ZH_PASS"
+      ],
+      "resource": "CPU",
+      "status": "HOLD",
+      "task": "EL07",
+      "work": "Accept only exact candidate with both direction receipts and native evidence"
+    },
+    {
+      "command": null,
+      "id": "NG02.DATA",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "NG01_DONE",
+        "NG02_EXACT_AUTHORITY",
+        "A02_QUALIFIED"
+      ],
+      "resource": "CPU",
+      "status": "HOLD",
+      "task": "NG02",
+      "work": "Independent CPU data eligibility and source/rights/role isolation; no new table fit before A02"
+    },
+    {
+      "command": null,
+      "id": "NG03.MATCHED",
+      "if_blocked": "HOLD_PART_CONTINUE_UNRELATED",
+      "required_for_task_closure": true,
+      "requires": [
+        "NG02_POSITIVE",
+        "NG03_EXACT_JIT",
+        "A02_QUALIFIED"
+      ],
+      "resource": "GPU",
+      "status": "HOLD",
+      "task": "NG03",
+      "work": "Independent memory/control training, one capacity/injection pair; no dependency on EL03"
+    }
+  ],
   "status": "PREPARED_NOT_ARMED",
   "suggested_window": {
     "end": "2026-12-13T08:00:00+08:00",
