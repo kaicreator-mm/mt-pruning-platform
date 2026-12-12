@@ -2,7 +2,8 @@
 Run only as the reviewed persistent user service, not in a remote shell.
 Any ambiguity after journal reservation stops without retry.
 """
-import argparse, datetime, hashlib, json, os, subprocess, sys
+import argparse, datetime, hashlib, json, os, subprocess, sys, time
+from admission_wait import wait_gate
 from pathlib import Path
 import live_entry as l
 from refusal import unique
@@ -11,6 +12,7 @@ from bounded_witness_run import durable_json
 from fit_witness_input import validate_plan
 from fresh_authority import read_pins
 
+DRAFT_ONLY=True  # Unbound successor; do not dispatch.
 PROPOSAL_PATH='.agent/execution/R38-R3-EL03/executable-jit-v6-proposal.json'
 REVIEW_LABEL='MT_PRUNING_R38_R3_EL03_V6_LIVE_RESOURCE_JIT_INDEPENDENT_ACCEPTANCE'
 AGENT_UNIT='el03-admission-v6-7626074059'
@@ -75,13 +77,19 @@ def exact_authority(head,tree,review_id,q):
     for line in ('OUTPUT_LABEL='+REVIEW_LABEL,'ROLE=OTHER_CONVERSATION_INDEPENDENT_NON_IMPLEMENTER','VERDICT=ACCEPT_SCOPED_EXECUTION_JIT','P1_PLAN_SERIALIZATION=CLOSED','SOURCE_LOCAL_ADMISSION=ACCEPT_SCOPED','P1_LOCAL_EVIDENCE_ORDER=CLOSED','LIVE_RESOURCE_GATE=ACCEPT_SCOPED','EXACT_HEAD='+head,'EXACT_TREE='+tree,'BUNDLE_SHA256='+q['bundle_sha256'],'STAGE_MANIFEST_SHA256='+q['stage_manifest_sha256'],'SOURCE_STAGE='+q['stage'],'AUTHORIZED_NEW_ONE_SHOT_ATTEMPTS_REMAINING=1'):
         l.need(line in rv['body'].splitlines(),'review '+line)
     return rv
-def check_resources():
-    # Same actual wrapper status, no guard changes or GPU computation.
-    s=l.legacy_lease_json(subprocess.check_output([str(l.LEASE),'status'],text=True,timeout=20))
-    l.need(s['gpu_used_mib']==s['gpu_compute_apps']==s['mt_procs']==0 and s['locks_all_free']==1 and s['lease'] is None and s['mt_active_units']=='','resource busy')
-    l.need(type(s['load1']) in (int,float) and 0<=s['load1']<6 and type(s['free_bytes']) is int and s['free_bytes']>=12*1024**3,'CPU/disk guard')
-    s['gpu_capacity']=l.check_gpu_capacity()
-    return s
+def resource_record(event):
+    raw=(json.dumps(event,sort_keys=True,allow_nan=False)+'\n').encode()
+    print(raw.decode().rstrip(),flush=True)
+    if JOURNAL.is_dir():
+        with (JOURNAL/'resources.ndjson').open('ab') as f:
+            f.write(raw);f.flush();os.fsync(f.fileno())
+        fd=os.open(JOURNAL,os.O_RDONLY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+
+def check_resources(*,deadline=None,record=resource_record):
+    return wait_gate(l,time.monotonic()+1 if deadline is None else deadline,record)
+
 def unique_source():
     l.need(not os.path.lexists(OUTPUT) and not os.path.lexists(TICKET),'output or ticket exists')
     t=dict(batch=l.SUCCESSOR_BATCH,unit=l.SUCCESSOR_BATCH,holder='r38-r3-el03-controller')
@@ -110,6 +118,9 @@ def durable_bytes(path,raw):
     finally:os.close(fd)
 
 def run(head,tree,review_id):
+    l.need(not DRAFT_ONLY,'unbound successor draft: no dispatch')
+    deadline=time.monotonic()+900
+    def resource_gate():return check_resources(deadline=deadline)
     l.check_interpreter('controller')
     l.need('/'+AGENT_UNIT+'.service' in Path('/proc/self/cgroup').read_text(),'persistent source-local agent unit required')
     q=proposal(raw_git(PROPOSAL_PATH,head),raw_git(OLD_PATH,V2_HEAD))
@@ -117,7 +128,7 @@ def run(head,tree,review_id):
     raw=preclaim_ticket(q,head,tree,review_id,l.sha_text(rv['body']))
     t=strict(raw);l.verify_stage(t)
     unique_source()
-    resource=check_resources()
+    resource=resource_gate()
     # Journal mkdir is the exclusive source-local one-shot reservation.
     # No preclaim busy or bad-ticket failure creates a journal or a Claim.
     JOURNAL.mkdir(mode=0o700,parents=False,exist_ok=False)
@@ -129,7 +140,7 @@ def run(head,tree,review_id):
     try:
         rv=exact_authority(head,tree,review_id,q)
         unique_source()
-        check_resources()
+        resource_gate()
         phase='request'
         request=post_event(q,head,review_id,'DISPATCH_REQUEST','QUEUED','scheduler')
         durable_json(JOURNAL/'request.json',dict(id=request['id'],body_sha256=l.sha_text(request['body'])))
@@ -146,7 +157,7 @@ def run(head,tree,review_id):
         durable_json(JOURNAL/'invocation.json',dict(ticket_sha256=expected,status='INVOCATION_RESERVED_NO_REPLAY'))
         phase='controller'
         # Direct local call in the same durable process; no second SSH connection.
-        rc=l.controller(t,TICKET,expected,OUTPUT,resource_check=check_resources)
+        rc=l.controller(t,TICKET,expected,OUTPUT,resource_check=resource_gate)
         phase='terminal'
         durable_json(JOURNAL/'terminal.json',dict(status='CONTROLLER_RETURNED_NO_REPLAY',return_code=0 if rc is None else rc,controller_terminal_sha256=l.digest(OUTPUT/'controller-terminal.json')))
         return 0 if rc is None else rc

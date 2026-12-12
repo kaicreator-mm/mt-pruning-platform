@@ -1,0 +1,38 @@
+"""Bounded read-only resource admission; final shared lease remains mandatory."""
+import subprocess,re,time
+from recovery_policy import TransientReadError,resource_blockers,wait_for_resources
+
+def snapshot(l):
+    try:
+        s=l.legacy_lease_json(subprocess.check_output([str(l.LEASE),'status'],text=True,timeout=20))
+        raw=subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,memory.free,memory.total','--format=csv,noheader,nounits'],text=True,timeout=10)
+        apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True,timeout=10)
+    except subprocess.TimeoutExpired as exc:
+        raise TransientReadError('resource read timeout') from exc
+    rows=raw.strip().splitlines()
+    if len(rows)!=1:raise ValueError('single GPU required')
+    fields=[x.strip() for x in rows[0].split(',')]
+    if len(fields)!=3 or not all(re.fullmatch(r'[0-9]+',x) for x in fields):
+        raise ValueError('unknown GPU capacity')
+    used,free,total=map(int,fields)
+    if total<15000 or used+free>total:raise ValueError('invalid GPU capacity')
+    pids=[x.strip() for x in apps.splitlines() if x.strip()]
+    if not all(re.fullmatch(r'[0-9]+',x) for x in pids):raise ValueError('unknown compute PID')
+    s['gpu_free_mib']=free
+    resource_blockers(s)
+    s['gpu_capacity']=dict(used_mib=used,free_mib=free,total_mib=total)
+    s['gpu_used_mib']=max(s['gpu_used_mib'],used)
+    s['gpu_compute_apps']=max(s['gpu_compute_apps'],len(pids))
+    return s
+
+def wait_gate(l,deadline,record,*,clock=time.monotonic,sleep=time.sleep,probe=None):
+    latest=[]
+    def read():
+        s=(probe or (lambda:snapshot(l)))()
+        latest[:]=[s]
+        return s
+    if clock()>deadline:raise TimeoutError('resource wait deadline')
+    result=wait_for_resources(read,record,seconds=max(0,min(900,deadline-clock())),interval=10,clock=clock,sleep=sleep)
+    if result!='READY_FOR_GUARD' or clock()>deadline:
+        raise TimeoutError('resource deferred, no model attempt')
+    return latest[0]

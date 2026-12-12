@@ -46,6 +46,7 @@ class Tests(unittest.TestCase):
                 st.enter_context(patch.object(a,name,value))
             st.enter_context(patch.object(l,'__file__',str(l.SUCCESSOR_STAGE/'live_entry.py')))
             st.enter_context(patch.object(l,'check_interpreter'))
+            st.enter_context(patch.object(a,'DRAFT_ONLY',False))
             st.enter_context(patch.object(a.Path,'read_text',return_value='/user.slice/'+a.AGENT_UNIT+'.service'))
             st.enter_context(patch.object(a,'raw_git',side_effect=lambda path,head:self.old if head==a.V2_HEAD else self.raw))
             st.enter_context(patch.object(a,'exact_authority',return_value={'body':'review fixture'}))
@@ -80,6 +81,10 @@ class Tests(unittest.TestCase):
                 self.assertEqual(json.loads((journal/'terminal.json').read_bytes())['status'],'CONTROLLER_RETURNED_NO_REPLAY')
                 with self.assertRaises(FileExistsError):a.run(self.head,self.tree,123)
                 self.assertEqual(event.call_count,2);controller.assert_called_once()
+    def test_unbound_candidate_cannot_dispatch(self):
+        with patch.object(a,'api_post') as post:
+            with self.assertRaisesRegex(ValueError,'unbound successor draft'):a.run(self.head,self.tree,123)
+            post.assert_not_called()
     def test_source_local_single_invocation(self):self.run_fixture('success')
     def test_busy_preclaim_no_attempt(self):self.run_fixture('busy')
     def test_ambiguous_post_no_replay(self):self.run_fixture('ambiguous')
