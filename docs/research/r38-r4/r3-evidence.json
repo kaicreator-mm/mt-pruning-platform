@@ -1,0 +1,148 @@
+{
+  "snapshot_job": "job_01M9PY35WG00Z615JAWRTSMS2F",
+  "timestamp_utc": "2026-12-13T05:30:36Z",
+  "queues": "V2/V3 terminal, 5 executed, 1 conditional skipped, GPU released",
+  "r3_formal": {
+    "closed": [
+      "R00",
+      "EL01",
+      "EL02",
+      "NG01"
+    ],
+    "open": [
+      "EL03",
+      "EL04",
+      "EL05",
+      "EL06",
+      "EL07",
+      "EL08",
+      "NG02",
+      "NG03",
+      "X01",
+      "J01",
+      "F01",
+      "Q01",
+      "Q02",
+      "Z01"
+    ],
+    "note": "4/18 formal, local research not formal task closure"
+  },
+  "results": [
+    {
+      "batch": "ng-matched-v2",
+      "sha256": "4a9404e413ee0fd09b4729b541003cb06cfb2a6661557b2a8df3f05c1f4481d4",
+      "updates": 48,
+      "probe_nll": {
+        "baseline": 0.49834112130585045,
+        "unigram": 0.48070816033676245,
+        "ngram": 0.49222207055361344
+      },
+      "accuracy": {
+        "baseline": 0.902668759811617,
+        "unigram": 0.8916797488226059,
+        "ngram": 0.8995290423861853
+      },
+      "conclusion": "NLL gains but accuracy drops; unigram lower NLL; no unique Ngram quality advantage"
+    },
+    {
+      "batch": "cache-mixed-v2",
+      "sha256": "d38feea350f265249b1c271b09832d81371337df3fcb6113f05361fafc0a4831",
+      "mixed_max": [
+        0.769587516784668,
+        0.12309598922729492,
+        0.04614973068237305,
+        0.10837954282760624
+      ],
+      "fp32_max": [
+        0.000021338462829589844,
+        0.0024036169052124023,
+        0.000015854835510253906,
+        0.0000209808349609375
+      ],
+      "conclusion": "mixed 0/4 pass; FP32 3/4; no obvious speed gain"
+    },
+    {
+      "batch": "generation-probe-v2",
+      "sha256": "cb8701149a9acd0c58f120a65404823af1d91865a36770f8cc043d2cf3deb4ef",
+      "requests": 12,
+      "proxy_f2": {
+        "native": [
+          77.4646993300244,
+          33.86488969529185,
+          48.85210746323446,
+          34.079138376217124
+        ],
+        "parallel": [
+          77.4646993300244,
+          33.86488969529185,
+          62.079651456682846,
+          34.079138376217124
+        ],
+        "loop": [
+          77.4646993300244,
+          33.86488969529185,
+          62.079651456682846,
+          34.079138376217124
+        ]
+      },
+      "conclusion": "Loop and parameter/visit matched parallel outputs identical; unique recurrence gain unproven"
+    },
+    {
+      "batch": "joint-probe-v1",
+      "sha256": "477b48a24c79a788eff676b375e6cf1a4581dadeb17a6ed74827d505151b5a1d",
+      "nll": {
+        "native": 0.9257904145361633,
+        "unigram": 0.8931854261864848,
+        "ngram": 0.9151901385521842,
+        "loop": 0.8732543522107812,
+        "joint": 0.8722259531086695
+      },
+      "accuracy": {
+        "native": 0.8192534381139489,
+        "unigram": 0.8172888015717092,
+        "ngram": 0.8231827111984283,
+        "loop": 0.8290766208251473,
+        "joint": 0.8192534381139489
+      },
+      "interaction_nll": 0.009571876881867336,
+      "train_eligible": false
+    },
+    {
+      "batch": "joint-generation-v1",
+      "sha256": "029a441abc61549fe3937654585140d1aedfc245c706e398188a6b2e23a155c5",
+      "requests": 10,
+      "conclusion": "all five exact same outputs; zh-my capped 96 before reference108; no semantic quality gain"
+    },
+    {
+      "batch": "joint-memory-continuation-v1",
+      "status": "NOT_RUN_BENEFIT_GATE_FAILED"
+    }
+  ],
+  "poi": {
+    "commit": "4f251459b3fc109c1cb28e5a5672117fc743bfc1",
+    "entities": 30000,
+    "priority": 950,
+    "dictionary_candidates": 824,
+    "missing_aliases_indexed": 25404,
+    "group_count": 16263,
+    "training_admitted": 0,
+    "source": "Drive R38-R3-POI-cleaning; GitHub V3 code/report only"
+  },
+  "historical": {
+    "r3_design": "87527d1cd2d22565f57501c1d4e0e88d8fb86135",
+    "r3_dag_blob": "78299776dcb204248a265bf5b5a4140789216b38",
+    "ng02": "034b1d1983225dcce317a1885c8ce2b75642c17f",
+    "el03": "0680c9777c6ed8458887960c1cb07413ed46e702",
+    "practice_archive": "6fed194a92d60873f347705d55ef939ea0b82bdf",
+    "r2_l01": "OWNER_STOPPED_INCOMPLETE_SUPERSEDED_UNPROVEN_105_OF_192",
+    "data_authority": "#95 HOLD; #94/#120 limited rights retained",
+    "prior_receipts": [
+      "#30/7659483858",
+      "#30/7660756536",
+      "#30/7661176004",
+      "#30/7661310274",
+      "#30/7661368072"
+    ]
+  },
+  "limits": "Actual fit-only results, not independent quality; raw checkpoints/evidence on V100, no dataset or private output copied to public GitHub."
+}
