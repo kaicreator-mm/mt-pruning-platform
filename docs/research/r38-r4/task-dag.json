@@ -148,9 +148,9 @@
         },
         "note": "These are proposed per-wave ceilings within unchanged node caps; count every arm/control/failure. Aim 2 fit-only new generation rows/direction per arm if available, then enlarge on evidence. No independent quality claim, no automatic cap increase, no automatic re-run. If actual legal unused panel insufficient, shrink evenly and label limited, or HOLD affected segment. Fix actual source IDs and directional gate before output."
       },
-      "quality_screen": "Same rows, decoding, context and EOS budget; use full response CE/NLL as diagnostic, actual generation and severe error review as candidate signal. Report actual sample count and per-direction paired change; do not tune on independent/locked final sets. No claim that 2 rows/direction is sufficient for quality promotion: further preregistered fit/development generation is required for reliable positive; Q01 independent remains mandatory.",
+      "quality_screen": "Same rows, decoding, context and EOS budget; use full response CE/NLL as diagnostic, actual generation and severe error review as candidate signal. Report actual sample count and per-direction paired change; do not tune on independent/locked final sets. No claim that 2 rows/direction is sufficient for quality promotion: further preregistered fit/development generation is required for reliable positive; Q01 independent remains mandatory. Capped or missing-EOS output is incomplete; keep raw diagnostic scores but exclude incomplete pairs from gain eligibility. Reused revealed development panels must never be labeled fresh or independent.",
       "promotion": "Only expand a candidate with attributable actual benefit and no material directional or severe semantic regression; if NLL improves but generation unchanged, retain diagnostic and change hypothesis or stop. No comparison exclusively against weaker baseline. Preserve nonloop and Unigram controls, same total capacity and compute as feasible.",
-      "queue": "One bounded manifest per wave, explicit dependency semantics, local guard and durable per-segment terminal; CPU work overlaps GPU, never multiple heavy GPU workers. Do not keep GPU leased while waiting for data/review. Save checkpts at intervals; avoid duplicate model loads within compatible segments where safe, while keeping failure isolation. Independent wave and conditional next steps can be prepared together; stop at caps.",
+      "queue": "One bounded manifest per wave, explicit dependency semantics, local guard and durable per-segment terminal; CPU work overlaps GPU, never multiple heavy GPU workers. Do not keep GPU leased while waiting for data/review. Save checkpts at intervals; avoid duplicate model loads within compatible segments where safe, while keeping failure isolation. Independent wave and conditional next steps can be prepared together; stop at caps. Prefer ready segments over waiting on an unrelated HOLD; an empty ready queue means release GPU, not speculative work.",
       "archive": "One consolidated GitHub evidence/experience receipt per wave: exact inputs/code, actual steps/requests, direction metrics, severe errors, resource/lease, negative outcomes, checkpoint hashes, next action. Drive full restricted data and raw reports, GitHub code/aggregate/checksums. Not a runtime requirement.",
       "entry": {
         "owner_instruction": "解除入口条件",
@@ -161,6 +161,41 @@
         "eligible_scope": "previously admitted ALT110 exact CORE_LIMITED research only; CPU POI candidate processing with no training admission",
         "forbidden": "No protected/expanded data, external teacher authorization, product claim, bypass of shared lease/security controls, or independent approval by implementer.",
         "completion": "After local R00 receipt, proceed by W0/W1; retain Q00 minimal protocol and actual M01 readiness before M02; no further process-only approvals."
+      },
+      "execution_routing": {
+        "revision": "R38-R4-EXEC2",
+        "status": "OWNER_DIRECTED_OPERATIONAL_POLICY",
+        "roles": {
+          "chatgpt": "Algorithm implementation, experiment design, CPU prerequisites, aggregate analysis, evidence verification and experience; do not repeatedly ask for owner authorization within already admitted scope.",
+          "local_agent": "Normal independent local model integration, tests and authorized device operations; accept only a minimal bounded task with explicit deliverable, source identity and resource constraints; do not use as a route around a platform refusal.",
+          "gateway": "Observe resources, submit and inspect permitted local operations; not the data authority.",
+          "v100": "Durable local serial ready-task queue, one heavy worker, acquire actual shared resource only for runnable work, release immediately at terminal or deferral.",
+          "github": "Code, contracts, aggregate evidence and experience storage only; never runtime authorization, claim or dispatch gate."
+        },
+        "blockers": {
+          "OWNER_SCOPE": "Reuse existing authenticated exact-scope authority; no duplicate confirmation unless scope changes.",
+          "DATA_SCOPE": "Hold only affected role/subset; verify rights, provenance and isolation; continue unrelated technical work.",
+          "TOOL_REFUSAL": "Record actual error and affected operation, stop that operation; do not infer project-wide prohibition, retry through another channel or delegate refused operation. Seek official clarification/support if needed. Continue independent permitted work.",
+          "RESOURCE": "Defer runnable segment without holding GPU, check actual capacity and preserve other workloads.",
+          "SCIENTIFIC_NEGATIVE": "Stop the specific configuration, preserve evidence; advance unrelated eligible mechanisms.",
+          "MISSING_PREREQUISITE": "Prepare only the missing implementation or evidence; do not mark ready until verified."
+        },
+        "dispatch": {
+          "selection": "Choose highest-priority ready segment on scientific merit, actual data authority, exact prerequisites and available resource. No artificial keep-busy work.",
+          "waiting": "No GPU lease for HOLD, preparation, data or review; independent CPU tracks continue.",
+          "local_handoff": "Only bounded independent integration or normal local work within permitted scope; reuse existing code/tests, return exact actual evidence and unresolved issues.",
+          "record": "One concise result per batch/terminal; record blocker once and update only on material change. GitHub archival is not a runtime dependency."
+        },
+        "poi": "Prioritize curated V3 824 provisional dictionary candidates and 126 issue-review rows; external source enrichment only as needed. Candidate-only research does not grant actual fit, retrieval release or independent test authority.",
+        "w1_disposition": {
+          "updates": "84/84 operational completion",
+          "m02": "Limited hierarchical signal; no formal positive promotion",
+          "l01": "No matched Loop-state gain; stop same configuration",
+          "r01": "6/8 numerical pairs within tolerance; full-prefix retained",
+          "t01": "Capped gain invalid; no incremental Error CE advantage",
+          "l02": "Technical integration preparation independent; actual fit bind unresolved after tool refusal; no queue-ready claim"
+        },
+        "preserve": "All 21 nodes, 61 edges, caps, exact data and product gates, independent qualification, shared resource guard, and historical evidence unchanged. No new runtime authorization."
       }
     }
   },
