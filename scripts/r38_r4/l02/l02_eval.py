@@ -112,3 +112,18 @@ def score_texts(hypothesis, reference):
         raise ValueError('invalid chrF++ value')
     return {'chrfpp': value, 'digit_multiset_diff': digit_multiset_diff(hypothesis, reference),
             'hypothesis_sha256': text_sha256(hypothesis), 'reference_sha256': text_sha256(reference)}
+
+
+def score_token_ids(tokenizer, generated_ids, reference):
+    """Score decoded output against an explicitly supplied text reference.
+
+    Do not silently drop GGUF padding IDs unknown to the tokenizer.
+    No data loading, panel selection, or authority is implied.
+    Termination eligibility remains the existing Q00 caller's responsibility.
+    """
+    if not isinstance(reference, str) or not reference.strip():
+        raise ValueError('nonempty text reference required')
+    ids = list(generated_ids)
+    if any(type(i) is not int or i < 0 or tokenizer.id_to_token(i) is None for i in ids):
+        raise ValueError('generated token outside tokenizer vocabulary')
+    return score_texts(tokenizer.decode(ids, skip_special_tokens=True), reference)
