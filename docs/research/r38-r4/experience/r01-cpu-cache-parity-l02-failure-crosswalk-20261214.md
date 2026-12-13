@@ -1,0 +1,46 @@
+# R38-R4 R01 CPU cache parity screen and L02 historical failure crosswalk (2026-12-14)
+
+## New attempt: visit-specific KV cache
+Actual independent ChatGPT container torch 2.10.0+cpu, CUDA unavailable. No real model weights, project data, protected evaluation, fit binding or optimizer. Actual target source inspected read-only via Gateway job_01M9RHG77Y00AY7CDYRPF5V60C: i61_gguf_model.py and i60_gguf_linear.py (pinned hashes a432080fcd56e76435f8d69edf62044aa75e618c39b15a5e42bfd1f83359dd35 / f36d237e38492f80fa64632998bc81aa0582f37cfb9e589c0f55fabfb28ba7c6). Target full-prefix GQA 32 Q heads/4 KV heads, head width128, hidden2048, FP16 residual path, FP32 norm/router/softmax, top8 of64 experts. Toy width64, Q8/KV2, head width16, top2 of8; simplified expert functions evaluate all experts (not sparse GGUF compute), three frozen blocks, either visits0/1/2 or0/1/1/2; repeated weight with distinct visit-specific cache. Toy is not exact model or translation measurement. Seed647/653/659, lengths32/64/128, half-prefix prefill then single-token append; 54 deterministic comparisons, no training. Original FP16 full-prefix and same-precision full-prefix are distinct references. Compare every append to its own full recomputation, max absolute logit error <=.002 and exact top1 and expert sets. Two negative guards (missing visit, wrong position) both reject. This is basic cache geometry, not full identity/session/transaction contract.
+| Precision | baseline schedule pass | repeat schedule pass | max same-mode error | changed top1 vs original FP16 full | changed expert sets vs original FP16 full |
+|---|---:|---:|---:|---:|---:|
+|FP16|3/9|0/9|.0029296875|0|0|
+|FP32 attention island|3/9|1/9|.00390625|3|2|
+|FP32|9/9|9/9|.0000016689300537109375|3|5|
+FP16 within-mode cached vs full no top1/route differences in these 18 rows but numeric gate fails 15/18. FP32-attention within-mode one top1 disagreement, zero route-set differences. FP32 within-mode all 18 pass, but cross-precision frozen full reference differs by up to1.2877517938613892 logits (expert routing discontinuity); not a valid drop-in replacement. CPU median ratios full recomputed append elapsed/cache prefill+append elapsed for baseline/repeat: FP16 2.6223/2.3903, FP32 attention 2.8751/2.3652, FP32 1.9105/1.8132. Full decode timing excludes separate prefill, cache timing includes prefill; descriptive single-thread CPU toy ratios only, not GPU estimates, no sparse runtime or real model VRAM evidence.
+### Every numerical comparison
+Tuple = max same-mode prefix error / within-mode top1 differences / within-mode route differences / max original-FP16 full error / cross-precision top1 differences / cross-precision route differences / pass. Columns FP16, FP32 attention, FP32; repeated schedule R, base B.
+| seed/length/visit | FP16 | FP32 attention | FP32 |
+|---|---|---|---|
+|647/32/B|.00244140625/0/0/0/0/0/F|.00244140625/0/0/.00439453125/0/0/F|1.177191734e-6/0/0/1.287751794/0/1/P|
+|647/32/R|.0029296875/0/0/0/0/0/F|.00244140625/0/0/.00439453125/0/0/F|1.430511475e-6/0/0/.004020579/0/0/P|
+|647/64/B|.0029296875/0/0/0/0/0/F|.00341796875/0/0/.00439453125/0/0/F|1.430511475e-6/0/0/1.287751794/1/1/P|
+|647/64/R|.0029296875/0/0/0/0/0/F|.0029296875/0/0/.00439453125/0/0/F|1.192092896e-6/0/0/.004020579/0/0/P|
+|647/128/B|.00244140625/0/0/0/0/0/F|.00390625/0/0/.00439453125/0/0/F|1.549720764e-6/0/0/1.287751794/1/1/P|
+|647/128/R|.0029296875/0/0/0/0/0/F|.0029296875/0/0/.00439453125/1/0/F|1.251697540e-6/0/0/.004020579/1/0/P|
+|653/32/B|.001953125/0/0/0/0/0/P|.0009765625/0/0/.00390625/0/0/P|1.281499863e-6/0/0/.004189432/0/0/P|
+|653/32/R|.00244140625/0/0/0/0/0/F|.001953125/0/0/.0045166015625/0/0/P|1.430511475e-6/0/0/.004119933/0/0/P|
+|653/64/B|.00244140625/0/0/0/0/0/F|.001953125/0/0/.00390625/0/0/P|1.549720764e-6/0/0/.004189432/0/0/P|
+|653/64/R|.0029296875/0/0/0/0/0/F|.0029296875/0/0/.0045166015625/0/0/F|1.430511475e-6/0/0/.004334629/0/0/P|
+|653/128/B|.00244140625/0/0/0/0/0/F|.00244140625/0/0/.00390625/0/0/F|1.668930054e-6/0/0/.004189432/0/0/P|
+|653/128/R|.00244140625/0/0/0/0/0/F|.0029296875/0/0/.0045166015625/0/0/F|1.430511475e-6/0/0/.004334629/0/0/P|
+|659/32/B|.001953125/0/0/0/0/0/P|.002685546875/0/0/.00390625/0/0/F|1.311302185e-6/0/0/.003499091/0/0/P|
+|659/32/R|.002592086792/0/0/0/0/0/F|.00244140625/0/0/.00439453125/0/0/F|1.192092896e-6/0/0/.004150510/0/0/P|
+|659/64/B|.00244140625/0/0/0/0/0/F|.00244140625/1/0/.00390625/1/0/F|1.192092896e-6/0/0/.003499091/0/0/P|
+|659/64/R|.0029296875/0/0/0/0/0/F|.00341796875/0/0/.657714844/0/1/F|1.430511475e-6/0/0/.657439947/0/1/P|
+|659/128/B|.001953125/0/0/0/0/0/P|.001953125/0/0/.00390625/1/0/P|1.430511475e-6/0/0/.003899157/0/0/P|
+|659/128/R|.0020751953125/0/0/0/0/0/F|.002685546875/0/0/.657714844/0/1/F|1.154839993e-6/0/0/.657439947/0/1/P|
+
+Decision NO_GPU_ESCALATION. Preserve full-prefix reference and R01 negative gate, no relaxed tolerance or changed model precision. Different arithmetic schedules can change expert identities; same-mode parity is necessary but insufficient. Separate caches by physical visit and position, later include model/adapter/semantic context identity. CPU speed evidence is not V100 speed. Next useful exploration should measure model-equivalent execution changes that retain FP16 reference semantics, or use existing native quantized runtime comparison; do not repeat precision sweep. No new task node or promotion.
+
+Source scripts/r38_r4/l01/loop_kv_parity_pilot.py commit e9741c8b0c9fb7e3c11acd1b6f1b2be3fbf61bb2 exact local Git blob92b2fdb05a6a78ad67c6d3374c17d3c1d6f47c81, SHA2563c98270730d1c764d053e74dfbdaa2b7f1c5e688873c1ab8d2de88cd11b123cf; original result SHA256cfc88adc0a9839844b201cf65e17f8a792a1733a25ff3a586d88cd98276bc485; full 54-row CSV SHA256a411e1768d65665f5c8174bbda4f378c0b47686aba1c8a973cba4deb156e5ee7. V4 archive SHA256cde17439a978f192768ae343e25cc4da9315c871c4b74ea4b573fbefedbecc7d,167101 bytes,40 entries; prior V3 ZIP tested intact and all old entries copied, new source/result/CSV/manifest verified. Archive delivered in chat, not raw GitHub upload. Cumulative 14 synthetic CPU research experiments,1069 test configurations,38650 synthetic optimizer updates,990 retained historical calibration records. Two negative cache guards separately counted. Actual attempt 54 configurations retained including negative results. 
+
+## Previous historical gaps: L02 failure crosswalk
+Reconciled previous lease audit job_01M9RHB88F008YD77N6C84HTD4 (15 batches,22 acquisitions,21 releases,7 nonzero) against pinned PR149 docs at135f02c71888f4ed241b276c585475b0fa2e2baf:
+- l02-minimal-local-integration-20261213.md: run1 rc4 Store input dict instead of tensor list; run2 rc3 wrong causal comparison against fixed .001 tolerance; report says control quantified existing recomputation noise, no general R01 tolerance relaxation. Lease ledger 10:30:21→10:30:50,10:31:17→10:31:59, success10:32:43→10:33:46. Report's success acquire10:31:17 conflicts with lease ledger; keep both, use ledger for timing. CPU initial nine shape failures from incorrect KV projection dimensions and quant header initialization; retained historical source report, not newly rerun.
+- l02-target-matched-arm-20261213.md: run1 rc3 assertion on outdated adapter parameter names; success run2 corrected standalone adapter contract. Ledger11:49:52→11:50:22 (rc3),11:50:39→11:51:42 (rc0); report success acquire11:50:53 differs. Preserve timestamp discrepancy. Earlier minimal integration model SHA14cc4dd4 differs from exact W1 a196d5a4; do not transfer target claims between models.
+- l02-final-integration-20261213.md: chronological mapping by ordered documented attempts to acquired leases, not exact traceback-to-lease hash: run1 missing gguf (rc1,12:48:57), run2 missing i60 plus receipt path side effect (rc4,12:50:06), run3 no-replay guard refusal before separate lease, run4 wrong MoE bank attribute (rc4,12:52:36), run5 legacy lease JSON parse (rc4,12:53:33), run6 worker success (rc0,12:54:43) followed by controller receipt write failure due stale sibling file. Receipt was reconstructed from worker/lease records according to report; not proof clean controller lifecycle. Thus seven nonzero releases plus documented non-acquired refusal and post-release receipt failure, no duplication as extra leases. Original tracebacks not retrieved, root-cause link from source documentation not fresh log proof. No actual data binding retried, rerouted or delegated.
+Experience: preserve source/lease timestamp conflicts, distinguish technical validation from model quality, worker return from controller receipt success, and failed dispatch/no lease from acquired failure. Fix fixture and receipt bugs once; no repetitive run unless actionable hypothesis.
+
+## Live V100 
+Job_01M9RHFEFB005GBHZRVAQWZ5G7 and final job_01M9RHMW5500MAFA7AQZ56VQ1X 2026-12-13T20:31:32Z: b05 active,24/36 longtext completed,11411MiB,41% sampled utilization, all eight later controllers waiting. Maximum pending160 model requests incl conditional, no new lease. Numeric resource deadline20:34:32Z still not observed reached. Do not infer terminal/redispatch or modify live wait. Earlier history audit not exhaustive beyond visible names, no original unlogged calibration recovery. No actual Hy-MT3 training this round.
