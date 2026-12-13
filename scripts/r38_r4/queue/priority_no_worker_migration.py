@@ -42,7 +42,6 @@ def change(s):
     v=raw.replace(a,b,1)
     if k=='numeric':
         # Old v1 no-worker check remains; this new dispatch also proves v2 never executed.
-        v=v.replace('def older_active():\n', 'def older_active():\n',1)
         v=v.replace('    prior_no_worker();pin_small()','    prior_no_worker();pin_small()\n    need(json.loads((ROOT/\'r38r4-numeric-contrast-20261214-v2\'/\'terminal.json\').read_text())[\'status\']==\'SUPERSEDED_QUEUE_NO_WORKER\',\'v2 handoff\')',1)
     elif k=='loop':
         v=v.replace("PREVIOUS=ROOT/'r38r4-numeric-contrast-20261214-v1'","PREVIOUS=ROOT/'r38r4-numeric-contrast-20261214-v3'",1)
@@ -85,21 +84,35 @@ def stage():
     log(dict(event='STAGED',count=len(manifest)))
 def migrate():
     m=read(Q/'manifest.json');need(len(m)==8 and not (Q/'migration.json').exists(),'stage or migration identity')
-    for s,rec in zip(SPEC,m):old_check(s);need(sha(pathlib.Path(rec['source']))==rec['sha256'] and rec['preflight_rc']==0,'new preflight pin')
+    for s,rec in zip(SPEC,m):
+        need(sha(pathlib.Path(rec['source']))==rec['sha256'] and rec['preflight_rc']==0,'new preflight pin')
+        t=R/s[2]/'terminal.json'
+        if t.exists():
+            prior=read(t)
+            need(prior.get('status')=='SUPERSEDED_QUEUE_NO_WORKER' and prior.get('new_batch')==rec['new_batch'] and prior.get('new_source_sha256')==rec['sha256'] and prior.get('old_invocation')==s[7] and show(unit(s))['ActiveState'] in ('inactive','failed') and prior['old_batch'] not in history(),'invalid previous partial migration')
+        else:old_check(s)
     # Require existing long-context lease throughout the short migration. No worker may be interrupted.
     initial=lease();need(initial['holder']=='mt-r38r4-long-context' and initial['project']=='mt-pruning-platform','not protected by current long-context lease')
     old=[]
     for s,rec in zip(SPEC,m):
+        t=R/s[2]/'terminal.json'
+        if t.exists():old.append(read(t));continue
         b,st=old_check(s);v=lease();need(v['batch']==initial['batch'] and v['holder']==initial['holder'],'lease changed before cancellation')
         # Freeze only the exact waiting controller main PID, not the active GPU worker or a process group.
         # Verify no acquired lease and no child process before stopping the exact waiting unit.
         pid=int(st['MainPID'])
-        os.kill(pid,19)
-        try:
+        children=pathlib.Path('/proc')/str(pid)/'task'/str(pid)/'children'
+        # Poll for a child-free wait interval, never interrupt a live lease subprocess.
+        for _ in range(40):
+            need(lease()['batch']==initial['batch'] and b not in history(),'lease changed while waiting for controller')
+            os.kill(pid,19)
             time.sleep(.05)
+            if not children.read_text().strip():break
+            os.kill(pid,18);time.sleep(.25)
+        else:raise RuntimeError('controller did not reach child-free wait')
+        try:
             current=show(unit(s))
             need(current['MainPID']==str(pid) and current['InvocationID']==s[7],'controller identity changed')
-            children=pathlib.Path('/proc')/str(pid)/'task'/str(pid)/'children'
             need(not children.read_text().strip(),'controller has child, refuse cancellation')
             need(b not in history() and lease()['batch']==initial['batch'],'lease changed or worker acquired')
             # Resume only after scheduling stop is queued; systemd stops the waiting process, not any worker.
