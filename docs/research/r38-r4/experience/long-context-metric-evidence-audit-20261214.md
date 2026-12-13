@@ -1,0 +1,24 @@
+# R38-R4 actual long-context metric and evidence audit (2026-12-14)
+
+## Actual new observations
+Gateway job_01M9RP4KGP00JWD0K2R7HBH3F1 at 2026-12-13T21:50:02Z: long-context 28/36, b05 active, GPU11479 MiB/41% sampled, priority queue active with same invocation45af924fac8749e198f99351c21de25c and WAITING_CURRENT_LONG_CONTEXT. No successor lease observed. This is the last successful live status check, not a claim of later status.
+Gateway job_01M9RP504Z0017EBKK18M0J9E8 read 28 existing development output files b01-b05, including source/reference/hypothesis, EOS/cap/elapsed/token metadata and each original SHA256. New b05 my-zh BASE EOS46 tokens 200.896496s SHA256 f76c0e57530b69a60d08a2b2b4cf80ab6930f35a819e5ed6161c91915bfc78cf: source explicitly says three inspection stages, generated output says four stages but lists only three. Other core instructions preserved in manual development reading. Normal EOS is not factual correctness. Reverse CE/ERROR_CE pending at this snapshot. No new model inference, actual fit, optimizer, or holdout access.
+
+## CPU metric attempts (including failures)
+1. Gateway job_01M9RP5MZ500P6WBQ4G21N5RYT: missing sacrebleu in r29 QLoRA venv, exit1, no metric results, no package installation.
+2. Environment probe job_01M9RP61P00031EHZ2W76K1V8Z: existing mt-pruning Conda Python imports sacrebleu2.6.0; system Python missing module, combined exit1. No environment changes.
+3. Actual CPU metric audit job_01M9RP6KB600A4AWMPB34SMYS6: existing Conda environment, CUDA_VISIBLE_DEVICES empty, sacrebleu2.6.0 CHRF(word_order=2) sentence scores, 28 existing outputs, 18 matched arm-vs-BASE comparisons. Source de7e8d8aed914f668b391ec29cd4a050961bbbab; complete output JSON afd9c5861f87d0ebee9ef138874bc976d018e9a9, blob ce999eadba5abfd35f92f22eabd48511c630fa2b, GitHub readback count verified. 25 EOS,3 capped; six b02 rows excluded because defective reference pairing, three b03 zh-my capped rows excluded. 19 rows eligible for descriptive reference-score comparison, NOT independently accepted translations. Median historical generation speed .234898 tokens/s; CPU metric run did not generate these outputs. 
+| arm | direction | paired eligible n | mean sentence chrF++ change vs BASE |
+|---|---|---:|---:|
+|NGRAM|zh-my|2|+1.094805|
+|HIERARCHICAL|zh-my|2|+1.060666|
+|NGRAM|my-zh|3|-0.105677|
+|HIERARCHICAL|my-zh|3|-0.662063|
+|T01_CE|zh-my|1|-1.532303|
+|T01_ERROR_CE|zh-my|1|-1.332664|
+Small nonindependent development sample, not generalization or promotion. b05 zh-my BASE45.772537, CE44.240234, ERROR_CE44.439873 all EOS; previous manual reading showed main instructions preserved. b05 my-zh BASE36.845342 despite factual three->four error. Existing b02 all memory arms share quantity errors; b03 all zh-my arms cap; b04 reverse all arms change instructions to completed action. These mechanisms remain unresolved; no evidence to increase memory size blindly or train a selector on these development cases.
+Decision: focus on existing numeric v3, Engram position v2 and actual routing/loop diagnostics, retain source semantic errors separately from chrF++ and EOS. No additional GPU request or model promotion on this descriptive audit.
+
+## Evidence backfill and new connectivity blocker
+Attempted exact raw-file ZIP of 28 hash-pinned results (including all positives/negatives) using read-only remote command job_01M9RP7S2F00HEV95R4FX3D8RF. SSH returned255: "No ED25519 host key is known for localhost and you have requested strict checking. Host key verification failed." No raw archive received; do not bypass or relax host verification, no alternative route used. Need trusted host key restoration/verification through authorized Gateway administration before fresh remote read or further writes. Prior successful readback job_01M9RP504Z0017EBKK18M0J9E8 was retrieved from its existing stored result, not a fresh remote access. All 28 source/reference/hypothesis and metadata records archived in docs/research/r38-r4/experience/artifacts/long_context_28_readback_snapshot_20261214.json commit7123133feb41cdec2d4376a330c1e4b84af470f9 blob6484db2a7b58ef19e8e2385ed54b9188d92fb9e9, exact GitHub text readback verified. Contains original source file SHA256 for each row, but is a reconstructed readback snapshot, NOT original file bytes or exact raw ZIP. No missing file falsely claimed recovered. Raw ZIP obligation still pending. 
+Every new observed outcome and environment/transport failure recorded. Cumulative synthetic17 studies/1489 comparisons/48850 updates/1980 calibrations unchanged, 53 authored semantic cases unchanged; this audit reuses 28 actual generated outputs and 18 descriptive matched comparisons (do not double count as new model experiments). Earlier GPU history not exhaustively recovered. No new actual Hy-MT3 parameter training, no refused fit retry, no queue mutation or DAG closure.
