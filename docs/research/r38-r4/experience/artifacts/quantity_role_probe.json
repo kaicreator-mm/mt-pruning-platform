@@ -1,0 +1,669 @@
+{
+  "scope": "LIMITED_AUTHORED_COUNT_ROLE_DIAGNOSTIC_NOT_TRANSLATION_GATE",
+  "rows": [
+    {
+      "id": "actual_b02_zh_my_all_3_arms",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 224,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 412,
+            "role": "REJECTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "actual_b02_my_zh_all_3_arms",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 40,
+            "role": "REJECTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "actual_reference_defect_zh_my",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "word_to_digit",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digit_to_word",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "my_word_to_digit",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "correct_role",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reverse_clause_order",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MISMATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 42,
+            "role": "REJECTED"
+          },
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "role_swap",
+      "expected": "MISMATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "REJECTED"
+          },
+          {
+            "value": 42,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "role_swap_reverse",
+      "expected": "MISMATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "REJECTED"
+          },
+          {
+            "value": 42,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "role_drop",
+      "expected": "MISMATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digit_insert",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 336,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "digit_omit",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 42,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 40,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_count_omitted",
+      "expected": "MISMATCH",
+      "bag": "MISMATCH",
+      "ordered": "MISMATCH",
+      "role": "MISMATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_count_preserved",
+      "expected": "MATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "changed_order_both_positive",
+      "expected": "MISMATCH",
+      "bag": "MATCH",
+      "ordered": "MISMATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 12,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decimal",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      },
+      "target": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      }
+    },
+    {
+      "id": "range",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      },
+      "target": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      }
+    },
+    {
+      "id": "approx",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      },
+      "target": {
+        "status": "ABSTAIN",
+        "reason": "unsupported range, approximation, or inequality"
+      }
+    },
+    {
+      "id": "identifier",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unparsed digit span"
+      },
+      "target": {
+        "status": "ABSTAIN",
+        "reason": "unparsed digit span"
+      }
+    },
+    {
+      "id": "no_number",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "no supported count"
+      },
+      "target": {
+        "status": "ABSTAIN",
+        "reason": "no supported count"
+      }
+    },
+    {
+      "id": "ambiguous_scope",
+      "expected": "ABSTAIN",
+      "bag": "ABSTAIN",
+      "ordered": "ABSTAIN",
+      "role": "ABSTAIN",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "ambiguous clause scope"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "role": "ASSERTED"
+          },
+          {
+            "value": 42,
+            "role": "REJECTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "changed_unit",
+      "expected": "MISMATCH",
+      "bag": "MATCH",
+      "ordered": "MATCH",
+      "role": "MATCH",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "role": "ASSERTED"
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "bag": {
+      "correct": 18,
+      "total": 23,
+      "wrong": [
+        "role_swap",
+        "role_swap_reverse",
+        "role_drop",
+        "changed_order_both_positive",
+        "changed_unit"
+      ]
+    },
+    "ordered": {
+      "correct": 18,
+      "total": 23,
+      "wrong": [
+        "reverse_clause_order",
+        "role_swap",
+        "role_swap_reverse",
+        "role_drop",
+        "changed_unit"
+      ]
+    },
+    "role": {
+      "correct": 21,
+      "total": 23,
+      "wrong": [
+        "changed_order_both_positive",
+        "changed_unit"
+      ]
+    }
+  }
+}
