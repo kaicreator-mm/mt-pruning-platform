@@ -1,0 +1,29 @@
+# R38-R4 Owner-approved priority queue migration (2026-12-14)
+
+## Scope and executed handoff
+Owner explicitly approved removing excessive queue precedence and rebinding Engram to actual numeric successor output, without preempting the active long-context worker. Existing diagnostic contracts only, no new Task DAG nodes, no changes to model/corpus/fit/quality qualification, no retry or delegation of refused actual fit operation.
+Initial Gateway job_01M9RJWM67007QVFK1WNGBSWJ7 observed long-context b05 active, 25/36, 11477MiB/39%; eight waiting controllers. Exact inventory job_01M9RJY1VC006KZR2S88H2A1C6 established each old script SHA, invocation, controller status, no result, no acquired lease; original numeric v1 deferred remains untouched.
+
+New single priority queue waits for current long-context controller to end normally (including b06 if eligible), then launches one controller at a time under existing shared resource/lease checks. Every actual worker and preflight AST identical to predecessor, only batch identities, controller precedence and true prerequisite paths changed. Existing 60min worker lease per diagnostic unchanged; resource waiting remains bounded, not an experimental failure. Old all-controller dependency cycle removed. Eight predecessor units safely stopped only while child-free and no lease, current b05 lease retained. Each preserved original source/controller and new terminal SUPERSEDED_QUEUE_NO_WORKER with old/new identity. No actual prior model run replayed. Numeric v2 superseded by v3 (not duplicate); Engram v1 replaced by v2 which requires actual numeric v3 success, matching release, exact 18 case/arm records, paired alternatives and diagnostic scope. It may fail closed if results absent. Native long-text and segmentation true prerequisites rebound to fresh native numeral and native long-text identities respectively. Independent tasks continue if earlier diagnostic fails, conditional worker guards unchanged.
+
+| Priority | New batch | Planned work |
+|---|---|---|
+|1|r38r4-numeric-contrast-20261214-v3|36 forwards|
+|2|r38r4-engram-position-20261214-v2|30 forwards only after valid numeric result|
+|3|r38r4-loop-semantic-20261214-v2|32 forwards|
+|4|r38r4-native-numeral-20261214-v2|12 generations|
+|5|r38r4-numeral-route-20261214-v2|12 forwards|
+|6|r38r4-native-longtext-20261214-v2|12 generations conditional on native numeral and prior panel|
+|7|r38r4-long-eos-20261214-v2|up to 6 forwards conditional on capped cases|
+|8|r38r4-native-segment-20261214-v2|8 generations conditional on native full b03 cap|
+Maximum 148 successor requests (116 forwards and 32 generations); existing outstanding long-context 11 generations. No new model request budget beyond previous diagnostics.
+
+## Every migration attempt
+1. Prepared versioned migration code f30cb7225571342cbace5778219f785a9caa376c and strengthened resumable no-worker guards c0ccbd74ecf2d2dd73e6aad08ef55a74baa9d7b6.
+2. Gateway job_01M9RK15YR0024ZKBYN27ZTJKY failed SSH KEX connection reset rc255; readback job_01M9RK3S74006GTM7FRXSYT1X6 confirmed no remote script, queue dir or successor dir. No cancellation, no worker. Transport failure not model failure.
+3. Gateway job_01M9RK4F5900R2QEQA154P9J99 succeeded staging eight successors, all 8 CPU preflights passed; stage source SHA256157d06a2d4600a66970ad8c37dcc923103ddb9045768fe4cf8cf8cdce9ab6881. Original scripts pinned, exact worker/preflight AST compared. No acquired successor lease.
+4. First migration call job_01M9RK642Z009MSWJ1T6P39MBX failed after safely cancelling numeric v2 and writing its terminal: log() duplicate utc keyword. Readback job_01M9RK6GTT00ZVJBRYWRDQCDDC confirmed numeric v2 inactive, its no-worker terminal present, remaining seven still active, b05 same lease. Preserve partial outcome; no rollback/repeated cancel.
+5. Fixed log merge, recover preserved terminal event, commit4584d160395545a6d386c9ca9621a7e9bb2fe445. Gateway job_01M9RK77D700CFZ70WKA6FJNFS recovered partial receipt and successfully superseded remaining seven without worker, migration complete8/8. Runtime migration source SHA2566cbcfbd713db7062cfc8277a5ac718b371d0221bd129b0d5dbee3d18fc6f8de6. Started systemd user queue el03-r38-r4-priority-queue-v1.service invocation45af924fac8749e198f99351c21de25c PID214622. Gateway executes; GitHub stores records.
+6. Actual final Gateway job_01M9RK812N002BDRAMBXZJRDK8 readback: all eight old controllers inactive/failed without acquired lease, 8 exact successor source hashes match manifest, queue active running WAITING_CURRENT_LONG_CONTEXT, long-context original invocation9b31bdea09a046e18def76112890e73d PID53131 still active, b05 lease unchanged, 25/36, GPU11477MiB/40% sampled, zero successor leases. Full manifest, all eight preflight results, superseded terminals and queue event list archived directly in GitHub at docs/research/r38-r4/experience/artifacts/priority_queue_migration_20261214.json commit97d2cbef4e46aaeb1a9c487a55e39cf469d66b5b.
+## Disposition and experience
+Scheduling deadlock/incorrect prior binding structurally resolved, actual GPU still occupied by current work; actual numeric v3 result is not yet produced, Engram remains correctly conditional. This is not GPU quality acceptance, no new training, no DAG closure. Durable queue has a 24h bounded initial wait and original bounded resource waits; do not claim indefinite uninterrupted GPU execution. Avoid multiple independent controllers waiting on all older services. Keep one priority queue, resource mutual exclusion, exact prerequisites and per-attempt terminal records; separate transport failure, partial migration logging failure, no-worker supersession, actual worker failure and quality result. Preserve all failures; do not fabricate terminal data.
