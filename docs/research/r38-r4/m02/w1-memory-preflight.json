@@ -1,0 +1,150 @@
+{
+  "status": "CPU_PREFLIGHT_PASS_CONTROLLER_STARTED_GPU_NOT_YET_ADMITTED",
+  "cap": {
+    "generation": 8,
+    "steps": 36
+  },
+  "cpu_preflight_sha256": "f422866c540c92edcc2003be0b842e0c15f039ea26da4002ce3e49d659727495",
+  "modules": {
+    "core_panel.py": "95782329eb4d6387fbde9773b8a18d69e93f1e5108605b1555bb5c9b952cdbbd",
+    "hierarchical_coverage.py": "7e8fb705ccca55b346e6453b4ab9f22e6b2ddc6618f18b7ede37e37da510cea6",
+    "hierarchical_memory.py": "f094fd3a0e4dd7039cc835f98f28dce080e815bef55d36c89f0f98560a7b97d4",
+    "m02_memory.py": "dea97a41cb99b749d4b976ecf28b139299d3edc4e93fa258ef2a42964b35a418",
+    "memory.py": "e718c14593558dfb145689f4846043111401ffd270263642e572f09f949f3b0a",
+    "quality.py": "11c367441c370f53ca7f58da64887bab66a04b048fdf3331fcc0b6364fb27939"
+  },
+  "notes": "M02 only; L01/T01 not launched; no independent qualification",
+  "scope": "CORE_LIMITED_RESEARCH_SCREEN",
+  "script_sha256": "dea97a41cb99b749d4b976ecf28b139299d3edc4e93fa258ef2a42964b35a418",
+  "preflight": {
+    "tests": {
+      "causal_prefix": true,
+      "finite_gradient": true,
+      "off_exact": true,
+      "same_parameter_count": true,
+      "support_threshold_high_order": 2,
+      "unseen_abstention": true,
+      "zero_init": true
+    },
+    "counts": {
+      "my-zh": 16,
+      "zh-my": 16
+    },
+    "coverage": {
+      "collision_slots": [
+        11,
+        6,
+        8,
+        17
+      ],
+      "occupied_slots": [
+        300,
+        305,
+        733,
+        1295
+      ],
+      "orders": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "parameter_table_geometry_unchanged": true,
+      "probe": {
+        "my-zh": {
+          "all_heads_missing_positions": 22,
+          "collision_safe_hits": [
+            6,
+            8,
+            2,
+            2
+          ],
+          "exact_hits": [
+            8,
+            8,
+            2,
+            2
+          ],
+          "higher_order_safe_positions": 2,
+          "occupied_slot_hits": [
+            9,
+            9,
+            2,
+            2
+          ],
+          "response_prediction_positions": 30,
+          "support_ge2_hits": [
+            4,
+            6,
+            2,
+            2
+          ],
+          "unigram_only_fallback_positions": 6
+        },
+        "zh-my": {
+          "all_heads_missing_positions": 1,
+          "collision_safe_hits": [
+            267,
+            269,
+            254,
+            178
+          ],
+          "exact_hits": [
+            282,
+            282,
+            263,
+            189
+          ],
+          "higher_order_safe_positions": 257,
+          "occupied_slot_hits": [
+            282,
+            282,
+            263,
+            195
+          ],
+          "response_prediction_positions": 283,
+          "support_ge2_hits": [
+            265,
+            267,
+            225,
+            126
+          ],
+          "unigram_only_fallback_positions": 25
+        }
+      },
+      "sizes": [
+        8192,
+        8192,
+        32768,
+        32768
+      ],
+      "train_distinct_keys": [
+        311,
+        311,
+        741,
+        1312
+      ]
+    }
+  },
+  "panel_counts": {
+    "train": 12,
+    "probe": 4,
+    "generation": 2
+  },
+  "source_blobs": {
+    "m02_memory.py": "272e37f146c0eaec7bc9886ede5b5c31b4ce3bdc",
+    "hierarchical_memory.py": "1966f854333e932399302fbdb3df0e28da10383b",
+    "quality.py": "23dfb8817195927cc9cec24c0203205aa3ba1937",
+    "core_panel.py": "157fb61aabd9c362d9a26866696d3347bec1a6ce",
+    "memory.py": "3c1786ac5d0fdd2f2dc9611e3c2470ddaa05708a",
+    "hierarchical_coverage.py": "77719f27c532eb0ae819700a5faac5d501617133"
+  },
+  "launch_job": "job_01M9Q15JPP003R640D3BNBP98P",
+  "resource_readback_job": "job_01M9Q168NP00BCGN5M1TVGZHKP",
+  "quality": {
+    "sacrebleu": "2.6.0",
+    "metric": "chrF++ char6 word2 beta2",
+    "identity_fixture": 100,
+    "semantic_review": "PENDING"
+  }
+}
