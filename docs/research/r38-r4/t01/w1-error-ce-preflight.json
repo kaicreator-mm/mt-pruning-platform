@@ -1,0 +1,145 @@
+{
+  "status": "CPU_PREFLIGHT_PASS_LOCAL_CONTROLLER_WAITING",
+  "cap": {
+    "generation": 6,
+    "steps": 24
+  },
+  "cpu_preflight_sha256": "b717c5b3d7da8aafe302554810cd56625f43206d16aa48a05774910e73e963e0",
+  "modules": {
+    "error_loss.py": "1b5454bc910b45b3a8c446913f455a833aeac9b512fcb4e233f3142692aa6bac",
+    "error_panel.py": "563f7a0b22be2ac684e4077cdc720decd8de89f97305cb9987b1366daa6d06b5",
+    "memory.py": "e718c14593558dfb145689f4846043111401ffd270263642e572f09f949f3b0a",
+    "quality.py": "11c367441c370f53ca7f58da64887bab66a04b048fdf3331fcc0b6364fb27939",
+    "t01_error_ce.py": "14ac85840864e21f41ff6f45174bbe62068e54d153330a1ae14be23c5f652d35"
+  },
+  "notes": "No KD or teacher calls. Identical memory geometry, initial seed, train panel and optimizer, only detached wrong-token weighting 1.5 differs. Separate fit-only probes/generation. Wait predecessors without lease.",
+  "scope": "CORE_LIMITED_CE_ONLY_SCREEN",
+  "script_sha256": "14ac85840864e21f41ff6f45174bbe62068e54d153330a1ae14be23c5f652d35",
+  "preflight": {
+    "counts": {
+      "my-zh": 3,
+      "zh-my": 3
+    },
+    "tests": {
+      "all_correct_equivalence": true,
+      "detached_finite_gradient": true,
+      "global_normalization": true,
+      "uniform_equivalence": true,
+      "wrong_token_weight_1p5": true
+    }
+  },
+  "panel_counts": {
+    "train": 12,
+    "probe": 4,
+    "generation": 2
+  },
+  "source_blobs": {
+    "t01_error_ce.py": "ba9e6975299fc5ffd6cba0effe73924665b94d22",
+    "error_panel.py": "e5bed921e1bcb896e25a717abfdb85b26b9754e2",
+    "error_loss.py": "1f088ec8c33e20a292ee971460ad2d1a8d1e81b2"
+  },
+  "shared_source": "scripts/r38_r4/m02/w1_memory/{memory.py,quality.py}",
+  "teacher_evidence": "r38-r2-a01-teacher-crosswalk-v1 result.json, teacher-response-evidence.json: 110 fit provenance, 56 distillation targets/54 human, no established same-prefix soft targets",
+  "launch_job": "job_01M9Q290PZ00QT9VCCHN2TECKZ",
+  "readback_job": "job_01M9Q29T8900JNVERH0W2MJQ2E",
+  "snapshot": {
+    "utc": "2026-12-13T06:44:07.024993+00:00",
+    "gpu": "11533 MiB, 4612 MiB, 34 %",
+    "units": {
+      "el03-r38-r4-w1-memory-v1": "ActiveState=active\nInvocationID=8727904166b74a5a8de6453843242ca3\nMainPID=3926296",
+      "r38-r4-m02-memory-v1-01": "ActiveState=active\nInvocationID=0452e0265ea14fb282007b9b00a4eec5\nMainPID=3927305",
+      "el03-r38-r4-w1-loop-v1": "ActiveState=active\nInvocationID=90f38e7a45a84ffe895c176c241c6601\nMainPID=3928702",
+      "el03-r38-r4-w1-cache-trace-v1": "ActiveState=active\nInvocationID=412e10a0d9f54ebe9eb09cb03e19cbe4\nMainPID=3937685",
+      "el03-r38-r4-w1-error-ce-v1": "ActiveState=active\nInvocationID=64eeeb0416594f629ef0be6151c99bec\nMainPID=3941202",
+      "r38-r4-t01-error-ce-v1-01": "ActiveState=inactive\nInvocationID=\nMainPID=0"
+    },
+    "progress": {
+      "BASE": {
+        "updates": 0,
+        "generation_results": 2
+      },
+      "UNIGRAM": {
+        "updates": 12,
+        "generation_results": 0
+      },
+      "NGRAM": {
+        "updates": 0,
+        "generation_results": 0
+      },
+      "HIERARCHICAL": {
+        "updates": 0,
+        "generation_results": 0
+      }
+    },
+    "unigram_probe": {
+      "off-before.json": {
+        "aggregate_nll": 0.9270451344049777,
+        "aggregate_accuracy": 0.8083067092651757,
+        "directions": {
+          "my-zh": {
+            "tokens": 30,
+            "nll": 1.3868095129728317,
+            "accuracy": 0.8
+          },
+          "zh-my": {
+            "tokens": 283,
+            "nll": 0.878306861058562,
+            "accuracy": 0.8091872791519434
+          }
+        },
+        "sha256": "e27c2bb00384ae318bdc9411e65c23dc1e2f79f7e61949cc1aeb7d0b7d53b1d1"
+      },
+      "on-after.json": {
+        "aggregate_nll": 0.9231235842449597,
+        "aggregate_accuracy": 0.805111821086262,
+        "directions": {
+          "my-zh": {
+            "tokens": 30,
+            "nll": 1.376977376639843,
+            "accuracy": 0.8
+          },
+          "zh-my": {
+            "tokens": 283,
+            "nll": 0.8750118748038059,
+            "accuracy": 0.8056537102473498
+          }
+        },
+        "sha256": "274360febcb73beb57317725b1714e19a6d5c80eb9b184a24b79da5b5e19b43d"
+      },
+      "shuffled-after.json": {
+        "aggregate_nll": 0.9294438423059238,
+        "aggregate_accuracy": 0.8083067092651757,
+        "directions": {
+          "my-zh": {
+            "tokens": 30,
+            "nll": 1.3963509798049927,
+            "accuracy": 0.8
+          },
+          "zh-my": {
+            "tokens": 283,
+            "nll": 0.8799483860339377,
+            "accuracy": 0.8091872791519434
+          }
+        },
+        "sha256": "28f164faa672f75586435fb0ff0bbf761763b07b673f8e491fa78b6d93f42954"
+      },
+      "off-after.json": {
+        "aggregate_nll": 0.9270451344049777,
+        "aggregate_accuracy": 0.8083067092651757,
+        "directions": {
+          "my-zh": {
+            "tokens": 30,
+            "nll": 1.3868095129728317,
+            "accuracy": 0.8
+          },
+          "zh-my": {
+            "tokens": 283,
+            "nll": 0.878306861058562,
+            "accuracy": 0.8091872791519434
+          }
+        },
+        "sha256": "e27c2bb00384ae318bdc9411e65c23dc1e2f79f7e61949cc1aeb7d0b7d53b1d1"
+      }
+    }
+  }
+}
