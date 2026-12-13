@@ -1,7 +1,7 @@
 {
   "schema": "mt-pruning/r38-r4-quality-driven-design/v1",
   "version": "R38-R4",
-  "status": "OWNER_DIRECTION_DESIGN_CANDIDATE_NOT_ACTIVATED",
+  "status": "OWNER_DIRECTION_IMPLEMENTATION_OPTIMIZED_PENDING_FOCUSED_ACCEPTANCE",
   "objective": "Translation-quality-driven Loop + Hierarchical Engram Adaptive MoE; choose best verified scope, not architecture-first",
   "base": "87527d1cd2d22565f57501c1d4e0e88d8fb86135",
   "prior_dag_blob": "78299776dcb204248a265bf5b5a4140789216b38",
@@ -64,12 +64,95 @@
       "quality_receipt": "Same exact candidate with common frozen matched controls and independently admitted fresh/retention, both-direction corpus chrF++, paired uncertainty and independent source-grounded severe-error review, no training/selection reuse.",
       "resource_receipt": "Same exact candidate actual total deployable byte inventory incl all persistent assets, no hidden donor, peak VRAM, PP/TG on same hardware/length; full candidate must meet original complete product resource gates before F01; quality-only over-cap is partial research.",
       "adaptive_receipt": "Actual conditional executed policy on this same combined candidate, with realized expert/visit counts, causal KV and appropriate matched fixed-compute controls. Separate EL06 policy evidence not sufficient; fixed repeated computation is not adaptive.",
-      "full_target": "F01 consumes a single exact independently accepted X01 FULL_TARGET terminal candidate; requires native, fresh/retention quality, resource, adaptive, three-mechanism ablation receipts bound to identical candidate identity and exact qualified baseline lineage. J01 is independent Loop-only selection, not a second source of full-target qualification. Cannot stitch different candidates. If X01 not fully positive or any receipt absent, HOLD or explicit PARTIAL_RESEARCH/NO_GO as eligible. Q01 receives exact frozen F01 identity only; no protected evaluation to repair missing qualification."
+      "full_target": "F01 consumes one exact candidate with X01 independently validated combination evidence for Loop and Hierarchical Engram, plus Q01 fresh/retention quality, R02 native/resource and actual adaptive policy evidence. All receipts bind the same seven-field identity and qualified baseline; no stitching. X01 provides combination evidence, not circular dependency on F01/R02. Q01 consumes an immutable exact eligible research candidate BEFORE F01; no final/protected data at selection. Q02 consumes F01 frozen identity only. Partial research or explicitly approved narrower product scope is not FULL_TARGET. Missing qualification HOLD or eligible NOT_RUN/NO_GO."
     },
-    "execution": "Gateway启动/观测，V100本地持久队列执行；GitHub仅存储与证据，不用于运行时授权、Claim、调度或每次远程回读。沿用共享锁、实际容量检查、唯一控制器、有限等待/超时、检查点、异常隔离和及时释放；CPU与GPU独立并行；不抢占其他项目。旧Claim只作历史。每批真实结果记录而非反复流程审核。",
+    "execution": "Gateway启动/观测，V100本地持久队列执行；GitHub仅存储与证据，不用于运行时授权、Claim、调度或每次远程回读。沿用共享锁、实际容量检查、唯一控制器、有限等待/超时、检查点、异常隔离和及时释放；CPU与GPU独立并行；不抢占其他项目。旧Claim只作历史。每批真实结果记录而非反复流程审核。 Batch preparation and execution are independent: CPU prepares bounded runnable segments while V100 runs a serial local queue. Local runner checks actual resource, source/data/checkpoint identity and per-task budget once per segment, records progress/checkpoint, and releases immediately. No per-step GitHub I/O; one summary write per completed wave. On a scientific negative, stop that configuration and proceed to unrelated ready segments. Resource deferral is not a scientific negative. Local results and code remain durable; only essential blockers escalate.",
     "experiment": "本DAG cap为拟议R4新研究上限，非立即执行额度；R3/R2已消耗独立保留，不重复失败配置，不以版本升级重置任何旧实验。实际批次在本地先固定样本身份、角色、预算、比较、方向门槛和停止条件；计入失败/重试/对照。初筛只用ALT110现有精确研究资格，不新增数据权利，跨所有历史面板登记组/近重复/反向泄漏；用过的fit只能是开发，不是独立测试。若新无泄漏组不足缩小并标记证据限制或等待扩展，不虚构新数据。真实生成cap不足需明确截断，不当完整结果；生成长度、EOS、解码统一，使用标准chrF++和独立语义审查，不将代理F2等同正式质量。研究方向质量门槛在输出前固定；数据/产品资格与计算/执行资格分开。控制参数/计算、训练样本与预算，必要时报告无法完全匹配。",
     "dependency": "POSITIVE=真实合格前置；TERMINAL_ONLY=真实正/负/合法NOT_RUN终态，HOLD未结束；ANY_POSITIVE_EXACT_CANDIDATE=任一有真实正向证据的候选可单独进入，其他研究线不阻塞，X01额外要求两个不同机制独立收益。每个候选只按确切身份流转，选定后的终态仍需保留所有分支。Q01可滚动独立评价但不使用final/protected作选型。无合格候选时按证据显式NOT_RUN，数据缺失HOLD，不自动重试。",
-    "activation": "本次为Owner方向确认后的设计候选，尚未激活。继承R3独立设计审查及实际R00交接；一次聚焦评审不重复历史，实际交接完成才启动R4 GPU。仅取消GitHub运行时执行授权，不取消必要的数据、科学和正式质量资格。"
+    "activation": "Owner confirmed R4 direction and explicitly requests direct implementation optimization. One focused independent review of R4 and its implementation delta, followed by actual R00 handoff; no repeated historical review. No GitHub runtime permission, Claim, or per-job remote gate. Noninterfering CPU preparation using existing authorized research inputs can proceed without claiming R4 activation or task completion; new R4 GPU execution begins after actual handoff. Preserve data and final quality gates.",
+    "implementation_policy": {
+      "objective": "实际翻译质量第一；工程/研究验证、独立正式质量资格分层。建议>=80%精力用于算法实现、实际训练、翻译验证和方法演进；非硬配额，不新增流程性DAG任务。",
+      "waves": [
+        {
+          "id": "W0",
+          "cpu": [
+            "R00",
+            "Q00",
+            "M01",
+            "P01"
+          ],
+          "gpu": [],
+          "rule": "R00 actual handoff and Q00 minimal shared protocol; CPU algorithms/fixtures and POI verification continue independently, no wait for full POI or expanded fit. Existing rights only."
+        },
+        {
+          "id": "W1",
+          "gpu": [
+            "L01",
+            "M02",
+            "T01",
+            "R01"
+          ],
+          "rule": "Ready tasks enter local queue independently; L01/M02/T01 first bounded matched trial, R01 low priority technical diagnosis; no full pipeline dependency on cache. T01 only already admitted teacher evidence, otherwise CE-only or skip teacher-dependent part."
+        },
+        {
+          "id": "W2",
+          "gpu": [
+            "L02",
+            "L03",
+            "M03",
+            "P03",
+            "T02",
+            "X01"
+          ],
+          "rule": "L02 can be independently ready based on prior error evidence, others conditional on actual positive predecessor; do not force combination. P01/P02 continue CPU; P03 only lawful verified POI subset."
+        },
+        {
+          "id": "W3",
+          "gpu": [
+            "Q01",
+            "R02",
+            "Q02"
+          ],
+          "rule": "Q01 candidate rolling after independent role admission, no reuse of held-out panels for hyperparameter tuning; Q02 only frozen F01. Independent formal quality not a per-batch gate."
+        }
+      ],
+      "first_batch": {
+        "L01": {
+          "max_updates": 36,
+          "max_generation": 16,
+          "arms": 4,
+          "steps_per_trainable_arm": 12
+        },
+        "L02": {
+          "max_updates": 36,
+          "max_generation": 16,
+          "arms": 4,
+          "steps_per_trainable_arm": 12
+        },
+        "M02": {
+          "max_updates": 36,
+          "max_generation": 16,
+          "arms": 4,
+          "steps_per_trainable_arm": 12
+        },
+        "T01": {
+          "max_updates": 24,
+          "max_generation": 12,
+          "arms": 3,
+          "steps_per_trainable_arm": 12
+        },
+        "R01": {
+          "max_updates": 0,
+          "max_generation": 0,
+          "arms": 4
+        },
+        "note": "These are proposed per-wave ceilings within unchanged node caps; count every arm/control/failure. Aim 2 fit-only new generation rows/direction per arm if available, then enlarge on evidence. No independent quality claim, no automatic cap increase, no automatic re-run. If actual legal unused panel insufficient, shrink evenly and label limited, or HOLD affected segment. Fix actual source IDs and directional gate before output."
+      },
+      "quality_screen": "Same rows, decoding, context and EOS budget; use full response CE/NLL as diagnostic, actual generation and severe error review as candidate signal. Report actual sample count and per-direction paired change; do not tune on independent/locked final sets. No claim that 2 rows/direction is sufficient for quality promotion: further preregistered fit/development generation is required for reliable positive; Q01 independent remains mandatory.",
+      "promotion": "Only expand a candidate with attributable actual benefit and no material directional or severe semantic regression; if NLL improves but generation unchanged, retain diagnostic and change hypothesis or stop. No comparison exclusively against weaker baseline. Preserve nonloop and Unigram controls, same total capacity and compute as feasible.",
+      "queue": "One bounded manifest per wave, explicit dependency semantics, local guard and durable per-segment terminal; CPU work overlaps GPU, never multiple heavy GPU workers. Do not keep GPU leased while waiting for data/review. Save checkpts at intervals; avoid duplicate model loads within compatible segments where safe, while keeping failure isolation. Independent wave and conditional next steps can be prepared together; stop at caps.",
+      "archive": "One consolidated GitHub evidence/experience receipt per wave: exact inputs/code, actual steps/requests, direction metrics, severe errors, resource/lease, negative outcomes, checkpoint hashes, next action. Drive full restricted data and raw reports, GitHub code/aggregate/checksums. Not a runtime requirement."
+    }
   },
   "tasks": [
     {
@@ -109,7 +192,7 @@
         "new_free_generation_requests": 0
       },
       "data_scope": "CORE_LIMITED",
-      "deliverable": "建立方向分层、配对统计、真实译文、EOS/截断、数字/实体/否定/增删语义、chrF++与代理分数分离；训练/探针组角色登记；CPU fixture及历史回放。",
+      "deliverable": "建立方向分层、配对统计、真实译文、EOS/截断、数字/实体/否定/增删语义、chrF++与代理分数分离；训练/探针组角色登记；CPU fixture及历史回放。 使用最小公共评估器、冻结role/split/方向/解码和错误分类即能开放研究筛选，不等待完整独立评价语料、全量报告或外部工具。",
       "promotion_gate": "冻结比较协议；CORE_LIMITED仅研究，扩展/独立角色缺失只阻塞相应评价，不阻塞其他实验。",
       "write_set": [
         "scripts/r38_r4/q00/",
@@ -324,7 +407,7 @@
         "new_free_generation_requests": 0
       },
       "data_scope": "POI_EXACT_LAWFUL_SCOPE",
-      "deliverable": "构建可拒绝的实体别名查找/上下文过滤；唯一绑定与多候选拒绝；可信条目才用于专项研究；组级训练/独立评估隔离。",
+      "deliverable": "构建可拒绝的实体别名查找/上下文过滤；唯一绑定与多候选拒绝；可信条目才用于专项研究；组级训练/独立评估隔离。 CPU接口和模拟fixture可与P01并行准备；只有精确已核实合法条目可实际检索/训练及正式评价，不因全库未完成阻塞合格子集。",
       "promotion_gate": "实际来源/语义/用途合法确认的精确子集与盲测协议；无合格条目HOLD，不放宽权利。",
       "write_set": [
         "scripts/r38_r4/p02/",
@@ -467,7 +550,7 @@
       },
       "data_scope": "CORE_LIMITED_OR_EXACT_QUALIFIED_SCOPE",
       "deliverable": "只在至少两个不同机制已有独立正向证据且兼容时，做2x2无/单/组合配对，采用最强单模块对照；优先质量而非组合数量；保留R3联合门槛失败。",
-      "promotion_gate": "至少两个独立正向模块且真实生成额外收益；否则明确NOT_RUN或NO_GO。完整目标仍需要Loop/分层Engram/adaptive的同一候选证据。",
+      "promotion_gate": "至少两个独立正向模块且真实生成额外收益；否则明确NOT_RUN或NO_GO。完整目标仍需要Loop/分层Engram/adaptive的同一候选证据。 任一依赖正向仅允许准备；实际组合必须至少两个不同机制的正向精确候选、合法兼容数据和匹配对照齐全，禁止将同一机制两变体算两种。",
       "write_set": [
         "scripts/r38_r4/x01/",
         "tests/r38_r4/x01/",
@@ -501,7 +584,7 @@
         "new_free_generation_requests": 768
       },
       "data_scope": "FRESH_RETENTION",
-      "deliverable": "按单候选立即准备，独立fresh/retention双向评价、与冻结K64及匹配对照比较；按方向和错误族报告配对chrF++及不确定性；不等待所有研究线结束。",
+      "deliverable": "按单候选立即准备，独立fresh/retention双向评价、与冻结K64及匹配对照比较；按方向和错误族报告配对chrF++及不确定性；不等待所有研究线结束。 按候选预分配fresh/retention评估面板或一次性冻结候选集合；不把已经揭盲的独立面板用于下一轮超参选择。",
       "promotion_gate": "必须有正向候选与精确独立角色放行；缺失仅阻塞独立评价；不得用评价结果回训。",
       "write_set": [
         "scripts/r38_r4/q01/",
