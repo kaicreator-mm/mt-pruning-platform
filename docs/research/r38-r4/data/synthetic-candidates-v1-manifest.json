@@ -1,0 +1,28 @@
+{
+  "schema": "mt-pruning/r38-r4/synthetic-candidate-pool/v1",
+  "status": "CANDIDATE_ONLY_NOT_ADMITTED",
+  "owner_direction": "Exclude ALT110 from prospective new training; no deletion of historical evidence",
+  "source": "Original assistant-authored synthetic translation pairs; no ALT110 files, teacher outputs, existing evaluation text, or external source copied",
+  "groups": 24,
+  "directional_examples_if_approved": 48,
+  "families": {
+    "negation": 4,
+    "quantity": 4,
+    "time": 4,
+    "condition": 4,
+    "relation": 4,
+    "correction": 4
+  },
+  "exact_normalized_duplicate_zh": 0,
+  "exact_normalized_duplicate_my": 0,
+  "role_assignments": 0,
+  "admitted_fit": 0,
+  "independent_reference": false,
+  "scope": "Data preparation only; no actual fit binding, optimizer, GPU or replacement execution of refused operation",
+  "required_before_formal_use": [
+    "Independent bilingual review and correction; retain family/group identity and reverse direction together",
+    "A02 or equivalent approved role/rights/isolation receipt, including historical family/near/reverse isolation",
+    "Explicit revision of frozen CORE_LIMITED data scope; do not infer approval from A02C",
+    "Historical ALT110-trained adapters are legacy controls only; audit starting backbone provenance before making ALT-free model claims"
+  ]
+}
