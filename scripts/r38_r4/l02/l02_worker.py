@@ -147,19 +147,84 @@ def lease_status():
             'gpu_used_mib': state.get('gpu_used_mib')}
 
 
-def lease_release_record(batch):
+def lease_history():
     history = LEASE_DIR / 'history.ndjson'
-    if not history.is_file():
-        return None
-    release = None
-    for line in history.read_bytes().splitlines():
+    try:
+        with history.open('rb') as f:
+            stat = os.fstat(f.fileno())
+            raw = f.read()
+    except FileNotFoundError:
+        return None, b''
+    if raw and not raw.endswith(b'\n'):
+        raise RuntimeError('incomplete lease history')
+    return (stat.st_dev, stat.st_ino), raw
+
+
+def batch_records(raw, batch):
+    records = []
+    for line in raw.splitlines():
         try:
-            rec = json.loads(line)
-        except ValueError:
+            rec = parse_legacy_json(line.decode('utf-8'))
+        except (ValueError, UnicodeError):
             continue
-        if rec.get('batch') == batch and rec.get('event') == 'release':
-            release = rec
+        if isinstance(rec, dict) and rec.get('batch') == batch:
+            records.append(rec)
+    return records
+
+
+def fresh_release(batch, mode, before):
+    identity, prefix = before
+    current_identity, raw = lease_history()
+    if (identity is not None and identity != current_identity) or not raw.startswith(prefix):
+        return None
+    records = batch_records(raw[len(prefix):], batch)
+    if len(records) != 2:
+        return None
+    acquire, release = records
+    for rec in records:
+        if (rec.get('holder'), rec.get('project'), rec.get('kind')) != (HOLDER, PROJECT, mode):
+            return None
+    if (acquire.get('event') != 'acquire' or release.get('event') != 'release'
+            or not acquire.get('unit') or acquire.get('unit') != release.get('unit')
+            or release.get('rc') != 0 or release.get('result') != 'success'
+            or release.get('tree_terminated') is not True):
+        return None
     return release
+
+
+def worker_terminal(run_dir, batch, mode):
+    path = Path(run_dir) / 'worker_receipt.json'
+    try:
+        raw = path.read_bytes()
+        rec = json.loads(raw)
+        terminal = json.loads((Path(run_dir) / 'terminal.json').read_text())
+    except (OSError, ValueError):
+        return None
+    if not isinstance(rec, dict) or not isinstance(terminal, dict):
+        return None
+    if (rec.get('batch') != batch or rec.get('mode') != mode
+            or rec.get('terminal_status') != 'DEVELOPMENT_TERMINAL'
+            or terminal.get('status') != 'DEVELOPMENT_TERMINAL'
+            or rec.get('promotion_eligible') is not False
+            or rec.get('totals') != terminal.get('totals')
+            or any(rec.get('totals', {}).get(k) != n for k, n in
+                   [('update_attempts', 24), ('confirmed_updates', 24),
+                    ('generation_attempts', 8), ('scored_generations', 8)])
+            or rec.get('checkpoints') != 6):
+        return None
+    return hashlib.sha256(raw).hexdigest()
+
+
+def write_receipt(path, receipt):
+    # The initial exclusive reservation is retained on crash; replacement is
+    # atomic and never creates a receipt inside the driver's run directory.
+    tmp = path.with_name(path.name + '.tmp')
+    with tmp.open('x', encoding='utf-8') as f:
+        json.dump(receipt, f, sort_keys=True)
+        f.write('\n')
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 def guard_from_lease(batch):
@@ -323,10 +388,12 @@ def worker(args):
     run_dir = Path(args.run_dir)
     run_dir.parent.mkdir(parents=True, exist_ok=True)
     mode = args.mode
-    binding = build_target() if mode == 'gpu' else build_toy()
     guard = guard_from_lease(args.batch) if mode == 'gpu' else (lambda: None)
+    guard()
+    binding = build_target() if mode == 'gpu' else build_toy()
+    guard()
     result, attr, manifest = chain(binding, run_dir, guard=guard, cap=args.cap, lr=args.lr, seed=args.seed)
-    rec = {'mode': mode, 'binding': binding['name'], 'model_sha256': MODEL_SHA256 if mode == 'gpu' else None,
+    rec = {'batch': args.batch, 'mode': mode, 'binding': binding['name'], 'model_sha256': MODEL_SHA256 if mode == 'gpu' else None,
            'eos': binding['eos'], 'cap': args.cap, 'lr': args.lr, 'seed': args.seed,
            'totals': result['totals'], 'terminal_status': result['status'],
            'attribution_directions': {d: attr['directions'][d] for d in attr['directions']},
@@ -347,36 +414,52 @@ def worker(args):
 
 
 def controller(args):
-    if args.run_dir and Path(args.run_dir).exists():
-        raise SystemExit('run dir exists; no replay')
+    run_dir = Path(args.run_dir).resolve()
+    out = Path(args.out).resolve() if args.out else run_dir.with_name(run_dir.name + '.chain_receipt.json')
+    claim = run_dir.with_name(run_dir.name + '.controller_claim')
+    tmp = out.with_name(out.name + '.tmp')
+    if (out == run_dir or run_dir in out.parents or out in run_dir.parents
+            or out == claim or tmp == claim or tmp == run_dir):
+        raise SystemExit('receipt path conflicts with run or claim')
+    if any(p.exists() or p.is_symlink() for p in (run_dir, claim, out, tmp)):
+        raise SystemExit('run or receipt identity exists; no replay')
     status = lease_status()
-    if args.mode == 'gpu' and status['gpu_used_mib'] not in (0, None) and not args.allow_busy:
-        raise SystemExit('gpu busy; complete CPU work first, do not preempt')
+    if args.mode == 'gpu' and status['gpu_used_mib'] != 0 and not args.allow_busy:
+        raise SystemExit('gpu busy or unknown; complete CPU work first, do not preempt')
+    before = lease_history()
+    if batch_records(before[1], args.batch):
+        raise SystemExit('batch identity exists; no replay')
+    claim.parent.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    receipt = {'label': 'MT_PRUNING_R38_R4_L02_FINAL_LOCAL_INTEGRATION',
+               'batch': args.batch, 'mode': args.mode, 'status': 'CONTROLLER_RESERVED'}
+    # Exclusive reservation before launching the lease, including custom out.
+    with claim.open('x', encoding='utf-8') as f:
+        f.write(args.batch + '\n')
+    with out.open('x', encoding='utf-8') as f:
+        json.dump(receipt, f, sort_keys=True)
+        f.write('\n')
     worker_py = WORKER_PY_GPU if args.mode == 'gpu' else WORKER_PY_CPU
     cmd = [str(LEASE), 'run', '--holder', HOLDER, '--project', PROJECT, '--batch', args.batch,
            '--kind', 'gpu' if args.mode == 'gpu' else 'cpu', '--max-minutes', str(args.max_minutes),
            '--unit', args.batch, '--hold-akg-lock', '--',
            '/usr/bin/timeout', '--signal=TERM', '--kill-after=10s', '%ds' % args.timeout_s,
            str(worker_py), '-B', str(Path(__file__).resolve()), 'worker',
-           '--run-dir', args.run_dir, '--mode', args.mode, '--batch', args.batch,
+           '--run-dir', str(run_dir), '--mode', args.mode, '--batch', args.batch,
            '--cap', str(args.cap), '--lr', str(args.lr), '--seed', str(args.seed)]
-    rc = subprocess.run(cmd).returncode
-    release = lease_release_record(args.batch)
-    receipt = {'label': 'MT_PRUNING_R38_R4_L02_FINAL_LOCAL_INTEGRATION', 'batch': args.batch,
-               'mode': args.mode, 'return_code': rc, 'release': release,
-               'status': 'CHAIN_TERMINAL' if rc == 0 else 'CHAIN_FAILED_NO_REPLAY'}
-    worker_receipt = Path(args.run_dir) / 'worker_receipt.json'
-    if worker_receipt.is_file():
-        receipt['worker_receipt_sha256'] = sha256_file(worker_receipt)
-    # Sibling of the run dir: the run dir itself belongs to the driver's
-    # exclusive evidence contract and must not be created by the controller.
-    out = Path(args.out) if args.out else Path(str(args.run_dir).rstrip('/') + '.chain_receipt.json')
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open('x', encoding='utf-8') as f:
-        json.dump(receipt, f, sort_keys=True)
-        f.write('\n')
+    try:
+        rc = subprocess.run(cmd).returncode
+        release = fresh_release(args.batch, args.mode, before)
+        worker_sha = worker_terminal(run_dir, args.batch, args.mode)
+        complete = rc == 0 and release is not None and worker_sha is not None
+        receipt.update(return_code=rc, release=release, worker_receipt_sha256=worker_sha,
+                       status='CHAIN_TERMINAL' if complete else 'CHAIN_FAILED_NO_REPLAY')
+    except Exception as exc:
+        complete, rc = False, 4
+        receipt.update(return_code=rc, error=type(exc).__name__, status='CHAIN_FAILED_NO_REPLAY')
+    write_receipt(out, receipt)
     print(json.dumps(receipt, sort_keys=True), flush=True)
-    return rc
+    return 0 if complete else (rc or 4)
 
 
 def main():
