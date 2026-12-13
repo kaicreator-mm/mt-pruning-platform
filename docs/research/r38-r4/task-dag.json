@@ -1,7 +1,7 @@
 {
   "schema": "mt-pruning/r38-r4-quality-driven-design/v1",
   "version": "R38-R4",
-  "status": "OWNER_DIRECTION_IMPLEMENTATION_OPTIMIZED_PENDING_FOCUSED_ACCEPTANCE",
+  "status": "OWNER_AUTHORIZED_SCOPED_RESEARCH_ENTRY_LOCAL_HANDOFF_REQUIRED",
   "objective": "Translation-quality-driven Loop + Hierarchical Engram Adaptive MoE; choose best verified scope, not architecture-first",
   "base": "87527d1cd2d22565f57501c1d4e0e88d8fb86135",
   "prior_dag_blob": "78299776dcb204248a265bf5b5a4140789216b38",
@@ -69,7 +69,7 @@
     "execution": "Gateway启动/观测，V100本地持久队列执行；GitHub仅存储与证据，不用于运行时授权、Claim、调度或每次远程回读。沿用共享锁、实际容量检查、唯一控制器、有限等待/超时、检查点、异常隔离和及时释放；CPU与GPU独立并行；不抢占其他项目。旧Claim只作历史。每批真实结果记录而非反复流程审核。 Batch preparation and execution are independent: CPU prepares bounded runnable segments while V100 runs a serial local queue. Local runner checks actual resource, source/data/checkpoint identity and per-task budget once per segment, records progress/checkpoint, and releases immediately. No per-step GitHub I/O; one summary write per completed wave. On a scientific negative, stop that configuration and proceed to unrelated ready segments. Resource deferral is not a scientific negative. Local results and code remain durable; only essential blockers escalate.",
     "experiment": "本DAG cap为拟议R4新研究上限，非立即执行额度；R3/R2已消耗独立保留，不重复失败配置，不以版本升级重置任何旧实验。实际批次在本地先固定样本身份、角色、预算、比较、方向门槛和停止条件；计入失败/重试/对照。初筛只用ALT110现有精确研究资格，不新增数据权利，跨所有历史面板登记组/近重复/反向泄漏；用过的fit只能是开发，不是独立测试。若新无泄漏组不足缩小并标记证据限制或等待扩展，不虚构新数据。真实生成cap不足需明确截断，不当完整结果；生成长度、EOS、解码统一，使用标准chrF++和独立语义审查，不将代理F2等同正式质量。研究方向质量门槛在输出前固定；数据/产品资格与计算/执行资格分开。控制参数/计算、训练样本与预算，必要时报告无法完全匹配。",
     "dependency": "POSITIVE=真实合格前置；TERMINAL_ONLY=真实正/负/合法NOT_RUN终态，HOLD未结束；ANY_POSITIVE_EXACT_CANDIDATE=任一有真实正向证据的候选可单独进入，其他研究线不阻塞，X01额外要求两个不同机制独立收益。每个候选只按确切身份流转，选定后的终态仍需保留所有分支。Q01可滚动独立评价但不使用final/protected作选型。无合格候选时按证据显式NOT_RUN，数据缺失HOLD，不自动重试。",
-    "activation": "Owner confirmed R4 direction and explicitly requests direct implementation optimization. One focused independent review of R4 and its implementation delta, followed by actual R00 handoff; no repeated historical review. No GitHub runtime permission, Claim, or per-job remote gate. Noninterfering CPU preparation using existing authorized research inputs can proceed without claiming R4 activation or task completion; new R4 GPU execution begins after actual handoff. Preserve data and final quality gates.",
+    "activation": "Owner 2026-12-13 explicitly directs 解除入口条件. Interpret as owner-directed removal of independent design review as precondition for already lawful CORE_LIMITED implementation/research (not an independent acceptance, not waiver of tool permissions or scientific/product/data gates). Operational R00 local actual handoff remains required and may finish directly on observed old workers/queues terminal, resource released, prior asset hashes verified, existing lawful data mapping preserved and unique controller. No further Owner confirmation or per-job GitHub authorization for this scope. Formal native migration/review, independent data qualification and candidate/product qualification remain separate; no claim of independent design approval, no premature formal closure. Formal review batched with actual research evidence, before formal candidate promotion/qualification; not a blocker for existing-scope research.",
     "implementation_policy": {
       "objective": "实际翻译质量第一；工程/研究验证、独立正式质量资格分层。建议>=80%精力用于算法实现、实际训练、翻译验证和方法演进；非硬配额，不新增流程性DAG任务。",
       "waves": [
@@ -82,7 +82,7 @@
             "P01"
           ],
           "gpu": [],
-          "rule": "R00 actual handoff and Q00 minimal shared protocol; CPU algorithms/fixtures and POI verification continue independently, no wait for full POI or expanded fit. Existing rights only."
+          "rule": "Operational R00 actual handoff and Q00 minimal shared protocol; after local handoff, CPU implementation and bounded CORE_LIMITED research may proceed while formal independent design review remains pending. M01 and P01 independent CPU paths; no wait for full POI or expanded fit. Existing rights only."
         },
         {
           "id": "W1",
@@ -151,7 +151,17 @@
       "quality_screen": "Same rows, decoding, context and EOS budget; use full response CE/NLL as diagnostic, actual generation and severe error review as candidate signal. Report actual sample count and per-direction paired change; do not tune on independent/locked final sets. No claim that 2 rows/direction is sufficient for quality promotion: further preregistered fit/development generation is required for reliable positive; Q01 independent remains mandatory.",
       "promotion": "Only expand a candidate with attributable actual benefit and no material directional or severe semantic regression; if NLL improves but generation unchanged, retain diagnostic and change hypothesis or stop. No comparison exclusively against weaker baseline. Preserve nonloop and Unigram controls, same total capacity and compute as feasible.",
       "queue": "One bounded manifest per wave, explicit dependency semantics, local guard and durable per-segment terminal; CPU work overlaps GPU, never multiple heavy GPU workers. Do not keep GPU leased while waiting for data/review. Save checkpts at intervals; avoid duplicate model loads within compatible segments where safe, while keeping failure isolation. Independent wave and conditional next steps can be prepared together; stop at caps.",
-      "archive": "One consolidated GitHub evidence/experience receipt per wave: exact inputs/code, actual steps/requests, direction metrics, severe errors, resource/lease, negative outcomes, checkpoint hashes, next action. Drive full restricted data and raw reports, GitHub code/aggregate/checksums. Not a runtime requirement."
+      "archive": "One consolidated GitHub evidence/experience receipt per wave: exact inputs/code, actual steps/requests, direction metrics, severe errors, resource/lease, negative outcomes, checkpoint hashes, next action. Drive full restricted data and raw reports, GitHub code/aggregate/checksums. Not a runtime requirement.",
+      "entry": {
+        "owner_instruction": "解除入口条件",
+        "policy": "OWNER_DIRECTED_SCOPED_RESEARCH_ONLY",
+        "independent_design_review": "DEFERRED_NOT_ACCEPTED",
+        "operational_handoff": "actual local terminal, source pins, lawful roles and checkpoint verification, unique controller",
+        "formal_native_dag": "not automatically migrated or closed",
+        "eligible_scope": "previously admitted ALT110 exact CORE_LIMITED research only; CPU POI candidate processing with no training admission",
+        "forbidden": "No protected/expanded data, external teacher authorization, product claim, bypass of shared lease/security controls, or independent approval by implementer.",
+        "completion": "After local R00 receipt, proceed by W0/W1; retain Q00 minimal protocol and actual M01 readiness before M02; no further process-only approvals."
+      }
     }
   },
   "tasks": [
@@ -168,7 +178,7 @@
       },
       "data_scope": "NO_NEW_DATA",
       "deliverable": "核对五个实际终态及联合训练NOT_RUN、旧18节点与数据权威、已消费预算和检查点；原R3冻结状态不冒充R4进度。",
-      "promotion_gate": "核实资源释放、唯一控制器、历史资产和权利映射；实际版本交接后才启动新R4 GPU。",
+      "promotion_gate": "Research entry: actual local handoff with old queues terminal, no conflicting project controller, resource state observed, exact prior result/checkpoint hashes, data authority mapping and single successor controller policy. Formal R00 native migration and independent acceptance remain separate pending; record scoped operational receipt, never assert formal node closed. New R4 scoped GPU follows actual resource admission and Q00/M01 etc applicable scientific prerequisites.",
       "write_set": [
         "scripts/r38_r4/r00/",
         "tests/r38_r4/r00/",
