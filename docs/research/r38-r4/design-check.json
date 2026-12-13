@@ -1,5 +1,5 @@
 {
-  "status": "PASS_STATIC_DESIGN_ONLY",
+  "status": "PASS_STATIC_DESIGN_AND_SCOPED_CPU_PREPARATION",
   "nodes": 21,
   "edges": 61,
   "unique_ids": 21,
@@ -32,5 +32,11 @@
   "original_quality_gates_preserved": true,
   "source_dag_blob": "78299776dcb204248a265bf5b5a4140789216b38",
   "execution": "NOT_ACTIVATED",
-  "notes": "静态检查不代表独立设计验收或真实执行；未创建native任务/关闭R3旧任务。"
+  "notes": "原21节点/61边及预算保持，静态拓扑和实际CPU覆盖诊断通过；不是M01完整验收或GPU启动。一次聚焦独立设计验收与实际R00未完成。",
+  "implementation_optimized": true,
+  "dag_blob": "ea4ede9c3d512043f480ba0c15b873b012123228",
+  "executed_cpu_source_blob": "77719f27c532eb0ae819700a5faac5d501617133",
+  "executed_cpu_source_sha256": "7e8fb705ccca55b346e6453b4ab9f22e6b2ddc6618f18b7ede37e37da510cea6",
+  "cpu_evidence": "docs/research/r38-r4/m01/cpu-coverage-preparation.json",
+  "cpu_job": "job_01M9Q0DBBF0084S2AX6P3MKFBG"
 }
