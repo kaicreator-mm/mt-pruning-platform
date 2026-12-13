@@ -1,0 +1,91 @@
+{
+  "scope": "CPU_EOS_ARM_METADATA_CONTRACT_ONLY",
+  "rows": [
+    {
+      "id": "b03_BASE",
+      "expected": 448,
+      "previous": 448,
+      "exact": 448
+    },
+    {
+      "id": "b03_NGRAM",
+      "expected": 448,
+      "previous": 448,
+      "exact": 448
+    },
+    {
+      "id": "b03_HIERARCHICAL",
+      "expected": 448,
+      "previous": 448,
+      "exact": 448
+    },
+    {
+      "id": "b05_BASE",
+      "expected": 440,
+      "previous": 440,
+      "exact": 440
+    },
+    {
+      "id": "b05_T01_CE",
+      "expected": 426,
+      "previous": "REJECT",
+      "exact": 426
+    },
+    {
+      "id": "b05_T01_ERROR_CE",
+      "expected": 433,
+      "previous": "REJECT",
+      "exact": 433
+    },
+    {
+      "id": "legacy_alias_only",
+      "expected": "REJECT",
+      "previous": 426,
+      "exact": "REJECT"
+    },
+    {
+      "id": "duplicate_exact",
+      "expected": "REJECT",
+      "previous": "REJECT",
+      "exact": "REJECT"
+    },
+    {
+      "id": "missing_exact",
+      "expected": "REJECT",
+      "previous": "REJECT",
+      "exact": "REJECT"
+    },
+    {
+      "id": "zero_count",
+      "expected": "REJECT",
+      "previous": 0,
+      "exact": "REJECT"
+    },
+    {
+      "id": "invalid_count",
+      "expected": "REJECT",
+      "previous": 2.5,
+      "exact": "REJECT"
+    },
+    {
+      "id": "ambiguous_alias",
+      "expected": 426,
+      "previous": 999,
+      "exact": 426
+    }
+  ],
+  "gates": [
+    {
+      "batch": "b03",
+      "eligible": true,
+      "expected": true
+    },
+    {
+      "batch": "b05",
+      "eligible": false,
+      "expected": false
+    }
+  ],
+  "previous_pass": 6,
+  "exact_pass": 12
+}
