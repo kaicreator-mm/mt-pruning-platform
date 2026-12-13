@@ -1,0 +1,12 @@
+# W1 L01 readback and P01 Wikidata offline source comparison preparation (2026-12-13)
+
+## Actual GPU readback
+Gateway job job_01M9Q8HDK0004MPE2DZX4P8QCY EXIT0 at 08:33:07Z, GPU 11481 MiB used, 4664 MiB free, utilization 35%. M02 inactive after previously verified terminal; L01 active, R01/T01 controllers active waiting. W1 60/84 planned optimizer updates. LOOP_STATE 12 updates, 1 raw generation text, no scored paired generation. No duplicate launch, no new GPU resource request.
+
+## Actual P01 source inventory and blocker
+Gateway job job_01M9Q8J0QP0067ZK4TZ0KR0CGV EXIT0 verified V3 and previous candidate census archive SHA256s; exact 241 remaining Wikidata candidate entities each have one claimed QID, 241 distinct QIDs, 723 string-valued canonical language names. Public single-item endpoint probe Q836 returned HTTP200, but bounded three-ID wbgetentities probe job_01M9Q8JNRF00KJPBZ6H87XFF1R returned HTTP403 Too Many Reqs. No actual candidate source records received and no retry of that endpoint. Original alias archive inspection attempt blocked by tool safety check; not executed or bypassed. Keep prior P01 495/950 full secondary reviews, 144 structural-only and 311 remaining. No new admissions.
+
+## CPU prerequisite implemented
+scripts/r38_r4/p01/wikidata_compare.py and tests/r38_r4/p01/test_wikidata_compare.py stored at commits 25550b6414033691703804bfdea5544d817feaf1 and d0d5463184fac65b9841af27030e9406014d35d9. Actual CPU test job job_01M9Q8M73200W4MXQ19G3F1Q8W EXIT0, 12/12 synthetic tests. Source SHA256 5c5949e6d5cd37343ac6e6bb62f0a929b53db9de687bfe2d81463f37325924e5; test SHA256 1e4d8054e26fdf0be9abc7c3cecd936b4bd9b95618c06f402409bca31adb0faa. Comparator checks exact QID/URL source identity, nonmissing revision, per-language exact normalized label/alias, missing/different labels, redirect/identity hold, duplicate QID, projection and candidate hashes. No inferred simplified/traditional equivalence or source role assignment. Matching labels do not establish context, class, semantic accuracy or rights. Source projection hash is not raw HTTP response hash; future ingest must preserve raw response identity. No actual candidate comparison or new qualification claimed.
+
+Experience: distinguish transport success for probe from batch source evidence; stop rate-limited retrieval instead of repeatedly requesting. Separate transport from deterministic comparisons, preserve revision and per-language evidence. Retain no-admission default. No new formal DAG closure or scope expansion.
