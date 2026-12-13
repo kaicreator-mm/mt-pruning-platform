@@ -1,0 +1,966 @@
+{
+  "scope": "LIMITED_COUNT_FIELDS_V2",
+  "rows": [
+    {
+      "id": "regression_units",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "classifier family",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regression_order",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "explicit temporal role",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regression_missing_order",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "missing or unrecognized explicit temporal marker",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regression_reordered_polarity",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 42,
+            "polarity": "REJECTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 42,
+            "polarity": "REJECTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regression_swapped_polarity",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "value/polarity multiset",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 42,
+            "polarity": "REJECTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "REJECTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 42,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regression_missing_stage",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "missing or unrecognized explicit temporal marker",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "REMAINDER"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "REMAINDER"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_bottles",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_bags",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_box_round_classifier",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_ambiguous_round_classifier",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "ambiguous classifier",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "UNKNOWN",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_unit_swap_same_values",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "classifier family",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_unit_swap_reordered",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BAG",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_first_next",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_temporal_reorder",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          },
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 12,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "NEXT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_remaining_swap",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "explicit temporal role",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "FIRST"
+          },
+          {
+            "value": 10,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "REMAINDER"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 10,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "FIRST"
+          },
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "REMAINDER"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_quantity_duplication",
+      "expected": "CONFLICT",
+      "status": "CONFLICT",
+      "reason": "value/polarity multiset",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "REMAINDER"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 8,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_negated_two_counts",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "ambiguous scoped count"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 24,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 42,
+            "polarity": "REJECTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_range",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported numeric relation"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_decimal",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported numeric relation"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_prohibition",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "prohibition needs action scope"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_approx",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported numeric relation"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_identifier",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unparsed digit"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_unrecognized_phase",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "missing or unrecognized explicit temporal marker",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "FIRST"
+          },
+          {
+            "value": 7,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "REMAINDER"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          },
+          {
+            "value": 7,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_two_counts_scoped",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "ambiguous scoped count"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 3,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "FIRST"
+          },
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOX",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_cardinal_malformed",
+      "expected": "ABSTAIN",
+      "status": "ABSTAIN",
+      "reason": "unsupported parse",
+      "source": {
+        "status": "ABSTAIN",
+        "reason": "unsupported cardinal"
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 30,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_word_cardinal",
+      "expected": "COMPATIBLE",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 36,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_noun_change_same_classifier",
+      "expected": "CONFLICT",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_action_change_same_fields",
+      "expected": "CONFLICT",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_unknown_stage_word",
+      "expected": "CONFLICT",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "BOTTLE",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_classifier_alias",
+      "expected": "CONFLICT",
+      "status": "COMPATIBLE",
+      "reason": "supported fields only; no general semantic claim",
+      "source": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      },
+      "target": {
+        "status": "PARSED",
+        "rows": [
+          {
+            "value": 5,
+            "polarity": "ASSERTED",
+            "unit": "GENERIC",
+            "stage": "UNMARKED"
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "total": 30,
+    "correct": 26,
+    "byStatus": {
+      "COMPATIBLE": {
+        "expected": 8,
+        "actual": 12,
+        "correct": 8
+      },
+      "CONFLICT": {
+        "expected": 10,
+        "actual": 6,
+        "correct": 6
+      },
+      "ABSTAIN": {
+        "expected": 12,
+        "actual": 12,
+        "correct": 12
+      }
+    },
+    "wrong": [
+      "new_noun_change_same_classifier",
+      "new_action_change_same_fields",
+      "new_unknown_stage_word",
+      "new_classifier_alias"
+    ]
+  }
+}
