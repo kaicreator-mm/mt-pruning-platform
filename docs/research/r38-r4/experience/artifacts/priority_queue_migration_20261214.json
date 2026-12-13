@@ -1,0 +1,647 @@
+{
+  "scope": "ACTUAL_QUEUE_READBACK",
+  "manifest": [
+    {
+      "key": "numeric",
+      "old_dir": "r38r4-numeric-contrast-20261214-v2",
+      "old_unit": "el03-r38-r4-numeric-contrast-v2.service",
+      "old_invocation": "45d99d6165eb4825b24a951f4fbff9c3",
+      "old_source_sha256": "171f6bfc8fdcbecbdfe6c0209563043625f47e6e44996a573c35016ffbb35ab7",
+      "new_dir": "r38r4-numeric-contrast-20261214-v3",
+      "new_batch": "r38r4-numeric-contrast-20261214-v3",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-numeric-contrast-20261214-v3/numeric_contrast_successor.py",
+      "sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\", \"NGRAM\", \"HIERARCHICAL\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "key": "engram",
+      "old_dir": "r38r4-engram-position-20261214-v1",
+      "old_unit": "el03-r38-r4-engram-position-v1.service",
+      "old_invocation": "aeca9459781e4981b6d43c462f03d913",
+      "old_source_sha256": "01c0243bd10adf12194f94705e2cdb7c6f3b18ba79dabbe12057ca8768a234d4",
+      "new_dir": "r38r4-engram-position-20261214-v2",
+      "new_batch": "r38r4-engram-position-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-engram-position-20261214-v2/engram_position.py",
+      "sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+      "preflight_rc": 0,
+      "stdout": "{\"boundary_checks\": [[16, 214, 211], [16, 214, 211], [12, 215, 209], [12, 215, 209], [2, 2357, 25113], [2, 2357, 25113]], \"forward_requests\": 30}\n{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\", \"FULL\", \"PROMPT_ONLY\", \"CONTINUATION_ONLY\", \"MASKED_OFF\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "key": "loop",
+      "old_dir": "r38r4-loop-semantic-20261214-v1",
+      "old_unit": "el03-r38-r4-loop-semantic-v1.service",
+      "old_invocation": "74770c85a27d4250be4cfe1d2d05e093",
+      "old_source_sha256": "9f2720bc55b6db0ebc08881b92902fa2616186e1f2fb3247fa6fb16fe5fa0c6d",
+      "new_dir": "r38r4-loop-semantic-20261214-v2",
+      "new_batch": "r38r4-loop-semantic-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-loop-semantic-20261214-v2/loop_semantic.py",
+      "sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [43, 44, 89, 81], \"cases\": 4, \"target_lengths\": [[57, 51], [47, 47], [8, 8], [9, 9]], \"arms\": [\"BASE\", \"SHARED\", \"PAR_STATE\", \"LOOP_STATE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "key": "native_numeral",
+      "old_dir": "r38r4-native-numeral-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-numeral-v1.service",
+      "old_invocation": "4bbc35f9f3c745d785168da4e5ad23ee",
+      "old_source_sha256": "88b69354bd55ec806e6a351581e7a53cb98e727230d2cfd7658cbf6bdbd46cee",
+      "new_dir": "r38r4-native-numeral-controller-20261214-v2",
+      "new_batch": "r38r4-native-numeral-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-numeral-controller-20261214-v2/native_numeral.py",
+      "sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"a290e648a2e50831b3e41a636faea9e580f2e0a27656e5df1781b51b8209edd2\", \"prompt_lengths\": [48, 46, 108, 88], \"requests\": 12, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    },
+    {
+      "key": "route",
+      "old_dir": "r38r4-numeral-route-20261214-v1",
+      "old_unit": "el03-r38-r4-numeral-route-v1.service",
+      "old_invocation": "dde0c62fb7cd4a4597fdee4fb633bd41",
+      "old_source_sha256": "15b51699b488c2659e84eb6a34fb5214fcb3aa58931e7c74d2535c2351d0d830",
+      "new_dir": "r38r4-numeral-route-20261214-v2",
+      "new_batch": "r38r4-numeral-route-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-numeral-route-20261214-v2/numeral_route.py",
+      "sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+      "preflight_rc": 0,
+      "stdout": "{\"boundary_checks\": [[16, 214, 211], [16, 214, 211], [12, 215, 209], [12, 215, 209], [2, 2357, 25113], [2, 2357, 25113]], \"forward_requests\": 12}\n{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "key": "native_long",
+      "old_dir": "r38r4-native-longtext-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-longtext-v1.service",
+      "old_invocation": "745ad605a3cc41d09c6594150ad8c1f6",
+      "old_source_sha256": "d010ce73c8386037f17245546ca3c39ca370bb00e2bc89fa48fb7f023e11ccaf",
+      "new_dir": "r38r4-native-longtext-controller-20261214-v2",
+      "new_batch": "r38r4-native-longtext-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-longtext-controller-20261214-v2/native_longtext.py",
+      "sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"56702767fea9c3d6d0129ba89d67d6f943b46fa881e66fefb9803849e4d6295f\", \"prompt_lengths\": [70, 286, 84, 392], \"requests\": 12, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    },
+    {
+      "key": "eos",
+      "old_dir": "r38r4-long-eos-20261214-v1",
+      "old_unit": "el03-r38-r4-long-eos-v1.service",
+      "old_invocation": "aa49c417c95e451387491990e20d76d1",
+      "old_source_sha256": "3c5725b4e11183ca5589147f7611ca095c7ad8621b95410bb6f85c23bea4ddb6",
+      "new_dir": "r38r4-long-eos-20261214-v2",
+      "new_batch": "r38r4-long-eos-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-long-eos-20261214-v2/long_eos.py",
+      "sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [84, 75], \"cases\": 2, \"target_lengths\": [353, 383], \"boundaries\": [[145, 243, 352], [52, 188, 285, 382]], \"max_forwards\": 6, \"arms\": [\"BASE\", \"NGRAM\", \"HIERARCHICAL\", \"T01_CE\", \"T01_ERROR_CE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "key": "segment",
+      "old_dir": "r38r4-native-segment-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-segment-v1.service",
+      "old_invocation": "ff2c6ee06abd4414b05024e7d327d241",
+      "old_source_sha256": "b5ec87c662371b546be78d22de8a60e197b3392a7a0de09f7e72d5f9f5d9c990",
+      "new_dir": "r38r4-native-segment-controller-20261214-v2",
+      "new_batch": "r38r4-native-segment-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-segment-controller-20261214-v2/native_segment.py",
+      "sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"01e7cb72c85f529bfe62fdbf3ed138cd3aa2227ac64f2f7c75e023656ddccfd5\", \"prompt_lengths\": [54, 49, 53], \"requests\": 8, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    }
+  ],
+  "migration": {
+    "utc": "2026-12-13T20:59:03.451709+00:00",
+    "current_long_context_batch": "r38r4-long-context-20261213-b05",
+    "old": [
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-numeric-contrast-20261214-v2",
+        "old_unit": "el03-r38-r4-numeric-contrast-v2.service",
+        "old_invocation": "45d99d6165eb4825b24a951f4fbff9c3",
+        "new_batch": "r38r4-numeric-contrast-20261214-v3",
+        "new_source_sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+        "utc": "2026-12-13T20:58:25.016315+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-engram-position-20261214-v1",
+        "old_unit": "el03-r38-r4-engram-position-v1.service",
+        "old_invocation": "aeca9459781e4981b6d43c462f03d913",
+        "new_batch": "r38r4-engram-position-20261214-v2",
+        "new_source_sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+        "utc": "2026-12-13T20:59:02.905734+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-loop-semantic-20261214-v1",
+        "old_unit": "el03-r38-r4-loop-semantic-v1.service",
+        "old_invocation": "74770c85a27d4250be4cfe1d2d05e093",
+        "new_batch": "r38r4-loop-semantic-20261214-v2",
+        "new_source_sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+        "utc": "2026-12-13T20:59:02.995540+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-numeral-20261214-v1",
+        "old_unit": "el03-r38-r4-native-numeral-v1.service",
+        "old_invocation": "4bbc35f9f3c745d785168da4e5ad23ee",
+        "new_batch": "r38r4-native-numeral-20261214-v2",
+        "new_source_sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+        "utc": "2026-12-13T20:59:03.084433+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-numeral-route-20261214-v1",
+        "old_unit": "el03-r38-r4-numeral-route-v1.service",
+        "old_invocation": "dde0c62fb7cd4a4597fdee4fb633bd41",
+        "new_batch": "r38r4-numeral-route-20261214-v2",
+        "new_source_sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+        "utc": "2026-12-13T20:59:03.175121+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-longtext-20261214-v1",
+        "old_unit": "el03-r38-r4-native-longtext-v1.service",
+        "old_invocation": "745ad605a3cc41d09c6594150ad8c1f6",
+        "new_batch": "r38r4-native-longtext-20261214-v2",
+        "new_source_sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+        "utc": "2026-12-13T20:59:03.264525+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-long-eos-20261214-v1",
+        "old_unit": "el03-r38-r4-long-eos-v1.service",
+        "old_invocation": "aa49c417c95e451387491990e20d76d1",
+        "new_batch": "r38r4-long-eos-20261214-v2",
+        "new_source_sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+        "utc": "2026-12-13T20:59:03.353838+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      },
+      {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-segment-20261214-v1",
+        "old_unit": "el03-r38-r4-native-segment-v1.service",
+        "old_invocation": "ff2c6ee06abd4414b05024e7d327d241",
+        "new_batch": "r38r4-native-segment-20261214-v2",
+        "new_source_sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+        "utc": "2026-12-13T20:59:03.443211+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    ]
+  },
+  "events": [
+    {
+      "utc": "2026-12-13T20:57:35.954021+00:00",
+      "event": "PREFLIGHT",
+      "key": "numeric",
+      "old_dir": "r38r4-numeric-contrast-20261214-v2",
+      "old_unit": "el03-r38-r4-numeric-contrast-v2.service",
+      "old_invocation": "45d99d6165eb4825b24a951f4fbff9c3",
+      "old_source_sha256": "171f6bfc8fdcbecbdfe6c0209563043625f47e6e44996a573c35016ffbb35ab7",
+      "new_dir": "r38r4-numeric-contrast-20261214-v3",
+      "new_batch": "r38r4-numeric-contrast-20261214-v3",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-numeric-contrast-20261214-v3/numeric_contrast_successor.py",
+      "sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\", \"NGRAM\", \"HIERARCHICAL\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:39.787436+00:00",
+      "event": "PREFLIGHT",
+      "key": "engram",
+      "old_dir": "r38r4-engram-position-20261214-v1",
+      "old_unit": "el03-r38-r4-engram-position-v1.service",
+      "old_invocation": "aeca9459781e4981b6d43c462f03d913",
+      "old_source_sha256": "01c0243bd10adf12194f94705e2cdb7c6f3b18ba79dabbe12057ca8768a234d4",
+      "new_dir": "r38r4-engram-position-20261214-v2",
+      "new_batch": "r38r4-engram-position-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-engram-position-20261214-v2/engram_position.py",
+      "sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+      "preflight_rc": 0,
+      "stdout": "{\"boundary_checks\": [[16, 214, 211], [16, 214, 211], [12, 215, 209], [12, 215, 209], [2, 2357, 25113], [2, 2357, 25113]], \"forward_requests\": 30}\n{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\", \"FULL\", \"PROMPT_ONLY\", \"CONTINUATION_ONLY\", \"MASKED_OFF\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:43.643658+00:00",
+      "event": "PREFLIGHT",
+      "key": "loop",
+      "old_dir": "r38r4-loop-semantic-20261214-v1",
+      "old_unit": "el03-r38-r4-loop-semantic-v1.service",
+      "old_invocation": "74770c85a27d4250be4cfe1d2d05e093",
+      "old_source_sha256": "9f2720bc55b6db0ebc08881b92902fa2616186e1f2fb3247fa6fb16fe5fa0c6d",
+      "new_dir": "r38r4-loop-semantic-20261214-v2",
+      "new_batch": "r38r4-loop-semantic-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-loop-semantic-20261214-v2/loop_semantic.py",
+      "sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [43, 44, 89, 81], \"cases\": 4, \"target_lengths\": [[57, 51], [47, 47], [8, 8], [9, 9]], \"arms\": [\"BASE\", \"SHARED\", \"PAR_STATE\", \"LOOP_STATE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:47.346023+00:00",
+      "event": "PREFLIGHT",
+      "key": "native_numeral",
+      "old_dir": "r38r4-native-numeral-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-numeral-v1.service",
+      "old_invocation": "4bbc35f9f3c745d785168da4e5ad23ee",
+      "old_source_sha256": "88b69354bd55ec806e6a351581e7a53cb98e727230d2cfd7658cbf6bdbd46cee",
+      "new_dir": "r38r4-native-numeral-controller-20261214-v2",
+      "new_batch": "r38r4-native-numeral-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-numeral-controller-20261214-v2/native_numeral.py",
+      "sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"a290e648a2e50831b3e41a636faea9e580f2e0a27656e5df1781b51b8209edd2\", \"prompt_lengths\": [48, 46, 108, 88], \"requests\": 12, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:51.205359+00:00",
+      "event": "PREFLIGHT",
+      "key": "route",
+      "old_dir": "r38r4-numeral-route-20261214-v1",
+      "old_unit": "el03-r38-r4-numeral-route-v1.service",
+      "old_invocation": "dde0c62fb7cd4a4597fdee4fb633bd41",
+      "old_source_sha256": "15b51699b488c2659e84eb6a34fb5214fcb3aa58931e7c74d2535c2351d0d830",
+      "new_dir": "r38r4-numeral-route-20261214-v2",
+      "new_batch": "r38r4-numeral-route-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-numeral-route-20261214-v2/numeral_route.py",
+      "sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+      "preflight_rc": 0,
+      "stdout": "{\"boundary_checks\": [[16, 214, 211], [16, 214, 211], [12, 215, 209], [12, 215, 209], [2, 2357, 25113], [2, 2357, 25113]], \"forward_requests\": 12}\n{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [41, 41, 42, 41, 79, 67], \"cases\": 6, \"target_lengths\": [[36, 38], [36, 38], [33, 35], [33, 35], [7, 7], [7, 7]], \"arms\": [\"BASE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:54.933956+00:00",
+      "event": "PREFLIGHT",
+      "key": "native_long",
+      "old_dir": "r38r4-native-longtext-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-longtext-v1.service",
+      "old_invocation": "745ad605a3cc41d09c6594150ad8c1f6",
+      "old_source_sha256": "d010ce73c8386037f17245546ca3c39ca370bb00e2bc89fa48fb7f023e11ccaf",
+      "new_dir": "r38r4-native-longtext-controller-20261214-v2",
+      "new_batch": "r38r4-native-longtext-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-longtext-controller-20261214-v2/native_longtext.py",
+      "sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"56702767fea9c3d6d0129ba89d67d6f943b46fa881e66fefb9803849e4d6295f\", \"prompt_lengths\": [70, 286, 84, 392], \"requests\": 12, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:57:58.766632+00:00",
+      "event": "PREFLIGHT",
+      "key": "eos",
+      "old_dir": "r38r4-long-eos-20261214-v1",
+      "old_unit": "el03-r38-r4-long-eos-v1.service",
+      "old_invocation": "aa49c417c95e451387491990e20d76d1",
+      "old_source_sha256": "3c5725b4e11183ca5589147f7611ca095c7ad8621b95410bb6f85c23bea4ddb6",
+      "new_dir": "r38r4-long-eos-20261214-v2",
+      "new_batch": "r38r4-long-eos-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-long-eos-20261214-v2/long_eos.py",
+      "sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"prompt_lengths\": [84, 75], \"cases\": 2, \"target_lengths\": [353, 383], \"boundaries\": [[145, 243, 352], [52, 188, 285, 382]], \"max_forwards\": 6, \"arms\": [\"BASE\", \"NGRAM\", \"HIERARCHICAL\", \"T01_CE\", \"T01_ERROR_CE\"], \"training_steps\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:58:02.468243+00:00",
+      "event": "PREFLIGHT",
+      "key": "segment",
+      "old_dir": "r38r4-native-segment-controller-20261214-v1",
+      "old_unit": "el03-r38-r4-native-segment-v1.service",
+      "old_invocation": "ff2c6ee06abd4414b05024e7d327d241",
+      "old_source_sha256": "b5ec87c662371b546be78d22de8a60e197b3392a7a0de09f7e72d5f9f5d9c990",
+      "new_dir": "r38r4-native-segment-controller-20261214-v2",
+      "new_batch": "r38r4-native-segment-20261214-v2",
+      "source": "/home/cc/.cache/mt-pruning/r38r4-native-segment-controller-20261214-v2/native_segment.py",
+      "sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+      "preflight_rc": 0,
+      "stdout": "{\"status\": \"CPU_PREFLIGHT_PASS\", \"panel_sha256\": \"01e7cb72c85f529bfe62fdbf3ed138cd3aa2227ac64f2f7c75e023656ddccfd5\", \"prompt_lengths\": [54, 49, 53], \"requests\": 8, \"optimizer_updates\": 0, \"model_hash_check\": \"worker\"}\n\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-13T20:58:02.477299+00:00",
+      "event": "STAGED",
+      "count": 8
+    },
+    {
+      "utc": "2026-12-13T20:58:25.016315+00:00",
+      "event": "RECOVERED_SUPERSEDED_RECEIPT",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-numeric-contrast-20261214-v2",
+      "old_unit": "el03-r38-r4-numeric-contrast-v2.service",
+      "old_invocation": "45d99d6165eb4825b24a951f4fbff9c3",
+      "new_batch": "r38r4-numeric-contrast-20261214-v3",
+      "new_source_sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:02.905734+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-engram-position-20261214-v1",
+      "old_unit": "el03-r38-r4-engram-position-v1.service",
+      "old_invocation": "aeca9459781e4981b6d43c462f03d913",
+      "new_batch": "r38r4-engram-position-20261214-v2",
+      "new_source_sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:02.995540+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-loop-semantic-20261214-v1",
+      "old_unit": "el03-r38-r4-loop-semantic-v1.service",
+      "old_invocation": "74770c85a27d4250be4cfe1d2d05e093",
+      "new_batch": "r38r4-loop-semantic-20261214-v2",
+      "new_source_sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.084433+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-native-numeral-20261214-v1",
+      "old_unit": "el03-r38-r4-native-numeral-v1.service",
+      "old_invocation": "4bbc35f9f3c745d785168da4e5ad23ee",
+      "new_batch": "r38r4-native-numeral-20261214-v2",
+      "new_source_sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.175121+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-numeral-route-20261214-v1",
+      "old_unit": "el03-r38-r4-numeral-route-v1.service",
+      "old_invocation": "dde0c62fb7cd4a4597fdee4fb633bd41",
+      "new_batch": "r38r4-numeral-route-20261214-v2",
+      "new_source_sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.264525+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-native-longtext-20261214-v1",
+      "old_unit": "el03-r38-r4-native-longtext-v1.service",
+      "old_invocation": "745ad605a3cc41d09c6594150ad8c1f6",
+      "new_batch": "r38r4-native-longtext-20261214-v2",
+      "new_source_sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.353838+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-long-eos-20261214-v1",
+      "old_unit": "el03-r38-r4-long-eos-v1.service",
+      "old_invocation": "aa49c417c95e451387491990e20d76d1",
+      "new_batch": "r38r4-long-eos-20261214-v2",
+      "new_source_sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.443211+00:00",
+      "event": "SUPERSEDED",
+      "status": "SUPERSEDED_QUEUE_NO_WORKER",
+      "old_batch": "r38r4-native-segment-20261214-v1",
+      "old_unit": "el03-r38-r4-native-segment-v1.service",
+      "old_invocation": "ff2c6ee06abd4414b05024e7d327d241",
+      "new_batch": "r38r4-native-segment-20261214-v2",
+      "new_source_sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+      "lease_acquired": false,
+      "reason": "Owner-approved priority and true dependency migration"
+    },
+    {
+      "utc": "2026-12-13T20:59:03.451928+00:00",
+      "event": "MIGRATION_COMPLETE",
+      "count": 8
+    },
+    {
+      "utc": "2026-12-13T20:59:03.519581+00:00",
+      "event": "WAITING_CURRENT_LONG_CONTEXT",
+      "unit": "el03-r38-r4-long-context-v1.service"
+    }
+  ],
+  "old": [
+    {
+      "unit": "el03-r38-r4-numeric-contrast-v2.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-numeric-contrast-20261214-v2",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-numeric-contrast-20261214-v2",
+        "old_unit": "el03-r38-r4-numeric-contrast-v2.service",
+        "old_invocation": "45d99d6165eb4825b24a951f4fbff9c3",
+        "new_batch": "r38r4-numeric-contrast-20261214-v3",
+        "new_source_sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+        "utc": "2026-12-13T20:58:25.016315+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-engram-position-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-engram-position-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-engram-position-20261214-v1",
+        "old_unit": "el03-r38-r4-engram-position-v1.service",
+        "old_invocation": "aeca9459781e4981b6d43c462f03d913",
+        "new_batch": "r38r4-engram-position-20261214-v2",
+        "new_source_sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+        "utc": "2026-12-13T20:59:02.905734+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-loop-semantic-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-loop-semantic-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-loop-semantic-20261214-v1",
+        "old_unit": "el03-r38-r4-loop-semantic-v1.service",
+        "old_invocation": "74770c85a27d4250be4cfe1d2d05e093",
+        "new_batch": "r38r4-loop-semantic-20261214-v2",
+        "new_source_sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+        "utc": "2026-12-13T20:59:02.995540+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-native-numeral-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-native-numeral-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-numeral-20261214-v1",
+        "old_unit": "el03-r38-r4-native-numeral-v1.service",
+        "old_invocation": "4bbc35f9f3c745d785168da4e5ad23ee",
+        "new_batch": "r38r4-native-numeral-20261214-v2",
+        "new_source_sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+        "utc": "2026-12-13T20:59:03.084433+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-numeral-route-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-numeral-route-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-numeral-route-20261214-v1",
+        "old_unit": "el03-r38-r4-numeral-route-v1.service",
+        "old_invocation": "dde0c62fb7cd4a4597fdee4fb633bd41",
+        "new_batch": "r38r4-numeral-route-20261214-v2",
+        "new_source_sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+        "utc": "2026-12-13T20:59:03.175121+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-native-longtext-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-native-longtext-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-longtext-20261214-v1",
+        "old_unit": "el03-r38-r4-native-longtext-v1.service",
+        "old_invocation": "745ad605a3cc41d09c6594150ad8c1f6",
+        "new_batch": "r38r4-native-longtext-20261214-v2",
+        "new_source_sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+        "utc": "2026-12-13T20:59:03.264525+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-long-eos-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-long-eos-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-long-eos-20261214-v1",
+        "old_unit": "el03-r38-r4-long-eos-v1.service",
+        "old_invocation": "aa49c417c95e451387491990e20d76d1",
+        "new_batch": "r38r4-long-eos-20261214-v2",
+        "new_source_sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+        "utc": "2026-12-13T20:59:03.353838+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    },
+    {
+      "unit": "el03-r38-r4-native-segment-v1.service",
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0"
+      },
+      "old_batch": "r38r4-native-segment-20261214-v1",
+      "lease_seen": false,
+      "terminal": {
+        "status": "SUPERSEDED_QUEUE_NO_WORKER",
+        "old_batch": "r38r4-native-segment-20261214-v1",
+        "old_unit": "el03-r38-r4-native-segment-v1.service",
+        "old_invocation": "ff2c6ee06abd4414b05024e7d327d241",
+        "new_batch": "r38r4-native-segment-20261214-v2",
+        "new_source_sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+        "utc": "2026-12-13T20:59:03.443211+00:00",
+        "lease_acquired": false,
+        "reason": "Owner-approved priority and true dependency migration"
+      }
+    }
+  ],
+  "queue": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "45af924fac8749e198f99351c21de25c",
+    "MainPID": "214622"
+  },
+  "long_context": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "9b31bdea09a046e18def76112890e73d",
+    "MainPID": "53131"
+  },
+  "long_context_result_count": 25,
+  "lease_batch": "r38r4-long-context-20261213-b05",
+  "lease_holder": "mt-r38r4-long-context",
+  "successor_leases": [],
+  "gpu": "11477 MiB, 4668 MiB, 40 %"
+}
