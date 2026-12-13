@@ -1,0 +1,919 @@
+{
+  "scope": "HISTORICAL_R01_NUMERICAL_TRACE_METADATA",
+  "source_job": "job_01M9RQR6PD00MJKKV6HVSJ27CX",
+  "summary": {
+    "summary_keys": [
+      "atol",
+      "comparisons",
+      "formal_r01_pass",
+      "free_generation_requests",
+      "interpretation",
+      "optimizer_updates",
+      "resource",
+      "rows",
+      "status"
+    ],
+    "summary": {
+      "atol": 0.002,
+      "comparisons": [
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.000021338462829589844,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0.000011444091796875,
+                "input": 0.0000133514404296875,
+                "normalized": 0.000002592802047729492,
+                "output": 0.0000133514404296875
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.873353532049805,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.000021338462829589844,
+            "mean_abs": 0.0000031851802759774728,
+            "rms": 0.000004037741291540442
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": false,
+          "resource": {
+            "peak_allocated_mib": 10976.275390625,
+            "peak_reserved_mib": 11096
+          },
+          "rewind_argmax": true,
+          "row_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+          "row_tokens": 253,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.551190012018196
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.0024036169052124023,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0.00042504072189331055,
+                "input": 0.00014400482177734375,
+                "normalized": 0.0002620220184326172,
+                "output": 0.0005674958229064941
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "FULL_SPLIT_DIVERGENCE"
+          },
+          "full_seconds": 4.793571512971539,
+          "full_split": {
+            "above_0p002": 5,
+            "elements": 120832,
+            "max_abs": 0.0024036169052124023,
+            "mean_abs": 0.0002932139323092997,
+            "rms": 0.00037241895915940404
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": true,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11100
+          },
+          "rewind_argmax": true,
+          "row_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+          "row_tokens": 253,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.584990939998534
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.000015854835510253906,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0.000003814697265625,
+                "input": 0.0000057220458984375,
+                "normalized": 0.0000032782554626464844,
+                "output": 0.0000057220458984375
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.734602446027566,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.000015854835510253906,
+            "mean_abs": 0.0000026004504434240516,
+            "rms": 0.000003289077767476556
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": false,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11100
+          },
+          "rewind_argmax": true,
+          "row_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+          "row_tokens": 249,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.467966380994767
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.0000209808349609375,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0.000011444091796875,
+                "input": 0.00000858306884765625,
+                "normalized": 0.0000032782554626464844,
+                "output": 0.00000858306884765625
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.8129123889957555,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.0000209808349609375,
+            "mean_abs": 0.0000032448558613396017,
+            "rms": 0.000004105727839487372
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": true,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11100
+          },
+          "rewind_argmax": true,
+          "row_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+          "row_tokens": 249,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.560361874988303
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.05826771259307861,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": {
+                "layer": 23,
+                "max_abs": 0.0028881728649139404,
+                "stage": "normalized",
+                "visit": 0
+              },
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0.024329185485839844,
+                "input": 0.02421855926513672,
+                "normalized": 0.008922994136810303,
+                "output": 0.0323328971862793
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "FULL_SPLIT_DIVERGENCE"
+          },
+          "full_seconds": 4.868986118002795,
+          "full_split": {
+            "above_0p002": 104443,
+            "elements": 120832,
+            "max_abs": 0.05826771259307861,
+            "mean_abs": 0.009806938469409943,
+            "rms": 0.0123858992010355
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": false,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11100
+          },
+          "rewind_argmax": true,
+          "row_sha256": "838ca429c5d69c3c590c0cb1355c1f6f740d1610d7229a210c29af79fdf6414e",
+          "row_tokens": 227,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.521835119987372
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.000016689300537109375,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0.00001049041748046875,
+                "input": 0.000011444091796875,
+                "normalized": 0.000002041459083557129,
+                "output": 0.000011444091796875
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.955778396048117,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.000016689300537109375,
+            "mean_abs": 0.0000030305752716230927,
+            "rms": 0.000003739143039638293
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": true,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11100
+          },
+          "rewind_argmax": true,
+          "row_sha256": "838ca429c5d69c3c590c0cb1355c1f6f740d1610d7229a210c29af79fdf6414e",
+          "row_tokens": 227,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.7199457960086875
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.000016450881958007812,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0.00000858306884765625,
+                "input": 0.00000476837158203125,
+                "normalized": 0.000002298504114151001,
+                "output": 0.0000133514404296875
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 48,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.7145308360341005,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.000016450881958007812,
+            "mean_abs": 0.0000027230653358856216,
+            "rms": 0.0000034433546716172714
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": false,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11132
+          },
+          "rewind_argmax": true,
+          "row_sha256": "1ead685287af62f4fd4c8650636a5ce4f20b265b5ba7beff36bc6c823afbead5",
+          "row_tokens": 231,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.557359391998034
+        },
+        {
+          "analysis": {
+            "formal_pass": false,
+            "full_split_max_abs": 0.00002002716064453125,
+            "full_split_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0.000010013580322265625,
+                "input": 0.00001049041748046875,
+                "normalized": 0.0000031441450119018555,
+                "output": 0.00001049041748046875
+              }
+            },
+            "interpretation": "First divergence and routing changes are observations, not proof of causation; no product/native acceptance.",
+            "observer_max_abs": 0,
+            "rewind_max_abs": 0,
+            "rewind_trace": {
+              "first_route_set_change": null,
+              "first_stage_over_tolerance": null,
+              "logical_visits": 49,
+              "stage_max_abs": {
+                "attention_residual": 0,
+                "input": 0,
+                "normalized": 0,
+                "output": 0
+              }
+            },
+            "status": "SCOPED_NUMERICAL_MATCH"
+          },
+          "full_seconds": 4.989544162992388,
+          "full_split": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0.00002002716064453125,
+            "mean_abs": 0.0000031922968446451705,
+            "rms": 0.000003989398464909755
+          },
+          "full_split_argmax": true,
+          "observer_argmax": true,
+          "observer_parity": {
+            "full": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            },
+            "max_abs": 0,
+            "split": {
+              "above_0p002": 0,
+              "elements": 120832,
+              "max_abs": 0,
+              "mean_abs": 0,
+              "rms": 0
+            }
+          },
+          "repeat": true,
+          "resource": {
+            "peak_allocated_mib": 10978.646484375,
+            "peak_reserved_mib": 11132
+          },
+          "rewind_argmax": true,
+          "row_sha256": "1ead685287af62f4fd4c8650636a5ce4f20b265b5ba7beff36bc6c823afbead5",
+          "row_tokens": 231,
+          "split_rewind_replay": {
+            "above_0p002": 0,
+            "elements": 120832,
+            "max_abs": 0,
+            "mean_abs": 0,
+            "rms": 0
+          },
+          "split_seconds": 5.691350122040603
+        }
+      ],
+      "formal_r01_pass": false,
+      "free_generation_requests": 0,
+      "interpretation": "Route changes and stage-local divergence are observations, not causal proof; margins re-evaluated on last row only.",
+      "optimizer_updates": 0,
+      "resource": {
+        "peak_allocated_mib": 10978.646484375,
+        "peak_reserved_mib": 11132
+      },
+      "rows": 4,
+      "status": "R4_R01_CAUSAL_TRACE_DIAGNOSTIC_ONLY"
+    },
+    "sha256": "bc48110cf73a5ab13f21a17fa2847a985fe7dac473297cd933de47c2b609439b"
+  },
+  "trace_files": [
+    {
+      "name": "00-0.result.json",
+      "bytes": 67304,
+      "sha256": "bc00d75239e80aacecf3d4309e20ee5a7d6499ea958365ea102148727d2067d3",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "00-1.result.json",
+      "bytes": 68742,
+      "sha256": "b86df2b776b48713fc4ab9ca4dc76c5cbb289030763a4ceffbe177539e074bee",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "01-0.result.json",
+      "bytes": 67411,
+      "sha256": "19b9ba7cf1f2b3b7b61fdbb03092a1d57409262a9ac29b2fa36a7fa76a8fa7e0",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "01-1.result.json",
+      "bytes": 68724,
+      "sha256": "1553810c2ca192ed61c420ba8d6b7e94899c6a57b94e62f303fea774f3876ca1",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "02-0.result.json",
+      "bytes": 67460,
+      "sha256": "84146793eb14acc36fb65b9487dfbb2210509f6c0c2fd6ade68bd623d1600070",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "02-1.result.json",
+      "bytes": 68707,
+      "sha256": "5f73104e42ac0bcc84650077da5e98655b4274018da5c6f86e0bb9e87fa3980b",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "03-0.result.json",
+      "bytes": 67370,
+      "sha256": "d488905020b3b7574058de545390cce23b71ac90d83c2379afe9e7db4e605823",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    },
+    {
+      "name": "03-1.result.json",
+      "bytes": 68800,
+      "sha256": "25267bcf8149efd2f696f7d011bbb7f62460f8ad5e31de97d1e952d7f2b16836",
+      "keys": [
+        "analysis",
+        "full_seconds",
+        "full_split",
+        "full_split_argmax",
+        "observer_argmax",
+        "observer_parity",
+        "per_visit",
+        "repeat",
+        "resource",
+        "rewind_argmax",
+        "rewind_per_visit",
+        "row_sha256",
+        "row_tokens",
+        "split_rewind_replay",
+        "split_seconds"
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "index": 0,
+      "repeat": false,
+      "tokens": 253,
+      "max_abs": 0.000021338462829589844,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 1,
+      "repeat": true,
+      "tokens": 253,
+      "max_abs": 0.0024036169052124023,
+      "above": 5,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 2,
+      "repeat": false,
+      "tokens": 249,
+      "max_abs": 0.000015854835510253906,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 3,
+      "repeat": true,
+      "tokens": 249,
+      "max_abs": 0.0000209808349609375,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 4,
+      "repeat": false,
+      "tokens": 227,
+      "max_abs": 0.05826771259307861,
+      "above": 104443,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": {
+        "layer": 23,
+        "max_abs": 0.0028881728649139404,
+        "stage": "normalized",
+        "visit": 0
+      }
+    },
+    {
+      "index": 5,
+      "repeat": true,
+      "tokens": 227,
+      "max_abs": 0.000016689300537109375,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 6,
+      "repeat": false,
+      "tokens": 231,
+      "max_abs": 0.000016450881958007812,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    },
+    {
+      "index": 7,
+      "repeat": true,
+      "tokens": 231,
+      "max_abs": 0.00002002716064453125,
+      "above": 0,
+      "argmax": true,
+      "observer": 0,
+      "rewind": 0,
+      "route": null,
+      "first_over": null
+    }
+  ]
+}
