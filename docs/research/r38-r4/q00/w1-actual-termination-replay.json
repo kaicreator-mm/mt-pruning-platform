@@ -1,0 +1,334 @@
+{
+  "complete": 17,
+  "incomplete": 3,
+  "pairs": 20,
+  "promotion_eligible": false,
+  "same_outputs": 12,
+  "tasks": {
+    "r38-r4-l01-loop-v1-01": {
+      "comparisons": {
+        "BASE__LOOP_STATE": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": true
+          }
+        },
+        "BASE__PAR_STATE": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": -0.4598075064503817
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": -0.4598075064503817,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        },
+        "BASE__SHARED": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": -8.552741448832535,
+            "zh-my": 0.19895414609111128
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": -8.552741448832535,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0.19895414609111128,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": false,
+            "zh-my": false
+          }
+        }
+      },
+      "digit_flags_by_arm": {
+        "BASE": {
+          "my-zh": false,
+          "zh-my": false
+        },
+        "LOOP_STATE": {
+          "my-zh": false,
+          "zh-my": false
+        },
+        "PAR_STATE": {
+          "my-zh": false,
+          "zh-my": false
+        },
+        "SHARED": {
+          "my-zh": false,
+          "zh-my": false
+        }
+      },
+      "result_sha256": "0d423d6c87a347f2b67359d455686d5236b7eff0d531082ce0a09c3b971f7944"
+    },
+    "r38-r4-m02-memory-v1-01": {
+      "comparisons": {
+        "BASE__HIERARCHICAL": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0.7365240274931999
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0.7365240274931999,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        },
+        "BASE__NGRAM": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0.28154746972744604
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0.28154746972744604,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        },
+        "BASE__UNIGRAM": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": true
+          }
+        },
+        "NGRAM__HIERARCHICAL": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0.45497655776575385
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0.45497655776575385,
+              "incomplete": 0,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        }
+      },
+      "digit_flags_by_arm": {
+        "BASE": {
+          "my-zh": true,
+          "zh-my": false
+        },
+        "HIERARCHICAL": {
+          "my-zh": true,
+          "zh-my": false
+        },
+        "NGRAM": {
+          "my-zh": true,
+          "zh-my": false
+        },
+        "UNIGRAM": {
+          "my-zh": true,
+          "zh-my": false
+        }
+      },
+      "result_sha256": "8d2da9940026cf747984b3b6b2a9444bddecf25aea02214112519ea02ca24cdd"
+    },
+    "r38-r4-t01-error-ce-v1-01": {
+      "comparisons": {
+        "BASE__CE": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 11.060558647569295
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": false,
+              "complete": 0,
+              "diagnostic_mean_delta_complete_pairs": null,
+              "incomplete": 1,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        },
+        "BASE__ERROR_CE": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 11.060558647569295
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": false,
+              "complete": 0,
+              "diagnostic_mean_delta_complete_pairs": null,
+              "incomplete": 1,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": false
+          }
+        },
+        "CE__ERROR_CE": {
+          "diagnostic_delta_by_direction": {
+            "my-zh": 0,
+            "zh-my": 0
+          },
+          "directions": {
+            "my-zh": {
+              "all_complete": true,
+              "complete": 1,
+              "diagnostic_mean_delta_complete_pairs": 0,
+              "incomplete": 0,
+              "pairs": 1
+            },
+            "zh-my": {
+              "all_complete": false,
+              "complete": 0,
+              "diagnostic_mean_delta_complete_pairs": null,
+              "incomplete": 1,
+              "pairs": 1
+            }
+          },
+          "same_output_by_direction": {
+            "my-zh": true,
+            "zh-my": true
+          }
+        }
+      },
+      "digit_flags_by_arm": {
+        "BASE": {
+          "my-zh": false,
+          "zh-my": false
+        },
+        "CE": {
+          "my-zh": false,
+          "zh-my": false
+        },
+        "ERROR_CE": {
+          "my-zh": false,
+          "zh-my": false
+        }
+      },
+      "result_sha256": "8489d89b2853a5a517888260a0a7bb30a5a765cdaeec60b9f2bff60375b97b03"
+    }
+  }
+}

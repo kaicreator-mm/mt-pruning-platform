@@ -1,0 +1,64 @@
+{
+  "scope": "AGGREGATE_ONLY_NO_ROW_ADMISSION",
+  "source_blobs": {
+    "poi": "54b66ee5320051bf830745022d5f5a6bd6b1b1c8",
+    "w1": "0cb2d1e0f5ad74c0a8c5c28bebb663d5d9938fd3"
+  },
+  "w1": {
+    "directions": {
+      "my-zh": {
+        "pairs": 10,
+        "complete": 10,
+        "incomplete": 0,
+        "same_output": 9,
+        "complete_positive": 0,
+        "complete_zero": 9,
+        "complete_negative": 1
+      },
+      "zh-my": {
+        "pairs": 10,
+        "complete": 7,
+        "incomplete": 3,
+        "same_output": 3,
+        "complete_positive": 4,
+        "complete_zero": 2,
+        "complete_negative": 1
+      }
+    },
+    "comparisons_are_not_independent": true,
+    "positive_candidate_qualification": false,
+    "actual_l02_generation_available": false
+  },
+  "poi": {
+    "priority_total": 950,
+    "secondary_reviewed": 495,
+    "structural_only": 144,
+    "remaining": 311,
+    "remaining_source_counts": {
+      "SRC-MIMU-PCODE-V97": 70,
+      "SRC-WIKIDATA": 241
+    },
+    "remaining_context_required": 88,
+    "remaining_context_share": 0.2829581993569132,
+    "remaining_unique_groups": 268,
+    "top3_categories": {
+      "natural_geography": 74,
+      "transport": 68,
+      "village_tract": 47
+    },
+    "top3_count": 189,
+    "top3_share": 0.6077170418006431,
+    "quarantine_unique_surfaces": 2643,
+    "ambiguous_surface_share": 0.05864547862277715,
+    "actual_indexed": 0,
+    "role_assigned": 0,
+    "training_admitted": 0
+  },
+  "checks": {
+    "partition": true,
+    "category_sum": true,
+    "directional_total": true,
+    "complete_total": true,
+    "same_output_total": true
+  }
+}

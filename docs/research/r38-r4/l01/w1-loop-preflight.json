@@ -1,0 +1,81 @@
+{
+  "status": "CPU_PREFLIGHT_PASS_LOCAL_CONTROLLER_WAITING_PREDECESSOR",
+  "cap": {
+    "generation": 8,
+    "steps": 24
+  },
+  "cpu_preflight_sha256": "44296e4f744ca231d85a7decbfb862ab8bbd31354dcd11563dc6945eb8639083",
+  "modules": {
+    "core_panel.py": "95782329eb4d6387fbde9773b8a18d69e93f1e5108605b1555bb5c9b952cdbbd",
+    "l01_loop.py": "29bf5571f78a51adeb1e7b70edd37f241a269ff991db0b794cacdfd7679d7af2",
+    "loop_panel.py": "65947c714f016a7b2906cbe0686685862f16a07c73169618b692783ae7168a83",
+    "quality.py": "11c367441c370f53ca7f58da64887bab66a04b048fdf3331fcc0b6364fb27939"
+  },
+  "notes": "L01 independent of M02 scientific result; wait only for prior controller. Shared exact fit train panel, separate new probe/generation.",
+  "scope": "CORE_LIMITED_RESEARCH_SCREEN",
+  "script_sha256": "29bf5571f78a51adeb1e7b70edd37f241a269ff991db0b794cacdfd7679d7af2",
+  "preflight": {
+    "counts": {
+      "my-zh": 7,
+      "zh-my": 7
+    },
+    "fixture": {
+      "parallel_nonrecurrent_branch": {
+        "finite_gate_gradient": true,
+        "parameters": 18433,
+        "zero_gate_exact": true
+      },
+      "sequential_shared_block": {
+        "finite_gate_gradient": true,
+        "parameters": 18433,
+        "zero_gate_exact": true
+      }
+    }
+  },
+  "panel_counts": {
+    "train": 12,
+    "probe": 4,
+    "generation": 2
+  },
+  "source_blobs": {
+    "l01_loop.py": "df4442271e23343755eea4f69ff805110c755be6",
+    "loop_panel.py": "cfbf2ad3d2f4875d4ebb2982b3551bcf78b6b88d"
+  },
+  "launch_job": "job_01M9Q1A9F400QT63AHS39TT7TG",
+  "readback_job": "job_01M9Q1B35H00Q4T9K304PN6XQV",
+  "snapshot": {
+    "utc": "2026-12-13T06:27:20.055605+00:00",
+    "units": {
+      "el03-r38-r4-w1-memory-v1": "ActiveState=active\nInvocationID=8727904166b74a5a8de6453843242ca3\nMainPID=3926296",
+      "r38-r4-m02-memory-v1-01": "ActiveState=active\nInvocationID=0452e0265ea14fb282007b9b00a4eec5\nMainPID=3927305",
+      "el03-r38-r4-w1-loop-v1": "ActiveState=active\nInvocationID=90f38e7a45a84ffe895c176c241c6601\nMainPID=3928702",
+      "r38-r4-l01-loop-v1-01": "ActiveState=inactive\nInvocationID=\nMainPID=0"
+    },
+    "gpu": "11425 MiB, 4720 MiB, 35 %",
+    "progress": {
+      "BASE": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_local_texts": 1
+      },
+      "UNIGRAM": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_local_texts": 0
+      },
+      "NGRAM": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_local_texts": 0
+      },
+      "HIERARCHICAL": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_local_texts": 0
+      }
+    },
+    "worker_terminal": null
+  },
+  "shared_source": "scripts/r38_r4/m02/w1_memory/{quality.py,core_panel.py}",
+  "base_matched_loop_sha256": "4bad225ee64cd1810c9f733734413f6fa6e8274aaa9c58764cdc5188149f6660"
+}

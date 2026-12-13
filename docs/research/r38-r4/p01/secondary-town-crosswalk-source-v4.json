@@ -1,0 +1,41 @@
+{
+  "source": "Open Admin Data Myanmar Administrative Divisions",
+  "repository": "https://github.com/open-admin-data/myanmar-administrative-divisions",
+  "commit": "1f962897a457070e8638bfbcc1217bd725bed8b1",
+  "file": "data/all-township.json",
+  "blob": "02a4eee45191c94550ddc845fdeb86bb658a493e",
+  "license_blob": "10f443544a236a841a885a12259dda793e6c5ec1",
+  "declared_license": "CC-BY-4.0 (publisher declaration, copyright 2026 jakkrapongt)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_count": 491,
+  "selected_count": 47,
+  "selection": "Ancestors[0].id in MMR002, MMR004, MMR011; source order; id, English/local name, parent ID/English name, region ID.",
+  "extract_fnv1a_utf16": "cd874b50",
+  "extract_sha256": "02a0829066b9cade3bcfdfa9ae3d3b4144e01de7c2c1a253105188e293d2d51c",
+  "authority": "Secondary level label and source codes are observations, not proof of entity type, official row identity, independent lineage, underlying rights, or Chinese labels.",
+  "regions": {
+    "Kayah": "MMR002",
+    "Chin": "MMR004",
+    "Mon": "MMR011"
+  },
+  "input_archive_sha256": "fa0ee598f67d5158f5b779bfdedab22abf5887e9d94403c8b9cb28bb53e5b5a8",
+  "previous_reviewed": 289,
+  "expected_new_rows": 37,
+  "previous_archives": [
+    {
+      "sha256": "fa1cac1e1027a59b76990fb2da2ab37f380b57ee7a354f95d82a53a77531b36f",
+      "member_basename": "admin-crosswalk.jsonl",
+      "rows": 93
+    },
+    {
+      "sha256": "677875ef440a5124ca1b3f9c4cdd77275971cca5d5d318e0ddc27e9efe47c917",
+      "member_basename": "town-crosswalk.jsonl",
+      "rows": 106
+    },
+    {
+      "sha256": "04c442f83ef77d236da1fb9285bcfad67d3d1fc4a84c284a3a662f4628b30022",
+      "member_basename": "town-crosswalk.jsonl",
+      "rows": 90
+    }
+  ]
+}

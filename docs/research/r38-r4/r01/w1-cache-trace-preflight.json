@@ -1,0 +1,125 @@
+{
+  "status": "CPU_PREFLIGHT_PASS_LOCAL_CONTROLLER_WAITING",
+  "cap": {
+    "generation": 0,
+    "repeat_modes": 2,
+    "steps": 0,
+    "technical_rows": 4
+  },
+  "cpu_preflight_sha256": "1e316a6e462773764fe59ebe1ecf726a1f8653a1cc4c5508aed6182a56eb732c",
+  "modules": {
+    "r01_trace.py": "f8507d1c746b564d8d9ec43b4bf2f80c3906c15e90b8ab6bbfd9f4d5ea0f0a18",
+    "technical_panel.py": "30997cb7503752ff55a6ed6c27c9f19083d282b0c0cb9e1fcb08a11312454295",
+    "test_trace_analysis.py": "95a03a1414a32f8ae0aa8d332d0544e0393bc4586ef898538ea762833f912501",
+    "trace_analysis.py": "98739f175a13b579c5dada64cb68e323d7ad09836f22b7a188accbf5fd02f719",
+    "traced_cache.py": "19cbae080331d7f622484acda1d87723abc39b3d5403b3a7b2fc226be97733ca"
+  },
+  "notes": "FP32 per-visit observation, observer full/split parity, rewind replay; no precision relaxation, wait for both controllers without GPU lease.",
+  "scope": "R01_TECHNICAL_TRACE_ONLY",
+  "script_sha256": "f8507d1c746b564d8d9ec43b4bf2f80c3906c15e90b8ab6bbfd9f4d5ea0f0a18",
+  "preflight": {
+    "observer_import": true,
+    "rows": [
+      {
+        "direction": "my-zh",
+        "token_record_sha256": "1f224a795fa5fc12c8dc65282605f443699a854ab7387bdd066eabc18c14fc3d",
+        "tokens": 253
+      },
+      {
+        "direction": "zh-my",
+        "token_record_sha256": "7aeabf30c5d1aa0a25ee5328d46aa344e96c5fb2d517015eacd03ce90dbfce77",
+        "tokens": 249
+      },
+      {
+        "direction": "my-zh",
+        "token_record_sha256": "838ca429c5d69c3c590c0cb1355c1f6f740d1610d7229a210c29af79fdf6414e",
+        "tokens": 227
+      },
+      {
+        "direction": "zh-my",
+        "token_record_sha256": "1ead685287af62f4fd4c8650636a5ce4f20b265b5ba7beff36bc6c823afbead5",
+        "tokens": 231
+      }
+    ]
+  },
+  "test_count": 12,
+  "source_blobs": {
+    "r01_trace.py": "1a2d7647b1618f33d60903b70d34b12e1422e900",
+    "technical_panel.py": "78bd5c81f552f40ffd991735031b7c9498d5824f",
+    "test_trace_analysis.py": "70e8928b9cfbe01d397baeb7e798424eb873766f",
+    "trace_analysis.py": "8984af9df7406f55745affb1864cab548468540a",
+    "traced_cache.py": "1687074feb846df29adaabe32cabb7a26f9f005e"
+  },
+  "launch_job": "job_01M9Q1ZRSR00XE420W2R4NVKTW",
+  "readback_job": "job_01M9Q20KJE002XYVXRVCC4BAWF",
+  "snapshot": {
+    "utc": "2026-12-13T06:39:03.783681+00:00",
+    "gpu": "11529 MiB, 4616 MiB, 32 %",
+    "units": {
+      "el03-r38-r4-w1-memory-v1": "ActiveState=active\nInvocationID=8727904166b74a5a8de6453843242ca3\nMainPID=3926296",
+      "r38-r4-m02-memory-v1-01": "ActiveState=active\nInvocationID=0452e0265ea14fb282007b9b00a4eec5\nMainPID=3927305",
+      "el03-r38-r4-w1-loop-v1": "ActiveState=active\nInvocationID=90f38e7a45a84ffe895c176c241c6601\nMainPID=3928702",
+      "r38-r4-l01-loop-v1-01": "ActiveState=inactive\nInvocationID=\nMainPID=0",
+      "el03-r38-r4-w1-cache-trace-v1": "ActiveState=active\nInvocationID=412e10a0d9f54ebe9eb09cb03e19cbe4\nMainPID=3937685",
+      "r38-r4-r01-cache-trace-v1-01": "ActiveState=inactive\nInvocationID=\nMainPID=0"
+    },
+    "progress": {
+      "BASE": {
+        "updates": 0,
+        "generation_results": 2,
+        "generation_texts": 2
+      },
+      "UNIGRAM": {
+        "updates": 4,
+        "generation_results": 0,
+        "generation_texts": 0
+      },
+      "NGRAM": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_texts": 0
+      },
+      "HIERARCHICAL": {
+        "updates": 0,
+        "generation_results": 0,
+        "generation_texts": 0
+      }
+    },
+    "baseline": [
+      {
+        "capped": false,
+        "chrfpp": 32.60097226176857,
+        "digit_multiset_diff": true,
+        "direction": "my-zh",
+        "eos": true,
+        "exact": false,
+        "generated_tokens": 13,
+        "group_sha256": "16658339771f35c5b6e78ee4b937b4720fdcf7edb442a6aa1de57215f5062fc3",
+        "hypothesis_sha256": "48927848e9913fcbc30c5df62a61eb8b235b104ed0d6e6ce8e9dbad51a35d4c3",
+        "prompt_tokens": 165,
+        "reference_sha256": "874e5c6dd66a696d3881cc8ff60e3d5f0a395632890030c288f705f7ae80bcc2",
+        "response_tokens": 15,
+        "seconds": 61.91785828600405,
+        "semantic_status": "PENDING_SOURCE_GROUNDED_REVIEW",
+        "token_record_sha256": "f50d22118d23342e046c7cfb3c6955f4ca7eeff007179cd6ac0843f3af7aee89"
+      },
+      {
+        "capped": false,
+        "chrfpp": 23.00837712086708,
+        "digit_multiset_diff": false,
+        "direction": "zh-my",
+        "eos": true,
+        "exact": false,
+        "generated_tokens": 137,
+        "group_sha256": "e3d9fbf888a327b3778b8329840aefa8bfe2f5d91d5060f9881ce264fbd00b67",
+        "hypothesis_sha256": "e3fc70857de9c853bb700f0313cd8c6a4c85e9543e368d21f1cffcca8f5983b9",
+        "prompt_tokens": 52,
+        "reference_sha256": "8acaf75fe87cccfbd62ab7840e71473bf7d8110d772199e758d02471b3889720",
+        "response_tokens": 135,
+        "seconds": 619.1530996109941,
+        "semantic_status": "PENDING_SOURCE_GROUNDED_REVIEW",
+        "token_record_sha256": "8e9cbbb72b0464f49d4d694dcba37b7195859ffb651a42d4bf2e9bd28defe511"
+      }
+    ]
+  }
+}
