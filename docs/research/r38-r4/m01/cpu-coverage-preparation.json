@@ -1,0 +1,313 @@
+{
+  "arms": {
+    "HIERARCHICAL": {
+      "collision_slots": [
+        14,
+        16,
+        20,
+        45
+      ],
+      "occupied_slots": [
+        416,
+        414,
+        989,
+        1859
+      ],
+      "orders": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "parameter_table_geometry_unchanged": true,
+      "probe": {
+        "my-zh": {
+          "all_heads_missing_positions": 51,
+          "collision_safe_hits": [
+            20,
+            20,
+            4,
+            4
+          ],
+          "exact_hits": [
+            21,
+            21,
+            4,
+            4
+          ],
+          "higher_order_safe_positions": 4,
+          "occupied_slot_hits": [
+            24,
+            23,
+            7,
+            7
+          ],
+          "response_prediction_positions": 72,
+          "support_ge2_hits": [
+            16,
+            15,
+            4,
+            4
+          ],
+          "unigram_only_fallback_positions": 17
+        },
+        "zh-my": {
+          "all_heads_missing_positions": 3,
+          "collision_safe_hits": [
+            517,
+            527,
+            479,
+            346
+          ],
+          "exact_hits": [
+            562,
+            562,
+            520,
+            362
+          ],
+          "higher_order_safe_positions": 512,
+          "occupied_slot_hits": [
+            562,
+            562,
+            521,
+            371
+          ],
+          "response_prediction_positions": 565,
+          "support_ge2_hits": [
+            517,
+            527,
+            440,
+            271
+          ],
+          "unigram_only_fallback_positions": 50
+        }
+      },
+      "sizes": [
+        8192,
+        8192,
+        32768,
+        32768
+      ],
+      "train_distinct_keys": [
+        430,
+        430,
+        1009,
+        1905
+      ]
+    },
+    "NGRAM": {
+      "collision_slots": [
+        63,
+        52,
+        62,
+        45
+      ],
+      "occupied_slots": [
+        941,
+        957,
+        1842,
+        1859
+      ],
+      "orders": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "parameter_table_geometry_unchanged": true,
+      "probe": {
+        "my-zh": {
+          "all_heads_missing_positions": 68,
+          "collision_safe_hits": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "exact_hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "higher_order_safe_positions": 4,
+          "occupied_slot_hits": [
+            13,
+            10,
+            9,
+            7
+          ],
+          "response_prediction_positions": 72,
+          "support_ge2_hits": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "unigram_only_fallback_positions": 0
+        },
+        "zh-my": {
+          "all_heads_missing_positions": 47,
+          "collision_safe_hits": [
+            466,
+            452,
+            345,
+            346
+          ],
+          "exact_hits": [
+            520,
+            520,
+            362,
+            362
+          ],
+          "higher_order_safe_positions": 518,
+          "occupied_slot_hits": [
+            526,
+            527,
+            377,
+            371
+          ],
+          "response_prediction_positions": 565,
+          "support_ge2_hits": [
+            430,
+            413,
+            270,
+            271
+          ],
+          "unigram_only_fallback_positions": 0
+        }
+      },
+      "sizes": [
+        8192,
+        8192,
+        32768,
+        32768
+      ],
+      "train_distinct_keys": [
+        1009,
+        1009,
+        1905,
+        1905
+      ]
+    },
+    "UNIGRAM": {
+      "collision_slots": [
+        14,
+        16,
+        4,
+        7
+      ],
+      "occupied_slots": [
+        416,
+        414,
+        426,
+        423
+      ],
+      "orders": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "parameter_table_geometry_unchanged": true,
+      "probe": {
+        "my-zh": {
+          "all_heads_missing_positions": 51,
+          "collision_safe_hits": [
+            20,
+            20,
+            21,
+            21
+          ],
+          "exact_hits": [
+            21,
+            21,
+            21,
+            21
+          ],
+          "higher_order_safe_positions": 0,
+          "occupied_slot_hits": [
+            24,
+            23,
+            21,
+            22
+          ],
+          "response_prediction_positions": 72,
+          "support_ge2_hits": [
+            16,
+            15,
+            16,
+            16
+          ],
+          "unigram_only_fallback_positions": 21
+        },
+        "zh-my": {
+          "all_heads_missing_positions": 3,
+          "collision_safe_hits": [
+            517,
+            527,
+            557,
+            555
+          ],
+          "exact_hits": [
+            562,
+            562,
+            562,
+            562
+          ],
+          "higher_order_safe_positions": 0,
+          "occupied_slot_hits": [
+            562,
+            562,
+            562,
+            562
+          ],
+          "response_prediction_positions": 565,
+          "support_ge2_hits": [
+            517,
+            527,
+            557,
+            555
+          ],
+          "unigram_only_fallback_positions": 562
+        }
+      },
+      "sizes": [
+        8192,
+        8192,
+        32768,
+        32768
+      ],
+      "train_distinct_keys": [
+        430,
+        430,
+        430,
+        430
+      ]
+    }
+  },
+  "bundle_sha256": "dafc54e59c45da0322350cd01a06a35b11e9ab22d9689535acd6fdd63a74d8ef",
+  "generation_requests": 0,
+  "independent_quality": false,
+  "optimizer_updates": 0,
+  "panel_sha256": "5386cacedf0d3324430b279577cdebc8dac034adc6681bfd282cb29ab5057ff3",
+  "parameters": 3147776,
+  "poi_rows": 0,
+  "probe_rows": 8,
+  "scope": "REPLAY_PRIOR_CORE_LIMITED_FIT_PANEL_ONLY",
+  "seed": 20261211,
+  "source_sha256": "7e8fb705ccca55b346e6453b4ab9f22e6b2ddc6618f18b7ede37e37da510cea6",
+  "status": "CPU_PREPARATION_COMPLETE_NOT_R4_ACTIVATION",
+  "tag_index_note": "Proposed fixed uint64 tag + uint32 count per slot with collision sentinel; not a deployed binary. Collisions explicitly abstain; include index bytes in final inventory.",
+  "tag_index_proposed_overhead_bytes": 983040,
+  "tests": {
+    "causal_split_all_cuts": true,
+    "collision_abstention": true,
+    "eos_reset": true,
+    "future_independence": true,
+    "minimum_support": true,
+    "segment_reset": true
+  },
+  "train_rows": 24,
+  "gateway_job": "job_01M9Q0DBBF0084S2AX6P3MKFBG"
+}
