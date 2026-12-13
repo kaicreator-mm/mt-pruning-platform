@@ -114,3 +114,4 @@ def main():
     report={"status":"CPU_PREPARATION_COMPLETE_NOT_R4_ACTIVATION","scope":"REPLAY_PRIOR_CORE_LIMITED_FIT_PANEL_ONLY","bundle_sha256":ticket["bundle_sha256"],"panel_sha256":digest(panel),"source_sha256":digest(Path(__file__)),"train_rows":len(train),"probe_rows":len(probe),"seed":b["plan"]["seed"],"tests":self_test(),"arms":{name:measure(train,probe,orders,b["plan"]["seed"]) for name,orders in [("UNIGRAM",(1,1,1,1)),("NGRAM",(2,2,3,3)),("HIERARCHICAL",(1,1,2,3))]},"parameters":3147776,"tag_index_proposed_overhead_bytes":81920*8+81920*4,"tag_index_note":"Proposed fixed uint64 tag + uint32 count per slot with collision sentinel; not a deployed binary. Collisions explicitly abstain; include index bytes in final inventory.","optimizer_updates":0,"generation_requests":0,"poi_rows":0,"independent_quality":False}
     print(json.dumps(report,sort_keys=True))
 if __name__=="__main__":main()
+
