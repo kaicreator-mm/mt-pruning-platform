@@ -16,7 +16,7 @@ def read(p):return json.loads(p.read_text())
 def write(p,v):
     with p.open('x') as f:json.dump(v,f,ensure_ascii=False,allow_nan=False);f.write('\n')
 def log(v):
-    v=dict(utc=now(),**v)
+    v={'utc':now(),**v}
     with (Q/'events.ndjson').open('a') as f:f.write(json.dumps(v,ensure_ascii=False)+'\n');f.flush();os.fsync(f.fileno())
     print(json.dumps(v,ensure_ascii=False),flush=True)
 def show(u):
@@ -96,7 +96,8 @@ def migrate():
     old=[]
     for s,rec in zip(SPEC,m):
         t=R/s[2]/'terminal.json'
-        if t.exists():old.append(read(t));continue
+        if t.exists():
+            record=read(t);old.append(record);log(dict(event='RECOVERED_SUPERSEDED_RECEIPT',**record));continue
         b,st=old_check(s);v=lease();need(v['batch']==initial['batch'] and v['holder']==initial['holder'],'lease changed before cancellation')
         # Freeze only the exact waiting controller main PID, not the active GPU worker or a process group.
         # Verify no acquired lease and no child process before stopping the exact waiting unit.
