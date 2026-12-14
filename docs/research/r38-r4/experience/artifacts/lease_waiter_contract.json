@@ -1,0 +1,126 @@
+{
+  "scope": "PROPOSED_LEASE_CLASSIFICATION_CONTRACT_CPU_ONLY",
+  "rows": [
+    {
+      "id": "registered_waiter",
+      "expected": "ELIGIBLE_FOR_EXISTING_ATOMIC_LEASE_ACQUISITION",
+      "actual": "ELIGIBLE_FOR_EXISTING_ATOMIC_LEASE_ACQUISITION"
+    },
+    {
+      "id": "empty_process_inventory",
+      "expected": "ELIGIBLE_FOR_EXISTING_ATOMIC_LEASE_ACQUISITION",
+      "actual": "ELIGIBLE_FOR_EXISTING_ATOMIC_LEASE_ACQUISITION"
+    },
+    {
+      "id": "unregistered_waiter",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "pid_reuse",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "wrong_parent",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "parent_reused",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "changed_source",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "wrong_invocation",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "wrong_cgroup",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "worker_argument",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "controller_submitting",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "compute_child",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "extra_unknown_process",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "missing_identity",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    },
+    {
+      "id": "incomplete_inventory",
+      "expected": "HOLD_INVENTORY",
+      "actual": "HOLD_INVENTORY"
+    },
+    {
+      "id": "gpu_memory",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "gpu_app",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "held_lock",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "active_lease",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "active_compute_unit",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "low_disk",
+      "expected": "HOLD_CAPACITY",
+      "actual": "HOLD_CAPACITY"
+    },
+    {
+      "id": "busy_cpu",
+      "expected": "HOLD_CAPACITY",
+      "actual": "HOLD_CAPACITY"
+    },
+    {
+      "id": "unknown_gpu",
+      "expected": "HOLD_RESOURCE",
+      "actual": "HOLD_RESOURCE"
+    },
+    {
+      "id": "stale_controller",
+      "expected": "HOLD_PROCESS",
+      "actual": "HOLD_PROCESS"
+    }
+  ],
+  "pass": 24
+}
