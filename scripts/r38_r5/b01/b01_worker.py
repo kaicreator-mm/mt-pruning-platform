@@ -32,7 +32,7 @@ RANK, ALPHA = 8, 16
 LR, WEIGHT_DECAY = 0.0001, 0.01
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v2', 'generate': 'r38-r5-b01-generate-v1'}
+BATCHES = {'train': 'r38-r5-b01-train-v3', 'generate': 'r38-r5-b01-generate-v1'}
 TRAIN_BATCH = BATCHES['train']
 
 
@@ -324,6 +324,7 @@ def main():
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
     args = parser.parse_args()
+    args.batch = BATCHES[args.phase]
     args.arms = [a for a in args.arms.split(',') if a]
     if args.phase == 'train':
         args.arms = []
