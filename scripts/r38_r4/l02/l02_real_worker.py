@@ -1,11 +1,10 @@
 """L02 CORE_LIMITED real-fit four-arm training entry.
 
 The controller observes the shared V100 lease and starts one bounded worker.
-The implementation binds the historical L01/M02 development panel, pinned
-Fusion GGUF bridge and matched adapters only after a future affected-contract
-revision. Current Issue #30 ALT110 exclusion makes both phases fail closed.
-This is fit-only research, not Fresh, Retention, independent quality or product
-qualification.
+The worker binds the historical L01/M02 development panel, pinned Fusion GGUF
+bridge and matched adapters under the Owner's explicit 2026-12-15 ALT110
+fine-tuning authorization. This is fit-only research, not Fresh, Retention,
+independent quality or product qualification.
 """
 import argparse
 import hashlib
@@ -30,16 +29,16 @@ OUT = ROOT / BATCH
 HOLDER = l02_worker.HOLDER
 PROJECT = l02_worker.PROJECT
 SEED = 20261211
-# Issue #30 comments 7674716760 and 7674759141 supersede the earlier ALT110
-# reuse proposal. A future explicit affected-contract revision is required.
-ALT110_NEW_TRAINING_ADMITTED = False
+# The Owner's explicit 2026-12-15 instruction "使用 ALT 数据微调" reauthorizes
+# the existing ALT110 CORE_LIMITED panel for this bounded L02 experiment only.
+ALT110_NEW_TRAINING_ADMITTED = True
+DATA_AUTHORITY = 'OWNER_20261215_USE_ALT_DATA_FINE_TUNE_L02_CORE_LIMITED'
 
 
 def require_current_data_scope():
     if not ALT110_NEW_TRAINING_ADMITTED:
-        raise RuntimeError(
-            'DATA_SCOPE_HOLD: no new ALT110 training under Issue #30 '
-            'comments 7674716760 and 7674759141')
+        raise RuntimeError('DATA_SCOPE_HOLD: ALT110 training is not admitted')
+    return DATA_AUTHORITY
 
 
 def canonical(value):
@@ -105,6 +104,8 @@ def real_panel():
         'panel_sha256': panel_sha,
         'panel_reuse': 'EXACT_L01_M02_FIT_ONLY_DEVELOPMENT',
         'eligible_scope': 'CORE_LIMITED',
+        'data_authority': require_current_data_scope(),
+        'alt110_training_admitted': True,
         'independent_quality': False,
     }
     metadata = {

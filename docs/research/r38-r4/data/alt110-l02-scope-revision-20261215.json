@@ -1,0 +1,33 @@
+{
+  "schema": "mt-pruning/r38-r4-data-scope-revision/v1",
+  "status": "OWNER_AUTHORIZED_L02_CORE_LIMITED_REAL_FIT_READY",
+  "authority": "OWNER_20261215_USE_ALT_DATA_FINE_TUNE",
+  "owner_instruction": "使用 ALT 数据微调",
+  "supersedes_for_this_bounded_batch_only": [
+    "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7674716760",
+    "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7674759141"
+  ],
+  "scope": {
+    "dag_node": "L02",
+    "dataset": "ALT110_EXISTING_CORE_LIMITED",
+    "train_samples": 12,
+    "probe_samples": 4,
+    "generation_samples": 2,
+    "panel_reuse": "EXACT_L01_M02_DEVELOPMENT_PANEL",
+    "panel_sha256": "f8c77d4cc01feda11502914e949ce6d07f8fe94d5a50bb07c5725063a2eeaf0d",
+    "optimizer_updates_this_batch": 24,
+    "free_generation_requests_this_batch": 8,
+    "independent_quality": false,
+    "fresh_or_retention_role": false,
+    "promotion_authority": false
+  },
+  "unchanged_exclusions": {
+    "FT120": "HOLD",
+    "Native200": "PROTECTED_NO_TRAIN_NO_TUNING",
+    "issue_13": "PROTECTED_NO_TRAIN_NO_TUNING",
+    "new_synthetic_candidates": "CANDIDATE_ONLY_NOT_ADMITTED",
+    "POI": "UNCHANGED"
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "execution": "V100 shared four-lock lease, one bounded worker, 24 real updates plus 8 real generations; no automatic expansion"
+}
