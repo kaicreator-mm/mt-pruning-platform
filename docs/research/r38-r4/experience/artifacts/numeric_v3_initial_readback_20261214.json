@@ -1,0 +1,204 @@
+{
+  "scope": "PARTIAL_ACTUAL_NUMERIC_DIAGNOSTIC_NO_FINAL_VERDICT",
+  "source_job": "job_01M9SJ6CCN000C82H0DSVSPYNS",
+  "utc": "2026-12-14T06:00:19.339251+00:00",
+  "rows": [
+    {
+      "file": "00-BASE.result.json",
+      "sha256": "77ef65aedfbed6d280c959fa250b0cce14b6b2814317327781379d7c570ce382",
+      "record": {
+        "case": 0,
+        "direction": "zh-my",
+        "family": "zh_words_36",
+        "arm": "BASE",
+        "alternatives": [
+          {
+            "label": "correct",
+            "tokens": 36,
+            "sum_logp": -6.60535813998149,
+            "mean_logp": -0.1834821705550414,
+            "content_mean_logp": -0.1887243241450051,
+            "eos_logp": -0.000006794906312279636,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.393845558166504,
+            "top1_correct": 33
+          },
+          {
+            "label": "wrong",
+            "tokens": 38,
+            "sum_logp": -7.574041849172318,
+            "mean_logp": -0.19931689076769257,
+            "content_mean_logp": -0.20470356634730805,
+            "eos_logp": -0.000009894321920000948,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.464811325073242,
+            "top1_correct": 35
+          }
+        ],
+        "mean_margin": 0.01583472021265117,
+        "sum_margin": 0.9686837091908274,
+        "content_margin": 0.015979242202302957
+      }
+    },
+    {
+      "file": "00-HIERARCHICAL.result.json",
+      "sha256": "cdd61e78fa6baab661e33e29ff926b8da08d78d14953dbc7c8526ee905eb5a83",
+      "record": {
+        "case": 0,
+        "direction": "zh-my",
+        "family": "zh_words_36",
+        "arm": "HIERARCHICAL",
+        "alternatives": [
+          {
+            "label": "correct",
+            "tokens": 36,
+            "sum_logp": -6.361793157689135,
+            "mean_logp": -0.17671647660247597,
+            "content_mean_logp": -0.18176533486881194,
+            "eos_logp": -0.000006437280717364047,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.120732307434082,
+            "top1_correct": 33
+          },
+          {
+            "label": "wrong",
+            "tokens": 38,
+            "sum_logp": -7.706131920273037,
+            "mean_logp": -0.20279294527034308,
+            "content_mean_logp": -0.20827361337474892,
+            "eos_logp": -0.00000822540732769994,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.230151176452637,
+            "top1_correct": 35
+          }
+        ],
+        "mean_margin": 0.026076468667867114,
+        "sum_margin": 1.3443387625839023,
+        "content_margin": 0.026508278505936983
+      }
+    },
+    {
+      "file": "00-NGRAM.result.json",
+      "sha256": "3fb61390467df6c8d6fd9bde9ff62ab79eb1d2eecb4c65e6546a731e75d5d3e4",
+      "record": {
+        "case": 0,
+        "direction": "zh-my",
+        "family": "zh_words_36",
+        "arm": "NGRAM",
+        "alternatives": [
+          {
+            "label": "correct",
+            "tokens": 36,
+            "sum_logp": -6.342324965636635,
+            "mean_logp": -0.17617569348990653,
+            "content_mean_logp": -0.1812091314638045,
+            "eos_logp": -0.000005364403477869928,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -9.002968788146973,
+            "top1_correct": 32
+          },
+          {
+            "label": "wrong",
+            "tokens": 38,
+            "sum_logp": -7.645196218312776,
+            "mean_logp": -0.2011893741661257,
+            "content_mean_logp": -0.20662672828574294,
+            "eos_logp": -0.000007271740287251305,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.589338302612305,
+            "top1_correct": 35
+          }
+        ],
+        "mean_margin": 0.025013680676219174,
+        "sum_margin": 1.302871252676141,
+        "content_margin": 0.02541759682193845
+      }
+    },
+    {
+      "file": "01-BASE.result.json",
+      "sha256": "928272f8aa9fa2d7b87db5debbe71bfad78fa84e9b4b213a5c058df35162f3c0",
+      "record": {
+        "case": 1,
+        "direction": "zh-my",
+        "family": "zh_digits_36",
+        "arm": "BASE",
+        "alternatives": [
+          {
+            "label": "correct",
+            "tokens": 36,
+            "sum_logp": -2.7635525492801207,
+            "mean_logp": -0.07676534859111446,
+            "content_mean_logp": -0.0789584875905088,
+            "eos_logp": -0.000005483612312673358,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.213983535766602,
+            "top1_correct": 35
+          },
+          {
+            "label": "wrong",
+            "tokens": 38,
+            "sum_logp": -9.628959884661526,
+            "mean_logp": -0.2533936811753033,
+            "content_mean_logp": -0.2602419528458405,
+            "eos_logp": -0.000007629365427419543,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.534497261047363,
+            "top1_correct": 35
+          }
+        ],
+        "mean_margin": 0.17662833258418886,
+        "sum_margin": 6.865407335381406,
+        "content_margin": 0.1812834652553317
+      }
+    },
+    {
+      "file": "01-NGRAM.result.json",
+      "sha256": "451a88b192484322c65cd245c33ff9c16d45c26b075a86a2f0b2090b3f7b2770",
+      "record": {
+        "case": 1,
+        "direction": "zh-my",
+        "family": "zh_digits_36",
+        "arm": "NGRAM",
+        "alternatives": [
+          {
+            "label": "correct",
+            "tokens": 36,
+            "sum_logp": -2.6780834284468256,
+            "mean_logp": -0.07439120634574516,
+            "content_mean_logp": -0.07651651952147794,
+            "eos_logp": -0.000005245195097813848,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.752937316894531,
+            "top1_correct": 35
+          },
+          {
+            "label": "wrong",
+            "tokens": 38,
+            "sum_logp": -10.046998438811897,
+            "mean_logp": -0.26439469575820784,
+            "content_mean_logp": -0.2715403340312642,
+            "eos_logp": -0.000006079655122448457,
+            "eos_rank": 1,
+            "premature_eos_max_logp": -8.705859184265137,
+            "top1_correct": 35
+          }
+        ],
+        "mean_margin": 0.1900034894124627,
+        "sum_margin": 7.368915010365072,
+        "content_margin": 0.1950238145097863
+      }
+    }
+  ],
+  "events": [
+    {
+      "utc": "2026-12-14T05:59:13.890339+00:00",
+      "event": "NEXT",
+      "key": "numeric",
+      "batch": "r38r4-numeric-contrast-20261214-v3",
+      "execution": "IN_PROCESS_STDLIB_CONTROL_PLANE",
+      "source_sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b"
+    }
+  ],
+  "gpu": "11409 MiB, 4736 MiB, 36 %",
+  "terminal": null
+}
