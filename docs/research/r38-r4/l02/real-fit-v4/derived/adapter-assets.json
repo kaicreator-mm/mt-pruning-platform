@@ -1,0 +1,35 @@
+{
+  "all_checkpoint_manifest_sha256": "0145a55c0772d54c06e2da29d0b65032f97a91783f7afed365f07886fcc90b0a",
+  "base_model": {
+    "path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+  },
+  "final_adapters": [
+    {
+      "adapter_class": "output_adapter.OutputAdapter",
+      "adapter_identity": "25e6f80a6e4b15d0a5d79e5daa94a0d24f99e881c21920e992a463f78564c0a9",
+      "arm": "NONREPEAT_ADAPTER",
+      "hidden_size": 2048,
+      "layer": 23,
+      "optimizer_steps": 12,
+      "path": "run/NONREPEAT_ADAPTER/12.pt",
+      "rank": 4,
+      "reload_verified": true,
+      "sha256": "3e655e5928b7f58a1bc0deb200d809d6a931912883a1429eeb48969869d9c969"
+    },
+    {
+      "adapter_class": "output_adapter.OutputAdapter",
+      "adapter_identity": "db29cc6662c22c7550b918813fa06d3450ffb2db734d17bb92fb311269b9ad65",
+      "arm": "REPEAT_ADAPTER",
+      "hidden_size": 2048,
+      "layer": 23,
+      "optimizer_steps": 12,
+      "path": "run/REPEAT_ADAPTER/12.pt",
+      "rank": 4,
+      "reload_verified": true,
+      "sha256": "0b348df502108b897801ab6f318bef4c1eeb37d387a8bc26544bb10d4b7d9e49"
+    }
+  ],
+  "source_commit": "dc37021b2f3ea80e56e543da1a14188265534853",
+  "status": "LOADABLE_RESEARCH_ASSETS_NO_QUALITY_PROMOTION"
+}

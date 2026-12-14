@@ -1,0 +1,51 @@
+{
+  "adapter_assets": [
+    {
+      "adapter_class": "output_adapter.OutputAdapter",
+      "adapter_identity": "25e6f80a6e4b15d0a5d79e5daa94a0d24f99e881c21920e992a463f78564c0a9",
+      "arm": "NONREPEAT_ADAPTER",
+      "hidden_size": 2048,
+      "layer": 23,
+      "optimizer_steps": 12,
+      "path": "run/NONREPEAT_ADAPTER/12.pt",
+      "rank": 4,
+      "reload_verified": true,
+      "sha256": "3e655e5928b7f58a1bc0deb200d809d6a931912883a1429eeb48969869d9c969"
+    },
+    {
+      "adapter_class": "output_adapter.OutputAdapter",
+      "adapter_identity": "db29cc6662c22c7550b918813fa06d3450ffb2db734d17bb92fb311269b9ad65",
+      "arm": "REPEAT_ADAPTER",
+      "hidden_size": 2048,
+      "layer": 23,
+      "optimizer_steps": 12,
+      "path": "run/REPEAT_ADAPTER/12.pt",
+      "rank": 4,
+      "reload_verified": true,
+      "sha256": "0b348df502108b897801ab6f318bef4c1eeb37d387a8bc26544bb10d4b7d9e49"
+    }
+  ],
+  "base_model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "candidate_promotion": false,
+  "decoding": {
+    "eos": 120025,
+    "generation_caps": [
+      69,
+      192
+    ],
+    "strategy": "GREEDY_FULL_PREFIX",
+    "temperature": 0
+  },
+  "identity": {
+    "architecture_sha256": "def1d6b63889424728df1bc657ebc76a5e9c8b5515eb0e33bfc75dfe67058d0e",
+    "decoding_sha256": "fda6f951cc2f9c3dfee4601b8b93cac08418367f449128cdfd61b8fff369abae",
+    "physical_inventory_sha256": "17421ec90b5db18ae02b21785a4985f5b0794fe32659b8c1b6be385a2d8056e8",
+    "policy_sha256": "4c81b2982fe1ff09dea3d77e8af6862c50df8a16abfa76eea56880a0fb34556b",
+    "runtime_sha256": "adc5374c2c8e9f2b04c373b6c4b08db60e78b43c62f7954e6ad99e0aef0376b8",
+    "tokenizer_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+    "weights_manifest_sha256": "0145a55c0772d54c06e2da29d0b65032f97a91783f7afed365f07886fcc90b0a"
+  },
+  "note": "These digests bind the research assets; they are not an F01 freeze or a native runtime/cache qualification.",
+  "runtime_configuration": "scripts/r38_r4/l02/l02_real_worker.py",
+  "status": "PARTIAL_RESEARCH_NOT_F01_NOT_PRODUCT_QUALIFIED"
+}

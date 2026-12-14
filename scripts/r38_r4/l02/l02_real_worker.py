@@ -1,9 +1,9 @@
 """L02 CORE_LIMITED real-fit four-arm training entry.
 
 The controller observes the shared V100 lease and starts one bounded worker.
-The worker binds the historical L01/M02 development panel, pinned Fusion GGUF
-bridge and matched adapters under the Owner's explicit 2026-12-15 ALT110
-fine-tuning authorization. This is fit-only research, not Fresh, Retention,
+The worker binds the exact L01 development panel (whose training subset is
+shared with M02), pinned Fusion GGUF bridge and matched adapters under the
+Owner's explicit 2026-12-15 ALT110 fine-tuning authorization. This is fit-only research, not Fresh, Retention,
 independent quality or product qualification.
 """
 import argparse
@@ -102,7 +102,7 @@ def real_panel():
         'bundle_sha256': ticket['bundle_sha256'],
         'fit_source_sha256': l02_worker.sha256_file(bundle['fit_source']),
         'panel_sha256': panel_sha,
-        'panel_reuse': 'EXACT_L01_M02_FIT_ONLY_DEVELOPMENT',
+        'panel_reuse': 'EXACT_L01_PANEL_M02_TRAIN_SUBSET_ONLY',
         'eligible_scope': 'CORE_LIMITED',
         'data_authority': require_current_data_scope(),
         'alt110_training_admitted': True,

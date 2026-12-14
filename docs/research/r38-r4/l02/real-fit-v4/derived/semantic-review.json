@@ -1,0 +1,37 @@
+{
+  "schema": "mt-pruning/r38-r4-source-grounded-semantic-review/v1",
+  "scope": "TWO_REVEALED_DEVELOPMENT_GENERATIONS_PER_ARM_NOT_INDEPENDENT",
+  "raw_text_policy": "ALT source, reference and hypothesis text remain on V100; public copies retain only hashes and metrics.",
+  "rows": [
+    {
+      "direction": "my-zh",
+      "token_record_sha256": "7d82c0dd8a43fdd3c7c7d8b3a8662eff75a432de7dc31e649453e208632566c4",
+      "source_fact": "Government-internal disagreement has ended; the main current challenge is public opinion.",
+      "BASE": "Semantically acceptable; uses a near-synonymous public-opinion wording.",
+      "BARE_REPEAT": "Matches the reference wording more closely; no new severe error.",
+      "NONREPEAT_ADAPTER": "Byte-identical to BASE; no semantic change.",
+      "REPEAT_ADAPTER": "Byte-identical to BARE_REPEAT; no Adapter-attributable semantic change.",
+      "loop_interaction_chrfpp": 0.0,
+      "severe_error_recovered": false,
+      "new_severe_error": false
+    },
+    {
+      "direction": "zh-my",
+      "token_record_sha256": "6c293b80352a21cf98b039935884028dea8a1a88aec6235dbe6adb8d8e5b10e5",
+      "source_fact": "The source explicitly ranks Russia third and names three people whose scores are counted.",
+      "BASE": "Incorrectly ranks Russia second; persistent severe factual error.",
+      "BARE_REPEAT": "Also ranks Russia second; persistent severe factual error.",
+      "NONREPEAT_ADAPTER": "Byte-identical to BASE and preserves the same rank error.",
+      "REPEAT_ADAPTER": "Still ranks Russia second; only transliteration changes, with no factual recovery.",
+      "loop_interaction_chrfpp": -0.09662717798354947,
+      "severe_error_recovered": false,
+      "new_severe_error_relative_to_base": false
+    }
+  ],
+  "conclusion": "NO_INDEPENDENT_LOOP_GAIN_NO_FACTUAL_RECOVERY_NO_PROMOTION",
+  "complete_eos_rows": 8,
+  "capped_rows": 0,
+  "new_digit_errors": 0,
+  "new_severe_errors_relative_to_base": 0,
+  "persistent_severe_errors": 1
+}

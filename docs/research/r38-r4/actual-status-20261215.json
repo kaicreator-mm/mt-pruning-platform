@@ -1,6 +1,6 @@
 {
   "schema": "mt-pruning/r38-r4-actual-operational-status/v1",
-  "as_of": "2026-12-14T16:14:15Z",
+  "as_of": "2026-12-14T17:54:16Z",
   "operational_not_formal_native_closure": true,
   "latest_dag_blob": "4969bce697b60dc0fb1b407a45fd600e69bd12c9",
   "evidence": {
@@ -13,14 +13,14 @@
   "target_model_optimizer_updates": {
     "historical_real_fit_w1": 84,
     "l02_synthetic_target_model": 24,
-    "new_real_fit_this_wave": 0,
-    "total": 108
+    "new_real_fit_this_wave": 24,
+    "total": 132
   },
   "nodes": {
     "R00": {"status": "COMPLETE_POSITIVE", "scope": "SCOPED_OPERATIONAL_HANDOFF_ONLY", "updates": 0, "generations": 0},
     "Q00": {"status": "COMPLETE_POSITIVE", "scope": "MINIMAL_PROTOCOL_NOT_INDEPENDENT_QUALITY", "updates": 0, "generations": 0},
     "L01": {"status": "COMPLETE_NEGATIVE", "updates": 24, "update_cap": 160, "generations": 16, "generation_cap": 48, "note": "Eight shared expanded BASE controls counted conservatively; unique physical requests are counted once globally."},
-    "L02": {"status": "READY", "data_scope": "CORE_LIMITED_ALT110_OWNER_REAUTHORIZED_20261215", "updates": 24, "update_cap": 160, "generations": 8, "generation_cap": 48, "note": "Synthetic target-model updates only; Owner explicitly authorized ALT data fine-tuning for the bounded real-fit four-arm batch."},
+    "L02": {"status": "COMPLETE_NEGATIVE", "data_scope": "CORE_LIMITED_ALT110_OWNER_REAUTHORIZED_20261215", "updates": 48, "update_cap": 160, "generations": 16, "generation_cap": 48, "note": "Includes 24 real ALT110 updates and 8 real generations. No independent Loop gain; my-zh interaction 0, zh-my -0.096627. Failed v1-v3 starts consumed zero updates/generations.", "real_fit_v4": {"worker_receipt_sha256": "02f143bd9ecd3bc93ae3849a59d7f637904127f7caae76b40c94c056ef1e0b83", "terminal_sha256": "a18d7727632ee205fa8e891948875f8f43471ccfeb2edbae2e7664e0be334dba", "checkpoints": 6, "final_reload_verified": true, "delivery_manifest_sha256": "3fe0cccc4337dd3e750deace2508a6e5f6097c6f5bd07ae73121188271e60578"}},
     "L03": {"status": "NOT_RUN", "updates": 0, "update_cap": 96, "generations": 0, "generation_cap": 48},
     "M01": {"status": "COMPLETE_POSITIVE", "scope": "CPU_SCIENTIFIC_PREREQUISITE", "updates": 0, "generations": 0},
     "M02": {"status": "COMPLETE_NEGATIVE", "updates": 36, "update_cap": 192, "generations": 66, "generation_cap": 48, "budget_exceeded_by": 18, "note": "Includes latest six BASE and four NGRAM direction-generation requests. No further generation; explicit budget adjustment required."},

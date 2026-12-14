@@ -1,0 +1,137 @@
+experiment_id: R38R4-L02-REAL-FIT-V4-ACTUAL-TRAINING
+output_label: MT_PRUNING_R38_R4_L02_ALT110_ACTUAL_TRAINING_COMPLETE_NEGATIVE
+dag_node: L02
+hypothesis: A rank-4 layer-23 attention-output residual Adapter with one extra selected-layer visit can produce real-generation gains beyond a parameter-matched nonrepeat Adapter.
+historical_basis:
+  pr149: Synthetic target-model integration only; no real-fit or real-text evidence.
+  owner_data_authority: 使用 ALT 数据微调, 2026-12-15, scoped to existing ALT110 CORE_LIMITED only.
+  failed_starts:
+    v1: RESOURCE_DEFERRED, controller lease self-block, zero updates and generations.
+    v2: RUNTIME_ERROR, CRLF source-pin drift, zero updates and generations.
+    v3: RUNTIME_ERROR, unindexed CUDA device guard, zero updates and generations.
+model_identity:
+  base: K64 Fusion Q4MP GGUF
+  base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+  source_commit: dc37021b2f3ea80e56e543da1a14188265534853
+  nonrepeat_adapter_sha256: 3e655e5928b7f58a1bc0deb200d809d6a931912883a1429eeb48969869d9c969
+  repeat_adapter_sha256: 0b348df502108b897801ab6f318bef4c1eeb37d387a8bc26544bb10d4b7d9e49
+dataset_identity:
+  scope: ALT110_EXISTING_CORE_LIMITED_OWNER_20261215
+  panel: Exact L01 12 train / 4 probe / 2 generation development rows; M02 shares only the training subset.
+  panel_sha256: f8c77d4cc01feda11502914e949ce6d07f8fe94d5a50bb07c5725063a2eeaf0d
+  dataset_manifest_sha256: b6b2250de75a1caecf19bc5cfa392e12f64719a290285afacf266e3064fad8f7
+  train_tokens: {my-zh: 113, zh-my: 949, total: 1062}
+  direction_balance: Six samples and six optimizer updates per direction per trainable arm; per-row mean CE gives equal sample objective weight, but raw response-token counts are not direction balanced.
+  independent_quality: false
+  raw_redistribution: ALT text remains on V100; public generation records are redacted to hashes and metrics.
+method:
+  - Four arms BASE, BARE_REPEAT, NONREPEAT_ADAPTER and REPEAT_ADAPTER.
+  - NONREPEAT zero-init must match BASE; REPEAT zero-init must match BARE_REPEAT.
+  - Response-only FP32 CE, AdamW lr 0.0001, weight decay 0.01, gradient clip 1.0.
+  - Twelve effective updates per trainable arm, identical samples/order/seed/initialization/optimizer and decoding.
+  - Checkpoint every four updates; final fresh adapter and optimizer reload before post-probe and generation.
+  - Full-prefix greedy generation, per-row caps 69 and 192, EOS 120025; incomplete pairs cannot count as gains.
+configuration:
+  rank: 4
+  layer: 23
+  loop_extra_visits: 1
+  micro_batch_size: 1
+  gradient_accumulation: 1
+  adapter_dtype: FP32_INHERITED
+  optimizer_state_precision: FP32
+  loss_precision: FP32
+  retention_weight: 0
+  semantic_weight: 0
+  kd_weight: 0
+  training_config_sha256: 4c81b2982fe1ff09dea3d77e8af6862c50df8a16abfa76eea56880a0fb34556b
+matched_controls:
+  nonrepeat_vs_base: same 48 physical visits and trainable capacity
+  repeat_vs_bare: same 49 physical visits; Adapter is the only changed mechanism
+  loop_interaction: (REPEAT-BARE_REPEAT) - (NONREPEAT-BASE)
+  note: Logical visits are recorded, not claimed as equal FLOPs.
+actual_execution:
+  batch: r38-r4-l02-real-fit-v4
+  chain_status: CHAIN_TERMINAL
+  worker_status: DEVELOPMENT_TERMINAL
+  return_code: 0
+  optimizer_updates: 24/24 confirmed
+  free_generation: 8/8 scored
+  checkpoints: 6, both final reloads VERIFIED
+  worker_receipt_sha256: 02f143bd9ecd3bc93ae3849a59d7f637904127f7caae76b40c94c056ef1e0b83
+  terminal_sha256: a18d7727632ee205fa8e891948875f8f43471ccfeb2edbae2e7664e0be334dba
+actual_results:
+  probe_mean_nll:
+    BASE: {before: 0.17259250860661268, after: 0.17259250860661268}
+    BARE_REPEAT: {before: 0.19333797879517078, after: 0.19333797879517078}
+    NONREPEAT_ADAPTER: {before: 0.17259250860661268, after: 0.17242011334747076}
+    REPEAT_ADAPTER: {before: 0.19333797879517078, after: 0.1929285153746605}
+  training_loss:
+    NONREPEAT_ADAPTER: {first: 3.2651219367980957, last: 0.6569855809211731}
+    REPEAT_ADAPTER: {first: 3.4904770851135254, last: 0.6642850041389465}
+  generation_chrfpp:
+    my-zh:
+      BASE: 52.94849824925013
+      BARE_REPEAT: 64.038108454296
+      NONREPEAT_ADAPTER: 52.94849824925013
+      REPEAT_ADAPTER: 64.038108454296
+      loop_interaction: 0.0
+    zh-my:
+      BASE: 31.78751700922749
+      BARE_REPEAT: 31.327709502777108
+      NONREPEAT_ADAPTER: 31.78751700922749
+      REPEAT_ADAPTER: 31.231082324793558
+      loop_interaction: -0.09662717798354947
+  termination: 8/8 EOS, 0/8 capped, 0 new digit errors
+  semantic_review:
+    my-zh: BARE and REPEAT use closer reference wording; REPEAT adds nothing beyond BARE.
+    zh-my: Source explicitly ranks Russia third, but every arm ranks Russia second. The severe factual error persists; transliteration changes are not recovery.
+    new_severe_errors_relative_to_base: 0
+    persistent_severe_errors: 1
+  conclusion: COMPLETE_NEGATIVE_NO_INDEPENDENT_LOOP_GAIN_NO_PROMOTION
+resource_usage:
+  allocated_peak_mib: 10961
+  reserved_peak_mib: 11080
+  worker_wall_seconds: 4085.2
+  lease_wall_ms: 4087746
+  gpu_free_mib_after_free: 15717
+  gpu_after: 0 MiB
+  shared_locks_after: all four free
+positive_findings:
+  - Actual ALT110 target-model training, real generation and loadable Adapter checkpoints now exist.
+  - All gradients and parameter updates were finite and nonzero; frozen-base checks passed.
+  - Both final Adapter and optimizer states reloaded successfully before evaluation.
+  - All eight real generations ended with EOS and no new digit error appeared.
+negative_findings:
+  - NONREPEAT outputs are byte-identical to BASE in both directions despite a small NLL decrease.
+  - REPEAT adds no my-zh gain beyond BARE and reduces zh-my chrF++ by 0.096627 relative to BARE.
+  - The existing third-to-second factual rank error is not recovered in any arm.
+  - NLL improvement does not demonstrate real translation improvement.
+failure_cause:
+  scientific: The tested rank-4 layer-23 repeat Adapter has no independent positive real-generation evidence.
+  prior_technical_failures: Preserved in l02-real-fit-v1-resource-deferred, v2-source-pin-failure and v3-device-preflight-failure records; none consumed updates or generation.
+limitations:
+  - Only one revealed development generation per direction per arm; no significance or independent quality claim.
+  - The initial CE screen uses grad_accum 1 and FP32 Adapters, not the suggested grad_accum 8 or FP16 Adapter storage.
+  - Raw response-token counts are highly direction imbalanced even though sample/objective counts are matched.
+  - No native llama.cpp, KV-cache, Fresh/Retention or product-resource qualification was performed.
+  - Independent review noted non-blocking audit improvements for early-failure terminal records, checkpoint validation labels and runtime pin coverage.
+reproducibility:
+  source_commit: dc37021b2f3ea80e56e543da1a14188265534853
+  actual_results_sha256: a7270c26870e841cdf60f9712d94c3c1d28ee02ad8d73d9b0329cbeaf913a18f
+  training_steps_sha256: 7de9005d97c740091c1520b601975ed5ef93a28387e8c8dda538df0358a78a39
+  semantic_review_sha256: 9da0ea0cfa44f635e0b78b919b9dbae96c09152013bd8ed5c4cc57d3199ac7f6
+  raw_manifest_sha256: 8fbe17dcec6e03a2494c52ddd41ce76854f4de4350d3d7d2b11174e0e1b872f5
+  raw_root_on_v100: /home/cc/.cache/mt-pruning/r38-r4-l02-real-fit-v4
+next_action:
+  - Stop this configuration; do not extend updates or enter L03/X01 based on NLL.
+  - Retain both final Adapters as loadable negative research assets, not as a best qualified model.
+  - Any new Loop hypothesis must target actual factual recovery with a stronger preregistered development panel and matched nonrepeat control.
+raw_evidence:
+  - docs/research/r38-r4/l02/real-fit-v4/derived/actual-results.json
+  - docs/research/r38-r4/l02/real-fit-v4/derived/training-steps.jsonl
+  - docs/research/r38-r4/l02/real-fit-v4/derived/semantic-review.json
+  - docs/research/r38-r4/l02/real-fit-v4/derived/adapter-assets.json
+  - docs/research/r38-r4/l02/real-fit-v4/derived/research-runtime-manifest.json
+  - docs/research/r38-r4/l02/real-fit-v4/derived/raw-evidence-manifest.json
+  - docs/research/r38-r4/l02/real-fit-v4/run/NONREPEAT_ADAPTER/12.pt
+  - docs/research/r38-r4/l02/real-fit-v4/run/REPEAT_ADAPTER/12.pt
