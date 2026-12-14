@@ -1,0 +1,139 @@
+{
+  "scope": "ACTUAL_NO_WORKER_MIGRATION_AND_FIRST_LEASE_READBACK",
+  "source_job": "job_01M9SJ5HTF004XN5AEGXKYV94N",
+  "utc": "2026-12-14T05:59:52.923733+00:00",
+  "migration": {
+    "scope": "NO_WORKER_CONTROL_PLANE_MIGRATION",
+    "old": {
+      "old_unit": {
+        "ActiveState": "active",
+        "InvocationID": "45af924fac8749e198f99351c21de25c",
+        "MainPID": "214622"
+      },
+      "parent": 214622,
+      "child": 265148,
+      "argv": [
+        "/home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
+        "-B",
+        "/home/cc/.cache/mt-pruning/r38r4-numeric-contrast-20261214-v3/numeric_contrast_successor.py",
+        "controller"
+      ],
+      "resource": {
+        "time": "2026-12-14T05:59:13Z",
+        "lease": null,
+        "locks_all_free": 1,
+        "locks": "FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock",
+        "gpu_used_mib": 0,
+        "gpu_util_pct": 0,
+        "gpu_compute_apps": 0,
+        "mt_active_units": "",
+        "mt_procs": 1,
+        "load1": 0.09,
+        "free_bytes": 132436365312
+      },
+      "controller_sha": "5b8549e1dfa14c41f945ec01c14e40b1e9d9ed523f93e1e781e902cbafb5ac58"
+    },
+    "archive": "/home/cc/.cache/mt-pruning/r38r4-numeric-contrast-20261214-v3/controller.v1-no-worker.json",
+    "archive_sha": "5b8549e1dfa14c41f945ec01c14e40b1e9d9ed523f93e1e781e902cbafb5ac58",
+    "manifest_sha": "f145d3bed68cb14e8ddbc9cbb91697238329f26cf8b79b6839a5fb5f7feac590",
+    "lease_sha": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+    "resource_after": {
+      "time": "2026-12-14T05:59:13Z",
+      "lease": null,
+      "locks_all_free": 1,
+      "locks": "FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock",
+      "gpu_used_mib": 0,
+      "gpu_util_pct": 0,
+      "gpu_compute_apps": 0,
+      "mt_active_units": "",
+      "mt_procs": 0,
+      "load1": 0.09,
+      "free_bytes": 132436357120
+    }
+  },
+  "migration_sha": "1b9ed426d12953f7e7c0b48e987b2faa38eb58e8b7c4442d2b3306cc5531eafa",
+  "events": [
+    {
+      "utc": "2026-12-14T05:59:13.890339+00:00",
+      "event": "NEXT",
+      "key": "numeric",
+      "batch": "r38r4-numeric-contrast-20261214-v3",
+      "execution": "IN_PROCESS_STDLIB_CONTROL_PLANE",
+      "source_sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b"
+    }
+  ],
+  "manager_sha": "29b3efbdc9f751963686f5d7abac112fc20803973fc6f3bdd0aa703a6fe84ad8",
+  "old": {
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0"
+  },
+  "new": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "8fa382664cb44a0fb3e992b9a097b66b",
+    "MainPID": "408444"
+  },
+  "worker": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "132015f604b548cf9134302470c8cfc4",
+    "MainPID": "408640"
+  },
+  "history": [
+    "{\"time\":\"2026-12-14T05:59:14Z\",\"event\":\"acquire\",\"holder\":\"mt-r38r4-numeric-contrast\",\"project\":\"mt-pruning-platform\",\"batch\":\"r38r4-numeric-contrast-20261214-v3\",\"kind\":\"gpu\",\"unit\":\"r38r4-numeric-contrast-20261214-v3\",\"max_minutes\":60,\"gpu_used_mib\":0,\"mt_units\":\"\"\"\",\"mt_procs\":0,\"load1\":0.09}"
+  ],
+  "lease_raw": "{\"format\":\"v100-shared-lease/1\",\"holder\":\"mt-r38r4-numeric-contrast\",\"project\":\"mt-pruning-platform\",\"batch\":\"r38r4-numeric-contrast-20261214-v3\",\"kind\":\"gpu\",\"unit\":\"r38r4-numeric-contrast-20261214-v3\",\"acquired_utc\":\"2026-12-14T05:59:14Z\",\"max_minutes\":60,\"deadline_utc\":\"2026-12-14T06:59:14Z\",\"precheck\":{\"gpu_used_mib\":0,\"gpu_apps\":0,\"mt_units\":\"\"\"\",\"mt_procs\":0,\"load1\":0.09,\"free_bytes\":132436344832},\"locks_held\":[\"shared\",\"mt-pipeline\",\"mt-batch\",\"akg-manual-full\"]}\n",
+  "files": [
+    "00-BASE.result.json",
+    "00-NGRAM.result.json",
+    "controller.json",
+    "controller.v1-no-worker.json",
+    "numeric_contrast_successor.py",
+    "queue-preflight-receipt.json"
+  ],
+  "gpu": "11409 MiB, 4736 MiB, 37 %",
+  "sources": [
+    {
+      "key": "numeric",
+      "sha256": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b",
+      "expected": "1b0473289ea9e6bb24f1cd28bcdeb6ce29bd65552d9a91582230f7c2f345847b"
+    },
+    {
+      "key": "engram",
+      "sha256": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d",
+      "expected": "7dd04ba2d83dba329c12c21cee59bf48d10830f04bd1454aaa77cad74f1dc90d"
+    },
+    {
+      "key": "loop",
+      "sha256": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844",
+      "expected": "08dda2a107a12d3fe0ea6593fc87324bba00390efb1daa9b62c7ec6cd2cd1844"
+    },
+    {
+      "key": "native_numeral",
+      "sha256": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20",
+      "expected": "cabbdc336f4ffe4ae9585672d397f2d748efe176c55fa4b7bcab4f84ab770a20"
+    },
+    {
+      "key": "route",
+      "sha256": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd",
+      "expected": "268b59e6ea08a94277c4d8fe72529303df486db3a47dfd22d750d5339c3fd9bd"
+    },
+    {
+      "key": "native_long",
+      "sha256": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c",
+      "expected": "c8dc7f1dbf720d89967fb7a369976c6489de665291032f2363801f923a0f580c"
+    },
+    {
+      "key": "eos",
+      "sha256": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18",
+      "expected": "0bf7ea65ee2afd8d9ffa1cb651f528a14f694686e778ba32929361c1e62d9d18"
+    },
+    {
+      "key": "segment",
+      "sha256": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf",
+      "expected": "b966b0ec904f550453d51ce6dac6c6dd1121d43bec57c68389022773702e0cbf"
+    }
+  ]
+}
