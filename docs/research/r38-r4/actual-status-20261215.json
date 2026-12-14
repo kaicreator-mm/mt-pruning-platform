@@ -1,0 +1,42 @@
+{
+  "schema": "mt-pruning/r38-r4-actual-operational-status/v1",
+  "as_of": "2026-12-14T16:14:15Z",
+  "operational_not_formal_native_closure": true,
+  "latest_dag_blob": "4969bce697b60dc0fb1b407a45fd600e69bd12c9",
+  "evidence": {
+    "design_head": "8a0ad8dd6c57640dd1f240f47aba2bfcd7a8ab0a",
+    "archive_head": "130ee87dfe179e1701074fa348d6d407d1b548c3",
+    "alt_exclusion_head": "1a9dfce8b7a8b184fe8eec49a09eb138aeda2f60",
+    "direction_generation_terminal": "DEVELOPMENT_DIAGNOSTIC_TERMINAL_10_OF_10_EOS",
+    "live_v100": "GPU_0_MIB_ALL_FOUR_LOCKS_FREE_NO_ACTIVE_R38_SERVICE"
+  },
+  "target_model_optimizer_updates": {
+    "historical_real_fit_w1": 84,
+    "l02_synthetic_target_model": 24,
+    "new_real_fit_this_wave": 0,
+    "total": 108
+  },
+  "nodes": {
+    "R00": {"status": "COMPLETE_POSITIVE", "scope": "SCOPED_OPERATIONAL_HANDOFF_ONLY", "updates": 0, "generations": 0},
+    "Q00": {"status": "COMPLETE_POSITIVE", "scope": "MINIMAL_PROTOCOL_NOT_INDEPENDENT_QUALITY", "updates": 0, "generations": 0},
+    "L01": {"status": "COMPLETE_NEGATIVE", "updates": 24, "update_cap": 160, "generations": 16, "generation_cap": 48, "note": "Eight shared expanded BASE controls counted conservatively; unique physical requests are counted once globally."},
+    "L02": {"status": "PARTIAL_RESEARCH", "data_scope": "HOLD_NO_NEW_ALT110_TRAINING", "updates": 24, "update_cap": 160, "generations": 8, "generation_cap": 48, "note": "Synthetic target-model updates only; no real fit or real-text quality evidence."},
+    "L03": {"status": "NOT_RUN", "updates": 0, "update_cap": 96, "generations": 0, "generation_cap": 48},
+    "M01": {"status": "COMPLETE_POSITIVE", "scope": "CPU_SCIENTIFIC_PREREQUISITE", "updates": 0, "generations": 0},
+    "M02": {"status": "COMPLETE_NEGATIVE", "updates": 36, "update_cap": 192, "generations": 66, "generation_cap": 48, "budget_exceeded_by": 18, "note": "Includes latest six BASE and four NGRAM direction-generation requests. No further generation; explicit budget adjustment required."},
+    "M03": {"status": "NOT_RUN", "updates": 0, "update_cap": 96, "generations": 0, "generation_cap": 48},
+    "P01": {"status": "PARTIAL_RESEARCH", "updates": 0, "generations": 0, "note": "495 secondary reviews plus 144 structural-only; zero admitted."},
+    "P02": {"status": "HOLD", "updates": 0, "generations": 0, "note": "CPU fixture implementation exists; actual index and admitted roles remain zero."},
+    "P03": {"status": "HOLD", "updates": 0, "update_cap": 120, "generations": 0, "generation_cap": 60},
+    "T01": {"status": "COMPLETE_NEGATIVE", "updates": 24, "update_cap": 160, "generations": 42, "generation_cap": 48},
+    "T02": {"status": "NOT_RUN", "updates": 0, "update_cap": 120, "generations": 0, "generation_cap": 48},
+    "R01": {"status": "COMPLETE_NEGATIVE", "updates": 0, "generations": 0, "note": "Full-prefix retained; cache not numerically qualified."},
+    "X01": {"status": "NOT_RUN", "updates": 0, "update_cap": 160, "generations": 0, "generation_cap": 64},
+    "Q01": {"status": "HOLD", "updates": 0, "generations": 0, "generation_cap": 768, "note": "No positive exact candidate or admitted FRESH_RETENTION role."},
+    "R02": {"status": "PARTIAL_RESEARCH", "qualifying_scope": "HOLD_NO_Q01_CANDIDATE", "updates": 0, "generations": 120, "generation_cap": 128, "q01_eligible_generations": 0},
+    "F01": {"status": "NOT_RUN", "updates": 0, "generations": 0},
+    "Q02": {"status": "NOT_RUN", "data_scope": "HOLD_FINAL_AND_PROTECTED_ROLES", "updates": 0, "generations": 0, "generation_cap": 1806},
+    "Q03": {"status": "NOT_RUN", "updates": 0, "generations": 0},
+    "Z01": {"status": "NOT_RUN", "updates": 0, "generations": 0}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "mt-pruning/r38-r4-budget-adjustment-proposal/v1",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTED",
+  "dag_node": "M02",
+  "current_contract": {
+    "generation_cap": 48,
+    "actual_generation_requests": 66,
+    "exceeded_by": 18,
+    "optimizer_updates": 36,
+    "optimizer_update_cap": 192
+  },
+  "actual_late_terminal_batch": {
+    "source": "r38r4-k96-directiongen-20261214-v1",
+    "base_requests": 6,
+    "ngram_requests": 4,
+    "optimizer_updates": 0,
+    "terminal": "10/10 COMPLETE, 10/10 EOS, all shard rc=0",
+    "evidence": "docs/research/r38-r4/experience/m02-direction-generation-terminal-20261215.yaml"
+  },
+  "proposal": {
+    "reconciled_generation_cap": 66,
+    "additional_generation_requests_authorized": 0,
+    "additional_optimizer_updates_authorized": 0,
+    "purpose": "Ledger reconciliation only; do not retroactively claim approval, scientific promotion or new experiment capacity.",
+    "further_generation": "Requires a separate explicit Owner decision with a new hypothesis, eligible data role and pre-frozen evaluation gate."
+  },
+  "scientific_disposition": "COMPLETE_NEGATIVE_NO_M03_OR_X01_PROMOTION"
+}

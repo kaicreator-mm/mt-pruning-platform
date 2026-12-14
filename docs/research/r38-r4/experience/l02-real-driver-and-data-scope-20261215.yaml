@@ -1,0 +1,83 @@
+experiment_id: R38R4-L02-REAL-DRIVER-20261215
+output_label: MT_PRUNING_R38_R4_L02_REAL_DRIVER_DATA_SCOPE_HOLD
+dag_node: L02
+hypothesis: A matched four-arm driver can preserve the two distinct zero-init contracts, real response-only CE accounting, explicit optimizer/checkpoint recovery and real-text EOS evaluation without conferring data or promotion authority.
+historical_basis:
+  design_head: 8a0ad8dd6c57640dd1f240f47aba2bfcd7a8ab0a
+  pr149_head: 135f02c71888f4ed241b276c585475b0fa2e2baf
+  prior_synthetic_chain: 24 target-model updates, 8 capped synthetic generations, 6 checkpoints
+  alt110_exclusion_receipts:
+    - https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7674716760
+    - https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7674759141
+model_identity:
+  intended_base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+  actual_this_experiment: CPU_TOY_ONLY_NO_TARGET_MODEL_EXECUTION
+dataset_identity:
+  status: DATA_SCOPE_HOLD
+  eligible_new_train_samples: 0
+  reason: Issue #30 prospectively excludes all new ALT110 training; the 60 non-ALT authored groups remain CANDIDATE_ONLY with no role assignment.
+method:
+  - Reuse PR149 matched arms, frozen GGUF bridge, response_ce and evaluator.
+  - Add per-step AdamW evidence, global and per-arm step identities, gradient clipping, six-checkpoint manifest and explicit final adapter/optimizer reload.
+  - Enforce NONREPEAT_ADAPTER zero-init equals BASE and REPEAT_ADAPTER zero-init equals BARE_REPEAT separately.
+  - Fail closed before data binding or lease reservation while ALT110 new training is excluded.
+configuration:
+  toy_optimizer_updates: 24
+  toy_generation_requests: 8
+  real_fit_optimizer_updates: 0
+  real_generation_requests: 0
+  checkpoint_files: 6
+  checkpoint_interval: 4
+  micro_batch_size: 1
+  gradient_accumulation: 1
+  source_sha256:
+    real_driver.py: 083f3cc3fee30d2a0050edd4bae57948a46adea54f9bed559a29d42e0880fbe5
+    l02_real_worker.py: cfed81528399fafdbdd7bc78fa58e4e6d02c53c60161e51d49837921ed5e9052
+matched_controls:
+  - BASE versus NONREPEAT_ADAPTER at zero init
+  - BARE_REPEAT versus REPEAT_ADAPTER at zero init
+  - Identical row order, initial adapter tensors, optimizer and update count for both trainable arms
+actual_execution:
+  host: 192.168.100.200 CPU only, CUDA_VISIBLE_DEVICES empty
+  python: 3.13.18
+  torch: 2.10.0+cpu
+  sacrebleu: 2.6.0
+  tests:
+    real_driver: 9/9 PASS
+    inherited_l02_worker_regression: 10/10 PASS
+    alt110_fail_closed: 1/1 PASS
+  test_log_sha256: 312f3c57c9ecf9bfd5ea320d2ba6556ccea70e33178627b756c7588dde281b98
+actual_results:
+  technical: Full toy chain produced 24 confirmed updates, 8 scored generations and 6 checkpoints; final fresh adapter/optimizer reload and both zero-init contracts passed.
+  scientific: NO_REAL_MODEL_QUALITY_RESULT
+  training: NO_REAL_FIT_EXECUTION
+resource_usage:
+  gpu_compute: false
+  shared_lease_acquired: false
+  v100_after_reconciliation: 0 MiB, all four locks free, no active R38 service
+positive_findings:
+  - Real-data driver mechanics and failure receipts are CPU-tested.
+  - The previous incorrect cross-arm zero-init comparison was found and corrected before any real execution.
+negative_findings:
+  - No eligible real training data or actual translation candidate resulted from this work.
+failure_cause:
+  initial_test_expectation: One frozen-drift test incorrectly expected no pre-update attempt receipt; the driver correctly retained the attempt and lacked the post-update result. Test expectation corrected and full suite passed.
+  current_blocker: DATA_SCOPE_HOLD under the explicit prospective ALT110 exclusion.
+limitations:
+  - Toy checkpoints are not actual Hy-MT3 adapter checkpoints.
+  - CPU tests do not establish V100 real-fit execution, native numerical parity or translation quality.
+  - The current real worker intentionally refuses to run until an affected data contract is explicitly revised.
+reproducibility:
+  command: CUDA_VISIBLE_DEVICES='' /home/cc/venvs/mt-pruning-cuda/bin/python -I -B -m unittest discover for the three named test files
+  source_staging: /home/cc/.cache/mt-pruning/r38-r4-l02-real-fit-source-v1
+  raw_evidence: docs/research/r38-r4/experience/l02-real-driver-cpu-tests-20261215.log
+next_action:
+  - Preserve L02 PARTIAL_RESEARCH with real-fit DATA_SCOPE_HOLD.
+  - Do not run the ALT110 worker or replay the previously refused fit-binding operation.
+  - Require explicit affected-contract revision and eligible non-ALT role admission before real training.
+raw_evidence:
+  - scripts/r38_r4/l02/real_driver.py
+  - scripts/r38_r4/l02/l02_real_worker.py
+  - tests/r38_r4/l02/test_real_driver.py
+  - tests/r38_r4/l02/test_l02_real_scope.py
+  - docs/research/r38-r4/experience/l02-real-driver-cpu-tests-20261215.log

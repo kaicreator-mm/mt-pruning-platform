@@ -1,0 +1,90 @@
+experiment_id: R38R4-M02-DIRECTION-GENERATION-TERMINAL-20261215
+output_label: MT_PRUNING_R38_R4_M02_DIRECTION_GENERATION_ACTUAL_TERMINAL
+dag_node: M02
+hypothesis: Fresh authored development cases can test whether the existing NGRAM candidate changes real free generation by direction without training or promotion.
+historical_basis:
+  source_commit: c96836f9
+  prior_hard_contrast: zh-my content delta +0.012713, my-zh -0.023365
+  prior_gate: No NGRAM candidate promotion; no uniform memory-strength sweep.
+model_identity:
+  research_base: K96_Q4_EXISTING_COMPARATOR_ONLY
+  model_sha256: adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d
+  ngram_checkpoint_sha256: baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313
+  product_scope: NOT_A_K64_PRODUCT_CANDIDATE
+dataset_identity:
+  source: Six original authored development cases from k96_direction_hypothesis_generation.py
+  roles: DEVELOPMENT_ONLY_NOT_FRESH_INDEPENDENT_NOT_TRAIN
+  generation_cases: 6
+  directions: 4 zh-my paired BASE/NGRAM plus 2 my-zh BASE controls
+method:
+  - Reconcile the actual detached queue from service/process/lease state rather than Gateway running-job lists.
+  - Read all five shard result and terminal receipts.
+  - Score exact raw outputs with the frozen chrF++ char6/word2/beta2 implementation already cross-checked against SacreBLEU 2.6.0.
+  - Count all ten actual generation requests in the cumulative M02 ledger.
+configuration:
+  optimizer_updates: 0
+  free_generation_requests: 10
+  decoding: existing greedy full-prefix runtime
+  eos: 120025
+  promotion_eligible: false
+matched_controls:
+  zh-my: Four same-source BASE/NGRAM pairs with identical decoding and references.
+  my-zh: Two BASE-only controls; no new NGRAM my-zh claim.
+actual_execution:
+  queue: /home/cc/.cache/mt-pruning/r38r4-k96-directiongen-20261214-v1
+  terminal_shards: [genbase0, gencand0, genbase1, gencand1, genbase2]
+  terminal_status: DEVELOPMENT_DIAGNOSTIC_TERMINAL for all five shards
+  return_codes: [0, 0, 0, 0, 0]
+  generation_success: 10/10
+  eos: 10/10
+  capped: 0/10
+  raw_generation_seconds_total: 3114.550052337996
+  live_reconciliation: GPU 0 MiB, all four locks free, no active R38 service at 2026-12-14T16:14:15Z
+actual_results:
+  zh_my_mean_chrfpp:
+    BASE: 28.194242811478276
+    NGRAM: 28.944779379597893
+    paired_delta: 0.750536568119617
+  my_zh_mean_chrfpp:
+    BASE: 34.89501972814817
+    NGRAM: NOT_RUN
+  pairs:
+    - {case: 0, family: time, chrfpp_delta: 0.0, identical_output: true}
+    - {case: 1, family: unit, chrfpp_delta: 3.002146272478459, identical_output: false}
+    - {case: 2, family: negation, chrfpp_delta: 0.0, identical_output: true}
+    - {case: 3, family: scope, chrfpp_delta: 0.0, identical_output: true}
+  cumulative_m02_generation_ledger: 66/48
+  budget_exceeded_by: 18
+resource_usage:
+  optimizer_steps: 0
+  peak_reserved_mib_by_shard: [13800, 13846, 13798, 13844, 13796]
+  gpu_released: true
+positive_findings:
+  - All outputs ended with EOS and the previously active queue is verifiably terminal.
+  - One authored unit case changed and improved chrF++ by 3.002146 under the existing NGRAM candidate.
+negative_findings:
+  - Three of four paired outputs were byte-identical to BASE.
+  - The single unit-case difference does not establish exact bag-versus-box semantic recovery or a general directional benefit.
+  - No new my-zh NGRAM generation exists; prior directional negative evidence remains.
+  - M02 generation consumption exceeds its original cap by 18 after this terminal batch is included.
+failure_cause: NOT_A_RUNTIME_FAILURE; scientific evidence remains insufficient and budget reconciliation is required.
+limitations:
+  - Tiny revealed development panel; no uncertainty or independent quality claim.
+  - K96 is a research comparator, not the formal K64 anchor.
+  - chrF++ is auxiliary; the one changed unit output still requires source-grounded semantic review and is not a formal error recovery.
+reproducibility:
+  raw_manifest_sha256: 2af9365961618da9d3a0028fa5534e4755391d6616cfbab443e4c63606fb0f3d
+  events_sha256: 1cc7565014de6a35e070a87c71abbdbee9594a147e185d1824701cc72fbcfb6c
+  raw_evidence: docs/research/r38-r4/experience/artifacts/direction-generation-20261214
+next_action:
+  - Stop all additional M02 free generation.
+  - Submit an explicit generation-budget adjustment proposal rather than silently expanding the node.
+  - Do not promote NGRAM or start M03/X01 from this single changed development output.
+raw_evidence:
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/raw-manifest.json
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/events.ndjson
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/genbase0
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/gencand0
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/genbase1
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/gencand1
+  - docs/research/r38-r4/experience/artifacts/direction-generation-20261214/genbase2
