@@ -1,0 +1,190 @@
+{
+  "source_job": "job_01M9T998KF00Z7CKD6MV005EKJ",
+  "utc": "2026-12-14T12:43:54.147516+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "source_sha": "34cc757ad266c70954ba081dd0b3ce5a59211c68cab145e9610de2c57abf56c8",
+    "specs": [
+      [
+        "ngram",
+        3,
+        8,
+        40
+      ],
+      [
+        "hier",
+        3,
+        8,
+        40
+      ],
+      [
+        "generation",
+        3,
+        2,
+        0
+      ]
+    ],
+    "prior_result_sha": "a88fedd47e71d7f15877ece8826d4892b70ccf8fef43eedb333bf8a71edc1868",
+    "model_sha": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "cpu_probes": [
+      {
+        "memory": "ngram",
+        "case": 0,
+        "tokens": 61,
+        "active": 244,
+        "relative": 0.015673426911234856
+      },
+      {
+        "memory": "ngram",
+        "case": 1,
+        "tokens": 60,
+        "active": 240,
+        "relative": 0.015988100320100784
+      },
+      {
+        "memory": "ngram",
+        "case": 2,
+        "tokens": 55,
+        "active": 220,
+        "relative": 0.016338415443897247
+      },
+      {
+        "memory": "ngram",
+        "case": 3,
+        "tokens": 55,
+        "active": 220,
+        "relative": 0.016437169164419174
+      },
+      {
+        "memory": "ngram",
+        "case": 4,
+        "tokens": 128,
+        "active": 512,
+        "relative": 0.01693071983754635
+      },
+      {
+        "memory": "ngram",
+        "case": 5,
+        "tokens": 123,
+        "active": 492,
+        "relative": 0.017119748517870903
+      },
+      {
+        "memory": "ngram",
+        "case": 6,
+        "tokens": 151,
+        "active": 604,
+        "relative": 0.01642751879990101
+      },
+      {
+        "memory": "ngram",
+        "case": 7,
+        "tokens": 127,
+        "active": 508,
+        "relative": 0.017053471878170967
+      },
+      {
+        "memory": "hier",
+        "case": 0,
+        "tokens": 61,
+        "active": 159,
+        "relative": 0.01608409360051155
+      },
+      {
+        "memory": "hier",
+        "case": 1,
+        "tokens": 60,
+        "active": 159,
+        "relative": 0.016407277435064316
+      },
+      {
+        "memory": "hier",
+        "case": 2,
+        "tokens": 55,
+        "active": 157,
+        "relative": 0.017145490273833275
+      },
+      {
+        "memory": "hier",
+        "case": 3,
+        "tokens": 55,
+        "active": 158,
+        "relative": 0.0172907505184412
+      },
+      {
+        "memory": "hier",
+        "case": 4,
+        "tokens": 128,
+        "active": 393,
+        "relative": 0.018351832404732704
+      },
+      {
+        "memory": "hier",
+        "case": 5,
+        "tokens": 123,
+        "active": 369,
+        "relative": 0.01837822236120701
+      },
+      {
+        "memory": "hier",
+        "case": 6,
+        "tokens": 151,
+        "active": 455,
+        "relative": 0.017780976369976997
+      },
+      {
+        "memory": "hier",
+        "case": 7,
+        "tokens": 127,
+        "active": 368,
+        "relative": 0.01836376078426838
+      }
+    ],
+    "forwards": 80,
+    "generation_cap": 4,
+    "optimizer_updates": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-14T12:43:15.112169+00:00",
+      "event": "NEXT",
+      "key": "ngram",
+      "batch": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+      "forwards": 40
+    }
+  ],
+  "queue": "ActiveState=active\nInvocationID=64ec41dd8e8646ccb1290ac66931e881\nMainPID=33822\n",
+  "worker": "ActiveState=active\nMainPID=33995\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-engram-transfer-ngram",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+    "acquired_utc": "2026-12-14T12:43:15Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:43:15Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.09,
+      "free_bytes": 131821760512
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "14209 MiB, 1936 MiB, 39 %",
+  "counts": {
+    "ngram": 3,
+    "hier": 0,
+    "generation": 0
+  },
+  "log": "Started r38r4-k96-engram-transfer-ngram-20261214-v1.service - [systemd-run] /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python -B /home/cc/.cache/mt-pruning/r38r4-k96-engram-transfer-queue-20261214-v1/driver.py worker ngram.\nLOAD 0 169.4111328125\nLOAD 8 2468.1142578125\nLOAD 16 4618.3291015625\nLOAD 24 6805.9580078125\nLOAD 32 8993.5869140625\nLOAD 40 11143.8017578125\nLOAD 47 13221.66357421875\n"
+}
