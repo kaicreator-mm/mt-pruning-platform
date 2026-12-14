@@ -16,14 +16,15 @@ import time
 import traceback
 from pathlib import Path
 
+ROOT = Path('/home/cc/.cache/mt-pruning')
 HERE = Path(__file__).resolve().parent
-for _p in (HERE, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32-recovery'):
+OLD = ROOT / 'r38-r3-el03-executable-v7-deadline'
+for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32-recovery'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
 import l02_worker
 
-ROOT = Path('/home/cc/.cache/mt-pruning')
 PANEL = ROOT / 'r38-r5-b01-panel-v1'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
@@ -32,7 +33,7 @@ RANK, ALPHA = 8, 16
 LR, WEIGHT_DECAY = 0.0001, 0.01
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v3', 'generate': 'r38-r5-b01-generate-v1'}
+BATCHES = {'train': 'r38-r5-b01-train-v4', 'generate': 'r38-r5-b01-generate-v1'}
 TRAIN_BATCH = BATCHES['train']
 
 
