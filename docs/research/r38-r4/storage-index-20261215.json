@@ -1,0 +1,67 @@
+{
+  "schema": "mt-pruning/r38-r4-github-drive-storage-index/v1",
+  "status": "GITHUB_AND_GOOGLE_DRIVE_ARCHIVE_VERIFIED",
+  "github": {
+    "repository": "kaicreator-mm/mt-pruning-platform",
+    "branch": "task/mt-pruning-platform-i30-k3",
+    "content_through_commit": "07a4e6827edbb24e2dbf72171c5569d871a62a15",
+    "actual_training_issue_receipt": "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7708750327",
+    "coverage": [
+      "21-node operational status and budgets",
+      "ALT110 and non-ALT candidate data inventories without raw text",
+      "L02 training source and focused tests",
+      "24 compact real training step records",
+      "8 redacted real generation results",
+      "two final Adapter checkpoints and all checkpoint hashes",
+      "semantic review and research-runtime identity",
+      "M02 direction-generation raw authored synthetic evidence",
+      "v1-v3 failure records and scoped ALT110 Owner authorization"
+    ],
+    "raw_ALT_text_included": false
+  },
+  "google_drive": {
+    "remote": "gdrive:MT-Pruning/R38-R4/L02-real-fit-v4/",
+    "folder_id": "1NUxUHczrn-Dc6H9YYbvGVmRJi8onJPdl",
+    "folder_url": "https://drive.google.com/drive/folders/1NUxUHczrn-Dc6H9YYbvGVmRJi8onJPdl",
+    "coverage": [
+      "complete raw r38-r4-l02-real-fit-v4 including ALT source/reference/hypothesis text",
+      "all six Adapter checkpoints",
+      "all step attempt/result logs and full terminal",
+      "derived metrics, semantic review and asset manifests",
+      "canonical executed source and analysis tools",
+      "v1-v3 failure artifacts and sources",
+      "seven controller/worker journals and shared lease history"
+    ],
+    "archive": {
+      "name": "r38-r4-l02-real-fit-v4-complete-20261215.tar.gz",
+      "id": "1HCnavU-5kA7Ty-LIGElP5s7GeHzR2p8z",
+      "url": "https://drive.google.com/file/d/1HCnavU-5kA7Ty-LIGElP5s7GeHzR2p8z/view",
+      "bytes": 3253661,
+      "sha256": "3a36e3c29408a5d3cadf9751665fddf0dfe604a5bb856880a61f60a246fcd2ae",
+      "md5": "11038fda07359537c4851f9cce5d7c01",
+      "raw_ALT_text_included": true
+    },
+    "contents": {
+      "name": "l02-real-fit-v4-complete-20261215.contents.txt",
+      "id": "1PnJrYmAZF-ZOpsKxerrhECRBZi1kc3eb",
+      "sha256": "6f3f75602e758951aea6395c09367d4e70819b468f3ef2dc4297b09c46f23215"
+    },
+    "checksums_id": "18NoMvwjchUxiMRAHBe7w8m2fpAB5mb87",
+    "delivery_index": {
+      "id": "1G---cuaah_M6iIBqRiEsQpquUdOJ5DDs",
+      "sha256": "6df706bacdd43feedca354dafe842a44fc88a9a369c3c138a957aa000dc2b3c6"
+    }
+  },
+  "verification": {
+    "gzip_integrity": "PASS",
+    "archive_md5_matches_remote": true,
+    "delivery_index_sha256_matches_remote": true,
+    "archive_checkpoint_files": 6,
+    "archive_generation_result_files": 8,
+    "archive_controller_worker_logs": 7,
+    "remote_file_count": 4,
+    "historical_files_overwritten": false,
+    "base_GGUF_or_existing_ALT_dataset_redownloaded_or_reuploaded": false,
+    "protected_Native200_or_issue_13_data_included": false
+  }
+}
