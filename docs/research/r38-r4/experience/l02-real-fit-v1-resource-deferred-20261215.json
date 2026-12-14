@@ -1,0 +1,21 @@
+{
+  "experiment_id": "R38R4-L02-REAL-FIT-V1-RESOURCE-DEFERRED",
+  "dag_node": "L02",
+  "batch": "r38-r4-l02-real-fit-v1",
+  "source_commit": "9126428851e7526ed3da9100502df9a64693b928",
+  "status": "RESOURCE_DEFERRED_NO_WORKER_NO_REPLAY",
+  "actual_execution": {
+    "lease_event": "acquire_refused",
+    "reasons": "MT_WAVE_ACTIVE r38-r4-l02-real-fit-v1-controller.service; MT_PROCS_ACTIVE n=1",
+    "controller_return_code": 75,
+    "optimizer_updates": 0,
+    "free_generation_requests": 0,
+    "model_loaded": false,
+    "data_training_executed": false,
+    "gpu_released_or_never_acquired": true,
+    "all_locks_free_after": true
+  },
+  "failure_cause": "The persistent controller unit matched the lease's ^r[0-9]+- active-wave rule and its GPU-venv executable matched the MT process rule, so the controller blocked its own worker before acquisition.",
+  "next_action": "Use a new no-replay batch identity, a non-rNN controller unit and /usr/bin/python3 for the CPU-only controller; keep the GPU venv only for the leased worker. Do not change the shared lease or its guards.",
+  "raw_evidence": "systemd journal and lease history for r38-r4-l02-real-fit-v1 at 2026-12-14T16:40:52Z"
+}

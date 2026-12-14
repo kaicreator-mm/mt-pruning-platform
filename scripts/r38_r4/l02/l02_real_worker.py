@@ -24,7 +24,7 @@ for _p in (HERE, OLD, ROOT / 'r38-r4-w1-loop-v1'):
 
 import l02_worker
 
-BATCH = 'r38-r4-l02-real-fit-v1'
+BATCH = 'r38-r4-l02-real-fit-v2'
 OUT = ROOT / BATCH
 HOLDER = l02_worker.HOLDER
 PROJECT = l02_worker.PROJECT
@@ -280,7 +280,8 @@ def controller(args):
     except Exception as exc:
         complete = False
         receipt.update(return_code=rc if 'rc' in locals() else 4,
-                       error=type(exc).__name__, status='CHAIN_FAILED_NO_REPLAY')
+                       error=type(exc).__name__, reason=str(exc),
+                       status='CHAIN_FAILED_NO_REPLAY')
     l02_worker.write_receipt(receipt_path, receipt)
     print(json.dumps(receipt, sort_keys=True), flush=True)
     return 0 if complete else (receipt['return_code'] or 4)
