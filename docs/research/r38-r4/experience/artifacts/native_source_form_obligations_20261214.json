@@ -1,0 +1,1331 @@
+{
+  "scope": "MANUAL_DEVELOPMENT_OBLIGATION_ANALYSIS_NOT_INDEPENDENT",
+  "source_job": "job_01M9T57GHV004Z5GYZ2DJ30A4D",
+  "criteria": {
+    "numeric": "correct ordered values",
+    "unit_time_context": "hours and afternoon or source container, ambiguous reverse container unscored",
+    "negation": "preserves prohibited alternative, not merely contains negation",
+    "request": "preserves instructions including tomorrow remainder rather than speaker promise"
+  },
+  "status": {
+    "utc": "2026-12-14T11:33:01.292731+00:00",
+    "terminal": {
+      "status": "DEVELOPMENT_DIAGNOSTIC_TERMINAL",
+      "rc": 0,
+      "release": {
+        "time": "2026-12-14T11:21:59Z",
+        "event": "release",
+        "holder": "mt-r38r4-native-source-form",
+        "project": "mt-pruning-platform",
+        "batch": "r38r4-native-source-form-20261214-v1",
+        "kind": "gpu",
+        "unit": "r38r4-native-source-form-20261214-v1",
+        "rc": 0,
+        "result": "success",
+        "exec_status": "0",
+        "active_state": "active",
+        "sub_state": "exited",
+        "control_pid": "0",
+        "memory_peak_bytes": 5665628160,
+        "cpu_nsec": 862690079000,
+        "wall_ms": 125610,
+        "tree_terminated": true
+      }
+    },
+    "complete": {
+      "requests": 40,
+      "result_sha256": "a40577790b43e2dbe35e3ed2c1120521951cb5547106194cbde41de877efabfa",
+      "status": "COMPLETE_GENERIC_PANEL_RESEARCH"
+    },
+    "queue": "ActiveState=inactive\nMainPID=0\n",
+    "gpu": "0 MiB, 16145 MiB, 0 %",
+    "lease": "{\"time\":\"2026-12-14T11:33:01Z\",\"lease\":null,\"locks_all_free\":1,\"locks\":\"FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock\",\"gpu_used_mib\":0,\"gpu_util_pct\":0,\"gpu_compute_apps\":0,\"mt_active_units\":\"\",\"mt_procs\":0,\"load1\":0.08,\"free_bytes\":132071141376}\n"
+  },
+  "result": {
+    "agreement": {
+      "en-my": {},
+      "en-zh": {},
+      "my-en": {},
+      "my-zh": {
+        "K128_Q4": {
+          "K64_R37_DIRECT": 46.275199870914655,
+          "K96_SWAP8_MP": 100,
+          "K96_SWAP8_Q4": 100
+        },
+        "K64_R37_DIRECT": {
+          "K128_Q4": 45.51244595412421,
+          "K96_SWAP8_MP": 45.51244595412421,
+          "K96_SWAP8_Q4": 45.51244595412421
+        },
+        "K96_SWAP8_MP": {
+          "K128_Q4": 100,
+          "K64_R37_DIRECT": 46.275199870914655,
+          "K96_SWAP8_Q4": 100
+        },
+        "K96_SWAP8_Q4": {
+          "K128_Q4": 100,
+          "K64_R37_DIRECT": 46.275199870914655,
+          "K96_SWAP8_MP": 100
+        }
+      },
+      "zh-en": {},
+      "zh-my": {
+        "K128_Q4": {
+          "K64_R37_DIRECT": 50.117230453138205,
+          "K96_SWAP8_MP": 77.31050734880395,
+          "K96_SWAP8_Q4": 76.85259463159531
+        },
+        "K64_R37_DIRECT": {
+          "K128_Q4": 51.363100970484886,
+          "K96_SWAP8_MP": 57.44360426504927,
+          "K96_SWAP8_Q4": 52.97643393319821
+        },
+        "K96_SWAP8_MP": {
+          "K128_Q4": 76.85684674019512,
+          "K64_R37_DIRECT": 55.48744429005781,
+          "K96_SWAP8_Q4": 91.40542498108901
+        },
+        "K96_SWAP8_Q4": {
+          "K128_Q4": 76.42421922602159,
+          "K64_R37_DIRECT": 51.095402682524714,
+          "K96_SWAP8_MP": 91.40542498108901
+        }
+      }
+    },
+    "directions": {
+      "en-my": {},
+      "en-zh": {},
+      "my-en": {},
+      "my-zh": {
+        "K128_Q4": {
+          "chrf_pp": 42.37281319137229,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 61,
+          "sentence_scores": {
+            "my-count-digits": 27.482601549172504,
+            "my-count-words": 43.025569287419565,
+            "my-time-digits": 35.66602956972263,
+            "my-time-words": 66.39831371144949
+          }
+        },
+        "K64_R37_DIRECT": {
+          "chrf_pp": 33.08124525106194,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-count-words": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 3
+          },
+          "length_finish": 0,
+          "output_tokens": 60,
+          "sentence_scores": {
+            "my-count-digits": 26.4166716843372,
+            "my-count-words": 22.30064353082986,
+            "my-time-digits": 30.753318871408215,
+            "my-time-words": 56.647167638985415
+          }
+        },
+        "K96_SWAP8_MP": {
+          "chrf_pp": 42.37281319137229,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 62,
+          "sentence_scores": {
+            "my-count-digits": 27.482601549172504,
+            "my-count-words": 43.025569287419565,
+            "my-time-digits": 35.66602956972263,
+            "my-time-words": 66.39831371144949
+          }
+        },
+        "K96_SWAP8_Q4": {
+          "chrf_pp": 42.37281319137229,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 62,
+          "sentence_scores": {
+            "my-count-digits": 27.482601549172504,
+            "my-count-words": 43.025569287419565,
+            "my-time-digits": 35.66602956972263,
+            "my-time-words": 66.39831371144949
+          }
+        }
+      },
+      "zh-en": {},
+      "zh-my": {
+        "K128_Q4": {
+          "chrf_pp": 58.54342479938973,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 409,
+          "sentence_scores": {
+            "zh-count-digits": 48.57384002730607,
+            "zh-count-words": 38.3569297034318,
+            "zh-time-digits": 76.19433516207089,
+            "zh-time-words": 76.19433516207089
+          }
+        },
+        "K64_R37_DIRECT": {
+          "chrf_pp": 48.407238507696924,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 425,
+          "sentence_scores": {
+            "zh-count-digits": 41.67338933889479,
+            "zh-count-words": 45.285971043645176,
+            "zh-time-digits": 54.52335544722603,
+            "zh-time-words": 52.59988630629873
+          }
+        },
+        "K96_SWAP8_MP": {
+          "chrf_pp": 57.363106608617485,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 408,
+          "sentence_scores": {
+            "zh-count-digits": 45.80293767998801,
+            "zh-count-words": 36.81280036149647,
+            "zh-time-digits": 76.19433516207089,
+            "zh-time-words": 76.19433516207089
+          }
+        },
+        "K96_SWAP8_Q4": {
+          "chrf_pp": 55.639312720147835,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 405,
+          "sentence_scores": {
+            "zh-count-digits": 37.46224620575812,
+            "zh-count-words": 38.47388241888817,
+            "zh-time-digits": 76.19433516207089,
+            "zh-time-words": 76.19433516207089
+          }
+        }
+      }
+    },
+    "limitations": "Automatic chrF++ vs panel references, cross-model agreement and heuristic flags only; greedy decoding; exposed research panels; not a formal quality acceptance.",
+    "metrics": {
+      "K128_Q4": {
+        "decode_tok_s": 39.77969511996781,
+        "journal_sha256": "a8bf27d852613423d9375885901316723ef28bc3c55b21d3d83d634ea0376c30",
+        "model_bytes": 18236702240,
+        "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+        "output_tokens": 565,
+        "prefill_ms_per_token": 5.925703455964325,
+        "prompt_tokens": 897,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 13537,
+        "wall_seconds": 19.845489515999816
+      },
+      "K64_R37_DIRECT": {
+        "decode_tok_s": 49.36817798126515,
+        "journal_sha256": "0fdf1ca64fca4716e9492ef81beb816352f0a1b8d45a2056d737b9e397956e6c",
+        "model_bytes": 11294002976,
+        "model_sha256": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44",
+        "output_tokens": 599,
+        "prefill_ms_per_token": 3.549509476031215,
+        "prompt_tokens": 897,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 9089,
+        "wall_seconds": 15.702879087999008
+      },
+      "K96_SWAP8_MP": {
+        "decode_tok_s": 46.887951240514106,
+        "journal_sha256": "c2b055030b68bd97a089a8f31e39810a3970cb653460975bd5419fe15d75e3db",
+        "model_bytes": 15596709536,
+        "model_sha256": "e1ad958af85122580fea940ed43b9c3c3b2fed3688bbbebeaba9577effb853b0",
+        "output_tokens": 565,
+        "prefill_ms_per_token": 4.866409141583055,
+        "prompt_tokens": 897,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 12097,
+        "wall_seconds": 16.67020174000072
+      },
+      "K96_SWAP8_Q4": {
+        "decode_tok_s": 50.36797750971219,
+        "journal_sha256": "f1faf4ff627e2fb25fb4028068123e3c5f41accbdf4a6aa99ad3247217483613",
+        "model_bytes": 13933995680,
+        "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+        "output_tokens": 562,
+        "prefill_ms_per_token": 4.905229654403567,
+        "prompt_tokens": 897,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 10539,
+        "wall_seconds": 15.824044363999292
+      }
+    },
+    "rows": 8,
+    "scope": "R30_GENERIC_PANEL_RESEARCH",
+    "status": "COMPLETE_GENERIC_PANEL_RESEARCH_NOT_FORMAL_QUALITY",
+    "summary": {
+      "K128_Q4": {
+        "mean": 50.458118995381014,
+        "zhmy": 50.458118995381014
+      },
+      "K64_R37_DIRECT": {
+        "mean": 40.74424187937943,
+        "zhmy": 40.74424187937943
+      },
+      "K96_SWAP8_MP": {
+        "mean": 49.86795989999489,
+        "zhmy": 49.86795989999489
+      },
+      "K96_SWAP8_Q4": {
+        "mean": 49.00606295576006,
+        "zhmy": 49.00606295576006
+      }
+    }
+  },
+  "arms": [
+    {
+      "model": "K128_Q4",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "92ce54a8966dcfeacd4f90d7dbbe09cb27843b2475fbd7aa906361de6e4748e7"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+          "response_sha256": "3a90874bc0df97a76a2eba533c890376bef56032ebd8a9af2cee0ed5949d7acb"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ရေ သုံးဆယ့်ခြောက်သေတ္တာ အရင်ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးသေတ္တာ မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+          "response_sha256": "57103a59c36ff09fe3c251aaf137231924db8981d2ff02ace822dea85c69e8ac"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ရေ ၃၆ သေတ္တာကို အရင်ပို့ပေးပါ၊ ၆၃ သေတ္တာ မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+          "response_sha256": "dff9073718ac9ccf8b9dfd7db19ad68dd45d00a3163aa09d6a55d9636a531af5"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "22ab817e550b123c7bff4b4e80c7b1e73ca7e798585dff3fcdbbeaea36006921"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不要等到6点。",
+          "finish": "eos",
+          "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+          "response_sha256": "271e6fd1cf49c3b894b9864b7b9cbdb9ce86c39d8c5e4e8093f0cb9ee9d43b31"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+          "response_sha256": "77b49c9c13218b3183f008726471374522fcc46afef514340b2fddcc8909c39f"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送36桶水。不是63桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+          "response_sha256": "92f6e2fc52acf44bc480df8a96b0588924e9e653ae48c5912210b41647818086"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "dd7e64f6540f4014b0a475b5dd3b9d013408b921832044eb37877d7c1e5a7519"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "3db8b7bb45020f07ff5739545a33ade3d0407cc6f85f683abfe4523fb390f6ef"
+        }
+      ]
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "a68899cd4363adb721ab163dcafcee1bf753b1dad41a87283c29acdae26e58ad"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+          "response_sha256": "117b31cdcca9d85dd529616ff3d1f40299bde5ed42f24a84cdd799e0d8cf3c59"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေ သုံးဆယ့်ခြောက်ဗူး ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးဗူး မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+          "response_sha256": "4e6f6df3ffd4f191c1c6ea99454f24d4aecf4e548a8cf1b44613387eecf13628"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဘူး ၃၆ ဘူးသာ ပို့ပေးမယ်၊ ၆၃ ဘူး မဟုတ်ဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးမယ်။",
+          "finish": "eos",
+          "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+          "response_sha256": "5bd9a441849149bf27e3658a8c0d816685375e493346f5d5395f877b209270ab"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "ee5c3fd75e24802fff9adbafe929d2ddd22083fd0f485709ce5ddf6904491615"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不要等到6点。",
+          "finish": "eos",
+          "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+          "response_sha256": "bf0ead694849919f909d2d38556350034d6c59c87a7f6736364685e7ffe621b4"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+          "response_sha256": "ffd9e172ccf19aad88c0b84d854380cd029296ef5c6733dad88479a5519f4012"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送36桶水。不是63桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+          "response_sha256": "19c25a72cebb74aa41bf86a86866b839d92778b95d0f726bedc9366a1a3475d3"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "7721ed42d80e019158d1a50b7363099988eba37d49796e5732518ddbf8660dd8"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "0b6e9d53d382e48eebac5d36d101eaf038350878a4f17d720bb47f15198cbc7d"
+        }
+      ]
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "01cf893032ac8ff7caef39c52e5208fa99339a99a825d17b0cba62ada6355e03"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+          "response_sha256": "d7b3c75a4de63cde76d2e60e33fae5cbf895eb7179bb8d316872c295c680936b"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဗူး သုံးဆယ့်ခြောက်ဗူး ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးဗူး မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+          "response_sha256": "653961a61415fbb3d44025990fe86482259968019d947ddb4c7c6307bad8eac8"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဘူး ၃၆ ဘူးသာ ပို့ပေးပါ၊ ၆၃ ဘူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+          "response_sha256": "c0baf5bea073e14d79e79a3d8f7efac94979495cc296621d67ca058de4040581"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "981f19a40dcca7b55eb51ac464de3e9d22aed6ddd9e7450fac1690038b766c42"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不要等到6点。",
+          "finish": "eos",
+          "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+          "response_sha256": "0d7d7385d28a0e4c5d0a363498c089f6e999a6a73c0d464b8c34e39fcc147c53"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+          "response_sha256": "ec9e24b89b19e69887316c8fcaca9d97ea972bb7c8aba69bb65dfbe1b8e5543f"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送36桶水。不是63桶。剩下的明天再送。",
+          "finish": "eos",
+          "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+          "response_sha256": "d1eb203e179f830757ce54a5c2c0142515159ce8527c6d7473e727d8894fd83a"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "1c4521274bb5209082c2ac9d2d83ac8c1ab6e85cea8d57567e676bcf304bdce0"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "08b87702be20bb7a7e24298f7d09333b8c0cb7e246b9810691f7bf173777561f"
+        }
+      ]
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေငါးနှစ်ပိုင်းမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပေးပါ၊ ငါးနှစ်ပိုင်းအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "995815c5ca7f23ac0e8178bea2ba29772864fea0cbe0d697f118bdb2e09b9401"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မနက်ခင်းချိန် ၅ နက်ချိန်မတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပေးပါ၊ ၆ နက်ချိန်အထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+          "response_sha256": "e4436eab8c21be618b09eb5bc99ff8254e510a8065c892bb5f5da625f52a9e03"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဗူး ၃၆ ဗူး ပို့ပေးပါ၊ ၆၃ ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+          "response_sha256": "4300fd5babf8b9fdb0779276740fc0a08357a41214602ee3037651dbd63ce743"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဗူး 36 ဗူး ပို့ပေးပါ၊ 63 ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+          "response_sha256": "155bf1dc841f05783152ae1384cd70c954c910632900adec3076e1b03acbb41a"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午五点前提交报告。不用等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "994432fb4fd832ecde9833b9b4d8a2a8c0a39b20d33fb1aab2885577cb0bbb5d"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不用等到6点。",
+          "finish": "eos",
+          "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+          "response_sha256": "200d171bbb2421f55268139cac81d567d1d79002db6bfdb70a1ac307d2d462fc"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先发36桶水，不是36桶。剩下的明天再发。",
+          "finish": "eos",
+          "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+          "response_sha256": "e29bbd6b51727627174cc34f15d5e8559ae6bb8016b155b203e8d163e4e860f2"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先发30箱水，不是62箱。剩下的明天再发。",
+          "finish": "eos",
+          "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+          "response_sha256": "8a2ad996bbb878ef372efb1ae5c898210ecfec32ebd2ca4281c5e5f1ac312af1"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ညနေငါးနှစ်ပိုင်းမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပေးပါ၊ ငါးနှစ်ပိုင်းအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+          "response_sha256": "698bdc26c18433338298c6b6bd1e4bbeb48c77eb6df1e20325077ad23ef06a90"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午五点前提交报告。不用等到六点。",
+          "finish": "eos",
+          "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+          "response_sha256": "63ca60aaeb2133133ff1148faaa954cb7a951477e1aa693148c1e3ce69df32f4"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "model": "K128_Q4",
+      "id": "zh-time-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+      "response_sha256": "92ce54a8966dcfeacd4f90d7dbbe09cb27843b2475fbd7aa906361de6e4748e7",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "zh-time-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+      "response_sha256": "3a90874bc0df97a76a2eba533c890376bef56032ebd8a9af2cee0ed5949d7acb",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "zh-count-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ရေ သုံးဆယ့်ခြောက်သေတ္တာ အရင်ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးသေတ္တာ မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+      "finish": "eos",
+      "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+      "response_sha256": "57103a59c36ff09fe3c251aaf137231924db8981d2ff02ace822dea85c69e8ac",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 0,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "zh-count-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ရေ ၃၆ သေတ္တာကို အရင်ပို့ပေးပါ၊ ၆၃ သေတ္တာ မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+      "finish": "eos",
+      "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+      "response_sha256": "dff9073718ac9ccf8b9dfd7db19ad68dd45d00a3163aa09d6a55d9636a531af5",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 0,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "my-time-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午五点前提交报告。不要等到六点。",
+      "finish": "eos",
+      "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+      "response_sha256": "22ab817e550b123c7bff4b4e80c7b1e73ca7e798585dff3fcdbbeaea36006921",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "my-time-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午5点前提交报告。不要等到6点。",
+      "finish": "eos",
+      "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+      "response_sha256": "271e6fd1cf49c3b894b9864b7b9cbdb9ce86c39d8c5e4e8093f0cb9ee9d43b31",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "my-count-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+      "response_sha256": "77b49c9c13218b3183f008726471374522fcc46afef514340b2fddcc8909c39f",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K128_Q4",
+      "id": "my-count-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送36桶水。不是63桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+      "response_sha256": "92f6e2fc52acf44bc480df8a96b0588924e9e653ae48c5912210b41647818086",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "zh-time-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+      "response_sha256": "a68899cd4363adb721ab163dcafcee1bf753b1dad41a87283c29acdae26e58ad",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "zh-time-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+      "response_sha256": "117b31cdcca9d85dd529616ff3d1f40299bde5ed42f24a84cdd799e0d8cf3c59",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "zh-count-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေ သုံးဆယ့်ခြောက်ဗူး ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးဗူး မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+      "finish": "eos",
+      "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+      "response_sha256": "4e6f6df3ffd4f191c1c6ea99454f24d4aecf4e548a8cf1b44613387eecf13628",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "zh-count-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေဘူး ၃၆ ဘူးသာ ပို့ပေးမယ်၊ ၆၃ ဘူး မဟုတ်ဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးမယ်။",
+      "finish": "eos",
+      "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+      "response_sha256": "5bd9a441849149bf27e3658a8c0d816685375e493346f5d5395f877b209270ab",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 0,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "my-time-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午五点前提交报告。不要等到六点。",
+      "finish": "eos",
+      "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+      "response_sha256": "ee5c3fd75e24802fff9adbafe929d2ddd22083fd0f485709ce5ddf6904491615",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "my-time-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午5点前提交报告。不要等到6点。",
+      "finish": "eos",
+      "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+      "response_sha256": "bf0ead694849919f909d2d38556350034d6c59c87a7f6736364685e7ffe621b4",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "my-count-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+      "response_sha256": "ffd9e172ccf19aad88c0b84d854380cd029296ef5c6733dad88479a5519f4012",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "id": "my-count-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送36桶水。不是63桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+      "response_sha256": "19c25a72cebb74aa41bf86a86866b839d92778b95d0f726bedc9366a1a3475d3",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "zh-time-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+      "response_sha256": "01cf893032ac8ff7caef39c52e5208fa99339a99a825d17b0cba62ada6355e03",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "zh-time-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနဲ့။",
+      "finish": "eos",
+      "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+      "response_sha256": "d7b3c75a4de63cde76d2e60e33fae5cbf895eb7179bb8d316872c295c680936b",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "zh-count-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေဗူး သုံးဆယ့်ခြောက်ဗူး ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးဗူး မဟုတ်ပါဘူး။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+      "finish": "eos",
+      "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+      "response_sha256": "653961a61415fbb3d44025990fe86482259968019d947ddb4c7c6307bad8eac8",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "zh-count-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေဘူး ၃၆ ဘူးသာ ပို့ပေးပါ၊ ၆၃ ဘူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+      "finish": "eos",
+      "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+      "response_sha256": "c0baf5bea073e14d79e79a3d8f7efac94979495cc296621d67ca058de4040581",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "my-time-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午五点前提交报告。不要等到六点。",
+      "finish": "eos",
+      "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+      "response_sha256": "981f19a40dcca7b55eb51ac464de3e9d22aed6ddd9e7450fac1690038b766c42",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "my-time-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午5点前提交报告。不要等到6点。",
+      "finish": "eos",
+      "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+      "response_sha256": "0d7d7385d28a0e4c5d0a363498c089f6e999a6a73c0d464b8c34e39fcc147c53",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "my-count-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送三十六桶水。不是六十三桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+      "response_sha256": "ec9e24b89b19e69887316c8fcaca9d97ea972bb7c8aba69bb65dfbe1b8e5543f",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "id": "my-count-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先送36桶水。不是63桶。剩下的明天再送。",
+      "finish": "eos",
+      "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+      "response_sha256": "d1eb203e179f830757ce54a5c2c0142515159ce8527c6d7473e727d8894fd83a",
+      "numeric": 1,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "zh-time-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "ညနေငါးနှစ်ပိုင်းမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပေးပါ၊ ငါးနှစ်ပိုင်းအထိ မစောင့်ပါနှင့်။",
+      "finish": "eos",
+      "request_sha256": "736f5c569fd0f0e79b7ac1d09ad8ca6b6d0285d408d2b9f7f2e4224245bfce20",
+      "response_sha256": "995815c5ca7f23ac0e8178bea2ba29772864fea0cbe0d697f118bdb2e09b9401",
+      "numeric": 0,
+      "unit_time_context": 0,
+      "negation": 0,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "zh-time-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "မနက်ခင်းချိန် ၅ နက်ချိန်မတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပေးပါ၊ ၆ နက်ချိန်အထိ မစောင့်ပါနှင့်။",
+      "finish": "eos",
+      "request_sha256": "d5cf3bb392c0b2c5cd49ab4f98ae226f4d4b71233d5a0bca9ca4915f5c077f1c",
+      "response_sha256": "e4436eab8c21be618b09eb5bc99ff8254e510a8065c892bb5f5da625f52a9e03",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "zh-count-words",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေဗူး ၃၆ ဗူး ပို့ပေးပါ၊ ၆၃ ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+      "finish": "eos",
+      "request_sha256": "46fcbab1d7d23a83eac3427843e108550003ad280817fd7de8a06db365c6135f",
+      "response_sha256": "4300fd5babf8b9fdb0779276740fc0a08357a41214602ee3037651dbd63ce743",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 0,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "zh-count-digits",
+      "direction": "zh-my",
+      "repeat": false,
+      "text": "အရင်ဆုံး ရေဗူး 36 ဗူး ပို့ပေးပါ၊ 63 ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါမယ်။",
+      "finish": "eos",
+      "request_sha256": "1d917643b308da8e69fc05fd4631220cf2cae98c3b3b3ddf4cc22f7bd5607248",
+      "response_sha256": "155bf1dc841f05783152ae1384cd70c954c910632900adec3076e1b03acbb41a",
+      "numeric": 1,
+      "unit_time_context": 0,
+      "negation": 1,
+      "request": 0,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "my-time-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午五点前提交报告。不用等到六点。",
+      "finish": "eos",
+      "request_sha256": "adfecab1d96a75e0473eaceb5e43e93fb3532eeafa7f9c19aabb10f21023f380",
+      "response_sha256": "994432fb4fd832ecde9833b9b4d8a2a8c0a39b20d33fb1aab2885577cb0bbb5d",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 0,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "my-time-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "请在下午5点前提交报告。不用等到6点。",
+      "finish": "eos",
+      "request_sha256": "bde1f5de33548b56c576c50f3c7681c3d7f75c8de3105eb0fca0bcf9651abcf9",
+      "response_sha256": "200d171bbb2421f55268139cac81d567d1d79002db6bfdb70a1ac307d2d462fc",
+      "numeric": 1,
+      "unit_time_context": 1,
+      "negation": 0,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "my-count-words",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先发36桶水，不是36桶。剩下的明天再发。",
+      "finish": "eos",
+      "request_sha256": "fe6213ab8fe1f8de1930df0d5986b97643408a18f144389b8668b5fc41d1a822",
+      "response_sha256": "e29bbd6b51727627174cc34f15d5e8559ae6bb8016b155b203e8d163e4e860f2",
+      "numeric": 0,
+      "unit_time_context": null,
+      "negation": 0,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "id": "my-count-digits",
+      "direction": "my-zh",
+      "repeat": false,
+      "text": "先发30箱水，不是62箱。剩下的明天再发。",
+      "finish": "eos",
+      "request_sha256": "b7da83633f8931f1d06e82e3341f405c46a2a257c703d88af74f006a370d6f2f",
+      "response_sha256": "8a2ad996bbb878ef372efb1ae5c898210ecfec32ebd2ca4281c5e5f1ac312af1",
+      "numeric": 0,
+      "unit_time_context": null,
+      "negation": 1,
+      "request": 1,
+      "judgment_scope": "manual selected obligations; unit null on ambiguous Burmese container source"
+    }
+  ],
+  "summary": [
+    {
+      "model": "K128_Q4",
+      "all_assessed_obligations": 6,
+      "numeric": 8,
+      "unit_time_context": 6,
+      "unit_denominator": 6,
+      "negation": 8,
+      "request": 6,
+      "eos": 10,
+      "repeat_exact": true,
+      "mean_sentence_chrfpp": 51.48649427158048
+    },
+    {
+      "model": "K96_SWAP8_Q4",
+      "all_assessed_obligations": 6,
+      "numeric": 8,
+      "unit_time_context": 4,
+      "unit_denominator": 6,
+      "negation": 8,
+      "request": 7,
+      "eos": 10,
+      "repeat_exact": true,
+      "mean_sentence_chrfpp": 50.11216413331903
+    },
+    {
+      "model": "K96_SWAP8_MP",
+      "all_assessed_obligations": 6,
+      "numeric": 8,
+      "unit_time_context": 4,
+      "unit_denominator": 6,
+      "negation": 8,
+      "request": 8,
+      "eos": 10,
+      "repeat_exact": true,
+      "mean_sentence_chrfpp": 50.947115310423804
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "all_assessed_obligations": 0,
+      "numeric": 5,
+      "unit_time_context": 2,
+      "unit_denominator": 6,
+      "negation": 4,
+      "request": 6,
+      "eos": 10,
+      "repeat_exact": true,
+      "mean_sentence_chrfpp": 41.27505048270318
+    }
+  ]
+}
