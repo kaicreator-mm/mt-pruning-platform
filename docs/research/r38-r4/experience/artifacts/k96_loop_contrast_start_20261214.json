@@ -1,0 +1,114 @@
+{
+  "source_job": "job_01M9T6HREF003FV4DED42XXNAV",
+  "utc": "2026-12-14T11:56:05.267780+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "model_sha": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "loader_sha": "bb31aeeeac4426392059226aad21861682ac62d42cb1ccec022e82dba42a48a9",
+    "panel_sha": "3c48b203632d6eba0c88997cf753f329fe3747b53ae22c7f3b8646486ef08433",
+    "tensors": 766,
+    "payload_bytes": 13928867456,
+    "operators": [
+      {
+        "name": "blk.1.attn_q.weight",
+        "kind": "Q4_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.1.attn_v.weight",
+        "kind": "Q6_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "kind": "Q6_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.1.ffn_gate_exps.weight",
+        "kind": "Q4_K",
+        "weight_error": 0,
+        "forward_error": 0
+      }
+    ],
+    "router_ids": [
+      [
+        67,
+        39,
+        28,
+        60,
+        14,
+        69,
+        74,
+        58
+      ],
+      [
+        27,
+        95,
+        28,
+        84,
+        43,
+        5,
+        93,
+        70
+      ],
+      [
+        11,
+        41,
+        47,
+        87,
+        23,
+        66,
+        56,
+        27
+      ]
+    ],
+    "cases": 4,
+    "arms": [
+      "BASE",
+      "BLEND_HALF",
+      "SHARED"
+    ],
+    "forwards": 24,
+    "optimizer_updates": 0
+  },
+  "controller": {
+    "status": "WAITING_RESOURCE",
+    "batch": "r38r4-k96-loop-contrast-20261214-v1"
+  },
+  "terminal": null,
+  "queue": "ActiveState=active\nInvocationID=1bf9744a338c42ce89087da829f35b9b\nMainPID=20988\n",
+  "worker": "ActiveState=active\nMainPID=21163\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-loop-contrast",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-loop-contrast-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-k96-loop-contrast-20261214-v1",
+    "acquired_utc": "2026-12-14T11:55:44Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T12:55:44Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.34,
+      "free_bytes": 131883884544
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "14177 MiB, 1968 MiB, 39 %",
+  "count": 0,
+  "source_sha": "6624e024230523b613813555eb04fa99a70a9cc50c672b1a222c2af2fe02709c",
+  "log": "Started r38r4-k96-loop-contrast-20261214-v1.service - [systemd-run] /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python -B /home/cc/.cache/mt-pruning/r38r4-k96-loop-contrast-20261214-v1/k96_loop_contrast.py worker.\nLOAD 0 169.4111328125\nLOAD 8 2468.1142578125\nLOAD 16 4618.3291015625\nLOAD 24 6805.9580078125\nLOAD 32 8993.5869140625\nLOAD 40 11143.8017578125\nLOAD 47 13221.66357421875\n"
+}
