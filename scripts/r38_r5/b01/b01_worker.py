@@ -33,7 +33,7 @@ RANK, ALPHA = 8, 16
 LR, WEIGHT_DECAY = 0.0001, 0.01
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v4', 'generate': 'r38-r5-b01-generate-v1'}
+BATCHES = {'train': 'r38-r5-b01-train-v5', 'generate': 'r38-r5-b01-generate-v1'}
 TRAIN_BATCH = BATCHES['train']
 
 

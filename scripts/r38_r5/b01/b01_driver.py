@@ -50,8 +50,11 @@ def validate_rows(rows):
         for row in rows[role]:
             ids, start = row.get('ids'), row.get('start')
             group, token = row.get('group'), row.get('token_record_sha256')
+            # Generation rows carry the prompt only (start == len(ids)); supervised rows
+            # must expose at least one target token after the boundary.
+            boundary = (1 <= start <= len(ids)) if role == 'generation' else (1 <= start < len(ids))
             if (not isinstance(ids, list) or type(start) is not int
-                    or not 1 <= start < len(ids) <= 512
+                    or not boundary or len(ids) > 512
                     or any(type(t) is not int or t < 0 for t in ids)):
                 raise ValueError('row geometry')
             if not group or not token or row.get('direction') not in directions:

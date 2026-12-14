@@ -132,6 +132,9 @@ def main():
     source_commit = sys.argv[1]
     os.umask(0o077)
     rows, evidence = build()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import b01_driver
+    b01_driver.validate_rows(rows)  # same guard the GPU worker applies, on CPU first
     counts = {role: {d: sum(r['direction'] == d for r in rows[role]) for d in DIRECTIONS}
               for role in rows}
     tokens = {role: {d: sum(len(r['ids']) - r['start'] for r in rows[role] if r['direction'] == d)

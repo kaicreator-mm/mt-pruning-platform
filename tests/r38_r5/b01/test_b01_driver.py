@@ -27,8 +27,10 @@ def make_rows():
                    'group': f'{role}-{index // 2 if role != "train" else index}',
                    'token_record_sha256': f'{role}-token-{index}'}
             if role == 'generation':
-                # Generation shares evaluation families with the probe panel.
+                # Prompt-only rows (start == len(ids)) sharing evaluation families with the probe.
                 row['group'] = f'probe-{index // 2}'
+                row['ids'] = row['ids'][:3]
+                row['start'] = 3
                 row['generation_cap'] = 2
                 row['reference'] = 'toy'
             rows[role].append(row)
