@@ -1,0 +1,1131 @@
+{
+  "scope": "synthetic mechanism test, not translation or real model training",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "train_per_arm_per_seed": 512,
+  "eval_per_regime_per_seed": 256,
+  "regimes": [
+    1,
+    -1,
+    0,
+    "random"
+  ],
+  "ridge": 0.01,
+  "cap": 1,
+  "gate_abs": 1.5,
+  "results": [
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "base",
+      "mse": 0.7113353842489478,
+      "bit_accuracy": 0.873046875,
+      "exact": 0.58984375
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "fixed_half",
+      "mse": 0.1550983548842015,
+      "bit_accuracy": 0.99609375,
+      "exact": 0.984375
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "iid_delta",
+      "mse": 0.0688307657473715,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "iid_state",
+      "mse": 0.057320207220180566,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "robust_delta",
+      "mse": 0.11373602176279926,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.1396169864828404,
+      "bit_accuracy": 0.9951171875,
+      "exact": 0.98046875
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "robust_delta_gated",
+      "mse": 0.43003059600681104,
+      "bit_accuracy": 0.9951171875,
+      "exact": 0.98046875
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "robust_state",
+      "mse": 0.11537155554031868,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 17,
+      "regime": 1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.1157100770227356,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "base",
+      "mse": 0.7019601217263737,
+      "bit_accuracy": 0.8798828125,
+      "exact": 0.6171875
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "fixed_half",
+      "mse": 0.3246279362967901,
+      "bit_accuracy": 0.93359375,
+      "exact": 0.765625
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "iid_delta",
+      "mse": 0.49153955950990025,
+      "bit_accuracy": 0.9208984375,
+      "exact": 0.73046875
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "iid_state",
+      "mse": 1.0810278499459887,
+      "bit_accuracy": 0.478515625,
+      "exact": 0.04296875
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "robust_delta",
+      "mse": 0.3555103587493607,
+      "bit_accuracy": 0.9345703125,
+      "exact": 0.765625
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.3732517868233237,
+      "bit_accuracy": 0.9345703125,
+      "exact": 0.765625
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "robust_delta_gated",
+      "mse": 0.666581759259229,
+      "bit_accuracy": 0.9345703125,
+      "exact": 0.765625
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "robust_state",
+      "mse": 0.1204534725066411,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 17,
+      "regime": -1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.11595601189549287,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "base",
+      "mse": 0.7605100240046712,
+      "bit_accuracy": 0.865234375,
+      "exact": 0.54296875
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "fixed_half",
+      "mse": 0.2271004413628463,
+      "bit_accuracy": 0.9677734375,
+      "exact": 0.875
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "iid_delta",
+      "mse": 0.21788432821771359,
+      "bit_accuracy": 0.9921875,
+      "exact": 0.96875
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "iid_state",
+      "mse": 0.35534095991644116,
+      "bit_accuracy": 0.9658203125,
+      "exact": 0.8671875
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "robust_delta",
+      "mse": 0.20887881481483983,
+      "bit_accuracy": 0.978515625,
+      "exact": 0.91796875
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "robust_delta_bounded",
+      "mse": 0.23779233141842385,
+      "bit_accuracy": 0.9716796875,
+      "exact": 0.890625
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "robust_delta_gated",
+      "mse": 0.5585572439919589,
+      "bit_accuracy": 0.9716796875,
+      "exact": 0.890625
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "robust_state",
+      "mse": 0.12876488788609416,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 17,
+      "regime": 0,
+      "arm": "direct_no_loop_control",
+      "mse": 0.12868613016293642,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "base",
+      "mse": 0.6798609115290732,
+      "bit_accuracy": 0.875,
+      "exact": 0.609375
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "fixed_half",
+      "mse": 0.24968300443473188,
+      "bit_accuracy": 0.9599609375,
+      "exact": 0.83984375
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "iid_delta",
+      "mse": 0.29355942410795066,
+      "bit_accuracy": 0.95703125,
+      "exact": 0.84375
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "iid_state",
+      "mse": 0.5946339260045168,
+      "bit_accuracy": 0.7333984375,
+      "exact": 0.3046875
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "robust_delta",
+      "mse": 0.24592615683384855,
+      "bit_accuracy": 0.9658203125,
+      "exact": 0.86328125
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "robust_delta_bounded",
+      "mse": 0.2607476538904738,
+      "bit_accuracy": 0.9638671875,
+      "exact": 0.85546875
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "robust_delta_gated",
+      "mse": 0.529496993115909,
+      "bit_accuracy": 0.9638671875,
+      "exact": 0.85546875
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "robust_state",
+      "mse": 0.11748927896852403,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 17,
+      "regime": "random",
+      "arm": "direct_no_loop_control",
+      "mse": 0.11556300952621996,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "base",
+      "mse": 0.6922952829216609,
+      "bit_accuracy": 0.8876953125,
+      "exact": 0.625
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "fixed_half",
+      "mse": 0.15336081042372338,
+      "bit_accuracy": 0.9921875,
+      "exact": 0.96875
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "iid_delta",
+      "mse": 0.06918934542759017,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "iid_state",
+      "mse": 0.05933486417093998,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "robust_delta",
+      "mse": 0.11345352659458803,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.13445021449585448,
+      "bit_accuracy": 0.9912109375,
+      "exact": 0.96484375
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "robust_delta_gated",
+      "mse": 0.4314360800065513,
+      "bit_accuracy": 0.9912109375,
+      "exact": 0.96484375
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "robust_state",
+      "mse": 0.11214879012624716,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 29,
+      "regime": 1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.11075475727626687,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "base",
+      "mse": 0.7168258753004005,
+      "bit_accuracy": 0.892578125,
+      "exact": 0.640625
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "fixed_half",
+      "mse": 0.3101810441536956,
+      "bit_accuracy": 0.9384765625,
+      "exact": 0.77734375
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "iid_delta",
+      "mse": 0.4822563544327728,
+      "bit_accuracy": 0.927734375,
+      "exact": 0.7578125
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "iid_state",
+      "mse": 1.0466761159760916,
+      "bit_accuracy": 0.5107421875,
+      "exact": 0.0703125
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "robust_delta",
+      "mse": 0.33385732042318744,
+      "bit_accuracy": 0.947265625,
+      "exact": 0.8125
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.35800876228779827,
+      "bit_accuracy": 0.9462890625,
+      "exact": 0.80859375
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "robust_delta_gated",
+      "mse": 0.6821334329851539,
+      "bit_accuracy": 0.9462890625,
+      "exact": 0.80859375
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "robust_state",
+      "mse": 0.11652285068497663,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 29,
+      "regime": -1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.11313513248286643,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "base",
+      "mse": 0.7180144196130362,
+      "bit_accuracy": 0.8828125,
+      "exact": 0.609375
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "fixed_half",
+      "mse": 0.20512595608975134,
+      "bit_accuracy": 0.9775390625,
+      "exact": 0.91015625
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "iid_delta",
+      "mse": 0.19750115435644044,
+      "bit_accuracy": 0.99609375,
+      "exact": 0.984375
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "iid_state",
+      "mse": 0.3262623327359651,
+      "bit_accuracy": 0.98046875,
+      "exact": 0.9296875
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "robust_delta",
+      "mse": 0.18291498935959935,
+      "bit_accuracy": 0.98828125,
+      "exact": 0.953125
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "robust_delta_bounded",
+      "mse": 0.21240460186570156,
+      "bit_accuracy": 0.9833984375,
+      "exact": 0.93359375
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "robust_delta_gated",
+      "mse": 0.5252632721887592,
+      "bit_accuracy": 0.9833984375,
+      "exact": 0.93359375
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "robust_state",
+      "mse": 0.10862981703084508,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 29,
+      "regime": 0,
+      "arm": "direct_no_loop_control",
+      "mse": 0.1080567102784726,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "base",
+      "mse": 0.7547429822969914,
+      "bit_accuracy": 0.8681640625,
+      "exact": 0.57421875
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "fixed_half",
+      "mse": 0.2425758708311798,
+      "bit_accuracy": 0.9658203125,
+      "exact": 0.8671875
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "iid_delta",
+      "mse": 0.27589789696237327,
+      "bit_accuracy": 0.95703125,
+      "exact": 0.83203125
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "iid_state",
+      "mse": 0.5451778557200886,
+      "bit_accuracy": 0.7607421875,
+      "exact": 0.34765625
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "robust_delta",
+      "mse": 0.2302011987502214,
+      "bit_accuracy": 0.970703125,
+      "exact": 0.88671875
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "robust_delta_bounded",
+      "mse": 0.25676829829263925,
+      "bit_accuracy": 0.9638671875,
+      "exact": 0.859375
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "robust_delta_gated",
+      "mse": 0.5692313425395225,
+      "bit_accuracy": 0.9638671875,
+      "exact": 0.859375
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "robust_state",
+      "mse": 0.12006370237127359,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 29,
+      "regime": "random",
+      "arm": "direct_no_loop_control",
+      "mse": 0.11867727464889465,
+      "bit_accuracy": 0.9970703125,
+      "exact": 0.98828125
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "base",
+      "mse": 0.7504812308334856,
+      "bit_accuracy": 0.8642578125,
+      "exact": 0.5546875
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "fixed_half",
+      "mse": 0.16134519289487678,
+      "bit_accuracy": 0.99609375,
+      "exact": 0.984375
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "iid_delta",
+      "mse": 0.07388993609694114,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "iid_state",
+      "mse": 0.06241434620298939,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "robust_delta",
+      "mse": 0.11391584986379066,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.1426441695224881,
+      "bit_accuracy": 0.990234375,
+      "exact": 0.9609375
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "robust_delta_gated",
+      "mse": 0.45247206880620044,
+      "bit_accuracy": 0.990234375,
+      "exact": 0.9609375
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "robust_state",
+      "mse": 0.12066807445817242,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 43,
+      "regime": 1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.12102809076826701,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "base",
+      "mse": 0.688219127461594,
+      "bit_accuracy": 0.8916015625,
+      "exact": 0.6328125
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "fixed_half",
+      "mse": 0.3123485155075708,
+      "bit_accuracy": 0.9462890625,
+      "exact": 0.8046875
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "iid_delta",
+      "mse": 0.4749874671649641,
+      "bit_accuracy": 0.9326171875,
+      "exact": 0.76953125
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "iid_state",
+      "mse": 1.0118953405530597,
+      "bit_accuracy": 0.5302734375,
+      "exact": 0.07421875
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "robust_delta",
+      "mse": 0.3407444252128816,
+      "bit_accuracy": 0.955078125,
+      "exact": 0.828125
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "robust_delta_bounded",
+      "mse": 0.3605858191652729,
+      "bit_accuracy": 0.955078125,
+      "exact": 0.828125
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "robust_delta_gated",
+      "mse": 0.6724221388700042,
+      "bit_accuracy": 0.955078125,
+      "exact": 0.828125
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "robust_state",
+      "mse": 0.11847462458435853,
+      "bit_accuracy": 0.998046875,
+      "exact": 0.9921875
+    },
+    {
+      "seed": 43,
+      "regime": -1,
+      "arm": "direct_no_loop_control",
+      "mse": 0.1176572581973828,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "base",
+      "mse": 0.7416849837623483,
+      "bit_accuracy": 0.8759765625,
+      "exact": 0.58203125
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "fixed_half",
+      "mse": 0.21156822401195072,
+      "bit_accuracy": 0.97265625,
+      "exact": 0.89453125
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "iid_delta",
+      "mse": 0.2091465485065958,
+      "bit_accuracy": 0.99609375,
+      "exact": 0.984375
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "iid_state",
+      "mse": 0.3360346051126165,
+      "bit_accuracy": 0.9814453125,
+      "exact": 0.9296875
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "robust_delta",
+      "mse": 0.18833813518120712,
+      "bit_accuracy": 0.9892578125,
+      "exact": 0.95703125
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "robust_delta_bounded",
+      "mse": 0.21991588863353076,
+      "bit_accuracy": 0.986328125,
+      "exact": 0.9453125
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "robust_delta_gated",
+      "mse": 0.5409233646849185,
+      "bit_accuracy": 0.986328125,
+      "exact": 0.9453125
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "robust_state",
+      "mse": 0.11887335263049195,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 43,
+      "regime": 0,
+      "arm": "direct_no_loop_control",
+      "mse": 0.11900200667674887,
+      "bit_accuracy": 0.9990234375,
+      "exact": 0.99609375
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "base",
+      "mse": 0.709289347160516,
+      "bit_accuracy": 0.861328125,
+      "exact": 0.55078125
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "fixed_half",
+      "mse": 0.24100004083526516,
+      "bit_accuracy": 0.9638671875,
+      "exact": 0.86328125
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "iid_delta",
+      "mse": 0.26582325299633147,
+      "bit_accuracy": 0.96484375,
+      "exact": 0.859375
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "iid_state",
+      "mse": 0.5215409131546627,
+      "bit_accuracy": 0.775390625,
+      "exact": 0.3515625
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "robust_delta",
+      "mse": 0.23084417441239574,
+      "bit_accuracy": 0.96875,
+      "exact": 0.88671875
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "robust_delta_bounded",
+      "mse": 0.25199280163103843,
+      "bit_accuracy": 0.9658203125,
+      "exact": 0.87890625
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "robust_delta_gated",
+      "mse": 0.534463610702119,
+      "bit_accuracy": 0.9658203125,
+      "exact": 0.87890625
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "robust_state",
+      "mse": 0.11155413288062428,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "regime": "random",
+      "arm": "direct_no_loop_control",
+      "mse": 0.1109644572871175,
+      "bit_accuracy": 1,
+      "exact": 1
+    }
+  ],
+  "summary": [
+    {
+      "arm": "base",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.58984375,
+          "mse": 0.7180372993346982
+        },
+        {
+          "regime": -1,
+          "exact": 0.6302083333333334,
+          "mse": 0.7023350414961227
+        },
+        {
+          "regime": 0,
+          "exact": 0.578125,
+          "mse": 0.7400698091266852
+        },
+        {
+          "regime": "random",
+          "exact": 0.578125,
+          "mse": 0.7146310803288602
+        }
+      ],
+      "worst_exact": 0.578125,
+      "mean_exact": 0.5940755208333334
+    },
+    {
+      "arm": "fixed_half",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.9791666666666666,
+          "mse": 0.1566014527342672
+        },
+        {
+          "regime": -1,
+          "exact": 0.7825520833333334,
+          "mse": 0.3157191653193522
+        },
+        {
+          "regime": 0,
+          "exact": 0.8932291666666666,
+          "mse": 0.21459820715484945
+        },
+        {
+          "regime": "random",
+          "exact": 0.8567708333333334,
+          "mse": 0.2444196387003923
+        }
+      ],
+      "worst_exact": 0.7825520833333334,
+      "mean_exact": 0.8779296875
+    },
+    {
+      "arm": "iid_delta",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 1,
+          "mse": 0.0706366824239676
+        },
+        {
+          "regime": -1,
+          "exact": 0.7526041666666666,
+          "mse": 0.48292779370254574
+        },
+        {
+          "regime": 0,
+          "exact": 0.9791666666666666,
+          "mse": 0.2081773436935833
+        },
+        {
+          "regime": "random",
+          "exact": 0.8450520833333334,
+          "mse": 0.2784268580222185
+        }
+      ],
+      "worst_exact": 0.7526041666666666,
+      "mean_exact": 0.8942057291666666
+    },
+    {
+      "arm": "iid_state",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 1,
+          "mse": 0.059689805864703314
+        },
+        {
+          "regime": -1,
+          "exact": 0.0625,
+          "mse": 1.04653310215838
+        },
+        {
+          "regime": 0,
+          "exact": 0.9088541666666666,
+          "mse": 0.33921263258834095
+        },
+        {
+          "regime": "random",
+          "exact": 0.3346354166666667,
+          "mse": 0.5537842316264227
+        }
+      ],
+      "worst_exact": 0.0625,
+      "mean_exact": 0.5764973958333333
+    },
+    {
+      "arm": "robust_delta",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.99609375,
+          "mse": 0.11370179940705932
+        },
+        {
+          "regime": -1,
+          "exact": 0.8020833333333334,
+          "mse": 0.3433707014618099
+        },
+        {
+          "regime": 0,
+          "exact": 0.9427083333333334,
+          "mse": 0.19337731311854878
+        },
+        {
+          "regime": "random",
+          "exact": 0.87890625,
+          "mse": 0.23565717666548855
+        }
+      ],
+      "worst_exact": 0.8020833333333334,
+      "mean_exact": 0.9049479166666667
+    },
+    {
+      "arm": "robust_delta_bounded",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.96875,
+          "mse": 0.13890379016706098
+        },
+        {
+          "regime": -1,
+          "exact": 0.80078125,
+          "mse": 0.36394878942546494
+        },
+        {
+          "regime": 0,
+          "exact": 0.9231770833333334,
+          "mse": 0.22337094063921872
+        },
+        {
+          "regime": "random",
+          "exact": 0.8645833333333334,
+          "mse": 0.25650291793805047
+        }
+      ],
+      "worst_exact": 0.80078125,
+      "mean_exact": 0.8893229166666667
+    },
+    {
+      "arm": "robust_delta_gated",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.96875,
+          "mse": 0.4379795816065209
+        },
+        {
+          "regime": -1,
+          "exact": 0.80078125,
+          "mse": 0.6737124437047957
+        },
+        {
+          "regime": 0,
+          "exact": 0.9231770833333334,
+          "mse": 0.5415812936218789
+        },
+        {
+          "regime": "random",
+          "exact": 0.8645833333333334,
+          "mse": 0.5443973154525168
+        }
+      ],
+      "worst_exact": 0.80078125,
+      "mean_exact": 0.8893229166666667
+    },
+    {
+      "arm": "robust_state",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.9921875,
+          "mse": 0.11606280670824609
+        },
+        {
+          "regime": -1,
+          "exact": 0.9947916666666666,
+          "mse": 0.11848364925865874
+        },
+        {
+          "regime": 0,
+          "exact": 0.9908854166666666,
+          "mse": 0.11875601918247707
+        },
+        {
+          "regime": "random",
+          "exact": 0.9947916666666666,
+          "mse": 0.11636903807347397
+        }
+      ],
+      "worst_exact": 0.9908854166666666,
+      "mean_exact": 0.9931640624999999
+    },
+    {
+      "arm": "direct_no_loop_control",
+      "per": [
+        {
+          "regime": 1,
+          "exact": 0.9934895833333334,
+          "mse": 0.11583097502242316
+        },
+        {
+          "regime": -1,
+          "exact": 0.9973958333333334,
+          "mse": 0.1155828008585807
+        },
+        {
+          "regime": 0,
+          "exact": 0.9908854166666666,
+          "mse": 0.11858161570605263
+        },
+        {
+          "regime": "random",
+          "exact": 0.9934895833333334,
+          "mse": 0.11506824715407737
+        }
+      ],
+      "worst_exact": 0.9908854166666666,
+      "mean_exact": 0.9938151041666667
+    }
+  ],
+  "source_commit": "ff2d575ce2433243e0819c8671bd0ece869b83d3"
+}
