@@ -1,0 +1,87 @@
+{
+  "source_job": "job_01M9T7KQS800FEWCRZ9G7HEW2F",
+  "utc": "2026-12-14T12:14:39.042555+00:00",
+  "old_events": [
+    {
+      "utc": "2026-12-14T12:11:48.825413+00:00",
+      "event": "NEXT",
+      "key": "loop15",
+      "batch": "r38r4-k96-mechanism-loop15-20261214-v1",
+      "forwards": 16
+    },
+    {
+      "utc": "2026-12-14T12:12:10.642470+00:00",
+      "event": "TERMINAL",
+      "key": "loop15",
+      "receipt": {
+        "status": "HOLD_NO_REPLAY",
+        "rc": 1,
+        "release": {
+          "time": "2026-12-14T12:12:10Z",
+          "event": "release",
+          "holder": "mt-r38r4-k96-mechanism-loop15",
+          "project": "mt-pruning-platform",
+          "batch": "r38r4-k96-mechanism-loop15-20261214-v1",
+          "kind": "gpu",
+          "unit": "r38r4-k96-mechanism-loop15-20261214-v1",
+          "rc": 1,
+          "result": "exit-code",
+          "exec_status": "1",
+          "active_state": "failed",
+          "sub_state": "failed",
+          "control_pid": "0",
+          "memory_peak_bytes": 620863488,
+          "cpu_nsec": 22625757000,
+          "wall_ms": 21361,
+          "tree_terminated": true
+        }
+      }
+    },
+    {
+      "utc": "2026-12-14T12:12:10.642732+00:00",
+      "event": "QUEUE_TERMINAL"
+    }
+  ],
+  "old_journal": "Started r38r4-k96-mechanism-loop15-20261214-v1.service - [systemd-run] /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python -B /home/cc/.cache/mt-pruning/r38r4-k96-mechanism-queue-20261214-v1/driver.py worker loop15.\nLOAD 0 169.4111328125\nLOAD 8 2468.1142578125\nLOAD 16 4618.3291015625\nLOAD 24 6805.9580078125\nLOAD 32 8993.5869140625\nLOAD 40 11143.8017578125\nLOAD 47 13221.66357421875\nTraceback (most recent call last):\n  File \"/home/cc/.cache/mt-pruning/r38r4-k96-mechanism-queue-20261214-v1/driver.py\", line 154, in <module>\n    elif sys.argv[1]=='worker':worker(sys.argv[2])\n  File \"/home/cc/.cache/mt-pruning/r38r4-k96-mechanism-queue-20261214-v1/driver.py\", line 83, in worker\n    h=decode(model.emb[t].contiguous(),model.emb_kind).reshape(1,t.shape[-1],2048)\n  File \"/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/i60_gguf_linear.py\", line 10, in decode\n    assert packed.ndim==2 and packed.shape[1]%BLOCK[kind]==0\nAssertionError\nr38r4-k96-mechanism-loop15-20261214-v1.service: Main process exited, code=exited, status=1/FAILURE\nr38r4-k96-mechanism-loop15-20261214-v1.service: Failed with result 'exit-code'.\nr38r4-k96-mechanism-loop15-20261214-v1.service: Consumed 22.625s CPU time over 20.422s wall clock time, 592.1M memory peak.\n",
+  "events": [
+    {
+      "utc": "2026-12-14T12:13:48.073302+00:00",
+      "event": "NEXT",
+      "key": "loop15",
+      "batch": "r38r4-k96-mechanism-loop15-20261214-v2",
+      "forwards": 16
+    }
+  ],
+  "queue": "ActiveState=active\nMainPID=28214\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-mechanism-loop15",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-mechanism-loop15-20261214-v2",
+    "kind": "gpu",
+    "unit": "r38r4-k96-mechanism-loop15-20261214-v2",
+    "acquired_utc": "2026-12-14T12:13:48Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:13:48Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.34,
+      "free_bytes": 131822804992
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "14177 MiB, 1968 MiB, 40 %",
+  "counts": {
+    "loop15": 5,
+    "loop20": 0,
+    "route21": 0
+  }
+}
