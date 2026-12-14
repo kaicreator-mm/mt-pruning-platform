@@ -67,7 +67,8 @@ def build():
     module = importlib.import_module('prepare_inputs')
     if Path(module.__file__).resolve() != source:
         raise ValueError('fit verifier origin')
-    plan, contract, fit, evaluation, tok, spec, report = module.prepare(stage, include_eval=True)
+    plan, contract, fit, evaluation, tok, spec, report = module.prepare(
+        Path(bundle['fit_stage']), include_eval=True)
     if len(fit) != 110 or len(evaluation) != 32:
         raise ValueError('unexpected fit/evaluation coverage')
 
