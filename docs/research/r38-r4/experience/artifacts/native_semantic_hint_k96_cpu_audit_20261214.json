@@ -1,0 +1,944 @@
+{
+  "scope": "EXISTING_HINT_RESULTS_AND_ACTUAL_K96_CPU_COMPATIBILITY_NO_TRAINING",
+  "hint_job": "job_01M9T678ME00BXTYQ028Y4QZZA",
+  "baseline_ref": "437adf5c7e34c0c40a08d1091eb4e077a65878bc",
+  "status": {
+    "utc": "2026-12-14T11:50:21.270536+00:00",
+    "terminal": {
+      "status": "DEVELOPMENT_DIAGNOSTIC_TERMINAL",
+      "rc": 0,
+      "release": {
+        "time": "2026-12-14T11:37:35Z",
+        "event": "release",
+        "holder": "mt-r38r4-native-semantic-hint",
+        "project": "mt-pruning-platform",
+        "batch": "r38r4-native-semantic-hint-20261214-v1",
+        "kind": "gpu",
+        "unit": "r38r4-native-semantic-hint-20261214-v1",
+        "rc": 0,
+        "result": "success",
+        "exec_status": "0",
+        "active_state": "active",
+        "sub_state": "exited",
+        "control_pid": "0",
+        "memory_peak_bytes": 696127488,
+        "cpu_nsec": 414821918000,
+        "wall_ms": 55056,
+        "tree_terminated": true
+      }
+    },
+    "complete": {
+      "requests": 20,
+      "result_sha256": "6b740be1ee48d281a3be694778122818c8094601ffeeacb578e16ffaeca4e14d",
+      "status": "COMPLETE_GENERIC_PANEL_RESEARCH"
+    },
+    "gpu": "0 MiB, 16145 MiB, 0 %",
+    "lease": "{\"time\":\"2026-12-14T11:50:21Z\",\"lease\":null,\"locks_all_free\":1,\"locks\":\"FREE /home/cc/.cache/v100-shared-lease/lease.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/pipeline.lock FREE /home/cc/.cache/mt-pruning/r23-admissions/batch.lock FREE /home/cc/audio-kg-full-two-r10/manual-full.lock\",\"gpu_used_mib\":0,\"gpu_util_pct\":0,\"gpu_compute_apps\":0,\"mt_active_units\":\"\",\"mt_procs\":0,\"load1\":0.01,\"free_bytes\":131941593088}\n"
+  },
+  "result": {
+    "agreement": {
+      "en-my": {},
+      "en-zh": {},
+      "my-en": {},
+      "my-zh": {
+        "K64_R37_DIRECT": {
+          "K96_SWAP8_Q4": 44.32212537473049
+        },
+        "K96_SWAP8_Q4": {
+          "K64_R37_DIRECT": 46.99852769751065
+        }
+      },
+      "zh-en": {},
+      "zh-my": {
+        "K64_R37_DIRECT": {
+          "K96_SWAP8_Q4": 58.2681080769771
+        },
+        "K96_SWAP8_Q4": {
+          "K64_R37_DIRECT": 60.887253569718816
+        }
+      }
+    },
+    "directions": {
+      "en-my": {},
+      "en-zh": {},
+      "my-en": {},
+      "my-zh": {
+        "K64_R37_DIRECT": {
+          "chrf_pp": 28.90373954166181,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-count-words": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 3
+          },
+          "length_finish": 0,
+          "output_tokens": 58,
+          "sentence_scores": {
+            "my-count-digits": 26.4166716843372,
+            "my-count-words": 20.15554972074573,
+            "my-time-digits": 35.66602956972263,
+            "my-time-words": 35.66602956972263
+          }
+        },
+        "K96_SWAP8_Q4": {
+          "chrf_pp": 33.507063365648605,
+          "flag_ids": {
+            "my-count-digits": [
+              "digits_differ_from_reference"
+            ],
+            "my-time-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 66,
+          "sentence_scores": {
+            "my-count-digits": 11.924023504813395,
+            "my-count-words": 27.34272776758283,
+            "my-time-digits": 35.66602956972263,
+            "my-time-words": 66.39831371144949
+          }
+        }
+      },
+      "zh-en": {},
+      "zh-my": {
+        "K64_R37_DIRECT": {
+          "chrf_pp": 44.81094046745321,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 399,
+          "sentence_scores": {
+            "zh-count-digits": 42.43834512677785,
+            "zh-count-words": 38.459534692024775,
+            "zh-time-digits": 55.04136681177598,
+            "zh-time-words": 43.93846841024758
+          }
+        },
+        "K96_SWAP8_Q4": {
+          "chrf_pp": 59.28942937087037,
+          "flag_ids": {
+            "zh-count-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-count-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ],
+            "zh-time-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-time-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4,
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 420,
+          "sentence_scores": {
+            "zh-count-digits": 49.5727452058067,
+            "zh-count-words": 43.29977516978684,
+            "zh-time-digits": 76.73508318637504,
+            "zh-time-words": 71.28381054292808
+          }
+        }
+      }
+    },
+    "limitations": "Automatic chrF++ vs panel references, cross-model agreement and heuristic flags only; greedy decoding; exposed research panels; not a formal quality acceptance.",
+    "metrics": {
+      "K64_R37_DIRECT": {
+        "decode_tok_s": 49.44865628115837,
+        "journal_sha256": "25edb47c30f73623d5b92aa098cb25e9adcdcd238e8e636718f322d10abf9a36",
+        "model_bytes": 11294002976,
+        "model_sha256": "69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44",
+        "output_tokens": 562,
+        "prefill_ms_per_token": 2.993999100719425,
+        "prompt_tokens": 1112,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 9089,
+        "wall_seconds": 15.090727034000338
+      },
+      "K96_SWAP8_Q4": {
+        "decode_tok_s": 47.87287685613715,
+        "journal_sha256": "24061efa88b3517ea8f38bab457fb019d8ded5dde42d1e38650482237cdac443",
+        "model_bytes": 13933995680,
+        "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+        "output_tokens": 591,
+        "prefill_ms_per_token": 4.17793525179856,
+        "prompt_tokens": 1112,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 10537,
+        "wall_seconds": 17.33425232599984
+      }
+    },
+    "rows": 8,
+    "scope": "R30_GENERIC_PANEL_RESEARCH",
+    "status": "COMPLETE_GENERIC_PANEL_RESEARCH_NOT_FORMAL_QUALITY",
+    "summary": {
+      "K64_R37_DIRECT": {
+        "mean": 36.85734000455751,
+        "zhmy": 36.85734000455751
+      },
+      "K96_SWAP8_Q4": {
+        "mean": 46.39824636825949,
+        "zhmy": 46.39824636825949
+      }
+    }
+  },
+  "arms": [
+    {
+      "model": "K96_SWAP8_Q4",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မွန်းလွဲ ၅ နာရီ မတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "c69265f70a50a15002c5de11a7bace94a6c7f63e548c05fe2adc1a0a34659077",
+          "response_sha256": "5bb758669c712352a3d53a93df95d45c600d4c8ed4044ee0ed1648d299646689"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မွန်းလွဲ ၅ နာရီမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "be7b8031574f527a46e0935ae962ce542519e027db424abca9efc9a0b134cb60",
+          "response_sha256": "485e105f01593adde9c22b43d6b996233a81f6eac7e373e8b9dab65d3e5a0fe5"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေ သေတ္တာ သုံးဆယ့်ခြောက်လုံး ပို့ပေးပါ၊ ခြောက်ဆယ့်သုံးလုံး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "2570404a03a43daafc33fa79ac173f475ed5989116033be7b1f01e4372b36d32",
+          "response_sha256": "4dba8f2c51491ff6f43982e6fac16ac36e9787682ab9f1fbbd37cfdad452d4c1"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေ ၃၆ ဗူးသာ ပို့ပေးပါ၊ ၆၃ ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "67325fc17eb0bcd57df4e9dd968412007631b5cb5efcf31edca6b4e9db3a1521",
+          "response_sha256": "b65aa644649711b6831df4955705bc83767d868040d58f84323282bfb1859375"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "d51b567ed3a4945377423a4967b340ee0b6550ff4adbd01e9774bff42f94f976",
+          "response_sha256": "b529a02a9e34b636995b9fc30af9ecd229ecd49cc6d15c468ddac42456497a3d"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不要等到6点。",
+          "finish": "eos",
+          "request_sha256": "d3cc4626d4f8188dc1a11d18e4d23cd98898a1234ae91c0c0de51141bf716833",
+          "response_sha256": "5db64be070dccd1a5a420d0dd649db388064c923c59c483565e727fd62bb8b64"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送三十六桶水。不是六十三桶。剩下的要等到明天才送。",
+          "finish": "eos",
+          "request_sha256": "934b8827cd1514b3cabe10478f1f33cee2c5d7ca4b6e5d5c00146f9c01b4d545",
+          "response_sha256": "3a720f8e763bde40174ad86895a144c293e0a4546a1cd15cf26d6f3e55dd968f"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先送36桶水。不是63桶。剩下的要等到明天才送。",
+          "finish": "eos",
+          "request_sha256": "25ae199ed3c4537c1cd04b9846567d59d548b8d42fe68ebada9f4a893d110942",
+          "response_sha256": "0f6348aeb836c3ebe8fe39d49f2fc82c286eed6cf4c2365f037f3d65657f057a"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "မွန်းလွဲ ၅ နာရီ မတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နာရီအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "c69265f70a50a15002c5de11a7bace94a6c7f63e548c05fe2adc1a0a34659077",
+          "response_sha256": "dcadba5e46af4395d00b5c40cc3beecc7cd19ba76f879bfd706dfba71dafe309"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午五点前提交报告。不要等到六点。",
+          "finish": "eos",
+          "request_sha256": "d51b567ed3a4945377423a4967b340ee0b6550ff4adbd01e9774bff42f94f976",
+          "response_sha256": "daeb78a9ae2b0066f28b2aca28ef6ce9368364e78c3e204d847d5e9cd4c363da"
+        }
+      ]
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "rows": [
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေငါးနှစ်ပဲအတွင်း အစီရင်ခံစာကို တင်သွင်းပါ၊ ငါးနှစ်အထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "c69265f70a50a15002c5de11a7bace94a6c7f63e548c05fe2adc1a0a34659077",
+          "response_sha256": "fb1db50194ebdf4673a334a9cc6b0c505a083f9a74f7e578ee89720513f95dfb"
+        },
+        {
+          "id": "zh-time-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ညနေခင်း ၅ နက်ချင်းမတိုင်မီ အစီရင်ခံစာကို တင်သွင်းပါ၊ ၆ နက်ချင်းအထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "be7b8031574f527a46e0935ae962ce542519e027db424abca9efc9a0b134cb60",
+          "response_sha256": "8fbef500173db396eff9793c80fede8b3f1e825b73ad16bcf4cfc99d0638c37e"
+        },
+        {
+          "id": "zh-count-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဗူး ၃၆ ဗူး ပို့ပေးပါ၊ ၆၃ ဗူး မဟုတ်ဘူ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးမယ်။",
+          "finish": "eos",
+          "request_sha256": "2570404a03a43daafc33fa79ac173f475ed5989116033be7b1f01e4372b36d32",
+          "response_sha256": "81d41107173b3756afaa438d6a039a231c8b2a0c26602a7eca0a088057f81101"
+        },
+        {
+          "id": "zh-count-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "အရင်ဆုံး ရေဗူး 36 ဗူး ပို့ပေးပါ၊ 63 ဗူး မဟုတ်ပါ။ ကျန်တာတွေကို မနက်ဖြန်မှ ထပ်ပို့ပေးပါ။",
+          "finish": "eos",
+          "request_sha256": "67325fc17eb0bcd57df4e9dd968412007631b5cb5efcf31edca6b4e9db3a1521",
+          "response_sha256": "0c35676a2cda677f3922572444f6d6814b6dc16018fd0e08b433176f219ad808"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午三点前提交报告。不要等到四点。",
+          "finish": "eos",
+          "request_sha256": "d51b567ed3a4945377423a4967b340ee0b6550ff4adbd01e9774bff42f94f976",
+          "response_sha256": "fcc97fd7e10b5825788339b81b4ead90ba8f4ac206da9f6dc4bf4e7ed261d885"
+        },
+        {
+          "id": "my-time-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请在下午5点前提交报告。不要等到6点。",
+          "finish": "eos",
+          "request_sha256": "d3cc4626d4f8188dc1a11d18e4d23cd98898a1234ae91c0c0de51141bf716833",
+          "response_sha256": "9163a5edfbd9266e3166afde11760b342135013fb20aea6c126304c3453a181d"
+        },
+        {
+          "id": "my-count-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先发六十桶水。不是36桶。剩下的明天再发。",
+          "finish": "eos",
+          "request_sha256": "934b8827cd1514b3cabe10478f1f33cee2c5d7ca4b6e5d5c00146f9c01b4d545",
+          "response_sha256": "0b2fa7a90152bb0c046e493aa69fca04323757dd090384050ab43e5139a0f5a3"
+        },
+        {
+          "id": "my-count-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "先发30箱水，不是62箱。剩下的明天再发。",
+          "finish": "eos",
+          "request_sha256": "25ae199ed3c4537c1cd04b9846567d59d548b8d42fe68ebada9f4a893d110942",
+          "response_sha256": "62ce71a14d47c1d000a48f1d16884a0ebeca3ebd15bf2cc15c7783d4415ab347"
+        },
+        {
+          "id": "zh-time-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ညနေငါးနှစ်ပဲအတွင်း အစီရင်ခံစာကို တင်သွင်းပါ၊ ငါးနှစ်အထိ မစောင့်ပါနှင့်။",
+          "finish": "eos",
+          "request_sha256": "c69265f70a50a15002c5de11a7bace94a6c7f63e548c05fe2adc1a0a34659077",
+          "response_sha256": "559d2b6ae31b7a266a054bd0aa8d4bf9dbcf554237fd3ef81170b4b1baf9935b"
+        },
+        {
+          "id": "my-time-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请在下午三点前提交报告。不要等到四点。",
+          "finish": "eos",
+          "request_sha256": "d51b567ed3a4945377423a4967b340ee0b6550ff4adbd01e9774bff42f94f976",
+          "response_sha256": "ad87da4a93a58b454f0bb6052725ac5b2e81ba1f38c3596233575345559542a0"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "model": "K96_SWAP8_Q4",
+      "baseline_sentence_chrfpp": 50.11216413331903,
+      "hint_sentence_chrfpp": 47.77781358230813,
+      "baseline_numeric": 8,
+      "hint_numeric": 8,
+      "baseline_all_assessed": 6,
+      "hint_all_assessed": 7,
+      "baseline_unit": 4,
+      "hint_unit": 5,
+      "unit_denominator": 6,
+      "reason": "zh-count-words box restored, digit-form count still bottle; directive restored; other selected obligations maintained",
+      "repeat_exact": true,
+      "eos": 10
+    },
+    {
+      "model": "K64_R37_DIRECT",
+      "baseline_sentence_chrfpp": 41.27505048270318,
+      "hint_sentence_chrfpp": 37.222749448169296,
+      "baseline_numeric": 5,
+      "hint_numeric": 4,
+      "baseline_all_assessed": 0,
+      "hint_all_assessed": 1,
+      "baseline_unit": 2,
+      "hint_unit": 2,
+      "unit_denominator": 6,
+      "reason": "my-time-digits negation restored, my-time-words newly wrong 3/4 instead of 5/6; counts remain defective; zh-time hour wording malformed",
+      "repeat_exact": true,
+      "eos": 10
+    }
+  ],
+  "metadata_job": "job_01M9T69RBN00JB38E6H2F461M2",
+  "metadata": [
+    {
+      "model": "K64_FUSION",
+      "model_bytes": 11294002976,
+      "tensors": 766,
+      "payload_bytes": 11288874752,
+      "kinds": {
+        "Q6_K": 24,
+        "F32": 287,
+        "Q4_K": 119,
+        "F16": 336
+      },
+      "examples": {
+        "token_embd.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q4_K",
+          "bytes": 139198464
+        },
+        "output.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q6_K",
+          "bytes": 202997760
+        },
+        "blk.1.ffn_gate_inp.weight": {
+          "shape": [
+            2048,
+            64
+          ],
+          "kind": "F32",
+          "bytes": 524288
+        },
+        "blk.1.exp_probs_b": {
+          "shape": [
+            64
+          ],
+          "kind": "F32",
+          "bytes": 256
+        },
+        "blk.1.ffn_gate_exps.weight": {
+          "shape": [
+            2048,
+            768,
+            64
+          ],
+          "kind": "Q4_K",
+          "bytes": 56623104
+        },
+        "blk.1.attn_q.weight": {
+          "shape": [
+            2048,
+            4096
+          ],
+          "kind": "F16",
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "model": "K96_Q4",
+      "model_bytes": 13933995680,
+      "tensors": 766,
+      "payload_bytes": 13928867456,
+      "kinds": {
+        "Q6_K": 72,
+        "F32": 287,
+        "Q4_K": 407
+      },
+      "examples": {
+        "token_embd.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q4_K",
+          "bytes": 139198464
+        },
+        "output.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q6_K",
+          "bytes": 202997760
+        },
+        "blk.1.ffn_gate_inp.weight": {
+          "shape": [
+            2048,
+            96
+          ],
+          "kind": "F32",
+          "bytes": 786432
+        },
+        "blk.1.exp_probs_b": {
+          "shape": [
+            96
+          ],
+          "kind": "F32",
+          "bytes": 384
+        },
+        "blk.1.ffn_gate_exps.weight": {
+          "shape": [
+            2048,
+            768,
+            96
+          ],
+          "kind": "Q4_K",
+          "bytes": 84934656
+        },
+        "blk.1.attn_q.weight": {
+          "shape": [
+            2048,
+            4096
+          ],
+          "kind": "Q4_K",
+          "bytes": 4718592
+        }
+      }
+    },
+    {
+      "model": "K96_MP",
+      "model_bytes": 15596709536,
+      "tensors": 766,
+      "payload_bytes": 15591581312,
+      "kinds": {
+        "Q6_K": 24,
+        "F32": 287,
+        "Q4_K": 119,
+        "F16": 336
+      },
+      "examples": {
+        "token_embd.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q4_K",
+          "bytes": 139198464
+        },
+        "output.weight": {
+          "shape": [
+            2048,
+            120832
+          ],
+          "kind": "Q6_K",
+          "bytes": 202997760
+        },
+        "blk.1.ffn_gate_inp.weight": {
+          "shape": [
+            2048,
+            96
+          ],
+          "kind": "F32",
+          "bytes": 786432
+        },
+        "blk.1.exp_probs_b": {
+          "shape": [
+            96
+          ],
+          "kind": "F32",
+          "bytes": 384
+        },
+        "blk.1.ffn_gate_exps.weight": {
+          "shape": [
+            2048,
+            768,
+            96
+          ],
+          "kind": "Q4_K",
+          "bytes": 84934656
+        },
+        "blk.1.attn_q.weight": {
+          "shape": [
+            2048,
+            4096
+          ],
+          "kind": "F16",
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "model": "K96_Q4",
+      "kind_changes": 336,
+      "kind_change_examples": [
+        {
+          "name": "blk.0.attn_k.weight",
+          "base": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "F16",
+            "bytes": 2097152
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "Q4_K",
+            "bytes": 589824
+          }
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "base": {
+            "shape": [
+              4096,
+              2048
+            ],
+            "kind": "F16",
+            "bytes": 16777216
+          },
+          "candidate": {
+            "shape": [
+              4096,
+              2048
+            ],
+            "kind": "Q4_K",
+            "bytes": 4718592
+          }
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "base": {
+            "shape": [
+              2048,
+              4096
+            ],
+            "kind": "F16",
+            "bytes": 16777216
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              4096
+            ],
+            "kind": "Q4_K",
+            "bytes": 4718592
+          }
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "base": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "F16",
+            "bytes": 2097152
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "Q6_K",
+            "bytes": 860160
+          }
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "base": {
+            "shape": [
+              6912,
+              2048
+            ],
+            "kind": "F16",
+            "bytes": 28311552
+          },
+          "candidate": {
+            "shape": [
+              6912,
+              2048
+            ],
+            "kind": "Q6_K",
+            "bytes": 11612160
+          }
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "base": {
+            "shape": [
+              2048,
+              6912
+            ],
+            "kind": "F16",
+            "bytes": 28311552
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              6912
+            ],
+            "kind": "Q4_K",
+            "bytes": 7962624
+          }
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "base": {
+            "shape": [
+              2048,
+              6912
+            ],
+            "kind": "F16",
+            "bytes": 28311552
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              6912
+            ],
+            "kind": "Q4_K",
+            "bytes": 7962624
+          }
+        },
+        {
+          "name": "blk.1.attn_k.weight",
+          "base": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "F16",
+            "bytes": 2097152
+          },
+          "candidate": {
+            "shape": [
+              2048,
+              512
+            ],
+            "kind": "Q4_K",
+            "bytes": 589824
+          }
+        }
+      ],
+      "shape_changes": 235,
+      "shape_examples": [
+        "blk.1.exp_probs_b",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_gate_inp.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.10.exp_probs_b",
+        "blk.10.ffn_down_exps.weight",
+        "blk.10.ffn_gate_exps.weight",
+        "blk.10.ffn_gate_inp.weight",
+        "blk.10.ffn_up_exps.weight"
+      ],
+      "missing": [],
+      "extra": []
+    },
+    {
+      "model": "K96_MP",
+      "kind_changes": 0,
+      "kind_change_examples": [],
+      "shape_changes": 235,
+      "shape_examples": [
+        "blk.1.exp_probs_b",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_gate_inp.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.10.exp_probs_b",
+        "blk.10.ffn_down_exps.weight",
+        "blk.10.ffn_gate_exps.weight",
+        "blk.10.ffn_gate_inp.weight",
+        "blk.10.ffn_up_exps.weight"
+      ],
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "cpu_operator_job": "job_01M9T6C74M00XS9DJF8MNZ58VA",
+  "cpu_probe": {
+    "scope": "ACTUAL_K96_PACKED_WEIGHT_CPU_OPERATOR_PROBE_NO_MODEL_INFERENCE",
+    "rows": [
+      {
+        "name": "blk.1.attn_q.weight",
+        "kind": "Q4_K",
+        "packed_shape": [
+          8,
+          1152
+        ],
+        "decoded_shape": [
+          8,
+          2048
+        ],
+        "weight_max_abs": 0,
+        "forward_max_abs": 0
+      },
+      {
+        "name": "blk.1.attn_v.weight",
+        "kind": "Q6_K",
+        "packed_shape": [
+          8,
+          1680
+        ],
+        "decoded_shape": [
+          8,
+          2048
+        ],
+        "weight_max_abs": 0,
+        "forward_max_abs": 0
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "kind": "Q6_K",
+        "packed_shape": [
+          8,
+          5670
+        ],
+        "decoded_shape": [
+          8,
+          6912
+        ],
+        "weight_max_abs": 0,
+        "forward_max_abs": 0
+      },
+      {
+        "name": "blk.1.ffn_gate_exps.weight",
+        "kind": "Q4_K",
+        "packed_shape": [
+          8,
+          1152
+        ],
+        "decoded_shape": [
+          8,
+          2048
+        ],
+        "weight_max_abs": 0,
+        "forward_max_abs": 0
+      }
+    ],
+    "router": {
+      "shape": [
+        96,
+        2048
+      ],
+      "selected_ids": [
+        [
+          67,
+          39,
+          28,
+          60,
+          14,
+          69,
+          74,
+          58
+        ],
+        [
+          27,
+          95,
+          28,
+          84,
+          43,
+          5,
+          93,
+          70
+        ],
+        [
+          11,
+          41,
+          47,
+          87,
+          23,
+          66,
+          56,
+          27
+        ]
+      ],
+      "weight_sum": [
+        2.8259997367858887,
+        2.8259997367858887,
+        2.8259999752044678
+      ]
+    },
+    "cuda_available": false
+  }
+}
