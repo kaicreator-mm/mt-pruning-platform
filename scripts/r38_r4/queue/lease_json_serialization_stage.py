@@ -1,7 +1,7 @@
 """Repair only the redundant JSON quoting in the shared lease producer.
 Stage and validate without acquiring GPU or changing lease policy.
 """
-import pathlib,hashlib,json,subprocess,re,os
+import pathlib,hashlib,json,subprocess,re,os,shlex
 R=pathlib.Path('/home/cc/.cache/mt-pruning')
 L=pathlib.Path('/home/cc/audio-kg-full-two-r10/operator/research-r9/lease/v100_lease.sh')
 D=R/'r38r4-native-recovery-20261214-v3'
@@ -22,9 +22,11 @@ def stage():
  for field in ('locks','mt_active_units','mt_units','reasons'):
   inv=inv.replace('"'+field+'":%s','"'+field+'":"%s"')
  need(inv==s,'nonformat change')
- D.mkdir(mode=0o700)
+ D.mkdir(mode=0o700,exist_ok=True)
  for f,b in [('lease.original.sh',old),('lease.jsonfix.sh',n.encode())]:
-  p=D/f;p.write_bytes(b);p.chmod(0o700)
+  p=D/f
+  if p.exists():need(p.read_bytes()==b,'staged file changed')
+  else:p.write_bytes(b);p.chmod(0o700)
  subprocess.run(['bash','-n',str(D/'lease.jsonfix.sh')],check=True)
  lines=n.splitlines()
  fn=next(x for x in lines if x.startswith('json_str(){'))
@@ -51,7 +53,7 @@ def stage():
     elif k=='lease':args.append(' "null"')
     else:args.append(' "0"')
    need(len(args)==count,'format arity')
-   raw=subprocess.check_output(['bash','-c',fn+'\nprintf '+repr(fmt)+''.join(args),'fixture',val],text=True)
+   raw=subprocess.check_output(['bash','-c',fn+'\nprintf '+shlex.quote(fmt)+''.join(args),'fixture',val],text=True)
    obj=json.loads(raw)
    need(all(obj[k]==v or obj.get('precheck',{}).get(k)==v for k,v in expected.items()) if 'precheck' not in obj else all(obj.get(k,obj['precheck'].get(k))==v for k,v in expected.items()),'value mismatch')
    testrows.append(dict(template=line.strip()[:120],value=val,passed=True))
