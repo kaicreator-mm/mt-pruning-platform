@@ -1,0 +1,198 @@
+{
+  "source_job": "job_01M9T7JTD5007HA31F1JMCEES3",
+  "utc": "2026-12-14T12:14:08.221405+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "source_sha": "5c6f9a62b83a33aa25feb5c7350985a49a376defad4bbc07e8da6e475f1b04d8",
+    "specs": [
+      [
+        "loop15",
+        15,
+        8,
+        16
+      ],
+      [
+        "loop20",
+        20,
+        8,
+        16
+      ],
+      [
+        "route21",
+        21,
+        4,
+        12
+      ]
+    ],
+    "prior_result_sha": "a88fedd47e71d7f15877ece8826d4892b70ccf8fef43eedb333bf8a71edc1868",
+    "model_sha": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "route_fixtures": [
+      {
+        "case": 0,
+        "layer": 21,
+        "removed": 82,
+        "added": 5
+      },
+      {
+        "case": 1,
+        "layer": 21,
+        "removed": 5,
+        "added": 4
+      },
+      {
+        "case": 2,
+        "layer": 21,
+        "removed": 36,
+        "added": 28
+      },
+      {
+        "case": 3,
+        "layer": 21,
+        "removed": 36,
+        "added": 28
+      }
+    ],
+    "embedding_regression": [
+      {
+        "tokens": 61,
+        "packed_shape": [
+          61,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          61,
+          2048
+        ]
+      },
+      {
+        "tokens": 60,
+        "packed_shape": [
+          60,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          60,
+          2048
+        ]
+      },
+      {
+        "tokens": 55,
+        "packed_shape": [
+          55,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          55,
+          2048
+        ]
+      },
+      {
+        "tokens": 55,
+        "packed_shape": [
+          55,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          55,
+          2048
+        ]
+      },
+      {
+        "tokens": 128,
+        "packed_shape": [
+          128,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          128,
+          2048
+        ]
+      },
+      {
+        "tokens": 123,
+        "packed_shape": [
+          123,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          123,
+          2048
+        ]
+      },
+      {
+        "tokens": 151,
+        "packed_shape": [
+          151,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          151,
+          2048
+        ]
+      },
+      {
+        "tokens": 127,
+        "packed_shape": [
+          127,
+          1152
+        ],
+        "hidden_shape": [
+          1,
+          127,
+          2048
+        ]
+      }
+    ],
+    "forwards": 44,
+    "optimizer_updates": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-14T12:13:48.073302+00:00",
+      "event": "NEXT",
+      "key": "loop15",
+      "batch": "r38r4-k96-mechanism-loop15-20261214-v2",
+      "forwards": 16
+    }
+  ],
+  "queue": "ActiveState=active\nInvocationID=b97278e7f8214fa9b9323717d95e72da\nMainPID=28214\n",
+  "worker": "ActiveState=active\nMainPID=28387\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-mechanism-loop15",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-mechanism-loop15-20261214-v2",
+    "kind": "gpu",
+    "unit": "r38r4-k96-mechanism-loop15-20261214-v2",
+    "acquired_utc": "2026-12-14T12:13:48Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:13:48Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.34,
+      "free_bytes": 131822804992
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "13879 MiB, 2266 MiB, 25 %",
+  "counts": {
+    "loop15": 0,
+    "loop20": 0,
+    "route21": 0
+  }
+}
