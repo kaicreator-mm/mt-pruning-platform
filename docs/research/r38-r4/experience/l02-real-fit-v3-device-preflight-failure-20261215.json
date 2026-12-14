@@ -1,0 +1,20 @@
+{
+  "experiment_id": "R38R4-L02-REAL-FIT-V3-DEVICE-PREFLIGHT-FAILURE",
+  "dag_node": "L02",
+  "batch": "r38-r4-l02-real-fit-v3",
+  "source_commit": "90f7001ea03deb5431ce7dfcd36c4b3e89b0608c",
+  "status": "RUNTIME_ERROR_AFTER_MODEL_LOAD_BEFORE_TRAINING_NO_REPLAY",
+  "actual_execution": {
+    "data_preflight": "REAL_FIT_PANEL_METADATA_PASS",
+    "source_pins": "ALL_PASS",
+    "target_model_loaded": true,
+    "error": "ValueError: adapter device or requires_grad mismatch",
+    "optimizer_updates": 0,
+    "free_generation_requests": 0,
+    "checkpoints": 0,
+    "gpu_released": true
+  },
+  "failure_cause": "The driver normalized the caller string to torch.device('cuda') with index None, while the adapter parameters were correctly materialized on cuda:0. The equality guard compared different device objects before the first forward.",
+  "next_action": "Normalize an unindexed CUDA device with torch.cuda.current_device(), retain all other model/data/training pins and use a new no-replay batch identity.",
+  "raw_evidence": "r38-r4-l02-real-fit-v3.service journal, worker_error.log and preflight.json"
+}

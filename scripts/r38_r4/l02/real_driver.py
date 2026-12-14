@@ -346,8 +346,11 @@ def run(out, rows, adapters, hidden, logits, score, *, guard, frozen_identity,
     _validate_panel(rows)
     _validate_run_args(source_commit, dataset_manifest_sha256, training_config, lr, weight_decay)
     dev = torch.device(device)
-    if dev.type == 'cuda' and not torch.cuda.is_available():
-        raise ValueError('cuda device unavailable')
+    if dev.type == 'cuda':
+        if not torch.cuda.is_available():
+            raise ValueError('cuda device unavailable')
+        if dev.index is None:
+            dev = torch.device('cuda', torch.cuda.current_device())
     if type(eos) is not int or eos < 0:
         raise ValueError('invalid eos')
     if not callable(score):
