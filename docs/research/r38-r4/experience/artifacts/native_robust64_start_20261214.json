@@ -1,0 +1,80 @@
+{
+  "source_job": "job_01M9T2XCFV00YX4MHQNF31RJRM",
+  "utc": "2026-12-14T10:52:32.670960+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "panel_sha256": "5d97fc3f334f6449eebc546e81f3d95585f088e9a5bd8358142ed7d2537b6abb",
+    "plan_sha256": "c93d596391132cf6a370575674144289e98dacafc286780971ddf9d38d5e5640",
+    "requests": 20,
+    "models": [
+      {
+        "name": "K64_ROBUST_Q4",
+        "path": "/home/cc/.cache/mt-pruning/r28-candidates/robust64-q4_k_m.gguf",
+        "sha256": "b0bcd20f43f76cf4a7a54cc55148413f4962c001508d2209e6d4968409ac4731",
+        "bytes": 9631289120,
+        "binary": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+        "n_cpu_moe": 14,
+        "ctx": 2048,
+        "batch": 512,
+        "extra_args": [],
+        "env": {},
+        "request": {}
+      },
+      {
+        "name": "K64_ROBUST_MP",
+        "path": "/home/cc/.cache/mt-pruning/r30-k64-distill-v2/mp/robust64-q4mp.gguf",
+        "sha256": "de1f3feca6881f5f62c4ede923f8129ca234db7fc2dc1daa5cbe495cf82f599d",
+        "bytes": 11294002976,
+        "binary": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+        "n_cpu_moe": 14,
+        "ctx": 2048,
+        "batch": 512,
+        "extra_args": [],
+        "env": {},
+        "request": {}
+      }
+    ],
+    "previous_results": [
+      "34dcf8e67b441d6049b6a1b7c1d198089d139bba9af961b48a38d7c0668a45cc",
+      "dc325ded352bc33299f18c8ad272011907b4f6be709b1fbea46e066c7043261c"
+    ]
+  },
+  "controller": {
+    "status": "WAITING_RESOURCE",
+    "batch": "r38r4-native-robust64-20261214-v1"
+  },
+  "terminal": null,
+  "queue": "ActiveState=active\nInvocationID=5dafa0e8dc4b49aab2f88c18af69c046\nMainPID=4192\n",
+  "worker": "ActiveState=active\nMainPID=4366\n",
+  "history": [
+    "{\"time\":\"2026-12-14T10:52:11Z\",\"event\":\"acquire\",\"holder\":\"mt-r38r4-native-robust64\",\"project\":\"mt-pruning-platform\",\"batch\":\"r38r4-native-robust64-20261214-v1\",\"kind\":\"gpu\",\"unit\":\"r38r4-native-robust64-20261214-v1\",\"max_minutes\":60,\"gpu_used_mib\":0,\"mt_units\":\"\",\"mt_procs\":0,\"load1\":0.36}"
+  ],
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-native-robust64",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-native-robust64-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-native-robust64-20261214-v1",
+    "acquired_utc": "2026-12-14T10:52:11Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T11:52:11Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.36,
+      "free_bytes": 132204769280
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "requests": 4,
+  "gpu": "7509 MiB, 8636 MiB, 19 %",
+  "source_sha": "f32c409e2c05db435347cb0c2137ec563a3a325b13ba0680f028ca4e97f097f6"
+}
