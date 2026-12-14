@@ -1,0 +1,14 @@
+/* Synthetic CPU toy only. Run with node. */
+function run(){
+ const D=4,seeds=[17,29,43],ridge=.01;
+ function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return (s+.5)/4294967296}}
+ function dataset(seed,n,regime){let r=rng(seed);const noise=()=> (r()+r()+r()+r()-2)*1.73205;return Array.from({length:n},()=>{const y=Array.from({length:D},()=>r()<.5?-1:1),a=y.map(v=>v+.85*noise()),b=y.map(v=>v+.40*noise()),c=y.map(v=>(regime==="random"?(r()<.5?-1:1):regime)*v+.35*noise());const h=a.concat(b,c),delta=a.map((v,i)=>.65*b[i]+.35*c[i]-1.15*v);return {y,a,b,c,h,delta,loop:a.map((v,i)=>v+.5*delta[i])}})}
+ function solve(A,b){const m=A.map((x,i)=>x.slice().concat(b[i]));for(let i=0;i<m.length;i++){let k=i;for(let j=i+1;j<m.length;j++)if(Math.abs(m[j][i])>Math.abs(m[k][i]))k=j;[m[i],m[k]]=[m[k],m[i]];const p=m[i][i];if(Math.abs(p)<1e-12)throw Error("singular");m[i]=m[i].map(v=>v/p);for(let j=0;j<m.length;j++)if(j!==i){let q=m[j][i];m[j]=m[j].map((v,k)=>v-q*m[i][k]);}}return m.map(x=>x.at(-1))}
+ function fit(rows,fn){const features=rows.map(fn),k=features[0].length;let a=Array.from({length:k},(_,i)=>Array.from({length:k},(_,j)=>features.reduce((s,r)=>s+r[i]*r[j],0)/rows.length+(i===j?ridge:0)));return Array.from({length:D},(_,i)=>solve(a,Array.from({length:k},(_,j)=>rows.reduce((s,r,t)=>s+features[t][j]*(r.y[i]-r.a[i]),0)/rows.length)))}
+ const pred=(r,w,fn,cap=Infinity,gate=false)=>r.a.map((v,i)=>{const dx=w[i].reduce((s,x,j)=>s+x*fn(r)[j],0);return v+(gate&&Math.abs(v)>=1.5?0:Math.max(-cap,Math.min(cap,dx)))});
+ function metric(rows,fn){let err=0,ok=0,all=0;for(let r of rows){let p=fn(r);let hits=p.map((v,i)=>Math.sign(v)===r.y[i]);ok+=hits.filter(Boolean).length;all+=hits.every(Boolean);err+=p.reduce((s,v,i)=>s+(v-r.y[i])**2,0)}return {mse:err/(rows.length*D),bit_accuracy:ok/(rows.length*D),exact:all/rows.length}}
+ let results=[];
+ for(let seed of seeds){let train=dataset(seed,512,1),mix=dataset(seed+10000,256,1).concat(dataset(seed+20000,256,-1));let d=r=>r.delta,h=r=>r.h,ab=r=>r.a.concat(r.b),w=fit(train,d),v=fit(train,h),wd=fit(mix,d),wh=fit(mix,h),wab=fit(mix,ab);for(let [i,regime] of [[0,1],[1,-1],[2,0],[3,"random"]]){let rows=dataset(seed+30000+i*1000,256,regime);for(let [arm,fn] of [["base",r=>r.a],["fixed_half",r=>r.loop],["iid_delta",r=>pred(r,w,d)],["iid_state",r=>pred(r,v,h)],["robust_delta",r=>pred(r,wd,d)],["robust_delta_bounded",r=>pred(r,wd,d,1.0)],["robust_delta_gated",r=>pred(r,wd,d,1.0,true)],["robust_state",r=>pred(r,wh,h)],["direct_no_loop_control",r=>pred(r,wab,ab)]])results.push({seed,regime,arm,...metric(rows,fn)});}}
+ return {scope:"synthetic mechanism test, not translation or real model training",seeds,train_per_arm_per_seed:512,eval_per_regime_per_seed:256,regimes:[1,-1,0,"random"],ridge,cap:1,gate_abs:1.5,results};
+}
+console.log(JSON.stringify(run(),null,2));
