@@ -32,7 +32,7 @@ RANK, ALPHA = 8, 16
 LR, WEIGHT_DECAY = 0.0001, 0.01
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v1', 'generate': 'r38-r5-b01-generate-v1'}
+BATCHES = {'train': 'r38-r5-b01-train-v2', 'generate': 'r38-r5-b01-generate-v1'}
 TRAIN_BATCH = BATCHES['train']
 
 
@@ -294,7 +294,7 @@ def controller(args):
                '--unit', batch, '--hold-akg-lock', '--', '/usr/bin/timeout', '--signal=TERM',
                '--kill-after=10s', '%ds' % args.timeout_s, str(l02_worker.WORKER_PY_GPU), '-B',
                str(Path(__file__).resolve()), 'worker', '--phase', args.phase,
-               '--source-commit', args.source_commit, '--arms', args.arms]
+               '--source-commit', args.source_commit, '--arms', ','.join(args.arms)]
     try:
         rc = subprocess.run(command).returncode
         release = fresh_release(batch, before)
