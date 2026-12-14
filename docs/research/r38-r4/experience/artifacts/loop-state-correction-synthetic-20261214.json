@@ -1,0 +1,265 @@
+{
+  "scope": "synthetic linear state-correction toy only; no Hy-MT3 weights or text or real model training",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "train_per_seed": 512,
+  "eval_per_split": 256,
+  "ridge": 0.01,
+  "zero_initial_identity": true,
+  "results": [
+    {
+      "seed": 17,
+      "split": "iid",
+      "arm": "base",
+      "mse": 0.7113161466813582,
+      "bit_accuracy": 0.8701171875,
+      "exact": 0.578125
+    },
+    {
+      "seed": 17,
+      "split": "iid",
+      "arm": "fixed_half",
+      "mse": 0.15626946524786975,
+      "bit_accuracy": 0.990234375,
+      "exact": 0.9609375
+    },
+    {
+      "seed": 17,
+      "split": "iid",
+      "arm": "delta_adapter",
+      "mse": 0.07100271473474616,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 17,
+      "split": "iid",
+      "arm": "state_adapter",
+      "mse": 0.058860130032709984,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 17,
+      "split": "shift",
+      "arm": "base",
+      "mse": 0.6917805468050532,
+      "bit_accuracy": 0.880859375,
+      "exact": 0.60546875
+    },
+    {
+      "seed": 17,
+      "split": "shift",
+      "arm": "fixed_half",
+      "mse": 0.31226609863566357,
+      "bit_accuracy": 0.9326171875,
+      "exact": 0.75
+    },
+    {
+      "seed": 17,
+      "split": "shift",
+      "arm": "delta_adapter",
+      "mse": 0.48837004103322523,
+      "bit_accuracy": 0.9111328125,
+      "exact": 0.6875
+    },
+    {
+      "seed": 17,
+      "split": "shift",
+      "arm": "state_adapter",
+      "mse": 1.0834551108587163,
+      "bit_accuracy": 0.50390625,
+      "exact": 0.0546875
+    },
+    {
+      "seed": 29,
+      "split": "iid",
+      "arm": "base",
+      "mse": 0.6772930924289715,
+      "bit_accuracy": 0.908203125,
+      "exact": 0.671875
+    },
+    {
+      "seed": 29,
+      "split": "iid",
+      "arm": "fixed_half",
+      "mse": 0.1438654931481726,
+      "bit_accuracy": 0.9951171875,
+      "exact": 0.98046875
+    },
+    {
+      "seed": 29,
+      "split": "iid",
+      "arm": "delta_adapter",
+      "mse": 0.06879579985688175,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 29,
+      "split": "iid",
+      "arm": "state_adapter",
+      "mse": 0.057568934026351326,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 29,
+      "split": "shift",
+      "arm": "base",
+      "mse": 0.7191270902652699,
+      "bit_accuracy": 0.8720703125,
+      "exact": 0.5703125
+    },
+    {
+      "seed": 29,
+      "split": "shift",
+      "arm": "fixed_half",
+      "mse": 0.3394030648609212,
+      "bit_accuracy": 0.931640625,
+      "exact": 0.76171875
+    },
+    {
+      "seed": 29,
+      "split": "shift",
+      "arm": "delta_adapter",
+      "mse": 0.48292496393324025,
+      "bit_accuracy": 0.919921875,
+      "exact": 0.7265625
+    },
+    {
+      "seed": 29,
+      "split": "shift",
+      "arm": "state_adapter",
+      "mse": 1.0461644071890925,
+      "bit_accuracy": 0.513671875,
+      "exact": 0.07421875
+    },
+    {
+      "seed": 43,
+      "split": "iid",
+      "arm": "base",
+      "mse": 0.6592569543830852,
+      "bit_accuracy": 0.8896484375,
+      "exact": 0.609375
+    },
+    {
+      "seed": 43,
+      "split": "iid",
+      "arm": "fixed_half",
+      "mse": 0.1372659674856152,
+      "bit_accuracy": 0.9951171875,
+      "exact": 0.98046875
+    },
+    {
+      "seed": 43,
+      "split": "iid",
+      "arm": "delta_adapter",
+      "mse": 0.06843837657548915,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "split": "iid",
+      "arm": "state_adapter",
+      "mse": 0.05961702480427827,
+      "bit_accuracy": 1,
+      "exact": 1
+    },
+    {
+      "seed": 43,
+      "split": "shift",
+      "arm": "base",
+      "mse": 0.7070004140899618,
+      "bit_accuracy": 0.8701171875,
+      "exact": 0.5703125
+    },
+    {
+      "seed": 43,
+      "split": "shift",
+      "arm": "fixed_half",
+      "mse": 0.33139655685749636,
+      "bit_accuracy": 0.9306640625,
+      "exact": 0.7578125
+    },
+    {
+      "seed": 43,
+      "split": "shift",
+      "arm": "delta_adapter",
+      "mse": 0.4651938481946034,
+      "bit_accuracy": 0.9228515625,
+      "exact": 0.73046875
+    },
+    {
+      "seed": 43,
+      "split": "shift",
+      "arm": "state_adapter",
+      "mse": 1.0107640566788587,
+      "bit_accuracy": 0.5478515625,
+      "exact": 0.09765625
+    }
+  ],
+  "summary": [
+    {
+      "split": "iid",
+      "arm": "base",
+      "mse": 0.682622064497805,
+      "accuracy": 0.8893229166666666,
+      "exact": 0.6197916666666666
+    },
+    {
+      "split": "iid",
+      "arm": "fixed_half",
+      "mse": 0.14580030862721918,
+      "accuracy": 0.9934895833333334,
+      "exact": 0.9739583333333334
+    },
+    {
+      "split": "iid",
+      "arm": "delta_adapter",
+      "mse": 0.06941229705570569,
+      "accuracy": 1,
+      "exact": 1
+    },
+    {
+      "split": "iid",
+      "arm": "state_adapter",
+      "mse": 0.05868202962111319,
+      "accuracy": 1,
+      "exact": 1
+    },
+    {
+      "split": "shift",
+      "arm": "base",
+      "mse": 0.7059693503867616,
+      "accuracy": 0.8743489583333334,
+      "exact": 0.58203125
+    },
+    {
+      "split": "shift",
+      "arm": "fixed_half",
+      "mse": 0.3276885734513604,
+      "accuracy": 0.931640625,
+      "exact": 0.7565104166666666
+    },
+    {
+      "split": "shift",
+      "arm": "delta_adapter",
+      "mse": 0.4788296177203563,
+      "accuracy": 0.91796875,
+      "exact": 0.71484375
+    },
+    {
+      "split": "shift",
+      "arm": "state_adapter",
+      "mse": 1.0467945249088892,
+      "accuracy": 0.5218098958333334,
+      "exact": 0.07552083333333333
+    }
+  ],
+  "source_commit": "dd187f672895321a8bc0e9bd1a4519757c84c3c7"
+}
