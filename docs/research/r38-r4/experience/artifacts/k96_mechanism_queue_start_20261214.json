@@ -1,0 +1,100 @@
+{
+  "source_job": "job_01M9T7F6GV001SYE17D0NGFCY4",
+  "utc": "2026-12-14T12:12:09.830188+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "source_sha": "3a74d8378b1ec975fe5ec53f715dc4f52b272c0466e57d7a09205f51a162f13e",
+    "specs": [
+      [
+        "loop15",
+        15,
+        8,
+        16
+      ],
+      [
+        "loop20",
+        20,
+        8,
+        16
+      ],
+      [
+        "route21",
+        21,
+        4,
+        12
+      ]
+    ],
+    "prior_result_sha": "a88fedd47e71d7f15877ece8826d4892b70ccf8fef43eedb333bf8a71edc1868",
+    "model_sha": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "route_fixtures": [
+      {
+        "case": 0,
+        "layer": 21,
+        "removed": 82,
+        "added": 5
+      },
+      {
+        "case": 1,
+        "layer": 21,
+        "removed": 5,
+        "added": 4
+      },
+      {
+        "case": 2,
+        "layer": 21,
+        "removed": 36,
+        "added": 28
+      },
+      {
+        "case": 3,
+        "layer": 21,
+        "removed": 36,
+        "added": 28
+      }
+    ],
+    "forwards": 44,
+    "optimizer_updates": 0
+  },
+  "events": [
+    {
+      "utc": "2026-12-14T12:11:48.825413+00:00",
+      "event": "NEXT",
+      "key": "loop15",
+      "batch": "r38r4-k96-mechanism-loop15-20261214-v1",
+      "forwards": 16
+    }
+  ],
+  "queue": "ActiveState=active\nInvocationID=9ae52f8838bd4f2194db352038f1896d\nMainPID=27266\n",
+  "worker": "ActiveState=failed\nMainPID=0\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-mechanism-loop15",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-mechanism-loop15-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-k96-mechanism-loop15-20261214-v1",
+    "acquired_utc": "2026-12-14T12:11:49Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:11:49Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.38,
+      "free_bytes": 131822915584
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "0 MiB, 16145 MiB, 37 %",
+  "counts": {
+    "loop15": 0,
+    "loop20": 0,
+    "route21": 0
+  }
+}
