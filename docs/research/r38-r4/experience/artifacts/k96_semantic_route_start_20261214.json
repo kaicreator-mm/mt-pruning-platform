@@ -1,0 +1,107 @@
+{
+  "source_job": "job_01M9T74W3100H790Q262W37YZ3",
+  "utc": "2026-12-14T12:06:31.490281+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "model_sha": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "loader_sha": "bb31aeeeac4426392059226aad21861682ac62d42cb1ccec022e82dba42a48a9",
+    "panel_sha": "942b1f1bf08021a90e1d6826fc6a3069dd289a4dd130f6ec6655a98a1be70fdd",
+    "tensors": 766,
+    "payload_bytes": 13928867456,
+    "operators": [
+      {
+        "name": "blk.1.attn_q.weight",
+        "kind": "Q4_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.1.attn_v.weight",
+        "kind": "Q6_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.0.ffn_down.weight",
+        "kind": "Q6_K",
+        "weight_error": 0,
+        "forward_error": 0
+      },
+      {
+        "name": "blk.1.ffn_gate_exps.weight",
+        "kind": "Q4_K",
+        "weight_error": 0,
+        "forward_error": 0
+      }
+    ],
+    "router_ids": [
+      [
+        67,
+        39,
+        28,
+        60,
+        14,
+        69,
+        74,
+        58
+      ],
+      [
+        27,
+        95,
+        28,
+        84,
+        43,
+        5,
+        93,
+        70
+      ],
+      [
+        11,
+        41,
+        47,
+        87,
+        23,
+        66,
+        56,
+        27
+      ]
+    ],
+    "cases": 8,
+    "arms": [
+      "BASE"
+    ],
+    "forwards": 16,
+    "optimizer_updates": 0
+  },
+  "queue": "ActiveState=active\nMainPID=25560\n",
+  "worker": "ActiveState=active\nMainPID=25733\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-semantic-route",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-semantic-route-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-k96-semantic-route-20261214-v1",
+    "acquired_utc": "2026-12-14T12:06:11Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:06:11Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.42,
+      "free_bytes": 131832283136
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "12147 MiB, 3998 MiB, 26 %",
+  "count": 0,
+  "terminal": null,
+  "log": "Started r38r4-k96-semantic-route-20261214-v1.service - [systemd-run] /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python -B /home/cc/.cache/mt-pruning/r38r4-k96-semantic-route-20261214-v1/k96_semantic_route.py worker.\nLOAD 0 169.4111328125\nLOAD 8 2468.1142578125\nLOAD 16 4618.3291015625\nLOAD 24 6805.9580078125\nLOAD 32 8993.5869140625\nLOAD 40 11143.8017578125\n"
+}
