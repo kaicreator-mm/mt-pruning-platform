@@ -1,0 +1,291 @@
+{
+  "source_job": "job_01M9T9DQBS00PHNMY0FPWQN3H0",
+  "utc": "2026-12-14T12:46:17.943593+00:00",
+  "preflight": {
+    "status": "CPU_PREFLIGHT_PASS",
+    "source_sha": "080452439c5564ce935e9ecb76840c0b39e8496387783ed43b43708195a48c47",
+    "contrast_sha": "7c60f97cb2c87758f5fcbecd94913294d4903218868292d231a19e744c898ec6",
+    "generation_sha": "8eff909124963ceb39fa98eb555d4f30614899c8a8a816839ae10f8441ec1813",
+    "contrast_cases": 24,
+    "generation_cases": 8,
+    "embedding_memory_checks": [
+      {
+        "case": 0,
+        "tokens": 102,
+        "kind": "contrast"
+      },
+      {
+        "case": 1,
+        "tokens": 73,
+        "kind": "contrast"
+      },
+      {
+        "case": 2,
+        "tokens": 111,
+        "kind": "contrast"
+      },
+      {
+        "case": 3,
+        "tokens": 91,
+        "kind": "contrast"
+      },
+      {
+        "case": 4,
+        "tokens": 92,
+        "kind": "contrast"
+      },
+      {
+        "case": 5,
+        "tokens": 82,
+        "kind": "contrast"
+      },
+      {
+        "case": 6,
+        "tokens": 73,
+        "kind": "contrast"
+      },
+      {
+        "case": 7,
+        "tokens": 73,
+        "kind": "contrast"
+      },
+      {
+        "case": 8,
+        "tokens": 82,
+        "kind": "contrast"
+      },
+      {
+        "case": 9,
+        "tokens": 79,
+        "kind": "contrast"
+      },
+      {
+        "case": 10,
+        "tokens": 77,
+        "kind": "contrast"
+      },
+      {
+        "case": 11,
+        "tokens": 81,
+        "kind": "contrast"
+      },
+      {
+        "case": 12,
+        "tokens": 104,
+        "kind": "contrast"
+      },
+      {
+        "case": 13,
+        "tokens": 89,
+        "kind": "contrast"
+      },
+      {
+        "case": 14,
+        "tokens": 86,
+        "kind": "contrast"
+      },
+      {
+        "case": 15,
+        "tokens": 81,
+        "kind": "contrast"
+      },
+      {
+        "case": 16,
+        "tokens": 112,
+        "kind": "contrast"
+      },
+      {
+        "case": 17,
+        "tokens": 73,
+        "kind": "contrast"
+      },
+      {
+        "case": 18,
+        "tokens": 120,
+        "kind": "contrast"
+      },
+      {
+        "case": 19,
+        "tokens": 83,
+        "kind": "contrast"
+      },
+      {
+        "case": 20,
+        "tokens": 79,
+        "kind": "contrast"
+      },
+      {
+        "case": 21,
+        "tokens": 72,
+        "kind": "contrast"
+      },
+      {
+        "case": 22,
+        "tokens": 77,
+        "kind": "contrast"
+      },
+      {
+        "case": 23,
+        "tokens": 94,
+        "kind": "contrast"
+      },
+      {
+        "case": 0,
+        "tokens": 44,
+        "kind": "generation"
+      },
+      {
+        "case": 1,
+        "tokens": 77,
+        "kind": "generation"
+      },
+      {
+        "case": 2,
+        "tokens": 43,
+        "kind": "generation"
+      },
+      {
+        "case": 3,
+        "tokens": 77,
+        "kind": "generation"
+      },
+      {
+        "case": 4,
+        "tokens": 41,
+        "kind": "generation"
+      },
+      {
+        "case": 5,
+        "tokens": 83,
+        "kind": "generation"
+      },
+      {
+        "case": 6,
+        "tokens": 42,
+        "kind": "generation"
+      },
+      {
+        "case": 7,
+        "tokens": 72,
+        "kind": "generation"
+      }
+    ],
+    "planned_contrast_forwards": 240,
+    "base_generation_requests": 8,
+    "conditional_candidate_generation_requests": 8,
+    "optimizer_updates": 0,
+    "specs": [
+      [
+        "engram0",
+        0,
+        6
+      ],
+      [
+        "engram1",
+        6,
+        12
+      ],
+      [
+        "engram2",
+        12,
+        18
+      ],
+      [
+        "engram3",
+        18,
+        24
+      ],
+      [
+        "loop0",
+        0,
+        6
+      ],
+      [
+        "loop1",
+        6,
+        12
+      ],
+      [
+        "loop2",
+        12,
+        18
+      ],
+      [
+        "loop3",
+        18,
+        24
+      ],
+      [
+        "genbase0",
+        0,
+        4
+      ],
+      [
+        "genbase1",
+        4,
+        8
+      ],
+      [
+        "gencand0",
+        0,
+        4
+      ],
+      [
+        "gencand1",
+        4,
+        8
+      ]
+    ]
+  },
+  "events": [
+    {
+      "utc": "2026-12-14T12:45:53.671761+00:00",
+      "event": "NEXT",
+      "key": "engram0",
+      "batch": "r38r4-k96-expanded-engram0-20261214-v1"
+    }
+  ],
+  "queue": "ActiveState=active\nInvocationID=8fff517d01e649febcec3efe3cc0157d\nMainPID=35086\n",
+  "worker": "ActiveState=inactive\nMainPID=0\n",
+  "lease": {
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r4-k96-engram-transfer-ngram",
+    "project": "mt-pruning-platform",
+    "batch": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+    "kind": "gpu",
+    "unit": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+    "acquired_utc": "2026-12-14T12:43:15Z",
+    "max_minutes": 60,
+    "deadline_utc": "2026-12-14T13:43:15Z",
+    "precheck": {
+      "gpu_used_mib": 0,
+      "gpu_apps": 0,
+      "mt_units": "",
+      "mt_procs": 0,
+      "load1": 0.09,
+      "free_bytes": 131821760512
+    },
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ]
+  },
+  "gpu": "14217 MiB, 1928 MiB, 37 %",
+  "counts": {
+    "engram1": 0,
+    "loop1": 0,
+    "loop2": 0,
+    "genbase0": 0,
+    "gencand0": 0,
+    "genbase1": 0,
+    "gencand1": 0,
+    "loop0": 0,
+    "engram3": 0,
+    "engram0": 0,
+    "loop3": 0,
+    "engram2": 0
+  },
+  "terminal": null
+}
