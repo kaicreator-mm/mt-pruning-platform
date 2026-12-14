@@ -1,0 +1,19 @@
+{
+  "experiment_id": "R38R4-L02-REAL-FIT-V2-SOURCE-PIN-FAILURE",
+  "dag_node": "L02",
+  "batch": "r38-r4-l02-real-fit-v2",
+  "source_commit": "a7a0b67ee005549cd7e7c6c2029d1db1ad119309",
+  "status": "RUNTIME_ERROR_PRE_MODEL_NO_REPLAY",
+  "actual_execution": {
+    "lease_acquire": "2026-12-14T16:42:24Z",
+    "lease_release": "2026-12-14T16:42:26Z rc=4 tree_terminated=true",
+    "error": "RuntimeError: pin drift: driver",
+    "optimizer_updates": 0,
+    "free_generation_requests": 0,
+    "model_loaded": false,
+    "data_training_executed": false
+  },
+  "failure_cause": "SCP copied the Windows working-tree files with CRLF line endings. The reviewed driver SHA256 is 707398c13d65577118ebd95bcf7466e4c0dd952c8d3df0e3364d3e4524658d91, while the CRLF file was e8daad94dc0e1cf7177151d952118f267817893fd7a19154f96d91d73ddc8d30. The fail-closed pin check was correct.",
+  "next_action": "Deploy exact Git objects with git archive into a new source directory and use a new batch identity; do not edit pins or bypass source authentication.",
+  "raw_evidence": "r38-r4-l02-real-fit-v2.service journal and shared lease history"
+}

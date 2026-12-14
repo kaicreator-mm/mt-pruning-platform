@@ -24,7 +24,7 @@ for _p in (HERE, OLD, ROOT / 'r38-r4-w1-loop-v1'):
 
 import l02_worker
 
-BATCH = 'r38-r4-l02-real-fit-v2'
+BATCH = 'r38-r4-l02-real-fit-v3'
 OUT = ROOT / BATCH
 HOLDER = l02_worker.HOLDER
 PROJECT = l02_worker.PROJECT
