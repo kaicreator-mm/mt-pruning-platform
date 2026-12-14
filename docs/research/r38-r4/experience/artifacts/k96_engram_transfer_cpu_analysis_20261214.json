@@ -1,0 +1,1556 @@
+{
+  "scope": "EXISTING_ACTUAL_K96_DEVELOPMENT_TRANSFER_NO_TRAINING",
+  "source_job": "job_01M9TA5ZWF00G0TEK0CG0TCAFG",
+  "result_sha": {
+    "ngram": "ab1bb5ea1c9e8c296117417f1a1d6efe571b51bbec8b62101e5fb90fee432d01",
+    "hier": "6a3da63250153f5adbf2652e722b0ee6b21328a2a8c687e9f4e4ac477119e2a2"
+  },
+  "summaries": [
+    {
+      "memory": "ngram",
+      "arm": "FULL",
+      "mean": 0.08740234375,
+      "positive": 3,
+      "negative": 5,
+      "unit_mean": -0.140625,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.002087510103592649,
+      "max_logit_diff": 1.015625,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.921875,
+          "delta": -0.25,
+          "residual": 0.0017242614412680268,
+          "max_logit_diff": 0.423828125
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.796875,
+          "delta": -0.03125,
+          "residual": 0.001723674824461341,
+          "max_logit_diff": 0.63671875
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.7734375,
+          "delta": 0.0078125,
+          "residual": 0.0017135724192485213,
+          "max_logit_diff": 0.13671875
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.5703125,
+          "delta": -0.0234375,
+          "residual": 0.0017133126966655254,
+          "max_logit_diff": 0.65869140625
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.203125,
+          "delta": 0.046875,
+          "residual": 0.0024787376169115305,
+          "max_logit_diff": 0.26953125
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.51953125,
+          "delta": -0.01953125,
+          "residual": 0.002423746045678854,
+          "max_logit_diff": 0.24609375
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 9.0390625,
+          "delta": 1.171875,
+          "residual": 0.002536462852731347,
+          "max_logit_diff": 1.015625
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.43359375,
+          "delta": -0.203125,
+          "residual": 0.0023863129317760468,
+          "max_logit_diff": 0.875
+        }
+      ]
+    },
+    {
+      "memory": "ngram",
+      "arm": "PROMPT_ONLY",
+      "mean": 0.1025390625,
+      "positive": 4,
+      "negative": 4,
+      "unit_mean": -0.109375,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.002066614819341339,
+      "max_logit_diff": 1.015625,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.90625,
+          "delta": -0.234375,
+          "residual": 0.0016778946155682206,
+          "max_logit_diff": 0.4375
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.75,
+          "delta": 0.015625,
+          "residual": 0.0016773262759670615,
+          "max_logit_diff": 0.68359375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.6796875,
+          "delta": -0.0859375,
+          "residual": 0.0016774091636762023,
+          "max_logit_diff": 0.3828125
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.6015625,
+          "delta": 0.0078125,
+          "residual": 0.001677236519753933,
+          "max_logit_diff": 0.359375
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.3125,
+          "delta": 0.15625,
+          "residual": 0.0024785057175904512,
+          "max_logit_diff": 0.3125
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.52734375,
+          "delta": -0.01171875,
+          "residual": 0.0024235048331320286,
+          "max_logit_diff": 0.26171875
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 9.015625,
+          "delta": 1.1484375,
+          "residual": 0.0025356211699545383,
+          "max_logit_diff": 1.015625
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.4609375,
+          "delta": -0.17578125,
+          "residual": 0.002385420259088278,
+          "max_logit_diff": 0.890625
+        }
+      ]
+    },
+    {
+      "memory": "ngram",
+      "arm": "CONTINUATION_ONLY",
+      "mean": -0.0302734375,
+      "positive": 4,
+      "negative": 4,
+      "unit_mean": -0.03125,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.0002116023269991274,
+      "max_logit_diff": 0.3828125,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.703125,
+          "delta": -0.03125,
+          "residual": 0.00039717438630759716,
+          "max_logit_diff": 0.1640625
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.796875,
+          "delta": -0.03125,
+          "residual": 0.00039702843059785664,
+          "max_logit_diff": 0.140625
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.78125,
+          "delta": 0.015625,
+          "residual": 0.0003501836908981204,
+          "max_logit_diff": 0.12109375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.6171875,
+          "delta": 0.0234375,
+          "residual": 0.00034974003210663795,
+          "max_logit_diff": 0.2626953125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.171875,
+          "delta": 0.015625,
+          "residual": 0.00003389803532627411,
+          "max_logit_diff": 0.3828125
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.546875,
+          "delta": 0.0078125,
+          "residual": 0.00003418837513891049,
+          "max_logit_diff": 0.03515625
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 7.84375,
+          "delta": -0.0234375,
+          "residual": 0.0000653379611321725,
+          "max_logit_diff": 0.03125
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.41796875,
+          "delta": -0.21875,
+          "residual": 0.00006526770448544994,
+          "max_logit_diff": 0.3203125
+        }
+      ]
+    },
+    {
+      "memory": "ngram",
+      "arm": "MASKED_OFF",
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "unit_mean": 0,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0,
+      "max_logit_diff": 0,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.765625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.765625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.59375,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.15625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.5390625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 7.8671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.63671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        }
+      ]
+    },
+    {
+      "memory": "hier",
+      "arm": "FULL",
+      "mean": 0.033203125,
+      "positive": 5,
+      "negative": 2,
+      "unit_mean": -0.1328125,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.002124265083693899,
+      "max_logit_diff": 0.8828125,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -4.015625,
+          "delta": -0.34375,
+          "residual": 0.0017194485990330577,
+          "max_logit_diff": 0.53515625
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.6875,
+          "delta": 0.078125,
+          "residual": 0.0017195310210809112,
+          "max_logit_diff": 0.66064453125
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.796875,
+          "delta": 0.03125,
+          "residual": 0.0017278047744184732,
+          "max_logit_diff": 0.193359375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.59375,
+          "delta": 0,
+          "residual": 0.0017280279425904155,
+          "max_logit_diff": 0.439453125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.265625,
+          "delta": 0.109375,
+          "residual": 0.002535558771342039,
+          "max_logit_diff": 0.328125
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.45703125,
+          "delta": -0.08203125,
+          "residual": 0.002480912022292614,
+          "max_logit_diff": 0.78515625
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 8.2890625,
+          "delta": 0.421875,
+          "residual": 0.0026044282130897045,
+          "max_logit_diff": 0.8828125
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.6875,
+          "delta": 0.05078125,
+          "residual": 0.0024784093257039785,
+          "max_logit_diff": 0.7734375
+        }
+      ]
+    },
+    {
+      "memory": "hier",
+      "arm": "PROMPT_ONLY",
+      "mean": 0.01953125,
+      "positive": 4,
+      "negative": 3,
+      "unit_mean": -0.1328125,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.0020947406737832353,
+      "max_logit_diff": 0.8828125,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.9375,
+          "delta": -0.265625,
+          "residual": 0.0016635580686852336,
+          "max_logit_diff": 0.45703125
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.765625,
+          "delta": 0,
+          "residual": 0.0016635125502943993,
+          "max_logit_diff": 0.27734375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.6796875,
+          "delta": -0.0859375,
+          "residual": 0.0016656863735988736,
+          "max_logit_diff": 0.3984375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.6015625,
+          "delta": 0.0078125,
+          "residual": 0.0016658600652590394,
+          "max_logit_diff": 0.4130859375
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.265625,
+          "delta": 0.109375,
+          "residual": 0.002535558771342039,
+          "max_logit_diff": 0.328125
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.45703125,
+          "delta": -0.08203125,
+          "residual": 0.002480912022292614,
+          "max_logit_diff": 0.78515625
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 8.2890625,
+          "delta": 0.421875,
+          "residual": 0.0026044282130897045,
+          "max_logit_diff": 0.8828125
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.6875,
+          "delta": 0.05078125,
+          "residual": 0.0024784093257039785,
+          "max_logit_diff": 0.7734375
+        }
+      ]
+    },
+    {
+      "memory": "hier",
+      "arm": "CONTINUATION_ONLY",
+      "mean": -0.0087890625,
+      "positive": 1,
+      "negative": 3,
+      "unit_mean": -0.0078125,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0.0002235783904325217,
+      "max_logit_diff": 0.259765625,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.703125,
+          "delta": -0.03125,
+          "residual": 0.0004348309594206512,
+          "max_logit_diff": 0.13671875
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.75,
+          "delta": 0.015625,
+          "residual": 0.0004353306721895933,
+          "max_logit_diff": 0.1015625
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.7578125,
+          "delta": -0.0078125,
+          "residual": 0.0004591280303429812,
+          "max_logit_diff": 0.02734375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.546875,
+          "delta": -0.046875,
+          "residual": 0.0004593374615069479,
+          "max_logit_diff": 0.259765625
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.15625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.5390625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 7.8671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.63671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        }
+      ]
+    },
+    {
+      "memory": "hier",
+      "arm": "MASKED_OFF",
+      "mean": 0,
+      "positive": 0,
+      "negative": 0,
+      "unit_mean": 0,
+      "unit_recovery": 0,
+      "control_flips": 0,
+      "mean_residual": 0,
+      "max_logit_diff": 0,
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "baseline": -3.671875,
+          "margin": -3.671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "baseline": -3.765625,
+          "margin": -3.765625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "baseline": 13.765625,
+          "margin": 13.765625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "baseline": 13.59375,
+          "margin": 13.59375,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "baseline": 18.15625,
+          "margin": 18.15625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "baseline": 18.5390625,
+          "margin": 18.5390625,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "baseline": 7.8671875,
+          "margin": 7.8671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "baseline": 9.63671875,
+          "margin": 9.63671875,
+          "delta": 0,
+          "residual": 0,
+          "max_logit_diff": 0
+        }
+      ]
+    }
+  ],
+  "raw": {
+    "ngram": {
+      "sha": "ab1bb5ea1c9e8c296117417f1a1d6efe571b51bbec8b62101e5fb90fee432d01",
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": -3.671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": -3.921875,
+          "delta": -0.25,
+          "relative_residual": 0.0017242614412680268,
+          "max_logit_diff": 0.423828125
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": -3.90625,
+          "delta": -0.234375,
+          "relative_residual": 0.0016778946155682206,
+          "max_logit_diff": 0.4375
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": -3.703125,
+          "delta": -0.03125,
+          "relative_residual": 0.00039717438630759716,
+          "max_logit_diff": 0.1640625
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": -3.671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": -3.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": -3.796875,
+          "delta": -0.03125,
+          "relative_residual": 0.001723674824461341,
+          "max_logit_diff": 0.63671875
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": -3.75,
+          "delta": 0.015625,
+          "relative_residual": 0.0016773262759670615,
+          "max_logit_diff": 0.68359375
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": -3.796875,
+          "delta": -0.03125,
+          "relative_residual": 0.00039702843059785664,
+          "max_logit_diff": 0.140625
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": -3.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 13.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 13.7734375,
+          "delta": 0.0078125,
+          "relative_residual": 0.0017135724192485213,
+          "max_logit_diff": 0.13671875
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 13.6796875,
+          "delta": -0.0859375,
+          "relative_residual": 0.0016774091636762023,
+          "max_logit_diff": 0.3828125
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 13.78125,
+          "delta": 0.015625,
+          "relative_residual": 0.0003501836908981204,
+          "max_logit_diff": 0.12109375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 13.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 13.59375,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 13.5703125,
+          "delta": -0.0234375,
+          "relative_residual": 0.0017133126966655254,
+          "max_logit_diff": 0.65869140625
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 13.6015625,
+          "delta": 0.0078125,
+          "relative_residual": 0.001677236519753933,
+          "max_logit_diff": 0.359375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 13.6171875,
+          "delta": 0.0234375,
+          "relative_residual": 0.00034974003210663795,
+          "max_logit_diff": 0.2626953125
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 13.59375,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 18.15625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 18.203125,
+          "delta": 0.046875,
+          "relative_residual": 0.0024787376169115305,
+          "max_logit_diff": 0.26953125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 18.3125,
+          "delta": 0.15625,
+          "relative_residual": 0.0024785057175904512,
+          "max_logit_diff": 0.3125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 18.171875,
+          "delta": 0.015625,
+          "relative_residual": 0.00003389803532627411,
+          "max_logit_diff": 0.3828125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 18.15625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 18.5390625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 18.51953125,
+          "delta": -0.01953125,
+          "relative_residual": 0.002423746045678854,
+          "max_logit_diff": 0.24609375
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 18.52734375,
+          "delta": -0.01171875,
+          "relative_residual": 0.0024235048331320286,
+          "max_logit_diff": 0.26171875
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 18.546875,
+          "delta": 0.0078125,
+          "relative_residual": 0.00003418837513891049,
+          "max_logit_diff": 0.03515625
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 18.5390625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 7.8671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 9.0390625,
+          "delta": 1.171875,
+          "relative_residual": 0.002536462852731347,
+          "max_logit_diff": 1.015625
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 9.015625,
+          "delta": 1.1484375,
+          "relative_residual": 0.0025356211699545383,
+          "max_logit_diff": 1.015625
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 7.84375,
+          "delta": -0.0234375,
+          "relative_residual": 0.0000653379611321725,
+          "max_logit_diff": 0.03125
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 7.8671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "ngram",
+          "arm": "BASE",
+          "margin": 9.63671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "ngram",
+          "arm": "FULL",
+          "margin": 9.43359375,
+          "delta": -0.203125,
+          "relative_residual": 0.0023863129317760468,
+          "max_logit_diff": 0.875
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "ngram",
+          "arm": "PROMPT_ONLY",
+          "margin": 9.4609375,
+          "delta": -0.17578125,
+          "relative_residual": 0.002385420259088278,
+          "max_logit_diff": 0.890625
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "ngram",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 9.41796875,
+          "delta": -0.21875,
+          "relative_residual": 0.00006526770448544994,
+          "max_logit_diff": 0.3203125
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "ngram",
+          "arm": "MASKED_OFF",
+          "margin": 9.63671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        }
+      ],
+      "terminal": {
+        "status": "DEVELOPMENT_DIAGNOSTIC_TERMINAL",
+        "rc": 0,
+        "release": {
+          "time": "2026-12-14T12:47:24Z",
+          "event": "release",
+          "holder": "mt-r38r4-k96-engram-transfer-ngram",
+          "project": "mt-pruning-platform",
+          "batch": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+          "kind": "gpu",
+          "unit": "r38r4-k96-engram-transfer-ngram-20261214-v1",
+          "rc": 0,
+          "result": "success",
+          "exec_status": "0",
+          "active_state": "active",
+          "sub_state": "exited",
+          "control_pid": "0",
+          "memory_peak_bytes": 900403200,
+          "cpu_nsec": 251404094000,
+          "wall_ms": 249244,
+          "tree_terminated": true
+        }
+      }
+    },
+    "hier": {
+      "sha": "6a3da63250153f5adbf2652e722b0ee6b21328a2a8c687e9f4e4ac477119e2a2",
+      "rows": [
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": -3.671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": -4.015625,
+          "delta": -0.34375,
+          "relative_residual": 0.0017194485990330577,
+          "max_logit_diff": 0.53515625
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": -3.9375,
+          "delta": -0.265625,
+          "relative_residual": 0.0016635580686852336,
+          "max_logit_diff": 0.45703125
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": -3.703125,
+          "delta": -0.03125,
+          "relative_residual": 0.0004348309594206512,
+          "max_logit_diff": 0.13671875
+        },
+        {
+          "case": 0,
+          "family": "zh_unit_words",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": -3.671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": -3.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": -3.6875,
+          "delta": 0.078125,
+          "relative_residual": 0.0017195310210809112,
+          "max_logit_diff": 0.66064453125
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": -3.765625,
+          "delta": 0,
+          "relative_residual": 0.0016635125502943993,
+          "max_logit_diff": 0.27734375
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": -3.75,
+          "delta": 0.015625,
+          "relative_residual": 0.0004353306721895933,
+          "max_logit_diff": 0.1015625
+        },
+        {
+          "case": 1,
+          "family": "zh_unit_digits",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": -3.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 13.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 13.796875,
+          "delta": 0.03125,
+          "relative_residual": 0.0017278047744184732,
+          "max_logit_diff": 0.193359375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 13.6796875,
+          "delta": -0.0859375,
+          "relative_residual": 0.0016656863735988736,
+          "max_logit_diff": 0.3984375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 13.7578125,
+          "delta": -0.0078125,
+          "relative_residual": 0.0004591280303429812,
+          "max_logit_diff": 0.02734375
+        },
+        {
+          "case": 2,
+          "family": "zh_time_words",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 13.765625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 13.59375,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 13.59375,
+          "delta": 0,
+          "relative_residual": 0.0017280279425904155,
+          "max_logit_diff": 0.439453125
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 13.6015625,
+          "delta": 0.0078125,
+          "relative_residual": 0.0016658600652590394,
+          "max_logit_diff": 0.4130859375
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 13.546875,
+          "delta": -0.046875,
+          "relative_residual": 0.0004593374615069479,
+          "max_logit_diff": 0.259765625
+        },
+        {
+          "case": 3,
+          "family": "zh_time_digits",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 13.59375,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 18.15625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 18.265625,
+          "delta": 0.109375,
+          "relative_residual": 0.002535558771342039,
+          "max_logit_diff": 0.328125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 18.265625,
+          "delta": 0.109375,
+          "relative_residual": 0.002535558771342039,
+          "max_logit_diff": 0.328125
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 18.15625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 4,
+          "family": "my_time_words",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 18.15625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 18.5390625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 18.45703125,
+          "delta": -0.08203125,
+          "relative_residual": 0.002480912022292614,
+          "max_logit_diff": 0.78515625
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 18.45703125,
+          "delta": -0.08203125,
+          "relative_residual": 0.002480912022292614,
+          "max_logit_diff": 0.78515625
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 18.5390625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 5,
+          "family": "my_time_digits",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 18.5390625,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 7.8671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 8.2890625,
+          "delta": 0.421875,
+          "relative_residual": 0.0026044282130897045,
+          "max_logit_diff": 0.8828125
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 8.2890625,
+          "delta": 0.421875,
+          "relative_residual": 0.0026044282130897045,
+          "max_logit_diff": 0.8828125
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 7.8671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 6,
+          "family": "my_count_words",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 7.8671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "hier",
+          "arm": "BASE",
+          "margin": 9.63671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "hier",
+          "arm": "FULL",
+          "margin": 9.6875,
+          "delta": 0.05078125,
+          "relative_residual": 0.0024784093257039785,
+          "max_logit_diff": 0.7734375
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "hier",
+          "arm": "PROMPT_ONLY",
+          "margin": 9.6875,
+          "delta": 0.05078125,
+          "relative_residual": 0.0024784093257039785,
+          "max_logit_diff": 0.7734375
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "hier",
+          "arm": "CONTINUATION_ONLY",
+          "margin": 9.63671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        },
+        {
+          "case": 7,
+          "family": "my_count_digits",
+          "memory": "hier",
+          "arm": "MASKED_OFF",
+          "margin": 9.63671875,
+          "delta": 0,
+          "relative_residual": 0,
+          "max_logit_diff": 0
+        }
+      ],
+      "terminal": {
+        "status": "DEVELOPMENT_DIAGNOSTIC_TERMINAL",
+        "rc": 0,
+        "release": {
+          "time": "2026-12-14T12:51:29Z",
+          "event": "release",
+          "holder": "mt-r38r4-k96-engram-transfer-hier",
+          "project": "mt-pruning-platform",
+          "batch": "r38r4-k96-engram-transfer-hier-20261214-v1",
+          "kind": "gpu",
+          "unit": "r38r4-k96-engram-transfer-hier-20261214-v1",
+          "rc": 0,
+          "result": "success",
+          "exec_status": "0",
+          "active_state": "active",
+          "sub_state": "exited",
+          "control_pid": "0",
+          "memory_peak_bytes": 891514880,
+          "cpu_nsec": 246057650000,
+          "wall_ms": 244528,
+          "tree_terminated": true
+        }
+      }
+    }
+  }
+}
