@@ -1,0 +1,841 @@
+{
+  "scope": "EXISTING_AUTHORED_NATIVE_OUTPUTS_NO_TRAINING",
+  "source_job": "job_01M9T2QM7500FGG9N93KX0M84D",
+  "rows": [
+    {
+      "batch": "r38r4-native-numeral-20261214-v3",
+      "model": "K128_Q4",
+      "metrics": {
+        "decode_tok_s": 53.143034477295636,
+        "journal_sha256": "892d023b6fdf439537c85f878ee178aa3a62b058de906b2ff5835fe93d6a8528",
+        "model_bytes": 18236702240,
+        "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+        "output_tokens": 318,
+        "prefill_ms_per_token": 7.53729596412556,
+        "prompt_tokens": 446,
+        "requests": 6,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 4,
+        "vram_peak_mib": 13511,
+        "wall_seconds": 9.568034289986826
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 22.534497293231716,
+          "flag_ids": {
+            "my-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 23,
+          "sentence_scores": {
+            "my-digits": 9.806384092098378,
+            "my-words": 34.88208415975809
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 62.09472946258342,
+          "flag_ids": {
+            "zh-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 192,
+          "sentence_scores": {
+            "zh-digits": 62.55882360183126,
+            "zh-words": 61.65849260023192
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အသေးစားအစိတ်အပိုင်း ၂၄ ခုနဲ့ အကြီးစားအစိတ်အပိုင်း ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "6b8abc6872f49cbe1f950023bc4f7577b7db9dfbb7bae4ef2e1990d201aa985d",
+          "server_log_sha256": "9ce4c1eb8cbe2f90269bd925ddcadba45579039de68f0d72ca915d1749052725"
+        },
+        {
+          "id": "zh-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အသေးစား အစိတ်အပိုင်း ၂၄ ခုနဲ့ အကြီးစား အစိတ်အပိုင်း ၄၂ ခု ကျန်ရှိပါသေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "6cdd7aee7161f170207ec64d1e47b9272e6ad35546e8bca3209d7d988525a5b7",
+          "response_sha256": "2bda809919133900807ba237b7d01b43414b63e802f70a1fd3d8351b7ad40807",
+          "server_log_sha256": "2149dfbffb86e48036dedba5e282fb8747c8e39babb2123e7157b1dd98e7140f"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "89858f2f3db7af62591cbee579b24e3bad4fe6de86216f32d671bf906efa38d2",
+          "server_log_sha256": "0085e3d2a3497de3160e19f606e9b1a26c4ea6a23e30e83c55a664ee72f946b0"
+        },
+        {
+          "id": "my-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请把42本书中的24本寄过来。",
+          "finish": "eos",
+          "request_sha256": "62aeb5e88ed2890c5e3b7746d8d2144c9483810e8d9a27d65594c500bedabf95",
+          "response_sha256": "0caa221c580ecc2d4a0b3bfe54672c4f80ce44e9cf42443540c965eb41fae0b9",
+          "server_log_sha256": "d8535da74691a8398b54363782a25cd4689a717ec3b27e6aa2adeebac9e5fd8c"
+        },
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ဂိုဒေါင်ထဲမှာ အသေးစားအစိတ်အပိုင်း ၂၄ ခုနဲ့ အကြီးစားအစိတ်အပိုင်း ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "597fc474e76ff59d93a87454248bc4bad548cf732945319b5f152b402dbcc29f",
+          "server_log_sha256": "978944d4fd4f24f1336d7f1db53382d30717a6f778423d6ac80c3f13102ea74a"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "1147b60b351f6381cbeb2d51c0f4e005a9377698e1690c4405b45c87947ac918",
+          "server_log_sha256": "95d775e3cd9fb81f929a6383d66221b55b1843bfb6ff9d11d60ee5007e606fc8"
+        }
+      ]
+    },
+    {
+      "batch": "r38r4-native-numeral-20261214-v3",
+      "model": "K64_FUSION",
+      "metrics": {
+        "decode_tok_s": 48.824370601551124,
+        "journal_sha256": "bda0b53f59fa6cd8535c64bfcec882b61a1fcda5df54eaa74f842cb05ed32fa4",
+        "model_bytes": 11294002976,
+        "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+        "output_tokens": 294,
+        "prefill_ms_per_token": 4.334625560538116,
+        "prompt_tokens": 446,
+        "requests": 6,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 4,
+        "vram_peak_mib": 9067,
+        "wall_seconds": 8.22706180496607
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 9.93777243939287,
+          "flag_ids": {
+            "my-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 22,
+          "sentence_scores": {
+            "my-digits": 6.0147590315897705,
+            "my-words": 13.751962323390893
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 48.7304812615136,
+          "flag_ids": {
+            "zh-digits": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ],
+            "zh-words": [
+              "digits_differ_from_reference",
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 2,
+            "digits_differ_from_reference": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 172,
+          "sentence_scores": {
+            "zh-digits": 46.85948324538074,
+            "zh-words": 50.58833507834879
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "f0a97cfef01abe305a82ff82e8bc6e633e24788d14dc7d64b9ab0abd508c9d0b",
+          "server_log_sha256": "df34036cf31c7d45894d0496c7b1e9c8458db1a172228f4105a9a0aba355a420"
+        },
+        {
+          "id": "zh-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၄၆ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၇ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "6cdd7aee7161f170207ec64d1e47b9272e6ad35546e8bca3209d7d988525a5b7",
+          "response_sha256": "5db36576f23d89a17e4bf4012e6459b8b3a9fbc5f100b991fe4ea5f60b6fa8a5",
+          "server_log_sha256": "d8ed068b39e9411c1f7f1c40ee98fe45368c296823735dd38f5cf2e6241a1e5a"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "在四十本书中，请寄给我十六本。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "18adaf9c15370b82c28d5d835e0957e886ce9be5709120c0a9eaab2f474ee6a6",
+          "server_log_sha256": "d386ddeb10085a8a51729b7fedbe6a42c0a521e36d2e330799fc554a7b7278d0"
+        },
+        {
+          "id": "my-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "42本书里，我会寄24本。",
+          "finish": "eos",
+          "request_sha256": "62aeb5e88ed2890c5e3b7746d8d2144c9483810e8d9a27d65594c500bedabf95",
+          "response_sha256": "b4636224bd3f065931186d2ad2c37d0b399788029ba77ecd6a1ce8b3a7cf52cb",
+          "server_log_sha256": "ba928de938bd2ac88b8f2bb0c2f7c9fdda9047752a463a61bca6b18103c4a34c"
+        },
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "95d8b02c87e2f4786ebfcc9de5824b552655189c3d7590c0c280d4b9d552c285",
+          "server_log_sha256": "5c2a10a91b08a0cd9024e6ac6d2b2aac44bea7eaabffcded1b79acbbeea82e26"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "在四十本书中，请寄给我十六本。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "d501db0e2715ef76a0805e41f16b3ccaadede5d0b7c25196e78cd2a6b6572162",
+          "server_log_sha256": "dfacec03ec80a71e8cbf885c9cc7540bc18d6d656a6722767aa542253e795e80"
+        }
+      ]
+    },
+    {
+      "batch": "r38r4-native-longtext-20261214-v3",
+      "model": "K128_Q4",
+      "metrics": {
+        "decode_tok_s": 52.451623773490546,
+        "journal_sha256": "d415f90d6954ded272e4ed99b88e9a36da09ec26e7a754aa0f2179a42f4f8c5e",
+        "model_bytes": 18236702240,
+        "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+        "output_tokens": 1173,
+        "prefill_ms_per_token": 2.9897121212121216,
+        "prompt_tokens": 1188,
+        "requests": 6,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 4,
+        "vram_peak_mib": 13517,
+        "wall_seconds": 26.177472289069556
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 41.02971729641124,
+          "flag_ids": {},
+          "flags": {},
+          "length_finish": 0,
+          "output_tokens": 89,
+          "sentence_scores": {
+            "b01-my-zh": 36.10431794038578,
+            "b03-my-zh": 44.233658344706235
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 53.71448847494106,
+          "flag_ids": {
+            "b01-zh-my": [
+              "degenerate_repetition"
+            ],
+            "b03-zh-my": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 768,
+          "sentence_scores": {
+            "b01-zh-my": 66.13922455162742,
+            "b03-zh-my": 45.73643628264466
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မနက်ဖြန် မနက်ပိုင်းမှာ ဂိုဒေါင်က ထုပ်ပိုးပစ္စည်းအသစ်တွေကို မရသေးဘူးဆိုရင် လောလောဆယ် ကုန်ပစ္စည်းတွေ မပို့သေးပါနဲ့။ သေတ္တာထဲ ထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစင်ပေါ်မှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်မှားနေတဲ့ သေတ္တာနှစ်လုံးကိုတော့ သီးခြားခွဲထားရပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "e188878597f57c0e977c9f6ec787b6a68bd3e78eb8450dd9a47537d55c5c7e34",
+          "server_log_sha256": "8f70e5d088e073788c32b7753f2e2f406bbc9e96e21dd56afe3cd24974de6a7a"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "明天上午，如果仓库还没收到新的包装材料，就先不要发货。已经装入箱内的货物可以放回原货架，但标签有误的两个箱子必须单独存放。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "3bae8dfa43848ffb1326cfa494350a32561790e8f4003ec20383af4e402d6391",
+          "server_log_sha256": "06731000fb7eb33ee8d2d57bb00569e40cacbfd25418b31b8384d4bd60775c2f"
+        },
+        {
+          "id": "b03-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ပရိုဂရမ်ကို မအပ်ဒိတ်လုပ်မီ ဖွဲ့စည်းမှုဖိုင်နှင့် ဒေတာဘေ့စ်ကို ဦးစွာ အရန်ကူးယူပြီး အရန်ကူးယူထားသည့်ဖိုင်များကို ပုံမှန်ဖတ်နိုင်ကြောင်း အတည်ပြုပါ။ ဗားရှင်းဟောင်းကို မဖျက်ပါနှင့်၊ အကြောင်းမှာ ဗားရှင်းအသစ်သည် အချို့သော စက်ပစ္စည်းများနှင့် ကိုက်ညီနိုင်မည် မဟုတ်သောကြောင့် ဖြစ်သည်။ ထည့်သွင်းစဉ် လုပ်ငန်းစဉ်အတွင်း အမှားဖြစ်ပေါ်ပါက အမှားအချက်အလက်နှင့် ဖြစ်ပေါ်ခဲ့သည့် အချိန်ကို မှတ်တမ်းတင်ပြီးနောက် မူလဖွဲ့စည်းမှုကို ပြန်လည်ရယူပါ။",
+          "finish": "eos",
+          "request_sha256": "f281c4aebc0af6e75d4aa7a7b8b6992a63ecaa2c62292a3afc5ac35cdba92a5f",
+          "response_sha256": "07c936079775214050d5703df2f028e05478b351f7c187f1e11c6d48af25e0a9",
+          "server_log_sha256": "3a5fa55c2514bbd8692864bf05fe1f41400cf9489ddb35815d4253ec0d6b036b"
+        },
+        {
+          "id": "b03-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "在更新程序之前，请先备份配置文件和数据库，并确认备份内容可以正常读取。新版本可能与某些设备不兼容，因此请勿删除旧版本。安装过程中若发生错误，请记录错误信息及发生时间，并恢复原始设置。",
+          "finish": "eos",
+          "request_sha256": "f130773723f45354c11353b947efff2f858c29165eda2020b8c455a99c6c7c3f",
+          "response_sha256": "8644898ec216e6cbe2fe35d7ba576eae6535c43617a64bba594a39904e2a9b26",
+          "server_log_sha256": "0856dfa8ee3a746e8c1bee92987d01690284cea957da5a2f691cc46c3fc9005a"
+        },
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "မနက်ဖြန် မနက်ပိုင်းမှာ ဂိုဒေါင်က ထုပ်ပိုးပစ္စည်းအသစ်တွေကို မရသေးဘူးဆိုရင် လောလောဆယ် ကုန်ပစ္စည်းတွေ မပို့သေးပါနဲ့။ သေတ္တာထဲ ထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစင်ပေါ်မှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်မှားနေတဲ့ သေတ္တာနှစ်လုံးကိုတော့ သီးခြားခွဲထားရပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "ea316292445efcc1150ddf113558b81a0bfdc8f9a067cd6f21e7e860aeb07878",
+          "server_log_sha256": "7964f7075b932abd7e5262f320ae84f2e7ac4b36833dcd917065c571c575eaf0"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "明天上午，如果仓库还没收到新的包装材料，就先不要发货。已经装入箱内的货物可以放回原货架，但标签有误的两个箱子必须单独存放。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "b9b1bbfdfd9f64eb157a5f32a4c96ca0ca577f0fd45990693b4ef2edc73761fd",
+          "server_log_sha256": "c6dcf14412d8f617de8256e5ca21bd4324839b9fd56ca4d74b10c1a0bfa73319"
+        }
+      ]
+    },
+    {
+      "batch": "r38r4-native-longtext-20261214-v3",
+      "model": "K64_FUSION",
+      "metrics": {
+        "decode_tok_s": 48.2071536150596,
+        "journal_sha256": "bce711f1ea8b7a5d25c81ddfa69f176a416d2c5940ad8be9c375b917473f2728",
+        "model_bytes": 11294002976,
+        "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+        "output_tokens": 1122,
+        "prefill_ms_per_token": 1.85973063973064,
+        "prompt_tokens": 1188,
+        "requests": 6,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 4,
+        "vram_peak_mib": 9071,
+        "wall_seconds": 25.880767896887846
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 28.193766003771554,
+          "flag_ids": {},
+          "flags": {},
+          "length_finish": 0,
+          "output_tokens": 96,
+          "sentence_scores": {
+            "b01-my-zh": 22.142523904534677,
+            "b03-my-zh": 32.10793259368085
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 41.18461055202054,
+          "flag_ids": {
+            "b01-zh-my": [
+              "degenerate_repetition"
+            ],
+            "b03-zh-my": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 2
+          },
+          "length_finish": 0,
+          "output_tokens": 710,
+          "sentence_scores": {
+            "b01-zh-my": 40.71995651452361,
+            "b03-zh-my": 41.482742295556605
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မနက်ဖြန်နံနက်ခင်းမှာ ဂိုဒေါက ပစ္စည်းအသစ်ထုပ်ပိုးပစ္စည်းတွေ မရသေးဘူဆိုရင် အရင်ဆုံး ကုန်ပစ္စည်းမထုတ်ပို့သေးနဲ့။ ပုံးထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစာရင်းတန်းမှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်အမှားပါတဲ့ ပုံးနှစ်ပုံးကိုတော့ သီးခြားခွဲထားရမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "d39795c9e7c3339ca57a8bfa3094c2aaee362078540c3ebdd9ebaa1d51fafb2d",
+          "server_log_sha256": "7d54d24c50207ae0727b1b2f69beb9bc6159ab89a8295894a71b15b156eecd2f"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "明天上午如果仓库还没收到新包装好的货物，就先别发这批货。已经装进箱子的货物可以放在原位置，但有两箱贴错了标签，必须单独放。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "9488f4482b256420bd21e950489274ace5bc4fb8f54bbe4adb12e9c0994e43b4",
+          "server_log_sha256": "e9efed66841d46e81d070ff6a055a3c58cdb22b241648b226eef3e9671c7dccc"
+        },
+        {
+          "id": "b03-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ပရိုဂရမ်ကို မပြင်ဆင်မီ ဖိုင်နှင့် ဒေတာဘူကီး ဖိုင်များကို အရင်သိမ်းဆည်းပြီး သိမ်းဆည်းထားသော ဖိုင်များကို ပုံမှန်ဖတ်ရှုနိုင်ကြောင်း သေချာစေပါ။ ဗားရှင်းအဟောင်းကို မဖျက်ပါနှင့်၊ အဘယ်ကြောင့် ဗားရှင်းအသစ်သည် စက်ပစ္စည်းအချို့နှင့် ကိုက်ညီမှု မရှိနိုင်သောကြောင့် ဖြစ်သည်။ တပ်ဆင်နေစဉ် အမှားဖြစ်ပေါ်ပါက အမှားအချက်အလက်များနှင့် ဖြစ်ပေါ်ခဲ့သည့်အချိန်ကို မှတ်တမ်းတင်ပြီးနောက် မူလဖိုင်ကို ပြန်လည်ပြင်ဆင်ပါ။",
+          "finish": "eos",
+          "request_sha256": "f281c4aebc0af6e75d4aa7a7b8b6992a63ecaa2c62292a3afc5ac35cdba92a5f",
+          "response_sha256": "e014fe9e69f31e0295946d944cc7898d8d005a016123eada8edb9eab6b0adb6a",
+          "server_log_sha256": "25c02e48f9a1c69bb0314b1d23554e95682f20ba652a55d2a9f7b83847b15cbf"
+        },
+        {
+          "id": "b03-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "更新程序前，请先对安装文件和数据库进行备份，并确认备份内容可正常读取。新版本可能与部分设备不兼容，因此请勿删除旧版本。安装过程中若发生错误，请记录错误信息和发生时间，并保留原始安装文件。",
+          "finish": "eos",
+          "request_sha256": "f130773723f45354c11353b947efff2f858c29165eda2020b8c455a99c6c7c3f",
+          "response_sha256": "d06b756ce4cf0fd232c354bac8a38520f91f8912a5fc5ba9d691b7820b2f93f4",
+          "server_log_sha256": "3cdba34be25f5a9fbae082e19cc54a8f9a4e3758afac33fab6900573e54d2450"
+        },
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "မနက်ဖြန်နံနက်ခင်းမှာ ဂိုဒေါက ပစ္စည်းအသစ်ထုပ်ပိုးပစ္စည်းတွေ မရသေးဘူဆိုရင် အရင်ဆုံး ကုန်ပစ္စည်းမထုတ်ပို့သေးနဲ့။ ပုံးထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစာရင်းတန်းမှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်အမှားပါတဲ့ ပုံးနှစ်ပုံးကိုတော့ သီးခြားခွဲထားရမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "37ce6ff9499c2bb215e6b2f60120990bd8320f8a031babcab3ee67fcdd689cd4",
+          "server_log_sha256": "c2cae81550aaa9b5859421f0a1c8671f90c8513f3825fa65816d9f23fc398cdd"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "明天上午如果仓库还没收到新包装好的货物，就先别发这批货。已经装进箱子的货物可以放在原位置，但有两箱贴错了标签，必须单独放。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "06912032a91939d0e30a0444edbb96ff49206c02489ca22af93f41b87145e9c1",
+          "server_log_sha256": "20e7d934adddd3b590450a2cd3c59098b6bedccf0d8213748e8cde66755066b3"
+        }
+      ]
+    },
+    {
+      "batch": "r38r4-native-k96-capacity-20261214-v1",
+      "model": "K96_SWAP8_Q4",
+      "metrics": {
+        "decode_tok_s": 49.362258098621666,
+        "journal_sha256": "bd2d85800c66d8397098a3e16beaa5589ef7c1a2c47fdaaf05cfb6c64784f275",
+        "model_bytes": 13933995680,
+        "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+        "output_tokens": 1149,
+        "prefill_ms_per_token": 3.6975007824726136,
+        "prompt_tokens": 1278,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 10519,
+        "wall_seconds": 28.480716871097684
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 34.10353675442673,
+          "flag_ids": {
+            "my-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 115,
+          "sentence_scores": {
+            "b01-my-zh": 33.932740984582225,
+            "b03-my-zh": 37.60789702741019,
+            "my-digits": 9.806384092098378,
+            "my-words": 34.88208415975809
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 54.897268047120704,
+          "flag_ids": {
+            "b01-zh-my": [
+              "degenerate_repetition"
+            ],
+            "b03-zh-my": [
+              "degenerate_repetition"
+            ],
+            "zh-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4
+          },
+          "length_finish": 0,
+          "output_tokens": 938,
+          "sentence_scores": {
+            "b01-zh-my": 61.06215986580522,
+            "b03-zh-my": 47.48738979133363,
+            "zh-digits": 60.362225894361764,
+            "zh-words": 60.87787253293316
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "8537a88b132d441fff2f9620e3beb2db52b307159db1848c6a0d59dda9b7a69e",
+          "server_log_sha256": "469bab453bd0ae6dc6645e26d041197c3e7a7372576443e5227c033241b44ad6"
+        },
+        {
+          "id": "zh-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်ရှိသေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "6cdd7aee7161f170207ec64d1e47b9272e6ad35546e8bca3209d7d988525a5b7",
+          "response_sha256": "c3bddcbac643588bec89fbc43385e4fdbb7a0234915060d2ff3195c937acb8ca",
+          "server_log_sha256": "2df49a9f63f301fb9f2b56a6f07eeb42c98f9169b655bc827b32920c31897aa8"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "f069576d04e4ff4d462a8764c6ef0b8f25834860e0a2037afa832c4dfe855d6d",
+          "server_log_sha256": "b9b58939542cdcdf8cf9ff26029131fb269fa9981da960e6d91919d4d561b14e"
+        },
+        {
+          "id": "my-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请把42本书中的24本送过去。",
+          "finish": "eos",
+          "request_sha256": "62aeb5e88ed2890c5e3b7746d8d2144c9483810e8d9a27d65594c500bedabf95",
+          "response_sha256": "7d24aa7e1a31c0b1b616f0e347cca9a53dbf1bf5dbcbf6dcdcc73212dd3dfecb",
+          "server_log_sha256": "c5f2ecdc34a14f8eb9ba1d061b4667c635654589274a484384c201c4f481e7cc"
+        },
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မနက်ဖြန် မနက်ပိုင်းမှာ ဂိုဒေါင်က ထုပ်ပိုးပစ္စည်းအသစ်တွေကို မရသေးဘူးဆိုရင် အရင်ဆုံး ကုန်ပစ္စည်းမတင်ပို့ပါနဲ့။ ပစ္စည်းထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစင်ပေါ်မှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်မှားနေတဲ့ ပစ္စည်းထည့်ထားတဲ့ သေတ္တာနှစ်လုံးကိုတော့ သီးခြားခွဲထားရပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "4f77f744b232c96e922182318118442b9cf9b09a725878b82f643c90671d6aec",
+          "server_log_sha256": "99b69849936aab1b2d047a35bb90adad4665512ee72fd5a6916c04542e265dfb"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "明天上午，如果仓库还没收到新的包装货物，就先不要发货。已经装入箱内的货物可以放在原货架上，但标签有误的两个箱子必须单独放置。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "ce1cc2956022cb3454c3b8f2d633e07fabde13a72bf3f22b620cc751a854c0c6",
+          "server_log_sha256": "d3d3059bd3c0c4cdb34186b74320a7726c5f5847c3c692bc7607bdb2ab889a9d"
+        },
+        {
+          "id": "b03-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ပရိုဂရမ်ကို မအပ်ဒိတ်လုပ်မီ ဖွဲ့စည်းမှုဖိုင်နှင့် ဒေတာဘေ့စ်ကို ဦးစွာ မိတ္တူကူးယူထားပြီး မိတ္တူကူးထားသော ဖိုင်များကို ပုံမှန်ဖတ်ရှုနိုင်ကြောင်း အတည်ပြုပါ။ ဗားရှင်းဟောင်းကို မဖျက်ပါနှင့်၊ အကြောင်းမှာ ဗားရှင်းအသစ်သည် စက်ပစ္စည်းအချို့နှင့် ကိုက်ညီနိုင်ခြင်း မရှိနိုင်သောကြောင့် ဖြစ်သည်။ တပ်ဆင်စဉ် အမှားဖြစ်ပေါ်ပါက အမှားအချက်အလက်နှင့် ဖြစ်ပွားခဲ့သည့် အချိန်ကို မှတ်တမ်းတင်ပြီး မူလဖွဲ့စည်းမှုကို ပြန်လည်ထားရှိပါ။",
+          "finish": "eos",
+          "request_sha256": "f281c4aebc0af6e75d4aa7a7b8b6992a63ecaa2c62292a3afc5ac35cdba92a5f",
+          "response_sha256": "938e3323a4ad22f10e31bc8b55d0842b8560186d04c0913ee27a0195414cd647",
+          "server_log_sha256": "630fb27d801f9bbd435a9ae2725c26a0f2026e61e113bf18e6a1bf47f3666dbe"
+        },
+        {
+          "id": "b03-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "在更新程序之前，请先对配置文件和数据库进行备份，并确认备份内容可以正常读取。新版本可能与某些设备不兼容，因此请勿删除旧版本。安装过程中若发生错误，请记录错误信息及发生时间，并恢复原始设置。",
+          "finish": "eos",
+          "request_sha256": "f130773723f45354c11353b947efff2f858c29165eda2020b8c455a99c6c7c3f",
+          "response_sha256": "1071bc1a74764d74b5352b641aa881c14e84e25b6c0947ffb88b15886f976ac0",
+          "server_log_sha256": "5dfc1dd86aa5a82cfc288fedc851edaa4e3c9d0d4f4773a46fa1384c84b9f4f2"
+        },
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "8e1d6a0e27c6e2d275043c56c2de89d7c3f9a39543b8b8a61c08841cf2a88a06",
+          "server_log_sha256": "46ed9ead864d48d1348b4e468e9f814242ef9ccdfd9685830beb21afef5fe646"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "ead6470909d592108f31c31436edcc88c1af09e57835ef186162f1930fc0d2d1",
+          "server_log_sha256": "37ed5a573c1d70e8898640bf027b74cf5d4d994f8c130ee7dc66b0dc408d0c5a"
+        }
+      ]
+    },
+    {
+      "batch": "r38r4-native-k96-capacity-20261214-v1",
+      "model": "K96_SWAP8_MP",
+      "metrics": {
+        "decode_tok_s": 45.97506304407145,
+        "journal_sha256": "7bc486ec2696a30d66a6c6b00fff2602308deb760d88de13c263a4b64a592d8a",
+        "model_bytes": 15596709536,
+        "model_sha256": "e1ad958af85122580fea940ed43b9c3c3b2fed3688bbbebeaba9577effb853b0",
+        "output_tokens": 1125,
+        "prefill_ms_per_token": 3.740281690140845,
+        "prompt_tokens": 1278,
+        "requests": 10,
+        "server_profile": {
+          "ctx": 2048,
+          "env": {},
+          "extra_args": [],
+          "n_cpu_moe": 14
+        },
+        "unique": 8,
+        "vram_peak_mib": 12077,
+        "wall_seconds": 29.682512410217896
+      },
+      "directions": {
+        "my-zh": {
+          "chrf_pp": 34.43942813572909,
+          "flag_ids": {
+            "my-digits": [
+              "digits_differ_from_reference"
+            ]
+          },
+          "flags": {
+            "digits_differ_from_reference": 1
+          },
+          "length_finish": 0,
+          "output_tokens": 114,
+          "sentence_scores": {
+            "b01-my-zh": 34.92929748721616,
+            "b03-my-zh": 37.294260472706945,
+            "my-digits": 11.134463095885023,
+            "my-words": 34.88208415975809
+          }
+        },
+        "zh-my": {
+          "chrf_pp": 53.27538846313852,
+          "flag_ids": {
+            "b01-zh-my": [
+              "degenerate_repetition"
+            ],
+            "b03-zh-my": [
+              "degenerate_repetition"
+            ],
+            "zh-digits": [
+              "degenerate_repetition"
+            ],
+            "zh-words": [
+              "degenerate_repetition"
+            ]
+          },
+          "flags": {
+            "degenerate_repetition": 4
+          },
+          "length_finish": 0,
+          "output_tokens": 915,
+          "sentence_scores": {
+            "b01-zh-my": 57.65255700632213,
+            "b03-zh-my": 46.365673650754815,
+            "zh-digits": 60.362225894361764,
+            "zh-words": 60.87787253293316
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "5d505484a6844987ca57a5a7e2bfe07142c32bbad28f1c7d61b944c07ca0b298",
+          "server_log_sha256": "5e4c5d4502335cbef8eca84ecda2581ebe4f02bc05b2bbf9db4f08d90cf0b1fd"
+        },
+        {
+          "id": "zh-digits",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်ရှိသေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "6cdd7aee7161f170207ec64d1e47b9272e6ad35546e8bca3209d7d988525a5b7",
+          "response_sha256": "4f89f4f0a21102c033b6ca84a3344f7741e56d3c4d1db2286680be81fbcd0a4e",
+          "server_log_sha256": "cb5593e41f00f853ba8b48620163de1cd3c212246b1ad3d519eb249dc601d15a"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "3d30e0f6b7681748dbdbf2f99ac2b41b7bee94550a8fff7cd157fa93bfd8f69a",
+          "server_log_sha256": "864628973483930371d992f478dd774c93e49baf19231838707afaa2904275df"
+        },
+        {
+          "id": "my-digits",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "请寄送42本书中的24本。",
+          "finish": "eos",
+          "request_sha256": "62aeb5e88ed2890c5e3b7746d8d2144c9483810e8d9a27d65594c500bedabf95",
+          "response_sha256": "15c02abc8a2e772ba0b6d88db40a21604cdf23c5b0341a8771eaf66aa0fb198b",
+          "server_log_sha256": "762f99689e8529ff35f0425f8e1c18c5a7f9c524cfed835a662e9ae054294abc"
+        },
+        {
+          "id": "b01-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "မနက်ဖြန် မနက်ပိုင်းမှာ ဂိုဒေါင်က ထုပ်ပိုးပစ္စည်းအသစ်တွေကို မရသေးဘူးဆိုရင် လောလောဆယ် ကုန်ပစ္စည်း မပို့သေးပါနဲ့။ ပုံးထဲထည့်ပြီးသား ကုန်ပစ္စည်းတွေကို မူလစင်ပေါ်မှာပဲ ထားနိုင်ပေမယ့် တံဆိပ်မှားနေတဲ့ ပုံးနှစ်ပုံးကိုတော့ သီးခြားခွဲထားရပါမယ်။",
+          "finish": "eos",
+          "request_sha256": "3ba8ebfdbfc69fb686f6a89dbe72e9d33de12af66c1a8dc54b45e919ba493ab1",
+          "response_sha256": "25d7ceb00494ddf6b933d3eacfda7d435340bae6c57716bb5d1365aa2e5be3c0",
+          "server_log_sha256": "4cfe079b394b4d9b23b0ab1d3298ad3e67a48da5edd62053b8bb56634e9c012e"
+        },
+        {
+          "id": "b01-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "明天上午，如果仓库还没收到新的包装物料，就先不要发货。已经装入箱内的货物可以放在原货架上，但标签有误的两个箱子必须单独存放。",
+          "finish": "eos",
+          "request_sha256": "06a1ba6af3ccfa19c7b37086fb69d4e4bb9013d2cb446a7d763a85f18679ad00",
+          "response_sha256": "a4eca73186039c49cd3ee4d2d8a4be2500285f9198e9ab751e1fb2b501e0eced",
+          "server_log_sha256": "4790e057af106adf9e109c612fbe7c6e7ec1923077e584efbe956f2de6d2f016"
+        },
+        {
+          "id": "b03-zh-my",
+          "direction": "zh-my",
+          "repeat": false,
+          "text": "ပရိုဂရမ်ကို မအပ်ဒိတ်လုပ်မီ ဖွဲ့စည်းမှုဖိုင်နှင့် ဒေတာဘေ့စ်ကို ဦးစွာ မိတ္တူကူးယူသိမ်းဆည်းပြီး မိတ္တူကူးယူထားသော ဖိုင်များကို ပုံမှန်ဖတ်ရှုနိုင်ကြောင်း အတည်ပြုပါ။ ဗားရှင်းအဟောင်းကို မဖျက်ပါနှင့်၊ အကြောင်းမှာ ဗားရှင်းအသစ်သည် စက်ပစ္စည်းအချို့နှင့် ကိုက်ညီမှုမရှိနိုင်သောကြောင့် ဖြစ်သည်။ တပ်ဆင်စဉ် အမှားဖြစ်ပေါ်ပါက အမှားအချက်အလက်နှင့် ဖြစ်ပွားသည့်အချိန်ကို မှတ်တမ်းတင်ပြီး မူလဖွဲ့စည်းမှုကို ပြန်လည်ထူထောင်ပါ။",
+          "finish": "eos",
+          "request_sha256": "f281c4aebc0af6e75d4aa7a7b8b6992a63ecaa2c62292a3afc5ac35cdba92a5f",
+          "response_sha256": "43e4388e221699b470e3b952b2644431ae2bd29bc67af88c9b309e4814770d47",
+          "server_log_sha256": "df378c2ca03078edf35a1b2b82e286e7faa3442a2d26ab490b8041760aebd8c7"
+        },
+        {
+          "id": "b03-my-zh",
+          "direction": "my-zh",
+          "repeat": false,
+          "text": "在更新程序之前，请先对配置文件和数据库进行备份，并确认备份内容可以正常读取。由于新版本可能与某些设备不兼容，请勿删除旧版本。安装过程中若发生错误，请记录错误信息及发生时间，并恢复原始设置。",
+          "finish": "eos",
+          "request_sha256": "f130773723f45354c11353b947efff2f858c29165eda2020b8c455a99c6c7c3f",
+          "response_sha256": "81c34788cb6f1d43ccbca113ac38b76cb1f90a8836c7ecb5cfbf44612e957dd0",
+          "server_log_sha256": "cfaa47be4e9a57d00af08f03e25f85f3c8483a1f482ff006ec7be3b95c1c9f0a"
+        },
+        {
+          "id": "zh-words",
+          "direction": "zh-my",
+          "repeat": true,
+          "text": "ဂိုဒေါင်ထဲမှာ အစိတ်အပိုင်းငယ် ၂၄ ခုနဲ့ အစိတ်အပိုင်းကြီး ၄၂ ခု ကျန်သေးတယ်။",
+          "finish": "eos",
+          "request_sha256": "a1b27a4e2ec43a449165c3ad7eb3bd1aface76314df319e479af0414e5e4ea83",
+          "response_sha256": "d15f198bee4e7bee19f73dcdb193ce9a027483d1377102878af86c9534b17c35",
+          "server_log_sha256": "1d549bcb80337a21eb1c22b97bcf4fd0b7f2b1885fc39c6986157c87ba99d663"
+        },
+        {
+          "id": "my-words",
+          "direction": "my-zh",
+          "repeat": true,
+          "text": "请把四十二本书中的二十四本送过去。",
+          "finish": "eos",
+          "request_sha256": "abea3793db359b3d66ca10a0d12d6aa5b6fbf2a4c6b9559ca7ac9f569c00e66a",
+          "response_sha256": "e18becaf6762e2384902d90624c31957c160b1be04abd3e58378a36ec3dda86e",
+          "server_log_sha256": "ce44d76f697b0f677eee3979ff5779b2178d23e8e3a790abab16e27e8a42cd6b"
+        }
+      ]
+    }
+  ]
+}
