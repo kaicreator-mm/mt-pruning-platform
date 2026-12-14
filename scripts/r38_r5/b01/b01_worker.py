@@ -170,6 +170,7 @@ def load_tokenizer(preflight):
 
 
 def new_adapter(device):
+    import torch
     from adapter import MultiLayerOutputAdapter
     torch.manual_seed(42)
     return MultiLayerOutputAdapter(WIDTH, LAYERS, rank=RANK, alpha=ALPHA).to(device)
