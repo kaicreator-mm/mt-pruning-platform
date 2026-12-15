@@ -63,8 +63,10 @@ def kd_rows(sources, cache, stage_train_rows, *, tolerance=1e-3):
         if entry is None:
             continue
         tokens, ids, probs = (as_lists(entry[k]) for k in ('tokens', 'ids', 'probs'))
+        measured = as_lists(entry['measured']) if 'measured' in entry else [1] * len(tokens)
         reference = list(source['ids'][source['start']:])
         if (not tokens or tokens[-1] != EOS or len(ids) != len(tokens) or len(probs) != len(tokens)
+                or len(measured) != len(tokens)
                 or any(len(c) != len(p) or not c for c, p in zip(ids, probs))
                 or any(abs(sum(map(float, p)) - 1.0) > tolerance or min(map(float, p)) < 0 for p in probs)
                 or record_sha not in pools):
@@ -75,6 +77,8 @@ def kd_rows(sources, cache, stage_train_rows, *, tolerance=1e-3):
             'group': 'KD_' + source['group'], 'token_record_sha256': stage_rows.digest_ids(full),
             'pool': pools[record_sha], 'origin': ORIGIN, 'source_record_sha256': record_sha,
             'teacher_ids': ids, 'teacher_probs': probs,
+            # 1 at every position where the server listed the teacher's distribution.
+            'teacher_measured': measured,
             'shared_prefix_with_reference': next(
                 (i for i, (a, b) in enumerate(zip(tokens, reference)) if a != b),
                 min(len(tokens), len(reference)))})

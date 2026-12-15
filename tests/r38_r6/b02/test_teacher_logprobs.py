@@ -27,27 +27,47 @@ class DistributionTests(unittest.TestCase):
         top = [[(7, math.log(0.6)), (3, math.log(0.3)), (5, math.log(0.1))],
                [(9, math.log(0.5)), (4, math.log(0.25))],
                [(120025, math.log(1.0))]]
-        ids, logprobs, mass = teacher_logprobs.distribution(response(tokens, top), tokens)
-        self.assertEqual(ids, [[7, 3, 5], [9, 4], [120025]])
+        ids, logprobs, mass, measured = teacher_logprobs.distribution(response(tokens, top), tokens)
+        # Every position has the same number of candidates; padding repeats the first with no mass.
+        self.assertEqual(ids, [[7, 3, 5], [9, 4, 9], [120025] * 3])
+        self.assertEqual(measured, [1, 1, 1])
+        self.assertEqual(logprobs[1][2], float('-inf'))
         # The top-k carries all mass except where the candidates listed cover 0.75 of it.
         self.assertTrue(all(abs(m - want) < 1e-9 for m, want in zip(mass, [1.0, 0.75, 1.0])))
         probs = teacher_logprobs.renormalized(logprobs, mass)
         self.assertTrue(all(abs(sum(row) - 1.0) < 1e-9 for row in probs))
         self.assertAlmostEqual(probs[0][0], 0.6, places=6)
         self.assertAlmostEqual(probs[1][1], 0.25 / 0.75, places=6)
+        self.assertEqual((probs[1][2], probs[2][1:]), (0.0, [0.0, 0.0]))
+
+    def test_positions_the_server_leaves_out_carry_the_teachers_token_alone(self):
+        """The server lists an entry only for a token that completes a UTF-8 character. The
+        two 10s are both listed, the fragment between them is not."""
+        tokens = [10, 11, 10, 12, 120025]
+        top = [[(10, math.log(0.5)), (3, math.log(0.25))],
+               [(10, math.log(0.6)), (4, math.log(0.2))],
+               [(120025, 0.0)]]
+        ids, logprobs, mass, measured = teacher_logprobs.distribution(response([10, 10, 120025], top), tokens)
+        self.assertEqual(measured, [1, 0, 1, 0, 1])
+        self.assertEqual(ids, [[10, 3], [11, 11], [10, 4], [12, 12], [120025, 120025]])
+        probs = teacher_logprobs.renormalized(logprobs, mass)
+        self.assertEqual((probs[1], probs[3]), ([1.0, 0.0], [1.0, 0.0]))
+        self.assertAlmostEqual(probs[0][0], 2 / 3, places=6)
+        self.assertAlmostEqual(probs[2][1], 0.25, places=6)
 
     def test_probabilities_that_do_not_belong_to_the_generated_tokens_are_refused(self):
         good = [[(7, math.log(0.6)), (3, math.log(0.4))]]
         cases = {
             'another token': (response([8], good), [7]),
             'the greedy token is not first': (response([7], [[(3, math.log(0.6)), (7, math.log(0.4))]]), [7]),
-            'a missing entry': (response([7, 7], good), [7, 7]),
+            'an entry for a token that was not generated': (response([7, 9], good + good), [7, 8]),
             'a duplicate candidate': (response([7], [[(7, math.log(0.6)), (7, math.log(0.4))]]), [7]),
             'a positive log-probability': (response([7], [[(7, math.log(1.5)), (3, math.log(0.4))]]), [7]),
             'more candidates than the cache holds': (
                 response([7], [[(7, math.log(0.5))] + [(i, math.log(0.01)) for i in range(1, 9)]]), [7]),
             'no probabilities at all': ({}, [7]),
             'a non-finite log-probability': (response([7], [[(7, float('nan')), (3, math.log(0.4))]]), [7]),
+            'an entry without mass': (response([7], [[(7, float('-inf')), (3, float('-inf'))]]), [7]),
         }
         for name, (given, tokens) in cases.items():
             with self.subTest(name), self.assertRaises(RuntimeError):

@@ -63,7 +63,8 @@ def build(r5_panel, stage_train_rows, cache, decode):
     for row in reference:
         if row['token_record_sha256'] in agreeing:
             mine = next(t for t in teacher if t['token_record_sha256'] == row['token_record_sha256'])
-            row.update(teacher_ids=mine['teacher_ids'], teacher_probs=mine['teacher_probs'])
+            row.update(teacher_ids=mine['teacher_ids'], teacher_probs=mine['teacher_probs'],
+                       teacher_measured=mine['teacher_measured'])
     rows = reference + distillation
     for row in rows:
         key = row.get('source_record_sha256', row['token_record_sha256'])
@@ -75,6 +76,10 @@ def build(r5_panel, stage_train_rows, cache, decode):
         'sources': len(sources), 'reference_rows': len(reference),
         'sources_where_the_teacher_agrees': len(agreeing), 'distillation_rows': len(distillation),
         'sources_without_a_complete_teacher_output': len(sources) - len(teacher),
+        # The server lists the teacher's distribution only at tokens that complete a UTF-8
+        # character; at the other positions the teacher's token stands alone.
+        'positions': sum(len(row['ids']) - row['start'] for row in rows if 'teacher_ids' in row),
+        'positions_with_a_distribution': sum(sum(row['teacher_measured']) for row in rows if 'teacher_ids' in row),
         'sources_with_a_digit': sum(
             source_has_digit(decode(list(row['ids'][:row['start']]))) for row in sources.values()),
         'per_direction': {d: {

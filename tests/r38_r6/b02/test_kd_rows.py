@@ -80,6 +80,13 @@ class KdRowsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'two teacher-token rows'):
             kd_rows.kd_rows(self.sources, self.cache, self.stage)
 
+    def test_the_positions_with_a_listed_distribution_are_carried_with_the_row(self):
+        entry = dict(self.cache[self.differing['token_record_sha256']], measured=torch.tensor([1, 0, 1]))
+        row = kd_rows.kd_rows(self.sources, dict(self.cache, **{self.differing['token_record_sha256']: entry}),
+                              self.stage)[0]
+        self.assertEqual((row['teacher_measured'], [sum(r['teacher_measured']) for r in kd_rows.kd_rows(
+            self.sources, self.cache, self.stage)]), ([1, 0, 1], [3, 3]))   # a cache without the flag: every position
+
     def test_an_incomplete_distribution_is_refused(self):
         good = cache_entry([20, 21, EOS], [[0.6, 0.3, 0.1], [0.5, 0.3, 0.2], [0.9, 0.06, 0.04]])
         key = self.differing['token_record_sha256']
@@ -90,6 +97,7 @@ class KdRowsTests(unittest.TestCase):
             'no EOS at the end': dict(good, tokens=torch.tensor([20, 21, 22])),
             'fewer candidates than positions': dict(good, ids=torch.tensor([[20, 900, 901], [21, 900, 901]])),
             'tokens of another length': dict(good, tokens=torch.tensor([20, 21])),
+            'a flag list of another length': dict(good, measured=torch.tensor([1, 0])),
         }
         for name, entry in cases.items():
             cache = dict(self.cache)
