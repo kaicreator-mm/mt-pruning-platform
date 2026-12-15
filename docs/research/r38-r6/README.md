@@ -84,9 +84,10 @@ Z01 Convergence and experience
 - Stage B done (2026-12-16, source 04938929): both arms trained 128 updates in one lease each
   and were generated at 192 and 256 steps; neither improves on the R5 candidate (result
   below). The queue ended at 21:44:23Z; 34 s later the B02 preparation took the lease.
-- B02: the first capture batch failed on its first row (see Attempts) and ran again as
-  `r38-r6-b02-teacher-logprobs-v2` from 22:00:18Z; distillation panel v1 and the four arms
-  follow from the R5 candidate B01@128, the B01 result model.
+- B02: the capture took three batches (two failed; see Attempts); `r38-r6-b02-teacher-logprobs-v3`
+  is complete, distillation panel v1 (`765fb6ac…`) is frozen with the source hashes of its five
+  files, and the four arms run from 22:27:16Z on 2026-12-15 from the R5 candidate B01@128, the
+  B01 result model (source 96020b99).
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -278,7 +279,9 @@ it with checkpoints at 192 and 256.
 **Teachers.** Two, on the same 110 ALT110 training sources: the human reference (ALT), and the
 original K128, whose greedy output for every training prompt is captured once together with
 its distribution over the top-8 tokens (`scripts/r38_r6/b02/teacher_logprobs.py`, batch
-`r38-r6-b02-teacher-logprobs-v2`; no development row is requested). The rows of the sources
+`r38-r6-b02-teacher-logprobs-v3`, `CHAIN_TERMINAL` at 22:21:53Z on 2026-12-15 after 532 s; no
+development row is requested). The teacher's tokens equal the teacher panel's on all 110
+training prompts; 108 outputs end with EOS and 2 hit the length cap. The rows of the sources
 where the teacher differs from the reference are the teacher-token rows of the frozen stage
 panel v1 (the same 172 token records); a row that carries the teacher's tokens also carries
 that distribution.
@@ -289,11 +292,17 @@ A Chinese or Burmese character built from byte fragments leaves its fragments ou
 `completion_probabilities` while they stay in `tokens`. At those positions the teacher's token
 is all that is known, and it stands alone with all the mass; at the others the target is the
 teacher's top-8 distribution renormalized. The receipts and the panel count both kinds of
-position. The probabilities are the pre-sampling ones (`post_sampling_probs` is off), and
-under the greedy protocol the teacher is very confident: in a CPU check of 16 training rows
-the eight listed candidates carried 99.95% of the mass on average. The soft part of this
-distillation is therefore small, and K1 is read as "the teacher's tokens, plus what its
-distribution adds", not as soft distillation in general.
+position. The probabilities are the pre-sampling ones (`post_sampling_probs` is off).
+
+What the capture holds (distillation panel v1, sha256 `765fb6ac…`): 8,173 positions in the
+108 complete teacher outputs, of which 4,497 (55%) have a distribution. The 55 my-zh outputs
+are covered at every position (1,008); the 53 zh-my outputs only at 3,489 of 7,165, because
+their Burmese text is built from byte fragments. Where the distribution is listed the teacher
+is very confident: where it differs from the reference, the top-1 probability has median
+0.99999 and mean 0.954 (mean entropy 0.124 nats); 13% of the positions are below 0.9 and 2%
+below 0.5. Where it equals the reference the picture is the same (median 0.99998, mean 0.959).
+The soft part of this distillation is therefore small, and K1 is read as "the teacher's
+tokens, plus what its distribution adds", not as soft distillation in general.
 
 **Supervision** (`scripts/r38_r6/b02/distill_driver.py`): a micro-sample is one forward pass with
 one or two terms — `translation` (response cross-entropy on the reference) and `distillation`
@@ -371,6 +380,20 @@ Run log:
   of the pinned server on the CPU (16 rows, 1,424 positions), and the capture ran again as
   `r38-r6-b02-teacher-logprobs-v2` from 22:00:18Z (source ad9e2219); two launch attempts
   between them failed at start on a wrong working directory (no batch, no lease).
+- v2 captured all 110 rows and wrote its cache, then failed writing its raw record file (a
+  padding log-probability of -inf is not JSON-compliant) at 22:09:13Z. The 110 captures were
+  rebuilt on the CPU with the corrected code: the rebuilt cache is identical to the one v2
+  wrote, and the panel and the four schedules build on it. v3 ran from 22:13:01Z (source
+  36d226fa) and is `CHAIN_TERMINAL` at 22:21:53Z (532 s). Distillation panel v1 was built on
+  the CPU from the same source.
+- The queue then stopped on an empty argument (the launcher passed the empty WAIT word on,
+  and it was read as an arm name; argparse refused it before any claim, no batch, no lease).
+  Fixed in 96020b99. The CPU preflight passed for all four arms against the real panel and
+  the start B01@128 (`B02_PREFLIGHT_PASS`: 512 samples each, checkpoints 192 and 256, the
+  loaded start reproduces its own probe).
+- The arms were launched at 22:27:16Z from source 96020b99 with distillation panel v1
+  (`b02-arms`: K1, R2, S3, M4; each one training segment, then the generation of its 256 and
+  192 step checkpoint). K1 took the lease at once.
 
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
@@ -405,4 +428,6 @@ lease.
 | Batch | Stage | Error | GPU use | Resolution |
 |---|---|---|---|---|
 | `r38-r6-b02-teacher-logprobs-v1` | First capture of the K128 distributions (lease 21:44:57Z, source fb1cd21e) | `the server returned no probability for every generated token` on row 0 after 20 s of GPU work: the pinned llama-server keeps a generated token out of `completion_probabilities` when the text is incomplete UTF-8 after it (40 of the 82 tokens of that row); the capture required one entry per token. A CPU probe before the run had hit a row without such tokens | 20.7 s, no cache written, `CHAIN_FAILED_NO_REPLAY`; the identity is spent and its directory stays on V100 | Entries are aligned to token positions and a position the server leaves out carries the teacher's token alone (904baa9b); the parser was checked on 16 real rows on the CPU; rerun as `r38-r6-b02-teacher-logprobs-v2` |
+| `r38-r6-b02-teacher-logprobs-v2` | Second capture of the K128 distributions (lease 22:00:18Z, source ad9e2219) | All 110 rows captured and the cache written; the batch then failed writing `teacher-logprobs-v100-only.json`: `Out of range float values are not JSON compliant: -inf` (the padding of positions without a distribution) | 532 s of lease, `CHAIN_FAILED_NO_REPLAY`; the identity is spent, its directory and the 110 captures stay on V100 | Padding is `None` (no mass); the per-row record and the cache with its summary are functions and were checked on the 110 saved captures on the CPU (36d226fa); rerun as `r38-r6-b02-teacher-logprobs-v3`, `CHAIN_TERMINAL` |
+| (no batch) | Arms queue after the panel (22:22Z) | The launcher passed the empty WAIT argument on and the queue read it as an arm name: `distill_worker.py controller: error: argument --arm: expected one argument` | none: argparse stopped the controller before any claim | The launcher drops the WAIT from its tail, the queue skips empty words and refuses an unknown arm before any job (96020b99) |
 | `r38-r6-a02-teacher-v1` | CPU preflight before any lease (source `04d35a5d`) | The preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it (`shared lease held by another batch`) | none: no controller claim, no lease request, no lease-history record | Fixed in `d9076aac` (the preflight returns); the never-claimed directory was removed and its error log kept on V100 as `r38-r6-a02-teacher-v1.preflight-bug-20261215.worker_error.log` |
