@@ -49,15 +49,42 @@ translation ability that the single-layer rank-4 Adapter of R38-R4 could not.
 | Layers | 3, 8, 15, 31 (evidence: routing gaps at 3/8, measured state drift at 15, largest unconfounded drift window at 31) |
 | Adapter | `down` random, `up` zero; scale `alpha/rank = 2.0` |
 | Trainable parameters | 131,072 |
-| Optimizer | AdamW, lr 1e-4, weight decay 0.01, cosine schedule, 2 warmup steps |
-| Batch | micro batch 1, gradient accumulation 4 → 32 optimizer steps |
+| Optimizer | AdamW, lr 1e-4, weight decay 0.01, cosine schedule, 6 warmup steps |
+| Batch | micro batch 1, gradient accumulation 4 → 128 optimizer steps over four epochs of the 128-sample set (epoch 0 keeps the rung-1 order, later epochs are seeded reshuffles) |
 | Precision | FP32 adapter, loss and optimizer state; frozen quantized base |
-| Probe | same 32 rows before and after (teacher-forced response NLL) |
-| Checkpoint | `B01/32.pt` with adapter, optimizer and RNG state, reloaded before use |
+| Probe | same 32 rows before training and at every checkpoint (teacher-forced response NLL) |
+| Checkpoint | every 32 steps: `B01/{032,064,096,128}.pt` with adapter, optimizer, RNG state and totals, each verified by an explicit reload; a later run may start from a verified checkpoint of the same configuration |
 
 Layer evidence sources: `docs/research/r38-r2/a01/fit26-layer-stability.md`,
 `fit38-router-margin-diagnostic.md`, `final-fit110-layer-map.json`,
 `docs/research/r37/d01/live-l15-intermediate.md`, `docs/research/r37/d03/`.
+
+## B00 — cached decoding (2026-12-15)
+
+Full-prefix generation costs about 4.47 s per token, so 32 generations took 2h15m.
+`kv_generate.KVDecoder` processes the prompt with the pinned block math, keeps per-layer
+keys and values, and lets each new token attend to that cache. `kvcheck-v2` compared it
+with the full-prefix outputs of `r38-r5-b01-generate-v1` on all 16 rows of both arms:
+
+- Speed 0.68–0.74 s per token (6.1–6.6× faster).
+- The first generated token's logits are bit-identical on all four probed rows; all 48
+  probed decode steps chose the same token, with the leading logit moving by at most 0.36.
+- 25 of 32 rows are token-identical. The other 7 change at a near-tie: the two leading
+  logits come within 0.0–0.14 at some step and the two paths resolve it differently.
+  Half of all rows have a top-2 gap of at most 0.1 at their tightest step.
+
+Conclusion: the cached decoder is numerically equivalent up to float16 rounding but not
+token-identical, because greedy decoding under float16 is a coin flip at ties. Cached
+generation therefore measures its own BASE control in the same lease, every generated token
+records its leading-logit gap, and paired differences are split into decisive and tie-level
+ones. `kvcheck-v3` (queued) adds a step-by-step diagnosis of each divergent row.
+
+`fast_moe.grouped_moe` applies the same idea to training and prefill: the pinned MoE
+arithmetic with each expert bank dequantized once per call. Toy tests show bitwise-equal
+outputs, input gradients and adapter gradients through 48 checkpointed blocks; the
+`moecheck` phase (queued) records the comparison on the real model before use.
+
+Record: `experience/b00-cached-decoding-20261215.yaml`, evidence under `b00/`.
 
 ## B01 rung 1 — 32 steps (2026-12-15)
 
@@ -91,6 +118,12 @@ and in `gdrive:MT-Pruning/R38-R5/B01-32step-v1/`.
 ### Continuation
 
 The B01 baseline budget is 128 optimizer steps with checkpoints and probes every 32 steps;
-256 and 512 steps require a positive generation signal in both directions. Generation
-currently costs about 4.47 s per token without a KV cache (2h15m for 32 generations), so a
-validated KV-cache path is the next runtime item before more generation evaluation.
+256 and 512 steps require a positive generation signal in both directions.
+
+- `r38-r5-b01-train-v6` (source `aed76802`) runs the 128-step budget in one lease.
+- A sequential queue (`scripts/r38_r5/b01/queue.sh`, source `996c21a5`) then runs, in order
+  and each under its own no-replay lease: `moecheck-v1` (grouped expert dequantization
+  against the pinned forward on the real model), `kvcheck-v3` (final cached decoder with
+  first-divergence diagnosis), and cached BASE+B01 generation for the 64- and 128-step
+  checkpoints. It stops at the first failed chain and does not use the cache unless
+  `kvcheck-v3` reports every divergence on a top-2 tie.

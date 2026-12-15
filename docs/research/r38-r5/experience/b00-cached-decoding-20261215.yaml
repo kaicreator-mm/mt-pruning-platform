@@ -1,0 +1,73 @@
+experiment_id: R38R5-B00-CACHED-DECODING-KVCHECK
+output_label: MT_PRUNING_R38_R5_B00_KV_CACHE_EQUIVALENCE_CHECK
+dag_node: B00
+hypothesis: Greedy decoding that processes the prompt once and lets each new token attend to stored per-layer keys and values reproduces full-prefix decoding and removes the cost of recomputing the prefix for every token.
+why_this_experiment: Full-prefix generation costs about 4.47 s per token because every step reruns the whole prefix and dequantizes the active experts again; 32 generations took 2h15m, more than three times the training they evaluate.
+base_model_identity:
+  base: K64 Fusion Q4MP GGUF
+  base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+code_commit:
+  v1_source: 7f95f5d8a41b637fcfde7dc287f28849c4ada297
+  v2_source: 1a3550fbb199a7e06c8fe8601771378aebd7490b
+  kv_generate_sha256_at_v2: ecc127e392a22938ad68c203925291847d394e5e751a12eb758fd28472589465
+dataset_manifest:
+  panel_sha256: 70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088
+  reference_outputs: r38-r5-b01-generate-v1 (full-prefix, B01 at 32 steps)
+  rows: 16 generation rows per arm, arms BASE and B01 at 32 steps
+  independent_quality: false
+method:
+  - The prompt runs through the pinned block math verbatim; rotated keys and values are kept per layer.
+  - Each new token runs through the same block with the stored keys and values concatenated; the MoE module is called unchanged in this version.
+  - Greedy rule, caps and EOS are those of the full-prefix driver.
+  - Token sequences are compared with the full-prefix digests of the reference run; on two rows per arm the first 12 next-token logits are also compared with a full-prefix forward.
+trainable_parameters: 0
+optimizer_updates: 0
+free_generations_for_check: 64
+actual_execution:
+  v1: {batch: r38-r5-b01-kvcheck-v1, status: CHAIN_FAILED_NO_REPLAY, cause: "reference forward received a list where the hidden function expects a tensor; stopped after the first prefill", updates: 0, generations: 0}
+  v2: {batch: r38-r5-b01-kvcheck-v2, chain_status: CHAIN_TERMINAL, return_code: 0, wall_seconds: 1639.832244394, lease_wall_ms: 1658619, ended: 2026-12-15T08:19:48Z, worker_receipt_sha256: 28c34d8b5e93a5d580d1b3c0dbd3f173b123d3ae7868e2ed1f967a3864e94b85}
+actual_results:
+  speed:
+    full_prefix_tokens_per_second: 0.224
+    cached_tokens_per_second: {BASE: 0.7355950370675481, B01: 0.680411589956494}
+    speedup: 6.1 to 6.6 times
+  token_identity:
+    BASE: {identical_rows: 13, rows: 16, generated_tokens: 903}
+    B01_32: {identical_rows: 12, rows: 16, generated_tokens: 896}
+    divergent_rows: [{arm: BASE, index: 6, tokens: 18, cached_min_top2_margin: 0.0}, {arm: BASE, index: 9, tokens: 109, cached_min_top2_margin: 0.046875}, {arm: BASE, index: 13, tokens: 103, cached_min_top2_margin: 0.078125}, {arm: B01, index: 7, tokens: 15, cached_min_top2_margin: 0.1015625}, {arm: B01, index: 8, tokens: 82, cached_min_top2_margin: 0.140625}, {arm: B01, index: 9, tokens: 107, cached_min_top2_margin: 0.03125}, {arm: B01, index: 10, tokens: 89, cached_min_top2_margin: 0.0}]
+  logit_probes:
+    steps: 48
+    first_generated_token_max_abs_diff: [0.0, 0.0, 0.0, 0.0]
+    later_steps_max_abs_logit_diff_range: [0.033203125, 1.21295166015625]
+    largest_top1_logit_deviation: 0.359375
+    argmax_equal_steps: 48
+  ties:
+    rows_with_min_top2_margin_at_most_0.1: 16 of 32
+    probed_steps_with_margin_at_most_0.25: 4 of 48
+  status_by_strict_rule: KV_CACHE_DIVERGENCE_DO_NOT_USE
+  memory: {allocated_peak_mib: 10942, reserved_peak_mib: 11020}
+conclusion: NUMERICALLY_EQUIVALENT_UP_TO_FLOAT16_ROUNDING_NOT_TOKEN_IDENTICAL
+positive_findings:
+  - The first generated token's logits are bit-identical to the full-prefix path on all four probed rows, so prompt processing is exact.
+  - All 48 probed decode steps chose the same token; logits of non-leading tokens drift by up to 1.21, the leading logit by at most 0.36.
+  - 25 of 32 rows are token-identical and generation is 6.1 to 6.6 times faster.
+negative_findings:
+  - 7 of 32 rows change at a near-tie: in each of them the two leading logits came within 0.0 to 0.14 at some step, and the two paths resolved that tie differently.
+  - Near-ties are common (half of the rows have a top-2 gap of at most 0.1 at their tightest step), so any numerically equivalent decoder flips some of them; token identity cannot be the acceptance criterion.
+failure_analysis:
+  scientific: Greedy decoding under float16 is a coin flip at ties; the cached path is a second numerically equivalent implementation, not an approximation of the model.
+  technical: kvcheck-v1 failed on a list/tensor mistake in the reference forward before any comparison; fixed in 1a3550fb with a new batch identity.
+limitations:
+  - One panel, one model, one checkpoint; divergence positions were not located in this version, so tie attribution rests on the per-row minimum margin.
+  - Toy tests cover the cache math on small blocks; the GPU check covers only the BASE and 32-step arms.
+reusable_assets:
+  - "scripts/r38_r5/b01/kv_generate.py: KVDecoder, cached_greedy, validate_decoder and first_divergence."
+  - "scripts/r38_r5/b01/fast_moe.py: grouped_moe, the pinned MoE arithmetic with one dequantization per operation."
+  - "A per-step leading-logit gap is now recorded for every generated token, so paired differences can be split into decisive and tie-level ones."
+next_action:
+  - Run kvcheck-v3 on the final module (grouped dequantization for prefill and decode) with first-divergence diagnosis of every divergent row.
+  - Allow cached generation only with a BASE control in the same lease and decoder, and classify each arm difference by its decision margin.
+  - Keep full-prefix outputs as the reference record for rung 1.
+raw_evidence:
+  - docs/research/r38-r5/b00/kvcheck-v1/
+  - docs/research/r38-r5/b00/kvcheck-v2/

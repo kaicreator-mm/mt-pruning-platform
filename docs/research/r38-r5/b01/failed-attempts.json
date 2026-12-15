@@ -67,5 +67,17 @@
     "error": "NameError: torch in new_adapter",
     "gpu_use": "none",
     "fix": "Import torch inside new_adapter"
-  }
+  },
+  "validation_failures": [
+    {
+      "batch": "r38-r5-b01-kvcheck-v1",
+      "source_commit": "7f95f5d8a41b637fcfde7dc287f28849c4ada297",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "AttributeError: 'list' object has no attribute 'reshape'",
+      "stopped_at": "kvcheck reference forward after the first prefill; no comparison, no generation",
+      "fix": "Build the token tensor in the reference forward (commit 1a3550fb); see experience/b00-cached-decoding-20261215.yaml",
+      "raw_evidence": "../b00/kvcheck-v1/"
+    }
+  ]
 }
