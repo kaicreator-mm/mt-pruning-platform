@@ -48,7 +48,7 @@ def validate_stage_rows(panel, arm):
     if set(panel) != {'train', 'probe', 'generation'} or arm not in ARMS:
         raise ValueError('fixed roles and a known arm required')
     records, groups = set(), set()
-    per_direction = dict.fromkeys(DIRECTIONS, Counter())
+    per_direction = {direction: Counter() for direction in DIRECTIONS}
     for row in panel['train']:
         ids, start = row.get('ids'), row.get('start')
         if (not isinstance(ids, list) or type(start) is not int or not 1 <= start < len(ids)
@@ -72,47 +72,60 @@ def validate_stage_rows(panel, arm):
         raise ValueError('train/evaluation family isolation')
 
 
-def apportion(weights, total, cap, rng):
-    """Integer draw counts that follow `weights` and sum to `total`, with no row drawn
-    more than `cap` times: the rest of its share flows to the other rows."""
-    counts = [0] * len(weights)
+def pool_draws(weights, capacity, total, rng):
+    """Draw totals per pool that follow `weights` and sum to `total`. A pool never draws
+    more than its rows can carry under the repeat cap; its overflow flows to the others."""
+    totals = dict.fromkeys(weights, 0)
     remaining = total
     while remaining > 0:
-        active = [i for i, count in enumerate(counts) if count < cap]
+        active = [pool for pool, count in totals.items() if count < capacity[pool]]
         if not active:
             raise ValueError('the repeat cap leaves too few rows for the stage size')
-        weight_sum = sum(weights[i] for i in active)
-        shares = {i: remaining * weights[i] / weight_sum for i in active}
-        for i in active:
-            added = min(int(shares[i]), cap - counts[i])
-            counts[i] += added
+        weight_sum = sum(weights[pool] for pool in active)
+        quotas = {pool: remaining * weights[pool] / weight_sum for pool in active}
+        for pool in active:
+            added = min(int(quotas[pool]), capacity[pool] - totals[pool])
+            totals[pool] += added
             remaining -= added
         # What the floors left over goes to the largest fractional parts.
-        for i in sorted(active, key=lambda k: (-(shares[k] - int(shares[k])), rng.random())):
+        for pool in sorted(active, key=lambda q: (-(quotas[q] - int(quotas[q])), rng.random())):
             if remaining <= 0:
                 break
-            if counts[i] < cap:
-                counts[i] += 1
+            if totals[pool] < capacity[pool]:
+                totals[pool] += 1
                 remaining -= 1
-    return counts
+    return totals
+
+
+def spread(rows, count, rng):
+    """`count` draws of `rows` as evenly as possible; which rows take the odd draw is seeded."""
+    base, extra = divmod(count, len(rows))
+    chosen = set(id(row) for row in rng.sample(rows, extra))
+    return [row for row in rows for _ in range(base + (id(row) in chosen))]
 
 
 def stage_schedule(train_rows, arm, *, steps=STAGE['initial_optimizer_steps'],
                    accum=b01_driver.ACCUM, seed=STAGE['seed'], cap=STAGE['max_row_repeats']):
-    """The micro-samples of one stage: `steps` updates of `accum` samples, half per direction."""
+    """The micro-samples of one stage: `steps` updates of `accum` samples, half per direction.
+    The mix (or, for the uniform arm, the pool sizes) fixes each pool's share of a
+    direction; every row of a pool is drawn about equally often."""
     if arm not in ARMS or steps * accum % 2 or cap < 1:
         raise ValueError('stage schedule parameters')
     rng = random.Random(seed)
     queues = {}
     for direction in DIRECTIONS:
         rows = [row for row in train_rows if row['direction'] == direction]
-        pool_size = Counter(row['pool'] for row in rows)
-        if arm == 'uniform':
-            weights = [1.0] * len(rows)
+        members = {pool: [row for row in rows if row['pool'] == pool] for pool in POOLS}
+        if arm == 'curriculum':
+            if any(not members[pool] for pool in POOLS):
+                raise ValueError('every pool needs training rows in ' + direction)
+            weights = dict(MIX)
         else:
-            weights = [MIX[row['pool']] / pool_size[row['pool']] for row in rows]
-        counts = apportion(weights, steps * accum // 2, cap, rng)
-        queue = [row for row, count in zip(rows, counts) for _ in range(count)]
+            weights = {pool: len(members[pool]) for pool in POOLS}
+        draws = pool_draws(weights, {pool: len(members[pool]) * cap for pool in POOLS},
+                           steps * accum // 2, rng)
+        queue = [row for pool in POOLS for row in spread(members[pool], draws[pool], rng)
+                 if members[pool]]
         rng.shuffle(queue)
         queues[direction] = queue
     schedule = []

@@ -21,10 +21,12 @@ POOLS = stage2_driver.POOLS
 
 
 def stage_panel():
-    """The toy R5 panel with all four pools equally present in each direction."""
+    """The toy R5 panel with all four pools equally present in each direction and a
+    row-specific last target token, so that sampling changes the gradients."""
     panel = make_rows()
     for index, row in enumerate(panel['train']):
         row['pool'] = POOLS[(index // 2) % 4]
+        row['ids'] = row['ids'][:-1] + [8 + index % 8]
         row['origin'] = 'ALT_REFERENCE' if index % 3 else 'K128_TEACHER_TOKENS'
     return panel
 
@@ -84,6 +86,8 @@ class ScheduleTests(unittest.TestCase):
         schedule = stage2_driver.stage_schedule(rows, 'curriculum')
         mine = [r for r in schedule if r['direction'] == 'my-zh']
         # One row carries the whole pool: its cap bounds the pool, the rest flows to the others.
+        self.assertLessEqual(max(Counter(r['token_record_sha256'] for r in schedule).values()),
+                             stage2_driver.STAGE['max_row_repeats'])
         self.assertEqual(sum(r['pool'] == 'persistent_errors' for r in mine),
                          stage2_driver.STAGE['max_row_repeats'])
         self.assertEqual(len(mine), 256)
