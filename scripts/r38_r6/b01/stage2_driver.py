@@ -124,8 +124,10 @@ def stage_schedule(train_rows, arm, *, steps=STAGE['initial_optimizer_steps'],
             weights = {pool: len(members[pool]) for pool in POOLS}
         draws = pool_draws(weights, {pool: len(members[pool]) * cap for pool in POOLS},
                            steps * accum // 2, rng)
-        queue = [row for pool in POOLS for row in spread(members[pool], draws[pool], rng)
-                 if members[pool]]
+        queue = []
+        for pool in POOLS:
+            if members[pool]:  # the uniform arm may find no row of a pool in a direction
+                queue.extend(spread(members[pool], draws[pool], rng))
         rng.shuffle(queue)
         queues[direction] = queue
     schedule = []
