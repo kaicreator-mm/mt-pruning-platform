@@ -84,5 +84,43 @@ class ChainAssemblyTests(unittest.TestCase):
             analyze_run.assemble(['first', 'second'])  # resumes at 32 but redoes step 97
 
 
+class RungRuleTests(unittest.TestCase):
+    """The selection fixed before rung 2, and the metric half of the rule for going to 512."""
+
+    def setUp(self):
+        import analyze_rung3
+        self.rules = analyze_rung3
+        self.gains = {'my-zh': {'mean_paired_delta': 1.97}, 'zh-my': {'mean_paired_delta': 1.70}}
+        self.tie = {'complete_pair': True, 'delta': 4.0, 'first_difference': {'robust': False}}
+        self.decisive = dict(self.tie, first_difference={'robust': True})
+        self.incomplete = dict(self.decisive, complete_pair=False)
+        self.loss = dict(self.decisive, delta=-1.0)
+
+    def test_an_improved_pair_counts_only_on_a_decisive_complete_difference(self):
+        # The 64-step rung: gains in both directions, but every difference at tie level.
+        self.assertEqual(self.rules.paired_rules(self.gains, [self.tie] * 8), {
+            'rule_1_delta_not_negative_in_both_directions_and_positive_mean': True,
+            'rule_3_improved_pair_on_a_decisive_difference': False})
+        name = 'rule_3_improved_pair_on_a_decisive_difference'
+        self.assertTrue(self.rules.paired_rules(self.gains, [self.tie, self.decisive])[name])
+        self.assertFalse(self.rules.paired_rules(self.gains, [self.incomplete, self.loss])[name])
+
+    def test_a_loss_in_one_direction_fails_rule_1_whatever_the_mean(self):
+        name = 'rule_1_delta_not_negative_in_both_directions_and_positive_mean'
+        one_down = {'my-zh': {'mean_paired_delta': 3.0}, 'zh-my': {'mean_paired_delta': -0.5}}
+        self.assertFalse(self.rules.paired_rules(one_down, [self.decisive])[name])
+        no_complete_pair = {'my-zh': {'mean_paired_delta': None}, 'zh-my': {'mean_paired_delta': 1.0}}
+        self.assertFalse(self.rules.paired_rules(no_complete_pair, [])[name])
+        flat = {'my-zh': {'mean_paired_delta': 0.0}, 'zh-my': {'mean_paired_delta': 0.0}}
+        self.assertFalse(self.rules.paired_rules(flat, [])[name])  # not negative, but not positive
+
+    def test_the_512_gate_takes_a_flat_result_against_step_128_but_not_a_loss(self):
+        key = 'paired_chrfpp_not_negative_in_both_directions'
+        flat = {'my-zh': {'mean_paired_delta': 0.0}, 'zh-my': {'mean_paired_delta': 0.75}}
+        self.assertEqual(self.rules.versus_rules(flat), {key: True})
+        one_down = {'my-zh': {'mean_paired_delta': 3.0}, 'zh-my': {'mean_paired_delta': -0.5}}
+        self.assertEqual(self.rules.versus_rules(one_down), {key: False})
+
+
 if __name__ == '__main__':
     unittest.main()
