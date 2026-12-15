@@ -119,6 +119,23 @@ def resume_state(adapter, checkpoint, *, expected_sha256, source_commit,
     Nothing is resumed unless the file hash and every identity field match the run that
     is about to start. The returned objects replace the freshly initialized ones.
     """
+    def stable(identity):
+        """Process-independent part of the frozen identity.
+
+        The identity pairs a checksum of the frozen weights with per-tensor storage entries
+        (name, object id, data pointer, in-place version). Object ids and pointers differ
+        from one process to the next, so a checkpoint written by another process can never
+        match on them; the checksum, the names, their order and the version counters do.
+        Any other shape is compared as it is.
+        """
+        entries = identity[1] if isinstance(identity, (tuple, list)) and len(identity) == 2 else None
+        if (isinstance(identity, (tuple, list)) and isinstance(identity[0], str)
+                and isinstance(entries, (tuple, list)) and entries
+                and all(isinstance(e, (tuple, list)) and len(e) == 4 and type(e[3]) is int
+                        for e in entries)):
+            return identity[0], tuple((e[0], e[3]) for e in entries)
+        return identity
+
     raw = Path(checkpoint).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise RuntimeError('resume checkpoint hash drift')
@@ -129,7 +146,7 @@ def resume_state(adapter, checkpoint, *, expected_sha256, source_commit,
             or saved.get('source_commit') != source_commit
             or saved.get('dataset_manifest_sha256') != dataset_manifest_sha256
             or saved.get('training_config_sha256') != training_config_sha256
-            or saved.get('model_identity') != model_identity):
+            or stable(saved.get('model_identity')) != stable(model_identity)):
         raise RuntimeError('resume checkpoint identity mismatch')
     fresh = copy.deepcopy(adapter)
     fresh.load_state_dict(saved['adapter'], strict=True)

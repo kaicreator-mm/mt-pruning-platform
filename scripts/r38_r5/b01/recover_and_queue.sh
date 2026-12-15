@@ -7,7 +7,7 @@
 # training code, checkpoint identities); this script only picks the last step for which both
 # the file and the reload record exist.
 #
-# Usage: recover_and_queue.sh SOURCE_DIR SOURCE_COMMIT INTERRUPTED_CHAIN_RECEIPT --
+# Usage: [CONTINUED=batch] recover_and_queue.sh SOURCE_DIR SOURCE_COMMIT INTERRUPTED_CHAIN_RECEIPT --
 #          "phase|minutes|timeout_s|extra arguments" ...
 set -u
 SRC="$1"; COMMIT="$2"; WAIT="$3"
@@ -18,9 +18,18 @@ PY=/usr/bin/python3
 WORKER="$SRC/scripts/r38_r5/b01/b01_worker.py"
 ROOT=/home/cc/.cache/mt-pruning
 INTERRUPTED=r38-r5-b01-train-v6
-CONTINUED=r38-r5-b01-train-v7
+# Each attempt at the continuation is its own no-replay batch.
+CONTINUED="${CONTINUED:-r38-r5-b01-train-v7}"
 
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+
+# The shared lease counts every active unit named rNN-... as running MT work and refuses
+# new batches while one is active: a queue or waiter must never run under such a name.
+unit=$(sed -E 's#.*/([^/]+)\.service$#\1#' /proc/self/cgroup | tail -1)
+if [[ "$unit" =~ ^r[0-9]+- ]]; then
+  log "unit '$unit' matches the lease's MT pattern; run this under another unit name"
+  exit 2
+fi
 
 log "waiting for $WAIT"
 while ! grep -qE 'CHAIN_TERMINAL|CHAIN_FAILED_NO_REPLAY' "$WAIT" 2>/dev/null; do sleep 30; done

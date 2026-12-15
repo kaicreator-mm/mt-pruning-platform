@@ -163,6 +163,35 @@ class DriverTests(unittest.TestCase):
                     expected_sha256=digest, source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
                     training_config_sha256='f' * 64, model_identity='frozen', lr=0.0001, weight_decay=0.01)
 
+    def test_resume_accepts_a_checkpoint_written_by_another_process(self):
+        rows = make_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            train(Path(tmp) / 'full', rows)
+            saved = torch.load(Path(tmp) / 'full/B01/064.pt', map_location='cpu', weights_only=True)
+            # The real frozen identity pairs a weight checksum with storage entries of
+            # (name, object id, data pointer, version). Ids and pointers differ per process.
+            saved['model_identity'] = ('b' * 64, (('emb', 1, 2, 0), ('head', 3, 4, 0)))
+            moved = Path(tmp) / 'moved.pt'
+            torch.save(saved, moved)
+            digest = hashlib.sha256(moved.read_bytes()).hexdigest()
+
+            def resume(identity):
+                fresh, _, _ = b01_driver.resume_state(
+                    MultiLayerOutputAdapter(8, LAYERS, rank=2, alpha=4), moved,
+                    expected_sha256=digest, source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
+                    training_config_sha256=b01_driver.digest(CONFIG), model_identity=identity,
+                    lr=0.0001, weight_decay=0.01)
+                return fresh
+
+            fresh = resume(('b' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 0))))
+            self.assertEqual(b01_driver._adapter_identity(fresh), saved['adapter_identity'])
+            for other in (('b' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 1))),  # version moved
+                          ('c' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 0))),  # other weights
+                          ('b' * 64, (('head', 900, 800, 0), ('emb', 700, 600, 0))),  # other order
+                          'frozen'):  # not the structured identity
+                with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
+                    resume(other)
+
     def test_family_isolation_and_config_guards(self):
         rows = make_rows()
         rows['train'][0]['group'] = rows['probe'][0]['group']

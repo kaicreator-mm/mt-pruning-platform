@@ -18,6 +18,14 @@ ROOT=/home/cc/.cache/mt-pruning
 
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
+# The shared lease counts every active unit named rNN-... as running MT work and refuses
+# new batches while one is active: a queue or waiter must never run under such a name.
+unit=$(sed -E 's#.*/([^/]+)\.service$#\1#' /proc/self/cgroup | tail -1)
+if [[ "$unit" =~ ^r[0-9]+- ]]; then
+  log "unit '$unit' matches the lease's MT pattern; run this under another unit name"
+  exit 2
+fi
+
 usable_cache() {
   local status
   status=$("$PY" -I -c "import json,sys; print(json.load(open(sys.argv[1]))['status'])" \

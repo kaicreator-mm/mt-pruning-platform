@@ -108,10 +108,13 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, refused):
                 b01_worker.resolved_resume(self.resume)
             shutil.rmtree(self.root / ('r38-r5-b01-source-' + TRAINED_BY[:8]))
-        # Comments, and code that only generates, may differ from the interrupted commit.
+        # Comments, generation code and the resume authentication may differ from the
+        # interrupted commit: none of them computes a training step.
         for driver in (DRIVER + b'\n# a comment\n',
                        DRIVER.replace(b'    target = Path(target)\n',
-                                      b'    target = Path(target)\n    print("margin code")\n')):
+                                      b'    target = Path(target)\n    print("margin code")\n'),
+                       DRIVER.replace(b"raise RuntimeError('resume checkpoint hash drift')",
+                                      b"raise RuntimeError('changed message')")):
             self.deploy(TRAINED_BY, driver=driver)
             resume, trained_by = b01_worker.resolved_resume(self.resume)
             self.assertEqual((resume['sha256'], trained_by), (sha(CHECKPOINT), TRAINED_BY))

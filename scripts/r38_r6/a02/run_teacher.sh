@@ -13,6 +13,14 @@ STDERR="$ROOT/.r38-r6-a02-teacher.stderr"
 
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
+# The shared lease counts every active unit named rNN-... as running MT work and refuses
+# new batches while one is active: a queue or waiter must never run under such a name.
+unit=$(sed -E 's#.*/([^/]+)\.service$#\1#' /proc/self/cgroup | tail -1)
+if [[ "$unit" =~ ^r[0-9]+- ]]; then
+  log "unit '$unit' matches the lease's MT pattern; run this under another unit name"
+  exit 2
+fi
+
 if [ -n "$WAIT" ]; then
   log "waiting for $WAIT"
   while ! grep -qE 'CHAIN_TERMINAL|CHAIN_FAILED_NO_REPLAY' "$WAIT" 2>/dev/null; do sleep 30; done
