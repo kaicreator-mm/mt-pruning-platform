@@ -414,7 +414,7 @@ Evidence: `docs/research/r38-r5/b01-rung3/` (redacted), `experience/b01-rung3-25
   all 128 updates on the grouped expert path (27.5 to 28.4 s per update; rung 2 took 72.8 s
   on the pinned forward). Peak 13,150 MiB reserved. The loaded start reproduced the
   128-step probe exactly (largest absolute difference 0.0).
-- Loss per block of 32 updates: 0.745, 0.657, 0.613, 0.600 (the last block of rung 2 was
+- Loss per block of 32 updates: 0.744, 0.657, 0.613, 0.600 (the last block of rung 2 was
   0.779). The gradient norm stays at 1.18 to 1.30; the clip at 1.0 is active in 19 to 24
   of 32 updates in every block. The adapter weight norm grows from 3.50 to 3.90.
 - Four verified checkpoints (160, 192, 224, 256) in one segment; four generation batches
@@ -437,7 +437,7 @@ decision has margins above 0.25 on both arms.
 | 160 | 15.368 | +1.45, 4 / 1 / 3, 2 / 3 | 30.246 | +3.45, 4 / 1 / 1, 0 / 7 (6 complete pairs) | −1.52 / +3.73 | 1, 2, 3 met; loses to 128 in my-zh |
 | 192 | 15.875 | +1.95, 4 / 1 / 2, 1 / 5 | 26.245 | −2.11, 4 / 4 / 0, 4 / 4 | −1.01 / −2.86 | rule 1 fails |
 | 224 | 14.497 | +0.58, 4 / 2 / 1, 3 / 4 | 24.480 | −3.16, 4 / 3 / 0, 5 / 3 (7 complete pairs) | −2.39 / −3.36 | rules 1 and 2 fail |
-| 256 | 13.758 | −0.17, 4 / 2 / 1, 3 / 4 | 24.531 | −3.10, 3 / 4 / 0, 5 / 3 (7 complete pairs) | −3.13 / −3.30 | rules 1 and 2 fail |
+| 256 | 13.758 | −0.16, 4 / 2 / 1, 3 / 4 | 24.531 | −3.10, 3 / 4 / 0, 5 / 3 (7 complete pairs) | −3.13 / −3.30 | rules 1 and 2 fail |
 
 K128, the original model, on the same 16 rows: 19.539 and 30.437.
 
