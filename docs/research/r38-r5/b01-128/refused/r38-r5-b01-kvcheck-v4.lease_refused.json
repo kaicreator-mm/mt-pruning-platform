@@ -1,0 +1,26 @@
+{
+  "batch": "r38-r5-b01-kvcheck-v4",
+  "label": "MT_PRUNING_R38_R5_B01_KVCHECK",
+  "lease_refusals": [
+    {
+      "batch": "r38-r5-b01-kvcheck-v4",
+      "event": "acquire_refused",
+      "gpu_apps": 0,
+      "gpu_used_mib": 0,
+      "holder": "mt-r38r5-b01-local",
+      "kind": "gpu",
+      "load1": 9.59,
+      "mt_procs": 0,
+      "mt_units": "",
+      "reasons": "CPU_BUSY load1=9.59>=6.0",
+      "time": "2026-12-15T14:58:47Z"
+    }
+  ],
+  "note": "the lease refused the request before acquiring; the worker never started; the identity is free for a later request",
+  "phase": "kvcheck",
+  "release": null,
+  "return_code": 75,
+  "source_commit": "e663421029e59208f713a752f6dcd144fff81ded",
+  "status": "LEASE_REFUSED_RELEASED",
+  "worker_receipt_sha256": null
+}

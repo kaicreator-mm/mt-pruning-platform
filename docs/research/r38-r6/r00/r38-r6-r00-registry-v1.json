@@ -1,0 +1,403 @@
+{
+  "gap_to_k128": {
+    "my-zh": {
+      "B01_mean_chrfpp": 16.88875940731903,
+      "BASE_mean_chrfpp": 13.922162166844258,
+      "b01_digit_errors": 0,
+      "base_digit_errors": 0,
+      "max_teacher_minus_base": 19.160828613020882,
+      "min_teacher_minus_base": -7.278853277593939,
+      "rows": 8,
+      "same_text_teacher_b01": 0,
+      "same_text_teacher_base": 0,
+      "teacher_above_b01": 4,
+      "teacher_above_base": 5,
+      "teacher_below_b01": 4,
+      "teacher_below_base": 3,
+      "teacher_capped": 0,
+      "teacher_digit_errors": 0,
+      "teacher_mean_chrfpp": 19.539466447285804
+    },
+    "zh-my": {
+      "B01_mean_chrfpp": 29.104415443376013,
+      "BASE_mean_chrfpp": 28.3583635403694,
+      "b01_digit_errors": 0,
+      "base_digit_errors": 0,
+      "max_teacher_minus_base": 11.849611308743217,
+      "min_teacher_minus_base": -10.052851525019182,
+      "rows": 8,
+      "same_text_teacher_b01": 0,
+      "same_text_teacher_base": 0,
+      "teacher_above_b01": 5,
+      "teacher_above_base": 5,
+      "teacher_below_b01": 3,
+      "teacher_below_base": 3,
+      "teacher_capped": 0,
+      "teacher_digit_errors": 0,
+      "teacher_mean_chrfpp": 30.436633788500355
+    }
+  },
+  "models": {
+    "best_combined": {
+      "reason": "X01 (composition of positive modules) was not run in R38-R4; no module has an independent gain.",
+      "status": "NONE"
+    },
+    "best_deployable": {
+      "reason": "No candidate met the product gates; R5 results are development-only.",
+      "status": "NONE"
+    },
+    "best_engram": {
+      "reason": "M01 (hierarchical Engram and coverage) is a positive CPU prerequisite only; M02 (graded memory fine-tuning) ended COMPLETE_NEGATIVE in R38-R4. No Engram model with a verified gain.",
+      "status": "NONE"
+    },
+    "best_logits_distillation": {
+      "reason": "T01 (error-driven, teacher same-prefix distillation) ended COMPLETE_NEGATIVE in R38-R4; the R5 distillation nodes C01 and C02 were not started.",
+      "status": "NONE"
+    },
+    "best_loop": {
+      "reason": "L01 (multi-layer Loop state passing) and L02 (attention-stage adaptation and state fusion) ended COMPLETE_NEGATIVE in R38-R4: no independent Loop gain.",
+      "status": "NONE"
+    },
+    "best_semantic_recovery": {
+      "reason": "No semantic fact recovery was trained: R5 C03 was not started; the B01@32 errors were lexical and knowledge gaps.",
+      "status": "NONE"
+    },
+    "best_sft": {
+      "delta": {
+        "adapter_identity": "4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0",
+        "checkpoint_bytes": 1632560,
+        "checkpoint_path": "/home/cc/.cache/mt-pruning/r38-r5-b01-train-v8/run/B01/128.pt",
+        "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+        "trainable_parameters": 131072
+      },
+      "deployment": "research arm; reloadable checkpoint; not promoted",
+      "evaluation_development": {
+        "fixed_probe_nll": {
+          "my-zh": {
+            "base_nll": 2.1122196788011594,
+            "nll": 1.985978552537371,
+            "relative_change": -0.059767043897365604,
+            "rows": 16,
+            "rows_improved": 15,
+            "rows_worsened": 1,
+            "tokens": 258
+          },
+          "zh-my": {
+            "base_nll": 0.6315422292219753,
+            "nll": 0.5623985435868288,
+            "relative_change": -0.10948386732638235,
+            "rows": 16,
+            "rows_improved": 15,
+            "rows_worsened": 1,
+            "tokens": 1364
+          }
+        },
+        "generation_batch": "r38-r5-b01-generate-v2-s128",
+        "generation_chrfpp": {
+          "my-zh": {
+            "base": 13.922162166844258,
+            "candidate": 16.88875940731903
+          },
+          "zh-my": {
+            "base": 28.3583635403694,
+            "candidate": 29.104415443376013
+          }
+        },
+        "paired": {
+          "my-zh": {
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 2.966597240474772,
+            "new_digit_errors": 0,
+            "robust_differences": 1,
+            "tie_level_differences": 3,
+            "unchanged": 4,
+            "worsened": 0
+          },
+          "zh-my": {
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 0.7460519030066068,
+            "new_digit_errors": 0,
+            "robust_differences": 1,
+            "tie_level_differences": 5,
+            "unchanged": 2,
+            "worsened": 2
+          }
+        },
+        "semantic_classes": {
+          "my-zh": {
+            "b01": {
+              "correct": 7,
+              "major": 1,
+              "minor": 0
+            },
+            "b01_vs_base": {
+              "fixed": 0,
+              "kept": 7,
+              "persisting": 1,
+              "regression": 0,
+              "softened": 0
+            },
+            "base": {
+              "correct": 7,
+              "major": 1,
+              "minor": 0
+            },
+            "new_errors_vs_base": {
+              "major": 0,
+              "minor": 0
+            },
+            "no_new_error": true,
+            "rows": 8,
+            "taxonomy": {
+              "both_right": 7,
+              "pruning_loss": 1,
+              "specialization_gain_vs_teacher": 0,
+              "teacher_gap": 0
+            },
+            "teacher": {
+              "correct": 8,
+              "major": 0,
+              "minor": 0
+            },
+            "teacher_above_both_students": 1
+          },
+          "zh-my": {
+            "b01": {
+              "correct": 2,
+              "major": 4,
+              "minor": 2
+            },
+            "b01_vs_base": {
+              "fixed": 0,
+              "kept": 2,
+              "persisting": 6,
+              "regression": 0,
+              "softened": 0
+            },
+            "base": {
+              "correct": 2,
+              "major": 4,
+              "minor": 2
+            },
+            "new_errors_vs_base": {
+              "major": 0,
+              "minor": 0
+            },
+            "no_new_error": true,
+            "rows": 8,
+            "taxonomy": {
+              "both_right": 2,
+              "pruning_loss": 5,
+              "specialization_gain_vs_teacher": 0,
+              "teacher_gap": 1
+            },
+            "teacher": {
+              "correct": 7,
+              "major": 1,
+              "minor": 0
+            },
+            "teacher_above_both_students": 5
+          }
+        }
+      },
+      "failure_classes": [
+        "garbled_loanword",
+        "garbled_transliteration_of_loanword",
+        "lexical_mismatch_boss_as_teacher",
+        "lexical_mismatch_engagement_as_contract",
+        "loanword_as_place_name",
+        "wrong_anatomical_term",
+        "wrong_body_part"
+      ],
+      "inference": {
+        "cached_decoder_tokens_per_second": 2.8606980071069823
+      },
+      "model": {
+        "bytes": 11294002976,
+        "path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+        "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+      },
+      "name": "B01 four-layer rank-8 Adapter at step 128 of the 128-step schedule",
+      "selection": {
+        "positive_candidate": true,
+        "rule_1_generation_delta": true,
+        "rule_2_no_new_semantic_error": true,
+        "rule_3_decisive_improvement": true,
+        "statement": "a positive candidate needs all three rules (R5 README, fixed before the results)"
+      },
+      "status": "AVAILABLE_RESEARCH_ARM",
+      "training": {
+        "data": "110 ALT110 fit rows plus 18 seeded repeats (128 samples, four epochs)",
+        "panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+        "peak_vram_mib": 11108,
+        "segments": [
+          {
+            "batch": "r38-r5-b01-train-v6",
+            "chain_status": "CHAIN_FAILED_NO_REPLAY",
+            "checkpoints": [
+              32,
+              64
+            ],
+            "resumed_from": null,
+            "return_code": null,
+            "steps_contributed": [
+              1,
+              64
+            ],
+            "terminal": false
+          },
+          {
+            "batch": "r38-r5-b01-train-v8",
+            "chain_status": "CHAIN_TERMINAL",
+            "checkpoints": [
+              96,
+              128
+            ],
+            "resumed_from": {
+              "batch": "r38-r5-b01-train-v6",
+              "evidence": "RELOAD_RECORD_OF_INTERRUPTED_CHAIN",
+              "path": "/home/cc/.cache/mt-pruning/r38-r5-b01-train-v6/run/B01/064.pt",
+              "sha256": "83ccfe6597bb1a00ebf948cbe9e9059c895460b81936ea34d421358f7b2d1146",
+              "step": 64
+            },
+            "return_code": 0,
+            "steps_contributed": [
+              65,
+              128
+            ],
+            "terminal": true
+          }
+        ],
+        "totals": {
+          "micro_steps": 512,
+          "optimizer_steps": 128,
+          "supervised_tokens": 39644
+        },
+        "train_seconds": 9312.060186738989,
+        "training_config_sha256": "89fbf2f8202f7e7354de7e2c12a36a365a3155b2c8e1c7659e180c4567fc71cc"
+      }
+    },
+    "best_state_distillation": {
+      "reason": "No hidden-state or logit distillation model exists: T01 ended COMPLETE_NEGATIVE in R38-R4 and R5 C02 was not started.",
+      "status": "NONE"
+    },
+    "k64_base": {
+      "delta": null,
+      "deployment": "research bridge over the pinned GGUF; not promoted",
+      "evaluation_development": {
+        "decoder": "kv",
+        "fixed_probe_nll": {
+          "my-zh": {
+            "rows": 16,
+            "tokens": 258,
+            "weighted_nll": 2.1122196788011594
+          },
+          "zh-my": {
+            "rows": 16,
+            "tokens": 1364,
+            "weighted_nll": 0.6315422292219753
+          }
+        },
+        "generation_batch": "r38-r5-b01-generate-v2-s128",
+        "generation_chrfpp": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.3583635403694
+        }
+      },
+      "failure_classes": "see the bound semantic review of the 128-step checkpoint (BASE classes)",
+      "inference": {
+        "cached_decoder_tokens_per_second": 2.8730428286480465,
+        "full_prefix_tokens_per_second": 0.22356854359710107
+      },
+      "model": {
+        "bytes": 11294002976,
+        "path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+        "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+      },
+      "name": "Pruned K64 Fusion (BASE)",
+      "status": "AVAILABLE_RESEARCH_ARM",
+      "training": null
+    },
+    "original_teacher": {
+      "batch": "r38-r6-a02-teacher-v1",
+      "delta": null,
+      "deployment": "teacher only (pinned native server); not a deployable candidate of this project",
+      "evaluation_development": {
+        "rows_16": {
+          "my-zh": {
+            "capped": 0,
+            "digit_errors": 0,
+            "mean_chrfpp": 19.539466447285804,
+            "mean_generated_tokens": 15.625,
+            "rows": 8,
+            "tokens_per_second": 22.479394487836668
+          },
+          "zh-my": {
+            "capped": 0,
+            "digit_errors": 0,
+            "mean_chrfpp": 30.436633788500355,
+            "mean_generated_tokens": 93.625,
+            "rows": 8,
+            "tokens_per_second": 20.461071813772666
+          }
+        },
+        "rows_32": {
+          "dev:my-zh": {
+            "capped": 0,
+            "chrfpp_mean": 20.966340407839432,
+            "digit_errors": 0,
+            "eos": 16,
+            "generated_tokens": 248,
+            "rows": 16
+          },
+          "dev:zh-my": {
+            "capped": 1,
+            "chrfpp_mean": 35.06062723893853,
+            "digit_errors": 0,
+            "eos": 15,
+            "generated_tokens": 1557,
+            "rows": 16
+          },
+          "train:my-zh": {
+            "capped": 0,
+            "eos": 55,
+            "generated_tokens": 953,
+            "rows": 55
+          },
+          "train:zh-my": {
+            "capped": 2,
+            "eos": 53,
+            "generated_tokens": 7508,
+            "rows": 55
+          }
+        }
+      },
+      "failure_classes": "not reviewed row by row beyond the bound reviews of the student arms",
+      "inference": {
+        "my-zh": 23.19922342470491,
+        "zh-my": 14.307630204052444
+      },
+      "model": {
+        "bytes": 18236702240,
+        "path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+        "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+        "server_binary_sha256": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f",
+        "sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619"
+      },
+      "name": "Original K128, Q4_K_M, native llama.cpp server",
+      "status": "AVAILABLE_AS_TEACHER",
+      "training": null
+    }
+  },
+  "promotion_eligible": false,
+  "schema": "mt-pruning/r38-r6-r00-model-registry/v1",
+  "scope": "DEVELOPMENT_RESULTS_NOT_INDEPENDENT_QUALITY",
+  "sources": {
+    "r4_status": "docs/research/r38-r4/actual-status-20261215.json",
+    "r5_derived": "/home/cc/.cache/mt-pruning/r38-r5-b01-derived-v6",
+    "review_128": "semantic-review-s128.json",
+    "teacher_compare": "/home/cc/.cache/mt-pruning/r38-r6-a01-derived-v1"
+  }
+}

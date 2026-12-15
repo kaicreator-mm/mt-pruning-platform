@@ -1,0 +1,233 @@
+{
+  "as_of": "2026-12-15T16:20:00Z",
+  "budget_ledger": {
+    "failed_launches_with_zero_spend": 4,
+    "generations_note": "BASE and B01 arms on 16 rows in three batches (full prefix once, cached twice); kvcheck rows are not counted.",
+    "gpu_idle_minutes": {
+      "13:49-14:28Z": 39,
+      "14:44-14:46Z": 2,
+      "14:58-15:14Z": 16
+    },
+    "gpu_work_without_a_report": [
+      "r38-r5-b01-kvcheck-v3 (15 min 35 s)",
+      "r38-r5-b01-moecheck-v1 (18 s)",
+      "r38-r5-b01-moecheck-v2 (39 s)"
+    ],
+    "interrupted_training_chain": {
+      "batch": "r38-r5-b01-train-v6",
+      "cause": "HOST_REBOOT",
+      "updates_kept_through_checkpoint": 64
+    },
+    "refused_lease_requests_released": 2,
+    "target_model_generations": 96,
+    "target_model_optimizer_updates": 128
+  },
+  "chains": {
+    "r38-r5-b01-generate-v2-s064": {
+      "interrupted_by": null,
+      "lease_wall_ms": 634176,
+      "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+      "status": "CHAIN_TERMINAL",
+      "worker_receipt_sha256": "faa311801e3c95c1893e3d3a720f0b448448bb109b5ebeb7c85db1994ea1a609"
+    },
+    "r38-r5-b01-generate-v2-s128": {
+      "interrupted_by": null,
+      "lease_wall_ms": 644824,
+      "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+      "status": "CHAIN_TERMINAL",
+      "worker_receipt_sha256": "81bca1845e1ed232cf6652f1cf830e491e599337f1b7d0f776811abb3e7b5904"
+    },
+    "r38-r5-b01-kvcheck-v4": {
+      "interrupted_by": null,
+      "lease_wall_ms": 1823337,
+      "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+      "status": "CHAIN_TERMINAL",
+      "worker_receipt_sha256": "8ceb1dcc710f58d77ff2e96339b5a4d98a2eb8ace41972c971498a9e80f2e7a3"
+    },
+    "r38-r5-b01-moecheck-v3": {
+      "interrupted_by": null,
+      "lease_wall_ms": 65830,
+      "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+      "status": "CHAIN_TERMINAL",
+      "worker_receipt_sha256": "a9a254cf07b03458b1874ba115408b4833edad3483de426321fe48f4540dbaef"
+    },
+    "r38-r5-b01-train-v6": {
+      "interrupted_by": "HOST_REBOOT",
+      "lease_wall_ms": null,
+      "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+      "status": "CHAIN_FAILED_NO_REPLAY",
+      "worker_receipt_sha256": null
+    },
+    "r38-r5-b01-train-v8": {
+      "interrupted_by": null,
+      "lease_wall_ms": 5252043,
+      "source_commit": "f9ae3ac4db5b14695625b7952bb0fa128ee55653",
+      "status": "CHAIN_TERMINAL",
+      "worker_receipt_sha256": "2aceed0ca4505229824972d8ec129f3cbe3457d170f2bac11dece33bad9991c4"
+    }
+  },
+  "gpu_after_chains": {
+    "gpu_mib_after_moecheck_v3": 0,
+    "lease": null,
+    "note": "The R38-R6 difficulty probe (preparation, no training) took the lease at 16:08:20Z.",
+    "shared_locks": "all four free",
+    "time": "2026-12-15T16:07:39Z"
+  },
+  "independent_quality_claim": false,
+  "model_assets": {
+    "b01_064_checkpoint_sha256": "83ccfe6597bb1a00ebf948cbe9e9059c895460b81936ea34d421358f7b2d1146",
+    "b01_128_adapter_identity": "4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0",
+    "b01_128_checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "b01_128_status": "POSITIVE_DEVELOPMENT_CANDIDATE_NOT_PROMOTED",
+    "k128_teacher": {
+      "above_b01_128_by": {
+        "my-zh": 2.6507070399667754,
+        "zh-my": 1.3322183451243426
+      },
+      "dev_chrfpp_16_generation_rows": {
+        "my-zh": 19.539466447285804,
+        "zh-my": 30.436633788500355
+      },
+      "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+      "semantic_classes_in_the_bound_review": {
+        "my-zh": {
+          "correct": 8,
+          "major": 0,
+          "minor": 0
+        },
+        "zh-my": {
+          "correct": 7,
+          "major": 1,
+          "minor": 0
+        }
+      }
+    },
+    "k64_base_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+  },
+  "nodes": {
+    "A01": {
+      "scope": "The 110 ALT110 fit rows plus 18 seeded repeats; no new data generated.",
+      "status": "COMPLETE_SCOPED",
+      "train_rows_unique": 110
+    },
+    "A02": {
+      "dev_chrfpp_32_rows": {
+        "my-zh": 20.9663,
+        "zh-my": 35.0606
+      },
+      "scope": "The original K128 teacher answered the 110 training prompts and the 32 development prompts in r38-r6-a02-teacher-v1; outputs are on V100 and Drive. No teacher state cache.",
+      "status": "COMPLETE_SCOPED"
+    },
+    "A03": {
+      "base_generation_chrfpp": {
+        "cached": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.3583635403694
+        },
+        "full_prefix": {
+          "my-zh": 16.043191601564033,
+          "zh-my": 27.767951877850955
+        }
+      },
+      "base_probe_nll": {
+        "my-zh": 2.1122196788011594,
+        "zh-my": 0.6315422292219753
+      },
+      "scope": "Fixed 32-row development probe and 16-row generation panel; BASE measured with both decoders; no separate Retention panel.",
+      "status": "COMPLETE_PARTIAL"
+    },
+    "B00": {
+      "done": [
+        "model residency",
+        "gradient accumulation 4",
+        "training and generation in separate leases",
+        "fixed before/after probes",
+        "checkpoint with optimizer and RNG state",
+        "KV-cache generation (kvcheck-v4: 25 of 32 rows token-identical, the rest on top-2 ties)",
+        "chain continuation after an interrupted lease or a host reboot",
+        "grouped expert path checked bitwise equal on the real model (moecheck-v3, 2.5 times faster)"
+      ],
+      "not_done": [
+        "length bucketing",
+        "teacher state cache",
+        "separate Retention panel"
+      ],
+      "optimizer_seconds_per_update": 72.75047020889835,
+      "status": "PARTIAL"
+    },
+    "B01": {
+      "next": "rung 3 (256 steps) as fixed in the README on 2026-12-16",
+      "rung_128": {
+        "decisive_improved_pairs": {
+          "my-zh": 1,
+          "zh-my": 1
+        },
+        "errors_fixed": 0,
+        "new_semantic_errors": 0,
+        "paired_chrfpp_delta": {
+          "my-zh": 2.966597240474772,
+          "zh-my": 0.7460519030066068
+        },
+        "verdict": "POSITIVE_CANDIDATE_BY_PREREGISTERED_RULE"
+      },
+      "rung_32": "INSUFFICIENT_ALONE_NO_SEMANTIC_ERROR_CORRECTION",
+      "rung_64": {
+        "decisive_improved_pairs": 0,
+        "errors_fixed": 1,
+        "new_semantic_errors": 0,
+        "paired_chrfpp_delta": {
+          "my-zh": 1.972796616634862,
+          "zh-my": 1.7041880491089132
+        },
+        "verdict": "NOT_A_POSITIVE_CANDIDATE_RULE_3"
+      },
+      "status": "POSITIVE_CANDIDATE_AT_128_STEPS_LADDER_CONTINUES",
+      "updates_done": 128
+    },
+    "B02": {
+      "reason": "Prerequisite met (a positive B01 candidate); scheduled after the B01 ladder.",
+      "status": "NOT_STARTED"
+    },
+    "C01": {
+      "reason": "Teacher outputs for the training prompts now exist (r38-r6-a02-teacher-v1); no distillation run yet.",
+      "status": "NOT_STARTED"
+    },
+    "C02": {
+      "reason": "No teacher state cache; T01 of R38-R4 ended negative.",
+      "status": "NOT_STARTED"
+    },
+    "C03": {
+      "reason": "The errors that persist at 128 steps are lexical and knowledge gaps (see b01-128/derived/semantic-review-s128.json).",
+      "status": "NOT_STARTED"
+    },
+    "D01": {
+      "reason": "Requires the finished B01 ladder.",
+      "status": "NOT_STARTED"
+    },
+    "D02": {
+      "reason": "Requires the finished B01 ladder.",
+      "status": "NOT_STARTED"
+    },
+    "E01": {
+      "status": "NOT_STARTED"
+    },
+    "E02": {
+      "status": "NOT_STARTED"
+    },
+    "F01": {
+      "status": "NOT_STARTED"
+    },
+    "R00": {
+      "scope": "R4 driver stack, pinned GGUF bridge and data roles inherited; ALT110 re-admitted for fine-tuning by the Owner on 2026-12-15.",
+      "status": "COMPLETE_POSITIVE"
+    },
+    "Z01": {
+      "status": "NOT_STARTED"
+    }
+  },
+  "parent_issue": 30,
+  "predecessor": "R38-R4",
+  "primary_objective": "ZH_MY_AND_MY_ZH_TRANSLATION_QUALITY",
+  "schema": "mt-pruning/r38-r5-actual-operational-status/v1",
+  "supersedes": "docs/research/r38-r5/actual-status-20261215.json"
+}

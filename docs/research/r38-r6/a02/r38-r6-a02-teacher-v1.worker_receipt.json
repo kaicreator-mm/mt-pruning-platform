@@ -1,0 +1,90 @@
+{
+  "batch": "r38-r6-a02-teacher-v1",
+  "dev_caps_follow_the_student_rule": true,
+  "dev_rows_scored": 32,
+  "dev_teacher_outputs_are_diagnostic_only": true,
+  "panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "phase": "teacher",
+  "promotion_eligible": false,
+  "rows": {
+    "dev": 32,
+    "train": 110
+  },
+  "seconds": 701.7153494249997,
+  "source_commit": "d9076aacee1cba1a1989f2610c8b94377a61416e",
+  "summary": {
+    "dev:my-zh": {
+      "capped": 0,
+      "chrfpp_mean": 20.966340407839432,
+      "digit_errors": 0,
+      "eos": 16,
+      "generated_tokens": 248,
+      "rows": 16
+    },
+    "dev:zh-my": {
+      "capped": 1,
+      "chrfpp_mean": 35.06062723893853,
+      "digit_errors": 0,
+      "eos": 15,
+      "generated_tokens": 1557,
+      "rows": 16
+    },
+    "train:my-zh": {
+      "capped": 0,
+      "eos": 55,
+      "generated_tokens": 953,
+      "rows": 55
+    },
+    "train:zh-my": {
+      "capped": 2,
+      "eos": 53,
+      "generated_tokens": 7508,
+      "rows": 55
+    }
+  },
+  "teacher": {
+    "binary_sha256": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f",
+    "model_path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+    "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+    "name": "K128 Q4_K_M native llama.cpp, greedy (temp 0, top-k 1)",
+    "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+    "server_command": [
+      "/home/cc/.cache/mt-pruning/r20-r1/build/bin/llama-server",
+      "--model",
+      "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+      "--n-gpu-layers",
+      "99",
+      "--n-cpu-moe",
+      "40",
+      "--ctx-size",
+      "2048",
+      "--batch-size",
+      "512",
+      "--threads",
+      "16",
+      "--parallel",
+      "1",
+      "--cache-type-k",
+      "f16",
+      "--cache-type-v",
+      "f16",
+      "--no-warmup",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "43705",
+      "--log-verbosity",
+      "2147483647",
+      "--temp",
+      "0",
+      "--top-k",
+      "1",
+      "--top-p",
+      "1",
+      "--seed",
+      "0",
+      "--n-predict",
+      "640"
+    ]
+  }
+}

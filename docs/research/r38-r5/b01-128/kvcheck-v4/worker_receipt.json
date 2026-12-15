@@ -1,0 +1,137 @@
+{
+  "arms": {
+    "B01": {
+      "generated_tokens": 896,
+      "identical_rows": 12,
+      "mean_decode_seconds_per_token": 0.309499326773377,
+      "min_top2_margin": 0.0,
+      "rows": 16
+    },
+    "BASE": {
+      "generated_tokens": 903,
+      "identical_rows": 13,
+      "mean_decode_seconds_per_token": 0.30954942278182607,
+      "min_top2_margin": 0.0,
+      "rows": 16
+    }
+  },
+  "batch": "r38-r5-b01-kvcheck-v4",
+  "divergences": [
+    {
+      "arm": "BASE",
+      "cached_logit_gap": 0.0,
+      "cached_margin": 0.0,
+      "direction": "my-zh",
+      "full_prefix_logit_gap": 0.1875,
+      "full_prefix_margin": 0.1875,
+      "index": 6,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 161,
+      "seconds": 30.801057779000985,
+      "step": 5,
+      "token_record_sha256": "4d289286ac630284b21ce7f476599c849bd7527386a54aa2cfaa698fff0e63ee",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "BASE",
+      "cached_logit_gap": 0.046875,
+      "cached_margin": 0.046875,
+      "direction": "zh-my",
+      "full_prefix_logit_gap": 0.0625,
+      "full_prefix_margin": 0.0625,
+      "index": 9,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 66,
+      "seconds": 99.6635899390003,
+      "step": 14,
+      "token_record_sha256": "985d56bd3b63dac7b6437f9662ce73eb0041dda3492f8da2131def8383ad8b83",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "BASE",
+      "cached_logit_gap": 0.078125,
+      "cached_margin": 0.078125,
+      "direction": "zh-my",
+      "full_prefix_logit_gap": 0.015625,
+      "full_prefix_margin": 0.015625,
+      "index": 13,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 95,
+      "seconds": 304.6437068590003,
+      "step": 44,
+      "token_record_sha256": "46927a0ca0259c336b6323aa2a955c716c228b2ea4820e89eb36c6f8e932d01e",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "B01",
+      "cached_logit_gap": 0.1015625,
+      "cached_margin": 0.1015625,
+      "direction": "my-zh",
+      "full_prefix_logit_gap": 0.0546875,
+      "full_prefix_margin": 0.0546875,
+      "index": 7,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 155,
+      "seconds": 335.36806302900004,
+      "step": 5,
+      "token_record_sha256": "a57464221ab7633812411c781ff226394be83470e03af9c3718c8e75b34b8292",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "B01",
+      "cached_logit_gap": 0.140625,
+      "cached_margin": 0.140625,
+      "direction": "zh-my",
+      "full_prefix_logit_gap": 0.109375,
+      "full_prefix_margin": 0.109375,
+      "index": 8,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 66,
+      "seconds": 432.8191193370003,
+      "step": 21,
+      "token_record_sha256": "9d4dd51ace0c395d5ff72b33993a9a7a7f8bf91a5d3bd67e2d819093585c76f9",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "B01",
+      "cached_logit_gap": 0.1875,
+      "cached_margin": 0.1875,
+      "direction": "zh-my",
+      "full_prefix_logit_gap": 0.0,
+      "full_prefix_margin": 0.0,
+      "index": 9,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 87,
+      "seconds": 598.7818975810005,
+      "step": 35,
+      "token_record_sha256": "985d56bd3b63dac7b6437f9662ce73eb0041dda3492f8da2131def8383ad8b83",
+      "tokens_redacted": true
+    },
+    {
+      "arm": "B01",
+      "cached_logit_gap": 0.03125,
+      "cached_margin": 0.03125,
+      "direction": "zh-my",
+      "full_prefix_logit_gap": 0.09375,
+      "full_prefix_margin": 0.09375,
+      "index": 10,
+      "kind": "TOP2_TIE",
+      "prefix_tokens": 128,
+      "seconds": 984.5110419880002,
+      "step": 82,
+      "token_record_sha256": "63eeef9280bff41368df64128601d2776774ff054765d4843b58fdecff7065ea",
+      "tokens_redacted": true
+    }
+  ],
+  "kv_generate_sha256": "bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb",
+  "logit_probe_steps": 48,
+  "max_abs_logit_diff": 1.21295166015625,
+  "memory": {
+    "allocated_peak_mib": 12499,
+    "reserved_peak_mib": 13094
+  },
+  "phase": "kvcheck",
+  "promotion_eligible": false,
+  "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+  "status": "KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES"
+}

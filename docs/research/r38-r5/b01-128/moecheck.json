@@ -1,0 +1,51 @@
+{
+  "batch": "r38-r5-b01-moecheck-v3",
+  "checkpoint_sha256": "6c96d9ca8d9245c021d4e4c26eb2db7c7f66d2d17d42aaf2b509bd8f521ff743",
+  "fast_moe_sha256": "8e310167c59f8fcdc8c74d3ed692b4d8aebaa47bb63098ab57289aa8c02b1f0a",
+  "kv_generate_sha256": "bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb",
+  "memory": {
+    "allocated_peak_mib": 12529,
+    "reserved_peak_mib": 13246
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "promotion_eligible": false,
+  "records": [
+    {
+      "direction": "zh-my",
+      "grouped_loss": 1.0667212009429932,
+      "grouped_seconds": 6.761792588999015,
+      "index": 0,
+      "max_gradient_abs_diff": 0.0,
+      "memory_mib": {
+        "allocated": 12506,
+        "reserved": 13244
+      },
+      "pinned_loss": 1.0667212009429932,
+      "pinned_seconds": 17.138765231000434,
+      "same_gradients": true,
+      "same_loss": true,
+      "token_record_sha256": "86c745cf6927bae8de9a222b18d2dd7a7c84f17fe32bb9d6c44bfb94560b2db0",
+      "tokens": 119
+    },
+    {
+      "direction": "my-zh",
+      "grouped_loss": 2.2573649883270264,
+      "grouped_seconds": 6.185625249001532,
+      "index": 1,
+      "max_gradient_abs_diff": 0.0,
+      "memory_mib": {
+        "allocated": 12529,
+        "reserved": 13246
+      },
+      "pinned_loss": 2.2573649883270264,
+      "pinned_seconds": 16.39222589400015,
+      "same_gradients": true,
+      "same_loss": true,
+      "token_record_sha256": "a0164f53c07e690d0c04b865071b3645b3d2a3cf4154798a3b725827c9a9c0cc",
+      "tokens": 15
+    }
+  ],
+  "source_commit": "960c0632240937a742f737c279b2e05e6be81db0",
+  "status": "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED"
+}

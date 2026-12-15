@@ -1,0 +1,26 @@
+{
+  "batch": "r38-r5-b01-moecheck-v3",
+  "label": "MT_PRUNING_R38_R5_B01_MOECHECK",
+  "lease_refusals": [
+    {
+      "batch": "r38-r5-b01-moecheck-v3",
+      "event": "acquire_refused",
+      "gpu_apps": 0,
+      "gpu_used_mib": 0,
+      "holder": "mt-r38r5-b01-local",
+      "kind": "gpu",
+      "load1": 7.53,
+      "mt_procs": 0,
+      "mt_units": "",
+      "reasons": "CPU_BUSY load1=7.53>=6.0",
+      "time": "2026-12-15T14:59:03Z"
+    }
+  ],
+  "note": "the lease refused the request before acquiring; the worker never started; the identity is free for a later request",
+  "phase": "moecheck",
+  "release": null,
+  "return_code": 75,
+  "source_commit": "f24cbd5c1a89d4337e3bf2cea95c33530f07a647",
+  "status": "LEASE_REFUSED_RELEASED",
+  "worker_receipt_sha256": null
+}

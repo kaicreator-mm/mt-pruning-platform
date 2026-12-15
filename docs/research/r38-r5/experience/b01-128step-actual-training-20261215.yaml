@@ -1,0 +1,138 @@
+experiment_id: R38R5-B01-128STEP-ACTUAL-TRAINING
+output_label: MT_PRUNING_R38_R5_B01_128STEP_POSITIVE_CANDIDATE_BY_PREREGISTERED_RULE
+dag_node: B01
+record_date: 2026-12-16
+hypothesis: The same four-layer rank-8 attention-output Adapter, trained to the 128-step budget of the ladder, gives a generation signal in both directions that survives a tie test, without a semantic regression.
+why_this_experiment: R38-R5 evaluates the ordinary multi-layer Adapter from the 32-step checkpoint up and goes on to 256 or 512 steps only on a positive development signal. The 32-step rung was insufficient alone; this is the 64- and 128-step evaluation of the same run.
+base_model_identity:
+  base: K64 Fusion Q4MP GGUF
+  base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+code_commit:
+  trained_source: aed768028e74e52be96aed7f987e2e46fb7d8cb9  # steps 1-96 of r38-r5-b01-train-v6
+  continued_source: f9ae3ac4db5b14695625b7952bb0fa128ee55653  # steps 65-128 of r38-r5-b01-train-v8
+  evaluation_source: 960c0632240937a742f737c279b2e05e6be81db0  # kvcheck-v4, both generation batches, moecheck-v3
+  analysis_source: 789f652ed3170acc1277926d3aa0dca9a3ddcfec
+dataset_manifest:
+  scope: ALT110_CORE_LIMITED_TRAIN__OMNIL2L_EVAL_GROUPS_AS_REVEALED_DEV
+  panel_sha256: 70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088
+  panel_preflights: v11 for training, v13 for evaluation; identical panel.json
+  train: the same 128-sample list as rung 1, four passes (512 micro-samples)
+  probe: 32 approved OmniL2L evaluation rows, never trained on
+  generation: the median-length 8 of 16 evaluation rows per direction, cap = min(192, max(64, reference + 48))
+  excluded: [FT120_HOLD, Native200_PROTECTED, ISSUE_13_PROTECTED, SYNTHETIC_CANDIDATES_UNADMITTED]
+  independent_quality: false
+  raw_redistribution: ALT and OmniL2L text remains on V100 and the Google Drive research space; GitHub keeps hashes, metrics and descriptions.
+trainable_parameters: 131072
+training_config:
+  adapter: {type: low_rank_residual, rank: 8, alpha: 16, target_modules: [attention_output], layers: [3, 8, 15, 31]}
+  optimizer: {name: AdamW, learning_rate: 0.0001, weight_decay: 0.01, gradient_clip: 1.0, gradient_accumulation: 4, warmup_steps: 6, scheduler: cosine over 128 updates, seed: 42}
+  training_config_sha256: 89fbf2f8202f7e7354de7e2c12a36a365a3155b2c8e1c7659e180c4567fc71cc
+optimizer_updates: 128
+supervised_tokens: {my-zh: 4232, zh-my: 35412, total: 39644}
+training_chain:
+  - {batch: r38-r5-b01-train-v6, steps: [1, 96], status: CHAIN_FAILED_NO_REPLAY, interrupted_by: HOST_REBOOT, contributed: [1, 64], checkpoints: [32, 64]}
+  - {batch: r38-r5-b01-train-v8, steps: [65, 128], status: CHAIN_TERMINAL, resumed_from: r38-r5-b01-train-v6 step 64 (reload record), contributed: [65, 128], checkpoints: [96, 128], lease_wall_ms: 5252043}
+training_chain_note: Steps 65-67 were computed in both chains and agree bit for bit (loss, learning rate, gradient norm, adapter change norm, micro-samples); the analysis counts them once.
+checkpoints:
+  - {step: 64, sha256: 83ccfe6597bb1a00ebf948cbe9e9059c895460b81936ea34d421358f7b2d1146, adapter_identity: bf58ea5e326c4321cf257cc486ba4874f44471472da4de751acf12f2005111bc, segment: r38-r5-b01-train-v6}
+  - {step: 96, sha256: a28ee402add9ed050fc7ce18db6d6766a948b968c99b6f5e1e06ecc71a67d9a8, adapter_identity: 477e4ed574c5efdc0cf6c468286d542c53208648498c8f61ae881ac387edcc0f, segment: r38-r5-b01-train-v8}
+  - {step: 128, sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603, adapter_identity: 4542212a34c3690aee2f18a88d972d71336c89c360330932146f2a4ba0, segment: r38-r5-b01-train-v8}
+actual_loss:
+  per_32_update_block_mean: [0.9454928432533052, 0.8824602346430765, 0.8109881971904542, 0.7794434328243369]
+  gradient_norm_per_32_update_block_mean: [0.270568571286276, 0.677484589163214, 0.9398623225279152, 1.0119503205642104]
+  reading: Loss falls steadily; the gradient norm rises until the clip at 1.0 is active on average in the last block. The learning rate reaches zero at step 128, so the last updates are small.
+probe_results:
+  method: Teacher-forced response NLL of the same 32 fixed evaluation rows; token-weighted.
+  my_zh: {tokens: 258, base: 2.1122196788011594, step_64: 2.038044033586517, step_128: 1.985978552537371, relative_change_128: -0.059767043897365604, rows_improved_128: 15, rows_worsened_128: 1}
+  zh_my: {tokens: 1364, base: 0.6315422292219753, step_64: 0.5866084429285219, step_128: 0.5623985435868288, relative_change_128: -0.10948386732638235, rows_improved_128: 15, rows_worsened_128: 1}
+generation_results:
+  method: "Greedy generation with the cached decoder (kvcheck-v4: 25 of 32 rows token-identical to full-prefix, 7 divergences on top-2 ties), the batch's own BASE control in the same lease, paired chrF++ (char6/word2/beta2). Rung-1 numbers come from the full-prefix decoder and are not comparable at tie level."
+  step_64:
+    my_zh: {BASE: 13.922162166844258, B01: 15.894958783479119, mean_paired_delta: 1.972796616634862, improved: 2, worsened: 1, same_output: 4, robust_differences: 0, tie_level_differences: 4}
+    zh_my: {BASE: 28.3583635403694, B01: 30.062551589478318, mean_paired_delta: 1.7041880491089132, improved: 4, worsened: 2, same_output: 2, robust_differences: 0, tie_level_differences: 6}
+  step_128:
+    my_zh: {BASE: 13.922162166844258, B01: 16.88875940731903, mean_paired_delta: 2.966597240474772, improved: 4, worsened: 0, same_output: 4, robust_differences: 1, tie_level_differences: 3}
+    zh_my: {BASE: 28.3583635403694, B01: 29.104415443376013, mean_paired_delta: 0.7460519030066068, improved: 4, worsened: 2, same_output: 2, robust_differences: 1, tie_level_differences: 5}
+  termination: 64 of 64 generations ended with EOS, 0 capped, 0 digit errors in any arm
+  robust_improved_pairs_step_128: my-zh row 2 (+0.43, margins 1.094 / 0.328, a neutral paraphrase); zh-my row 11 (+4.57, margins 0.438 / 0.328, a change of register)
+semantic_errors:
+  review: b01-128/derived/semantic-review-s064.json and semantic-review-s128.json, bound to the redacted records and to the K128 teacher rows
+  classes_base: {my-zh: {correct: 7, minor: 0, major: 1}, zh-my: {correct: 2, minor: 2, major: 4}}
+  classes_b01_step_64: {my-zh: {correct: 7, minor: 0, major: 1}, zh-my: {correct: 3, minor: 2, major: 3}}
+  classes_b01_step_128: {my-zh: {correct: 7, minor: 0, major: 1}, zh-my: {correct: 2, minor: 2, major: 4}}
+  classes_k128_teacher: {my-zh: {correct: 8, minor: 0, major: 0}, zh-my: {correct: 7, minor: 0, major: 1}}
+  errors_fixed_step_64: 1   # a zh-my sofa loanword, on a tie-level decision; not kept at 128 steps
+  errors_fixed_step_128: 0
+  new_errors_vs_base: {step_64: 0, step_128: 0}
+  error_types: [loanword_as_place_name, garbled_loanword, wrong_body_part, wrong_anatomical_term, garbled_transliteration_of_loanword, lexical_mismatch_boss_as_teacher, lexical_mismatch_engagement_as_contract]
+  taxonomy_vs_teacher_step_128: {both_right: 9, pruning_loss: 6, teacher_gap: 1, specialization_gain_vs_teacher: 0}
+  reviewer_confidence: Chinese high, Burmese moderate
+k128_teacher_on_the_same_rows:
+  batch: r38-r6-a02-teacher-v1
+  model_sha256: 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619
+  chrF++_16_rows: {my-zh: 19.539466447285804, zh-my: 30.436630204052444}
+  above_b01_step_128: {my-zh: {mean_gap: 2.6507070399667743, rows: 4}, zh-my: {mean_gap: 1.3322147606764306, rows: 5}}
+  reading: The metric gap is small on these short rows because chrF++ follows wording; the semantic gap is wide (15 of 16 rows correct against 9). No claim of reaching K128 is possible.
+selection_rule:
+  fixed: 2026-12-15, docs/research/r38-r5/README.md, before any 64- or 128-step generation existed
+  step_64: {rule_1_delta: true, rule_2_no_new_error: true, rule_3_decisive_improvement: false, positive_candidate: false}
+  step_128: {rule_1_delta: true, rule_2_no_new_error: true, rule_3_decisive_improvement: true, positive_candidate: true}
+  meaning: "The 128-step checkpoint is a positive candidate: metric gains in both directions, part of them on decisions that are not ties, and no semantic degradation. The gains are alignment to the reference's wording and register; the semantic error set is that of BASE."
+decoder_and_expert_path:
+  kvcheck_v4: {status: KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES, rows_identical: 25, rows: 32, divergences: 7, all_at_ties: true, probed_steps: 48, argmax_equal: 48, max_abs_logit_diff: 1.213, decode_seconds_per_token: 0.3095, lease_wall_ms: 1823300}
+  moecheck_v3: {status: GROUPED_MOE_BITWISE_EQUAL_TO_PINNED, rows: 2, largest_loss_or_gradient_difference: 0.0, pinned_seconds_per_micro_sample: [16.39, 17.14], grouped_seconds_per_micro_sample: [6.19, 6.76], allocated_peak_mib: 12529}
+resource_usage:
+  train_seconds: 9312.060186738989
+  mean_optimizer_step_seconds: 72.75047020889835
+  training_tokens_per_second: 4.257274889229751
+  reserved_peak_mib: 11108
+  generation_lease_wall_ms: {s064: 634176, s128: 644824}
+  generation_seconds_per_batch: about 10.6 minutes for 16 rows and two arms
+  gpu_idle_minutes_after_rung_2_training: {13:49-14:28Z: 39, 14:44-14:46Z: 2, 14:58-15:14Z: 16}
+conclusion: POSITIVE_CANDIDATE_BY_PREREGISTERED_RULE_WORDING_GAINS_NO_SEMANTIC_CHANGE_LADDER_CONTINUES_TO_256
+positive_findings:
+  - Fixed-probe NLL on rows never trained on improved by 5.98% (my-zh) and 10.95% (zh-my) at 128 steps, 15 of 16 rows better in each direction.
+  - Paired chrF++ is up in both directions at both checkpoints; at 128 steps my-zh improves on 4 rows and worsens on none.
+  - One improved pair per direction rests on a decisive first decision, so the gain is not only tie noise.
+  - No new semantic error at either checkpoint.
+  - The grouped expert path is bitwise equal to the pinned forward on the real model and 2.5 times faster.
+negative_findings:
+  - No semantic error is corrected at 128 steps; the one correction at 64 steps was not kept.
+  - The decisive improvements are wording and register changes, not error corrections.
+  - zh-my at 128 steps is below the 64-step checkpoint (29.10 against 30.06) while my-zh is above it (16.89 against 15.90).
+  - One zh-my row loses 6.86 chrF++ at 128 steps on a tie-level decision (a dropped classifier that matched the reference wording; meaning kept).
+  - K128 is ahead on chrF++ (2.65 and 1.33) and far ahead semantically (15 of 16 rows against 9).
+  - The gradient norm reaches the clip in the last block, so later rungs start from an optimizer state shaped by clipped updates.
+failure_analysis:
+  scientific: The remaining errors are missing knowledge (loanwords, anatomy, roles) that 128 samples of ALT cannot supply; longer training on the same list moves style before it moves facts.
+  technical: Six failed or refused launches are recorded in b01/failed-attempts.json; none of the refused ones ran, and kvcheck-v3 lost 15.5 minutes of GPU work to a diagnosis bug.
+reusable_assets:
+  - b01/run checkpoints 064.pt, 096.pt and 128.pt with optimizer and RNG state, reloadable (b01-128/run-v6, b01-128/run-v8).
+  - scripts/r38_r5/b01 with chain assembly across an interruption (analyze_run.py), lease-aware controllers and reconcile.py.
+  - A bound semantic review of three checkpoints (32, 64, 128 steps) against BASE and the K128 teacher, with an error taxonomy.
+limitations:
+  - 16 revealed development generation rows (8 per direction) and one seed; no significance or independent quality claim.
+  - The cached decoder is not token-identical to the full-prefix decoder; comparisons across decoders are made only through each batch's own BASE control.
+  - Semantic labels come from an agent reviewer with moderate Burmese confidence.
+  - No separate Retention set was evaluated.
+next_action:
+  - Rung 3 (256 steps) as fixed in the R5 README: 128 more updates from the 128-step checkpoint with the same schedule, checkpoints and generation every 32 updates, the same three rules.
+  - Widen the real-model check of the grouped expert path to eight rows before using it for training speed.
+raw_evidence:
+  - docs/research/r38-r5/b01-128/derived/actual-results.json
+  - docs/research/r38-r5/b01-128/derived/training-steps.jsonl
+  - docs/research/r38-r5/b01-128/derived/paired-generation-s064.json
+  - docs/research/r38-r5/b01-128/derived/paired-generation-s128.json
+  - docs/research/r38-r5/b01-128/derived/semantic-review-s064.json
+  - docs/research/r38-r5/b01-128/derived/semantic-review-s128.json
+  - docs/research/r38-r5/b01-128/kvcheck-v4/kvcheck.json
+  - docs/research/r38-r5/b01-128/moecheck.json
+  - docs/research/r38-r6/a01/teacher-compare.json
+  - docs/research/r38-r6/r00/r38-r6-r00-registry-v1.json
+  - docs/research/r38-r5/b01/failed-attempts.json
+storage:
+  v100_raw_root: /home/cc/.cache/mt-pruning (batches r38-r5-b01-train-v6, -train-v8, -kvcheck-v3, -kvcheck-v4, -generate-v2-s064, -generate-v2-s128, -moecheck-v1..v3, -derived-v6)
+  google_drive: gdrive:MT-Pruning/R38-R5/B01-128step-v1/r38-r5-b01-128step-v1-raw.tar.gz
+  archive_bytes: 9281702
+  archive_sha256: 07a9e32d897ccb2d8b045d7b045b627e81a8c91548c96baa05a2fbe0f2cbdf7a
+  archive_md5: 6549501bb548198ed1ee523a344a1266

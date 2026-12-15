@@ -217,7 +217,7 @@ assumed gain.
 - `analyze_run.py` takes the segments of a chain in order, so either outcome is analysed
   by one command.
 - The original K128 teacher answers the same development prompts in
-  `docs/research/r38-r6` (A02) once this queue has ended.
+  `docs/research/r38-r6` (A02).
 
 How the continuation went (2026-12-15, UTC):
 
@@ -232,5 +232,111 @@ How the continuation went (2026-12-15, UTC):
 - `moecheck-v1` (source `f9ae3ac4`) and `moecheck-v2` (source `58b32a99`) each failed
   within seconds of the model being bound: the worker passed the binding dictionary where
   the raw model was expected, then the expert function into the RoPE theta. Neither
-  produced a comparison. The evaluation queue that still carried the unfixed path is
-  stopped before it can claim `moecheck-v3`; that batch runs from source `f24cbd5c`.
+  produced a comparison; `moecheck-v3` ran later from source `960c0632`.
+- `kvcheck-v3` failed in its diagnosis step (see above under B00) and the lease requests
+  that followed the K128 teacher panel were refused by the host-load rule (see
+  "Interrupted lease"). The GPU stood idle for two more minutes (14:44-14:46Z) and for
+  16 minutes (14:58-15:14Z) while the controllers were fixed; the K128 teacher panel ran
+  in between (14:46-14:58Z) on the otherwise idle GPU.
+
+## B01 rung 2 — 64 and 128 steps (2026-12-15)
+
+Batches: training `r38-r5-b01-train-v6` (steps 1-96, interrupted by the host reboot) and
+`r38-r5-b01-train-v8` (steps 65-128, continuation); evaluation `r38-r5-b01-kvcheck-v4`
+(cached decoder against the full-prefix run), `r38-r5-b01-generate-v2-s064` and
+`r38-r5-b01-generate-v2-s128` (source `960c0632`, cached decoder), `r38-r5-b01-moecheck-v3`.
+All `CHAIN_TERMINAL` except the interrupted training chain, whose step-64 checkpoint is
+authenticated by its reload record. Evidence: `b01-128/` (redacted), raw text on V100 and
+in `gdrive:MT-Pruning/R38-R5/B01-128step-v1/`.
+
+Training: 128 optimizer updates over 512 micro-samples (39,644 supervised tokens: four
+passes over the same 128-sample list), 9,312 s of optimizer work (72.75 s per update),
+peak 11,108 MiB reserved. Loss per 32-update block 0.9455 / 0.8825 / 0.8110 / 0.7794; the
+gradient norm per block rose 0.271 / 0.677 / 0.940 / 1.012, so in the last block the
+update was clipped at 1.0 on average.
+
+| Checkpoint | Fixed probe NLL my-zh (BASE 2.112220) | Fixed probe NLL zh-my (BASE 0.631542) |
+|---|---:|---:|
+| 64 | 2.038044 (−3.51%), 14 rows better / 2 worse | 0.586608 (−7.11%), 15 / 1 |
+| 128 | 1.985979 (−5.98%), 15 / 1 | 0.562399 (−10.95%), 15 / 1 |
+
+Generation (16 rows, cached decoder, the batch's own BASE control in the same lease; the
+BASE text is the same in both batches):
+
+| Checkpoint | my-zh chrF++ BASE → B01 | zh-my chrF++ BASE → B01 |
+|---|---|---|
+| 64 | 13.922 → 15.895 (+1.97); 2 better / 1 worse / 4 same text; 0 of 4 differences decisive | 28.358 → 30.063 (+1.70); 4 / 2 / 2; 0 of 6 |
+| 128 | 13.922 → 16.889 (+2.97); 4 / 0 / 4; 1 of 4 | 28.358 → 29.104 (+0.75); 4 / 2 / 2; 1 of 6 |
+
+All 64 generations ended with EOS, none was capped, no digit errors. The rung-1 numbers
+(BASE 16.043 / 27.768) come from the full-prefix decoder and are not comparable at tie
+level: the same BASE model differs between decoders on tie-level decisions, which is why
+every cached batch measures its own control.
+
+Semantic review (the classes of the 32-step review; `b01-128/derived/semantic-review-*.json`):
+
+| Classes, BASE → B01 | my-zh | zh-my |
+|---|---|---|
+| 64 steps | 7 correct, 1 major → the same | 2 correct, 2 minor, 4 major → 3 correct, 2 minor, 3 major |
+| 128 steps | 7 correct, 1 major → the same | 2 correct, 2 minor, 4 major → the same |
+
+At 64 steps one error was corrected (the sofa loanword of a zh-my row) and none was added;
+the correction sits on a tie-level decision and is gone at 128 steps. At 128 steps no
+error is corrected and none is added: every changed output is wording or register. The
+errors that persist in both directions are lexical and knowledge gaps: the front-bumper
+term taken for a place name, thigh rendered as forearm, the phallus museum rendered with
+female terms, an invented transliteration of "burrito", the boss as a teacher, the
+engagement as a marriage contract.
+
+Selection rule, applied as fixed above:
+
+- 64 steps: rule 1 yes (+1.97, +1.70), rule 2 yes, rule 3 no (no decisive improvement) —
+  not a positive candidate.
+- 128 steps: rule 1 yes (+2.97, +0.75, mean +1.86), rule 2 yes, rule 3 yes (one improved
+  pair per direction on a decisive first decision: a neutral paraphrase in my-zh, +0.43;
+  a register change in zh-my, +4.57) — **a positive candidate**.
+
+What the positive signal is, and is not: chrF++ moved up in both directions and part of it
+survives the tie test, with no semantic degradation. It is alignment to the reference's
+wording and register; the model's semantic error set is unchanged from BASE (9 of 16 rows
+correct), and the two decisive changes are not error corrections.
+
+K128 teacher on the same 16 rows (`docs/research/r38-r6/a01`): chrF++ 19.539 (my-zh) and
+30.437 (zh-my), above B01@128 by 2.65 and 1.33 and above it on 4 of 8 and 5 of 8 rows.
+Semantically the gap is wider: the teacher is correct on 15 of 16 rows (its one error is
+an invented transliteration of the same food name). chrF++ on these short rows follows
+wording more than meaning: the student's faithful antique-shop sentence scores 14.2 against
+the teacher's 28.6.
+
+Decoder and expert path on the real model:
+
+- `kvcheck-v4`: 25 of 32 rows token-identical to the full-prefix run; the 7 divergences
+  all sit on top-2 ties (both margins at most 0.19). Over 48 probed steps the argmax always
+  agrees while single logits differ by up to 1.21 (median 0.28). Cached decoding takes
+  0.31 s per token; a 16-row two-arm batch takes about 10.6 minutes.
+- `moecheck-v3`: the grouped expert path reproduces the pinned forward bit for bit (same
+  loss, same adapter gradients, largest difference 0.0) on one zh-my row of 119 tokens and
+  one my-zh row of 15 tokens, in 6.2-6.8 s against 16.4-17.1 s per micro-sample including
+  the backward pass; 12.5 GB allocated against 11.0 GB.
+
+Records: `experience/b01-128step-actual-training-20261215.yaml`, `actual-status-20261215-rung2.json`.
+
+### Rung 3 — 256 steps (fixed on 2026-12-16 before any result)
+
+The ladder goes on because the 128-step checkpoint is a positive candidate without a
+semantic regression.
+
+- Start: the verified 128-step checkpoint (sha256 `5306c37f…94603`) with its optimizer
+  state; the loaded state must reproduce the checkpoint's own probe before it trains on.
+- 128 more updates on the same 128-sample list in the same order (four more passes), peak
+  learning rate 1e-4, six warmup updates, a new cosine over the 128 updates: the same
+  schedule as the first 128 steps, run again from this checkpoint.
+- Fixed probe and a verified checkpoint every 32 updates (160, 192, 224, 256); generation
+  on the same 16 rows with the cached decoder and the batch's own BASE control for all
+  four checkpoints.
+- The same three rules decide each checkpoint. The ladder goes to 512 only if a rung-3
+  checkpoint is a positive candidate that also loses nothing against the 128-step
+  candidate (paired chrF++ against B01@128 not negative in either direction and no new
+  semantic error against it).
+- Speed only: the grouped expert path may be used for training once a wider real-model
+  check (eight rows) again shows bitwise equality; the path does not change the recipe.
