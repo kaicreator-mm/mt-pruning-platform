@@ -155,20 +155,41 @@ def stage_learning_rate(update, base_lr, steps, warmup, multiplier):
     return base_lr * multiplier * 0.5 * (1 + math.cos(math.pi * progress))
 
 
+def stable_identity(identity):
+    """Process-independent part of the frozen model identity (as in b01_driver.resume_state):
+    the weight checksum, the tensor names, their order and the version counters. Object ids
+    and data pointers differ from one process to the next; any other shape compares as it is."""
+    entries = identity[1] if isinstance(identity, (tuple, list)) and len(identity) == 2 else None
+    if (isinstance(identity, (tuple, list)) and isinstance(identity[0], str)
+            and isinstance(entries, (tuple, list)) and entries
+            and all(isinstance(e, (tuple, list)) and len(e) == 4 and type(e[3]) is int
+                    for e in entries)):
+        return identity[0], tuple((e[0], e[3]) for e in entries)
+    return identity
+
+
 def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_config_sha256,
-               stage1_dataset_sha256, source_commit, model_identity, lr, weight_decay):
-    """The final R5 checkpoint as the stage start: adapter, optimizer with its moments and
-    step counts, and RNG state. Nothing loads unless the hash and every identity match."""
+               stage1_dataset_sha256, source_commit, model_identity, lr, weight_decay,
+               stage_arm=None, stage_config_sha256=None):
+    """The final R5 checkpoint as the stage start, or, with `stage_arm`, the checkpoint of an
+    earlier segment of that arm: adapter, optimizer with its moments and step counts, and RNG
+    state. Nothing loads unless the hash and every identity match."""
     raw = Path(checkpoint).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise RuntimeError('stage start hash drift')
     saved = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
+    from_stage = stage_arm is not None
     if (saved.get('step') != expected_step or type(expected_step) is not int
             or saved.get('arm') != 'B01' or saved.get('source_commit') != source_commit
             or saved.get('dataset_manifest_sha256') != stage1_dataset_sha256
-            or saved.get('training_config_sha256') != stage1_config_sha256
-            or saved.get('model_identity') != model_identity):
-        raise RuntimeError('stage start identity mismatch')
+            or stable_identity(saved.get('model_identity')) != stable_identity(model_identity)
+            or (not from_stage and (saved.get('training_config_sha256') != stage1_config_sha256
+                                    or 'stage_arm' in saved))
+            or (from_stage and (saved.get('stage_arm') != stage_arm
+                                or saved.get('training_config_sha256') != stage_config_sha256
+                                or saved.get('stage1_training_config_sha256')
+                                != stage1_config_sha256))):
+        raise RuntimeError('stage %s identity mismatch' % ('segment' if from_stage else 'start'))
     fresh = copy.deepcopy(adapter)
     fresh.load_state_dict(saved['adapter'], strict=True)
     if _adapter_identity(fresh) != saved.get('adapter_identity'):
@@ -193,16 +214,31 @@ def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_co
 
 def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_identity,
               expected_frozen, eos, device='cpu', lr=0.0001, weight_decay=0.01, source_commit,
-              dataset_manifest_sha256, stage_config):
+              dataset_manifest_sha256, stage_config, stop_after=None, resume=None):
     """`stage_config` updates of arm `arm` from the R5 checkpoint described by `start`
     ({'path', 'sha256', 'step', 'training_config_sha256', 'dataset_manifest_sha256'}), never
-    replayed. The stage has its own rows; the start is checked against the R5 manifest."""
+    replayed.
+
+    The shared GPU lease is shorter than the stage, so an arm runs as segments.
+    `stop_after` ends this run at a verified checkpoint before the last update; `resume`
+    ({'path', 'sha256', 'step', 'arm'}) continues the arm from such a checkpoint of an
+    earlier segment. The schedule and the learning rate depend on the update index only,
+    so the segments compose into the uninterrupted stage."""
     validate_stage_rows(panel, arm)
     steps, accum = stage_config['initial_optimizer_steps'], stage_config['gradient_accumulation']
     every = stage_config['checkpoint_interval']
     if (steps % every or accum != b01_driver.ACCUM or not source_commit
             or len(dataset_manifest_sha256) != 64):
         raise ValueError('stage config')
+    stop_after = steps if stop_after is None else stop_after
+    if type(stop_after) is not int or stop_after % every or not every <= stop_after <= steps:
+        raise ValueError('stop after must be a checkpoint update of the stage')
+    if resume is not None and (stop_after != steps or type(resume.get('step')) is not int
+                               or resume['step'] % every
+                               or not every <= resume['step'] - start['step'] < steps
+                               or resume.get('arm') != arm):
+        raise ValueError('a resumed segment runs from a checkpoint update to the end of the stage')
+    last_update = stop_after
     dev = torch.device(device)
     if dev.type == 'cuda':
         if not torch.cuda.is_available():
@@ -238,31 +274,43 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
         'arm': arm, 'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
         'stage_config': stage_config, 'stage_config_sha256': config_digest,
         'model_identity': expected_frozen, 'promotion_eligible': False,
-        'start': dict(start, path=str(start['path'])), 'schedule': schedule_summary(schedule)})
+        'start': dict(start, path=str(start['path'])), 'schedule': schedule_summary(schedule),
+        'segment': {'first_update': (resume['step'] - start['step'] + 1) if resume else 1,
+                    'last_update': last_update, 'stop_after': stop_after},
+        'resumed_from': dict(resume, path=str(resume['path'])) if resume else None})
     phase, train_seconds = 'LOAD_START', 0.0
     totals, base_step, checkpoints, step_records = {}, 0, [], []
     try:
         check()
-        adapter, optimizer, saved = load_start(
-            adapter, start['path'], expected_sha256=start['sha256'], expected_step=start['step'],
-            stage1_config_sha256=start['training_config_sha256'],
-            stage1_dataset_sha256=start['dataset_manifest_sha256'], source_commit=source_commit,
-            model_identity=frozen_identity(),
-            lr=lr, weight_decay=weight_decay)
-        base_step = saved['step']
+        if resume is None:
+            adapter, optimizer, saved = load_start(
+                adapter, start['path'], expected_sha256=start['sha256'], expected_step=start['step'],
+                stage1_config_sha256=start['training_config_sha256'],
+                stage1_dataset_sha256=start['dataset_manifest_sha256'], source_commit=source_commit,
+                model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay)
+        else:
+            adapter, optimizer, saved = load_start(
+                adapter, resume['path'], expected_sha256=resume['sha256'],
+                expected_step=resume['step'], stage1_config_sha256=start['training_config_sha256'],
+                stage1_dataset_sha256=dataset_manifest_sha256, source_commit=source_commit,
+                model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay,
+                stage_arm=arm, stage_config_sha256=config_digest)
+        # Both the R5 start and a segment checkpoint sit at `start['step']` plus whole updates.
+        base_step = start['step']
+        first_update = saved.get('stage_updates', 0) + 1
         params = bound(adapter)
         phase = 'BEFORE_PROBE'
-        # The loaded state must reproduce the R5 checkpoint's own probe before any update.
+        # The loaded state must reproduce the checkpoint's own probe before any update.
         before = b01_driver.probe_rows(panel['probe'], adapter, hidden, logits, check, dev)
         write(arm_dir / 'probe-before.json', before)
         expected, actual = saved['validation_result']['after'], b01_driver.summarize_probe(before)
         if ((actual['rows'], actual['tokens']) != (expected['rows'], expected['tokens'])
                 or any(abs(actual['directions'][d]['weighted_nll']
                            - expected['directions'][d]['weighted_nll']) > 1e-6 for d in DIRECTIONS)):
-            raise RuntimeError('stage start does not reproduce the R5 checkpoint probe')
+            raise RuntimeError('stage start does not reproduce the checkpoint probe')
         totals, train_seconds = dict(saved['totals']), float(saved['train_seconds'])
         phase = 'TRAIN'
-        for update in range(1, steps + 1):
+        for update in range(first_update, last_update + 1):
             micro = schedule[(update - 1) * accum:update * accum]
             current_lr = stage_learning_rate(update, lr, steps, stage_config['warmup_steps'],
                                              stage_config['learning_rate_multiplier'])
@@ -338,12 +386,15 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
             }
             write(arm_dir / ('%03d.result.json' % step), record)
             step_records.append(record)
-            if update % every and update != steps:
+            if update % every and update != last_update:
                 continue
             phase = 'CHECKPOINT'
             after = b01_driver.probe_rows(panel['probe'], adapter, hidden, logits, check, dev)
             write(arm_dir / ('probe-%03d.json' % step), after)
-            validation = {'r5_base': saved['validation_result']['base'],
+            # The R5 start carries its own base probe; a segment checkpoint carries that
+            # probe onward under the stage's key.
+            carried = saved['validation_result']
+            validation = {'r5_base': carried['r5_base'] if 'r5_base' in carried else carried['base'],
                           'before': b01_driver.summarize_probe(before),
                           'after': b01_driver.summarize_probe(after)}
             checkpoint = arm_dir / ('%03d.pt' % step)
@@ -380,17 +431,23 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
                                 'adapter_identity': adapter_identity, 'reload_verified': True,
                                 'probe': validation['after']})
             phase = 'TRAIN'
-        if totals['optimizer_steps'] != base_step + steps or totals['micro_steps'] != (base_step + steps) * accum:
+        if (totals['optimizer_steps'] != base_step + last_update
+                or totals['micro_steps'] != (base_step + last_update) * accum):
             raise RuntimeError('stage totals mismatch')
+        complete = last_update == steps
+        segment = {'first_update': first_update, 'last_update': last_update,
+                   'stop_after': stop_after, 'complete_stage': complete}
         write(arm_dir / 'probe-after.json', after)
         write(arm_dir / 'reload.json', reload_record)
         write(arm_dir / 'checkpoints.json', {
             'recovery': 'EXPLICIT_CHECKPOINT_RELOAD_VERIFIED_NO_AUTOMATIC_RESUME',
-            'checkpoints': checkpoints,
+            'checkpoints': checkpoints, 'segment': segment,
             'started_from': dict(start, path=str(start['path'])), 'validation_result': validation})
         result = {
-            'status': 'DEVELOPMENT_TRAINING_TERMINAL', 'promotion_eligible': False,
-            'stage': 'R38_R6_B01_CONTINUED', 'arm': arm,
+            'status': 'DEVELOPMENT_TRAINING_TERMINAL' if complete
+            else 'DEVELOPMENT_TRAINING_SEGMENT_END', 'promotion_eligible': False,
+            'stage': 'R38_R6_B01_CONTINUED', 'arm': arm, 'segment': segment,
+            'resumed_from': dict(resume, path=str(resume['path'])) if resume else None,
             'totals': totals, 'train_seconds': train_seconds,
             'wall_seconds': time.monotonic() - run_started,
             'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,

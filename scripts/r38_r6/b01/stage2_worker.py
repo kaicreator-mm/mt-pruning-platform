@@ -256,12 +256,47 @@ def worker_difficulty(args, out):
     return receipt
 
 
+def stage_resume(args):
+    """The verified checkpoint that a later segment of an arm continues from.
+
+    The driver verifies each checkpoint by an explicit reload before it trains on, so a
+    reload record whose hash matches the file authenticates it. The earlier segment must
+    have ended (at its planned stop or with a failure) and come from the same code and
+    arm; a segment that is still reserved or running is never resumed from. The driver
+    then checks the panel, the stage configuration, the model and the probe itself.
+    """
+    source = ROOT / args.resume_from
+    family = TRAIN_BATCH[args.arm].rsplit('-v', 1)[0]
+    step = args.resume_step
+    arm_dir = source / 'run' / 'B01'
+    record_path, checkpoint = arm_dir / ('reload-%03d.json' % step), arm_dir / ('%03d.pt' % step)
+    chain_path = source.with_name(source.name + '.chain_receipt.json')
+    chain = json.loads(chain_path.read_bytes()) if chain_path.is_file() else {}
+    if (not source.name.startswith(family + '-v') or source.name == args.batch
+            or chain.get('phase') != 'train' or chain.get('arm') != args.arm
+            or chain.get('status') not in ('CHAIN_TERMINAL', 'CHAIN_FAILED_NO_REPLAY')
+            or chain.get('source_commit') != args.source_commit
+            or not record_path.is_file() or not checkpoint.is_file()):
+        raise RuntimeError('no ended segment of this arm and source to resume from')
+    record = json.loads(record_path.read_bytes())
+    sha256 = l02_worker.sha256_file(checkpoint)
+    if (record.get('status') != 'VERIFIED' or record.get('arm') != 'B01' or record.get('step') != step
+            or record.get('checkpoint_path') != checkpoint.name
+            or record.get('checkpoint_sha256') != sha256
+            or record.get('optimizer_state_verified') is not True or not record.get('adapter_identity')):
+        raise RuntimeError('reload evidence does not match the checkpoint file')
+    return {'batch': source.name, 'step': step, 'path': checkpoint, 'sha256': sha256,
+            'arm': args.arm, 'evidence': 'RELOAD_RECORD_OF_ENDED_SEGMENT',
+            'chain_status': chain['status']}
+
+
 def worker_train(args, out):
-    """GPU: one arm of the continued-training stage."""
+    """GPU: one segment of an arm of the continued-training stage."""
     import torch
     import stage2_driver
     rows, stage_preflight = load_stage_panel(args.panel_version)
     start, record, _ = r5_start(args)
+    resume = stage_resume(args) if args.resume_from else None
     model = build_model(args.grouped)
     result = stage2_driver.run_stage(
         out / 'run', rows, b01_worker.new_adapter('cuda'), model['hidden'], model['logits'],
@@ -269,7 +304,7 @@ def worker_train(args, out):
         frozen_identity=model['frozen_identity'], expected_frozen=model['frozen_identity'](),
         eos=l02_worker.EOS, device='cuda', lr=b01_worker.LR, weight_decay=b01_worker.WEIGHT_DECAY,
         source_commit=args.source_commit, dataset_manifest_sha256=stage_preflight['panel_sha256'],
-        stage_config=dict(stage2_driver.STAGE))
+        stage_config=dict(stage2_driver.STAGE), stop_after=args.stop_after or None, resume=resume)
     receipt = {
         'batch': args.batch, 'phase': 'train', 'arm': args.arm, 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': start['dataset_manifest_sha256'],
@@ -280,6 +315,9 @@ def worker_train(args, out):
         'checkpoints': [{k: c[k] for k in ('step', 'path', 'sha256', 'adapter_identity', 'reload_verified')}
                         for c in result['checkpoints']],
         'start_step': result['start_step'], 'start_checkpoint_sha256': record['sha256'],
+        'segment': result['segment'],
+        'resumed_from': {k: resume[k] for k in ('batch', 'step', 'sha256', 'chain_status')}
+        if resume else None,
         'totals': result['totals'], 'train_seconds': result['train_seconds'],
         'probe': result['probe'], 'reload': result['final_reload']['status'],
         'schedule': result['schedule'], 'grouped_experts': args.grouped,
@@ -419,7 +457,9 @@ def controller(args):
                '--version', str(args.version), '--panel-version', str(args.panel_version),
                '--step', str(args.step), '--decoder', args.decoder,
                '--difficulty-version', str(args.difficulty_version),
-               '--r5-batch', args.r5_batch, '--r5-step', str(args.r5_step)]
+               '--r5-batch', args.r5_batch, '--r5-step', str(args.r5_step),
+               '--stop-after', str(args.stop_after),
+               '--resume-from', args.resume_from, '--resume-step', str(args.resume_step)]
     if args.grouped:
         command.append('--grouped')
     try:
@@ -454,6 +494,12 @@ def main():
         p.add_argument('--difficulty-version', type=int, default=1)
         p.add_argument('--r5-batch', default='')
         p.add_argument('--r5-step', type=int, default=START_STEP, choices=(START_STEP,))
+        # The shared lease is shorter than the stage: an arm runs as segments.
+        p.add_argument('--stop-after', type=int, default=0,
+                       help='training: end this segment at this update (a checkpoint interval)')
+        p.add_argument('--resume-from', default='',
+                       help='training: the batch of the earlier segment of this arm')
+        p.add_argument('--resume-step', type=int, default=CHECKPOINTS[0], choices=CHECKPOINTS[:-1])
         p.add_argument('--grouped', action='store_true',
                        help='dequantize expert banks once per call (needs the real-model check)')
         if name == 'controller':
@@ -462,6 +508,10 @@ def main():
     args = parser.parse_args()
     if args.mode == 'panel':
         raise SystemExit(worker_panel(args))
+    if args.phase != 'train' and (args.stop_after or args.resume_from):
+        parser.error('--stop-after and --resume-from belong to the training phase')
+    if args.stop_after and args.resume_from:
+        parser.error('a resumed segment runs to the end of the stage; it does not stop early')
     args.batch = resolve_batch(args)
     if args.mode == 'controller':
         raise SystemExit(controller(args))

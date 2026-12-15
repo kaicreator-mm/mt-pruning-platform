@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
 for rel in ('scripts/r38_r4/l02', 'scripts/r38_r5/b01', 'scripts/r38_r6/b01', 'tests/r38_r5/b01'):
@@ -179,6 +180,144 @@ class StageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'isolation'):
                 stage2_driver.validate_stage_rows(overlap, 'uniform')
             self.assertFalse((Path(tmp) / 'a2').exists())
+
+    def test_segments_compose_into_the_uninterrupted_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            start = start_from(tmp)
+            whole = stage(Path(tmp) / 'whole', stage_panel(), 'curriculum', start)
+            self.assertEqual(whole['segment'], {'first_update': 1, 'last_update': 128,
+                                                'stop_after': 128, 'complete_stage': True})
+            self.assertIsNone(whole['resumed_from'])
+            first = stage(Path(tmp) / 'first', stage_panel(), 'curriculum', start, stop_after=64)
+            self.assertEqual(first['status'], 'DEVELOPMENT_TRAINING_SEGMENT_END')
+            self.assertEqual([c['step'] for c in first['checkpoints']], [192])
+            self.assertEqual(first['totals']['optimizer_steps'], 192)
+            self.assertFalse((Path(tmp) / 'first/B01/256.pt').exists())
+            path = Path(tmp) / 'first/B01/192.pt'
+            resume = {'path': path, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                      'step': 192, 'arm': 'curriculum'}
+            second = stage(Path(tmp) / 'second', stage_panel(), 'curriculum', start, resume=resume)
+            self.assertEqual(second['status'], 'DEVELOPMENT_TRAINING_TERMINAL')
+            self.assertEqual(second['segment'], {'first_update': 65, 'last_update': 128,
+                                                 'stop_after': 128, 'complete_stage': True})
+            self.assertEqual([c['step'] for c in second['checkpoints']], [256])
+            self.assertEqual(second['probe']['before'], first['probe']['after'])
+            self.assertEqual(second['probe']['r5_base'], whole['probe']['r5_base'])
+            self.assertEqual(second['totals'], whole['totals'])
+            self.assertEqual([s['step'] for s in second['steps']], list(range(193, 257)))
+            # The composed stage is the uninterrupted one: same records, same final adapter.
+            keys = ('learning_rate', 'train_loss', 'micro_losses', 'gradient_norm',
+                    'adapter_change_norm', 'micro_samples', 'train_tokens')
+            for one_shot, composed in zip(whole['steps'][64:], second['steps']):
+                self.assertEqual({k: one_shot[k] for k in keys}, {k: composed[k] for k in keys})
+
+            def final(run):
+                return torch.load(Path(tmp) / run / 'B01/256.pt', map_location='cpu', weights_only=True)
+            for name, value in final('whole')['adapter'].items():
+                self.assertTrue(torch.equal(value, final('second')['adapter'][name]), name)
+            self.assertEqual(whole['final_reload']['adapter_identity'],
+                             second['final_reload']['adapter_identity'])
+
+            # A segment continues only from a verified checkpoint of its own arm and stage.
+            with self.assertRaisesRegex(RuntimeError, 'segment identity mismatch'):
+                stage(Path(tmp) / 'other-arm', stage_panel(), 'uniform', start,
+                      resume=dict(resume, arm='uniform'))
+            with self.assertRaisesRegex(RuntimeError, 'hash drift'):
+                stage(Path(tmp) / 'wrong-hash', stage_panel(), 'curriculum', start,
+                      resume=dict(resume, sha256='0' * 64))
+            # A stage checkpoint is not an R5 start.
+            with self.assertRaisesRegex(RuntimeError, 'stage start identity mismatch'):
+                stage(Path(tmp) / 'stage-as-start', stage_panel(), 'curriculum',
+                      dict(start, path=path, sha256=resume['sha256'], step=192))
+            for number, (bad, stop) in enumerate(((dict(resume, step=128), None),
+                                                  (dict(resume, arm='uniform'), None),
+                                                  (None, 65), (None, 192), (None, 0))):
+                with self.assertRaises(ValueError):
+                    stage(Path(tmp) / ('guard-%d' % number), stage_panel(), 'curriculum', start,
+                          stop_after=stop, resume=bad)
+            self.assertFalse((Path(tmp) / 'guard-0').exists())
+
+    def test_the_start_accepts_the_frozen_identity_of_another_process(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            start = start_from(tmp)
+            saved = torch.load(start['path'], map_location='cpu', weights_only=True)
+            # The real identity pairs a weight checksum with storage entries of
+            # (name, object id, data pointer, version); ids and pointers differ per process.
+            saved['model_identity'] = ('b' * 64, (('emb', 1, 2, 0), ('head', 3, 4, 0)))
+            moved = Path(tmp) / 'moved.pt'
+            torch.save(saved, moved)
+
+            def load(identity):
+                return stage2_driver.load_start(
+                    adapter(), moved, expected_sha256=hashlib.sha256(moved.read_bytes()).hexdigest(),
+                    expected_step=128, stage1_config_sha256=b01_driver.digest(CONFIG),
+                    stage1_dataset_sha256=MANIFEST, source_commit='c' * 40, model_identity=identity,
+                    lr=0.0001, weight_decay=0.01)[0]
+
+            fresh = load(('b' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 0))))
+            self.assertEqual(b01_driver._adapter_identity(fresh), saved['adapter_identity'])
+            for other in (('b' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 1))),  # version moved
+                          ('c' * 64, (('emb', 900, 800, 0), ('head', 700, 600, 0))),  # other weights
+                          ('b' * 64, (('head', 900, 800, 0), ('emb', 700, 600, 0))),  # other order
+                          'frozen'):  # not the structured identity
+                with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
+                    load(other)
+
+
+class ResumeEvidenceTests(unittest.TestCase):
+    def test_a_segment_resumes_only_from_an_ended_segment_with_a_verified_reload(self):
+        import stage2_worker
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'r38-r6-b01-a2-curriculum-v1'
+            (source / 'run' / 'B01').mkdir(parents=True)
+            checkpoint = source / 'run' / 'B01' / '192.pt'
+            checkpoint.write_bytes(b'checkpoint-bytes')
+            record = {'status': 'VERIFIED', 'arm': 'B01', 'step': 192, 'checkpoint_path': '192.pt',
+                      'checkpoint_sha256': stage2_worker.l02_worker.sha256_file(checkpoint),
+                      'optimizer_state_verified': True, 'adapter_identity': 'a' * 64}
+            chain = {'phase': 'train', 'arm': 'curriculum', 'status': 'CHAIN_TERMINAL',
+                     'source_commit': 'c' * 40}
+
+            def write():
+                (source / 'run' / 'B01' / 'reload-192.json').write_text(json.dumps(record), encoding='utf-8')
+                (root / (source.name + '.chain_receipt.json')).write_text(json.dumps(chain), encoding='utf-8')
+            args = SimpleNamespace(arm='curriculum', batch='r38-r6-b01-a2-curriculum-v2',
+                                   resume_from=source.name, resume_step=192, source_commit='c' * 40)
+            old, stage2_worker.ROOT = stage2_worker.ROOT, root
+            try:
+                write()
+                found = stage2_worker.stage_resume(args)
+                self.assertEqual((found['batch'], found['step'], found['chain_status']),
+                                 (source.name, 192, 'CHAIN_TERMINAL'))
+                chain['status'] = 'CHAIN_FAILED_NO_REPLAY'  # a lease or the host ended it
+                write()
+                self.assertEqual(stage2_worker.stage_resume(args)['chain_status'], 'CHAIN_FAILED_NO_REPLAY')
+                chain['status'], base_record = 'CHAIN_TERMINAL', dict(record)
+                no_segment, no_evidence = 'no ended segment', 'reload evidence'
+                cases = [
+                    (no_segment, dict(chain, status='CONTROLLER_RESERVED'), base_record, source.name, False),
+                    (no_segment, dict(chain, arm='uniform'), base_record, source.name, False),
+                    (no_segment, dict(chain, phase='generate'), base_record, source.name, False),
+                    (no_segment, dict(chain, source_commit='d' * 40), base_record, source.name, False),
+                    (no_segment, chain, base_record, 'r38-r6-b01-a1-uniform-v1', False),  # other arm
+                    (no_segment, chain, base_record, args.batch, False),  # the segment itself
+                    (no_evidence, chain, dict(base_record, checkpoint_sha256='0' * 64), source.name, False),
+                    (no_evidence, chain, dict(base_record, optimizer_state_verified=False), source.name, False),
+                    (no_evidence, chain, dict(base_record, checkpoint_path='256.pt'), source.name, False),
+                    (no_segment, chain, base_record, source.name, True),  # no reload record
+                ]
+                for expected, chain_case, record_case, resume_from, remove in cases:
+                    chain.clear(), chain.update(chain_case)
+                    record.clear(), record.update(record_case)
+                    write()
+                    if remove:
+                        (source / 'run' / 'B01' / 'reload-192.json').unlink()
+                    with self.assertRaisesRegex(RuntimeError, expected):
+                        stage2_worker.stage_resume(
+                            SimpleNamespace(**dict(args.__dict__, resume_from=resume_from)))
+            finally:
+                stage2_worker.ROOT = old
 
 
 if __name__ == '__main__':

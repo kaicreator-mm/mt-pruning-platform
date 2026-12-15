@@ -6,6 +6,12 @@
 # A job is retried only while the GPU or the shared locks are busy (no claim is written in
 # that case); the queue stops at the first failed chain.
 #
+# The 128-update stage takes longer than the shared lease allows, so each arm runs as two
+# segments: updates 1-64 with `--stop-after 64 --version 1`, then updates 65-128 with
+# `--version 2 --resume-from <the first segment's batch>`. The second segment also serves
+# when the first was ended early by the lease after its checkpoint; generation of the final
+# checkpoint then reads `--version 2`.
+#
 # Usage: queue.sh SOURCE_DIR SOURCE_COMMIT R5_TRAIN_BATCH WAIT_FOR_RECEIPT_OR_EMPTY --
 #          "phase|minutes|timeout_s|extra arguments" ...
 set -u

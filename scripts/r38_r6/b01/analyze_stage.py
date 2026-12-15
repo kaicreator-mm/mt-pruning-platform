@@ -1,12 +1,13 @@
 """R38-R6 B01: derive the continued-training results of both arms and their checkpoints.
 
 Usage: analyze_stage.py OUT_DIR STAGE_PANEL_VERSION R5_TRAIN_BATCH R5_BEST_GENERATION
-                         TRAIN_BATCH GENERATION_BATCH [...]
+                         TRAIN_BATCH,TRAIN_BATCH GENERATION_BATCH [...]
 
-Every TRAIN_BATCH is one arm; every GENERATION_BATCH evaluates one arm checkpoint with the
-BASE and B01 arms in the same lease. Against the R5 generation of the best checkpoint the
-script also pairs each arm checkpoint directly (candidate against candidate). Raw text is
-written only to files named *-v100-only.json; the output directory must not exist.
+Every TRAIN_BATCH is one arm, as one training batch or as `first+continuation` segments of
+one chain; every GENERATION_BATCH evaluates one arm checkpoint with the BASE and B01 arms
+in the same lease. Against the R5 generation of the best checkpoint the script also pairs
+each arm checkpoint directly (candidate against candidate). Raw text is written only to
+files named *-v100-only.json; the output directory must not exist.
 """
 import json
 import sys
@@ -28,28 +29,29 @@ def load(path):
     return analyze_run.load(path)
 
 
-def arm(out, name, batch, base_probe, r5_best_probe):
-    """Probe and step records of one arm's training batch."""
-    source = ROOT / batch
-    receipt = load(source / 'worker_receipt.json')
+def arm(out, name, batches, base_probe, r5_best_probe):
+    """Probe and step records of one arm's training chain, in one or more segments
+    (`first+continuation`; see analyze_run.assemble)."""
+    segments, checkpoints, step_rows = analyze_run.assemble(batches.split('+'))
+    receipt = segments[-1]['receipt']
     if receipt.get('phase') != 'train' or receipt.get('arm') != name:
-        raise ValueError('%s is not a training batch of arm %s' % (batch, name))
+        raise ValueError('%s is not a training batch of arm %s' % (batches, name))
     target = out / name
     target.mkdir(mode=0o700)
     probes = {}
-    before = load(source / 'run' / 'B01' / 'probe-before.json')
+    before = load(segments[0]['dir'] / 'run' / 'B01' / 'probe-before.json')
     probes['before'] = dict(
         analyze_run.probe_summary(base_probe, before),
         max_abs_diff_to_r5_best_probe=max(abs(a['nll'] - b['nll']) for a, b in zip(before, r5_best_probe)))
-    steps = []
-    for checkpoint in receipt['checkpoints']:
+    for checkpoint in checkpoints:
         step = checkpoint['step']
-        path = source / 'run' / 'B01' / checkpoint['path']
-        if analyze_run.sha(path) != checkpoint['sha256']:
+        if analyze_run.sha(checkpoint['path']) != checkpoint['sha256']:
             raise ValueError('checkpoint drift: %s %d' % (name, step))
-        probes[step] = analyze_run.probe_summary(base_probe, load(source / 'run' / 'B01' / ('probe-%03d.json' % step)))
-    for path in sorted((source / 'run' / 'B01').glob('*.result.json')):
-        row = load(path)
+        probes[step] = analyze_run.probe_summary(
+            base_probe, load(ROOT / checkpoint['segment'] / 'run' / 'B01' / ('probe-%03d.json' % step)))
+    steps = []
+    for step in sorted(step_rows):
+        row = step_rows[step]
         steps.append({k: row[k] for k in analyze_run.STEP_KEYS} | {
             'pools': [m['pool'] for m in row['micro_samples']],
             'origins': [m['origin'] for m in row['micro_samples']],
@@ -67,7 +69,9 @@ def arm(out, name, batch, base_probe, r5_best_probe):
             'mean_gradient_norm': sum(r['gradient_norm'] for r in block) / len(block),
             'mean_step_seconds': sum(r['optimizer_step_seconds'] for r in block) / len(block)}
     summary = {
-        'batch': batch, 'arm': name, 'source_commit': receipt['source_commit'],
+        'batch': batches, 'segments': [s['name'] for s in segments], 'arm': name,
+        'resumed_from': receipt.get('resumed_from'),
+        'source_commit': receipt['source_commit'],
         'stage_panel_sha256': receipt['stage_panel_sha256'],
         'stage_config_sha256': receipt['stage_config_sha256'],
         'start_checkpoint_sha256': receipt['start_checkpoint_sha256'],
@@ -139,7 +143,8 @@ def main():
     out.mkdir(mode=0o700)
     arms = {}
     for batch in train_batches:
-        name = load(ROOT / batch / 'worker_receipt.json').get('arm')
+        # `first+continuation`: the last segment's receipt speaks for the chain.
+        name = load(ROOT / batch.split('+')[-1] / 'worker_receipt.json').get('arm')
         r5_best_probe = load(ROOT / r5_train / 'run' / 'B01' / 'probe-128.json')
         arms[name] = arm(out, name, batch, base_probe, r5_best_probe)
     r5_best = ROOT / r5_best_name
