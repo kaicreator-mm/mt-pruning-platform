@@ -54,7 +54,7 @@ def arm(out, name, batches, base_probe, r5_best_probe):
         step = checkpoint['step']
         if analyze_run.sha(checkpoint['path']) != checkpoint['sha256']:
             raise ValueError('checkpoint drift: %s %d' % (name, step))
-        probes[step] = analyze_run.probe_summary(
+        probes['%d' % step] = analyze_run.probe_summary(
             base_probe, load(ROOT / checkpoint['segment'] / 'run' / 'B01' / ('probe-%03d.json' % step)))
     steps = []
     for step in sorted(step_rows):
