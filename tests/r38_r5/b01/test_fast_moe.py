@@ -93,12 +93,12 @@ class GroupedMoETests(unittest.TestCase):
             reference = fast_moe.run_blocks(model, x, other, LAYERS, kv_generate.rot, training=training,
                                             decode=toy.decode_toy, block_forward=pinned)
             loss = reference.square().mean()
+            self.assertTrue(torch.equal(direct, reference))
             if training:
                 direct.square().mean().backward()
                 loss.backward()
-            for (name, parameter), (_, expected) in zip(adapter.named_parameters(), other.named_parameters()):
-                self.assertTrue(torch.equal(parameter.grad, expected.grad), name)
-            self.assertTrue(torch.equal(direct, reference))
+                for (name, parameter), (_, expected) in zip(adapter.named_parameters(), other.named_parameters()):
+                    self.assertTrue(torch.equal(parameter.grad, expected.grad), name)
 
     def test_run_blocks_refuses_mismatched_adapter_or_trainable_base(self):
         model = nn.ModuleList(toy.Block() for _ in range(48))
