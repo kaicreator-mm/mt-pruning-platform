@@ -192,8 +192,8 @@ def main():
                 or record['token_record_sha256'] != development['token_record_sha256']
                 or record['prompt_tokens'] != row['start']):
             raise ValueError('generation row is not a development prompt: %s' % row['group'])
-    teacher = {(row['direction'], row['group']): by_group[(row['direction'], row['group'])]
-               for row in rows}
+    joined = {(row['direction'], row['group']): by_group[(row['direction'], row['group'])]
+              for row in rows}  # the teacher's records of the 16 generation prompts
     out_name.mkdir(mode=0o700)
     result = {
         'status': 'TEACHER_DIAGNOSTIC_ONLY_NOT_A_QUALITY_CLAIM',
@@ -202,11 +202,11 @@ def main():
             'all_32': {direction: development_summary(
                 [r for r in teacher.values() if r['direction'] == direction]) for direction in DIRECTIONS},
             'generation_16': {direction: development_summary(
-                [teacher[(row['direction'], row['group'])] for row in rows if row['direction'] == direction])
+                [joined[(row['direction'], row['group'])] for row in rows if row['direction'] == direction])
                 for direction in DIRECTIONS}},
         'scoring': 'student chrF++ implementation (char6 word2 beta2), reproduced from text for every arm',
         'promotion_eligible': False}
-    result['generation'] = {name: compare(out_name, name, ROOT / name, rows, teacher)
+    result['generation'] = {name: compare(out_name, name, ROOT / name, rows, joined)
                             for name in generations}
     dump(out_name, 'teacher-compare.json', result)
     print(json.dumps({'development': result['development_rows'], 'generation': result['generation']},
