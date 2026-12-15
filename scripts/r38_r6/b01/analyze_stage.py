@@ -63,7 +63,8 @@ def arm(out, name, batches, base_probe, r5_best_probe):
             'pools': [m['pool'] for m in row['micro_samples']],
             'origins': [m['origin'] for m in row['micro_samples']],
             'micro_losses': row['micro_losses']})
-    steps_of = receipt['stage_config']['initial_optimizer_steps']
+    # A complete chain ends its last segment at the last update of the stage.
+    steps_of = receipt['segment']['last_update']
     if [s['step'] for s in steps] != list(range(receipt['start_step'] + 1,
                                                 receipt['start_step'] + steps_of + 1)):
         raise ValueError('stage step records incomplete: %s' % name)
