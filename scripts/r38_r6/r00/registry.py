@@ -150,7 +150,7 @@ def main():
         handle.write('\n')
     print(json.dumps({'best_sft_selection': registry['models']['best_sft']['selection'],
                       'gap_to_k128': {d: {k: registry['gap_to_k128'][d][k] for k in (
-                          'teacher_mean_chrfpp', 'base_mean_chrfpp', 'b01_mean_chrfpp',
+                          'teacher_mean_chrfpp', 'BASE_mean_chrfpp', 'B01_mean_chrfpp',
                           'teacher_above_base', 'teacher_above_b01')} for d in DIRECTIONS}}, sort_keys=True))
 
 
