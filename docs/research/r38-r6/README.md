@@ -89,10 +89,10 @@ Segments: the shared lease ends after 180 minutes and the stage does not fit int
 R5 chain took 73 s per update, so 128 updates need about 156 minutes of optimizer work on
 top of the model load and the probes. Each arm therefore runs as two segments: updates
 1-64 (`--stop-after 64 --version 1`), then updates 65-128 (`--version 2 --resume-from` the
-first segment). The second segment continues from the verified checkpoint 192 only when the
-lease history's reload record matches the file, the first segment has ended (at its planned
-stop or through the lease or the host), and the code, the stage panel, the arm and the
-stage configuration are the same; the loaded state must reproduce the checkpoint's own
+first segment). The second segment continues from the verified checkpoint 192 only when
+the reload record in the first segment's run directory matches the file, the first segment
+has ended (at its planned stop or through the lease or the host), and the code is the same;
+the driver then checks the stage panel, the arm, the stage configuration and the model; the loaded state must reproduce the checkpoint's own
 probe before it trains on. The schedule and the learning rate depend on the update index
 only, so on the CPU toy the two segments end in the same adapter as the uninterrupted
 stage, bit for bit. A test also covers what a first lease would have hit: the frozen model
