@@ -48,11 +48,19 @@ def kd_panel():
     """The toy stage panel with half of the sources of every direction taught by the teacher
     (their rows carry a distribution) and half by their reference."""
     panel = stage_panel()
-    rows = []
+    references = {row['token_record_sha256'] for row in panel['train']}
+    rows, twins = [], set()
     for direction in DIRECTIONS:
         sources = [row for row in panel['train'] if row['direction'] == direction]
         for position, row in enumerate(sources):
-            rows.append(teacher_twin(row) if position % 2 else dict(row, origin='ALT_REFERENCE'))
+            twin = teacher_twin(row) if position % 2 else None
+            # A twin must not meet any other row's token record.
+            if (twin is not None and twin['token_record_sha256'] not in references
+                    and twin['token_record_sha256'] not in twins):
+                rows.append(twin)                      # taught by the teacher
+                twins.add(twin['token_record_sha256'])
+            else:
+                rows.append(dict(row, origin='ALT_REFERENCE'))   # taught by its reference
     return dict(panel, train=rows)
 
 
