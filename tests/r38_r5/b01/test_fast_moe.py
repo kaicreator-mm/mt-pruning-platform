@@ -84,8 +84,9 @@ class GroupedMoETests(unittest.TestCase):
         x = torch.randn(1, 5, toy.WIDTH)
 
         def pinned(block, value, hook, experts):
-            # The pinned path calls the block's own MoE module.
-            return kv_generate.prefill_block(block, value, hook, toy.THETA, None)[0]
+            # The production path relies on prefill_block's own RoPE theta; the pinned
+            # comparison uses the same theta and the block's own MoE module.
+            return kv_generate.prefill_block(block, value, hook, kv_generate.ROPE_THETA, None)[0]
 
         for training in (False, True):
             direct = fast_moe.run_blocks(model, x, adapter, LAYERS, kv_generate.rot, training=training,
