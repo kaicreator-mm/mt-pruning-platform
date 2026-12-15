@@ -29,7 +29,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v3'
+PANEL = ROOT / 'r38-r5-b01-panel-v4'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -38,8 +38,8 @@ LR, WEIGHT_DECAY = 0.0001, 0.01
 CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v6', 'generate': 'r38-r5-b01-generate-v2',
-           'kvcheck': 'r38-r5-b01-kvcheck-v2'}
+BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v2'}
+GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH = BATCHES['train']
 KVCHECK_BATCH = BATCHES['kvcheck']
 REFERENCE_GENERATION = 'r38-r5-b01-generate-v1'
@@ -417,7 +417,7 @@ def worker(args):
 
 def controller(args):
     os.umask(0o077)
-    batch = BATCHES[args.phase]
+    batch = args.batch
     out = ROOT / batch
     receipt_path = out.with_name(out.name + '.chain_receipt.json')
     claim = out.with_name(out.name + '.controller_claim')
@@ -480,7 +480,8 @@ def main():
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
     args = parser.parse_args()
-    args.batch = BATCHES[args.phase]
+    args.batch = (GENERATE_TEMPLATE % args.step if args.phase == 'generate'
+                  else BATCHES[args.phase])
     args.arms = [a for a in args.arms.split(',') if a]
     if args.phase == 'train':
         args.arms = []
@@ -503,7 +504,7 @@ def main():
     except Exception:
         tb = traceback.format_exc()
         try:
-            (ROOT / BATCHES[args.phase] / 'worker_error.log').write_text(tb, encoding='utf-8')
+            (ROOT / args.batch / 'worker_error.log').write_text(tb, encoding='utf-8')
         except OSError:
             pass
         print(tb, flush=True)
