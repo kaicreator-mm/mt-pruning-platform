@@ -31,13 +31,23 @@ def as_lists(value):
 
 
 def pool_of_source(stage_train_rows):
-    """{reference row token record: pool} from the rows of the frozen stage panel."""
+    """{source token record: pool} from the rows of the frozen stage panel: the pool of the
+    source's teacher-token row, or of its reference row when it has none. The two rows of a
+    source may sit in different pools (the middle band keeps its reference row in
+    `normal_translation` and its teacher-token row in `teacher_corrections`); a distillation
+    row is the teacher-token row, so it takes that row's pool."""
+    references = {row['token_record_sha256']: row['pool'] for row in stage_train_rows
+                  if row['origin'] != ORIGIN}
     pools = {}
     for row in stage_train_rows:
-        key = row['source_record_sha256'] if row['origin'] == ORIGIN else row['token_record_sha256']
+        if row['origin'] != ORIGIN:
+            continue
+        key = row['source_record_sha256']
         if key in pools and pools[key] != row['pool']:
-            raise ValueError('a source has two pools in the stage panel')
+            raise ValueError('a source has two teacher-token rows in different pools')
         pools[key] = row['pool']
+    for key, pool in references.items():
+        pools.setdefault(key, pool)
     return pools
 
 

@@ -66,9 +66,18 @@ class KdRowsTests(unittest.TestCase):
         self.assertEqual(second['token_record_sha256'], self.equal['token_record_sha256'])
         self.assertEqual((second['pool'], second['shared_prefix_with_reference']), ('retention', 3))
 
-    def test_a_source_with_two_pools_in_the_stage_panel_is_refused(self):
-        self.stage.append(dict(self.stage[3], pool='normal_translation'))
-        with self.assertRaisesRegex(ValueError, 'two pools'):
+    def test_the_distillation_row_takes_the_pool_of_the_teacher_token_row(self):
+        """In the middle band a source's reference row is `normal_translation` while its
+        teacher-token row is `teacher_corrections`; the row keeps the teacher row's pool."""
+        self.stage[0] = dict(self.differing, pool='normal_translation', origin='ALT_REFERENCE')
+        self.stage[3] = dict(self.stage[3], pool='teacher_corrections')
+        rows = kd_rows.kd_rows(self.sources, self.cache, self.stage)
+        self.assertEqual((rows[0]['pool'], rows[1]['pool']), ('teacher_corrections', 'retention'))
+
+    def test_two_teacher_token_rows_of_one_source_in_different_pools_are_refused(self):
+        self.stage.append(dict(self.stage[3], pool='normal_translation',
+                               token_record_sha256='0' * 64))
+        with self.assertRaisesRegex(ValueError, 'two teacher-token rows'):
             kd_rows.kd_rows(self.sources, self.cache, self.stage)
 
     def test_an_incomplete_distribution_is_refused(self):
