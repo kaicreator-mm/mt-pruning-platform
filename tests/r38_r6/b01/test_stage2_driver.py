@@ -52,7 +52,7 @@ def stage(out, panel, arm, start, **extra):
         out, panel, adapter(), hidden, logits, arm=arm, start=start, guard=lambda: None,
         frozen_identity=frozen, expected_frozen=frozen(), eos=0, device='cpu',
         source_commit='c' * 40, dataset_manifest_sha256='d' * 64,
-        stage_config=dict(stage2_driver.STAGE), **extra)
+        stage_config=extra.pop('stage_config', dict(stage2_driver.STAGE)), **extra)
 
 
 class ScheduleTests(unittest.TestCase):
