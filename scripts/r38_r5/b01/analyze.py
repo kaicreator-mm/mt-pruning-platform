@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path('/home/cc/.cache/mt-pruning')
 TRAIN = ROOT / 'r38-r5-b01-train-v5'
 GEN = ROOT / 'r38-r5-b01-generate-v1'
+PANEL = ROOT / 'r38-r5-b01-panel-v1'
 OUT = ROOT / 'r38-r5-b01-derived-v1'
 DIRECTIONS = ('my-zh', 'zh-my')
 
@@ -143,13 +144,23 @@ def main():
     }
     dump('actual-results.json', result)
     dump('paired-generation.json', {d: paired(d) for d in DIRECTIONS})
+    # Result rows carry the reference hash only; the text is joined from the frozen panel
+    # and must match both the token record and the reference hash of the result.
+    panel_rows = load(PANEL / 'panel.json')['rows']['generation']
     translations = []
     for arm in ('BASE', 'B01'):
         for index in range(16):
             row = load(GEN / arm / f'gen-{index:02d}.result.json')
-            translations.append({k: row[k] for k in (
-                'arm', 'direction', 'group', 'token_record_sha256', 'hypothesis', 'reference',
-                'chrfpp', 'eos', 'capped', 'generated_tokens', 'elapsed_seconds')})
+            reference = panel_rows[index]['reference']
+            if (panel_rows[index]['token_record_sha256'] != row['token_record_sha256']
+                    or hashlib.sha256(reference.encode('utf-8')).hexdigest() != row['reference_sha256']):
+                raise ValueError('generation row identity mismatch: %s %d' % (arm, index))
+            translations.append({**{k: row[k] for k in (
+                'arm', 'direction', 'group', 'token_record_sha256', 'hypothesis',
+                'chrfpp', 'eos', 'capped', 'generated_tokens', 'elapsed_seconds',
+                'hypothesis_sha256', 'reference_sha256', 'generated_ids_sha256')},
+                'index': index, 'reference': reference, 'prompt_tokens': row['prompt_tokens'],
+                'reference_tokens': row['reference_tokens'], 'cap': row['cap']})
     dump('translations-v100-only.json', translations)
     dump('adapter-assets.json', {
         'base_model_sha256': receipt['model_sha256'],
