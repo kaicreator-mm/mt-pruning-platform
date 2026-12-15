@@ -88,25 +88,30 @@ def build(r5_panel, stage_train_rows, cache, decode):
 
 
 def supervision(arm, reference, teacher, draw):
-    """The samples of one draw of a source: `reference` is its reference row, `teacher` its
-    row with the teacher's tokens (None when the teacher's output equals the reference or is
-    incomplete), `draw` the number of this draw of the source."""
-    if arm == 'teacher':
-        return [] if teacher is None else [(teacher, [(DISTILLATION, 1.0)])]
+    """The samples of one draw of a source. `reference` is its reference row (it carries the
+    teacher's distribution when the teacher's output equals the reference); `teacher` is the
+    row with the teacher's own tokens, None when the teachers agree or the teacher's output is
+    incomplete; `draw` numbers the draws of the source."""
+    agrees = 'teacher_ids' in reference
     if arm == 'reference':
         return [(reference, [(TRANSLATION, 1.0)])]
-    if teacher is None and 'teacher_ids' not in reference:
-        return [(reference, [(TRANSLATION, 1.0)])]      # no complete teacher output
+    if arm == 'teacher':
+        if teacher is not None:
+            return [(teacher, [(DISTILLATION, 1.0)])]
+        return [(reference, [(DISTILLATION, 1.0)])] if agrees else []
+    if teacher is None and not agrees:              # no complete teacher output
+        return [(reference, [(TRANSLATION, 1.0)])]
     if arm == 'selected':
-        if teacher is None:                             # the teachers agree
+        if agrees:
             return [(reference, [(DISTILLATION, 1.0)])]
         if reference['source_has_digit']:
             return [(reference, [(TRANSLATION, 1.0)])]
         return [(teacher, [(DISTILLATION, 1.0)])]
     if arm == 'mixed':
-        if teacher is None:
+        if agrees:
             return [(reference, [(TRANSLATION, 0.5), (DISTILLATION, 0.5)])]
-        return [(reference, [(TRANSLATION, 1.0)])] if draw % 2 == 0 else [(teacher, [(DISTILLATION, 1.0)])]
+        return ([(reference, [(TRANSLATION, 1.0)])] if draw % 2 == 0
+                else [(teacher, [(DISTILLATION, 1.0)])])
     raise ValueError('unknown arm: %s' % arm)
 
 
@@ -122,8 +127,8 @@ def schedule(rows, arm, *, steps=128, accum=4, seed=42):
         teachers = {row.get('source_record_sha256'): row for row in rows
                     if row['direction'] == direction and row['origin'] == TEACHER_ORIGIN}
         pairs = [(reference, teachers.get(reference['token_record_sha256'])) for reference in references]
-        if arm == 'teacher':
-            pairs = [pair for pair in pairs if pair[1] is not None]
+        if arm == 'teacher':                # only sources with a complete teacher output
+            pairs = [pair for pair in pairs if pair[1] is not None or 'teacher_ids' in pair[0]]
             if not pairs:
                 raise ValueError('no source with a teacher row in ' + direction)
         total = steps * accum // 2
