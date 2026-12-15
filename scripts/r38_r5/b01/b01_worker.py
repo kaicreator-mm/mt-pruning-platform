@@ -2,7 +2,8 @@
 
 Decoupled phases, each with its own no-replay batch and lease:
   train     the 128-step budget, fixed probe and verified checkpoint every 32 steps;
-            may start explicitly from a verified checkpoint of the same configuration
+            may start explicitly from a verified checkpoint of the same configuration,
+            including one left by an interrupted chain (then under a new batch identity)
   generate  BASE and/or B01 greedy generation over the same fixed panel, full-prefix or
             with the cached decoder after that decoder passed the token-level check
   kvcheck   token-level equivalence check of the cached decoder against a terminal
@@ -14,6 +15,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -29,7 +31,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v6'
+PANEL = ROOT / 'r38-r5-b01-panel-v7'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -41,6 +43,9 @@ WIDTH = l02_worker.WIDTH
 BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v3',
            'moecheck': 'r38-r5-b01-moecheck-v1'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
+TRAIN_BATCH_PATTERN = re.compile(r'r38-r5-b01-train-v[0-9]+')
+# Recovery from an interrupted chain requires these modules to be byte-identical.
+TRAINING_CODE = ('adapter.py', 'model.py', 'b01_driver.py')
 TRAIN_BATCH = BATCHES['train']
 KVCHECK_BATCH = BATCHES['kvcheck']
 REFERENCE_GENERATION = 'r38-r5-b01-generate-v1'
@@ -210,20 +215,82 @@ def new_adapter(device):
     return MultiLayerOutputAdapter(WIDTH, LAYERS, rank=RANK, alpha=ALPHA).to(device)
 
 
+def reload_evidence(source, step):
+    """Checkpoint evidence of an interrupted training chain.
+
+    The driver saves a checkpoint and verifies it by an explicit reload before it trains
+    on, so a reload record whose checkpoint hash matches the file on disk authenticates
+    that file. Only a chain that has ended with a failure qualifies; a chain that is still
+    reserved or running is never resumed from.
+    """
+    arm = source / 'run' / 'B01'
+    record_path, checkpoint = arm / ('reload-%03d.json' % step), arm / ('%03d.pt' % step)
+    chain_path = source.with_name(source.name + '.chain_receipt.json')
+    chain = json.loads(chain_path.read_bytes()) if chain_path.is_file() else {}
+    if (chain.get('phase') != 'train' or chain.get('status') != 'CHAIN_FAILED_NO_REPLAY'
+            or not record_path.is_file() or not checkpoint.is_file()):
+        raise RuntimeError('no reload evidence from an interrupted chain at step %d' % step)
+    record = json.loads(record_path.read_bytes())
+    sha256 = sha256_file(checkpoint)
+    if (record.get('status') != 'VERIFIED' or record.get('arm') != 'B01' or record.get('step') != step
+            or record.get('checkpoint_path') != checkpoint.name
+            or record.get('checkpoint_sha256') != sha256
+            or record.get('optimizer_state_verified') is not True or not record.get('adapter_identity')):
+        raise RuntimeError('reload evidence does not match the checkpoint file')
+    return {'step': step, 'path': checkpoint.name, 'sha256': sha256,
+            'adapter_identity': record['adapter_identity'], 'reload_verified': True,
+            'evidence': 'RELOAD_RECORD_OF_INTERRUPTED_CHAIN',
+            'chain_return_code': chain.get('return_code')}, chain['source_commit']
+
+
+def checkpoint_record(source, step):
+    """The verified checkpoint record of training batch `source` at `step`, with the commit
+    that trained it: read from the worker receipt of a terminal chain, or from the reload
+    evidence of an interrupted one."""
+    receipt_path = source / 'worker_receipt.json'
+    if not receipt_path.is_file():
+        return reload_evidence(source, step)
+    receipt = json.loads(receipt_path.read_bytes())
+    if receipt.get('phase') != 'train':
+        raise RuntimeError('checkpoint source is not a training batch')
+    # Rung-1 receipts predate the per-checkpoint list and describe a single 32-step file.
+    checkpoints = receipt.get('checkpoints') or [{
+        'step': 32, 'path': '32.pt', 'sha256': receipt['checkpoint_sha256'],
+        'adapter_identity': receipt['adapter_identity'],
+        'reload_verified': receipt.get('reload') == 'VERIFIED'}]
+    matches = [c for c in checkpoints if c['step'] == step]
+    if len(matches) != 1 or matches[0]['reload_verified'] is not True:
+        raise RuntimeError('checkpoint step missing or unverified: %d' % step)
+    return dict(matches[0]), receipt['source_commit']
+
+
+def same_training_code(commit):
+    """Recovery may only continue a checkpoint with byte-identical training code: the
+    driver, adapter and model modules are compared with the deployed source of the commit
+    that trained the checkpoint."""
+    deployed = ROOT / ('r38-r5-b01-source-' + commit[:8]) / 'scripts' / 'r38_r5' / 'b01'
+    try:
+        return all(sha256_file(deployed / name) == sha256_file(HERE / name)
+                   for name in TRAINING_CODE)
+    except OSError:
+        return False
+
+
 def resolved_resume(args):
-    """Explicit continuation from a terminal training batch; the checkpoint hash is taken
-    from that batch's own worker receipt, never from the caller."""
+    """Explicit continuation from a training batch. The checkpoint hash is taken from that
+    batch's own records, never from the caller: its worker receipt when the chain ended
+    normally, or its reload evidence when the chain was interrupted. Returns the resume
+    description and the commit that trained the checkpoint."""
     if not args.resume_from:
-        return None
+        return None, args.source_commit
     source = ROOT / args.resume_from
-    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
-    if receipt.get('phase') != 'train' or receipt.get('source_commit') != args.source_commit:
+    record, trained_by = checkpoint_record(source, args.resume_step)
+    if trained_by != args.source_commit and not (
+            record.get('evidence') == 'RELOAD_RECORD_OF_INTERRUPTED_CHAIN'
+            and same_training_code(trained_by)):
         raise RuntimeError('resume source is not a training batch of this source commit')
-    matches = [c for c in receipt['checkpoints'] if c['step'] == args.resume_step]
-    if len(matches) != 1:
-        raise RuntimeError('resume checkpoint not found in source receipt')
-    path = source / 'run' / 'B01' / matches[0]['path']
-    return {'path': path, 'sha256': matches[0]['sha256']}
+    return ({'path': source / 'run' / 'B01' / record['path'], 'sha256': record['sha256'],
+             'evidence': record.get('evidence', 'WORKER_RECEIPT')}, trained_by)
 
 
 def worker_train(args, out, preflight, panel):
@@ -231,15 +298,19 @@ def worker_train(args, out, preflight, panel):
     import b01_driver
     model = build_model()
     adapter = new_adapter('cuda')
+    resume, trained_by = resolved_resume(args)
     result = b01_driver.run(
         out / 'run', panel['rows'], adapter, model['hidden'], model['logits'],
         guard=guard_from_lease(args.batch), frozen_identity=model['frozen_identity'],
         expected_frozen=model['frozen_identity'](), eos=EOS, device='cuda',
-        lr=LR, weight_decay=WEIGHT_DECAY, source_commit=args.source_commit,
+        lr=LR, weight_decay=WEIGHT_DECAY, source_commit=trained_by,
         dataset_manifest_sha256=preflight['panel_sha256'], training_config=training_config(),
-        resume=resolved_resume(args))
+        resume=resume)
     receipt = {
-        'batch': args.batch, 'phase': 'train', 'source_commit': args.source_commit,
+        'batch': args.batch, 'phase': 'train', 'source_commit': trained_by,
+        'worker_source_commit': args.source_commit,
+        'resumed_from': None if resume is None else dict(
+            resume, batch=args.resume_from, step=args.resume_step, path=str(resume['path'])),
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
         'training_config_sha256': digest(training_config()),
         'checkpoint_sha256': result['checkpoint_sha256'],
@@ -260,20 +331,12 @@ def worker_train(args, out, preflight, panel):
 def trained_checkpoint(args):
     """Locate and authenticate the B01 checkpoint that the generation arms must load."""
     source = ROOT / (args.resume_from or TRAIN_BATCH)
-    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
-    # Rung-1 receipts predate the per-checkpoint list and describe a single 32-step file.
-    checkpoints = receipt.get('checkpoints') or [{
-        'step': 32, 'path': '32.pt', 'sha256': receipt['checkpoint_sha256'],
-        'adapter_identity': receipt['adapter_identity'],
-        'reload_verified': receipt.get('reload') == 'VERIFIED'}]
-    matches = [c for c in checkpoints if c['step'] == args.step]
-    if len(matches) != 1 or matches[0]['reload_verified'] is not True:
-        raise RuntimeError('checkpoint step missing or unverified: %d' % args.step)
-    checkpoint = source / 'run' / 'B01' / matches[0]['path']
-    if sha256_file(checkpoint) != matches[0]['sha256']:
+    record, trained_by = checkpoint_record(source, args.step)
+    checkpoint = source / 'run' / 'B01' / record['path']
+    if sha256_file(checkpoint) != record['sha256']:
         raise RuntimeError('training checkpoint drift')
     # The checkpoint belongs to the commit that trained it, which may precede this source.
-    return checkpoint, dict(matches[0], source_commit=receipt['source_commit'])
+    return checkpoint, dict(record, source_commit=trained_by)
 
 
 def validated_kv_decoder(preflight, model):
@@ -428,7 +491,7 @@ def worker_generate(args, out, preflight, panel):
     model = build_model()
     tokenizer = load_tokenizer(preflight)
     score = score_factory(tokenizer)
-    checkpoint, checkpoint_record = trained_checkpoint(args)
+    checkpoint, record = trained_checkpoint(args)
     guard = guard_from_lease(args.batch)
 
     def check():
@@ -444,8 +507,8 @@ def worker_generate(args, out, preflight, panel):
         if arm == 'B01':
             adapter = new_adapter('cuda')
             state = torch.load(checkpoint, map_location='cpu', weights_only=True)
-            if (state['adapter_identity'] != checkpoint_record['adapter_identity']
-                    or state['source_commit'] != checkpoint_record['source_commit']
+            if (state['adapter_identity'] != record['adapter_identity']
+                    or state['source_commit'] != record['source_commit']
                     or state['dataset_manifest_sha256'] != preflight['panel_sha256']):
                 raise RuntimeError('checkpoint identity mismatch')
             adapter.load_state_dict(state['adapter'], strict=True)
@@ -467,9 +530,11 @@ def worker_generate(args, out, preflight, panel):
     receipt = {
         'batch': args.batch, 'phase': 'generate', 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
-        'checkpoint_sha256': checkpoint_record['sha256'], 'checkpoint_step': args.step,
+        'checkpoint_sha256': record['sha256'], 'checkpoint_step': args.step,
         'checkpoint_source': args.resume_from or TRAIN_BATCH,
-        'checkpoint_source_commit': checkpoint_record['source_commit'], 'decoder': args.decoder,
+        'checkpoint_source_commit': record['source_commit'],
+        'checkpoint_evidence': record.get('evidence', 'WORKER_RECEIPT'),
+        'decoder': args.decoder,
         'kv_generate_sha256': kv_module, 'arms': summary,
         'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                    'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
@@ -525,6 +590,7 @@ def controller(args):
                '--source-commit', args.source_commit, '--arms', ','.join(args.arms),
                '--decoder', args.decoder, '--step', str(args.step),
                '--resume-from', args.resume_from, '--resume-step', str(args.resume_step),
+               '--train-batch', args.train_batch,
                '--reference-generation', args.reference_generation,
                '--probe-steps', str(args.probe_steps), '--moe-samples', str(args.moe_samples)]
     try:
@@ -544,6 +610,17 @@ def controller(args):
     return 0 if complete else (receipt['return_code'] or 4)
 
 
+def resolve_batch(args):
+    """The no-replay identity of a run: fixed per phase, except that a training run which
+    explicitly continues an interrupted chain takes a new identity of the same family."""
+    if not args.train_batch:
+        return GENERATE_TEMPLATE % args.step if args.phase == 'generate' else BATCHES[args.phase]
+    if (args.phase != 'train' or not args.resume_from
+            or not TRAIN_BATCH_PATTERN.fullmatch(args.train_batch)):
+        raise SystemExit('a batch override is only for a training run that resumes a checkpoint')
+    return args.train_batch
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest='mode', required=True)
@@ -557,6 +634,8 @@ def main():
         p.add_argument('--step', type=int, default=CHECKPOINT_STEPS[-1], choices=CHECKPOINT_STEPS)
         p.add_argument('--resume-from', default='')
         p.add_argument('--resume-step', type=int, default=0, choices=(0,) + CHECKPOINT_STEPS[:-1])
+        # A training run that continues an interrupted chain needs a fresh identity.
+        p.add_argument('--train-batch', default='')
         p.add_argument('--reference-generation', default=REFERENCE_GENERATION)
         p.add_argument('--probe-steps', type=int, default=12)
         p.add_argument('--moe-samples', type=int, default=2)
@@ -564,8 +643,7 @@ def main():
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
     args = parser.parse_args()
-    args.batch = (GENERATE_TEMPLATE % args.step if args.phase == 'generate'
-                  else BATCHES[args.phase])
+    args.batch = resolve_batch(args)
     args.arms = [a for a in args.arms.split(',') if a]
     if args.phase == 'train':
         args.arms = []
