@@ -29,7 +29,8 @@ class DistributionTests(unittest.TestCase):
                [(120025, math.log(1.0))]]
         ids, logprobs, mass = teacher_logprobs.distribution(response(tokens, top), tokens)
         self.assertEqual(ids, [[7, 3, 5], [9, 4], [120025]])
-        self.assertTrue(all(abs(m - 1.0) < 1e-9 for m in mass))         # EOS is the only candidate
+        # The top-k carries all mass except where the candidates listed cover 0.75 of it.
+        self.assertTrue(all(abs(m - want) < 1e-9 for m, want in zip(mass, [1.0, 0.75, 1.0])))
         probs = teacher_logprobs.renormalized(logprobs, mass)
         self.assertTrue(all(abs(sum(row) - 1.0) < 1e-9 for row in probs))
         self.assertAlmostEqual(probs[0][0], 0.6, places=6)
