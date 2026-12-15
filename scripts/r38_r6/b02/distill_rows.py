@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE, HERE.parents[1] / 'b01'):
+for _p in (HERE, HERE.parent / 'b01'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

@@ -32,6 +32,16 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(done.stdout.split(), ['False', 'mt-r38r6-b01-local'])
 
+    def test_every_b02_module_finds_the_stage_and_r5_code_from_its_own_directory(self):
+        """Each module, imported with only the B02 directory on the path (as a script or a
+        worker's import), locates the stage (scripts/r38_r6/b01) and the R5 code itself."""
+        for name in ('analyze_distill', 'distill_rows', 'distill_worker', 'kd_rows', 'select_distillation',
+                     'teacher_logprobs'):
+            code = 'import sys; sys.path.insert(0, sys.argv[1]); sys.argv = [sys.argv[0]]; import %s' % name
+            done = subprocess.run([sys.executable, '-I', '-B', '-c', code, str(ROOT / 'scripts/r38_r6/b02')],
+                                  capture_output=True, text=True, cwd=str(ROOT))
+            self.assertEqual(done.returncode, 0, '%s: %s' % (name, done.stderr))
+
     def test_checkpoints_and_batches(self):
         self.assertEqual(distill_worker.checkpoints(128), (192, 256))
         self.assertEqual(distill_worker.checkpoints(256), (320, 384))

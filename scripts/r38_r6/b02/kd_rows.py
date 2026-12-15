@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if str(HERE.parents[1] / 'b01') not in sys.path:
-    sys.path.insert(0, str(HERE.parents[1] / 'b01'))
+if str(HERE.parent / 'b01') not in sys.path:
+    sys.path.insert(0, str(HERE.parent / 'b01'))
 
 import stage_rows
 
