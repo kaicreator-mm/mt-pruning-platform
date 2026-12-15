@@ -63,7 +63,7 @@ def validate_stage_rows(panel, arm):
         if (not isinstance(ids, list) or type(start) is not int or not 1 <= start < len(ids)
                 or len(ids) > 512 or any(type(t) is not int or t < 0 for t in ids)):
             raise ValueError('row geometry')
-        if row.get('direction') not in DIRECTIONS or not row.get('group')
+        if (row.get('direction') not in DIRECTIONS or not row.get('group')
                 or (arm != 'repeat' and (row.get('pool') not in POOLS
                                          or row.get('origin') not in ORIGINS))):
             raise ValueError('row identity, pool or origin')
