@@ -150,6 +150,20 @@ same micro-samples in the same order give a fixed-probe change of −0.70% (my-z
 (zh-my) at that point, against −0.14% and −0.58% for rung 1 (24 of 32 rows improved, 8
 worsened). Only generation can tell whether that is recovery or overfitting to 128 samples.
 
+Selection rule, fixed on 2026-12-15 before any 64- or 128-step generation existed. A
+checkpoint counts as a *positive candidate* only if, against BASE in the same lease and
+decoder:
+
+1. the paired chrF++ delta is not negative in either direction and its mean over both
+   directions is positive;
+2. the semantic review finds no new major or minor error in either direction;
+3. at least one improved pair rests on a decisive difference (top-2 margin above 0.25 on
+   both arms at the first differing token), not only on tie-level changes.
+
+The 256/512 extension needs a positive candidate. Without one the result is reported as
+insufficient and the R38-R6 error-diagnosis branch starts from the evidence, not from an
+assumed gain.
+
 - `r38-r5-b01-train-v6` (source `aed76802`) runs the 128-step budget in one lease.
 - A sequential queue (`scripts/r38_r5/b01/queue.sh`, source `996c21a5`) then runs, in order
   and each under its own no-replay lease: `moecheck-v1` (grouped expert dequantization
