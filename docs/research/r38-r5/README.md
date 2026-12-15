@@ -132,6 +132,15 @@ went off the network at about 10:08Z, during the step-96 probe of `r38-r5-b01-tr
   65-96 were computed twice.
 - Waiter and queue units must not be named `rNN-…`: the lease counts them as running MT
   work and refuses every later batch. The scripts exit at once under such a name.
+- A lease request can also be refused after the claim was written. The lease refuses a
+  request while the GPU is busy, an MT unit or process is active, a lock is held, the disk
+  is low or the 1-minute host load is 6.0 or more. Right after the K128 teacher panel the
+  load was 9.6, so `kvcheck-v4` and `moecheck-v3` were refused although neither worker had
+  started, and their receipts said the chains had failed. `reconcile.py --release-refused`
+  freed both identities from the lease history (a refusal each, no acquire, no run
+  directory) and kept the receipts as `*.lease_refused.json`. The controllers now apply the
+  lease's own admission rule before they claim, free a request the lease still refuses, and
+  count only an acquire as a used identity (commit `288d08fa`).
 
 ### Evaluation queue
 

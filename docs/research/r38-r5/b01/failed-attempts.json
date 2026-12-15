@@ -139,6 +139,19 @@
       "raw_evidence": "failed/kvcheck-v3.worker_error.log"
     }
   ],
+  "lease_refusals_released": {
+    "time_utc": "2026-12-15T14:58:47Z and 2026-12-15T14:59:03Z",
+    "batches": [
+      "r38-r5-b01-kvcheck-v4",
+      "r38-r5-b01-moecheck-v3"
+    ],
+    "what_happened": "Right after the K128 teacher panel ended, the host's 1-minute load average was 9.59 and 7.53; the shared lease refuses requests from 6.0. Both controllers had already claimed their identity, so the receipts said CHAIN_FAILED_NO_REPLAY although neither worker started.",
+    "evidence": "Lease history: one acquire_refused record per batch, no acquire and no release; no run directory; unit inactive. The receipts are kept as <batch>.lease_refused.json.",
+    "resolution": "reconcile.py --release-refused freed both identities from that evidence (commit 8d610872); each was requested again later under the same name.",
+    "gpu_use": "none; the GPU stood idle for 16 minutes (14:58:39Z-15:14:50Z) while the controllers were fixed",
+    "fix": "The controllers now apply the lease's own admission rule (GPU memory and apps, lease state, lock files, MT units and processes, host load, free disk) before they claim, and a request the lease still refuses frees its identity with its record kept (commit 288d08fa). Only an acquire in the lease history counts as a used identity.",
+    "lesson": "A claim written before a request can be refused turns every transient refusal into a burned identity: check every signal the gate checks, and treat a refusal as not run, on the gate's own history."
+  },
   "queue_start_failure": {
     "unit": "b01-recover-v4",
     "time_utc": "2026-12-15T13:49:36Z",
