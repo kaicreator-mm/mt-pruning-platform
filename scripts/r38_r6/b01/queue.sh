@@ -19,6 +19,7 @@
 set -u
 SRC="$1"; COMMIT="$2"; R5="$3"; WAIT="$4"
 R5_STEP="${R5_STEP:-128}"
+DIFFICULTY_VERSION="${DIFFICULTY_VERSION:-1}"   # raised when an earlier probe identity was used
 shift 4
 [ "${1:-}" = "--" ] || { echo "expected -- before jobs" >&2; exit 2; }
 shift
@@ -76,16 +77,17 @@ run_job() {
 }
 
 if [ "${PREP:-1}" = "1" ]; then
-  # Teacher-forced NLL of every stage row under two states; about 80 minutes with the pinned
-  # forward, a third of that with the grouped one (DIFFICULTY_EXTRA=--grouped).
+  # Teacher-forced NLL of every stage row under two states (344 forward passes): about 40
+  # minutes with the pinned forward, 15 to 20 with the grouped one (DIFFICULTY_EXTRA=--grouped).
   run_job difficulty "${DIFFICULTY_MINUTES:-170}" "${DIFFICULTY_TIMEOUT:-9900}" \
-      "${DIFFICULTY_EXTRA:-}" || exit $?
+      "${DIFFICULTY_EXTRA:-} --difficulty-version $DIFFICULTY_VERSION" || exit $?
   # The panel is built on the CPU from the finished probe; no lease is involved.
   PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
   PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
   log "building stage panel v$PANEL_VERSION"
   "$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --r5-step "$R5_STEP" \
-      --version "$PANEL_VERSION" || { log "stage panel failed; queue stops"; exit 4; }
+      --difficulty-version "$DIFFICULTY_VERSION" --version "$PANEL_VERSION" \
+      || { log "stage panel failed; queue stops"; exit 4; }
 else
   # A later queue trains and evaluates against a stage panel that already exists.
   PANEL_VERSION="${PANEL_VERSION:?set PANEL_VERSION when PREP=0}"
