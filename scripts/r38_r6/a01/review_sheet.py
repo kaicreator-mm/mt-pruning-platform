@@ -45,7 +45,8 @@ def main():
         print('[%02d] %s  %s  %s  reference tokens %d  cap %s' % (
             index, row['direction'], row['group'], row['token_record_sha256'][:12],
             row['reference_tokens'], row.get('generation_cap')))
-        print('  SOURCE: ' + source.replace('\n', ' '))
+        # The prompt starts with the instruction template; the text to translate is its tail.
+        print('  SOURCE: ' + source.replace('\n', ' ')[-220:])
         print('  REF   : ' + row['reference'].replace('\n', ' '))
         if teacher:
             record = teacher.get(row['token_record_sha256'])
@@ -63,8 +64,10 @@ def main():
                 text = result['hypothesis'].replace('\n', ' ')
                 note = '%s, %d tokens' % ('eos' if result['eos'] else 'CAPPED', result['generated_tokens'])
                 if arm == 'B01' and base_text is not None:
-                    note += ', %s BASE, min top-2 margin %.3f' % (
-                        'same text as' if text == base_text else 'differs from', result['min_top2_margin'])
+                    margin = result.get('min_top2_margin')
+                    note += ', %s BASE%s' % (
+                        'same text as' if text == base_text else 'differs from',
+                        '' if margin is None else ', min top-2 margin %.3f' % margin)
                 print('  %-6s: (%s | chrF++ %.3f | %s | %s) %s' % (
                     label + ' ' + arm, receipt.get('decoder', 'full'), result['chrfpp'], note,
                     result['generated_ids_sha256'][:12], text))
