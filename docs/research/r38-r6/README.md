@@ -49,16 +49,27 @@ Z01 Convergence and experience
 - A03/B01 (continued fine-tuning) is coded and unit-tested, including the two-segment
   execution that the lease length forces (see below). The difficulty probe and the stage
   panel wait until the R5 evaluation has ended and the R5 start checkpoint is fixed.
+- 2026-12-16: the R5 128-step checkpoint is a positive candidate and the R5 ladder goes on
+  (rung 3 to 256 steps trains as the repeat arm of this code; see the R5 README). A first
+  difficulty probe (`r38-r6-b01-difficulty-v1`, 25-minute lease) ran out of time with no
+  output: every stage row under two states needs about 80 minutes with the pinned forward,
+  a third of that with the grouped path validated on eight rows. It is not repeated until
+  the R5 candidate is fixed, because the pools rank the rows under that checkpoint.
+- Two mismatches between the stage code and the real files were found before any stage
+  lease by a CPU preflight against the real files (`scripts/r38_r6/b01/preflight.py`):
+  the worker handed the driver the whole panel where the driver takes the roles, and the
+  row validation refused the seeded repeats of the R5 sample list.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (coded, not yet run)
 
 `scripts/r38_r6/b01/stage2_driver.py`, `stage_rows.py`, `stage2_worker.py`, `queue.sh`.
 
-Starting point: the final R5 checkpoint (step 128) with its optimizer state, checked by
-hash, training configuration and R5 data manifest; the loaded state must reproduce the R5
-checkpoint's own probe before the first update. New cosine schedule from 0.3 × the R5 peak
+Starting point: the R5 candidate (`--r5-batch`, `--r5-step`; step 128 unless a later rung
+of the R5 ladder replaces it) with its optimizer state, checked by hash, training
+configuration and R5 data manifest; the loaded state must reproduce the checkpoint's own
+probe before the first update. New cosine schedule from 0.3 × the R5 peak
 (3e-5) with six warmup updates, 128 updates, the fixed probe and a verified checkpoint
-every 64 updates (steps 192 and 256).
+every 64 updates (start + 64 and start + 128).
 
 Training rows: every unique ALT110 source gives its reference row and, when the K128
 teacher answered the same prompt to EOS with other tokens, a teacher-token row (prompt,
@@ -85,10 +96,12 @@ lease each (cached decoder after `kvcheck-v4`), paired against BASE and against 
 best checkpoint (`analyze_stage.py`), then a semantic review of each arm against the R5
 best checkpoint. The curriculum is adopted only if A2 shows a gain over A1.
 
-Segments: the shared lease ends after 180 minutes and the stage does not fit into one. The
-R5 chain took 73 s per update, so 128 updates need about 156 minutes of optimizer work on
-top of the model load and the probes. Each arm therefore runs as two segments: updates
-1-64 (`--stop-after 64 --version 1`), then updates 65-128 (`--version 2 --resume-from` the
+Segments: the shared lease ends after 180 minutes. On the pinned forward the R5 chain took
+73 s per update, so 128 updates need about 156 minutes of optimizer work on top of the
+model load and the probes, more than one lease holds. With the grouped path (moecheck-v4:
+eight rows bitwise equal, 27.5 s per update) an arm fits one lease. The two-segment
+execution stays for the pinned forward and for a lease that ends early: updates 1-64
+(`--stop-after 64 --version 1`), then updates 65-128 (`--version 2 --resume-from` the
 first segment). The second segment continues from the verified checkpoint 192 only when
 the reload record in the first segment's run directory matches the file, the first segment
 has ended (at its planned stop or through the lease or the host), and the code is the same;

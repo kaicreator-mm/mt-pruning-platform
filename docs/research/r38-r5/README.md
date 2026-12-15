@@ -342,3 +342,44 @@ semantic regression.
   semantic error against it).
 - Speed only: the grouped expert path may be used for training once a wider real-model
   check (eight rows) again shows bitwise equality; the path does not change the recipe.
+
+### Rung 3 launch (2026-12-15)
+
+- The wider check passed before training: moecheck-v4, the first eight training rows,
+  loss and adapter gradients bitwise equal to the pinned forward on every row (largest
+  difference 0.0); 17.2 s per micro-sample pinned, 6.8 s grouped.
+- Rung 3 trains as the repeat arm of the R38-R6 stage code (`scripts/r38_r5/b01/rung3_queue.sh`,
+  `scripts/r38_r6/b01/stage2_worker.py`), batch `r38-r5-b01-rung3-v1`, source `ae717012`,
+  27.5 s per update.
+- Two mismatches between that code and the real files were found by tracing the first
+  lease and by a CPU preflight against the real files (`stage2_worker.arm_rows`,
+  `scripts/r38_r6/b01/preflight.py`), before any GPU time was spent: the worker handed the
+  driver the whole panel where the driver takes the roles, and the row validation refused
+  the seeded repeats of the R5 sample list. The preflight now validates the roles, the
+  schedule, the learning-rate schedule against `b01_driver.learning_rate` and the identity
+  of the start checkpoint with the driver's own `load_start`, without a GPU.
+
+### Rung 4 and the final candidate (fixed on 2026-12-16, before any rung-3 generation)
+
+Rung 3 is training; no generation of a rung-3 checkpoint exists yet.
+
+- **Incumbent.** B01@128 is the incumbent (the R5 candidate so far). The rung-3
+  checkpoints are examined in step order (160, 192, 224, 256). A checkpoint becomes the
+  incumbent when it is a positive candidate under the three rules against BASE and loses
+  nothing against the current incumbent: paired chrF++ against it not negative in either
+  direction, and no row where its semantic class is worse than the incumbent's. The
+  incumbent after the last checkpoint examined is the R5 candidate, unless a later rung
+  replaces it under the same rule.
+- **Gate to 512.** As fixed above: at least one rung-3 checkpoint is a positive candidate
+  that loses nothing against B01@128.
+- **Rung 4** (only when the gate is open). Start: the verified 256-step checkpoint, the end
+  of rung 3, with its optimizer state, reproducing its probe before it trains on. 256 more
+  updates on the same 128-sample list: passes 8-15 by the same seeded rule. Peak learning
+  rate 1e-4, six warmup updates, one new cosine over the 256 updates. Fixed probe and a
+  verified checkpoint every 64 updates (320, 384, 448, 512); generation on the same 16
+  rows with the cached decoder and the batch's own BASE control for all four checkpoints.
+  The run is two segments of 128 updates so that each fits one lease. The same three rules
+  against BASE decide each checkpoint; the incumbent rule decides which one is the R5
+  candidate.
+- **End of the ladder.** After rung 4 the ladder ends at 512 whatever the result. R38-R6
+  then starts from the incumbent, whichever step it is.
