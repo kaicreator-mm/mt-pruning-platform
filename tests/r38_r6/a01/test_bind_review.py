@@ -55,6 +55,20 @@ class BindReviewTests(unittest.TestCase):
         self.assertEqual(records[2]['teacher_chrfpp'], 22.0)
         self.assertTrue(all(not ({'text', 'hypothesis'} & set(r)) for r in records))
 
+    def test_without_a_teacher_only_the_student_classes_are_required(self):
+        rows, teacher = fixture()
+        judgments = []
+        for classes in CASES:
+            row = judgment(classes)
+            del row['class_teacher'], row['teacher']
+            judgments.append(row)
+        records, summary = bind_review.bind('my-zh', judgments, rows)
+        self.assertNotIn('taxonomy', summary)
+        self.assertNotIn('teacher', summary)
+        self.assertTrue(all('class_teacher' not in r for r in records))
+        self.assertEqual(summary['new_errors_vs_base'], {'major': 2, 'minor': 0})
+        self.assertEqual(summary['b01_vs_base']['fixed'], 1)
+
     def test_a_clean_direction_passes_the_no_new_error_rule(self):
         rows, teacher = fixture()
         cases = [('major', 'correct', 'correct')] * 4 + [('correct', 'correct', 'correct')] * 4
