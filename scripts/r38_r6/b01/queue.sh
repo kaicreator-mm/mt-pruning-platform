@@ -41,6 +41,7 @@ fi
 # Every job in one function so the difficulty probe is retried like the rest.
 run_job() {
   local phase="$1" minutes="$2" timeout="$3" extra="$4" attempt=0 rc=1
+  rm -f "$ROOT/.r38-r6-b01-$phase-$$.stderr"  # only this job's stderr decides on "busy"
   while :; do
     log "start $phase ($extra)"
     # shellcheck disable=SC2086
@@ -64,13 +65,19 @@ run_job() {
   done
 }
 
-run_job difficulty 30 1500 "" || exit $?
-# The panel is built on the CPU from the finished probe; no lease is involved.
-PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
-PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
-log "building stage panel v$PANEL_VERSION"
-"$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --version "$PANEL_VERSION" \
-    || { log "stage panel failed; queue stops"; exit 4; }
+if [ "${PREP:-1}" = "1" ]; then
+  run_job difficulty 30 1500 "" || exit $?
+  # The panel is built on the CPU from the finished probe; no lease is involved.
+  PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
+  PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
+  log "building stage panel v$PANEL_VERSION"
+  "$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --version "$PANEL_VERSION" \
+      || { log "stage panel failed; queue stops"; exit 4; }
+else
+  # A later queue trains and evaluates against a stage panel that already exists.
+  PANEL_VERSION="${PANEL_VERSION:?set PANEL_VERSION when PREP=0}"
+  log "using stage panel v$PANEL_VERSION"
+fi
 
 for job in "$@"; do
   IFS='|' read -r phase minutes timeout extra <<<"$job"
