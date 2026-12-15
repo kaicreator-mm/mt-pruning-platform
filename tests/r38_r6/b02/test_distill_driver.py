@@ -50,8 +50,7 @@ def kd_panel():
     panel = stage_panel()
     rows = []
     for direction in DIRECTIONS:
-        sources = [row for index, row in enumerate(panel['train'])
-                   if row['direction'] == direction and index % 2 == 0]
+        sources = [row for row in panel['train'] if row['direction'] == direction]
         for position, row in enumerate(sources):
             rows.append(teacher_twin(row) if position % 2 else dict(row, origin='ALT_REFERENCE'))
     return dict(panel, train=rows)
@@ -61,15 +60,19 @@ def terms_of(row):
     return [('distillation', 1.0)] if 'teacher_ids' in row else [('translation', 1.0)]
 
 
-def schedule_of(panel, steps=8, accum=4):
+def schedule_of(panel, steps=8):
     """Every update: one reference sample and one teacher sample per direction."""
     schedule = []
-    queues = {d: [row for row in panel['train'] if row['direction'] == d] for d in DIRECTIONS}
+    queues = {}
+    for direction in DIRECTIONS:
+        rows = [row for row in panel['train'] if row['direction'] == direction]
+        queues[direction] = ([row for row in rows if 'teacher_ids' not in row],
+                             [row for row in rows if 'teacher_ids' in row])
     for step in range(steps):
         samples = []
-        for rows in queues.values():
-            for index in range(accum // 2):
-                row = rows[(2 * step + index) % len(rows)]
+        for references, teachers in queues.values():
+            for pool in (references, teachers):
+                row = pool[step % len(pool)]
                 samples.append((row, terms_of(row)))
         schedule.append(samples)
     return schedule
