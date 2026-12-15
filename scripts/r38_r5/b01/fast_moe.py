@@ -45,7 +45,8 @@ def run_blocks(blocks, x, adapter, layers, rot, *, training, decode, block_forwa
     """Frozen blocks in order; selected layers visit the adapter and routed blocks dequantize
     their expert banks once per call.
 
-    `block_forward(block, x, hook, experts)` is the block math (kv_generate.prefill_block).
+    `block_forward(block, x, hook, experts=experts)` is the block math
+    (kv_generate.prefill_block, whose fourth positional parameter is the RoPE theta).
     """
     from torch.utils.checkpoint import checkpoint
     layers = tuple(layers)
@@ -62,9 +63,9 @@ def run_blocks(blocks, x, adapter, layers, rot, *, training, decode, block_forwa
         if index in selected:
             def forward(value, block=block, index=index):
                 return block_forward(block, value, lambda projected: adapter(index, projected),
-                                     experts)
+                                     experts=experts)
         else:
             def forward(value, block=block):
-                return block_forward(block, value, None, experts)
+                return block_forward(block, value, None, experts=experts)
         x = checkpoint(forward, x, use_reentrant=False) if training else forward(x)
     return x

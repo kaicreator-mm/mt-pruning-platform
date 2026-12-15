@@ -68,6 +68,38 @@ class GroupedMoETests(unittest.TestCase):
             for (name, parameter), (_, expected) in zip(adapter.named_parameters(), other.named_parameters()):
                 self.assertTrue(torch.equal(parameter.grad, expected.grad), name)
 
+    def test_run_blocks_accepts_the_real_block_forward_signature(self):
+        """The production path passes kv_generate.prefill_block itself: its fourth positional
+        parameter is the RoPE theta, so the expert function must go by keyword."""
+        torch.manual_seed(29)
+        model = nn.ModuleList(toy.Block() for _ in range(48))
+        for index, block in enumerate(model):
+            if index % 3:
+                block.mlp = routed_mlp()
+            for parameter in block.parameters():
+                parameter.requires_grad_(False)
+        adapter = MultiLayerOutputAdapter(toy.WIDTH, LAYERS, rank=2, alpha=4)
+        other = MultiLayerOutputAdapter(toy.WIDTH, LAYERS, rank=2, alpha=4)
+        other.load_state_dict(adapter.state_dict())
+        x = torch.randn(1, 5, toy.WIDTH)
+
+        def pinned(block, value, hook, experts):
+            # The pinned path calls the block's own MoE module.
+            return kv_generate.prefill_block(block, value, hook, toy.THETA, None)[0]
+
+        for training in (False, True):
+            direct = fast_moe.run_blocks(model, x, adapter, LAYERS, kv_generate.rot, training=training,
+                                         decode=toy.decode_toy, block_forward=kv_generate.prefill_block)
+            reference = fast_moe.run_blocks(model, x, other, LAYERS, kv_generate.rot, training=training,
+                                            decode=toy.decode_toy, block_forward=pinned)
+            loss = reference.square().mean()
+            if training:
+                direct.square().mean().backward()
+                loss.backward()
+            for (name, parameter), (_, expected) in zip(adapter.named_parameters(), other.named_parameters()):
+                self.assertTrue(torch.equal(parameter.grad, expected.grad), name)
+            self.assertTrue(torch.equal(direct, reference))
+
     def test_run_blocks_refuses_mismatched_adapter_or_trainable_base(self):
         model = nn.ModuleList(toy.Block() for _ in range(48))
         for block in model:

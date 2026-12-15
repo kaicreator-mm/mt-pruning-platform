@@ -139,7 +139,7 @@ def build_model(grouped):
     model = binding['model']
     base = binding['frozen_identity']()
     if grouped:
-        path = ROOT / 'r38-r5-b01-moecheck-v2' / 'moecheck.json'
+        path = ROOT / 'r38-r5-b01-moecheck-v3' / 'moecheck.json'
         if not path.is_file():
             raise RuntimeError('grouped expert path has not been validated')
         report = json.loads(path.read_bytes())
