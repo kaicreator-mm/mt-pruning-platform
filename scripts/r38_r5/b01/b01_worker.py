@@ -29,7 +29,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v2'
+PANEL = ROOT / 'r38-r5-b01-panel-v3'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -39,7 +39,7 @@ CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
 BATCHES = {'train': 'r38-r5-b01-train-v6', 'generate': 'r38-r5-b01-generate-v2',
-           'kvcheck': 'r38-r5-b01-kvcheck-v1'}
+           'kvcheck': 'r38-r5-b01-kvcheck-v2'}
 TRAIN_BATCH = BATCHES['train']
 KVCHECK_BATCH = BATCHES['kvcheck']
 REFERENCE_GENERATION = 'r38-r5-b01-generate-v1'
@@ -309,7 +309,8 @@ def worker_kvcheck(args, out, preflight, panel):
 
     def full_logits(candidate, ids):
         with torch.no_grad():
-            return model['logits'](model['hidden'](candidate, ids, False)[:, -1:])
+            tokens = torch.tensor(ids, device='cuda', dtype=torch.long)
+            return model['logits'](model['hidden'](candidate, tokens, False)[:, -1:])
 
     # The shortest row of each direction: my-zh is panel row 0, zh-my is panel row 8.
     probe = {'BASE': [0, 8], 'B01': [0, 8]}
