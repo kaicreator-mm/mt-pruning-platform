@@ -1,13 +1,15 @@
 """R38-R6 B01: derive the continued-training results of both arms and their checkpoints.
 
-Usage: analyze_stage.py OUT_DIR STAGE_PANEL_VERSION R5_TRAIN_BATCH R5_BEST_GENERATION
+Usage: analyze_stage.py OUT_DIR STAGE_PANEL_VERSION BASE_PROBE_BATCH R5_BEST_GENERATION
                          TRAIN_BATCH,TRAIN_BATCH GENERATION_BATCH [...]
 
 Every TRAIN_BATCH is one arm, as one training batch or as `first+continuation` segments of
-one chain; every GENERATION_BATCH evaluates one arm checkpoint with the BASE and B01 arms
-in the same lease. Against the R5 generation of the best checkpoint the script also pairs
-each arm checkpoint directly (candidate against candidate). Raw text is written only to
-files named *-v100-only.json; the output directory must not exist.
+one chain, starting from the R5 candidate; every GENERATION_BATCH evaluates one arm
+checkpoint with the BASE and B01 arms in the same lease. BASE_PROBE_BATCH is an R5 batch
+whose run measured the BASE probe; R5_BEST_GENERATION is the generation of the R5
+candidate. Against that generation the script also pairs each arm checkpoint directly
+(candidate against candidate). Raw text is written only to files named *-v100-only.json;
+the output directory must not exist.
 """
 import json
 import sys
@@ -20,6 +22,7 @@ for _p in (HERE.parents[1] / 'r38_r5' / 'b01',):
         sys.path.insert(0, str(_p))
 
 import analyze_run
+import b01_worker
 
 DIRECTIONS = ('my-zh', 'zh-my')
 
@@ -138,22 +141,31 @@ def versus(out, name, step, r5_best, generation, panel_rows):
 
 
 def main():
-    out_name, panel_version, r5_train, r5_best_name, train_batches, generations = (
+    out_name, panel_version, base_probe_batch, r5_best_name, train_batches, generations = (
         sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(','), sys.argv[6:])
     out = Path(ROOT / out_name)
     if out.exists():
         raise SystemExit('output exists; no replay')
     preflight = load(ROOT / ('r38-r6-b01-stage-panel-v%s' % panel_version) / 'preflight.json')
-    base_probe = load(ROOT / r5_train / 'run' / 'BASE' / 'probe.json')
-    panel_rows = load(ROOT / 'r38-r5-b01-panel-v1' / 'panel.json')['rows']['generation']
+    panel, panel_preflight = b01_worker.load_panel()
+    panel_rows = panel['rows']['generation']
+    base_probe = load(ROOT / base_probe_batch / 'run' / 'BASE' / 'probe.json')
+    r5_best = ROOT / r5_best_name
+    # The R5 candidate the arms started from: the generation says which batch wrote it.
+    best_receipt = load(r5_best / 'worker_receipt.json')
+    if (preflight['start_checkpoint']['step'] != best_receipt['checkpoint_step']
+            or preflight['start_checkpoint']['sha256'] != best_receipt['checkpoint_sha256']):
+        raise SystemExit('the stage panel was built for another R5 candidate')
+    r5_best_probe = load(ROOT / best_receipt['checkpoint_source'] / 'run' / 'B01'
+                         / ('probe-%03d.json' % best_receipt['checkpoint_step']))
     out.mkdir(mode=0o700)
     arms = {}
     for batch in train_batches:
         # `first+continuation`: the last segment's receipt speaks for the chain.
         name = load(ROOT / batch.split('+')[-1] / 'worker_receipt.json').get('arm')
-        r5_best_probe = load(ROOT / r5_train / 'run' / 'B01' / 'probe-128.json')
+        if load(ROOT / batch.split('+')[-1] / 'worker_receipt.json')['start_step'] != best_receipt['checkpoint_step']:
+            raise SystemExit('%s does not start from the R5 candidate' % batch)
         arms[name] = arm(out, name, batch, base_probe, r5_best_probe)
-    r5_best = ROOT / r5_best_name
     generations_summary = {}
     for name in generations:
         generation = ROOT / name
