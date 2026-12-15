@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -16,6 +17,7 @@ import b01_worker
 TRAINED_BY = 'aed768028e74e52be96aed7f987e2e46fb7d8cb9'
 WORKER = '0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f'
 CHECKPOINT = b'checkpoint-bytes'
+DRIVER = (b01_worker.HERE / 'b01_driver.py').read_bytes()
 
 
 def sha(raw):
@@ -56,13 +58,16 @@ class RecoveryTests(unittest.TestCase):
     def write(self, path, value):
         path.write_text(json.dumps(value), encoding='utf-8')
 
-    def deploy(self, commit, changed=None):
-        """The deployed source of the commit that trained the checkpoint."""
+    def deploy(self, commit, changed=None, driver=None):
+        """The deployed source of the commit that trained the checkpoint. `changed` marks a
+        module with different bytes; `driver` replaces the driver file."""
         deployed = self.root / ('r38-r5-b01-source-' + commit[:8]) / 'scripts' / 'r38_r5' / 'b01'
         deployed.mkdir(parents=True)
         for name in b01_worker.TRAINING_CODE:
             data = (b01_worker.HERE / name).read_bytes()
             (deployed / name).write_bytes(data + b'\n# changed\n' if name == changed else data)
+        (deployed / 'b01_driver.py').write_bytes(
+            driver if driver is not None else (b01_worker.HERE / 'b01_driver.py').read_bytes())
 
     def test_terminal_chain_reads_its_worker_receipt(self):
         self.write(self.source / 'worker_receipt.json', {
@@ -93,13 +98,26 @@ class RecoveryTests(unittest.TestCase):
     def test_interrupted_chain_needs_identical_training_code(self):
         self.write(self.chain_path, self.chain)
         self.write(self.arm / 'reload-096.json', self.reload)
-        with self.assertRaisesRegex(RuntimeError, 'not a training batch of this source commit'):
-            b01_worker.resolved_resume(self.resume)  # no deployed source of that commit
-        self.deploy(TRAINED_BY, changed='b01_driver.py')
-        with self.assertRaisesRegex(RuntimeError, 'not a training batch of this source commit'):
-            b01_worker.resolved_resume(self.resume)
+        refused = 'not a training batch of this source commit'
+        with self.assertRaisesRegex(RuntimeError, refused):
+            b01_worker.resolved_resume(self.resume)  # nothing deployed of that commit
+        for changed, driver in (
+                ('adapter.py', None), ('model.py', None),
+                (None, DRIVER.replace(b'MAX_GRAD_NORM = 1.0', b'MAX_GRAD_NORM = 0.5'))):
+            self.deploy(TRAINED_BY, changed=changed, driver=driver)
+            with self.assertRaisesRegex(RuntimeError, refused):
+                b01_worker.resolved_resume(self.resume)
+            shutil.rmtree(self.root / ('r38-r5-b01-source-' + TRAINED_BY[:8]))
+        # Comments, and code that only generates, may differ from the interrupted commit.
+        for driver in (DRIVER + b'\n# a comment\n',
+                       DRIVER.replace(b'    target = Path(target)\n',
+                                      b'    target = Path(target)\n    print("margin code")\n')):
+            self.deploy(TRAINED_BY, driver=driver)
+            resume, trained_by = b01_worker.resolved_resume(self.resume)
+            self.assertEqual((resume['sha256'], trained_by), (sha(CHECKPOINT), TRAINED_BY))
+            shutil.rmtree(self.root / ('r38-r5-b01-source-' + TRAINED_BY[:8]))
         self.deploy('1199999999999999999999999999999999999999')  # another commit is irrelevant
-        with self.assertRaisesRegex(RuntimeError, 'not a training batch of this source commit'):
+        with self.assertRaisesRegex(RuntimeError, refused):
             b01_worker.resolved_resume(self.resume)
 
     def test_evidence_must_match_the_file_and_an_ended_chain(self):

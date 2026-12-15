@@ -358,7 +358,8 @@ def main():
     args = parser.parse_args()
     if args.mode == 'preflight':
         preflight()
-    elif args.mode == 'controller':
+        return
+    if args.mode == 'controller':
         raise SystemExit(controller(args))
     try:
         raise SystemExit(0 if worker(args) else 4)
