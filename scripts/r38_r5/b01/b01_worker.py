@@ -38,7 +38,8 @@ LR, WEIGHT_DECAY = 0.0001, 0.01
 CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v3'}
+BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v3',
+           'moecheck': 'r38-r5-b01-moecheck-v1'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH = BATCHES['train']
 KVCHECK_BATCH = BATCHES['kvcheck']
@@ -134,9 +135,15 @@ def b01_steps():
             'checkpoint_every': b01_driver.CHECKPOINT_EVERY}
 
 
-def make_hidden(model):
-    """Full-prefix forward: pristine BASE blocks or four selected Adapter sites."""
+def make_hidden(model, grouped=False):
+    """Full-prefix forward: pristine BASE blocks or four selected Adapter sites.
+
+    With `grouped`, routed blocks dequantize their expert banks once per call
+    (fast_moe.grouped_moe); the arithmetic is that of the pinned forward.
+    """
     import torch
+    import fast_moe
+    import kv_generate
     from i60_gguf_linear import decode
     from model import run_blocks
 
@@ -144,16 +151,26 @@ def make_hidden(model):
         u, v = z.chunk(2, -1)
         return z * c + torch.cat((-v, u), -1) * s
 
+    def experts(mlp, value):
+        return fast_moe.grouped_moe(mlp, value, decode)
+
     def hidden(adapter, ids, training):
         context = contextlib.nullcontext() if training else torch.no_grad()
         with context:
             packed = model.emb[ids.reshape(-1)].contiguous()
             x = decode(packed, model.emb_kind).reshape(1, -1, WIDTH)
-            if adapter is None:
+            if not grouped:
+                if adapter is None:
+                    for block in model.blocks:
+                        x = block(x)
+                else:
+                    x = run_blocks(model.blocks, x, adapter, LAYERS, rot, training=training)
+            elif adapter is None:
                 for block in model.blocks:
-                    x = block(x)
+                    x = kv_generate.prefill_block(block, x, None, kv_generate.ROPE_THETA, experts)[0]
             else:
-                x = run_blocks(model.blocks, x, adapter, LAYERS, rot, training=training)
+                x = fast_moe.run_blocks(model.blocks, x, adapter, LAYERS, rot, training=training,
+                                        decode=decode, block_forward=kv_generate.prefill_block)
             return model.norm(x)
     return hidden
 
@@ -343,6 +360,68 @@ def worker_kvcheck(args, out, preflight, panel):
     return receipt
 
 
+def worker_moecheck(args, out, preflight, panel):
+    """On-GPU check that grouped expert dequantization reproduces the pinned forward and
+    the adapter gradients, with the wall time of one micro-sample for each path."""
+    import torch
+    from response_ce import response_ce
+    model = build_model()
+    checkpoint, record = trained_checkpoint(args)
+    state = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    if state['adapter_identity'] != record['adapter_identity']:
+        raise RuntimeError('validation checkpoint identity mismatch')
+
+    def micro(hidden, row):
+        guard_from_lease(args.batch)()
+        adapter = new_adapter('cuda')
+        adapter.load_state_dict(state['adapter'], strict=True)
+        ids = torch.tensor(row['ids'], device='cuda', dtype=torch.long)
+        torch.cuda.synchronize()
+        started = time.monotonic()
+        loss = response_ce(hidden(adapter, ids, True), ids, row['start'], model['logits'],
+                           chunk=8, training=True)
+        loss.backward()
+        torch.cuda.synchronize()
+        gradients = {name: p.grad.detach().float().cpu().clone()
+                     for name, p in adapter.named_parameters()}
+        return float(loss), gradients, time.monotonic() - started
+
+    pinned, grouped = make_hidden(model), make_hidden(model, grouped=True)
+    records = []
+    status = 'GROUPED_MOE_BITWISE_EQUAL_TO_PINNED'
+    for index, row in enumerate(panel['rows']['train'][:args.moe_samples]):
+        reference, candidate = micro(pinned, row), micro(grouped, row)
+        same_loss = reference[0] == candidate[0]
+        same_gradients = all(torch.equal(reference[1][name], candidate[1][name]) for name in reference[1])
+        worst = max(float((reference[1][name] - candidate[1][name]).abs().max()) for name in reference[1])
+        if not (same_loss and same_gradients):
+            status = 'GROUPED_MOE_DIFFERS_FROM_PINNED_DO_NOT_USE'
+        records.append({
+            'index': index, 'direction': row['direction'],
+            'token_record_sha256': row['token_record_sha256'], 'tokens': len(row['ids']) - row['start'],
+            'pinned_loss': reference[0], 'grouped_loss': candidate[0], 'same_loss': same_loss,
+            'same_gradients': same_gradients, 'max_gradient_abs_diff': worst,
+            'pinned_seconds': reference[2], 'grouped_seconds': candidate[2],
+            'memory_mib': {'allocated': torch.cuda.max_memory_allocated() >> 20,
+                           'reserved': torch.cuda.max_memory_reserved() >> 20}})
+        print(json.dumps(records[-1]), flush=True)
+    report = {
+        'status': status, 'batch': args.batch, 'source_commit': args.source_commit,
+        'fast_moe_sha256': sha256_file(HERE / 'fast_moe.py'),
+        'kv_generate_sha256': sha256_file(HERE / 'kv_generate.py'),
+        'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
+        'checkpoint_sha256': record['sha256'], 'records': records,
+        'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
+                   'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
+        'promotion_eligible': False}
+    write_new(out / 'moecheck.json', report)
+    receipt = dict(report, records=len(records),
+                   mean_pinned_seconds=sum(r['pinned_seconds'] for r in records) / len(records),
+                   mean_grouped_seconds=sum(r['grouped_seconds'] for r in records) / len(records))
+    write_new(out / 'worker_receipt.json', receipt)
+    return receipt
+
+
 def worker_generate(args, out, preflight, panel):
     import torch
     import b01_driver
@@ -410,6 +489,8 @@ def worker(args):
         receipt = worker_train(args, out, preflight, panel)
     elif args.phase == 'generate':
         receipt = worker_generate(args, out, preflight, panel)
+    elif args.phase == 'moecheck':
+        receipt = worker_moecheck(args, out, preflight, panel)
     else:
         receipt = worker_kvcheck(args, out, preflight, panel)
     print(json.dumps(receipt, sort_keys=True), flush=True)
@@ -445,7 +526,7 @@ def controller(args):
                '--decoder', args.decoder, '--step', str(args.step),
                '--resume-from', args.resume_from, '--resume-step', str(args.resume_step),
                '--reference-generation', args.reference_generation,
-               '--probe-steps', str(args.probe_steps)]
+               '--probe-steps', str(args.probe_steps), '--moe-samples', str(args.moe_samples)]
     try:
         rc = subprocess.run(command).returncode
         release = fresh_release(batch, before)
@@ -468,7 +549,8 @@ def main():
     sub = parser.add_subparsers(dest='mode', required=True)
     for name in ('controller', 'worker'):
         p = sub.add_parser(name)
-        p.add_argument('--phase', required=True, choices=('train', 'generate', 'kvcheck'))
+        p.add_argument('--phase', required=True,
+                       choices=('train', 'generate', 'kvcheck', 'moecheck'))
         p.add_argument('--source-commit', required=True)
         p.add_argument('--arms', default='BASE,B01')
         p.add_argument('--decoder', default='full', choices=('full', 'kv'))
@@ -477,6 +559,7 @@ def main():
         p.add_argument('--resume-step', type=int, default=0, choices=(0,) + CHECKPOINT_STEPS[:-1])
         p.add_argument('--reference-generation', default=REFERENCE_GENERATION)
         p.add_argument('--probe-steps', type=int, default=12)
+        p.add_argument('--moe-samples', type=int, default=2)
         if name == 'controller':
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
@@ -490,10 +573,10 @@ def main():
             raise SystemExit('resume needs both a source batch and a checkpoint step')
         if args.decoder != 'full':
             raise SystemExit('training does not take a decoder')
-    elif args.phase == 'kvcheck':
+    elif args.phase in ('kvcheck', 'moecheck'):
         args.arms = []
         if args.decoder != 'full' or args.resume_step:
-            raise SystemExit('kvcheck takes no decoder and no resume step')
+            raise SystemExit('validation phases take no decoder and no resume step')
     elif args.decoder == 'kv' and args.arms != ['BASE', 'B01']:
         # A cached run must measure its own control: ties resolve differently per decoder.
         raise SystemExit('cached generation needs the BASE and B01 arms in one lease')

@@ -123,6 +123,10 @@ class DriverTests(unittest.TestCase):
                 self.assertGreater(generation['generation_tokens_per_second'], 0)
                 self.assertEqual(generation['decoder'], 'full_prefix')
                 self.assertIsNone(generation['decoder_stats'])
+                # One leading-logit gap per generated token, kept with the token ids.
+                self.assertEqual(len(generation['top2_margins']), generation['generated_tokens'])
+                self.assertEqual(len(generation['generated_ids']), generation['generated_tokens'])
+                self.assertEqual(generation['min_top2_margin'], min(generation['top2_margins']))
 
     def test_explicit_resume_reproduces_the_uninterrupted_run(self):
         rows = make_rows()

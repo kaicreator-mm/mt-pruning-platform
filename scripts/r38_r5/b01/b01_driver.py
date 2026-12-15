@@ -203,7 +203,7 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
         cap = row.get('generation_cap')
         if cap is None:
             cap = default_generation_cap(row)
-        prefix, new = list(row['ids'][:row['start']]), []
+        prefix, new, margins = list(row['ids'][:row['start']]), [], []
         write(target / f'gen-{index:02d}.attempt.json', {
             'arm': name, 'token_record_sha256': row['token_record_sha256'],
             'direction': row['direction'], 'cap': cap, 'decoder': decoder,
@@ -221,6 +221,10 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
                     z = cache.step(new[-1]) if new else cache.prefill(prefix, adapter)
                 if not bool(torch.isfinite(z).all()):
                     raise RuntimeError('nonfinite generation logits')
+                # Gap between the two leading logits: a small gap marks a tie, where any
+                # numerically equivalent decoder may pick the other token.
+                leading = z.detach().float().topk(2, dim=-1).values[0, 0]
+                margins.append(float(leading[0] - leading[1]))
                 new.append(int(z.argmax(-1).item()))
                 if new[-1] == eos:
                     break
@@ -236,6 +240,9 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
             'reference_tokens': row.get('reference_tokens'),
             'cap': cap, 'generated_tokens': len(new),
             'generated_ids_sha256': digest_ids(new),
+            # Token ids and per-step margins stay with the raw text on V100 and Drive.
+            'generated_ids': list(new), 'top2_margins': margins,
+            'min_top2_margin': min(margins) if margins else None,
             'eos': new[-1] == eos, 'capped': len(new) == cap and new[-1] != eos,
             'elapsed_seconds': time.monotonic() - started,
             'generation_tokens_per_second': len(new) / (time.monotonic() - started),

@@ -2,10 +2,12 @@
 
 The prompt is processed with the same operation sequence as the full-prefix path; each new
 token then attends to stored per-layer keys and values instead of recomputing the prefix.
-The MoE block is called unchanged. Numerical agreement with full-prefix decoding is an
-empirical property of the hardware and must be verified before use: `validate_decoder`
-compares cached outputs with reference full-prefix outputs and records per-step logit
-deviations. Nothing here confers promotion authority.
+Routed MoE blocks run fast_moe.grouped_moe, whose arithmetic is that of the pinned
+forward with the expert banks dequantized once per call. Numerical agreement with
+full-prefix decoding is an empirical property of the hardware and must be verified before
+use: `validate_decoder` compares cached outputs with reference full-prefix outputs,
+records per-step logit deviations and locates the first differing token of every
+divergent row. Nothing here confers promotion authority.
 """
 import hashlib
 import json
@@ -13,6 +15,8 @@ import math
 import time
 
 import torch
+
+import fast_moe
 
 ROPE_THETA = 11158840.0
 
@@ -40,46 +44,18 @@ def geometry(block):
     return head_dim, q_heads, kv_heads, q_heads // kv_heads
 
 
-TOP_K, ROUTING_SCALE = 8, 2.826  # pinned i61 MoE routing constants
 TIE_EPSILON = 0.25  # logit units; about eight float16 steps of a logit near 40
 
-
-def moe_single_token(mlp, x, decode, *, top_k=TOP_K, scale=ROUTING_SCALE):
-    """The pinned MoE forward for one token with the same arithmetic and accumulation order.
-
-    The only change is that the expert banks of one operation are dequantized in a single
-    call instead of once per expert; dequantization is row-wise, so the weights are
-    bit-identical and the per-expert products keep their shapes.
-    """
-    shape = x.shape
-    v = x.reshape(-1, mlp.router.shape[1])
-    p = torch.nn.functional.linear(v.float(), mlp.router).sigmoid()
-    ids = (p + mlp.bias).topk(top_k, dim=-1, sorted=False).indices
-    weights = p.gather(1, ids)
-    weights = weights / (weights.sum(-1, keepdim=True) + 1e-20) * scale
-    order = ids.unique().tolist()
-    banks = {}
-    for name in ('gate', 'up', 'down'):
-        bank = getattr(mlp, name)
-        rows = bank.packed[order]  # (selected experts, output rows, packed bytes)
-        banks[name] = decode(rows.reshape(-1, rows.shape[-1]), bank.kind, v.dtype).reshape(
-            len(order), rows.shape[1], -1)
-    z = torch.zeros_like(v)
-    for slot, expert in enumerate(order):
-        row, position = torch.where(ids == expert)
-        u = v[row]
-        y = torch.nn.functional.linear(
-            torch.nn.functional.silu(torch.nn.functional.linear(u, banks['gate'][slot]))
-            * torch.nn.functional.linear(u, banks['up'][slot]), banks['down'][slot])
-        z.index_add_(0, row, (y * weights[row, position, None]).to(v.dtype))
-    return (z + mlp.shared(v)).reshape(shape)
+# Same arithmetic as the pinned MoE forward with the expert banks dequantized once per call.
+moe_single_token = fast_moe.grouped_moe
 
 
-def prefill_block(block, x, hook, theta=ROPE_THETA):
+def prefill_block(block, x, hook, theta=ROPE_THETA, experts=None):
     """The pinned block forward, optionally with a post-o pre-residual hook.
 
     Also returns the rotated keys and the values (grouped heads, not repeated) so that
-    later tokens can attend to this prefix without recomputing it.
+    later tokens can attend to this prefix without recomputing it. `experts(mlp, x)`, when
+    given, replaces the MoE forward of routed blocks; dense blocks use their own module.
     """
     head_dim, q_heads, kv_heads, repeat = geometry(block)
     b, n, width = x.shape
@@ -100,7 +76,9 @@ def prefill_block(block, x, hook, theta=ROPE_THETA):
     if projected.shape != x.shape or projected.dtype != x.dtype:
         raise ValueError('attention output geometry')
     x = x + (projected if hook is None else hook(projected))
-    return x + block.mlp(block.n2(x)), k, v
+    normed = block.n2(x)
+    routed = experts is not None and hasattr(block.mlp, 'router')
+    return x + (experts(block.mlp, normed) if routed else block.mlp(normed)), k, v
 
 
 def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA, experts=None):
@@ -173,7 +151,8 @@ class KVDecoder:
         with torch.no_grad():
             x = self._embed(prompt_ids)
             for index, block in enumerate(self.model.blocks):
-                x, keys, values = prefill_block(block, x, self._hook(index), self.theta)
+                x, keys, values = prefill_block(block, x, self._hook(index), self.theta,
+                                                self._experts)
                 self.cache.append((keys, values))
             logits = self.model.logits(self.model.norm(x[:, -1:]))
         if not bool(torch.isfinite(logits).all()):
