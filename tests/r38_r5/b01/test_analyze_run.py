@@ -114,13 +114,90 @@ class RungRuleTests(unittest.TestCase):
         flat = {'my-zh': {'mean_paired_delta': 0.0}, 'zh-my': {'mean_paired_delta': 0.0}}
         self.assertFalse(self.rules.paired_rules(flat, [])[name])  # not negative, but not positive
 
-    def test_the_512_gate_takes_a_flat_result_against_step_128_but_not_a_loss(self):
-        key = 'paired_chrfpp_not_negative_in_both_directions'
+    def test_losing_nothing_takes_a_flat_result_but_not_a_loss(self):
         flat = {'my-zh': {'mean_paired_delta': 0.0}, 'zh-my': {'mean_paired_delta': 0.75}}
-        self.assertEqual(self.rules.versus_rules(flat), {key: True})
+        self.assertTrue(self.rules.not_negative(flat))
         one_down = {'my-zh': {'mean_paired_delta': 3.0}, 'zh-my': {'mean_paired_delta': -0.5}}
-        self.assertEqual(self.rules.versus_rules(one_down), {key: False})
+        self.assertFalse(self.rules.not_negative(one_down))
+        self.assertFalse(self.rules.not_negative({'my-zh': {'mean_paired_delta': None},
+                                                  'zh-my': {'mean_paired_delta': 1.0}}))
 
+
+class IncumbentTests(unittest.TestCase):
+    """The rule fixed on 2026-12-16 for the candidate of the ladder."""
+
+    def setUp(self):
+        import select_incumbent
+        self.select = select_incumbent
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.out = Path(self.tmp.name) / 'derived'
+        (self.out / 'repeat').mkdir(parents=True)
+
+    def review(self, classes):
+        """A bound review with the B01 classes of the 16 rows (eight per direction)."""
+        rows = [{'index': i, 'class_b01': c} for i, c in enumerate(classes)]
+        return {'directions': {'my-zh': {'rows': rows[:8]}, 'zh-my': {'rows': rows[8:]}},
+                'selection_rule_2_no_new_semantic_error': {'both': True}}
+
+    def generation(self, step, positive, against):
+        return {'selection_rule': {
+                    'rule_1_delta_not_negative_in_both_directions_and_positive_mean': positive,
+                    'rule_3_improved_pair_on_a_decisive_difference': positive,
+                    'rule_2_no_new_semantic_error': 'see the bound semantic review'},
+                'versus_earlier': {('%d' % earlier): {'loses_nothing_on_the_metric': ok}
+                                   for earlier, ok in against.items()}}
+
+    def test_the_incumbent_moves_only_to_a_positive_checkpoint_that_loses_nothing(self):
+        base = ['correct'] * 16
+        base[3] = 'major'                       # an error every checkpoint keeps
+        def write(step, classes):
+            (self.out / 'repeat' / ('semantic-review-s%03d.json' % step)).write_text(
+                json.dumps(self.review(classes)), encoding='utf-8')
+        write(128, base)
+        worse = list(base)
+        worse[5] = 'minor'                      # a new minor error against the incumbent
+        write(160, worse)
+        better = list(base)
+        better[3] = 'minor'                     # the old major error softened
+        for step in (192, 224, 256):
+            write(step, better)
+        (self.out / 'actual-results.json').write_text(json.dumps({
+            'start_step': 128, 'generation': {
+                'repeat-s160': self.generation(160, True, {128: True}),
+                'repeat-s192': self.generation(192, True, {128: True, 160: True}),
+                'repeat-s224': self.generation(224, False, {128: True, 160: True, 192: True}),
+                'repeat-s256': self.generation(256, True, {128: True, 160: True, 192: False, 224: True}),
+            }}), encoding='utf-8')
+        result = self.select.select(self.out)
+        chain = result['chain']
+        # 160: positive and flat against 128, but one row is worse than the incumbent's.
+        self.assertEqual((chain['160']['positive_candidate'], chain['160']['incumbent_before'],
+                          chain['160']['rows_with_a_worse_class_than_the_incumbent'],
+                          chain['160']['becomes_incumbent']), (True, 128, [5], False))
+        # 192: positive, flat against 128 (still the incumbent) and no worse row.
+        self.assertEqual((chain['192']['incumbent_before'], chain['192']['becomes_incumbent']), (128, True))
+        # 224: loses nothing against 192 but is not a positive candidate.
+        self.assertEqual((chain['224']['incumbent_before'], chain['224']['positive_candidate'],
+                          chain['224']['becomes_incumbent']), (192, False, False))
+        # 256: positive, but a direction loses against the incumbent 192.
+        self.assertEqual((chain['256']['incumbent_before'],
+                          chain['256']['metric_not_negative_against_incumbent'],
+                          chain['256']['becomes_incumbent']), (192, False, False))
+        self.assertEqual(result['incumbent_step'], 192)
+        self.assertTrue(result['gate_to_the_next_rung'])   # 192 is positive and flat against 128
+        analyze_run.dump(self.out, 'incumbent.json', result)
+        with self.assertRaises(FileExistsError):           # the verdict is written once
+            analyze_run.dump(self.out, 'incumbent.json', result)
+
+    def test_a_checkpoint_without_a_bound_review_stops_the_selection(self):
+        (self.out / 'repeat' / 'semantic-review-s128.json').write_text(
+            json.dumps(self.review(['correct'] * 16)), encoding='utf-8')
+        (self.out / 'actual-results.json').write_text(json.dumps({
+            'start_step': 128, 'generation': {'repeat-s160': self.generation(160, True, {128: True})}}),
+            encoding='utf-8')
+        with self.assertRaisesRegex(SystemExit, 'no bound semantic review for step 160'):
+            self.select.select(self.out)
 
 if __name__ == '__main__':
     unittest.main()
