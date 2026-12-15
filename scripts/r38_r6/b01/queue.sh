@@ -80,7 +80,7 @@ if [ "${PREP:-1}" = "1" ]; then
   # Teacher-forced NLL of every stage row under two states (344 forward passes): about 40
   # minutes with the pinned forward, 15 to 20 with the grouped one (DIFFICULTY_EXTRA=--grouped).
   run_job difficulty "${DIFFICULTY_MINUTES:-170}" "${DIFFICULTY_TIMEOUT:-9900}" \
-      "${DIFFICULTY_EXTRA:-} --difficulty-version $DIFFICULTY_VERSION" || exit $?
+      "${DIFFICULTY_EXTRA:-} --version $DIFFICULTY_VERSION" || exit $?
   # The panel is built on the CPU from the finished probe; no lease is involved.
   PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
   PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
