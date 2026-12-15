@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/b01_worker.py", line 681, in main
+    raise SystemExit(worker(args))
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/b01_worker.py", line 573, in worker
+    receipt = worker_moecheck(args, out, preflight, panel)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/b01_worker.py", line 471, in worker_moecheck
+    reference, candidate = micro(pinned, row), micro(grouped, row)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/b01_worker.py", line 458, in micro
+    loss = response_ce(hidden(adapter, ids, True), ids, row['start'], model['logits'],
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/b01_worker.py", line 181, in hidden
+    x = fast_moe.run_blocks(model.blocks, x, adapter, LAYERS, rot, training=training,
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/fast_moe.py", line 69, in run_blocks
+    x = checkpoint(forward, x, use_reentrant=False) if training else forward(x)
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/site-packages/torch/_compile.py", line 32, in inner
+    return disable_fn(*args, **kwargs)
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py", line 632, in _fn
+    return fn(*args, **kwargs)
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/site-packages/torch/utils/checkpoint.py", line 496, in checkpoint
+    ret = function(*args, **kwargs)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/fast_moe.py", line 68, in forward
+    return block_forward(block, value, None, experts)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/kv_generate.py", line 68, in prefill_block
+    c, s = rope_tables(torch.arange(n, device=x.device, dtype=torch.float32), head_dim, theta, x.dtype)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-58b32a99/scripts/r38_r5/b01/kv_generate.py", line 30, in rope_tables
+    inv = 1. / (theta ** (torch.arange(0, head_dim, 2, device=positions.device,
+TypeError: unsupported operand type(s) for ** or pow(): 'function' and 'Tensor'

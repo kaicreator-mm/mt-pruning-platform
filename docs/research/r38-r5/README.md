@@ -81,8 +81,13 @@ ones. `kvcheck-v3` (queued) adds a step-by-step diagnosis of each divergent row.
 
 `fast_moe.grouped_moe` applies the same idea to training and prefill: the pinned MoE
 arithmetic with each expert bank dequantized once per call. Toy tests show bitwise-equal
-outputs, input gradients and adapter gradients through 48 checkpointed blocks; the
-`moecheck` phase (queued) records the comparison on the real model before use.
+outputs, input gradients and adapter gradients through 48 checkpointed blocks, but only
+for toy blocks wrapped in the tests' own four-argument lambdas. On the real model the
+block forward is `kv_generate.prefill_block`, which takes the expert function by keyword
+and returns `(x, keys, values)`; two launches failed on that signature before it was
+fixed (`b01/failed-attempts.json`). `run_blocks` now follows it (commit `e66dbbc9`) and a
+test calls the real function (commit `f24cbd5c`). The `moecheck` phase records the
+comparison on the real model before any use; its result is reported under B01 once run.
 
 Record: `experience/b00-cached-decoding-20261215.yaml`, evidence under `b00/`.
 
@@ -183,12 +188,12 @@ insufficient and the R38-R6 error-diagnosis branch starts from the evidence, not
 assumed gain.
 
 - `r38-r5-b01-train-v6` (source `aed76802`) runs the 128-step budget in one lease.
-- A sequential queue (`scripts/r38_r5/b01/queue.sh`, source `996c21a5`) then runs, in order
-  and each under its own no-replay lease: `moecheck-v1` (grouped expert dequantization
-  against the pinned forward on the real model), `kvcheck-v3` (final cached decoder with
-  first-divergence diagnosis), and cached BASE+B01 generation for the 64- and 128-step
-  checkpoints. It stops at the first failed chain and does not use the cache unless
-  `kvcheck-v3` reports every divergence on a top-2 tie.
+- A sequential queue (`scripts/r38_r5/b01/queue.sh`) then runs, in order and each under its
+  own no-replay lease: `kvcheck-v3` (final cached decoder with first-divergence
+  diagnosis) and cached BASE+B01 generation for the 64- and 128-step checkpoints. It
+  stops at the first failed chain and does not use the cache unless `kvcheck-v3` reports
+  every divergence on a top-2 tie. `moecheck-v3` follows from a source with the fixed
+  grouped-MoE path.
 - If the training lease ends the chain early, `recover_and_queue.sh` (source `d9076aac`)
   continues it under a new batch identity from the last completed checkpoint and runs the
   same queue against the continued chain (64-step checkpoint from the interrupted chain,
@@ -197,3 +202,19 @@ assumed gain.
   by one command.
 - The original K128 teacher answers the same development prompts in
   `docs/research/r38-r6` (A02) once this queue has ended.
+
+How the continuation went (2026-12-15, UTC):
+
+- `r38-r5-b01-train-v6` was ended by the host reboot after step 96; `r38-r5-b01-train-v8`
+  (source `f9ae3ac4`, lease from 12:22:04Z) continued it from step 64 and ended
+  `CHAIN_TERMINAL` at 13:49:36Z. Steps 65-67, computed in both chains, agree bit for bit
+  (loss, learning rate, gradient norm, adapter change norm, micro-samples).
+- The continuation waiter then tried to start the evaluation queue directly from the raw
+  git blob and failed with "Permission denied" (exit 126): deployed blobs carry no
+  execute bit. The GPU stayed idle for 39 minutes (13:49:36Z-14:28:48Z) until a queue was
+  armed by hand. Queue scripts are now started through `/usr/bin/bash`.
+- `moecheck-v1` (source `f9ae3ac4`) and `moecheck-v2` (source `58b32a99`) each failed
+  within seconds of the model being bound: the worker passed the binding dictionary where
+  the raw model was expected, then the expert function into the RoPE theta. Neither
+  produced a comparison. The evaluation queue that still carried the unfixed path is
+  stopped before it can claim `moecheck-v3`; that batch runs from source `f24cbd5c`.

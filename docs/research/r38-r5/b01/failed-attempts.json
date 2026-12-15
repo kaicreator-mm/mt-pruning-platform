@@ -101,8 +101,41 @@
       "stopped_at": "kvcheck reference forward after the first prefill; no comparison, no generation",
       "fix": "Build the token tensor in the reference forward (commit 1a3550fb); see experience/b00-cached-decoding-20261215.yaml",
       "raw_evidence": "../b00/kvcheck-v1/"
+    },
+    {
+      "batch": "r38-r5-b01-moecheck-v1",
+      "source_commit": "f9ae3ac4db5b14695625b7952bb0fa128ee55653",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "AttributeError: 'dict' object has no attribute 'emb'",
+      "stopped_at": "first pinned micro-sample, 18 s into the lease; after the model was bound, before any forward or comparison",
+      "cause": "The worker gave make_hidden the binding dictionary where the raw model was expected",
+      "fix": "model['hidden'] for the pinned path and make_hidden(model['model'], grouped=True) for the grouped path (commit 58b32a99)",
+      "gpu_use": "lease held for about 20 s; no comparison produced",
+      "raw_evidence": "failed/moecheck-v1.worker_error.log"
+    },
+    {
+      "batch": "r38-r5-b01-moecheck-v2",
+      "source_commit": "58b32a996335f868b1f50bcbb87bc96d474841d7",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "TypeError: unsupported operand type(s) for ** or pow(): 'function' and 'Tensor'",
+      "stopped_at": "first pinned prefill of the grouped path, 39 s into the lease; before any comparison",
+      "cause": "fast_moe.run_blocks passed the expert function positionally, so prefill_block received it as the RoPE theta. The CPU tests wrapped the toy blocks in four-argument lambdas and never exercised the real signature; the next test run then showed that prefill_block also returns (x, keys, values), which run_blocks did not unpack.",
+      "fix": "experts passed by keyword and the block output taken from the returned tuple (commits 0c78b1dc, e66dbbc9); a test calls the real prefill_block (commit f24cbd5c)",
+      "gpu_use": "lease held for about 40 s; no comparison produced",
+      "raw_evidence": "failed/moecheck-v2.worker_error.log"
     }
   ],
+  "queue_start_failure": {
+    "unit": "b01-recover-v4",
+    "time_utc": "2026-12-15T13:49:36Z",
+    "error": "queue.sh: Permission denied (exit 126)",
+    "cause": "recover_and_queue.sh started the evaluation queue by executing a raw git blob, and deployed blobs carry no execute bit",
+    "cost": "The GPU stayed idle for 39 minutes (13:49:36Z-14:28:48Z) after r38-r5-b01-train-v8 ended, until a queue was armed by hand",
+    "fix": "queue scripts are started through /usr/bin/bash; the deploy step sets the execute bit",
+    "lesson": "A waiter that follows a running chain should be checked end to end before the chain ends, not only while it is waiting"
+  },
   "waiter_unit_names": {
     "rule": "The shared lease counts every active unit named rNN-... as running MT work and refuses new batches while one is active, so a queue or waiter must run under another name.",
     "incidents": [

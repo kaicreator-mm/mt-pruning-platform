@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-f9ae3ac4/scripts/r38_r5/b01/b01_worker.py", line 680, in main
+    raise SystemExit(worker(args))
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-f9ae3ac4/scripts/r38_r5/b01/b01_worker.py", line 572, in worker
+    receipt = worker_moecheck(args, out, preflight, panel)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-f9ae3ac4/scripts/r38_r5/b01/b01_worker.py", line 470, in worker_moecheck
+    reference, candidate = micro(pinned, row), micro(grouped, row)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-f9ae3ac4/scripts/r38_r5/b01/b01_worker.py", line 458, in micro
+    loss = response_ce(hidden(adapter, ids, True), ids, row['start'], model['logits'],
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-f9ae3ac4/scripts/r38_r5/b01/b01_worker.py", line 169, in hidden
+    packed = model.emb[ids.reshape(-1)].contiguous()
+AttributeError: 'dict' object has no attribute 'emb'
