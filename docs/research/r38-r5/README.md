@@ -383,6 +383,18 @@ Rung 3 is training; no generation of a rung-3 checkpoint exists yet.
   candidate.
 - **End of the ladder.** After rung 4 the ladder ends at 512 whatever the result. R38-R6
   then starts from the incumbent, whichever step it is.
+- **Correction of the gate (2026-12-15 18:15Z, after the 256-step generation and before any
+  other rung-3 generation was evaluated).** The task's rule is that the ladder widens only
+  when the development evaluation shows a positive signal and no obvious semantic
+  degradation. The gate above was written more loosely ("a rung-3 checkpoint"), which
+  would let an intermediate checkpoint open a 512 rung that starts from the 256-step
+  checkpoint even when that one has degraded. The gate is therefore read on the rung's
+  end: rung 4 runs only if the 256-step checkpoint is itself a positive candidate that
+  loses nothing against B01@128. The 256-step checkpoint is not: paired chrF++ is below
+  BASE in both directions, one row gains a new major error (the direction of a gratitude
+  reversed) and one generation degenerates into a repeated word and hits the length cap.
+  The gate is closed. The incumbent rule above is unchanged and decides the R5 candidate
+  among 128, 160, 192, 224 and 256.
 - **Note on the starting incumbent.** B01@128 is the starting incumbent because it is the
   selection that was fixed and applied at rung 2 (a positive candidate by the three rules;
   the 64-step checkpoint failed rule 3). The incumbent rule was fixed afterwards and is not
