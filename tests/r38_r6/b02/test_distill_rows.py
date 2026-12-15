@@ -23,8 +23,8 @@ BOTH = (('distillation', 0.5), ('translation', 0.5))
 
 
 def source(key, direction, last):
-    ids = [1, key, 4, 5, last, EOS]
-    return {'ids': ids, 'start': 5, 'direction': direction, 'group': 'G%d' % key,
+    ids = [1, key, 4, 5, last, EOS]          # the prompt of four tokens, then the target
+    return {'ids': ids, 'start': 4, 'direction': direction, 'group': 'G%d' % key,
             'token_record_sha256': stage_rows.digest_ids(ids)}
 
 
