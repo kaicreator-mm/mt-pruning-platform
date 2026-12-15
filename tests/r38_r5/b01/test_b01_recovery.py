@@ -191,9 +191,10 @@ class LeaseAdmissionTests(unittest.TestCase):
 
         def found(*records, **changes):
             raw = earlier + ''.join(json.dumps(r) + '\n' for r in records).encode()
+            call = dict(return_code=75, release=None, ran=False)
+            call.update(changes)
             with mock.patch.object(b01_worker.l02_worker, 'lease_history', return_value=((1, 2), raw)):
-                return b01_worker.refused_request(
-                    'b', ((9, 9), earlier), return_code=75, release=None, ran=False, **changes)
+                return b01_worker.refused_request('b', ((9, 9), earlier), **call)
 
         self.assertEqual(found(refused), [refused])
         self.assertEqual(found()[0]['event'], 'LEASE_BUSY_UNRECORDED')  # a lock held by someone else
