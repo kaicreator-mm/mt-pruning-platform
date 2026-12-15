@@ -372,6 +372,11 @@ class ArmIdentityTests(unittest.TestCase):
         # Which rung wrote a checkpoint: the original chain before rung 3, then by its start.
         self.assertEqual([stage2_worker.rung_start_of(s) for s in (128, 160, 256, 320, 384, 512)],
                          [None, 128, 128, 256, 256, 256])
+        # The controller names batches without importing torch; the numbers are the driver's.
+        for start, (steps, interval) in stage2_worker.RUNG_STARTS.items():
+            config = stage2_driver.rung_config(start)
+            self.assertEqual((config['initial_optimizer_steps'], config['checkpoint_interval']),
+                             (steps, interval))
         self.assertEqual(stage2_worker.train_batch('repeat', 128, 1), 'r38-r5-b01-rung3-v1')
         self.assertEqual(stage2_worker.train_batch('repeat', 256, 2), 'r38-r5-b01-rung4-v2')
         self.assertEqual(stage2_worker.train_batch('uniform', 128, 3), 'r38-r6-b01-a1-uniform-v3')
@@ -443,7 +448,8 @@ class ResumeEvidenceTests(unittest.TestCase):
                 (source / 'run' / 'B01' / 'reload-192.json').write_text(json.dumps(record), encoding='utf-8')
                 (root / (source.name + '.chain_receipt.json')).write_text(json.dumps(chain), encoding='utf-8')
             args = SimpleNamespace(arm='curriculum', batch='r38-r6-b01-a2-curriculum-v2',
-                                   resume_from=source.name, resume_step=192, source_commit='c' * 40)
+                                   resume_from=source.name, resume_step=192, source_commit='c' * 40,
+                                   r5_step=128)
             old, stage2_worker.ROOT = stage2_worker.ROOT, root
             try:
                 write()

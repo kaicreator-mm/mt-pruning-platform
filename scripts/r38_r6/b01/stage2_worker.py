@@ -48,6 +48,7 @@ GENERATE_TEMPLATE = {'uniform': 'r38-r6-b01-generate-v1-a1-s%03d',
 START_STEP = 128                       # rung 3, and the stage unless a later checkpoint is the R5 best
 R5_STEPS = (128,) + tuple(range(160, 513, 32))     # R5 checkpoints a rung or the stage may start from
 RUNG_OF = {128: 3, 256: 4}             # the rungs of the ladder by their start step
+RUNG_STARTS = {128: (128, 32), 256: (256, 64)}     # a rung's updates and checkpoint interval
 STEPS = tuple(range(160, 513, 32))     # every checkpoint an arm can write
 RESUME_STEPS = tuple(range(160, 481, 32))          # every checkpoint but the last of an arm
 DIRECTIONS = ('my-zh', 'zh-my')
@@ -71,8 +72,12 @@ def torch_load(checkpoint):
 def checkpoints(arm, start_step):
     """The checkpoint steps of an arm that starts from R5 step `start_step`: four for a rung
     of the R5 ladder, two for a stage arm."""
-    config = stage2_driver.rung_config(start_step) if arm == 'repeat' else stage2_driver.STAGE
-    steps, interval = config['initial_optimizer_steps'], config['checkpoint_interval']
+    if arm == 'repeat':
+        if start_step not in RUNG_STARTS:
+            raise ValueError('no rung of the ladder starts from step %d' % start_step)
+        steps, interval = RUNG_STARTS[start_step]
+    else:
+        steps, interval = 128, 64
     return tuple(range(start_step + interval, start_step + steps + 1, interval))
 
 
@@ -164,6 +169,7 @@ def r5_start(args):
     """The verified R5 checkpoint a stage or a rung starts from, and the identities it is
     checked against. It is a checkpoint of the original chain (the R5 training configuration)
     or, for a later rung, the checkpoint of an earlier rung (the rung's arm and configuration)."""
+    import stage2_driver  # the worker side only; the controller never comes here
     checkpoint, record = b01_worker.trained_checkpoint(
         SimpleNamespace(resume_from=args.r5_batch, step=args.r5_step))
     if record['step'] != args.r5_step:
