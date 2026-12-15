@@ -6,16 +6,19 @@
 # A job is retried only while the GPU or the shared locks are busy (no claim is written in
 # that case); the queue stops at the first failed chain.
 #
-# The 128-update stage takes longer than the shared lease allows, so each arm runs as two
-# segments: updates 1-64 with `--stop-after 64 --version 1`, then updates 65-128 with
+# With the pinned forward the 128-update stage does not fit one lease; an arm then runs as
+# two segments: updates 1-64 with `--stop-after 64 --version 1`, then updates 65-128 with
 # `--version 2 --resume-from <the first segment's batch>`. The second segment also serves
-# when the first was ended early by the lease after its checkpoint; generation of the final
-# checkpoint then reads `--version 2`.
+# when a first one was ended early by the lease after its checkpoint; generation of the
+# final checkpoint then reads `--version 2`. With the grouped path an arm fits one segment.
 #
 # Usage: queue.sh SOURCE_DIR SOURCE_COMMIT R5_TRAIN_BATCH WAIT_FOR_RECEIPT_OR_EMPTY --
 #          "phase|minutes|timeout_s|extra arguments" ...
+# R5_STEP (default 128) names the checkpoint of R5_TRAIN_BATCH every job starts from: the
+# R5 candidate, whichever step of the ladder it is.
 set -u
 SRC="$1"; COMMIT="$2"; R5="$3"; WAIT="$4"
+R5_STEP="${R5_STEP:-128}"
 shift 4
 [ "${1:-}" = "--" ] || { echo "expected -- before jobs" >&2; exit 2; }
 shift
@@ -52,6 +55,7 @@ run_job() {
     log "start $phase ($extra)"
     # shellcheck disable=SC2086
     "$PY" -I -B "$WORKER" controller --phase "$phase" --source-commit "$COMMIT" --r5-batch "$R5" \
+        --r5-step "$R5_STEP" \
         --max-minutes "$minutes" --timeout-s "$timeout" $extra 2>"$ROOT/.r38-r6-b01-$phase-$$.stderr"
     rc=$?
     if [ "$rc" -eq 0 ]; then
@@ -80,8 +84,8 @@ if [ "${PREP:-1}" = "1" ]; then
   PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
   PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
   log "building stage panel v$PANEL_VERSION"
-  "$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --version "$PANEL_VERSION" \
-      || { log "stage panel failed; queue stops"; exit 4; }
+  "$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --r5-step "$R5_STEP" \
+      --version "$PANEL_VERSION" || { log "stage panel failed; queue stops"; exit 4; }
 else
   # A later queue trains and evaluates against a stage panel that already exists.
   PANEL_VERSION="${PANEL_VERSION:?set PANEL_VERSION when PREP=0}"
