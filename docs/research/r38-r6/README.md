@@ -96,6 +96,26 @@ lease each (cached decoder after `kvcheck-v4`), paired against BASE and against 
 best checkpoint (`analyze_stage.py`), then a semantic review of each arm against the R5
 best checkpoint. The curriculum is adopted only if A2 shows a gain over A1.
 
+Evaluation rule (fixed on 2026-12-16, before any arm ran; the checkpoints are those of
+the arm's start, start + 64 and start + 128, and the arm's result is its last one):
+
+- **Positive candidate** (against BASE, in the checkpoint's own lease): the three rules of
+  the R5 selection, unchanged: paired chrF++ delta not negative in either direction with a
+  positive mean, no new semantic error against BASE, and at least one improved pair on a
+  decisive first decision (margins above 0.25 on both arms).
+- **Improves on the R5 candidate A0**: a positive candidate that, against the generation of
+  A0, has paired chrF++ not negative in either direction with a positive mean, no row with
+  a worse semantic class than A0's, and at least one improved pair on a decisive decision.
+- **Curriculum adopted over uniform**: A2 improves on A0 and, against A1 at the same
+  update count, has paired chrF++ not negative in either direction, no row with a worse
+  semantic class, and at least one improved pair on a decisive decision. Otherwise the
+  uniform arm is reported if it improves on A0, and neither if none does.
+- The K128 teacher rows on the same 16 rows are reported next to every arm; a result that
+  does not reach the teacher is reported as the gap it is.
+- When A0 is the 128-step checkpoint, the end checkpoint of R5 rung 3 (the same recipe
+  continued for the same number of updates from the same start) is reported next to the
+  arms as the plain-continuation reference.
+
 Segments: the shared lease ends after 180 minutes. On the pinned forward the R5 chain took
 73 s per update, so 128 updates need about 156 minutes of optimizer work on top of the
 model load and the probes, more than one lease holds. With the grouped path (moecheck-v4:
