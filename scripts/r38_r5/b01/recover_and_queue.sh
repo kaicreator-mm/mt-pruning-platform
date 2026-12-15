@@ -66,4 +66,5 @@ for attempt in $(seq 120); do
   sleep 60
 done
 [ "$rc" -eq 0 ] || { log "recovery never ran rc=$rc"; exit "$rc"; }
-exec "$SRC/scripts/r38_r5/b01/queue.sh" "$SRC" "$COMMIT" "$ROOT/$CONTINUED.chain_receipt.json" -- "$@"
+# Raw git blobs carry no execute bit: start the queue through bash.
+exec /usr/bin/bash "$SRC/scripts/r38_r5/b01/queue.sh" "$SRC" "$COMMIT" "$ROOT/$CONTINUED.chain_receipt.json" -- "$@"
