@@ -54,7 +54,11 @@ def preflight(args):
     _, _, loaded = stage2_driver.load_start(
         b01_worker.new_adapter('cpu'), source['path'], expected_sha256=source['sha256'],
         expected_step=source['step'], stage1_config_sha256=start['training_config_sha256'],
-        stage1_dataset_sha256=preflight['panel_sha256'], source_commit=args.source_commit,
+        # As run_stage loads it: a start is bound to the R5 panel it was trained on, a
+        # segment checkpoint of a stage arm to the stage panel.
+        stage1_dataset_sha256=(start['dataset_manifest_sha256'] if resume is None
+                               else preflight['panel_sha256']),
+        source_commit=args.source_commit,
         model_identity=identity, lr=b01_worker.LR, weight_decay=b01_worker.WEIGHT_DECAY,
         stage_arm=None if resume is None else args.arm, stage_config_sha256=b01_driver.digest(config),
         start_source_commit=start.get('source_commit'), start_stage_arm=start.get('stage_arm'))
