@@ -173,6 +173,65 @@ stage, bit for bit. A test also covers what a first lease would have hit: the fr
 identity in a checkpoint is process-specific, so a stage start written by another process
 is compared on its process-independent part.
 
+## B02 — selective multi-teacher distillation (designed 2026-12-15, before any run)
+
+Written at 20:28Z on 2026-12-15 (V100 time), while A2 was in its 9th update: no B02 batch had
+run and only the code named below existed.
+
+**Starting point S**: the result model of B01 under the rule above — the R5 candidate B01@128
+when no arm improves on it, otherwise the last checkpoint of the reported arm.
+
+**Teachers.** Two, on the same 110 ALT110 training sources: the human reference (ALT), and the
+original K128, whose greedy output for every training prompt is captured once together with
+its distribution over the top-8 tokens at every position (`scripts/r38_r6/b02/teacher_logprobs.py`,
+batch `r38-r6-b02-teacher-logprobs-v1`; no development row is requested). The rows of the
+sources where the teacher differs from the reference are the teacher-token rows of the frozen
+stage panel v1 (the same 172 token records); a row that carries the teacher's tokens also
+carries that distribution.
+
+**Supervision** (`scripts/r38_r6/b02/distill_driver.py`): a micro-sample is one forward pass with
+one or two terms — `translation` (response cross-entropy on the reference) and `distillation`
+(output distillation against the teacher's top-8 distribution on the teacher's own tokens,
+temperature 1); a sample's coefficients sum to one. Every arm: 128 updates of four samples, two
+per direction, every source about equally often, the B01 learning-rate schedule (0.3 × the R5
+peak, six warmup updates, cosine), verified checkpoints at +64 and +128. The arms differ only
+in what supervises a source's draw:
+
+| Arm | Batch | Teacher equals the reference | Teacher differs from it |
+|---|---|---|---|
+| K1 `teacher`: the single teacher K128 | `r38-r6-b02-k1-teacher-v1` | distillation | distillation |
+| R2 `reference`: the control without distillation | `r38-r6-b02-r2-reference-v1` | translation | translation |
+| S3 `selected`: the teacher chosen by a sample attribute | `r38-r6-b02-s3-selected-v1` | distillation | translation when the source contains a digit, else distillation |
+| M4 `mixed`: both teachers | `r38-r6-b02-m4-mixed-v1` | translation 0.5 + distillation 0.5 | translation and distillation on alternate draws |
+
+The attribute of S3 is fixed here: a source with a digit takes the human reference, because a
+number has to survive exactly and the reference is the authority for content. The two sources
+without a complete teacher output are drawn only as reference rows in R2, S3 and M4, and not
+at all in K1. R2 is not the uniform arm of B01 again: that arm also drew the hard teacher-token
+rows (184 of its 512 samples); R2 has none.
+
+**Hypotheses.** H-K1: output distillation from K128 on the training sources improves on S where
+supervised training on the same sources (B01) did not. H-R2: the reference alone at the B01
+schedule does not improve on S (the control). H-S3: choosing the teacher by the digit attribute
+beats the single teacher. H-M4: mixing both teachers beats either.
+
+**Evaluation rule** (the same three R5 rules and the same reading of "decisive" as B01):
+
+- The last checkpoint of every arm (+128) is generated with BASE in its own lease (cached
+  decoder, the batch's own BASE control). The middle checkpoint (+64) is generated and reported
+  too, with its paired numbers; the decision reads the last one.
+- **Improves on S**: a positive candidate against BASE that, against the generation of S, has
+  paired chrF++ not negative in either direction with a positive mean, no row with a worse
+  semantic class than S's, and an improved pair on a decisive decision.
+- Each arm is reported on its own: the four comparisons of the task. An arm that improves on S is
+  a retained component. When more than one improves on S, the R6 current model is the one with
+  the largest mean of its two paired deltas against S, and the pairwise results among the
+  improving arms are reported next to it. When none improves on S, S stays the R6 current model
+  and that is reported as it is.
+- The semantic review covers the last checkpoint of every arm against BASE and S, under the
+  standards of the R5 ladder; the K128 teacher on the same rows is reported next to every arm.
+- The selection is applied by code that is committed before any B02 generation exists.
+
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
 One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
