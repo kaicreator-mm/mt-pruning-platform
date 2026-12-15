@@ -46,7 +46,7 @@ def fixture():
     a, b, c = source(11, 'my-zh', 21), source(15, 'my-zh', 22), source(12, 'my-zh', 23)
     d, e = source(14, 'zh-my', 24), source(13, 'zh-my', 25)
     teacher_a, teacher_c = teacher_row(a, [31, 32, EOS], 'teacher_corrections'), teacher_row(c, [33, 34, EOS], 'persistent_errors')
-    stage = ([dict(row, pool='retention', origin='ALT_REFERENCE') for row in (b, e)]
+    stage = ([dict(row, pool='retention', origin='ALT_REFERENCE') for row in (b, e, d)]
              + [dict(a, pool='teacher_corrections', origin='ALT_REFERENCE'),
                 dict(c, pool='persistent_errors', origin='ALT_REFERENCE'), teacher_a, teacher_c])
     cache = {a['token_record_sha256']: entry([31, 32, EOS]), c['token_record_sha256']: entry([33, 34, EOS]),
