@@ -228,6 +228,58 @@ class KVTests(unittest.TestCase):
         self.assertEqual(report['arms']['BASE']['identical_rows'], 1)
         self.assertFalse(report['rows'][0]['identical_to_full_prefix'])
 
+    def test_validate_decoder_diagnoses_a_real_divergence(self):
+        layers = (0, 1, 2, 3)
+        rows = [{'ids': [1, 5, 2, 9, 4, 7], 'start': 6, 'generation_cap': 8,
+                 'direction': 'my-zh', 'token_record_sha256': 'a'}]
+        adapters = {'BASE': None}
+        reference = {'BASE': {'a': kv_generate.digest_ids(
+            full_greedy(self.model, rows[0]['ids'], None, layers, 8))}}
+        logits = lambda a, ids: full_prefix(self.model, ids, a, layers)
+
+        def forced_decoder():
+            # Third generated token of every decode (the check itself and its diagnosis):
+            # the cached path demotes its leading logit by a wide margin.
+            decoder, state = self.decoder(layers), {'n': 0}
+            prefill, step = decoder.prefill, decoder.step
+
+            def counting_prefill(*args, **kwargs):
+                state['n'] = 0
+                return prefill(*args, **kwargs)
+
+            def forced(token):
+                z = step(token)
+                state['n'] += 1
+                if state['n'] == 2:
+                    z = z.clone()
+                    z[0, 0, int(z.argmax(-1))] -= 5.0
+                return z
+            decoder.prefill, decoder.step = counting_prefill, forced
+            return decoder
+
+        cases = ((forced_decoder(), logits, kv_generate.TIE_EPSILON, 'NOT_A_TIE',
+                  'KV_CACHE_DIVERGENCE_DO_NOT_USE'),
+                 (forced_decoder(), logits, 100.0, 'TOP2_TIE',
+                  'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES'))
+        for decoder, full_logits, epsilon, kind, status in cases:
+            report = kv_generate.validate_decoder(
+                decoder, rows, reference, adapters=adapters, full_logits=full_logits, eos=EOS,
+                check=lambda: None, probe={}, probe_steps=0, tie_epsilon=epsilon)
+            self.assertFalse(report['rows'][0]['identical_to_full_prefix'])
+            self.assertEqual([(d['kind'], d['step'], d['arm']) for d in report['divergences']],
+                             [(kind, 2, 'BASE')])
+            self.assertGreater(report['divergences'][0]['cached_logit_gap'], 0.0)
+            self.assertEqual(report['status'], status)
+
+        def failing(a, ids):
+            raise RuntimeError('logits unavailable')
+        report = kv_generate.validate_decoder(
+            forced_decoder(), rows, reference, adapters=adapters, full_logits=failing, eos=EOS,
+            check=lambda: None, probe={}, probe_steps=0)
+        self.assertEqual([(d['kind'], d['error']) for d in report['divergences']],
+                         [('UNDIAGNOSED_ERROR', 'RuntimeError: logits unavailable')])
+        self.assertEqual(report['status'], 'KV_CACHE_DIVERGENCE_DO_NOT_USE')
+
     def test_batched_expert_decode_matches_pinned_moe_bitwise(self):
         torch.manual_seed(11)
         mlp = ToyMoE(WIDTH, 6, experts=6, top_k=3)

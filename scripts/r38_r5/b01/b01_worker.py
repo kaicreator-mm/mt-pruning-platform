@@ -32,7 +32,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v11'
+PANEL = ROOT / 'r38-r5-b01-panel-v12'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -41,7 +41,7 @@ LR, WEIGHT_DECAY = 0.0001, 0.01
 CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v3',
+BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v4',
            'moecheck': 'r38-r5-b01-moecheck-v3'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH_PATTERN = re.compile(r'r38-r5-b01-train-v[0-9]+')

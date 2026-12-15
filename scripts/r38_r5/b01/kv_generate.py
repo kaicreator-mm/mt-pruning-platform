@@ -329,12 +329,19 @@ def diagnose_divergences(decoder, rows, adapters, full_logits, eos, records, che
             found.append(dict(summary, kind='UNDIAGNOSED_BUDGET_EXHAUSTED'))
             continue
         row, adapter = rows[record['index']], adapters[record['arm']]
-        split = first_divergence(decoder, row, adapter, full_logits, eos, max_steps=row['generation_cap'])
-        if split is None:
-            found.append(dict(summary, kind='UNDIAGNOSED_BEYOND_CAP'))
+        try:
+            split = first_divergence(decoder, row, adapter, full_logits, eos,
+                                     max_steps=row['generation_cap'])
+        except Exception as exc:
+            # The row comparisons above are kept; an undiagnosed row leaves the cache unusable.
+            found.append(dict(summary, kind='UNDIAGNOSED_ERROR',
+                              error='%s: %s' % (type(exc).__name__, exc)))
         else:
-            widest = max(split['cached_margin'], split['full_prefix_margin'])
-            found.append(dict(summary, split, seconds=time.monotonic() - started,
-                              kind='TOP2_TIE' if widest <= tie_epsilon else 'NOT_A_TIE'))
+            if split is None:
+                found.append(dict(summary, kind='UNDIAGNOSED_BEYOND_CAP'))
+            else:
+                widest = max(split['cached_margin'], split['full_prefix_margin'])
+                found.append(dict(summary, **split, seconds=time.monotonic() - started,
+                                  kind='TOP2_TIE' if widest <= tie_epsilon else 'NOT_A_TIE'))
         print(json.dumps({'kvcheck_divergence': found[-1]}), flush=True)
     return found

@@ -29,7 +29,7 @@ fi
 usable_cache() {
   local status
   status=$("$PY" -I -c "import json,sys; print(json.load(open(sys.argv[1]))['status'])" \
-           "$ROOT/r38-r5-b01-kvcheck-v3/kvcheck.json" 2>/dev/null)
+           "$ROOT/${KVCHECK:-r38-r5-b01-kvcheck-v4}/kvcheck.json" 2>/dev/null)
   case "$status" in
     KV_CACHE_TOKEN_IDENTICAL_ON_PANEL|KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES) return 0 ;;
     *) log "kvcheck status '$status' is not usable; queue stops before cached generation"; return 1 ;;
