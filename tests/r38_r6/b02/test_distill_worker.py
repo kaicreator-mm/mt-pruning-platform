@@ -1,0 +1,48 @@
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[3]
+for _p in ('scripts/r38_r6/b02', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01', 'scripts/r38_r4/l02'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+import distill_worker
+
+
+class IdentityTests(unittest.TestCase):
+    """The batch identities of the distillation stage; the controller imports no torch."""
+
+    def test_a_controller_imports_no_torch(self):
+        self.assertNotIn('torch', sys.modules)
+        self.assertEqual(distill_worker.SOURCES, (
+            'distill_rows.py', 'distill_driver.py', 'distill_worker.py', 'kd_rows.py', 'response_kd.py'))
+
+    def test_checkpoints_and_batches(self):
+        self.assertEqual(distill_worker.checkpoints(128), (192, 256))
+        self.assertEqual(distill_worker.checkpoints(256), (320, 384))
+        batches = {'teacher': 'r38-r6-b02-k1-teacher-v1', 'reference': 'r38-r6-b02-r2-reference-v1',
+                   'selected': 'r38-r6-b02-s3-selected-v1', 'mixed': 'r38-r6-b02-m4-mixed-v1'}
+        for arm, batch in batches.items():
+            self.assertEqual(distill_worker.resolve_batch(SimpleNamespace(phase='train', arm=arm, version=1)), batch)
+            self.assertEqual(distill_worker.generate_batch(arm, 384), 'r38-r6-b02-generate-v1-%s-s384'
+                             % distill_worker.CODE[arm])
+        self.assertEqual(distill_worker.label('train'), 'MT_PRUNING_R38_R6_B02_TRAIN')
+        self.assertEqual(distill_worker.PANEL_BATCH % 2, 'r38-r6-b02-panel-v2')
+        self.assertEqual(distill_worker.STAGE_PANEL_VERSION, 1)
+
+    def test_the_start_names_the_r5_candidate_or_a_b01_arm(self):
+        self.assertEqual(distill_worker.START_ARMS, {'r38-r6-b01-a1-uniform': 'uniform',
+                                                     'r38-r6-b01-a2-curriculum': 'curriculum'})
+
+    def test_the_configuration_is_the_b01_schedule_at_temperature_one(self):
+        import stage2_driver
+        config = distill_worker.config()
+        self.assertEqual(set(config), set(stage2_driver.STAGE) | {'temperature'})
+        self.assertEqual({k: config[k] for k in stage2_driver.STAGE}, dict(stage2_driver.STAGE))
+        self.assertEqual(config['temperature'], 1.0)
+
+
+if __name__ == '__main__':
+    unittest.main()
