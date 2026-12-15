@@ -103,6 +103,24 @@ receipt exists. Nothing is then replayed or discarded:
 - `recover_and_queue.sh` arms this after the running chain and then runs the evaluation
   queue on the continued chain. It exits without action when the chain ended normally.
 
+A host reboot is the harsher case: the controller dies with the worker, so the receipt
+stays `CONTROLLER_RESERVED` and every transient waiter unit is gone. On 2026-12-15 the V100
+went off the network at about 10:08Z, during the step-96 probe of `r38-r5-b01-train-v6`.
+
+- `reconcile.py` closes such a chain from evidence only: one unreleased acquire in the
+  lease history, a boot time later than the claim, an inactive unit. The chain becomes
+  `CHAIN_FAILED_NO_REPLAY`; run files stay untouched.
+- The lease script recovers a leftover `lease.json` by itself at the next acquire and logs
+  it as `stale_lease_recovered`.
+- The first continuation (`r38-r5-b01-train-v7`) was refused in the RESUME phase: the
+  frozen model identity in a checkpoint carries object ids and data pointers, which differ
+  from one process to the next. `resume_state` now compares the process-independent part
+  (weight checksum, tensor names, order, version counters); a cross-process test covers it
+  (commit `f9ae3ac4`). The chain continued as `r38-r5-b01-train-v8` from step 64, so steps
+  65-96 were computed twice.
+- Waiter and queue units must not be named `rNN-…`: the lease counts them as running MT
+  work and refuses every later batch. The scripts exit at once under such a name.
+
 ### Evaluation queue
 
 `queue.sh` runs each remaining job as its own no-replay controller run, waits for the
@@ -172,7 +190,7 @@ assumed gain.
   checkpoints. It stops at the first failed chain and does not use the cache unless
   `kvcheck-v3` reports every divergence on a top-2 tie.
 - If the training lease ends the chain early, `recover_and_queue.sh` (source `d9076aac`)
-  continues it as `r38-r5-b01-train-v7` from the last completed checkpoint and runs the
+  continues it under a new batch identity from the last completed checkpoint and runs the
   same queue against the continued chain (64-step checkpoint from the interrupted chain,
   128-step checkpoint from the continuation).
 - `analyze_run.py` takes the segments of a chain in order, so either outcome is analysed

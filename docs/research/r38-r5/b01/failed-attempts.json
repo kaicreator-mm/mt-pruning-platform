@@ -53,6 +53,29 @@
       "generations": 0,
       "gpu_use": "model loaded and released; no compute",
       "raw_evidence": "failed/r38-r5-b01-train-v4.worker_error.log"
+    },
+    {
+      "batch": "r38-r5-b01-train-v6",
+      "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "interrupted_by": "HOST_REBOOT",
+      "what_happened": "The V100 went off the network at about 10:08Z while the run was taking the step-96 probe; the controller and worker died with the host (boot again at 12:03:07Z). The receipt stayed CONTROLLER_RESERVED until reconcile.py closed it from the lease history and the boot time.",
+      "stopped_at": "after the step-96 optimizer update, before the step-96 checkpoint was saved",
+      "kept": "step records 1-96 and the checkpoints 032.pt and 064.pt with their reload records; run files untouched",
+      "resumed_as": "r38-r5-b01-train-v8 from step 64",
+      "gpu_use": "about 108 minutes of training; steps 65-96 were computed again in the continuation"
+    },
+    {
+      "batch": "r38-r5-b01-train-v7",
+      "source_commit": "d9076aacee1cba1a1989f2610c8b94377a61416e",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "RuntimeError: resume checkpoint identity mismatch",
+      "stopped_at": "RESUME phase after the BASE probe; before any optimizer update",
+      "cause": "The frozen model identity stored in a checkpoint holds object ids and data pointers, which differ from one process to the next; a resume in a new process could never match. The CPU tests used a constant identity and did not show it.",
+      "fix": "resume_state compares the process-independent part (weight checksum, tensor names, order, version counters); covered by a cross-process test (commit f9ae3ac4)",
+      "optimizer_updates": 0,
+      "gpu_use": "model loaded, BASE probe taken, released; about 3.5 minutes"
     }
   ],
   "derived_analysis_failure": {
@@ -79,5 +102,28 @@
       "fix": "Build the token tensor in the reference forward (commit 1a3550fb); see experience/b00-cached-decoding-20261215.yaml",
       "raw_evidence": "../b00/kvcheck-v1/"
     }
-  ]
+  ],
+  "waiter_unit_names": {
+    "rule": "The shared lease counts every active unit named rNN-... as running MT work and refuses new batches while one is active, so a queue or waiter must run under another name.",
+    "incidents": [
+      {
+        "unit": "r6-a02-teacher-waiter-v1",
+        "armed_utc": "2026-12-15T08:58:23Z",
+        "resolution": "stopped and re-armed as a02-teacher-waiter-v1 at 09:38:12Z, before any batch asked for the lease"
+      },
+      {
+        "unit": "r6-b01-prequeue-v1",
+        "armed_utc": "2026-12-15T12:12:07Z",
+        "resolution": "stopped and re-armed as b01-r6-prequeue-v1 within seconds, while only waiting"
+      }
+    ],
+    "guard": "queue and waiter scripts exit at once when their own unit matches the pattern (commit ddd45ab6)"
+  },
+  "pre_lease_smoke_failure_teacher": {
+    "batch": "r38-r6-a02-teacher-v1",
+    "stage": "CPU preflight",
+    "error": "the preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it",
+    "gpu_use": "none (no claim, no lease request, no lease-history record)",
+    "fix": "the preflight returns (commit d9076aac); the never-claimed directory was removed"
+  }
 }
