@@ -306,10 +306,21 @@ class StageTests(unittest.TestCase):
                 stage2_driver.validate_stage_rows(panel, 'uniform')
             with self.assertRaisesRegex(ValueError, 'whole passes'):
                 stage2_driver.repeat_schedule(rows, steps=33)
+            # The R5 sample list is a multiset: rung 3 takes it as it is, the stage arms do not.
+            multiset = make_rows()
+            multiset['train'].append(dict(multiset['train'][0]))
+            stage2_driver.validate_stage_rows(multiset, 'repeat')
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                stage2_driver.validate_stage_rows(multiset, 'uniform')
+            overlap = make_rows()
+            overlap['train'].append(dict(overlap['train'][0], group=overlap['probe'][0]['group']))
+            with self.assertRaisesRegex(ValueError, 'isolation'):
+                stage2_driver.validate_stage_rows(overlap, 'repeat')
 
 
 class ArmRowsTests(unittest.TestCase):
     def test_both_panels_hand_the_driver_the_roles_themselves(self):
+        import b01_worker
         import stage2_worker
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
