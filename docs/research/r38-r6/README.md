@@ -38,15 +38,17 @@ Z01 Convergence and experience
 
 - R00 waits for the R5 128-step result and its evaluation. The R5 chain was interrupted by
   a host reboot and continued as `r38-r5-b01-train-v8` (see the R5 README).
-- A02 (original K128 teacher panel) is coded, unit-tested, preflighted and queued behind
-  the R5 evaluation queue. It uses no GPU until that queue has ended.
+- A02 (original K128 teacher panel) ran on 2026-12-15 when the GPU stood idle after a
+  failed R5 check: `CHAIN_TERMINAL` at 14:58:39Z after 12 min 15 s (142 rows). On the 32
+  development rows the teacher reaches chrF++ 20.97 (my-zh) and 35.06 (zh-my); the student
+  arms measured so far on this panel are near 16 and 28 (see A02 below).
 - A01 tooling: `scripts/r38_r6/a01/teacher_compare.py` places the teacher outputs next to
   the student arms on the same rows, `review_sheet.py` prints every arm's text for review
   on V100 only, and `bind_review.py` binds the authored review to the redacted records.
   The error taxonomy itself is a review step that follows the teacher job.
-- A03/B01 (continued fine-tuning) is coded and unit-tested; the difficulty probe and the
-  stage panel are queued behind the teacher job, and the two arms are armed once the panel
-  exists.
+- A03/B01 (continued fine-tuning) is coded and unit-tested, including the two-segment
+  execution that the lease length forces (see below). The difficulty probe and the stage
+  panel wait until the R5 evaluation has ended and the R5 start checkpoint is fixed.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (coded, not yet run)
 
@@ -79,11 +81,25 @@ eight times in a stage, so a small error pool is not memorised; its overflow flo
 other pools.
 
 Evaluation: BASE and the arm checkpoints 192 and 256 on the fixed 16-row panel in one
-lease each (cached decoder after `kvcheck-v3`), paired against BASE and against the R5
+lease each (cached decoder after `kvcheck-v4`), paired against BASE and against the R5
 best checkpoint (`analyze_stage.py`), then a semantic review of each arm against the R5
 best checkpoint. The curriculum is adopted only if A2 shows a gain over A1.
 
-## A02 — original K128 teacher panel (queued)
+Segments: the shared lease ends after 180 minutes and the stage does not fit into one. The
+R5 chain took 73 s per update, so 128 updates need about 156 minutes of optimizer work on
+top of the model load and the probes. Each arm therefore runs as two segments: updates
+1-64 (`--stop-after 64 --version 1`), then updates 65-128 (`--version 2 --resume-from` the
+first segment). The second segment continues from the verified checkpoint 192 only when the
+lease history's reload record matches the file, the first segment has ended (at its planned
+stop or through the lease or the host), and the code, the stage panel, the arm and the
+stage configuration are the same; the loaded state must reproduce the checkpoint's own
+probe before it trains on. The schedule and the learning rate depend on the update index
+only, so on the CPU toy the two segments end in the same adapter as the uninterrupted
+stage, bit for bit. A test also covers what a first lease would have hit: the frozen model
+identity in a checkpoint is process-specific, so a stage start written by another process
+is compared on its process-independent part.
+
+## A02 — original K128 teacher panel (done 2026-12-15)
 
 One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
 
