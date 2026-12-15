@@ -1,0 +1,137 @@
+experiment_id: R38R5-B01-32STEP-ACTUAL-TRAINING
+output_label: MT_PRUNING_R38_R5_B01_32STEP_ACTUAL_TRAINING_INSUFFICIENT_ALONE
+dag_node: B01
+hypothesis: A four-layer rank-8 attention-output residual Adapter (layers 3, 8, 15, 31) recovers pruned zh-my and my-zh translation ability that the single-layer rank-4 Adapter of R38-R4 could not.
+why_this_experiment: R38-R5 section 8 makes the ordinary multi-layer Adapter baseline the highest-priority real training task; 32 optimizer steps is the first rung of the 32-128-256-512 ladder and is evaluated before any extension.
+historical_basis:
+  r38_r4_l02: Single-layer rank-4 layer-23 Adapter; no real-generation gain in either direction.
+  owner_data_authority: 使用 ALT 数据微调, 2026-12-15, scoped to the existing ALT110 CORE_LIMITED fit rows.
+  failed_starts: v1-v4 in b01/failed-attempts.json; zero updates and zero generations.
+base_model_identity:
+  base: K64 Fusion Q4MP GGUF
+  base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+  model_state_digest: d4c2a368b1f96c7994ac5a345a90444e593a4530d10932da00264f7f5824e35f
+code_commit:
+  executed_source: 42e31fa5b60f9f89e00b15565b8d97270b900e39
+  analysis_source: d0d376d5c77aad06e087bce7dd62ce4880b4f12a
+dataset_manifest:
+  scope: ALT110_CORE_LIMITED_TRAIN__OMNIL2L_EVAL_GROUPS_AS_REVEALED_DEV
+  panel_sha256: 70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088
+  preflight_sha256: f949506d5c02981cf5257583d71e852203cf6caeade7b1e048f04c081fea7c73
+  fit_bundle_sha256: dafc54e59c45da0322350cd01a06a35b11e9ab22d9689535acd6fdd63a74d8ef
+  train: 128 micro-samples = the 110 ALT110 fit rows plus 18 seeded repeats (9 per direction), 64 per direction
+  probe: 32 approved OmniL2L calibration/selection evaluation rows (16 per direction), never trained on
+  generation: the median-length 8 of 16 evaluation rows per direction, prompt-only, cap = min(192, max(64, reference + 48))
+  train_probe_group_overlap: 0
+  excluded: [FT120_HOLD, Native200_PROTECTED, ISSUE_13_PROTECTED, SYNTHETIC_CANDIDATES_UNADMITTED]
+  independent_quality: false
+  raw_redistribution: ALT and OmniL2L text remains on V100 and the Google Drive research space; GitHub keeps hashes, metrics and descriptions.
+trainable_modules: [adapters.3, adapters.8, adapters.15, adapters.31]
+trainable_parameters: 131072
+training_config:
+  adapter: {type: low_rank_residual, rank: 8, alpha: 16, scale: 2.0, target_modules: [attention_output], layers: [3, 8, 15, 31], initialization: down_random_up_zero}
+  optimizer: {name: AdamW, learning_rate: 0.0001, weight_decay: 0.01, gradient_clip: 1.0, micro_batch_size: 1, gradient_accumulation: 4, warmup_steps: 2, scheduler: cosine, max_optimizer_steps: 32, seed: 42}
+  precision: {adapter: FP32, loss: FP32, optimizer_state: FP32, base: frozen_quantized}
+  training_config_sha256: 53a39e38d5a31dd5aad9c3acfd84907a1a5c566894f7314ffe279c06c3fe6e4a
+optimizer_updates: 32
+supervised_tokens: {my-zh: 1058, zh-my: 8853, total: 9911}
+actual_loss:
+  per_step_train_loss: sample-dependent between 0.0497 and 2.0630
+  first_step: 1.501602
+  last_step: 0.938768
+  mean_first_eight_steps: 0.878156
+  mean_last_eight_steps: 0.96767
+  reading: No visible decline over 32 steps; each step sees a different direction and length mix, so per-step loss is not a convergence signal.
+  gradient_norm_range: [0.024535, 0.591969]
+  gradient_clip_events: 0
+  adapter_change_norm_first_last: [0.012799, 0.000051]
+  adapter_weight_norm_first_last: [3.264257, 3.276663]
+probe_results:
+  method: Teacher-forced response NLL of the same 32 fixed evaluation rows before and after training; token-weighted.
+  my_zh: {tokens: 258, base: 2.1122196788011594, after: 2.109203264694805, relative_change: -0.0014280778351929112, rows_improved: 8, rows_worsened: 8}
+  zh_my: {tokens: 1364, base: 0.6315422292219753, after: 0.6278670255389731, relative_change: -0.00581941082155325, rows_improved: 12, rows_worsened: 4}
+  all: {tokens: 1622, base: 0.8670630565903042, after: 0.8634926418781869, relative_change: -0.004117825900872677}
+  zero_init_identity: B01 before-probe is byte-identical to the BASE probe file (sha256 0dd1786f70c814d1039c55bfbee5ecf62f6cb6e652f107ba0ca3249e588ecab8).
+generation_results:
+  method: Greedy full-prefix generation, EOS 120025, identical panel and decoding for BASE and B01; paired chrF++ (char6/word2/beta2).
+  my_zh: {pairs: 8, BASE: 16.043191601564033, B01: 15.897286519993932, mean_paired_delta: -0.14590508157010085, improved: 0, worsened: 1, unchanged: 7}
+  zh_my: {pairs: 8, BASE: 27.767951877850955, B01: 28.58235403480799, mean_paired_delta: 0.8144021569570397, improved: 3, worsened: 1, unchanged: 4}
+  all_16_mean: {BASE: 21.90557173970749, B01: 22.239820277400963}
+  termination: 32/32 EOS, 0 capped, 0 new digit errors, 0 digit errors fixed
+  changed_outputs: 5 of 16
+  largest_single_change: +7.954 on one zh-my row, caused by the all-day phrase matching the reference wording
+semantic_errors:
+  review: b01/derived/semantic-review.json
+  classes_per_direction_base: {my-zh: {correct: 7, minor: 0, major: 1}, zh-my: {correct: 3, minor: 2, major: 3}}
+  classes_per_direction_b01: {my-zh: {correct: 7, minor: 0, major: 1}, zh-my: {correct: 3, minor: 2, major: 3}}
+  error_types_base: [loanword_as_place_name, lexical_blend_body_part, wrong_anatomical_term, garbled_transliteration_of_loanword, lexical_mismatch_boss_as_teacher, lexical_mismatch_engagement_as_contract]
+  errors_fixed_by_b01: 0
+  new_major_errors_by_b01: 0
+  existing_major_errors_made_worse_by_b01: 1
+  zh_my_changes: [semantic_regression (body part), fluency_gain, error_persists_variant, wording_alignment]
+  my_zh_changes: [paraphrase_neutral]
+  reviewer_confidence: Chinese high, Burmese moderate
+  key_fact_preservation: BASE and B01 keep the same facts on every row except the regressed zh-my body part.
+resource_usage:
+  allocated_peak_mib: 10986
+  reserved_peak_mib: 11104
+  train_seconds: 2090.8792918160034
+  train_lease_wall_ms: 2552885
+  training_share_of_train_lease: 0.819
+  mean_optimizer_step_seconds: 65.3399778692501
+  training_tokens_per_second: 4.740111033091701
+  generation_seconds: {BASE: 4084.1019878450024, B01: 4001.6646502489966}
+  generation_lease_wall_ms: 8105511
+  generation_tokens_per_second: {BASE: 0.22356854359710107, B01: 0.2251760544713323}
+  generation_memory_mib: {allocated_peak: 10926, reserved_peak: 11006}
+  note: Full-prefix generation recomputes the whole prefix per token (about 4.47 s per generated token); evaluation, not training, now dominates V100 time.
+comparison_baseline:
+  same_batch: BASE arm inside the same generation lease (same model, panel, decoding).
+  r38_r4_l02: Different panel (12/4/2 rows), so chrF++ values are not comparable across rounds; only the qualitative conclusion is.
+  k128_teacher: NOT_MEASURED_ON_THIS_PANEL; no exceed-K128 claim is possible from this experiment.
+conclusion: INSUFFICIENT_ALONE_NO_SEMANTIC_ERROR_CORRECTION_NO_PROMOTION
+positive_findings:
+  - Real 32-step training on the target model with gradient accumulation; every update finite and nonzero; frozen-base and zero-init identities held on the real model; checkpoint and optimizer reload VERIFIED.
+  - "Training and generation now run as separate leases, so 81.9% of the training lease is optimizer work (R38-R4: about 6.8%)."
+  - Fixed-probe NLL improved in both directions on rows that were never trained on.
+  - zh-my paired chrF++ rose by 0.814 on average with all 16 pairs complete.
+negative_findings:
+  - No semantic error was corrected; the same four major and two minor errors remain.
+  - One real semantic regression appeared in zh-my.
+  - my-zh outputs are byte-identical on 7 of 8 rows; the one change is a neutral paraphrase.
+  - The zh-my metric gain is mostly reference-wording alignment, not recovery.
+  - K128 was not measured on this panel, so the distance to the teacher is unknown.
+failure_analysis:
+  scientific: 32 updates over 9,911 supervised tokens with 131,072 trainable parameters only move wording; the remaining errors are lexical and knowledge gaps (loanwords, anatomical terms, roles) that this budget does not touch.
+  technical: Four failed launches (v1-v4) and one analysis-script defect; all are recorded in b01/failed-attempts.json and none consumed updates or generations.
+reusable_assets:
+  - "scripts/r38_r5/b01: adapter, model, b01_driver, panel, b01_worker, analyze, with six CPU tests."
+  - "b01/run/B01/32.pt: Adapter, optimizer and RNG state, reloadable; checkpoint sha256 6c96d9ca8d9245c021d4e4c26eb2db7c7f66d2d17d42aaf2b509bd8f521ff743."
+  - b01/preflight.json and the frozen panel for exact before/after comparison in later rungs.
+  - A source-grounded error taxonomy of 16 development rows as the seed of the R38-R6 A01 error map.
+limitations:
+  - 16 revealed development generation rows (8 per direction); no significance or independent quality claim.
+  - One seed and one learning rate; the probe rows and generation rows come from the same 32 evaluation groups.
+  - Semantic labels come from an agent reviewer with moderate Burmese confidence.
+  - No separate Retention set was evaluated.
+  - No KV cache, native runtime or quantized-export qualification.
+next_action:
+  - Continue the same B01 baseline to the 128-step budget with checkpoints and fixed probes every 32 steps; evaluate generation at 64 and 128 against the same BASE outputs.
+  - Validate a KV-cache generation path against full-prefix outputs before spending more V100 time on evaluation.
+  - Keep B01@32 as a reference arm, not as a best model; do not enter 256 or 512 steps without positive generation signal in both directions.
+raw_evidence:
+  - docs/research/r38-r5/b01/derived/actual-results.json
+  - docs/research/r38-r5/b01/derived/training-steps.jsonl
+  - docs/research/r38-r5/b01/derived/paired-generation.json
+  - docs/research/r38-r5/b01/derived/semantic-review.json
+  - docs/research/r38-r5/b01/derived/adapter-assets.json
+  - docs/research/r38-r5/b01/derived/raw-evidence-manifest.json
+  - docs/research/r38-r5/b01/run/B01/32.pt
+  - docs/research/r38-r5/b01/failed-attempts.json
+storage:
+  v100_raw_root: /home/cc/.cache/mt-pruning/r38-r5-b01-train-v5 and r38-r5-b01-generate-v1
+  google_drive: gdrive:MT-Pruning/R38-R5/B01-32step-v1/r38-r5-b01-32step-v1-raw.tar.gz
+  google_drive_folder_id: 1TYbdaGts-cSjmRUDbym5z4-T_2OPcWEV
+  archive_bytes: 2715865
+  archive_sha256: 4ceee3037385f1e94e3b7bb6e68c8d882ef82211f4ae59c99efb102c7a1c154d
+  archive_md5: 16c468ea7dfd9192e7465aaab5d4008e

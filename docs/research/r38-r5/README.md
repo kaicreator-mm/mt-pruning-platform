@@ -59,4 +59,38 @@ Layer evidence sources: `docs/research/r38-r2/a01/fit26-layer-stability.md`,
 `fit38-router-margin-diagnostic.md`, `final-fit110-layer-map.json`,
 `docs/research/r37/d01/live-l15-intermediate.md`, `docs/research/r37/d03/`.
 
-Results and experience records are stored under this directory as they are produced.
+## B01 rung 1 — 32 steps (2026-12-15)
+
+Batches `r38-r5-b01-train-v5` and `r38-r5-b01-generate-v1` (source `42e31fa5`), both
+`CHAIN_TERMINAL`. 32 optimizer updates over 128 micro-samples (9,911 supervised tokens);
+training lease 42.5 min of which 81.9% is optimizer work; peak 11,104 MiB reserved.
+
+| Measure | my-zh | zh-my |
+|---|---:|---:|
+| Fixed probe NLL, BASE → B01 (32 rows) | 2.112220 → 2.109203 (−0.14%) | 0.631542 → 0.627867 (−0.58%) |
+| Probe rows improved / worsened | 8 / 8 | 12 / 4 |
+| Generation chrF++, BASE → B01 (8 pairs) | 16.043 → 15.897 (−0.146) | 27.768 → 28.582 (+0.814) |
+| Pairs improved / worsened / unchanged | 0 / 1 / 7 | 3 / 1 / 4 |
+| Semantic classes (BASE and B01) | 7 correct, 1 major | 3 correct, 2 minor, 3 major |
+
+All 32 generations ended with EOS and none was capped; no digit errors. **No semantic
+error was corrected** and one zh-my row regressed (a wrong body part). The zh-my metric
+gain is mostly the output aligning with the reference wording. Verdict:
+`INSUFFICIENT_ALONE_NO_SEMANTIC_ERROR_CORRECTION_NO_PROMOTION`. K128 was not measured on
+this panel.
+
+Remaining error types (see `b01/derived/semantic-review.json`): a loanword rendered as a
+place name, a blended body-part term, a wrong anatomical term, a garbled loanword
+transliteration, and two lexical role mismatches. These are lexical and knowledge gaps, not
+fluency problems, which is the input for the targeted recovery nodes.
+
+Records: `experience/b01-32step-actual-training-20261215.yaml`, `b01/` (redacted evidence
+and the reloadable `run/B01/32.pt`), `actual-status-20261215.json`. Raw text stays on V100
+and in `gdrive:MT-Pruning/R38-R5/B01-32step-v1/`.
+
+### Continuation
+
+The B01 baseline budget is 128 optimizer steps with checkpoints and probes every 32 steps;
+256 and 512 steps require a positive generation signal in both directions. Generation
+currently costs about 4.47 s per token without a KV cache (2h15m for 32 generations), so a
+validated KV-cache path is the next runtime item before more generation evaluation.

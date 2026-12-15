@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-c69cc7c5/scripts/r38_r5/b01/b01_worker.py", line 338, in main
+    raise SystemExit(worker(args))
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-c69cc7c5/scripts/r38_r5/b01/b01_worker.py", line 267, in worker
+    receipt = worker_train(args, out, preflight, panel)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-c69cc7c5/scripts/r38_r5/b01/b01_worker.py", line 184, in worker_train
+    result = b01_driver.run(
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-c69cc7c5/scripts/r38_r5/b01/b01_driver.py", line 174, in run
+    validate_rows(rows)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-c69cc7c5/scripts/r38_r5/b01/b01_driver.py", line 56, in validate_rows
+    raise ValueError('row geometry')
+ValueError: row geometry

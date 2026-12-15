@@ -1,0 +1,71 @@
+{
+  "schema": "mt-pruning/r38-r5-b01-failed-attempts/v1",
+  "node": "B01",
+  "policy": "Every failed launch keeps its batch identity and receipts; none is replayed. No failed attempt consumed an optimizer update or a generation.",
+  "attempts": [
+    {
+      "batch": "r38-r5-b01-train-v1",
+      "source_commit": "75384214d28d3986d4a0f7eb3339cc8b70fb5caa",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "TypeError: expected str, bytes or os.PathLike object, not list",
+      "stopped_at": "controller command construction; the lease was never requested and no worker directory exists",
+      "fix": "Pass the arm set as a comma-separated string",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "none"
+    },
+    {
+      "batch": "r38-r5-b01-train-v2",
+      "source_commit": "50ea5cee37b8b3cab43f35b0e8b4030d3360d85",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "AttributeError: 'Namespace' object has no attribute 'batch'",
+      "stopped_at": "worker argument handling, 1.6 s after start; no model load and no worker directory",
+      "fix": "Derive args.batch from the phase in main()",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "lease held for about two seconds; no model on GPU"
+    },
+    {
+      "batch": "r38-r5-b01-train-v3",
+      "source_commit": "d936c17afbe59bc96cf2853819a48cdfd9fa1917",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "ModuleNotFoundError: No module named 'el03_zero_update'",
+      "stopped_at": "model binding import, 1.6 s after start; before model load",
+      "fix": "Add the pinned R3 stage directory to sys.path",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "lease held for about two seconds; no model on GPU",
+      "raw_evidence": "failed/r38-r5-b01-train-v3.worker_error.log"
+    },
+    {
+      "batch": "r38-r5-b01-train-v4",
+      "source_commit": "c69cc7c51da413e04db3860829405b1ea90a527c",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "ValueError: row geometry",
+      "stopped_at": "row validation after the target model was loaded, 18 s after start; before the first forward pass",
+      "cause": "The shared validator required at least one supervised token after the boundary, but prompt-only generation rows end at the boundary",
+      "fix": "Role-specific boundary rule; the CPU preflight now runs the same validator on the real panel before any lease",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "model loaded and released; no compute",
+      "raw_evidence": "failed/r38-r5-b01-train-v4.worker_error.log"
+    }
+  ],
+  "derived_analysis_failure": {
+    "run": "first analyze.py execution on 2026-12-15",
+    "source_commit": "5537e87d5ced99b96e7af22bfeb2303d96695053",
+    "error": "KeyError: 'reference'",
+    "cause": "Generation result rows carry only reference_sha256; the script expected the reference text in the result row",
+    "fix": "Join the reference text from the frozen panel after checking the token record and the reference hash (commit d0d376d5c77aad06e087bce7dd62ce4880b4f12a)",
+    "preserved": "r38-r5-b01-derived-v1.partial-20261215T0713Z on V100 (three files written before the error)"
+  },
+  "pre_lease_smoke_failure": {
+    "error": "NameError: torch in new_adapter",
+    "gpu_use": "none",
+    "fix": "Import torch inside new_adapter"
+  }
+}

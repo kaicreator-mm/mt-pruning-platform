@@ -1,0 +1,44 @@
+{
+  "schema": "mt-pruning/r38-r5-actual-operational-status/v1",
+  "as_of": "2026-12-15T07:40:00Z",
+  "parent_issue": 30,
+  "predecessor": "R38-R4",
+  "primary_objective": "ZH_MY_AND_MY_ZH_TRANSLATION_QUALITY",
+  "independent_quality_claim": false,
+  "budget_ledger": {
+    "target_model_optimizer_updates": 32,
+    "target_model_generations": 32,
+    "failed_launches_with_zero_spend": 4,
+    "note": "Updates and generations are counted from worker receipts of terminal chains only."
+  },
+  "nodes": {
+    "R00": {"status": "COMPLETE_POSITIVE", "scope": "R4 driver stack, pinned GGUF bridge and data roles inherited; ALT110 re-admitted for fine-tuning by the Owner on 2026-12-15."},
+    "A01": {"status": "COMPLETE_SCOPED", "scope": "D1 target met with the 110 existing ALT110 fit rows plus 18 seeded repeats; no new data generated; broader asset inventories inherited from R38-R4.", "train_rows_unique": 110},
+    "A02": {"status": "NOT_STARTED", "reason": "Teacher output and state cache requires the K128 teacher; deferred to the distillation nodes."},
+    "A03": {"status": "COMPLETE_PARTIAL", "scope": "Fixed 32-row development probe and 16-row generation panel with measured BASE; no separate Retention panel yet.", "base_probe_nll": {"my-zh": 2.1122196788011594, "zh-my": 0.6315422292219753}, "base_generation_chrfpp": {"my-zh": 16.043191601564033, "zh-my": 27.767951877850955}},
+    "B00": {"status": "PARTIAL", "done": ["model residency", "gradient accumulation 4", "training and generation in separate leases", "fixed before/after probes", "checkpoint with optimizer and RNG state"], "not_done": ["KV-cache generation", "length bucketing", "teacher cache", "best-checkpoint selection"], "training_share_of_train_lease": 0.819},
+    "B01": {"status": "IN_PROGRESS", "rung_32": "INSUFFICIENT_ALONE_NO_SEMANTIC_ERROR_CORRECTION", "updates_done": 32, "budget_steps": 128, "pending": "64 and 128 step rungs with generation evaluation"},
+    "B02": {"status": "NOT_STARTED", "reason": "Requires a preliminary positive B01 result."},
+    "C01": {"status": "NOT_STARTED", "reason": "Requires A02 teacher cache."},
+    "C02": {"status": "NOT_STARTED", "reason": "Requires A02 teacher cache."},
+    "C03": {"status": "NOT_STARTED", "reason": "Error types found at B01@32 are lexical and knowledge gaps, recorded as input for targeted recovery."},
+    "D01": {"status": "NOT_STARTED", "reason": "Requires an ordinary Adapter candidate with real gains."},
+    "D02": {"status": "NOT_STARTED", "reason": "Requires an ordinary Adapter candidate with real gains."},
+    "E01": {"status": "NOT_STARTED"},
+    "E02": {"status": "NOT_STARTED"},
+    "F01": {"status": "NOT_STARTED"},
+    "Z01": {"status": "NOT_STARTED"}
+  },
+  "chains": {
+    "r38-r5-b01-train-v5": {"status": "CHAIN_TERMINAL", "source_commit": "42e31fa5b60f9f89e00b15565b8d97270b900e39", "worker_receipt_sha256": "4d922dfd74ee67238e75f9c425c2168b1434f7547e0067276b21661a27e55684", "lease_wall_ms": 2552885},
+    "r38-r5-b01-generate-v1": {"status": "CHAIN_TERMINAL", "source_commit": "42e31fa5b60f9f89e00b15565b8d97270b900e39", "worker_receipt_sha256": "9285092968ba8827ebbd0824c66b988201938e2e8eb40fba2e51c79ef38df8d3", "lease_wall_ms": 8105511}
+  },
+  "model_assets": {
+    "k64_base_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "b01_32_checkpoint_sha256": "6c96d9ca8d9245c021d4e4c26eb2db7c7f66d2d17d42aaf2b509bd8f521ff743",
+    "b01_32_adapter_identity": "d399018d3bff5ca1137266796c56a5bce163cd680a5f383acdac575a41ee905b",
+    "b01_32_status": "LOADABLE_RESEARCH_REFERENCE_ARM_NOT_PROMOTED",
+    "k128_teacher": "not measured on the R5 panel"
+  },
+  "gpu_after_chains": {"gpu_mib": 0, "shared_locks": "all four free", "lease": null, "host_note": "V100 rebooted after both chains were terminal; all evidence verified intact afterwards"}
+}
