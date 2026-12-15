@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-0c78b1dc/scripts/r38_r5/b01/b01_worker.py", line 681, in main
+    raise SystemExit(worker(args))
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-0c78b1dc/scripts/r38_r5/b01/b01_worker.py", line 575, in worker
+    receipt = worker_kvcheck(args, out, preflight, panel)
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-0c78b1dc/scripts/r38_r5/b01/b01_worker.py", line 413, in worker_kvcheck
+    report = kv_generate.validate_decoder(
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-0c78b1dc/scripts/r38_r5/b01/kv_generate.py", line 306, in validate_decoder
+    report['divergences'] = diagnose_divergences(
+  File "/home/cc/.cache/mt-pruning/r38-r5-b01-source-0c78b1dc/scripts/r38_r5/b01/kv_generate.py", line 337, in diagnose_divergences
+    found.append(dict(summary, split, seconds=time.monotonic() - started,
+TypeError: dict expected at most 1 argument, got 2

@@ -125,6 +125,18 @@
       "fix": "experts passed by keyword and the block output taken from the returned tuple (commits 0c78b1dc, e66dbbc9); a test calls the real prefill_block (commit f24cbd5c)",
       "gpu_use": "lease held for about 40 s; no comparison produced",
       "raw_evidence": "failed/moecheck-v2.worker_error.log"
+    },
+    {
+      "batch": "r38-r5-b01-kvcheck-v3",
+      "source_commit": "0c78b1dc471f6d8c2fd36547283c8c2a551ffbab",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 4,
+      "error": "TypeError: dict expected at most 1 argument, got 2",
+      "stopped_at": "after all 32 row comparisons (7 divergent rows), at the first divergent row of the step-by-step diagnosis; before the report was written",
+      "cause": "diagnose_divergences built its record as dict(summary, split, ...), two positional mappings. Its test produced a divergence only through a wrong reference digest, where both decoders agree, so the branch that stores a located difference never ran on any input.",
+      "cost": "15 min 35 s of GPU work without a report; the check has to run again as r38-r5-b01-kvcheck-v4. The GPU then stood idle for two minutes until the K128 teacher panel took the lease",
+      "fix": "dict(summary, **split, ...); a failing diagnosis keeps the row evidence as UNDIAGNOSED_ERROR and leaves the cache unusable; a test forces a real divergence (commit e6634210)",
+      "raw_evidence": "failed/kvcheck-v3.worker_error.log"
     }
   ],
   "queue_start_failure": {

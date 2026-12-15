@@ -79,6 +79,13 @@ generation therefore measures its own BASE control in the same lease, every gene
 records its leading-logit gap, and paired differences are split into decisive and tie-level
 ones. `kvcheck-v3` (queued) adds a step-by-step diagnosis of each divergent row.
 
+`kvcheck-v3` failed after its 32 row comparisons (7 divergent rows): the diagnosis
+stored its first located difference with `dict(summary, split, ...)`, which is not a
+valid call, and wrote no report. The test had produced a "divergence" only through a
+wrong reference digest, where both decoders in fact agree, so that branch had never run.
+`kvcheck-v4` (commit `e6634210`) repeats the check; a test now forces a real divergence
+and a failing diagnosis keeps the row evidence instead of losing it.
+
 `fast_moe.grouped_moe` applies the same idea to training and prefill: the pinned MoE
 arithmetic with each expert bank dequantized once per call. Toy tests show bitwise-equal
 outputs, input gradients and adapter gradients through 48 checkpointed blocks, but only
@@ -189,7 +196,7 @@ assumed gain.
 
 - `r38-r5-b01-train-v6` (source `aed76802`) runs the 128-step budget in one lease.
 - A sequential queue (`scripts/r38_r5/b01/queue.sh`) then runs, in order and each under its
-  own no-replay lease: `kvcheck-v3` (final cached decoder with first-divergence
+  own no-replay lease: `kvcheck-v4` (final cached decoder with first-divergence
   diagnosis) and cached BASE+B01 generation for the 64- and 128-step checkpoints. It
   stops at the first failed chain and does not use the cache unless `kvcheck-v3` reports
   every divergence on a top-2 tie. `moecheck-v3` follows from a source with the fixed
