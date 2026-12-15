@@ -294,18 +294,19 @@ class ResumeEvidenceTests(unittest.TestCase):
                 write()
                 self.assertEqual(stage2_worker.stage_resume(args)['chain_status'], 'CHAIN_FAILED_NO_REPLAY')
                 chain['status'], base_record = 'CHAIN_TERMINAL', dict(record)
+                valid = dict(chain)  # copies: every case restores both files from its own values
                 no_segment, no_evidence = 'no ended segment', 'reload evidence'
                 cases = [
-                    (no_segment, dict(chain, status='CONTROLLER_RESERVED'), base_record, source.name, False),
-                    (no_segment, dict(chain, arm='uniform'), base_record, source.name, False),
-                    (no_segment, dict(chain, phase='generate'), base_record, source.name, False),
-                    (no_segment, dict(chain, source_commit='d' * 40), base_record, source.name, False),
-                    (no_segment, chain, base_record, 'r38-r6-b01-a1-uniform-v1', False),  # other arm
-                    (no_segment, chain, base_record, args.batch, False),  # the segment itself
-                    (no_evidence, chain, dict(base_record, checkpoint_sha256='0' * 64), source.name, False),
-                    (no_evidence, chain, dict(base_record, optimizer_state_verified=False), source.name, False),
-                    (no_evidence, chain, dict(base_record, checkpoint_path='256.pt'), source.name, False),
-                    (no_segment, chain, base_record, source.name, True),  # no reload record
+                    (no_segment, dict(valid, status='CONTROLLER_RESERVED'), base_record, source.name, False),
+                    (no_segment, dict(valid, arm='uniform'), base_record, source.name, False),
+                    (no_segment, dict(valid, phase='generate'), base_record, source.name, False),
+                    (no_segment, dict(valid, source_commit='d' * 40), base_record, source.name, False),
+                    (no_segment, valid, base_record, 'r38-r6-b01-a1-uniform-v1', False),  # other arm
+                    (no_segment, valid, base_record, args.batch, False),  # the segment itself
+                    (no_evidence, valid, dict(base_record, checkpoint_sha256='0' * 64), source.name, False),
+                    (no_evidence, valid, dict(base_record, optimizer_state_verified=False), source.name, False),
+                    (no_evidence, valid, dict(base_record, checkpoint_path='256.pt'), source.name, False),
+                    (no_segment, valid, base_record, source.name, True),  # no reload record
                 ]
                 for expected, chain_case, record_case, resume_from, remove in cases:
                     chain.clear(), chain.update(chain_case)
