@@ -16,13 +16,13 @@ from pathlib import Path
 
 ROOT = Path('/home/cc/.cache/mt-pruning')
 HERE = Path(__file__).resolve().parent
-for _p in (HERE.parents[1] / 'r38_r4' / 'l02',):
+for _p in (HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r38_r5' / 'b01'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import b01_worker
 import l02_eval
 
-PANEL = ROOT / 'r38-r5-b01-panel-v1' / 'panel.json'
 TEACHER = 'r38-r6-a02-teacher-v1'
 DIRECTIONS = ('my-zh', 'zh-my')
 GENERATION_ROWS = 16
@@ -47,8 +47,22 @@ def score(hypothesis, reference):
     return l02_eval.score_texts(hypothesis, reference)['chrfpp']
 
 
+def development_by_group(development):
+    """The teacher's development records by (direction, group). A generation row is one of
+    the development prompts, but its own token record covers the prompt only while the
+    development row's covers prompt and reference, so the record cannot be looked up by it."""
+    by_group = {}
+    for record in development.values():
+        key = (record['direction'], record['group'])
+        if key in by_group:
+            raise ValueError('duplicate development group')
+        by_group[key] = record
+    return by_group
+
+
 def teacher_development(probe):
-    """The teacher's development records, checked against their own hashes and scores."""
+    """The teacher's development records, checked against their own hashes and scores.
+    `probe` holds the development rows by (direction, group)."""
     source = ROOT / TEACHER
     records = load(source / 'teacher-panel-v100-only.json')['records']
     receipt = load(source / 'worker_receipt.json')
@@ -57,7 +71,9 @@ def teacher_development(probe):
             or receipt['dev_teacher_outputs_are_diagnostic_only'] is not True):
         raise ValueError('teacher development records incomplete')
     for record in development.values():
-        row = probe[record['token_record_sha256']]
+        row = probe[(record['direction'], record['group'])]
+        if row['token_record_sha256'] != record['token_record_sha256']:
+            raise ValueError('teacher record does not match the development row')
         if (text_sha256(record['text']) != record['text_sha256']
                 or record['reference_sha256'] != text_sha256(row['reference'])
                 or score(record['text'], row['reference']) != record['chrfpp']):
@@ -99,14 +115,15 @@ def development_summary(records):
 
 
 def compare(out, name, generation, rows, teacher):
+    """One generation batch against the teacher, row by row; `teacher` by (direction, group)."""
     receipt = load(generation / 'worker_receipt.json')
     records, texts = [], []
     for index, row in enumerate(rows):
         base = load(generation / 'BASE' / ('gen-%02d.result.json' % index))
         candidate = load(generation / 'B01' / ('gen-%02d.result.json' % index))
-        record = teacher[row['token_record_sha256']]
+        record = teacher[(row['direction'], row['group'])]
         if not (base['token_record_sha256'] == candidate['token_record_sha256']
-                == record['token_record_sha256']):
+                == row['token_record_sha256']):
             raise ValueError('row identity mismatch: %d' % index)
         arms = {'BASE': arm_record(base, row['reference']),
                 'B01': arm_record(candidate, row['reference']),
@@ -115,6 +132,7 @@ def compare(out, name, generation, rows, teacher):
         records.append({
             'index': index, 'direction': row['direction'], 'group': row['group'],
             'token_record_sha256': row['token_record_sha256'],
+            'teacher_token_record_sha256': record['token_record_sha256'],
             'reference_sha256': text_sha256(row['reference']), 'reference_tokens': row['reference_tokens'],
             **arms,
             'teacher_minus_base': arms['teacher']['chrfpp'] - arms['BASE']['chrfpp'],
@@ -158,14 +176,24 @@ def main():
     out_name, generations = Path(ROOT / sys.argv[1]), sys.argv[2:]
     if out_name.exists():
         raise SystemExit('output exists; no replay')
-    panel = load(PANEL)
-    probe = {row['token_record_sha256']: row for row in panel['rows']['probe']}
+    panel = load(b01_worker.PANEL / 'panel.json')
+    probe = {(row['direction'], row['group']): row for row in panel['rows']['probe']}
     rows = panel['rows']['generation']
-    if (len(rows) != GENERATION_ROWS or any(row['token_record_sha256'] not in probe for row in rows)
+    if (len(rows) != GENERATION_ROWS
             or any(sum(row['direction'] == direction for row in rows) != GENERATION_ROWS // 2
                    for direction in DIRECTIONS)):
         raise ValueError('generation panel must be eight development rows per direction')
     teacher, receipt = teacher_development(probe)
+    by_group = development_by_group(teacher)
+    for row in rows:
+        development = probe.get((row['direction'], row['group']))
+        record = by_group.get((row['direction'], row['group']))
+        if (development is None or record is None
+                or record['token_record_sha256'] != development['token_record_sha256']
+                or record['prompt_tokens'] != row['start']):
+            raise ValueError('generation row is not a development prompt: %s' % row['group'])
+    teacher = {(row['direction'], row['group']): by_group[(row['direction'], row['group'])]
+               for row in rows}
     out_name.mkdir(mode=0o700)
     result = {
         'status': 'TEACHER_DIAGNOSTIC_ONLY_NOT_A_QUALITY_CLAIM',
@@ -174,7 +202,7 @@ def main():
             'all_32': {direction: development_summary(
                 [r for r in teacher.values() if r['direction'] == direction]) for direction in DIRECTIONS},
             'generation_16': {direction: development_summary(
-                [teacher[row['token_record_sha256']] for row in rows if row['direction'] == direction])
+                [teacher[(row['direction'], row['group'])] for row in rows if row['direction'] == direction])
                 for direction in DIRECTIONS}},
         'scoring': 'student chrF++ implementation (char6 word2 beta2), reproduced from text for every arm',
         'promotion_eligible': False}

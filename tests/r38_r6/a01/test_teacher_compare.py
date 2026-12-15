@@ -37,15 +37,21 @@ class TeacherCompareTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        for target, value in (('ROOT', root), ('PANEL', root / 'panel.json'), ('TEACHER', 'teacher-batch')):
+        for target, value in (('ROOT', root), ('TEACHER', 'teacher-batch')):
             patcher = mock.patch.object(teacher_compare, target, value)
             patcher.start()
             self.addCleanup(patcher.stop)
+        patcher = mock.patch.object(teacher_compare.b01_worker, 'PANEL', root)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        # As in the real panel: a development row's token record covers prompt and
+        # reference, a generation row's (same prompt, same group) covers the prompt only.
         probe = [{'ids': [1, 2, 3, 4], 'start': 2,
                   'direction': DIRECTIONS[i // 16], 'group': 'g%d' % i,
                   'reference': TEXTS[pattern(i)][0], 'reference_tokens': 7,
-                  'token_record_sha256': 'row-%02d' % i} for i in range(32)]
-        generation = probe[0:16:2] + probe[16:32:2]
+                  'token_record_sha256': 'probe-%02d' % i} for i in range(32)]
+        generation = [dict(probe[16 * (i // 8) + 2 * (i % 8)], ids=[1, 2], start=2,
+                           token_record_sha256='gen-%02d' % i) for i in range(16)]
         write(root / 'panel.json', {'rows': {'probe': probe, 'generation': generation}})
         records = []
         for index, row in enumerate(probe):
@@ -53,14 +59,15 @@ class TeacherCompareTests(unittest.TestCase):
             records.append({'kind': 'dev', 'direction': row['direction'], 'group': row['group'],
                             'token_record_sha256': row['token_record_sha256'], 'text': text,
                             'text_sha256': teacher_compare.text_sha256(text), 'generated_tokens': 9,
-                            'finish': 'eos', 'predicted_ms': 1000.0,
+                            'prompt_tokens': 2, 'finish': 'eos', 'predicted_ms': 1000.0,
                             **l02_eval.score_texts(text, row['reference'])})
         records.append({'kind': 'train', 'text': 'unscored training row', 'chrfpp': 99.0})
         write(root / 'teacher-batch' / 'teacher-panel-v100-only.json', {'records': records})
         write(root / 'teacher-batch' / 'worker_receipt.json', {
             'rows': {'dev': 32, 'train': 1}, 'dev_rows_scored': 32,
             'dev_teacher_outputs_are_diagnostic_only': True, 'panel_sha256': 'p' * 64, 'teacher': {}})
-        self.index = {row['token_record_sha256']: i for i, row in enumerate(probe)}
+        self.index = {row['token_record_sha256']: 16 * (i // 8) + 2 * (i % 8)
+                      for i, row in enumerate(generation)}
         self.generation = root / 'gen-batch'
         for arm, column in (('BASE', 2), ('B01', 3)):
             for index, row in enumerate(generation):
@@ -117,10 +124,11 @@ class TeacherCompareTests(unittest.TestCase):
             self.run_main('derived', 'gen-batch')
 
     def test_generation_rows_must_be_development_rows(self):
-        panel = json.loads(teacher_compare.PANEL.read_text(encoding='utf-8'))
-        panel['rows']['generation'][0]['token_record_sha256'] = 'not-a-probe-row'
-        write(teacher_compare.PANEL, panel)
-        with self.assertRaisesRegex(ValueError, 'eight development rows per direction'):
+        path = teacher_compare.b01_worker.PANEL / 'panel.json'
+        panel = json.loads(path.read_text(encoding='utf-8'))
+        panel['rows']['generation'][0]['group'] = 'not-a-development-row'
+        write(path, panel)
+        with self.assertRaisesRegex(ValueError, 'not a development prompt'):
             self.run_main('derived', 'gen-batch')
 
 

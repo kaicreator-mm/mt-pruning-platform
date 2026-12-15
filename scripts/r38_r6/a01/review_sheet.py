@@ -33,7 +33,9 @@ def main():
     teacher = {}
     if with_teacher:
         records = load(ROOT / TEACHER / 'teacher-panel-v100-only.json')['records']
-        teacher = {r['token_record_sha256']: r for r in records if r['kind'] == 'dev'}
+        # Development records cover prompt and reference; a generation row's own token
+        # record covers the prompt only, so rows meet by direction and group.
+        teacher = {(r['direction'], r['group']): r for r in records if r['kind'] == 'dev'}
     runs = []
     for argument in arguments:
         name, _, label = argument.partition(':')
@@ -49,7 +51,7 @@ def main():
         print('  SOURCE: ' + source.replace('\n', ' ')[-220:])
         print('  REF   : ' + row['reference'].replace('\n', ' '))
         if teacher:
-            record = teacher.get(row['token_record_sha256'])
+            record = teacher.get((row['direction'], row['group']))
             if record:
                 print('  K128  : (chrF++ %.3f, %d tokens, %s) %s' % (
                     record.get('chrfpp', float('nan')), record['generated_tokens'], record['finish'],
