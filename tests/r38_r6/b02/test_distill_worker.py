@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -18,6 +19,18 @@ class IdentityTests(unittest.TestCase):
         self.assertNotIn('torch', sys.modules)
         self.assertEqual(distill_worker.SOURCES, (
             'distill_rows.py', 'distill_driver.py', 'distill_worker.py', 'kd_rows.py', 'response_kd.py'))
+
+    def test_the_module_stands_alone(self):
+        """Run as a script (`python -B .../distill_worker.py controller`), the worker has
+        only its own directory on the path: it must find the stage and R5 workers itself,
+        and load no torch before the controller's work is done."""
+        code = ('import sys; sys.path.insert(0, sys.argv[1]); import distill_worker;'
+                ' print("torch" in sys.modules, distill_worker.HOLDER)')
+        done = subprocess.run([sys.executable, '-I', '-B', '-c', code,
+                               str(ROOT / 'scripts/r38_r6/b02')],
+                              capture_output=True, text=True, cwd=str(ROOT))
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.split(), ['False', 'mt-r38r6-b01-local'])
 
     def test_checkpoints_and_batches(self):
         self.assertEqual(distill_worker.checkpoints(128), (192, 256))
