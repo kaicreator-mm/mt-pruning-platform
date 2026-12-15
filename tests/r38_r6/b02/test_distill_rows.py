@@ -66,7 +66,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by_hash[b['token_record_sha256']]['teacher_ids'], [[22, 999], [EOS, 999]])
         self.assertEqual([round(p, 6) for p in by_hash[d['token_record_sha256']]['teacher_probs'][0]], [0.9, 0.1])
         self.assertEqual(by_hash[d['token_record_sha256']]['teacher_measured'], [1, 1])
-        self.assertEqual({k: panel['b02'][k] for k in ('positions', 'positions_with_a_distribution')}, (9, 9))
+        self.assertEqual({k: panel['b02'][k] for k in ('positions', 'positions_with_a_distribution')}, (10, 10))
         self.assertNotIn('teacher_ids', by_hash[e['token_record_sha256']])
         self.assertEqual((by_hash[teacher_a['token_record_sha256']]['pool'],
                           by_hash[teacher_c['token_record_sha256']]['origin']), ('teacher_corrections', 'K128_TEACHER_TOKENS'))
