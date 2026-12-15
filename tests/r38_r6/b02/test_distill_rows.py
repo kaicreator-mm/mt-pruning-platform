@@ -16,7 +16,7 @@ import stage_rows
 EOS = stage_rows.EOS
 # A prompt [1, k, 4, 5] decodes to "translate `" + the text of token k + "`<think></think>".
 TEXT = {1: 'translate `', 4: '`', 5: '<think></think>', 11: 'plain words', 12: 'room 42',
-        13: 'number 7', 14: 'a big ၅', 15: 'nothing'}
+        14: 'a big ၅', 15: 'nothing', 16: 'calm water'}
 DECODE = lambda ids: ''.join(TEXT[t] for t in ids)  # noqa: E731
 TRANSLATION, DISTILLATION = (('translation', 1.0),), (('distillation', 1.0),)
 BOTH = (('distillation', 0.5), ('translation', 0.5))
@@ -44,7 +44,7 @@ def fixture():
     """Five sources: A differs from the teacher and has no digit; B agrees with it; C differs
     and has a digit; D agrees and has a digit; E has no complete teacher output."""
     a, b, c = source(11, 'my-zh', 21), source(15, 'my-zh', 22), source(12, 'my-zh', 23)
-    d, e = source(14, 'zh-my', 24), source(13, 'zh-my', 25)
+    d, e = source(14, 'zh-my', 24), source(16, 'zh-my', 25)
     teacher_a, teacher_c = teacher_row(a, [31, 32, EOS], 'teacher_corrections'), teacher_row(c, [33, 34, EOS], 'persistent_errors')
     stage = ([dict(row, pool='retention', origin='ALT_REFERENCE') for row in (b, e, d)]
              + [dict(a, pool='teacher_corrections', origin='ALT_REFERENCE'),
@@ -107,7 +107,7 @@ class ScheduleTests(unittest.TestCase):
     def test_the_reference_arm_trains_every_source_on_its_reference(self):
         samples = self.samples('reference')
         self.assertEqual(set(samples), {(name, TRANSLATION) for name in ('a', 'b', 'c', 'd', 'e')})
-        self.assertEqual(sorted(samples.values()), [12, 13, 13, 13, 13])   # 64 draws over five sources
+        self.assertEqual(sorted(samples.values()), [10, 11, 11, 16, 16])   # 32 draws per direction
 
     def test_the_teacher_arm_distils_every_source_with_a_complete_teacher_output(self):
         samples = self.samples('teacher')
