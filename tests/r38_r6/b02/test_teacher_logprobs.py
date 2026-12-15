@@ -1,0 +1,57 @@
+import math
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+for _p in ('scripts/r38_r6/b02', 'scripts/r38_r6/a02', 'scripts/r38_r4/l02'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+import teacher_logprobs
+
+
+def response(tokens, top):
+    """A completion response as the server returns it: one entry per generated token."""
+    return {'completion_probabilities': [
+        {'id': token, 'logprob': candidates[0][1], 'token': 'x', 'bytes': [],
+         'top_logprobs': [{'id': i, 'logprob': logp, 'token': 'x', 'bytes': []} for i, logp in candidates]}
+        for token, candidates in zip(tokens, top)]}
+
+
+class DistributionTests(unittest.TestCase):
+    """Reading the teacher's per-token probabilities out of a completion response."""
+
+    def test_the_top_k_is_returned_with_its_mass_and_renormalizes_to_one(self):
+        tokens = [7, 9, 120025]
+        top = [[(7, math.log(0.6)), (3, math.log(0.3)), (5, math.log(0.1))],
+               [(9, math.log(0.5)), (4, math.log(0.25))],
+               [(120025, math.log(1.0))]]
+        ids, logprobs, mass = teacher_logprobs.distribution(response(tokens, top), tokens)
+        self.assertEqual(ids, [[7, 3, 5], [9, 4], [120025]])
+        self.assertTrue(all(abs(m - 1.0) < 1e-9 for m in mass))         # EOS is the only candidate
+        probs = teacher_logprobs.renormalized(logprobs, mass)
+        self.assertTrue(all(abs(sum(row) - 1.0) < 1e-9 for row in probs))
+        self.assertAlmostEqual(probs[0][0], 0.6, places=6)
+        self.assertAlmostEqual(probs[1][1], 0.25 / 0.75, places=6)
+
+    def test_probabilities_that_do_not_belong_to_the_generated_tokens_are_refused(self):
+        good = [[(7, math.log(0.6)), (3, math.log(0.4))]]
+        cases = {
+            'another token': (response([8], good), [7]),
+            'the greedy token is not first': (response([7], [[(3, math.log(0.6)), (7, math.log(0.4))]]), [7]),
+            'a missing entry': (response([7, 7], good), [7, 7]),
+            'a duplicate candidate': (response([7], [[(7, math.log(0.6)), (7, math.log(0.4))]]), [7]),
+            'a positive log-probability': (response([7], [[(7, math.log(1.5)), (3, math.log(0.4))]]), [7]),
+            'more candidates than the cache holds': (
+                response([7], [[(7, math.log(0.5))] + [(i, math.log(0.01)) for i in range(1, 9)]]), [7]),
+            'no probabilities at all': ({}, [7]),
+            'a non-finite log-probability': (response([7], [[(7, float('nan')), (3, math.log(0.4))]]), [7]),
+        }
+        for name, (given, tokens) in cases.items():
+            with self.subTest(name), self.assertRaises(RuntimeError):
+                teacher_logprobs.distribution(given, tokens)
+
+
+if __name__ == '__main__':
+    unittest.main()
