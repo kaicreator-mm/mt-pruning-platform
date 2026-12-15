@@ -232,6 +232,32 @@ beats the single teacher. H-M4: mixing both teachers beats either.
   standards of the R5 ladder; the K128 teacher on the same rows is reported next to every arm.
 - The selection is applied by code that is committed before any B02 generation exists.
 
+**Code** (committed on 2026-12-15, before any B02 training batch ran):
+
+- `distill_rows.py` builds the panel and the four schedules: the reference rows (a row carries
+  the teacher's distribution where the teacher says the reference), the teacher-token rows
+  of the frozen stage panel, `source_has_digit` on every row, and `supervision(arm, ...)` as
+  in the table; `schedule` spreads every source about equally per direction (seeded).
+- `distill_driver.py` trains one arm (`run_distillation`): the B01 loop with the two terms,
+  per update `ce_loss` and `kd_loss` next to the B01 step record, checkpoints at +64 and
+  +128 verified by an explicit reload.
+- `distill_worker.py` is the run entry: a CPU controller outside the shared lease and a GPU
+  worker inside (phases `panel`, `preflight`, `train`, `generate`). The start is a checkpoint
+  of the R5 chain or of a B01 arm, checked by hash, training configuration and data manifest,
+  and, for a B01 arm, by its arm; the loaded state must reproduce the checkpoint's own probe.
+- `queue.sh` (launcher `b02_queue.sh` on the V100) runs the capture, the panel and then, per
+  arm, one training segment and the generation of its last and middle checkpoint, each its own
+  no-replay batch; `prep` runs the capture and the panel only, so the preparation can start
+  while the B01 result model is still being judged.
+- `analyze_distill.py` derives the arms (each checkpoint against BASE, against S and against
+  every other arm at equal update counts) and `select_distillation.py` applies the rule above
+  and reads the four hypotheses from the same facts (`selection.json`). Both were committed at
+  4edb49e3, before any B02 generation existed.
+
+Run log: the preparation queue (`b02-prep`) was armed at 20:48:14Z on 2026-12-15 (V100
+time), waiting for the last generation batch of stage B; it takes the lease for the capture
+from source 5f85e478 and then builds distillation panel v1 on the CPU.
+
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
 One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
