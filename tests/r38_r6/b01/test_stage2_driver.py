@@ -21,10 +21,10 @@ POOLS = stage2_driver.POOLS
 
 
 def stage_panel():
-    """The toy R5 panel with every fourth training row in another pool."""
+    """The toy R5 panel with all four pools equally present in each direction."""
     panel = make_rows()
     for index, row in enumerate(panel['train']):
-        row['pool'] = POOLS[index % 4]
+        row['pool'] = POOLS[(index // 2) % 4]
         row['origin'] = 'ALT_REFERENCE' if index % 3 else 'K128_TEACHER_TOKENS'
     return panel
 
@@ -41,7 +41,7 @@ def start_from(tmp, name='r5'):
                    source_commit='c' * 40, dataset_manifest_sha256=MANIFEST, training_config=CONFIG)
     path = Path(tmp) / name / 'B01' / '128.pt'
     return {'path': path, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'step': 128,
-            'training_config_sha256': b01_driver.digest(CONFIG)}
+            'training_config_sha256': b01_driver.digest(CONFIG), 'dataset_manifest_sha256': MANIFEST}
 
 
 def stage(out, panel, arm, start, **extra):

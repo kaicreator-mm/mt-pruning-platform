@@ -141,7 +141,7 @@ def stage_learning_rate(update, base_lr, steps, warmup, multiplier):
 
 
 def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_config_sha256,
-               source_commit, dataset_manifest_sha256, model_identity, lr, weight_decay):
+               stage1_dataset_sha256, source_commit, model_identity, lr, weight_decay):
     """The final R5 checkpoint as the stage start: adapter, optimizer with its moments and
     step counts, and RNG state. Nothing loads unless the hash and every identity match."""
     raw = Path(checkpoint).read_bytes()
@@ -150,7 +150,7 @@ def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_co
     saved = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
     if (saved.get('step') != expected_step or type(expected_step) is not int
             or saved.get('arm') != 'B01' or saved.get('source_commit') != source_commit
-            or saved.get('dataset_manifest_sha256') != dataset_manifest_sha256
+            or saved.get('dataset_manifest_sha256') != stage1_dataset_sha256
             or saved.get('training_config_sha256') != stage1_config_sha256
             or saved.get('model_identity') != model_identity):
         raise RuntimeError('stage start identity mismatch')
@@ -180,7 +180,8 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
               expected_frozen, eos, device='cpu', lr=0.0001, weight_decay=0.01, source_commit,
               dataset_manifest_sha256, stage_config):
     """`stage_config` updates of arm `arm` from the R5 checkpoint described by `start`
-    ({'path', 'sha256', 'step', 'training_config_sha256'}), never replayed."""
+    ({'path', 'sha256', 'step', 'training_config_sha256', 'dataset_manifest_sha256'}), never
+    replayed. The stage has its own rows; the start is checked against the R5 manifest."""
     validate_stage_rows(panel, arm)
     steps, accum = stage_config['initial_optimizer_steps'], stage_config['gradient_accumulation']
     every = stage_config['checkpoint_interval']
@@ -229,8 +230,9 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
         check()
         adapter, optimizer, saved = load_start(
             adapter, start['path'], expected_sha256=start['sha256'], expected_step=start['step'],
-            stage1_config_sha256=start['training_config_sha256'], source_commit=source_commit,
-            dataset_manifest_sha256=dataset_manifest_sha256, model_identity=frozen_identity(),
+            stage1_config_sha256=start['training_config_sha256'],
+            stage1_dataset_sha256=start['dataset_manifest_sha256'], source_commit=source_commit,
+            model_identity=frozen_identity(),
             lr=lr, weight_decay=weight_decay)
         base_step = saved['step']
         params = bound(adapter)
