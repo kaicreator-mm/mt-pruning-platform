@@ -36,12 +36,52 @@ Z01 Convergence and experience
 
 ## State (2026-12-15)
 
-- R00 waits for the R5 128-step result and its evaluation.
+- R00 waits for the R5 128-step result and its evaluation. The R5 chain was interrupted by
+  a host reboot and continued as `r38-r5-b01-train-v8` (see the R5 README).
 - A02 (original K128 teacher panel) is coded, unit-tested, preflighted and queued behind
   the R5 evaluation queue. It uses no GPU until that queue has ended.
 - A01 tooling: `scripts/r38_r6/a01/teacher_compare.py` places the teacher outputs next to
-  the student arms on the same rows. The error taxonomy itself (semantic class,
-  teacher/student correctness, error type and severity) is a review step that follows.
+  the student arms on the same rows, `review_sheet.py` prints every arm's text for review
+  on V100 only, and `bind_review.py` binds the authored review to the redacted records.
+  The error taxonomy itself is a review step that follows the teacher job.
+- A03/B01 (continued fine-tuning) is coded and unit-tested; the difficulty probe and the
+  stage panel are queued behind the teacher job, and the two arms are armed once the panel
+  exists.
+
+## A03 / B01 — continued fine-tuning of the R5 best model (coded, not yet run)
+
+`scripts/r38_r6/b01/stage2_driver.py`, `stage_rows.py`, `stage2_worker.py`, `queue.sh`.
+
+Starting point: the final R5 checkpoint (step 128) with its optimizer state, checked by
+hash, training configuration and R5 data manifest; the loaded state must reproduce the R5
+checkpoint's own probe before the first update. New cosine schedule from 0.3 × the R5 peak
+(3e-5) with six warmup updates, 128 updates, the fixed probe and a verified checkpoint
+every 64 updates (steps 192 and 256).
+
+Training rows: every unique ALT110 source gives its reference row and, when the K128
+teacher answered the same prompt to EOS with other tokens, a teacher-token row (prompt,
+teacher tokens, EOS). Development rows are never turned into training rows.
+
+Pools, fixed per direction from the difficulty rank of the reference rows (teacher-forced
+NLL under the start model, measured in one lease for every row under BASE and under the
+start checkpoint):
+
+| Band of the sources | Reference rows | Teacher-token rows | Draw share |
+|---|---|---|---|
+| hardest 20% | `persistent_errors` | `persistent_errors` | 0.35 |
+| middle 60% | `normal_translation` | `teacher_corrections` | 0.25 each |
+| easiest 20% | `retention` | — | 0.15 |
+
+Arms: A1 `uniform` draws every row about equally often; A2 `curriculum` draws by the pool
+shares above. Both train on the same rows from the same checkpoint and optimizer state
+with the same number of updates; only the sampling differs. No row is drawn more than
+eight times in a stage, so a small error pool is not memorised; its overflow flows to the
+other pools.
+
+Evaluation: BASE and the arm checkpoints 192 and 256 on the fixed 16-row panel in one
+lease each (cached decoder after `kvcheck-v3`), paired against BASE and against the R5
+best checkpoint (`analyze_stage.py`), then a semantic review of each arm against the R5
+best checkpoint. The curriculum is adopted only if A2 shows a gain over A1.
 
 ## A02 — original K128 teacher panel (queued)
 
