@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path('/home/cc/.cache/mt-pruning')
 OLD = ROOT / 'r38-r3-el03-executable-v7-deadline'
 TICKET = ROOT / 'r38-r3-el03-v7-7654926551-once-ticket.json'
-OUT = ROOT / 'r38-r5-b01-panel-v1'
+OUT = ROOT / 'r38-r5-b01-panel-v2'
 FIT_SOURCE_SHA = '9ec5619ffef6016c844063453828432110c3b3275cdf2738dde50915437155d4'
 SEED = 42
 TRAIN_MICRO = 128

@@ -1,8 +1,12 @@
 """R38-R5 B01 run entry: CPU controller outside the shared V100 lease, GPU worker inside.
 
-Two decoupled phases, each with its own no-replay batch and lease:
-  train     32 optimizer steps, fixed before/after probes, checkpoint + reload
-  generate  BASE and/or B01 greedy generation over the same fixed panel
+Decoupled phases, each with its own no-replay batch and lease:
+  train     the 128-step budget, fixed probe and verified checkpoint every 32 steps;
+            may start explicitly from a verified checkpoint of the same configuration
+  generate  BASE and/or B01 greedy generation over the same fixed panel, full-prefix or
+            with the cached decoder after that decoder passed the token-level check
+  kvcheck   token-level equivalence check of the cached decoder against a terminal
+            full-prefix run
 """
 import argparse
 import contextlib
@@ -25,16 +29,20 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v1'
+PANEL = ROOT / 'r38-r5-b01-panel-v2'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
 RANK, ALPHA = 8, 16
 LR, WEIGHT_DECAY = 0.0001, 0.01
+CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v5', 'generate': 'r38-r5-b01-generate-v1'}
+BATCHES = {'train': 'r38-r5-b01-train-v6', 'generate': 'r38-r5-b01-generate-v2',
+           'kvcheck': 'r38-r5-b01-kvcheck-v1'}
 TRAIN_BATCH = BATCHES['train']
+KVCHECK_BATCH = BATCHES['kvcheck']
+REFERENCE_GENERATION = 'r38-r5-b01-generate-v1'
 
 
 def sha256_file(path):
@@ -109,12 +117,21 @@ def training_config():
                     'initialization': 'down_random_up_zero'},
         'optimizer': {'name': 'AdamW', 'learning_rate': LR, 'weight_decay': WEIGHT_DECAY,
                       'gradient_clip': 1.0, 'micro_batch_size': 1, 'gradient_accumulation': 4,
-                      'warmup_steps': 2, 'scheduler': 'cosine', 'max_optimizer_steps': 32,
-                      'seed': 42},
+                      'warmup_steps': b01_steps()['warmup'], 'scheduler': 'cosine',
+                      'max_optimizer_steps': b01_steps()['steps'], 'seed': 42},
+        'schedule': {'epochs': 4, 'samples_per_epoch': 128,
+                     'order': 'epoch 0 keeps the panel order; later epochs are seeded reshuffles',
+                     'checkpoint_every': b01_steps()['checkpoint_every']},
         'precision': {'adapter': 'FP32', 'loss': 'FP32', 'optimizer_state': 'FP32'},
         'data_scope': 'ALT110_CORE_LIMITED_TRAIN_EVAL_GROUPS_DEV',
         'promotion_eligible': False,
     }
+
+
+def b01_steps():
+    import b01_driver
+    return {'steps': b01_driver.STEPS, 'warmup': b01_driver.WARMUP,
+            'checkpoint_every': b01_driver.CHECKPOINT_EVERY}
 
 
 def make_hidden(model):
@@ -176,6 +193,22 @@ def new_adapter(device):
     return MultiLayerOutputAdapter(WIDTH, LAYERS, rank=RANK, alpha=ALPHA).to(device)
 
 
+def resolved_resume(args):
+    """Explicit continuation from a terminal training batch; the checkpoint hash is taken
+    from that batch's own worker receipt, never from the caller."""
+    if not args.resume_from:
+        return None
+    source = ROOT / args.resume_from
+    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
+    if receipt.get('phase') != 'train' or receipt.get('source_commit') != args.source_commit:
+        raise RuntimeError('resume source is not a training batch of this source commit')
+    matches = [c for c in receipt['checkpoints'] if c['step'] == args.resume_step]
+    if len(matches) != 1:
+        raise RuntimeError('resume checkpoint not found in source receipt')
+    path = source / 'run' / 'B01' / matches[0]['path']
+    return {'path': path, 'sha256': matches[0]['sha256']}
+
+
 def worker_train(args, out, preflight, panel):
     import torch
     import b01_driver
@@ -186,15 +219,121 @@ def worker_train(args, out, preflight, panel):
         guard=guard_from_lease(args.batch), frozen_identity=model['frozen_identity'],
         expected_frozen=model['frozen_identity'](), eos=EOS, device='cuda',
         lr=LR, weight_decay=WEIGHT_DECAY, source_commit=args.source_commit,
-        dataset_manifest_sha256=preflight['panel_sha256'], training_config=training_config())
+        dataset_manifest_sha256=preflight['panel_sha256'], training_config=training_config(),
+        resume=resolved_resume(args))
     receipt = {
         'batch': args.batch, 'phase': 'train', 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
         'training_config_sha256': digest(training_config()),
         'checkpoint_sha256': result['checkpoint_sha256'],
         'adapter_identity': result['final_reload']['adapter_identity'],
+        'checkpoints': [{k: c[k] for k in ('step', 'path', 'sha256', 'adapter_identity', 'reload_verified')}
+                        for c in result['checkpoints']],
+        'start_step': result['start_step'],
         'totals': result['totals'], 'train_seconds': result['train_seconds'],
         'probe': result['probe'], 'reload': result['final_reload']['status'],
+        'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
+                   'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
+        'promotion_eligible': False,
+    }
+    write_new(out / 'worker_receipt.json', receipt)
+    return receipt
+
+
+def trained_checkpoint(args):
+    """Locate and authenticate the B01 checkpoint that the generation arms must load."""
+    source = ROOT / (args.resume_from or TRAIN_BATCH)
+    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
+    # Rung-1 receipts predate the per-checkpoint list and describe a single 32-step file.
+    checkpoints = receipt.get('checkpoints') or [{
+        'step': 32, 'path': '32.pt', 'sha256': receipt['checkpoint_sha256'],
+        'adapter_identity': receipt['adapter_identity'],
+        'reload_verified': receipt.get('reload') == 'VERIFIED'}]
+    matches = [c for c in checkpoints if c['step'] == args.step]
+    if len(matches) != 1 or matches[0]['reload_verified'] is not True:
+        raise RuntimeError('checkpoint step missing or unverified: %d' % args.step)
+    checkpoint = source / 'run' / 'B01' / matches[0]['path']
+    if sha256_file(checkpoint) != matches[0]['sha256']:
+        raise RuntimeError('training checkpoint drift')
+    return checkpoint, matches[0]
+
+
+def validated_kv_decoder(preflight, model):
+    """A cached decoder is usable only if the same module passed the token-level check on
+    the same model and panel; the check result is read, never assumed."""
+    import kv_generate
+    path = ROOT / KVCHECK_BATCH / 'kvcheck.json'
+    if not path.is_file():
+        raise RuntimeError('KV cache has not been validated; use the full-prefix decoder')
+    report = json.loads(path.read_bytes())
+    module = sha256_file(HERE / 'kv_generate.py')
+    if (report['status'] != 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'
+            or report['kv_generate_sha256'] != module
+            or report['model_sha256'] != l02_worker.MODEL_SHA256
+            or report['panel_sha256'] != preflight['panel_sha256']):
+        raise RuntimeError('KV cache validation does not cover this module, model and panel')
+    return kv_generate.KVDecoder(model, LAYERS), module
+
+
+def worker_kvcheck(args, out, preflight, panel):
+    """Token-level equivalence check of the cached decoder against a terminal full-prefix run."""
+    import torch
+    import kv_generate
+    model = build_model()
+    checkpoint, record = trained_checkpoint(args)
+    adapter = new_adapter('cuda')
+    state = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    if state['adapter_identity'] != record['adapter_identity']:
+        raise RuntimeError('validation checkpoint identity mismatch')
+    adapter.load_state_dict(state['adapter'], strict=True)
+    adapter.eval()
+    adapter.requires_grad_(False)
+    source = ROOT / args.reference_generation
+    reference_receipt = json.loads((source / 'worker_receipt.json').read_bytes())
+    if (reference_receipt.get('decoder', 'full') != 'full'
+            or reference_receipt['panel_sha256'] != preflight['panel_sha256']
+            or reference_receipt['checkpoint_sha256'] != record['sha256']
+            or reference_receipt['model_sha256'] != l02_worker.MODEL_SHA256):
+        raise RuntimeError('reference generation is not the matching full-prefix run')
+    rows = panel['rows']['generation']
+    reference = {arm: {} for arm in ('BASE', 'B01')}
+    for arm in reference:
+        for index, row in enumerate(rows):
+            result = json.loads((source / arm / ('gen-%02d.result.json' % index)).read_bytes())
+            if result['token_record_sha256'] != row['token_record_sha256'] or result.get('decoder', 'full') != 'full':
+                raise RuntimeError('reference row identity mismatch')
+            reference[arm][row['token_record_sha256']] = result['generated_ids_sha256']
+
+    def check():
+        guard_from_lease(args.batch)()
+
+    def full_logits(candidate, ids):
+        with torch.no_grad():
+            return model['logits'](model['hidden'](candidate, ids, False)[:, -1:])
+
+    # The shortest row of each direction: my-zh is panel row 0, zh-my is panel row 8.
+    probe = {'BASE': [0, 8], 'B01': [0, 8]}
+    started = time.monotonic()
+    report = kv_generate.validate_decoder(
+        kv_generate.KVDecoder(model['model'], LAYERS), rows, reference,
+        adapters={'BASE': None, 'B01': adapter}, full_logits=full_logits, eos=EOS,
+        check=check, probe=probe, probe_steps=args.probe_steps)
+    identical = all(arm['identical_rows'] == len(rows) for arm in report['arms'].values())
+    report.update(
+        status='KV_CACHE_TOKEN_IDENTICAL_ON_PANEL' if identical else 'KV_CACHE_DIVERGENCE_DO_NOT_USE',
+        batch=args.batch, source_commit=args.source_commit,
+        kv_generate_sha256=sha256_file(HERE / 'kv_generate.py'),
+        model_sha256=l02_worker.MODEL_SHA256, panel_sha256=preflight['panel_sha256'],
+        reference_generation=args.reference_generation, checkpoint_sha256=record['sha256'],
+        probe_rows=probe, probe_steps=args.probe_steps, wall_seconds=time.monotonic() - started,
+        promotion_eligible=False)
+    write_new(out / 'kvcheck.json', report)
+    receipt = {
+        'batch': args.batch, 'phase': 'kvcheck', 'source_commit': args.source_commit,
+        'status': report['status'], 'arms': report['arms'],
+        'logit_probe_steps': len(report['logit_probes']),
+        'max_abs_logit_diff': max((p['max_abs_logit_diff'] for p in report['logit_probes']), default=None),
+        'kv_generate_sha256': report['kv_generate_sha256'],
         'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                    'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
         'promotion_eligible': False,
@@ -209,15 +348,15 @@ def worker_generate(args, out, preflight, panel):
     model = build_model()
     tokenizer = load_tokenizer(preflight)
     score = score_factory(tokenizer)
-    train_out = ROOT / TRAIN_BATCH
-    train_receipt = json.loads((train_out / 'worker_receipt.json').read_bytes())
-    checkpoint = train_out / 'run' / 'B01' / '32.pt'
-    if sha256_file(checkpoint) != train_receipt['checkpoint_sha256']:
-        raise RuntimeError('training checkpoint drift')
+    checkpoint, checkpoint_record = trained_checkpoint(args)
     guard = guard_from_lease(args.batch)
 
     def check():
         guard()
+
+    cache, kv_module = None, None
+    if args.decoder == 'kv':
+        cache, kv_module = validated_kv_decoder(preflight, model['model'])
 
     summary = {}
     for arm in args.arms:
@@ -225,9 +364,9 @@ def worker_generate(args, out, preflight, panel):
         if arm == 'B01':
             adapter = new_adapter('cuda')
             state = torch.load(checkpoint, map_location='cpu', weights_only=True)
-            if (state['adapter_identity'] != train_receipt['adapter_identity']
-                    or state['source_commit'] != train_receipt['source_commit']
-                    or state['dataset_manifest_sha256'] != train_receipt['panel_sha256']):
+            if (state['adapter_identity'] != checkpoint_record['adapter_identity']
+                    or state['source_commit'] != args.source_commit
+                    or state['dataset_manifest_sha256'] != preflight['panel_sha256']):
                 raise RuntimeError('checkpoint identity mismatch')
             adapter.load_state_dict(state['adapter'], strict=True)
             adapter.eval()
@@ -236,7 +375,7 @@ def worker_generate(args, out, preflight, panel):
         records = b01_driver.generate_panel(
             panel['rows']['generation'], adapter, model['hidden'], model['logits'], score,
             check=check, frozen_identity=model['frozen_identity'], eos=EOS, device='cuda',
-            target=out / arm, name=arm)
+            target=out / arm, name=arm, cache=cache)
         summary[arm] = {
             'rows': len(records),
             'eos': sum(r['eos'] for r in records), 'capped': sum(r['capped'] for r in records),
@@ -248,7 +387,9 @@ def worker_generate(args, out, preflight, panel):
     receipt = {
         'batch': args.batch, 'phase': 'generate', 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
-        'checkpoint_sha256': train_receipt['checkpoint_sha256'], 'arms': summary,
+        'checkpoint_sha256': checkpoint_record['sha256'], 'checkpoint_step': args.step,
+        'checkpoint_source': args.resume_from or TRAIN_BATCH, 'decoder': args.decoder,
+        'kv_generate_sha256': kv_module, 'arms': summary,
         'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                    'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
         'promotion_eligible': False,
@@ -265,8 +406,10 @@ def worker(args):
     out.mkdir(mode=0o700, exist_ok=False)
     if args.phase == 'train':
         receipt = worker_train(args, out, preflight, panel)
-    else:
+    elif args.phase == 'generate':
         receipt = worker_generate(args, out, preflight, panel)
+    else:
+        receipt = worker_kvcheck(args, out, preflight, panel)
     print(json.dumps(receipt, sort_keys=True), flush=True)
     return 0
 
@@ -296,7 +439,11 @@ def controller(args):
                '--unit', batch, '--hold-akg-lock', '--', '/usr/bin/timeout', '--signal=TERM',
                '--kill-after=10s', '%ds' % args.timeout_s, str(l02_worker.WORKER_PY_GPU), '-B',
                str(Path(__file__).resolve()), 'worker', '--phase', args.phase,
-               '--source-commit', args.source_commit, '--arms', ','.join(args.arms)]
+               '--source-commit', args.source_commit, '--arms', ','.join(args.arms),
+               '--decoder', args.decoder, '--step', str(args.step),
+               '--resume-from', args.resume_from, '--resume-step', str(args.resume_step),
+               '--reference-generation', args.reference_generation,
+               '--probe-steps', str(args.probe_steps)]
     try:
         rc = subprocess.run(command).returncode
         release = fresh_release(batch, before)
@@ -319,9 +466,15 @@ def main():
     sub = parser.add_subparsers(dest='mode', required=True)
     for name in ('controller', 'worker'):
         p = sub.add_parser(name)
-        p.add_argument('--phase', required=True, choices=('train', 'generate'))
+        p.add_argument('--phase', required=True, choices=('train', 'generate', 'kvcheck'))
         p.add_argument('--source-commit', required=True)
         p.add_argument('--arms', default='BASE,B01')
+        p.add_argument('--decoder', default='full', choices=('full', 'kv'))
+        p.add_argument('--step', type=int, default=CHECKPOINT_STEPS[-1], choices=CHECKPOINT_STEPS)
+        p.add_argument('--resume-from', default='')
+        p.add_argument('--resume-step', type=int, default=0, choices=(0,) + CHECKPOINT_STEPS[:-1])
+        p.add_argument('--reference-generation', default=REFERENCE_GENERATION)
+        p.add_argument('--probe-steps', type=int, default=12)
         if name == 'controller':
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
@@ -330,6 +483,14 @@ def main():
     args.arms = [a for a in args.arms.split(',') if a]
     if args.phase == 'train':
         args.arms = []
+        if bool(args.resume_from) != bool(args.resume_step):
+            raise SystemExit('resume needs both a source batch and a checkpoint step')
+        if args.decoder != 'full':
+            raise SystemExit('training does not take a decoder')
+    elif args.phase == 'kvcheck':
+        args.arms = []
+        if args.decoder != 'full' or args.resume_step:
+            raise SystemExit('kvcheck takes no decoder and no resume step')
     elif args.arms not in (['BASE'], ['B01'], ['BASE', 'B01']):
         raise SystemExit('unsupported arm set')
     if args.mode == 'controller':

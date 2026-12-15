@@ -1,3 +1,5 @@
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -15,7 +17,8 @@ from adapter import MultiLayerOutputAdapter
 COMMIT = '1' * 40
 MANIFEST = '2' * 64
 CONFIG = {'optimizer': {'learning_rate': 0.0001, 'weight_decay': 0.01,
-                        'gradient_accumulation': 4, 'max_optimizer_steps': 32}}
+                        'gradient_accumulation': 4, 'max_optimizer_steps': 128}}
+LAYERS = (3, 11, 23, 37)
 
 
 def make_rows():
@@ -68,33 +71,43 @@ def score(row, new_ids):
             'hypothesis': 'toy'}
 
 
+def train(out, rows, **extra):
+    hidden, logits, frozen = binding()
+    return b01_driver.run(out, rows, MultiLayerOutputAdapter(8, LAYERS, rank=2, alpha=4), hidden, logits,
+                          guard=lambda: None, frozen_identity=frozen,
+                          expected_frozen=frozen(), eos=0, device='cpu',
+                          source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
+                          training_config=CONFIG, **extra)
+
+
 class DriverTests(unittest.TestCase):
     def test_train_then_paired_generation(self):
         with tempfile.TemporaryDirectory() as tmp:
-            hidden, logits, frozen = binding()
-            adapter = MultiLayerOutputAdapter(8, (3, 11, 23, 37), rank=2, alpha=4)
-            out = Path(tmp) / 'run'
-            result = b01_driver.run(out, make_rows(), adapter, hidden, logits,
-                                    guard=lambda: None, frozen_identity=frozen,
-                                    expected_frozen=frozen(), eos=0, device='cpu',
-                                    source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
-                                    training_config=CONFIG)
+            result = train(Path(tmp) / 'run', make_rows())
             self.assertEqual(result['status'], 'DEVELOPMENT_TRAINING_TERMINAL')
-            self.assertEqual(result['totals'], {'optimizer_steps': 32, 'micro_steps': 128,
-                                                'supervised_tokens': 32 * 4 * 5})
+            self.assertEqual(result['totals'], {'optimizer_steps': 128, 'micro_steps': 512,
+                                                'supervised_tokens': 128 * 4 * 5})
+            self.assertEqual(result['start_step'], 0)
             steps = result['steps']
-            self.assertAlmostEqual(steps[0]['learning_rate'], 0.00005)
-            self.assertAlmostEqual(steps[1]['learning_rate'], 0.0001)
+            self.assertAlmostEqual(steps[0]['learning_rate'], 0.0001 / 6)
+            self.assertAlmostEqual(steps[5]['learning_rate'], 0.0001)
             self.assertGreater(steps[-1]['learning_rate'], 0)
             self.assertTrue(all(step['adapter_change_norm'] > 0 for step in steps))
             self.assertTrue(all(len(step['micro_samples']) == 4 for step in steps))
-            checkpoint = torch.load(out / 'B01/32.pt', map_location='cpu', weights_only=True)
+            self.assertEqual([c['step'] for c in result['checkpoints']], [32, 64, 96, 128])
+            self.assertTrue(all(c['reload_verified'] for c in result['checkpoints']))
+            checkpoint = torch.load(Path(tmp) / 'run/B01/128.pt', map_location='cpu', weights_only=True)
             self.assertEqual(checkpoint['validation_result'], result['probe'])
             self.assertEqual(result['probe']['base'], result['probe']['before'])
             self.assertEqual(result['final_reload']['status'], 'VERIFIED')
-            reloaded = MultiLayerOutputAdapter(8, (3, 11, 23, 37), rank=2, alpha=4)
+            for step in (32, 64, 96, 128):
+                saved = torch.load(Path(tmp) / ('run/B01/%03d.pt' % step), map_location='cpu', weights_only=True)
+                self.assertEqual(saved['optimizer_steps'], step)
+                self.assertEqual(saved['totals']['optimizer_steps'], step)
+            reloaded = MultiLayerOutputAdapter(8, LAYERS, rank=2, alpha=4)
             reloaded.load_state_dict(checkpoint['adapter'], strict=True)
             rows = make_rows()['generation']
+            hidden, logits, frozen = binding()
             base = b01_driver.generate_panel(rows, None, hidden, logits, score, check=lambda: None,
                                              frozen_identity=frozen, eos=0, device='cpu',
                                              target=Path(tmp) / 'BASE', name='BASE')
@@ -108,30 +121,72 @@ class DriverTests(unittest.TestCase):
                 self.assertIs(generation['capped'], True)
                 self.assertIs(generation['eos'], False)
                 self.assertGreater(generation['generation_tokens_per_second'], 0)
+                self.assertEqual(generation['decoder'], 'full_prefix')
+                self.assertIsNone(generation['decoder_stats'])
+
+    def test_explicit_resume_reproduces_the_uninterrupted_run(self):
+        rows = make_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            full = train(Path(tmp) / 'full', rows)
+            middle = Path(tmp) / 'full/B01/064.pt'
+            digest = hashlib.sha256(middle.read_bytes()).hexdigest()
+            resumed = train(Path(tmp) / 'resumed', rows, resume={'path': middle, 'sha256': digest})
+            self.assertEqual(resumed['start_step'], 64)
+            self.assertEqual([s['step'] for s in resumed['steps']], list(range(65, 129)))
+            self.assertEqual(resumed['totals'], full['totals'])
+            self.assertEqual(resumed['final_reload']['adapter_identity'],
+                             full['final_reload']['adapter_identity'])
+            # Same final state and same fixed probe; only the starting probe differs.
+            self.assertEqual(resumed['probe']['after'], full['probe']['after'])
+            self.assertEqual(resumed['probe']['base'], full['probe']['base'])
+            final = torch.load(Path(tmp) / 'resumed/B01/128.pt', map_location='cpu', weights_only=True)
+            uninterrupted = torch.load(Path(tmp) / 'full/B01/128.pt', map_location='cpu', weights_only=True)
+            for index, state in final['optimizer']['state'].items():
+                other = uninterrupted['optimizer']['state'][index]
+                for field in ('exp_avg', 'exp_avg_sq', 'step'):
+                    self.assertTrue(torch.equal(state[field], other[field]))
+            self.assertEqual(final['resumed_from_step'], 64)
+            # Only checkpoints written by this run exist in its own directory.
+            self.assertFalse((Path(tmp) / 'resumed/B01/064.pt').exists())
+            with self.assertRaisesRegex(RuntimeError, 'hash drift'):
+                train(Path(tmp) / 'bad', rows, resume={'path': middle, 'sha256': '0' * 64})
+            # A refused resume is still recorded as a failed attempt, never replayed.
+            terminal = json.loads((Path(tmp) / 'bad/terminal.json').read_text(encoding='utf-8'))
+            self.assertEqual((terminal['status'], terminal['phase']), ('FAILED_NO_REPLAY', 'RESUME'))
+            with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
+                b01_driver.resume_state(
+                    MultiLayerOutputAdapter(8, LAYERS, rank=2, alpha=4), middle,
+                    expected_sha256=digest, source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
+                    training_config_sha256='f' * 64, model_identity='frozen', lr=0.0001, weight_decay=0.01)
 
     def test_family_isolation_and_config_guards(self):
         rows = make_rows()
         rows['train'][0]['group'] = rows['probe'][0]['group']
-        adapter = MultiLayerOutputAdapter(8, (3, 11, 23, 37), rank=2, alpha=4)
-        hidden, logits, frozen = binding()
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, 'isolation'):
-                b01_driver.run(Path(tmp) / 'run', rows, adapter, hidden, logits,
-                               guard=lambda: None, frozen_identity=frozen,
-                               expected_frozen=frozen(), eos=0,
-                               source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
-                               training_config=CONFIG)
+                train(Path(tmp) / 'run', rows)
             self.assertFalse((Path(tmp) / 'run').exists())
+            hidden, logits, frozen = binding()
             with self.assertRaisesRegex(ValueError, 'config mismatch'):
-                b01_driver.run(Path(tmp) / 'run2', make_rows(), adapter, hidden, logits,
-                               guard=lambda: None, frozen_identity=frozen,
-                               expected_frozen=frozen(), eos=0,
-                               source_commit=COMMIT, dataset_manifest_sha256=MANIFEST,
-                               training_config={'optimizer': {'learning_rate': 0.001,
-                                                              'weight_decay': 0.01,
+                b01_driver.run(Path(tmp) / 'run2', make_rows(), MultiLayerOutputAdapter(8, LAYERS, rank=2, alpha=4),
+                               hidden, logits, guard=lambda: None, frozen_identity=frozen,
+                               expected_frozen=frozen(), eos=0, source_commit=COMMIT,
+                               dataset_manifest_sha256=MANIFEST,
+                               training_config={'optimizer': {'learning_rate': 0.001, 'weight_decay': 0.01,
                                                               'gradient_accumulation': 4,
-                                                              'max_optimizer_steps': 32}})
+                                                              'max_optimizer_steps': 128}})
             self.assertFalse((Path(tmp) / 'run2').exists())
+
+    def test_schedule_covers_whole_epochs_and_keeps_the_rung1_order(self):
+        train_rows = make_rows()['train']
+        keys = [r['token_record_sha256'] for r in train_rows]
+        schedule = b01_driver.train_schedule(train_rows)
+        self.assertEqual(len(schedule), 512)
+        self.assertEqual([r['token_record_sha256'] for r in schedule[:128]], keys)
+        for epoch in range(4):
+            self.assertEqual(sorted(r['token_record_sha256'] for r in schedule[epoch * 128:(epoch + 1) * 128]),
+                             sorted(keys))
+        self.assertNotEqual([r['token_record_sha256'] for r in schedule[128:256]], keys)
 
 
 if __name__ == '__main__':

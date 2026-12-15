@@ -1,13 +1,20 @@
-"""R38-R5 B01: bounded 32-step multi-layer Adapter training plus paired generation.
+"""R38-R5 B01: bounded multi-layer Adapter training plus paired generation.
 
 Training and generation are decoupled so each can run under its own bounded
 lease. The caller supplies admitted rows, the frozen model and a guard; this
 module confers no data or promotion authority and never replays a run.
+
+The baseline budget is 128 optimizer steps with a checkpoint and a fixed probe
+every 32 steps. A run may start explicitly from a verified checkpoint of the
+same configuration; there is no automatic resume.
 """
+import copy
 import hashlib
+import io
 import json
 import math
 import os
+import random
 import time
 from pathlib import Path
 
@@ -21,9 +28,11 @@ DIRECTIONS = ('my-zh', 'zh-my')
 TRAIN_MICRO = 128
 PROBE_ROWS = 32
 GENERATION_ROWS = 16
-STEPS = 32
+STEPS = 128
 ACCUM = 4
-WARMUP = 2
+WARMUP = 6
+CHECKPOINT_EVERY = 32
+SEED = 42
 MAX_GRAD_NORM = 1.0
 
 
@@ -86,6 +95,64 @@ def learning_rate(step, base_lr):
     return base_lr * 0.5 * (1 + math.cos(math.pi * progress))
 
 
+def train_schedule(train_rows):
+    """Whole epochs over the fixed sample multiset: epoch 0 keeps the panel order (the
+    32-step rung order); later epochs are seeded reshuffles of the same rows."""
+    epochs, rest = divmod(STEPS * ACCUM, len(train_rows))
+    if rest or epochs < 2:
+        raise ValueError('training schedule must cover whole epochs')
+    schedule = list(train_rows)
+    for epoch in range(1, epochs):
+        schedule += random.Random(SEED + epoch).sample(train_rows, len(train_rows))
+    return schedule
+
+
+def checkpoint_path(arm_dir, step):
+    return Path(arm_dir) / ('%03d.pt' % step)
+
+
+def resume_state(adapter, checkpoint, *, expected_sha256, source_commit,
+                 dataset_manifest_sha256, training_config_sha256, model_identity,
+                 lr, weight_decay):
+    """Explicit continuation: rebuild adapter, optimizer and RNG from a verified checkpoint.
+
+    Nothing is resumed unless the file hash and every identity field match the run that
+    is about to start. The returned objects replace the freshly initialized ones.
+    """
+    raw = Path(checkpoint).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise RuntimeError('resume checkpoint hash drift')
+    saved = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
+    step = saved.get('step')
+    if (type(step) is not int or step % CHECKPOINT_EVERY or not 0 <= step < STEPS
+            or saved.get('arm') != 'B01'
+            or saved.get('source_commit') != source_commit
+            or saved.get('dataset_manifest_sha256') != dataset_manifest_sha256
+            or saved.get('training_config_sha256') != training_config_sha256
+            or saved.get('model_identity') != model_identity):
+        raise RuntimeError('resume checkpoint identity mismatch')
+    fresh = copy.deepcopy(adapter)
+    fresh.load_state_dict(saved['adapter'], strict=True)
+    if _adapter_identity(fresh) != saved.get('adapter_identity'):
+        raise RuntimeError('resume adapter identity mismatch')
+    optimizer = torch.optim.AdamW(fresh.parameters(), lr=lr, weight_decay=weight_decay)
+    optimizer.load_state_dict(saved['optimizer'])
+    parameters = [p for group in optimizer.param_groups for p in group['params']]
+    states = list(optimizer.state_dict()['state'].values())
+    if len(states) != len(parameters) or any(
+            not bool(torch.isfinite(value).all())
+            for state in states for value in state.values() if isinstance(value, torch.Tensor)):
+        raise RuntimeError('resume optimizer state incomplete or nonfinite')
+    if not isinstance(saved.get('cpu_rng'), torch.Tensor):
+        raise RuntimeError('resume checkpoint missing cpu_rng')
+    torch.set_rng_state(saved['cpu_rng'])
+    if torch.cuda.is_available():
+        if not isinstance(saved.get('cuda_rng'), torch.Tensor):
+            raise RuntimeError('resume checkpoint missing cuda_rng')
+        torch.cuda.set_rng_state(saved['cuda_rng'])
+    return fresh, optimizer, saved
+
+
 def probe_rows(rows, adapter, hidden, logits, check, device):
     """Teacher-forced response NLL on the same fixed rows before and after training."""
     output = []
@@ -119,11 +186,17 @@ def summarize_probe(rows):
 
 
 def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identity,
-                   eos, device, target, name):
-    """Greedy full-prefix generation over a fixed panel; writes one result per row."""
+                   eos, device, target, name, cache=None):
+    """Greedy generation over a fixed panel; writes one result per row.
+
+    Without `cache` every token recomputes the full prefix. With `cache` the caller
+    supplies a decoder exposing prefill(prompt_ids, adapter) and step(token); both must
+    return the next-token logits. The decoding rule (greedy, cap, EOS) is identical.
+    """
     target = Path(target)
     target.mkdir(mode=0o700, exist_ok=False)
     dev = torch.device(device)
+    decoder = 'kv_cache' if cache is not None else 'full_prefix'
     records = []
     for index, row in enumerate(rows):
         check()
@@ -133,7 +206,7 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
         prefix, new = list(row['ids'][:row['start']]), []
         write(target / f'gen-{index:02d}.attempt.json', {
             'arm': name, 'token_record_sha256': row['token_record_sha256'],
-            'direction': row['direction'], 'cap': cap,
+            'direction': row['direction'], 'cap': cap, 'decoder': decoder,
             'model_identity': frozen_identity(),
             'adapter_identity': _adapter_identity(adapter) if adapter is not None else None,
         })
@@ -141,8 +214,11 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
         with torch.no_grad():
             for _ in range(cap):
                 check()
-                ids = torch.tensor(prefix + new, device=dev, dtype=torch.long)
-                z = logits(hidden(adapter, ids, False)[:, -1:])
+                if cache is None:
+                    ids = torch.tensor(prefix + new, device=dev, dtype=torch.long)
+                    z = logits(hidden(adapter, ids, False)[:, -1:])
+                else:
+                    z = cache.step(new[-1]) if new else cache.prefill(prefix, adapter)
                 if not bool(torch.isfinite(z).all()):
                     raise RuntimeError('nonfinite generation logits')
                 new.append(int(z.argmax(-1).item()))
@@ -163,6 +239,8 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
             'eos': new[-1] == eos, 'capped': len(new) == cap and new[-1] != eos,
             'elapsed_seconds': time.monotonic() - started,
             'generation_tokens_per_second': len(new) / (time.monotonic() - started),
+            'decoder': decoder,
+            'decoder_stats': cache.stats() if cache is not None else None,
             'gpu': memory,
         })
         write(target / f'gen-{index:02d}.result.json', record)
@@ -172,9 +250,14 @@ def generate_panel(rows, adapter, hidden, logits, score, *, check, frozen_identi
 
 def run(out, rows, adapter, hidden, logits, *, guard, frozen_identity, expected_frozen,
         eos, device='cpu', lr=0.0001, weight_decay=0.01, source_commit,
-        dataset_manifest_sha256, training_config):
-    """32 AdamW updates (micro batch 1, accumulation 4) with fixed before/after probes."""
+        dataset_manifest_sha256, training_config, resume=None):
+    """AdamW updates to the 128-step budget with a fixed probe and checkpoint every 32 steps.
+
+    `resume` is None for a fresh run or {'path', 'sha256'} of a verified checkpoint of the
+    same configuration; training then continues from the step after that checkpoint.
+    """
     validate_rows(rows)
+    schedule = train_schedule(rows['train'])
     if not source_commit or len(dataset_manifest_sha256) != 64:
         raise ValueError('source/data identity required')
     optimizer_config = training_config.get('optimizer', {})
@@ -190,9 +273,14 @@ def run(out, rows, adapter, hidden, logits, *, guard, frozen_identity, expected_
             dev = torch.device('cuda', torch.cuda.current_device())
     if type(eos) is not int or eos < 0:
         raise ValueError('EOS')
-    params = dict(adapter.named_parameters())
-    if not params or any(not p.requires_grad or p.device != dev for p in params.values()):
-        raise ValueError('adapter parameters/device')
+    def bound(module):
+        # Rebind after every explicit swap of the adapter object (resume, checkpoint reload).
+        current = dict(module.named_parameters())
+        if not current or any(not p.requires_grad or p.device != dev for p in current.values()):
+            raise ValueError('adapter parameters/device')
+        return current
+
+    params = bound(adapter)
     if any(torch.count_nonzero(p).item() for name, p in params.items() if name.endswith('up.weight')):
         raise ValueError('all up projections must be zero initialized')
 
@@ -215,23 +303,44 @@ def run(out, rows, adapter, hidden, logits, *, guard, frozen_identity, expected_
         'training_config': training_config, 'training_config_sha256': config_digest,
         'model_identity': expected_frozen, 'promotion_eligible': False,
         'steps': STEPS, 'micro_batch': 1, 'gradient_accumulation': ACCUM,
+        'warmup_steps': WARMUP, 'checkpoint_every': CHECKPOINT_EVERY,
+        'resume': None if resume is None else {'path': str(resume['path']), 'sha256': resume['sha256']},
     })
     phase = 'BASE_PROBE'
-    train_seconds = 0.0
+    train_seconds, start_step, optimizer, saved = 0.0, 0, None, None
     try:
         check()
         base_probe = probe_rows(rows['probe'], None, hidden, logits, check, dev)
         write(base_dir / 'probe.json', base_probe)
+        if resume is not None:
+            phase = 'RESUME'
+            adapter, optimizer, saved = resume_state(
+                adapter, resume['path'], expected_sha256=resume['sha256'],
+                source_commit=source_commit, dataset_manifest_sha256=dataset_manifest_sha256,
+                training_config_sha256=config_digest, model_identity=frozen_identity(),
+                lr=lr, weight_decay=weight_decay)
+            start_step = saved['step']
+            params = bound(adapter)
         phase = 'BEFORE_PROBE'
         before = probe_rows(rows['probe'], adapter, hidden, logits, check, dev)
         write(arm_dir / 'probe-before.json', before)
-        if any(abs(a['nll'] - b['nll']) > 1e-6 for a, b in zip(base_probe, before)):
-            raise RuntimeError('zero-init candidate must match BASE')
-        optimizer = torch.optim.AdamW(adapter.parameters(), lr=lr, weight_decay=weight_decay)
+        if resume is None:
+            if any(abs(a['nll'] - b['nll']) > 1e-6 for a, b in zip(base_probe, before)):
+                raise RuntimeError('zero-init candidate must match BASE')
+            optimizer = torch.optim.AdamW(adapter.parameters(), lr=lr, weight_decay=weight_decay)
+        else:
+            # The resumed state must reproduce the checkpoint's own probe before any update.
+            expected, actual = saved['validation_result']['after'], summarize_probe(before)
+            if ((actual['rows'], actual['tokens']) != (expected['rows'], expected['tokens'])
+                    or any(abs(actual['directions'][d]['weighted_nll']
+                               - expected['directions'][d]['weighted_nll']) > 1e-6 for d in DIRECTIONS)):
+                raise RuntimeError('resumed state does not reproduce the checkpoint probe')
+            totals, train_seconds = dict(saved['totals']), float(saved['train_seconds'])
         step_records = []
+        checkpoints = []
         phase = 'TRAIN'
-        for step in range(1, STEPS + 1):
-            micro = rows['train'][(step - 1) * ACCUM:step * ACCUM]
+        for step in range(start_step + 1, STEPS + 1):
+            micro = schedule[(step - 1) * ACCUM:step * ACCUM]
             current_lr = learning_rate(step, lr)
             for group in optimizer.param_groups:
                 group['lr'] = current_lr
@@ -301,52 +410,64 @@ def run(out, rows, adapter, hidden, logits, *, guard, frozen_identity, expected_
                 'gpu_memory_reserved': memory['reserved_bytes'],
                 'model_identity': frozen_identity(), 'frozen_unchanged': True,
             }
-            write(arm_dir / f'{step:02d}.result.json', record)
+            write(arm_dir / ('%03d.result.json' % step), record)
             step_records.append(record)
-        phase = 'AFTER_PROBE'
-        after = probe_rows(rows['probe'], adapter, hidden, logits, check, dev)
+            if step % CHECKPOINT_EVERY and step != STEPS:
+                continue
+            phase = 'CHECKPOINT'
+            after = probe_rows(rows['probe'], adapter, hidden, logits, check, dev)
+            write(arm_dir / ('probe-%03d.json' % step), after)
+            validation = {'base': summarize_probe(base_probe), 'before': summarize_probe(before),
+                          'after': summarize_probe(after)}
+            checkpoint = checkpoint_path(arm_dir, step)
+            adapter_identity = _adapter_identity(adapter)
+            payload = {
+                'arm': 'B01', 'step': step, 'global_step': step, 'optimizer_steps': step,
+                'adapter': {k: v.detach().cpu().clone() for k, v in adapter.state_dict().items()},
+                'optimizer': optimizer.state_dict(), 'cpu_rng': torch.get_rng_state(),
+                'cuda_rng': torch.cuda.get_rng_state() if torch.cuda.is_available() else None,
+                'model_identity': frozen_identity(), 'adapter_identity': adapter_identity,
+                'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
+                'training_config_sha256': config_digest, 'validation_result': validation,
+                'totals': dict(totals), 'train_seconds': train_seconds,
+                'resumed_from_step': start_step,
+            }
+            with checkpoint.open('xb') as handle:
+                torch.save(payload, handle)
+                handle.flush()
+                os.fsync(handle.fileno())
+            checkpoint_sha = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+            adapter, optimizer, reload_record = _verify_final_reload(
+                adapter, optimizer, checkpoint, step=step, arm='B01',
+                lr=optimizer.param_groups[0]['lr'],
+                weight_decay=weight_decay, model_identity=frozen_identity(),
+                expected_frozen=expected_frozen, adapter_identity=adapter_identity,
+                source_commit=source_commit, dataset_manifest_sha256=dataset_manifest_sha256,
+                training_config_sha256=config_digest, checkpoint_sha256=checkpoint_sha)
+            write(arm_dir / ('reload-%03d.json' % step), reload_record)
+            params = bound(adapter)
+            checkpoints.append({'step': step, 'path': checkpoint.name, 'sha256': checkpoint_sha,
+                                'adapter_identity': adapter_identity, 'reload_verified': True,
+                                'probe': validation['after']})
+            phase = 'TRAIN'
+        if totals['optimizer_steps'] != STEPS or totals['micro_steps'] != STEPS * ACCUM:
+            raise RuntimeError('B01 totals mismatch')
         write(arm_dir / 'probe-after.json', after)
-        validation = {'base': summarize_probe(base_probe), 'before': summarize_probe(before),
-                      'after': summarize_probe(after)}
-        checkpoint = arm_dir / '32.pt'
-        adapter_identity = _adapter_identity(adapter)
-        payload = {
-            'arm': 'B01', 'step': STEPS, 'global_step': STEPS, 'optimizer_steps': STEPS,
-            'adapter': {k: v.detach().cpu().clone() for k, v in adapter.state_dict().items()},
-            'optimizer': optimizer.state_dict(), 'cpu_rng': torch.get_rng_state(),
-            'cuda_rng': torch.cuda.get_rng_state() if torch.cuda.is_available() else None,
-            'model_identity': frozen_identity(), 'adapter_identity': adapter_identity,
-            'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
-            'training_config_sha256': config_digest, 'validation_result': validation,
-        }
-        with checkpoint.open('xb') as handle:
-            torch.save(payload, handle)
-            handle.flush()
-            os.fsync(handle.fileno())
-        checkpoint_sha = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-        final_lr = optimizer.param_groups[0]['lr']
-        adapter, optimizer, reload_record = _verify_final_reload(
-            adapter, optimizer, checkpoint, step=STEPS, arm='B01', lr=final_lr,
-            weight_decay=weight_decay, model_identity=frozen_identity(),
-            expected_frozen=expected_frozen, adapter_identity=adapter_identity,
-            source_commit=source_commit, dataset_manifest_sha256=dataset_manifest_sha256,
-            training_config_sha256=config_digest, checkpoint_sha256=checkpoint_sha)
         write(arm_dir / 'reload.json', reload_record)
         write(arm_dir / 'checkpoints.json', {
-            'recovery': 'EXPLICIT_FINAL_RELOAD_VERIFIED_NO_AUTOMATIC_RESUME',
-            'checkpoints': [{'step': STEPS, 'path': checkpoint.name, 'sha256': checkpoint_sha,
-                             'adapter_identity': adapter_identity, 'reload_verified': True}],
+            'recovery': 'EXPLICIT_CHECKPOINT_RELOAD_VERIFIED_NO_AUTOMATIC_RESUME',
+            'checkpoints': checkpoints,
+            'resumed_from': None if resume is None else dict(resume, path=str(resume['path']), step=start_step),
             'validation_result': validation,
         })
-        if totals['optimizer_steps'] != STEPS or totals['micro_steps'] != TRAIN_MICRO:
-            raise RuntimeError('B01 totals mismatch')
         result = {
             'status': 'DEVELOPMENT_TRAINING_TERMINAL', 'promotion_eligible': False,
             'totals': totals, 'train_seconds': train_seconds,
             'wall_seconds': time.monotonic() - run_started,
             'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
             'training_config': training_config, 'training_config_sha256': config_digest,
-            'model_identity': expected_frozen, 'checkpoint_sha256': checkpoint_sha,
+            'model_identity': expected_frozen, 'checkpoint_sha256': checkpoints[-1]['sha256'],
+            'checkpoints': checkpoints, 'start_step': start_step,
             'probe': validation, 'steps': step_records, 'final_reload': reload_record,
         }
         write(out / 'terminal.json', result)
