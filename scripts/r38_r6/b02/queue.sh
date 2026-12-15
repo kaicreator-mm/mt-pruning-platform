@@ -16,6 +16,10 @@ SRC="$1"; COMMIT="$2"; START="$3"; START_STEP="$4"; WAIT="$5"
 shift 5
 [ "${1:-}" = "--" ] || { echo "expected -- before arms" >&2; exit 2; }
 shift
+# An empty word (an empty WAIT argument passed on by a caller) names no arm.
+kept=()
+for word in "$@"; do [ -n "$word" ] && kept+=("$word"); done
+set -- ${kept[@]+"${kept[@]}"}
 PREP_ONLY=0
 if [ "${1:-}" = "prep" ]; then
   [ "${PREP:-1}" = "1" ] || { echo "prep needs PREP=1" >&2; exit 2; }
@@ -23,6 +27,9 @@ if [ "${1:-}" = "prep" ]; then
   shift
 fi
 [ $# -gt 0 ] || set -- teacher reference selected mixed
+for arm in "$@"; do
+  case "$arm" in teacher|reference|selected|mixed) ;; *) echo "unknown arm: $arm" >&2; exit 2 ;; esac
+done
 PY=/usr/bin/python3
 PYCPU=/home/cc/venvs/mt-pruning-cuda/bin/python
 WORKER="$SRC/scripts/r38_r6/b02/distill_worker.py"
