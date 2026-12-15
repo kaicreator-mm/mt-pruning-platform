@@ -29,7 +29,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v4'
+PANEL = ROOT / 'r38-r5-b01-panel-v5'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -255,7 +255,8 @@ def trained_checkpoint(args):
     checkpoint = source / 'run' / 'B01' / matches[0]['path']
     if sha256_file(checkpoint) != matches[0]['sha256']:
         raise RuntimeError('training checkpoint drift')
-    return checkpoint, matches[0]
+    # The checkpoint belongs to the commit that trained it, which may precede this source.
+    return checkpoint, dict(matches[0], source_commit=receipt['source_commit'])
 
 
 def validated_kv_decoder(preflight, model):
@@ -366,7 +367,7 @@ def worker_generate(args, out, preflight, panel):
             adapter = new_adapter('cuda')
             state = torch.load(checkpoint, map_location='cpu', weights_only=True)
             if (state['adapter_identity'] != checkpoint_record['adapter_identity']
-                    or state['source_commit'] != args.source_commit
+                    or state['source_commit'] != checkpoint_record['source_commit']
                     or state['dataset_manifest_sha256'] != preflight['panel_sha256']):
                 raise RuntimeError('checkpoint identity mismatch')
             adapter.load_state_dict(state['adapter'], strict=True)
@@ -389,7 +390,8 @@ def worker_generate(args, out, preflight, panel):
         'batch': args.batch, 'phase': 'generate', 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
         'checkpoint_sha256': checkpoint_record['sha256'], 'checkpoint_step': args.step,
-        'checkpoint_source': args.resume_from or TRAIN_BATCH, 'decoder': args.decoder,
+        'checkpoint_source': args.resume_from or TRAIN_BATCH,
+        'checkpoint_source_commit': checkpoint_record['source_commit'], 'decoder': args.decoder,
         'kv_generate_sha256': kv_module, 'arms': summary,
         'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                    'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
