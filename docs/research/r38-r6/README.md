@@ -65,7 +65,11 @@ direction), 110 training rows (55 per direction), longest prompt plus cap 317 of
 
 `scripts/r38_r6/a02/run_teacher.sh` waits for the receipt of the R5 128-step generation
 batch and then starts the controller, retrying only while the GPU or the shared locks are
-busy.
+busy. The waiter runs as the user unit `a02-teacher-waiter-v1`: the shared lease counts
+every active unit named `rNN-…` as running MT work and refuses new batches while one is
+active, so a waiter must not carry such a name. The first waiter (`r6-a02-teacher-waiter-v1`,
+armed 08:58Z) did; it was stopped and re-armed at 09:38Z before any batch had asked for the
+lease.
 
 ## Attempts
 
