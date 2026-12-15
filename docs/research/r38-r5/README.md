@@ -86,6 +86,30 @@ outputs, input gradients and adapter gradients through 48 checkpointed blocks; t
 
 Record: `experience/b00-cached-decoding-20261215.yaml`, evidence under `b00/`.
 
+### Interrupted lease
+
+The shared lease is limited to 180 minutes and the 128-step run takes about 150 minutes of
+optimizer work plus probes and reloads, so a slow host can end the lease before the final
+receipt exists. Nothing is then replayed or discarded:
+
+- The driver saves each checkpoint and verifies it by an explicit reload before it trains
+  on, so an interrupted chain leaves a reload record (`reload-NNN.json`) for every
+  checkpoint it completed.
+- The worker (`b01_worker.py`, commit `265d7ad7`/`d9076aac`) continues such a chain from
+  its last completed checkpoint under a new batch identity (`--train-batch`). It accepts
+  the checkpoint only if the reload record matches the file hash, the chain has ended with
+  a failure, the adapter and model modules are byte-identical and the training part of the
+  driver is unchanged (AST comparison without the generation function).
+- `recover_and_queue.sh` arms this after the running chain and then runs the evaluation
+  queue on the continued chain. It exits without action when the chain ended normally.
+
+### Evaluation queue
+
+`queue.sh` runs each remaining job as its own no-replay controller run, waits for the
+predecessor receipt, retries only while the GPU or the shared locks are busy, and stops at
+the first failed chain. Cached generation is used only if `kvcheck-v3` reports every
+divergence at a top-2 tie.
+
 ## B01 rung 1 — 32 steps (2026-12-15)
 
 Batches `r38-r5-b01-train-v5` and `r38-r5-b01-generate-v1` (source `42e31fa5`), both
@@ -120,6 +144,12 @@ and in `gdrive:MT-Pruning/R38-R5/B01-32step-v1/`.
 The B01 baseline budget is 128 optimizer steps with checkpoints and probes every 32 steps;
 256 and 512 steps require a positive generation signal in both directions.
 
+The 32-step checkpoint inside the 128-step schedule is not the rung-1 model: the cosine
+schedule now spans 128 steps, so its learning rate at step 32 is still near its peak. The
+same micro-samples in the same order give a fixed-probe change of −0.70% (my-zh) and −1.76%
+(zh-my) at that point, against −0.14% and −0.58% for rung 1 (24 of 32 rows improved, 8
+worsened). Only generation can tell whether that is recovery or overfitting to 128 samples.
+
 - `r38-r5-b01-train-v6` (source `aed76802`) runs the 128-step budget in one lease.
 - A sequential queue (`scripts/r38_r5/b01/queue.sh`, source `996c21a5`) then runs, in order
   and each under its own no-replay lease: `moecheck-v1` (grouped expert dequantization
@@ -127,3 +157,11 @@ The B01 baseline budget is 128 optimizer steps with checkpoints and probes every
   first-divergence diagnosis), and cached BASE+B01 generation for the 64- and 128-step
   checkpoints. It stops at the first failed chain and does not use the cache unless
   `kvcheck-v3` reports every divergence on a top-2 tie.
+- If the training lease ends the chain early, `recover_and_queue.sh` (source `d9076aac`)
+  continues it as `r38-r5-b01-train-v7` from the last completed checkpoint and runs the
+  same queue against the continued chain (64-step checkpoint from the interrupted chain,
+  128-step checkpoint from the continuation).
+- `analyze_run.py` takes the segments of a chain in order, so either outcome is analysed
+  by one command.
+- The original K128 teacher answers the same development prompts in
+  `docs/research/r38-r6` (A02) once this queue has ended.

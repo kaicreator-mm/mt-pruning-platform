@@ -1,0 +1,74 @@
+# R38-R6 — Error-Driven Model Specialization and Evolution
+
+Status: PREPARING. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
+If R5 ends without a positive candidate, R6 does not assume its success and follows the
+error-diagnosis and targeted-recovery branch.
+
+Objective: take the best R5 model, locate the capability gaps that remain, and continue
+training from what the actual errors show, with the original K128 as teacher where it is
+right and corrective supervision where it is not.
+
+## Task DAG
+
+```text
+R00 R5 result consolidation (model registry)
+A01 Error taxonomy and capability-gap mapping
+A02 Multi-teacher correction      A03 Error-driven curriculum
+B01 Difficulty-aware continued training
+B02 Selective multi-teacher distillation
+B03 Contrastive preference optimization
+C01 Functional adapters   C02 Expert function recovery   C03 Adaptive Loop   C04 Adaptive Engram
+D01 Composition and self-distillation   D02 Iterative error-driven evolution
+E01 Quality-constrained compression   E02 Native runtime and deployment
+F01 Independent final evaluation (K128 / K64 / R5 best / R6 best / R6 compressed)
+Z01 Convergence and experience
+```
+
+## Rules kept from the task
+
+- No paid API as a required training dependency.
+- No blind continuation from Adapter weights that already failed.
+- No evaluation reference answers stored into a model; no final-evaluation results fed
+  back into the current version's training.
+- If R6 does not beat K128, report the real gap; the evaluation rule is not changed.
+- R5 experiments are not repeated and R5 success is not assumed.
+
+## State (2026-12-15)
+
+- R00 waits for the R5 128-step result and its evaluation.
+- A02 (original K128 teacher panel) is coded, unit-tested, preflighted and queued behind
+  the R5 evaluation queue. It uses no GPU until that queue has ended.
+- A01 tooling: `scripts/r38_r6/a01/teacher_compare.py` places the teacher outputs next to
+  the student arms on the same rows. The error taxonomy itself (semantic class,
+  teacher/student correctness, error type and severity) is a review step that follows.
+
+## A02 — original K128 teacher panel (queued)
+
+One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
+
+| Item | Value |
+|---|---|
+| Teacher | Original K128, Q4_K_M GGUF `5c19d11c…fab619` (the F16 K128 no longer exists) |
+| Runtime | Pinned native `llama-server` `cf2b8861…86972f`, frozen greedy protocol `f1e766db…6be383b4` (token-id prompts, `cache_prompt` off, raw server-log token evidence) |
+| Profile | `--n-gpu-layers 99 --n-cpu-moe 40 --ctx-size 2048 --batch-size 512 --threads 16 --parallel 1 --cache-type-k/v f16 --no-warmup --temp 0 --top-k 1 --top-p 1 --seed 0 --n-predict 640` |
+| Rows | The 32 development probe prompts (the student's cap rule) and the 110 unique ALT110 training prompts (cap `min(640, reference + 64)`) |
+| Outputs | `teacher-panel-v100-only.json` (tokens and text), `teacher-panel.json` (hashes and metrics only), per-request raw captures, `worker_receipt.json` |
+| Scoring | Development rows only, with the student's chrF++ implementation; diagnostic, never trained on |
+| Lease | `mt-r38r6-a02-local`, at most 120 minutes, released with the batch |
+
+Training-row outputs are the K128 distillation material for B02. Development outputs are
+diagnostic only. Raw text stays on V100 and in the Drive research space.
+
+Preflight on V100 (2026-12-15): `A02_PREFLIGHT_PASS`, 32 development rows (16 per
+direction), 110 training rows (55 per direction), longest prompt plus cap 317 of 2048.
+
+`scripts/r38_r6/a02/run_teacher.sh` waits for the receipt of the R5 128-step generation
+batch and then starts the controller, retrying only while the GPU or the shared locks are
+busy.
+
+## Attempts
+
+| Batch | Stage | Error | GPU use | Resolution |
+|---|---|---|---|---|
+| `r38-r6-a02-teacher-v1` | CPU preflight before any lease (source `04d35a5d`) | The preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it (`shared lease held by another batch`) | none: no controller claim, no lease request, no lease-history record | Fixed in `d9076aac` (the preflight returns); the never-claimed directory was removed and its error log kept on V100 as `r38-r6-a02-teacher-v1.preflight-bug-20261215.worker_error.log` |
