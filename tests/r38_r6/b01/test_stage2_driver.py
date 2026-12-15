@@ -307,7 +307,7 @@ class StageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'whole passes'):
                 stage2_driver.repeat_schedule(rows, steps=33)
             # The R5 sample list is a multiset: rung 3 takes it as it is, the stage arms do not.
-            multiset = make_rows()
+            multiset = stage_panel()  # pooled rows, so that only the duplicate can be refused
             multiset['train'].append(dict(multiset['train'][0]))
             stage2_driver.validate_stage_rows(multiset, 'repeat')
             with self.assertRaisesRegex(ValueError, 'duplicate'):
