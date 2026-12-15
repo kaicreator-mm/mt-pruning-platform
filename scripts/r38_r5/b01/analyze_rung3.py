@@ -1,14 +1,15 @@
-"""R38-R5 B01 rung 3 (256 steps): the training chain and the generation of its checkpoints.
+"""R38-R5 B01: a rung of the ladder, its training chain and the generation of its checkpoints.
 
 Usage: analyze_rung3.py OUT_DIR TRAIN_BATCH[+CONTINUATION ...] R5_BEST_GENERATION GENERATION_BATCH [...]
 
-TRAIN_BATCH is rung 3 (the repeat arm of the R38-R6 stage) in one or more segments
-(`first+continuation`; see analyze_run.assemble). Every GENERATION_BATCH evaluates one
-checkpoint (160, 192, 224 or 256) with BASE and B01 in the same lease and decoder. Each is
-paired against BASE, under the selection rule fixed before rung 2, and candidate against
-candidate against the 128-step checkpoint (R5_BEST_GENERATION), under the rule fixed for
-going on to 512. Rule 2 of either (no new semantic error) is left to the bound semantic
-review. Raw text is written only to files named *-v100-only.json; OUT_DIR must not exist.
+TRAIN_BATCH is a rung of the ladder (the repeat arm of the R38-R6 stage) in one or more
+segments (`first+continuation`; see analyze_run.assemble). Every GENERATION_BATCH evaluates
+one of its checkpoints with BASE and B01 in the same lease and decoder. Each is paired
+against BASE, under the selection rule fixed before rung 2, and candidate against candidate
+against the incumbent (R5_BEST_GENERATION: the generation of the checkpoint the rung started
+from), under the rule fixed for going on to the next rung. Rule 2 of either (no new semantic
+error) is left to the bound semantic review. Raw text is written only to files named
+*-v100-only.json; OUT_DIR must not exist.
 """
 import json
 import sys
@@ -25,7 +26,6 @@ import analyze_stage
 import b01_worker
 
 DIRECTIONS = analyze_run.DIRECTIONS
-R5_BEST_STEP = 128
 
 
 def paired_rules(directions, rows):
@@ -40,7 +40,7 @@ def paired_rules(directions, rows):
 
 
 def versus_rules(directions):
-    """The metric half of the 512 rule: nothing lost against the 128-step checkpoint."""
+    """The metric half of the rule for going on: nothing lost against the incumbent."""
     deltas = [directions[d]['mean_paired_delta'] for d in DIRECTIONS]
     return {'paired_chrfpp_not_negative_in_both_directions':
             all(x is not None and x >= 0 for x in deltas)}
@@ -55,14 +55,16 @@ def main():
     batches = train_batches.split('+')
     panel, preflight = b01_worker.load_panel()
     base_probe = analyze_run.load(ROOT / batches[0] / 'run' / 'BASE' / 'probe.json')
-    r5_best_probe = analyze_run.load(ROOT / ('r38-r5-b01-train-v8') / 'run' / 'B01'
-                                     / ('probe-%03d.json' % R5_BEST_STEP))
-    out.mkdir(mode=0o700)
-    arm = analyze_stage.arm(out, 'repeat', train_batches, base_probe, r5_best_probe)
     r5_best = ROOT / r5_best_name
     best_receipt = analyze_run.load(r5_best / 'worker_receipt.json')
-    if best_receipt['checkpoint_step'] != R5_BEST_STEP:
-        raise SystemExit('the reference generation is not the 128-step checkpoint')
+    # The incumbent is the checkpoint the rung started from.
+    best_step = analyze_run.load(ROOT / batches[-1] / 'worker_receipt.json')['start_step']
+    if best_receipt['checkpoint_step'] != best_step:
+        raise SystemExit('the incumbent generation is not the checkpoint the rung started from')
+    r5_best_probe = analyze_run.load(ROOT / best_receipt['checkpoint_source'] / 'run' / 'B01'
+                                     / ('probe-%03d.json' % best_step))
+    out.mkdir(mode=0o700)
+    arm = analyze_stage.arm(out, 'repeat', train_batches, base_probe, r5_best_probe)
     target, generation = out / 'repeat', {}
     for name in generations:
         run = ROOT / name
@@ -82,12 +84,13 @@ def main():
         generation[tag]['selection_rule'] = dict(
             paired_rules(paired['directions'], paired['rows']),
             rule_2_no_new_semantic_error='see the bound semantic review')
-        generation[tag]['rule_512_metric_half'] = versus_rules(versus['directions'])
-        generation[tag]['rule_512_semantic_half'] = 'no new semantic error against step 128: see the review'
+        generation[tag]['next_rung_metric_half'] = versus_rules(versus['directions'])
+        generation[tag]['next_rung_semantic_half'] = (
+            'no new semantic error against step %d: see the review' % best_step)
     result = {
         'status': 'DEVELOPMENT_RESULT_SEE_PAIRED_GENERATION',
-        'scope': 'B01_RUNG_3_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY',
-        'rung': 'R38_R5_B01_RUNG_3', 'arm': arm, 'generation': generation,
+        'scope': 'B01_RUNG_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY',
+        'start_step': best_step, 'arm': arm, 'generation': generation,
         'r5_best_generation': r5_best_name,
         'panel_sha256': preflight['panel_sha256'], 'tie_epsilon': analyze_run.TIE_EPSILON,
         'promotion_eligible': False}

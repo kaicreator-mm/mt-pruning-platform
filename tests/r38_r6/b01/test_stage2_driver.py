@@ -288,11 +288,12 @@ class StageTests(unittest.TestCase):
             start = start_from(tmp)
             panel = make_rows()  # R5 rows: no pool, no origin
             self.assertNotIn('pool', panel['train'][0])
+            config = dict(stage2_driver.RUNG, initial_optimizer_steps=32)
             result = stage2_driver.run_stage(
                 Path(tmp) / 'rung3', panel, adapter(), *binding()[:2], arm='repeat', start=start,
                 guard=lambda: None, frozen_identity=binding()[2], expected_frozen=binding()[2](),
                 eos=0, device='cpu', source_commit='c' * 40, dataset_manifest_sha256=MANIFEST,
-                stage_config=dict(stage2_driver.RUNG, initial_optimizer_steps=32))
+                stage_config=config)
             self.assertEqual((result['status'], result['stage'], result['segment']['complete_stage']),
                              ('DEVELOPMENT_TRAINING_TERMINAL', 'R38_R5_B01_RUNG_3', True))
             self.assertEqual([c['step'] for c in result['checkpoints']], [160])
@@ -316,6 +317,74 @@ class StageTests(unittest.TestCase):
             overlap['train'].append(dict(overlap['train'][0], group=overlap['probe'][0]['group']))
             with self.assertRaisesRegex(ValueError, 'isolation'):
                 stage2_driver.validate_stage_rows(overlap, 'repeat')
+
+    def test_a_later_rung_starts_from_the_checkpoint_of_the_one_before(self):
+        rows = make_rows()['train']
+        with tempfile.TemporaryDirectory() as tmp:
+            start = start_from(tmp)
+            panel = make_rows()
+            third = stage(Path(tmp) / 'rung3', panel, 'repeat', start,
+                          stage_config=dict(stage2_driver.RUNG))
+            self.assertEqual([c['step'] for c in third['checkpoints']], [160, 192, 224, 256])
+            # The checkpoint of a rung carries the rung's arm and configuration. The next rung
+            # starts from it as a start: a new cosine, the next passes, from its first update.
+            later = Path(tmp) / 'rung3/B01/256.pt'
+            saved = torch.load(later, map_location='cpu', weights_only=True)
+            self.assertEqual((saved['stage_arm'], saved['stage_updates'], saved['step']), ('repeat', 128, 256))
+            config = dict(stage2_driver.RUNG_LONG, initial_optimizer_steps=64)
+            ladder_start = {'path': later, 'sha256': hashlib.sha256(later.read_bytes()).hexdigest(),
+                            'step': 256, 'training_config_sha256': b01_driver.digest(stage2_driver.RUNG),
+                            'dataset_manifest_sha256': 'd' * 64,  # what the rung wrote (see `stage`)
+                            'source_commit': 'c' * 40, 'stage_arm': 'repeat'}
+            fourth = stage(Path(tmp) / 'rung4', panel, 'repeat', ladder_start, stage_config=config)
+            self.assertEqual(fourth['stage'], 'R38_R5_B01_RUNG_4')
+            self.assertEqual(fourth['segment'], {'first_update': 1, 'last_update': 64,
+                                                 'stop_after': 64, 'complete_stage': True})
+            self.assertEqual([c['step'] for c in fourth['checkpoints']], [320])
+            self.assertEqual([s['step'] for s in fourth['steps']], list(range(257, 321)))
+            self.assertAlmostEqual(fourth['steps'][0]['learning_rate'], 1e-4 / 6)  # warmup again
+            self.assertAlmostEqual(max(s['learning_rate'] for s in fourth['steps']), 1e-4)
+            self.assertEqual(fourth['totals']['optimizer_steps'], 320)
+            self.assertEqual(fourth['probe']['before'], third['probe']['after'])
+            self.assertEqual(fourth['probe']['r5_base'], third['probe']['r5_base'])
+            # Steps 1-256 used passes 0-7: the fourth rung goes on with passes 8 and 9.
+            self.assertEqual(
+                [m['token_record_sha256'] for s in fourth['steps'] for m in s['micro_samples']],
+                [row['token_record_sha256'] for number in (8, 9)
+                 for row in random.Random(42 + number).sample(rows, len(rows))])
+            # Without the rung's arm the same checkpoint is not a start of the ladder.
+            with self.assertRaisesRegex(RuntimeError, 'stage start identity mismatch'):
+                stage(Path(tmp) / 'as-r5', panel, 'repeat', {k: v for k, v in ladder_start.items()
+                                                             if k != 'stage_arm'}, stage_config=config)
+            # Only the end of a rung starts the next one.
+            for step in (160, 192, 224):
+                with self.assertRaisesRegex(ValueError, 'no rung'):
+                    stage2_driver.rung_config(step)
+
+
+class ArmIdentityTests(unittest.TestCase):
+    def test_names_follow_the_arm_and_the_checkpoint_it_starts_from(self):
+        import stage2_worker
+        self.assertEqual(stage2_worker.checkpoints('repeat', 128), (160, 192, 224, 256))
+        self.assertEqual(stage2_worker.checkpoints('repeat', 256), (320, 384, 448, 512))
+        self.assertEqual(stage2_worker.checkpoints('uniform', 128), (192, 256))
+        self.assertEqual(stage2_worker.checkpoints('curriculum', 384), (448, 512))
+        # Which rung wrote a checkpoint: the original chain before rung 3, then by its start.
+        self.assertEqual([stage2_worker.rung_start_of(s) for s in (128, 160, 256, 320, 384, 512)],
+                         [None, 128, 128, 256, 256, 256])
+        self.assertEqual(stage2_worker.train_batch('repeat', 128, 1), 'r38-r5-b01-rung3-v1')
+        self.assertEqual(stage2_worker.train_batch('repeat', 256, 2), 'r38-r5-b01-rung4-v2')
+        self.assertEqual(stage2_worker.train_batch('uniform', 128, 3), 'r38-r6-b01-a1-uniform-v3')
+        self.assertEqual(stage2_worker.label('repeat', 128, 'train'), 'MT_PRUNING_R38_R5_B01_RUNG3_TRAIN')
+        self.assertEqual(stage2_worker.label('repeat', 256, 'generate'), 'MT_PRUNING_R38_R5_B01_RUNG4_GENERATE')
+        self.assertEqual(stage2_worker.label('uniform', 128, 'difficulty'), 'MT_PRUNING_R38_R6_B01_DIFFICULTY')
+        generate = dict(phase='generate', arm='repeat', r5_step=256, step=320, version=1)
+        self.assertEqual(stage2_worker.resolve_batch(SimpleNamespace(**generate)),
+                         'r38-r5-b01-generate-v4-s320')
+        self.assertEqual(stage2_worker.resolve_batch(SimpleNamespace(**dict(generate, arm='uniform', step=192))),
+                         'r38-r6-b01-generate-v1-a1-s192')
+        self.assertEqual(stage2_worker.resolve_batch(SimpleNamespace(**dict(generate, phase='train'))),
+                         'r38-r5-b01-rung4-v1')
 
 
 class ArmRowsTests(unittest.TestCase):

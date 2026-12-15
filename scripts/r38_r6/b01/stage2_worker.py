@@ -5,8 +5,8 @@ Phases, each one no-replay batch:
               teacher outputs and the difficulty probe.
   difficulty  GPU. Teacher-forced NLL of every stage row under BASE and under the R5
               checkpoint the stage starts from.
-  train       GPU. One arm (uniform or curriculum) for 128 updates from that checkpoint,
-              inheriting its optimizer state.
+  train       GPU. One arm (uniform or curriculum, or a rung of the R38-R5 ladder) for 128
+              updates from that checkpoint, inheriting its optimizer state.
   generate    GPU. BASE and the arm's checkpoint on the fixed 16-row panel.
 
 `panel` runs directly. The other phases run through the controller, which claims the batch
@@ -39,17 +39,17 @@ TEACHER_BATCH = 'r38-r6-a02-teacher-v1'
 TEACHER_MODEL_SHA256 = '5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619'
 PANEL_BATCH = 'r38-r6-b01-stage-panel-v%d'
 DIFFICULTY_BATCH = 'r38-r6-b01-difficulty-v%d'
-# `repeat` is rung 3 of the R38-R5 ladder (the R5 recipe again from step 128); the other
-# two arms are the R38-R6 stage.
-TRAIN_BATCH = {'uniform': 'r38-r6-b01-a1-uniform-v%d', 'curriculum': 'r38-r6-b01-a2-curriculum-v%d',
-               'repeat': 'r38-r5-b01-rung3-v%d'}
+# `repeat` is a rung of the R38-R5 ladder (the R5 recipe again from an R5 checkpoint); the
+# other two arms are the R38-R6 stage. Rung 3 goes from 128 to 256 steps, rung 4 from 256
+# to 512 (scripts/r38_r6/b01/stage2_driver.py has both configurations).
+TRAIN_BATCH = {'uniform': 'r38-r6-b01-a1-uniform-v%d', 'curriculum': 'r38-r6-b01-a2-curriculum-v%d'}
 GENERATE_TEMPLATE = {'uniform': 'r38-r6-b01-generate-v1-a1-s%03d',
-                     'curriculum': 'r38-r6-b01-generate-v1-a2-s%03d',
-                     'repeat': 'r38-r5-b01-generate-v3-s%03d'}
-LABEL = {'repeat': 'MT_PRUNING_R38_R5_B01_RUNG3_'}
-START_STEP = 128
-CHECKPOINTS = {'uniform': (192, 256), 'curriculum': (192, 256), 'repeat': (160, 192, 224, 256)}
-STEPS = (160, 192, 224, 256)
+                     'curriculum': 'r38-r6-b01-generate-v1-a2-s%03d'}
+START_STEP = 128                       # rung 3, and the stage unless a later checkpoint is the R5 best
+R5_STEPS = (128,) + tuple(range(160, 513, 32))     # R5 checkpoints a rung or the stage may start from
+RUNG_OF = {128: 3, 256: 4}             # the rungs of the ladder by their start step
+STEPS = tuple(range(160, 513, 32))     # every checkpoint an arm can write
+RESUME_STEPS = tuple(range(160, 481, 32))          # every checkpoint but the last of an arm
 DIRECTIONS = ('my-zh', 'zh-my')
 SOURCES = ('stage2_driver.py', 'stage_rows.py', 'stage2_worker.py')
 PANEL_STATUS = 'R38_R6_B01_STAGE_PANEL_PASS'
@@ -66,6 +66,37 @@ def write_new(path, value):
 def torch_load(checkpoint):
     import torch
     return torch.load(checkpoint, map_location='cpu', weights_only=True)
+
+
+def checkpoints(arm, start_step):
+    """The checkpoint steps of an arm that starts from R5 step `start_step`: four for a rung
+    of the R5 ladder, two for a stage arm."""
+    config = stage2_driver.rung_config(start_step) if arm == 'repeat' else stage2_driver.STAGE
+    steps, interval = config['initial_optimizer_steps'], config['checkpoint_interval']
+    return tuple(range(start_step + interval, start_step + steps + 1, interval))
+
+
+def rung_start_of(step):
+    """The start step of the rung whose checkpoint `step` is, or None for a checkpoint of the
+    original R5 chain."""
+    for start in RUNG_OF:
+        if step in checkpoints('repeat', start):
+            return start
+    return None
+
+
+def train_batch(arm, start_step, version):
+    """The no-replay identity of a training batch of `arm` from R5 step `start_step`."""
+    if arm == 'repeat':
+        return 'r38-r5-b01-rung%d-v%d' % (RUNG_OF[start_step], version)
+    return TRAIN_BATCH[arm] % version
+
+
+def label(arm, start_step, phase):
+    """The output label of a controller receipt."""
+    if arm == 'repeat':
+        return 'MT_PRUNING_R38_R5_B01_RUNG%d_%s' % (RUNG_OF[start_step], phase.upper())
+    return 'MT_PRUNING_R38_R6_B01_' + phase.upper()
 
 
 def guard(batch):
@@ -130,17 +161,25 @@ def teacher_records(r5_panel_sha256):
 
 
 def r5_start(args):
-    """The final checkpoint of the R5 chain and the identities it is checked against."""
+    """The verified R5 checkpoint a stage or a rung starts from, and the identities it is
+    checked against. It is a checkpoint of the original chain (the R5 training configuration)
+    or, for a later rung, the checkpoint of an earlier rung (the rung's arm and configuration)."""
     checkpoint, record = b01_worker.trained_checkpoint(
         SimpleNamespace(resume_from=args.r5_batch, step=args.r5_step))
-    if record['step'] != START_STEP:
-        raise RuntimeError('the stage starts from the final R5 checkpoint')
+    if record['step'] != args.r5_step:
+        raise RuntimeError('the start is not the checkpoint it names')
     _, preflight = b01_worker.load_panel()
-    start = {'path': checkpoint, 'sha256': record['sha256'], 'step': START_STEP,
-             'training_config_sha256': b01_worker.digest(b01_worker.training_config()),
+    # A checkpoint of a rung carries the rung's arm and configuration instead of the R5 ones.
+    rung = (rung_start_of(args.r5_step)
+            if args.r5_batch.startswith('r38-r5-b01-rung') else None)
+    config = stage2_driver.rung_config(rung) if rung else b01_worker.training_config()
+    start = {'path': checkpoint, 'sha256': record['sha256'], 'step': args.r5_step,
+             'training_config_sha256': b01_worker.digest(config),
              'dataset_manifest_sha256': preflight['panel_sha256'],
              # The commit that trained the checkpoint, which need not be this run's commit.
              'source_commit': record['source_commit']}
+    if rung:
+        start['stage_arm'] = 'repeat'
     return start, record, preflight
 
 
@@ -192,7 +231,7 @@ def worker_panel(args):
         'r5_panel_sha256': preflight['panel_sha256'], 'teacher': teacher,
         'difficulty_batch': difficulty_dir.name,
         'difficulty_sha256': l02_worker.sha256_file(raw),
-        'start_checkpoint': {'batch': args.r5_batch or b01_worker.TRAIN_BATCH, 'step': START_STEP,
+        'start_checkpoint': {'batch': args.r5_batch or b01_worker.TRAIN_BATCH, 'step': args.r5_step,
                              'sha256': record['sha256']},
         'rows': dict({'train': len(stage['rows']['train'])}, **stage['stage']['pools']),
         'skipped_teacher_outputs': stage['stage']['skipped_teacher_outputs'],
@@ -253,12 +292,12 @@ def worker_difficulty(args, out):
                     'start_nll': sum(e['start_nll'] * e['tokens'] for e in subset) / tokens}
     write_new(out / 'difficulty.json', {
         'rows': result, 'skipped_teacher_outputs': skipped,
-        'checkpoint': {'batch': args.r5_batch or b01_worker.TRAIN_BATCH, 'step': START_STEP,
+        'checkpoint': {'batch': args.r5_batch or b01_worker.TRAIN_BATCH, 'step': args.r5_step,
                        'sha256': record['sha256'], 'adapter_identity': record['adapter_identity']},
         'summary': summary, 'seconds': time.monotonic() - started, 'promotion_eligible': False})
     receipt = {'batch': args.batch, 'phase': 'difficulty', 'source_commit': args.source_commit,
                'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
-               'checkpoint_sha256': record['sha256'], 'checkpoint_step': START_STEP,
+               'checkpoint_sha256': record['sha256'], 'checkpoint_step': args.r5_step,
                'rows': len(result), 'summary': summary,
                'skipped_teacher_outputs': skipped, 'grouped_experts': args.grouped,
                'seconds': time.monotonic() - started,
@@ -279,7 +318,7 @@ def stage_resume(args):
     then checks the panel, the stage configuration, the model and the probe itself.
     """
     source = ROOT / args.resume_from
-    family = TRAIN_BATCH[args.arm].rsplit('-v', 1)[0]
+    family = train_batch(args.arm, args.r5_step, 1).rsplit('-v', 1)[0]
     step = args.resume_step
     arm_dir = source / 'run' / 'B01'
     record_path, checkpoint = arm_dir / ('reload-%03d.json' % step), arm_dir / ('%03d.pt' % step)
@@ -320,8 +359,9 @@ def worker_train(args, out):
     import b01_driver
     import stage2_driver
     rows, stage_preflight = arm_rows(args)
-    # Rung 3 is the R5 recipe again, the R5 learning rate included.
-    config = dict(stage2_driver.RUNG if args.arm == 'repeat' else stage2_driver.STAGE)
+    # A rung is the R5 recipe again, the R5 learning rate included.
+    config = dict(stage2_driver.rung_config(args.r5_step) if args.arm == 'repeat'
+                  else stage2_driver.STAGE)
     start, record, _ = r5_start(args)
     resume = stage_resume(args) if args.resume_from else None
     model = build_model(args.grouped)
@@ -368,10 +408,11 @@ def worker_train(args, out):
 
 def stage_checkpoint(args):
     """Locate and authenticate the arm checkpoint that generation must load."""
-    source = ROOT / (TRAIN_BATCH[args.arm] % args.version)
+    source = ROOT / train_batch(args.arm, args.r5_step, args.version)
     receipt = json.loads((source / 'worker_receipt.json').read_bytes())
-    if receipt.get('phase') != 'train' or receipt.get('arm') != args.arm:
-        raise RuntimeError('checkpoint source is not a training batch of this arm')
+    if (receipt.get('phase') != 'train' or receipt.get('arm') != args.arm
+            or receipt.get('start_step') != args.r5_step):
+        raise RuntimeError('checkpoint source is not a training batch of this arm from this start')
     matches = [c for c in receipt['checkpoints'] if c['step'] == args.step]
     if len(matches) != 1 or matches[0]['reload_verified'] is not True:
         raise RuntimeError('checkpoint step missing or unverified: %d' % args.step)
@@ -450,8 +491,10 @@ def resolve_batch(args):
     if args.phase == 'difficulty':
         return DIFFICULTY_BATCH % args.version
     if args.phase == 'train':
-        return TRAIN_BATCH[args.arm] % args.version
+        return train_batch(args.arm, args.r5_step, args.version)
     if args.phase == 'generate':
+        if args.arm == 'repeat':
+            return 'r38-r5-b01-generate-v%d-s%03d' % (RUNG_OF[args.r5_step], args.step)
         return GENERATE_TEMPLATE[args.arm] % args.step
     raise SystemExit('unknown phase')
 
@@ -485,7 +528,7 @@ def controller(args):
     before = l02_worker.lease_history()
     if b01_worker.used_identity(l02_worker.batch_records(before[1], batch)):
         raise SystemExit('batch identity exists; no replay')
-    receipt = {'label': LABEL.get(args.arm, 'MT_PRUNING_R38_R6_B01_') + args.phase.upper(), 'batch': batch,
+    receipt = {'label': label(args.arm, args.r5_step, args.phase), 'batch': batch,
                'phase': args.phase,
                'arm': args.arm if args.phase in ('train', 'generate') else None,
                'status': 'CONTROLLER_RESERVED', 'source_commit': args.source_commit}
@@ -545,17 +588,18 @@ def main():
         p.add_argument('--arm', default='uniform', choices=tuple(TRAIN_BATCH))
         p.add_argument('--version', type=int, default=1, help='batch identity version')
         p.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')
-        p.add_argument('--step', type=int, default=256, choices=STEPS)  # the last checkpoint of every arm
+        p.add_argument('--step', type=int, default=256, choices=STEPS)  # a checkpoint of the arm
         p.add_argument('--decoder', default='kv', choices=('full', 'kv'))
         p.add_argument('--difficulty-version', type=int, default=1)
         p.add_argument('--r5-batch', default='')
-        p.add_argument('--r5-step', type=int, default=START_STEP, choices=(START_STEP,))
+        p.add_argument('--r5-step', type=int, default=START_STEP, choices=R5_STEPS,
+                       help='the R5 checkpoint the arm starts from')
         # The shared lease is shorter than the stage: an arm runs as segments.
         p.add_argument('--stop-after', type=int, default=0,
                        help='training: end this segment at this update (a checkpoint interval)')
         p.add_argument('--resume-from', default='',
                        help='training: the batch of the earlier segment of this arm')
-        p.add_argument('--resume-step', type=int, default=192, choices=(160, 192, 224))
+        p.add_argument('--resume-step', type=int, default=192, choices=RESUME_STEPS)
         p.add_argument('--grouped', action='store_true',
                        help='dequantize expert banks once per call (needs the real-model check)')
         if name == 'controller':
@@ -569,8 +613,10 @@ def main():
     if args.stop_after and args.resume_from:
         parser.error('a resumed segment runs to the end of the stage; it does not stop early')
     args.batch = resolve_batch(args)
-    if args.phase == 'train' and args.resume_from and args.resume_step not in CHECKPOINTS[args.arm][:-1]:
+    if args.phase == 'train' and args.resume_from and args.resume_step not in checkpoints(args.arm, args.r5_step)[:-1]:
         parser.error('the resume step is not a checkpoint of this arm')
+    if args.phase == 'generate' and args.step not in checkpoints(args.arm, args.r5_step):
+        parser.error('the step is not a checkpoint of this arm from this start')
     if args.mode == 'controller':
         raise SystemExit(controller(args))
     try:

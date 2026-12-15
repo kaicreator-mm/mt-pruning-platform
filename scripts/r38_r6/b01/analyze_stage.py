@@ -22,7 +22,11 @@ for _p in (HERE.parents[1] / 'r38_r5' / 'b01',):
 import analyze_run
 
 DIRECTIONS = ('my-zh', 'zh-my')
-BLOCKS = ((129, 160), (161, 192), (193, 224), (225, 256))
+
+
+def blocks_of(start, steps):
+    """Blocks of 32 updates of a stage that starts from R5 step `start` and runs `steps`."""
+    return tuple((start + 1 + 32 * i, start + 32 * (i + 1)) for i in range(steps // 32))
 
 
 def load(path):
@@ -56,13 +60,15 @@ def arm(out, name, batches, base_probe, r5_best_probe):
             'pools': [m['pool'] for m in row['micro_samples']],
             'origins': [m['origin'] for m in row['micro_samples']],
             'micro_losses': row['micro_losses']})
-    if [s['step'] for s in steps] != list(range(129, 257)):
+    steps_of = receipt['stage_config']['initial_optimizer_steps']
+    if [s['step'] for s in steps] != list(range(receipt['start_step'] + 1,
+                                                receipt['start_step'] + steps_of + 1)):
         raise ValueError('stage step records incomplete: %s' % name)
     with (target / 'training-steps.jsonl').open('x', encoding='utf-8', newline='\n') as handle:
         for row in steps:
             handle.write(json.dumps(row, sort_keys=True, allow_nan=False) + '\n')
     blocks = {}
-    for low, high in BLOCKS:
+    for low, high in blocks_of(receipt['start_step'], steps_of):
         block = [r for r in steps if low <= r['step'] <= high]
         blocks['%d-%d' % (low, high)] = {
             'mean_loss': sum(r['train_loss'] for r in block) / len(block),

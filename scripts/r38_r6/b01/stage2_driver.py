@@ -13,9 +13,10 @@ verified checkpoint come every 64 updates. The caller supplies the stage rows (r
 rows or teacher-token rows), the frozen model and a guard; this module confers no data or
 promotion authority and never replays a run.
 
-A third arm, `repeat`, is rung 3 of the R38-R5 ladder: the R5 recipe again from the
-128-step checkpoint, over the R5 sample list, with the R5 learning-rate schedule and a
-verified checkpoint every 32 updates.
+A third arm, `repeat`, is a rung of the R38-R5 ladder: the R5 recipe again over the R5
+sample list, with the R5 learning-rate schedule and a verified checkpoint every 32 updates.
+Rung 3 starts from the 128-step R5 checkpoint; a later rung starts from the verified
+checkpoint of an earlier one, which carries the rung's own configuration.
 """
 import copy
 import hashlib
@@ -44,11 +45,14 @@ MIX = {'persistent_errors': 0.35, 'teacher_corrections': 0.25,
 STAGE = {'initial_optimizer_steps': 128, 'learning_rate_multiplier': 0.3,
          'checkpoint_interval': 64, 'gradient_accumulation': b01_driver.ACCUM,
          'warmup_steps': b01_driver.WARMUP, 'seed': b01_driver.SEED, 'max_row_repeats': 8}
-# Rung 3 of the R38-R5 ladder: the R5 schedule again (peak learning rate, six warmup
-# updates, cosine over the 128 updates), checkpoints every 32 updates.
+# A rung of the R38-R5 ladder: the R5 schedule again (peak learning rate, six warmup
+# updates, a new cosine), checkpoints every 32 updates. Rung 3 starts from the 128-step
+# checkpoint and ends at 256; rung 4 starts from the 256-step checkpoint, runs 256 updates
+# (eight passes of the sample list) under one cosine and ends at 512.
 RUNG = dict(STAGE, learning_rate_multiplier=1.0, checkpoint_interval=32, max_row_repeats=8)
+RUNG_LONG = dict(RUNG, initial_optimizer_steps=256, checkpoint_interval=64)
+RUNG_STARTS = {128: RUNG, 256: RUNG_LONG}   # the rungs of the ladder by their start step
 RUNG_PASSED_BEFORE = 4   # passes of the R5 sample list that steps 1-128 consumed
-STAGE_LABEL = {'repeat': 'R38_R5_B01_RUNG_3'}
 DIRECTIONS = b01_driver.DIRECTIONS
 MAX_GRAD_NORM = b01_driver.MAX_GRAD_NORM
 
@@ -181,6 +185,20 @@ def stage_learning_rate(update, base_lr, steps, warmup, multiplier):
     return base_lr * multiplier * 0.5 * (1 + math.cos(math.pi * progress))
 
 
+def rung_config(start_step):
+    """The configuration of the rung of the R5 ladder that starts from R5 step `start_step`."""
+    if start_step not in RUNG_STARTS:
+        raise ValueError('no rung of the ladder starts from step %d' % start_step)
+    return RUNG_STARTS[start_step]
+
+
+def stage_label(arm, start_step):
+    """Rungs of the R5 ladder by number: rung 3 starts at 128 steps, rung 4 at 256."""
+    if arm == 'repeat':
+        return 'R38_R5_B01_RUNG_%d' % (3 if start_step == 128 else 4)
+    return 'R38_R6_B01_CONTINUED'
+
+
 def stable_identity(identity):
     """Process-independent part of the frozen model identity (as in b01_driver.resume_state):
     the weight checksum, the tensor names, their order and the version counters. Object ids
@@ -196,13 +214,17 @@ def stable_identity(identity):
 
 def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_config_sha256,
                stage1_dataset_sha256, source_commit, model_identity, lr, weight_decay,
-               stage_arm=None, stage_config_sha256=None, start_source_commit=None):
-    """The final R5 checkpoint as the stage start, or, with `stage_arm`, the checkpoint of an
-    earlier segment of that arm: adapter, optimizer with its moments and step counts, and RNG
-    state. Nothing loads unless the hash and every identity match.
+               stage_arm=None, stage_config_sha256=None, start_source_commit=None,
+               start_stage_arm=None):
+    """The verified checkpoint a rung or a stage starts from, or, with `stage_arm`, the
+    checkpoint of an earlier segment of that arm: adapter, optimizer with its moments and
+    step counts, and RNG state. Nothing loads unless the hash and every identity match.
 
-    An R5 start was written by the commit its training receipt names (`start_source_commit`),
-    which is not the commit of this run; a segment checkpoint was written by this run's commit.
+    A start was written by the commit its training receipt names (`start_source_commit`),
+    which is not the commit of this run. It is an R5 checkpoint (no arm, the R5 training
+    configuration), or, with `start_stage_arm`, the checkpoint of a rung of the ladder that
+    carries that arm and the rung configuration; a segment checkpoint was written by this
+    run's commit.
     """
     raw = Path(checkpoint).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
@@ -214,8 +236,8 @@ def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_co
             or saved.get('arm') != 'B01' or saved.get('source_commit') != written_by
             or saved.get('dataset_manifest_sha256') != stage1_dataset_sha256
             or stable_identity(saved.get('model_identity')) != stable_identity(model_identity)
-            or (not from_stage and (saved.get('training_config_sha256') != stage1_config_sha256
-                                    or 'stage_arm' in saved))
+            or (not from_stage and (saved.get('stage_arm') != start_stage_arm
+                                    or saved.get('training_config_sha256') != stage1_config_sha256))
             or (from_stage and (saved.get('stage_arm') != stage_arm
                                 or saved.get('training_config_sha256') != stage_config_sha256
                                 or saved.get('stage1_training_config_sha256')
@@ -292,7 +314,12 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
             raise RuntimeError('frozen identity drift')
 
     config_digest = b01_driver.digest(stage_config)
-    schedule = (repeat_schedule(panel['train'], steps=steps, seed=stage_config['seed'])
+    if arm == 'repeat' and start['step'] * accum % len(panel['train']):
+        raise ValueError('the start of a rung sits at a whole pass of the sample list')
+    label = stage_label(arm, start['step'])
+    # A rung goes on with the passes of the sample list where its start checkpoint left them.
+    schedule = (repeat_schedule(panel['train'], steps=steps, seed=stage_config['seed'],
+                                first=start['step'] * accum // len(panel['train']))
                 if arm == 'repeat' else
                 stage_schedule(panel['train'], arm, steps=steps, seed=stage_config['seed'],
                                cap=stage_config['max_row_repeats']))
@@ -304,7 +331,7 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
     run_started = time.monotonic()
     write(out / 'attempt.json', {
         'status': 'RESERVED_NO_REPLAY', 'scope': 'B01_DEVELOPMENT_ONLY',
-        'stage': STAGE_LABEL.get(arm, 'R38_R6_B01_CONTINUED'),
+        'stage': label,
         'arm': arm, 'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
         'stage_config': stage_config, 'stage_config_sha256': config_digest,
         'model_identity': expected_frozen, 'promotion_eligible': False,
@@ -322,7 +349,7 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
                 stage1_config_sha256=start['training_config_sha256'],
                 stage1_dataset_sha256=start['dataset_manifest_sha256'], source_commit=source_commit,
                 model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay,
-                start_source_commit=start.get('source_commit'))
+                start_source_commit=start.get('source_commit'), start_stage_arm=start.get('stage_arm'))
         else:
             adapter, optimizer, saved = load_start(
                 adapter, resume['path'], expected_sha256=resume['sha256'],
@@ -330,9 +357,9 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
                 stage1_dataset_sha256=dataset_manifest_sha256, source_commit=source_commit,
                 model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay,
                 stage_arm=arm, stage_config_sha256=config_digest)
-        # Both the R5 start and a segment checkpoint sit at `start['step']` plus whole updates.
+        # A segment goes on where its checkpoint stopped; a start trains from its first update.
         base_step = start['step']
-        first_update = saved.get('stage_updates', 0) + 1
+        first_update = saved.get('stage_updates', 0) + 1 if resume is not None else 1
         params = bound(adapter)
         phase = 'BEFORE_PROBE'
         # The loaded state must reproduce the checkpoint's own probe before any update.
@@ -481,7 +508,7 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
         result = {
             'status': 'DEVELOPMENT_TRAINING_TERMINAL' if complete
             else 'DEVELOPMENT_TRAINING_SEGMENT_END', 'promotion_eligible': False,
-            'stage': STAGE_LABEL.get(arm, 'R38_R6_B01_CONTINUED'), 'arm': arm, 'segment': segment,
+            'stage': label, 'arm': arm, 'segment': segment,
             'resumed_from': dict(resume, path=str(resume['path'])) if resume else None,
             'totals': totals, 'train_seconds': train_seconds,
             'wall_seconds': time.monotonic() - run_started,

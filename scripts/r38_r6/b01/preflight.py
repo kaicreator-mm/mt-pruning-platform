@@ -30,7 +30,8 @@ def preflight(args):
     report = {'status': 'PREFLIGHT_PASS', 'arm': args.arm, 'source_commit': args.source_commit}
     rows, preflight = stage2_worker.arm_rows(args)
     stage2_driver.validate_stage_rows(rows, args.arm)
-    config = dict(stage2_driver.RUNG if args.arm == 'repeat' else stage2_driver.STAGE)
+    config = dict(stage2_driver.rung_config(args.r5_step) if args.arm == 'repeat'
+                  else stage2_driver.STAGE)
     steps = config['initial_optimizer_steps']
     schedule = (stage2_driver.repeat_schedule(rows['train'], steps=steps, seed=config['seed'])
                 if args.arm == 'repeat' else
@@ -56,7 +57,7 @@ def preflight(args):
         stage1_dataset_sha256=preflight['panel_sha256'], source_commit=args.source_commit,
         model_identity=identity, lr=b01_worker.LR, weight_decay=b01_worker.WEIGHT_DECAY,
         stage_arm=None if resume is None else args.arm, stage_config_sha256=b01_driver.digest(config),
-        start_source_commit=start.get('source_commit'))
+        start_source_commit=start.get('source_commit'), start_stage_arm=start.get('stage_arm'))
     after = loaded['validation_result']['after']
     if any('weighted_nll' not in after['directions'][d] for d in stage2_driver.DIRECTIONS):
         raise RuntimeError('the checkpoint probe is not in the shape the driver compares')
@@ -66,11 +67,12 @@ def preflight(args):
                   model_identity_reduced=stage2_driver.stable_identity(identity) is not identity)
 
     # Generation loads what training wrote: every verified checkpoint of this arm and version.
-    trained = stage2_worker.ROOT / (stage2_worker.TRAIN_BATCH[args.arm] % args.version)
+    trained = stage2_worker.ROOT / stage2_worker.train_batch(args.arm, args.r5_step, args.version)
     if (trained / 'worker_receipt.json').is_file():
         receipt = json.loads((trained / 'worker_receipt.json').read_bytes())
-        if receipt.get('phase') != 'train' or receipt.get('arm') != args.arm:
-            raise RuntimeError('the training batch on disk belongs to another phase or arm')
+        if (receipt.get('phase') != 'train' or receipt.get('arm') != args.arm
+                or receipt.get('start_step') != args.r5_step):
+            raise RuntimeError('the training batch on disk is not this arm from this start')
         report['checkpoints_for_generation'] = []
         for saved in receipt['checkpoints']:
             step = saved['step']
@@ -90,9 +92,9 @@ def main():
     parser.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')
     parser.add_argument('--r5-batch', default='')
     parser.add_argument('--r5-step', type=int, default=stage2_worker.START_STEP,
-                        choices=(stage2_worker.START_STEP,))
+                        choices=stage2_worker.R5_STEPS)
     parser.add_argument('--resume-from', default='')
-    parser.add_argument('--resume-step', type=int, default=192, choices=(160, 192, 224))
+    parser.add_argument('--resume-step', type=int, default=192, choices=stage2_worker.RESUME_STEPS)
     args = parser.parse_args()
     print(json.dumps(preflight(args), sort_keys=True))
 
