@@ -148,12 +148,15 @@ class DistillDriverTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'half of its samples'):
             distill_driver.validate_schedule(uneven, self.panel, SHORT)
         reference = next(row for row in self.panel['train'] if 'teacher_ids' not in row)
+        updates = SHORT['initial_optimizer_steps']
         with self.assertRaisesRegex(ValueError, 'teacher distribution'):
-            distill_driver.validate_schedule([[(reference, [('distillation', 1.0)])] * 4], self.panel, SHORT)
+            distill_driver.validate_schedule([[(reference, [('distillation', 1.0)])] * 4] * updates,
+                                             self.panel, SHORT)
         with self.assertRaisesRegex(ValueError, 'coefficients'):
-            distill_driver.validate_schedule([[(reference, [('translation', 0.5)])] * 4], self.panel, SHORT)
+            distill_driver.validate_schedule([[(reference, [('translation', 0.5)])] * 4] * updates,
+                                             self.panel, SHORT)
         with self.assertRaisesRegex(ValueError, 'not a training row'):
-            distill_driver.validate_schedule([[(dict(reference), [('translation', 1.0)])] * 4],
+            distill_driver.validate_schedule([[(dict(reference), [('translation', 1.0)])] * 4] * updates,
                                              self.panel, SHORT)
 
     def test_a_mixed_sample_is_the_weighted_sum_of_its_terms(self):
@@ -166,7 +169,7 @@ class DistillDriverTests(unittest.TestCase):
         ce = response_ce(state, tensors['ids'], row['start'], logits)
         kd = response_kd(state, tensors['ids'], row['start'], tensors['teacher_ids'],
                          tensors['teacher_probs'], logits)
-        self.assertAlmostEqual(float(loss), float(0.25 * ce + 0.75 * kd), places=6)
+        self.assertAlmostEqual(float(loss.detach()), float(0.25 * ce + 0.75 * kd), places=6)
         self.assertEqual(sorted(parts), ['distillation', 'translation'])
 
 
