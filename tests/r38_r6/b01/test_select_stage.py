@@ -110,8 +110,9 @@ BOTH = {'uniform': {192: dict(GOOD), 256: dict(GOOD)},
 
 
 def change(arms, arm, step, **entry):
-    arms[arm][step] = dict(arms[arm][step], **entry)
-    return arms
+    """A copy of `arms` with one checkpoint entry changed; the baseline stays as it is."""
+    return {a: dict(checkpoints) for a, checkpoints in arms.items()} | {
+        arm: dict(arms[arm]) | {step: dict(arms[arm][step], **entry)}}
 
 
 class SelectStageTests(unittest.TestCase):
