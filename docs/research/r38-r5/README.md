@@ -383,3 +383,10 @@ Rung 3 is training; no generation of a rung-3 checkpoint exists yet.
   candidate.
 - **End of the ladder.** After rung 4 the ladder ends at 512 whatever the result. R38-R6
   then starts from the incumbent, whichever step it is.
+- **Note on the starting incumbent.** B01@128 is the starting incumbent because it is the
+  selection that was fixed and applied at rung 2 (a positive candidate by the three rules;
+  the 64-step checkpoint failed rule 3). The incumbent rule was fixed afterwards and is not
+  applied backwards. For the record, the pairwise comparison of the two rung-2
+  checkpoints (candidate against candidate, `analyze_rung3.pairwise` on the existing
+  batches) is my-zh +0.99 and zh-my −0.96 for 128 against 64, with no decisive difference
+  in either direction.
