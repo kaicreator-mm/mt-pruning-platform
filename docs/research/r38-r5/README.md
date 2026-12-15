@@ -383,7 +383,7 @@ Rung 3 is training; no generation of a rung-3 checkpoint exists yet.
   candidate.
 - **End of the ladder.** After rung 4 the ladder ends at 512 whatever the result. R38-R6
   then starts from the incumbent, whichever step it is.
-- **Correction of the gate (2026-12-15 18:15Z, after the 256-step generation and before any
+- **Correction of the gate (2026-12-15 18:11Z, after the 256-step generation and before any
   other rung-3 generation was evaluated).** The task's rule is that the ladder widens only
   when the development evaluation shows a positive signal and no obvious semantic
   degradation. The gate above was written more loosely ("a rung-3 checkpoint"), which
