@@ -79,10 +79,12 @@ def validate_schedule(schedule, panel, config):
                     or abs(sum(weight for _, weight in terms) - 1.0) > 1e-9):
                 raise ValueError('sample terms or coefficients')
             if any(name == 'distillation' for name, _ in terms):
+                candidates, probabilities = row.get('teacher_ids'), row.get('teacher_probs')
                 length = len(row['ids']) - row['start']
-                if (len(row['teacher_ids']) != length or len(row['teacher_probs']) != length
+                if (not candidates or not probabilities
+                        or len(candidates) != length or len(probabilities) != length
                         or any(len(ids) != len(probs) or not ids
-                               for ids, probs in zip(row['teacher_ids'], row['teacher_probs']))):
+                               for ids, probs in zip(candidates, probabilities))):
                     raise ValueError('a distillation term without the teacher distribution of the row')
             directions[row['direction']] += 1
         if any(directions[d] != accum // 2 for d in DIRECTIONS):
