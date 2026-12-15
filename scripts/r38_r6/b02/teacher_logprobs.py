@@ -33,7 +33,7 @@ for _p in (HERE.parent / 'a02', HERE.parents[1] / 'r38_r4' / 'l02'):
 import l02_worker
 import teacher_panel
 
-BATCH = 'r38-r6-b02-teacher-logprobs-v2'   # v1 failed on its first row; see the R6 README
+BATCH = 'r38-r6-b02-teacher-logprobs-v3'   # v1 and v2 failed; see the R6 README
 HOLDER = 'mt-r38r6-b02-local'
 PROJECT = 'mt-pruning-platform'
 LABEL = 'MT_PRUNING_R38_R6_B02_TEACHER_LOGPROBS'
@@ -66,11 +66,11 @@ def distribution(response, tokens, top_k=TOP_K):
 
     The server lists a probability entry for a generated token only when the text is complete
     UTF-8 after it; a token that ends inside a multi-byte character is in `tokens` but not in
-    `completion_probabilities` (a Chinese character built from byte fragments leaves out every
-    fragment but the last). The entries keep the generation order, so each belongs to the next
-    generated token with the same id. At a position without an entry the teacher's token is
-    all that is known: it stands alone with all the mass. Every position is padded to the
-    same number of candidates with the teacher's token at log-probability -inf (no mass).
+    `completion_probabilities` (a Chinese or Burmese character built from byte fragments leaves
+    out every fragment but the last). The entries keep the generation order, so each belongs
+    to the next generated token with the same id. At a position without an entry the teacher's
+    token is all that is known: it stands alone with all the mass. Every position is padded to
+    the same number of candidates with the teacher's token at log-probability None (no mass).
     Under the greedy protocol the first candidate of an entry is the generated token; the
     teacher's distribution is renormalized over the candidates (what response_kd.py validates).
     """
@@ -89,10 +89,11 @@ def distribution(response, tokens, top_k=TOP_K):
                or v > 1e-6 for v in values):
             raise RuntimeError('invalid log-probability')
         # A candidate the server lists with no probability carries no mass.
-        if all(v == MINUS_INF for v in values):
+        values = [None if v == MINUS_INF else v for v in values]
+        if all(v is None for v in values):
             raise RuntimeError('an entry without a candidate of positive probability')
-        rows.append(([c['id'] for c in top], values, sum(math.exp(v) for v in values if v != MINUS_INF)))
-    width, minus_inf = max(len(candidates) for candidates, _, _ in rows), MINUS_INF
+        rows.append(([c['id'] for c in top], values, sum(math.exp(v) for v in values if v is not None)))
+    width = max(len(candidates) for candidates, _, _ in rows)
     ids, logprobs, mass, measured, pending = [], [], [], [], 0
     for token in tokens:
         if pending < len(rows) and rows[pending][0][0] == token:
@@ -104,7 +105,7 @@ def distribution(response, tokens, top_k=TOP_K):
             measured.append(0)
         # The padding repeats the first candidate with no mass.
         ids.append(candidates + candidates[:1] * (width - len(candidates)))
-        logprobs.append(values + [minus_inf] * (width - len(values)))
+        logprobs.append(values + [None] * (width - len(values)))
         mass.append(weight)
     if pending != len(rows):
         raise RuntimeError('the server returned probabilities for a token that was not generated')
@@ -114,7 +115,61 @@ def distribution(response, tokens, top_k=TOP_K):
 def renormalized(logprobs, mass):
     """The candidates' probabilities renormalized to sum to one at every position; padding
     has none."""
-    return [[(math.exp(v) / m if v != MINUS_INF else 0.0) for v in row] for row, m in zip(logprobs, mass)]
+    return [[(math.exp(v) / m if v is not None else 0.0) for v in row] for row, m in zip(logprobs, mass)]
+
+
+def record_of(index, row, captured, protocol, known):
+    """One captured training row: the teacher's tokens (EOS included), the candidates at every
+    position and the flags of the positions that have a distribution."""
+    verified = captured['verified']
+    tokens = list(verified['tokens']) + ([protocol.EOS] if verified['finish'] == 'eos' else [])
+    ids, logprobs, mass, measured = distribution(captured['response'], tokens)
+    return {
+        'index': index, 'direction': row['direction'], 'group': row['group'],
+        'token_record_sha256': row['token_record_sha256'],
+        'prompt_tokens': len(row['prompt_ids']), 'cap': row['cap'],
+        'finish': verified['finish'], 'generated_tokens': len(tokens), 'tokens': tokens,
+        'ids': ids, 'logprobs': logprobs, 'top_k_mass': mass, 'measured': measured,
+        'positions_with_a_distribution': sum(measured),
+        'text_sha256': hashlib.sha256(verified['text'].encode('utf-8')).hexdigest(),
+        'request_sha256': captured['request_sha256'],
+        'response_sha256': captured['response_sha256'],
+        'prompt_ms': verified['timings']['prompt_ms'],
+        'predicted_ms': verified['timings']['predicted_ms'],
+        # The teacher panel lists the tokens without EOS; here EOS is the last target.
+        'same_tokens_as_teacher_panel': list(verified['tokens']) == known[row['token_record_sha256']]['tokens']}
+
+
+def cache_and_summary(records):
+    """The cache of the complete rows ({tokens, ids, probs, measured} as lists) and the
+    summary of the capture. Every number in both is finite and JSON-compliant."""
+    complete = [r for r in records if r['finish'] == 'eos']
+    cache = {r['token_record_sha256']: {
+        'tokens': list(r['tokens']), 'ids': [list(v) for v in r['ids']],
+        'probs': renormalized(r['logprobs'], r['top_k_mass']), 'measured': list(r['measured'])}
+        for r in complete}
+    # The mass of the listed candidates, at the positions that have a distribution.
+    masses = [m for r in complete for m, flag in zip(r['top_k_mass'], r['measured']) if flag]
+    summary = {
+        'eos': len(complete), 'capped': len(records) - len(complete),
+        'generated_tokens': sum(r['generated_tokens'] for r in records),
+        'same_tokens_as_teacher_panel': sum(r['same_tokens_as_teacher_panel'] for r in records),
+        'cached_rows': len(cache),
+        'positions': sum(r['generated_tokens'] for r in complete),
+        'positions_with_a_distribution': sum(r['positions_with_a_distribution'] for r in complete),
+        'rows_with_every_position_measured': sum(r['positions_with_a_distribution'] == r['generated_tokens']
+                                                 for r in complete),
+        'mean_top_k_mass': sum(masses) / len(masses) if masses else None,
+        'min_top_k_mass': min(masses) if masses else None}
+    return cache, summary
+
+
+def as_tensors(cache):
+    import torch
+    return {key: {'tokens': torch.tensor(v['tokens'], dtype=torch.long),
+                  'ids': torch.tensor(v['ids'], dtype=torch.long),
+                  'probs': torch.tensor(v['probs'], dtype=torch.float32),
+                  'measured': torch.tensor(v['measured'], dtype=torch.long)} for key, v in cache.items()}
 
 
 def guard():
@@ -178,23 +233,7 @@ def worker(args):
                 request = dict(protocol.body(row['prompt_ids'], row['cap']), logprobs=TOP_K)
                 captured = protocol.request_once(port, request, log, args.request_timeout,
                                                  out / ('request-%03d' % index))
-                verified = captured['verified']
-                tokens = list(verified['tokens']) + ([protocol.EOS] if verified['finish'] == 'eos' else [])
-                ids, logprobs, mass, measured = distribution(captured['response'], tokens)
-                record = {
-                    'index': index, 'direction': row['direction'], 'group': row['group'],
-                    'token_record_sha256': row['token_record_sha256'],
-                    'prompt_tokens': len(row['prompt_ids']), 'cap': row['cap'],
-                    'finish': verified['finish'], 'generated_tokens': len(tokens), 'tokens': tokens,
-                    'ids': ids, 'logprobs': logprobs, 'top_k_mass': mass, 'measured': measured,
-                    'positions_with_a_distribution': sum(measured),
-                    'text_sha256': hashlib.sha256(verified['text'].encode('utf-8')).hexdigest(),
-                    'request_sha256': captured['request_sha256'],
-                    'response_sha256': captured['response_sha256'],
-                    'prompt_ms': verified['timings']['prompt_ms'],
-                    'predicted_ms': verified['timings']['predicted_ms'],
-                    # The teacher panel lists the tokens without EOS; here EOS is the last target.
-                    'same_tokens_as_teacher_panel': list(verified['tokens']) == known[row['token_record_sha256']]['tokens']}
+                record = record_of(index, row, captured, protocol, known)
                 records.append(record)
                 print(json.dumps({'teacher_row': index, 'direction': row['direction'],
                                   'finish': record['finish'], 'tokens': record['generated_tokens'],
@@ -207,17 +246,9 @@ def worker(args):
             except subprocess.TimeoutExpired:
                 child.kill()
                 child.wait(timeout=5)
-    complete = [r for r in records if r['finish'] == 'eos']
-    # The mass of the listed candidates, at the positions that have a distribution.
-    masses = [m for r in complete for m, flag in zip(r['top_k_mass'], r['measured']) if flag]
-    cache = {r['token_record_sha256']: {
-        'tokens': torch.tensor(r['tokens'], dtype=torch.long),
-        'ids': torch.tensor(r['ids'], dtype=torch.long),
-        'probs': torch.tensor(renormalized(r['logprobs'], r['top_k_mass']), dtype=torch.float32),
-        'measured': torch.tensor(r['measured'], dtype=torch.long)}
-        for r in complete}
+    cache, summary = cache_and_summary(records)
     with (out / 'teacher-logprobs.pt').open('xb') as handle:
-        torch.save(cache, handle)
+        torch.save(as_tensors(cache), handle)
     receipt = {
         'batch': BATCH, 'phase': 'teacher_logprobs', 'source_commit': args.source_commit,
         'teacher': {'name': 'K128 Q4_K_M native llama.cpp, greedy (temp 0, top-k 1), top-k log-probabilities',
@@ -228,17 +259,7 @@ def worker(args):
         'teacher_panel': {'batch': TEACHER_PANEL.name, 'raw_sha256': TEACHER_RAW_SHA256,
                           'receipt_sha256': TEACHER_RECEIPT_SHA256},
         'rows': len(records),
-        'summary': {
-            'eos': len(complete), 'capped': len(records) - len(complete),
-            'generated_tokens': sum(r['generated_tokens'] for r in records),
-            'same_tokens_as_teacher_panel': sum(r['same_tokens_as_teacher_panel'] for r in records),
-            'cached_rows': len(cache),
-            'positions': sum(r['generated_tokens'] for r in complete),
-            'positions_with_a_distribution': sum(r['positions_with_a_distribution'] for r in complete),
-            'rows_with_every_position_measured': sum(r['positions_with_a_distribution'] == r['generated_tokens']
-                                                      for r in complete),
-            'mean_top_k_mass': sum(masses) / len(masses) if masses else None,
-            'min_top_k_mass': min(masses) if masses else None},
+        'summary': summary,
         'seconds': time.monotonic() - started,
         'cache_sha256': l02_worker.sha256_file(out / 'teacher-logprobs.pt'),
         'development_rows_requested': 0, 'promotion_eligible': False}

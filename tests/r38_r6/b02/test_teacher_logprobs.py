@@ -1,3 +1,4 @@
+import json
 import math
 import sys
 import unittest
@@ -31,7 +32,7 @@ class DistributionTests(unittest.TestCase):
         # Every position has the same number of candidates; padding repeats the first with no mass.
         self.assertEqual(ids, [[7, 3, 5], [9, 4, 9], [120025] * 3])
         self.assertEqual(measured, [1, 1, 1])
-        self.assertEqual(logprobs[1][2], float('-inf'))
+        self.assertEqual(logprobs[1][2], None)      # padding: no mass, and JSON-compliant
         # The top-k carries all mass except where the candidates listed cover 0.75 of it.
         self.assertTrue(all(abs(m - want) < 1e-9 for m, want in zip(mass, [1.0, 0.75, 1.0])))
         probs = teacher_logprobs.renormalized(logprobs, mass)
@@ -54,6 +55,25 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual((probs[1], probs[3]), ([1.0, 0.0], [1.0, 0.0]))
         self.assertAlmostEqual(probs[0][0], 2 / 3, places=6)
         self.assertAlmostEqual(probs[2][1], 0.25, places=6)
+
+    def test_the_cache_and_its_summary_are_json_compliant(self):
+        """The second capture batch failed after 110 good rows because a padded log-probability
+        of -inf cannot be written as JSON; nothing in the cache or the summary may be so."""
+        tokens = [7, 8, 9, 120025]
+        top = [[(7, math.log(0.6)), (3, math.log(0.4))], [(120025, 0.0)]]
+        captured = {'verified': {'tokens': tokens[:-1], 'finish': 'eos', 'text': 'x',
+                                 'timings': {'prompt_ms': 1.0, 'predicted_ms': 2.0}},
+                    'request_sha256': 'a' * 64, 'response_sha256': 'b' * 64,
+                    'response': response([7, 120025], top)}
+        protocol = type('P', (), {'EOS': 120025})
+        row = {'direction': 'my-zh', 'group': 'g:1', 'token_record_sha256': 'c' * 64, 'prompt_ids': [1, 2], 'cap': 9}
+        record = teacher_logprobs.record_of(0, row, captured, protocol, {'c' * 64: {'tokens': [7, 8, 9]}})
+        self.assertEqual((record['measured'], record['same_tokens_as_teacher_panel']), ([1, 0, 0, 1], True))
+        cache, summary = teacher_logprobs.cache_and_summary([record])
+        json.dumps({'records': [record], 'cache': cache, 'summary': summary}, allow_nan=False)
+        self.assertEqual(cache['c' * 64]['probs'], [[0.6, 0.4], [1.0, 0.0], [1.0, 0.0], [1.0, 0.0]])
+        self.assertEqual((summary['cached_rows'], summary['positions'], summary['positions_with_a_distribution'],
+                          summary['rows_with_every_position_measured']), (1, 4, 2, 0))
 
     def test_probabilities_that_do_not_belong_to_the_generated_tokens_are_refused(self):
         good = [[(7, math.log(0.6)), (3, math.log(0.4))]]

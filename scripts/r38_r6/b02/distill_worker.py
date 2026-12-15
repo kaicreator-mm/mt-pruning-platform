@@ -39,7 +39,7 @@ HOLDER = stage2_worker.HOLDER
 PROJECT = 'mt-pruning-platform'
 TEACHER_MODEL_SHA256 = '5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619'
 PANEL_BATCH = 'r38-r6-b02-panel-v%d'
-CACHE_BATCH = 'r38-r6-b02-teacher-logprobs-v2'
+CACHE_BATCH = 'r38-r6-b02-teacher-logprobs-v3'
 STAGE_PANEL_VERSION = 1            # the frozen stage panel whose rows are used
 TRAIN_BATCH = {'teacher': 'r38-r6-b02-k1-teacher-v%d', 'reference': 'r38-r6-b02-r2-reference-v%d',
                'selected': 'r38-r6-b02-s3-selected-v%d', 'mixed': 'r38-r6-b02-m4-mixed-v%d'}
