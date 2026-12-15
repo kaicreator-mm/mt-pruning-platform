@@ -275,7 +275,7 @@ class StageTests(unittest.TestCase):
         for number in range(4):
             self.assertEqual(schedule[number * len(rows):(number + 1) * len(rows)],
                              random.Random(42 + 4 + number).sample(rows, len(rows)))
-        self.assertEqual(sorted(map(id, schedule)), sorted(map(id, rows) * 4))  # the same objects
+        self.assertEqual(sorted(map(id, schedule)), sorted(list(map(id, rows)) * 4))  # same objects
         with tempfile.TemporaryDirectory() as tmp:
             start = start_from(tmp)
             panel = make_rows()  # R5 rows: no pool, no origin
