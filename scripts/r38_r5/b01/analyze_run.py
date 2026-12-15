@@ -1,11 +1,12 @@
-"""Derive R38-R5 B01 results for one training batch and its generation batches.
+"""Derive R38-R5 B01 results for one training chain and its generation batches.
 
-Usage: analyze_run.py TRAIN_BATCH OUT_DIR GENERATION_BATCH [...]
+Usage: analyze_run.py TRAIN_BATCH[+CONTINUATION ...] OUT_DIR GENERATION_BATCH [...]
 
-Every generation batch evaluates one checkpoint step with the BASE and B01 arms
-in the same lease and decoder. Raw text (hypotheses, references, token ids) is
-written only to files named *-v100-only.json; everything else is hashes and
-metrics. The output directory must not exist; nothing is replayed.
+A chain that a lease interrupted continues in a later batch from a verified checkpoint;
+name its segments in order. Every generation batch evaluates one checkpoint step with
+the BASE and B01 arms in the same lease and decoder. Raw text (hypotheses, references,
+token ids) is written only to files named *-v100-only.json; everything else is hashes
+and metrics. The output directory must not exist; nothing is replayed.
 """
 import hashlib
 import json
@@ -138,30 +139,84 @@ def paired(out, generation, step, panel_rows):
     return summary
 
 
+def segment(name):
+    """One training batch of a chain: its verified checkpoints and its step records."""
+    root = ROOT / name
+    arm = root / 'run' / 'B01'
+    receipt_path = root / 'worker_receipt.json'
+    receipt = load(receipt_path) if receipt_path.is_file() else None
+    if receipt is not None:
+        checkpoints = [dict(c, path=str(arm / c['path']), segment=name)
+                       for c in receipt['checkpoints']]
+    else:
+        # An interrupted chain has no receipt: the reload records the driver wrote before
+        # it trained on authenticate the checkpoints it left.
+        checkpoints = [{'step': r['step'], 'path': str(arm / r['checkpoint_path']),
+                        'sha256': r['checkpoint_sha256'], 'adapter_identity': r['adapter_identity'],
+                        'reload_verified': True, 'segment': name}
+                       for r in (load(path) for path in sorted(arm.glob('reload-*.json')))
+                       if r['status'] == 'VERIFIED' and (arm / r['checkpoint_path']).is_file()
+                       and sha(arm / r['checkpoint_path']) == r['checkpoint_sha256']]
+    chain_path = root.with_name(name + '.chain_receipt.json')
+    return {'name': name, 'dir': root, 'receipt': receipt,
+            'chain': load(chain_path) if chain_path.is_file() else None,
+            'checkpoints': checkpoints,
+            'steps': {row['step']: row for row in (load(path) for path in arm.glob('*.result.json'))}}
+
+
+def assemble(names):
+    """One training chain out of its segments, in order. A continuation replaces the
+    steps it redid; its steps are the ancestors of the final checkpoint."""
+    segments = [segment(name) for name in names]
+    if segments[-1]['receipt'] is None:
+        raise ValueError('the last training segment has no worker receipt')
+    for earlier, later in zip(segments, segments[1:]):
+        resumed = later['receipt'].get('resumed_from')
+        prior = {c['step']: c for c in earlier['checkpoints']}
+        if (not resumed or resumed.get('batch') != earlier['name']
+                or resumed.get('step') not in prior
+                or prior[resumed['step']]['sha256'] != resumed.get('sha256')):
+            raise ValueError('training segments do not form one chain')
+    checkpoints, steps = {}, {}
+    for piece in segments:
+        checkpoints.update({c['step']: c for c in piece['checkpoints']})
+        steps.update(piece['steps'])
+    ordered = [checkpoints[step] for step in sorted(checkpoints)]
+    start = segments[0]['receipt'].get('start_step', 0) if segments[0]['receipt'] else 0
+    if sorted(steps) != list(range(start + 1, ordered[-1]['step'] + 1)):
+        raise ValueError('step records incomplete')
+    return segments, ordered, steps
+
+
 def main():
-    train, out_name, generations = sys.argv[1], Path(ROOT / sys.argv[2]), sys.argv[3:]
-    train_dir = ROOT / train
+    names, out_name, generations = sys.argv[1], Path(ROOT / sys.argv[2]), sys.argv[3:]
     if out_name.exists():
         raise SystemExit('output exists; no replay')
+    segments, checkpoints, step_rows = assemble(names.split('+'))
+    receipt = segments[-1]['receipt']
     out_name.mkdir(mode=0o700)
-    receipt = load(train_dir / 'worker_receipt.json')
-    checkpoints = receipt['checkpoints']
+    train_dir = segments[0]['dir']
     base_probe = load(train_dir / 'run' / 'BASE' / 'probe.json')
     probes = {}
     for checkpoint in checkpoints:
         step = checkpoint['step']
-        rows = load(train_dir / 'run' / 'B01' / ('probe-%03d.json' % step))
-        if sha(train_dir / 'run' / 'B01' / checkpoint['path']) != checkpoint['sha256']:
+        rows = load(ROOT / checkpoint['segment'] / 'run' / 'B01' / ('probe-%03d.json' % step))
+        if sha(checkpoint['path']) != checkpoint['sha256']:
             raise ValueError('checkpoint drift: %d' % step)
         probes[step] = probe_summary(base_probe, rows)
     steps = []
-    for path in sorted((train_dir / 'run' / 'B01').glob('*.result.json')):
-        row = load(path)
+    for step in sorted(step_rows):
+        row = step_rows[step]
         steps.append({k: row[k] for k in STEP_KEYS} | {
             'micro_directions': [m['direction'] for m in row['micro_samples']],
             'micro_losses': row['micro_losses']})
-    if len(steps) != checkpoints[-1]['step'] - receipt.get('start_step', 0):
-        raise ValueError('step records incomplete')
+    # Steps each segment contributed once later segments replaced the ones they redid.
+    contributed = {}
+    for index, piece in enumerate(segments):
+        redone = set().union(*(later['steps'] for later in segments[index + 1:]))
+        mine = sorted(set(piece['steps']) - redone)
+        if mine:
+            contributed[piece['name']] = [mine[0], mine[-1]]
     with (out_name / 'training-steps.jsonl').open('x', encoding='utf-8', newline='\n') as handle:
         for row in steps:
             handle.write(json.dumps(row, sort_keys=True, allow_nan=False) + '\n')
@@ -185,7 +240,7 @@ def main():
             raise ValueError('generation checkpoint is not from this training batch')
         generation_summaries[name] = paired(out_name, generation, generation_receipt['checkpoint_step'], panel_rows)
     files = []
-    for base in [train_dir] + [ROOT / name for name in generations]:
+    for base in [piece['dir'] for piece in segments] + [ROOT / name for name in generations]:
         for path in sorted(base.rglob('*')):
             if path.is_file() and '__pycache__' not in path.parts:
                 files.append({'path': str(path.relative_to(ROOT)), 'bytes': path.stat().st_size,
@@ -196,10 +251,22 @@ def main():
     result = {
         'status': 'DEVELOPMENT_RESULT_SEE_PAIRED_GENERATION',
         'scope': 'B01_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY',
-        'training_batch': train, 'source_commit': receipt['source_commit'],
+        'training_batch': segments[-1]['name'], 'training_chain': names.split('+'),
+        'source_commit': receipt['source_commit'],
+        'worker_source_commit': receipt.get('worker_source_commit', receipt['source_commit']),
         'model_sha256': receipt['model_sha256'], 'panel_sha256': receipt['panel_sha256'],
         'training_config_sha256': receipt['training_config_sha256'],
-        'checkpoints': checkpoints, 'start_step': receipt.get('start_step', 0),
+        'checkpoints': [{k: c[k] for k in ('step', 'sha256', 'adapter_identity', 'reload_verified', 'segment')}
+                        for c in checkpoints],
+        'start_step': segments[0]['receipt'].get('start_step', 0) if segments[0]['receipt'] else 0,
+        'segments': [{'batch': piece['name'],
+                      'chain_status': piece['chain'].get('status') if piece['chain'] else None,
+                      'return_code': piece['chain'].get('return_code') if piece['chain'] else None,
+                      'terminal': piece['receipt'] is not None,
+                      'resumed_from': piece['receipt'].get('resumed_from') if piece['receipt'] else None,
+                      'steps_contributed': contributed.get(piece['name']),
+                      'checkpoints': [c['step'] for c in piece['checkpoints']]}
+                     for piece in segments],
         'totals': receipt['totals'], 'train_seconds': receipt['train_seconds'],
         'mean_optimizer_step_seconds': receipt['train_seconds'] / len(steps),
         'training_tokens_per_second': receipt['totals']['supervised_tokens'] / receipt['train_seconds'],
@@ -208,7 +275,7 @@ def main():
         'raw_evidence_manifest': files}
     dump(out_name, 'actual-results.json', result)
     print(json.dumps({'loss_blocks': blocks, 'probe': probes, 'generation': generation_summaries,
-                      'files': len(files)}, sort_keys=True))
+                      'segments': result['segments'], 'files': len(files)}, sort_keys=True))
 
 
 if __name__ == '__main__':
