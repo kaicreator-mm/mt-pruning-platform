@@ -260,7 +260,7 @@ def worker_train(args, out):
     """GPU: one arm of the continued-training stage."""
     import torch
     import stage2_driver
-    rows, stage_preflight = load_stage_panel(args.version)
+    rows, stage_preflight = load_stage_panel(args.panel_version)
     start, record, _ = r5_start(args)
     model = build_model(args.grouped)
     result = stage2_driver.run_stage(
@@ -416,7 +416,8 @@ def controller(args):
                '--kill-after=10s', '%ds' % args.timeout_s, str(l02_worker.WORKER_PY_GPU), '-B',
                str(Path(__file__).resolve()), 'worker', '--phase', args.phase,
                '--source-commit', args.source_commit, '--arm', args.arm,
-               '--version', str(args.version), '--step', str(args.step), '--decoder', args.decoder,
+               '--version', str(args.version), '--panel-version', str(args.panel_version),
+               '--step', str(args.step), '--decoder', args.decoder,
                '--difficulty-version', str(args.difficulty_version),
                '--r5-batch', args.r5_batch, '--r5-step', str(args.r5_step)]
     if args.grouped:
@@ -446,7 +447,8 @@ def main():
         p.add_argument('--phase', default='difficulty', choices=('difficulty', 'train', 'generate'))
         p.add_argument('--source-commit', required=True)
         p.add_argument('--arm', default='uniform', choices=tuple(TRAIN_BATCH))
-        p.add_argument('--version', type=int, default=1)
+        p.add_argument('--version', type=int, default=1, help='batch identity version')
+        p.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')
         p.add_argument('--step', type=int, default=CHECKPOINTS[-1], choices=CHECKPOINTS)
         p.add_argument('--decoder', default='kv', choices=('full', 'kv'))
         p.add_argument('--difficulty-version', type=int, default=1)

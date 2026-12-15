@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# R38-R6 B01 sequential controller queue (resource-aware, no replay).
+#
+# Waits for a predecessor receipt, runs the difficulty probe under the lease, freezes the
+# stage panel on the CPU, then runs each remaining job as its own no-replay controller run.
+# A job is retried only while the GPU or the shared locks are busy (no claim is written in
+# that case); the queue stops at the first failed chain.
+#
+# Usage: queue.sh SOURCE_DIR SOURCE_COMMIT R5_TRAIN_BATCH WAIT_FOR_RECEIPT_OR_EMPTY --
+#          "phase|minutes|timeout_s|extra arguments" ...
+set -u
+SRC="$1"; COMMIT="$2"; R5="$3"; WAIT="$4"
+shift 4
+[ "${1:-}" = "--" ] || { echo "expected -- before jobs" >&2; exit 2; }
+shift
+PY=/usr/bin/python3
+PYCPU=/home/cc/venvs/mt-pruning-cuda/bin/python
+WORKER="$SRC/scripts/r38_r6/b01/stage2_worker.py"
+ROOT=/home/cc/.cache/mt-pruning
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+
+if [ -n "$WAIT" ]; then
+  log "waiting for $WAIT"
+  while ! grep -qE 'CHAIN_TERMINAL|CHAIN_FAILED_NO_REPLAY' "$WAIT" 2>/dev/null; do sleep 30; done
+  if ! grep -q CHAIN_TERMINAL "$WAIT"; then
+    log "predecessor chain failed; queue stops"
+    exit 3
+  fi
+  sleep 20  # let the lease release settle
+fi
+
+# Every job in one function so the difficulty probe is retried like the rest.
+run_job() {
+  local phase="$1" minutes="$2" timeout="$3" extra="$4" attempt=0 rc=1
+  while :; do
+    log "start $phase ($extra)"
+    # shellcheck disable=SC2086
+    "$PY" -I -B "$WORKER" controller --phase "$phase" --source-commit "$COMMIT" --r5-batch "$R5" \
+        --max-minutes "$minutes" --timeout-s "$timeout" $extra 2>"$ROOT/.r38-r6-b01-$phase-$$.stderr"
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+      log "end $phase"
+      return 0
+    fi
+    if grep -q "busy" "$ROOT/.r38-r6-b01-$phase-$$.stderr" && [ "$attempt" -lt 240 ]; then
+      attempt=$((attempt + 1))
+      log "$phase deferred: GPU or shared locks busy (retry $attempt)"
+      sleep 60
+      continue
+    fi
+    log "end $phase rc=$rc; queue stops"
+    cat "$ROOT/.r38-r6-b01-$phase-$$.stderr" >&2
+    rm -f "$ROOT/.r38-r6-b01-$phase-$$.stderr"
+    return "$rc"
+  done
+}
+
+run_job difficulty 30 1500 "" || exit $?
+# The panel is built on the CPU from the finished probe; no lease is involved.
+PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
+PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))
+log "building stage panel v$PANEL_VERSION"
+"$PYCPU" -I -B "$WORKER" panel --source-commit "$COMMIT" --r5-batch "$R5" --version "$PANEL_VERSION" \
+    || { log "stage panel failed; queue stops"; exit 4; }
+
+for job in "$@"; do
+  IFS='|' read -r phase minutes timeout extra <<<"$job"
+  run_job "$phase" "$minutes" "$timeout" "--panel-version $PANEL_VERSION $extra" || exit $?
+done
+rm -f "$ROOT"/.r38-r6-b01-*-$$".stderr"
+log "queue complete"
