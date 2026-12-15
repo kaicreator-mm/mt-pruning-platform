@@ -1,0 +1,172 @@
+"""R38-R6 B01: derive the continued-training results of both arms and their checkpoints.
+
+Usage: analyze_stage.py OUT_DIR STAGE_PANEL_VERSION R5_TRAIN_BATCH R5_BEST_GENERATION
+                         TRAIN_BATCH GENERATION_BATCH [...]
+
+Every TRAIN_BATCH is one arm; every GENERATION_BATCH evaluates one arm checkpoint with the
+BASE and B01 arms in the same lease. Against the R5 generation of the best checkpoint the
+script also pairs each arm checkpoint directly (candidate against candidate). Raw text is
+written only to files named *-v100-only.json; the output directory must not exist.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path('/home/cc/.cache/mt-pruning')
+HERE = Path(__file__).resolve().parent
+for _p in (HERE.parents[1] / 'r38_r5' / 'b01',):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import analyze_run
+
+DIRECTIONS = ('my-zh', 'zh-my')
+BLOCKS = ((129, 160), (161, 192), (193, 224), (225, 256))
+
+
+def load(path):
+    return analyze_run.load(path)
+
+
+def arm(out, name, batch, base_probe, r5_best_probe):
+    """Probe and step records of one arm's training batch."""
+    source = ROOT / batch
+    receipt = load(source / 'worker_receipt.json')
+    if receipt.get('phase') != 'train' or receipt.get('arm') != name:
+        raise ValueError('%s is not a training batch of arm %s' % (batch, name))
+    target = out / name
+    target.mkdir(mode=0o700)
+    probes = {}
+    before = load(source / 'run' / 'B01' / 'probe-before.json')
+    probes['before'] = dict(
+        analyze_run.probe_summary(base_probe, before),
+        max_abs_diff_to_r5_best_probe=max(abs(a['nll'] - b['nll']) for a, b in zip(before, r5_best_probe)))
+    steps = []
+    for checkpoint in receipt['checkpoints']:
+        step = checkpoint['step']
+        path = source / 'run' / 'B01' / checkpoint['path']
+        if analyze_run.sha(path) != checkpoint['sha256']:
+            raise ValueError('checkpoint drift: %s %d' % (name, step))
+        probes[step] = analyze_run.probe_summary(base_probe, load(source / 'run' / 'B01' / ('probe-%03d.json' % step)))
+    for path in sorted((source / 'run' / 'B01').glob('*.result.json')):
+        row = load(path)
+        steps.append({k: row[k] for k in analyze_run.STEP_KEYS} | {
+            'pools': [m['pool'] for m in row['micro_samples']],
+            'origins': [m['origin'] for m in row['micro_samples']],
+            'micro_losses': row['micro_losses']})
+    if [s['step'] for s in steps] != list(range(129, 257)):
+        raise ValueError('stage step records incomplete: %s' % name)
+    with (target / 'training-steps.jsonl').open('x', encoding='utf-8', newline='\n') as handle:
+        for row in steps:
+            handle.write(json.dumps(row, sort_keys=True, allow_nan=False) + '\n')
+    blocks = {}
+    for low, high in BLOCKS:
+        block = [r for r in steps if low <= r['step'] <= high]
+        blocks['%d-%d' % (low, high)] = {
+            'mean_loss': sum(r['train_loss'] for r in block) / len(block),
+            'mean_gradient_norm': sum(r['gradient_norm'] for r in block) / len(block),
+            'mean_step_seconds': sum(r['optimizer_step_seconds'] for r in block) / len(block)}
+    summary = {
+        'batch': batch, 'arm': name, 'source_commit': receipt['source_commit'],
+        'stage_panel_sha256': receipt['stage_panel_sha256'],
+        'stage_config_sha256': receipt['stage_config_sha256'],
+        'start_checkpoint_sha256': receipt['start_checkpoint_sha256'],
+        'checkpoints': receipt['checkpoints'], 'totals': receipt['totals'],
+        'train_seconds': receipt['train_seconds'], 'schedule': receipt['schedule'],
+        'loss_blocks': blocks, 'probe': probes, 'memory': receipt['memory']}
+    return summary
+
+
+def versus(out, name, step, r5_best, generation, panel_rows):
+    """Candidate against candidate: the arm checkpoint against the R5 best checkpoint."""
+    reference_rows = [load(r5_best / 'B01' / ('gen-%02d.result.json' % i)) for i in range(16)]
+    candidate_rows = [load(generation / 'B01' / ('gen-%02d.result.json' % i)) for i in range(16)]
+    receipt = load(generation / 'worker_receipt.json')
+    records = []
+    for index, (reference, candidate, panel) in enumerate(zip(reference_rows, candidate_rows, panel_rows)):
+        if not (reference['token_record_sha256'] == candidate['token_record_sha256'] == panel['token_record_sha256']):
+            raise ValueError('row identity mismatch: %d' % index)
+        difference = analyze_run.first_difference(reference, candidate)
+        records.append({
+            'index': index, 'direction': candidate['direction'], 'group': candidate['group'],
+            'token_record_sha256': candidate['token_record_sha256'],
+            'reference_sha256': reference['reference_sha256'],
+            'base_chrfpp': reference['chrfpp'], 'b01_chrfpp': candidate['chrfpp'],  # BASE here means R5 best
+            'delta': candidate['chrfpp'] - reference['chrfpp'],
+            'same_output': difference is None, 'first_difference': difference,
+            'base_min_top2_margin': reference.get('min_top2_margin'),
+            'b01_min_top2_margin': candidate.get('min_top2_margin'),
+            'base_generated_ids_sha256': reference['generated_ids_sha256'],
+            'b01_generated_ids_sha256': candidate['generated_ids_sha256'],
+            'base_tokens': reference['generated_tokens'], 'b01_tokens': candidate['generated_tokens'],
+            'base_digit_diff': reference['digit_multiset_diff'], 'b01_digit_diff': candidate['digit_multiset_diff'],
+            'complete_pair': all(r['eos'] and not r['capped'] for r in (reference, candidate))})
+    summary = {}
+    for direction in DIRECTIONS:
+        subset = [r for r in records if r['direction'] == direction]
+        eligible = [r['delta'] for r in subset if r['complete_pair']]
+        summary[direction] = {
+            'pairs': len(subset),
+            'r5_best_mean_chrfpp': sum(r['base_chrfpp'] for r in subset) / len(subset),
+            'arm_mean_chrfpp': sum(r['b01_chrfpp'] for r in subset) / len(subset),
+            'mean_paired_delta': sum(eligible) / len(eligible) if eligible else None,
+            'improved': sum(r['complete_pair'] and r['delta'] > 0 for r in subset),
+            'worsened': sum(r['complete_pair'] and r['delta'] < 0 for r in subset),
+            'unchanged': sum(r['complete_pair'] and r['delta'] == 0 for r in subset),
+            'same_output': sum(r['same_output'] for r in subset),
+            'robust_differences': sum(bool(r['first_difference'] and r['first_difference']['robust']) for r in subset)}
+    analyze_run.dump(out, 'versus-r5-best-%s-v100-only.json' % name, [
+        {'index': r['index'], 'direction': r['direction'], 'token_record_sha256': r['token_record_sha256'],
+         'r5_best': reference_rows[i]['hypothesis'], 'arm': candidate_rows[i]['hypothesis'],
+         'reference': panel_rows[i]['reference']}
+        for i, r in enumerate(records)])
+    analyze_run.dump(out, 'versus-r5-best-%s.json' % name, {
+        'generation_batch': generation.name, 'checkpoint_step': receipt['checkpoint_step'],
+        'checkpoint_sha256': receipt['checkpoint_sha256'], 'arm': receipt.get('arm'),
+        'baseline': 'R5 best checkpoint, same decoder family', 'directions': summary, 'rows': records})
+    return summary
+
+
+def main():
+    out_name, panel_version, r5_train, r5_best_name, train_batches, generations = (
+        sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(','), sys.argv[6:])
+    out = Path(ROOT / out_name)
+    if out.exists():
+        raise SystemExit('output exists; no replay')
+    preflight = load(ROOT / ('r38-r6-b01-stage-panel-v%s' % panel_version) / 'preflight.json')
+    base_probe = load(ROOT / r5_train / 'run' / 'BASE' / 'probe.json')
+    panel_rows = load(ROOT / 'r38-r5-b01-panel-v1' / 'panel.json')['rows']['generation']
+    out.mkdir(mode=0o700)
+    arms = {}
+    for batch in train_batches:
+        name = load(ROOT / batch / 'worker_receipt.json').get('arm')
+        r5_best_probe = load(ROOT / r5_train / 'run' / 'B01' / 'probe-128.json')
+        arms[name] = arm(out, name, batch, base_probe, r5_best_probe)
+    r5_best = ROOT / r5_best_name
+    generations_summary = {}
+    for name in generations:
+        generation = ROOT / name
+        receipt = load(generation / 'worker_receipt.json')
+        tag = '%s-s%03d' % (receipt['arm'], receipt['checkpoint_step'])
+        if receipt['checkpoint_sha256'] not in [c['sha256'] for c in arms[receipt['arm']]['checkpoints']]:
+            raise ValueError('generation checkpoint is not from the arm training batch')
+        target = out / receipt['arm']
+        generations_summary[tag] = {
+            'generation_batch': name, 'decoder': receipt.get('decoder'),
+            'versus_base': analyze_run.paired(target, generation, receipt['checkpoint_step'], panel_rows),
+            'versus_r5_best': versus(target, tag, receipt['checkpoint_step'], r5_best, generation, panel_rows)}
+    result = {
+        'status': 'DEVELOPMENT_RESULT_SEE_PAIRED_GENERATION',
+        'scope': 'R38_R6_B01_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY',
+        'stage_panel_version': panel_version, 'stage_panel_sha256': preflight['panel_sha256'],
+        'stage_rows': preflight['rows'], 'skipped_teacher_outputs': preflight['skipped_teacher_outputs'],
+        'r5_best_generation': r5_best_name, 'arms': arms, 'generation': generations_summary,
+        'tie_epsilon': analyze_run.TIE_EPSILON, 'promotion_eligible': False}
+    analyze_run.dump(out, 'actual-results.json', result)
+    print(json.dumps({'arms': {k: {'probe': v['probe'], 'loss_blocks': v['loss_blocks']}
+                               for k, v in arms.items()},
+                      'generation': generations_summary}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
