@@ -112,7 +112,7 @@ class ScheduleTests(unittest.TestCase):
     def test_the_teacher_arm_distils_every_source_with_a_complete_teacher_output(self):
         samples = self.samples('teacher')
         self.assertEqual(set(samples), {(name, DISTILLATION) for name in ('ta', 'tc', 'b', 'd')})
-        self.assertEqual(samples['d', DISTILLATION], 16)                 # the only zh-my source with a teacher
+        self.assertEqual(samples['d', DISTILLATION], 32)                # E is not drawn: D takes the direction
         # 32 my-zh draws over three sources: about eleven each, on the teacher's tokens or on the
         # reference the teacher agrees with.
         self.assertEqual(sum(samples[name, DISTILLATION] for name in ('ta', 'tc', 'b')), 32)
