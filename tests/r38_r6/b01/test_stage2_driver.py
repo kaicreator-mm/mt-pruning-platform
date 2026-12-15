@@ -226,6 +226,14 @@ class StageTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'hash drift'):
                 stage(Path(tmp) / 'wrong-hash', stage_panel(), 'curriculum', start,
                       resume=dict(resume, sha256='0' * 64))
+            # The start was written by the commit its training receipt names, which is not
+            # the commit of this run; another name for it is refused.
+            other = stage(Path(tmp) / 'other-commit', stage_panel(), 'curriculum',
+                          dict(start, source_commit='c' * 40))
+            self.assertEqual(other['totals']['optimizer_steps'], 256)
+            with self.assertRaisesRegex(RuntimeError, 'stage start identity mismatch'):
+                stage(Path(tmp) / 'wrong-commit', stage_panel(), 'curriculum',
+                      dict(start, source_commit='e' * 40))
             # A stage checkpoint is not an R5 start.
             with self.assertRaisesRegex(RuntimeError, 'stage start identity mismatch'):
                 stage(Path(tmp) / 'stage-as-start', stage_panel(), 'curriculum',

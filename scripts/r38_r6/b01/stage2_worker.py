@@ -133,7 +133,9 @@ def r5_start(args):
     _, preflight = b01_worker.load_panel()
     start = {'path': checkpoint, 'sha256': record['sha256'], 'step': START_STEP,
              'training_config_sha256': b01_worker.digest(b01_worker.training_config()),
-             'dataset_manifest_sha256': preflight['panel_sha256']}
+             'dataset_manifest_sha256': preflight['panel_sha256'],
+             # The commit that trained the checkpoint, which need not be this run's commit.
+             'source_commit': record['source_commit']}
     return start, record, preflight
 
 

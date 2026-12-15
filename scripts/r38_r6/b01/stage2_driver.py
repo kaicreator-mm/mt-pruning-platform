@@ -195,17 +195,22 @@ def stable_identity(identity):
 
 def load_start(adapter, checkpoint, *, expected_sha256, expected_step, stage1_config_sha256,
                stage1_dataset_sha256, source_commit, model_identity, lr, weight_decay,
-               stage_arm=None, stage_config_sha256=None):
+               stage_arm=None, stage_config_sha256=None, start_source_commit=None):
     """The final R5 checkpoint as the stage start, or, with `stage_arm`, the checkpoint of an
     earlier segment of that arm: adapter, optimizer with its moments and step counts, and RNG
-    state. Nothing loads unless the hash and every identity match."""
+    state. Nothing loads unless the hash and every identity match.
+
+    An R5 start was written by the commit its training receipt names (`start_source_commit`),
+    which is not the commit of this run; a segment checkpoint was written by this run's commit.
+    """
     raw = Path(checkpoint).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise RuntimeError('stage start hash drift')
     saved = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)
     from_stage = stage_arm is not None
+    written_by = source_commit if from_stage else (start_source_commit or source_commit)
     if (saved.get('step') != expected_step or type(expected_step) is not int
-            or saved.get('arm') != 'B01' or saved.get('source_commit') != source_commit
+            or saved.get('arm') != 'B01' or saved.get('source_commit') != written_by
             or saved.get('dataset_manifest_sha256') != stage1_dataset_sha256
             or stable_identity(saved.get('model_identity')) != stable_identity(model_identity)
             or (not from_stage and (saved.get('training_config_sha256') != stage1_config_sha256
@@ -315,7 +320,8 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
                 adapter, start['path'], expected_sha256=start['sha256'], expected_step=start['step'],
                 stage1_config_sha256=start['training_config_sha256'],
                 stage1_dataset_sha256=start['dataset_manifest_sha256'], source_commit=source_commit,
-                model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay)
+                model_identity=frozen_identity(), lr=lr, weight_decay=weight_decay,
+                start_source_commit=start.get('source_commit'))
         else:
             adapter, optimizer, saved = load_start(
                 adapter, resume['path'], expected_sha256=resume['sha256'],
