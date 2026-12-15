@@ -69,5 +69,54 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(json.loads(self.receipt.read_bytes())['status'], 'CONTROLLER_RESERVED')
 
 
+class ReleaseRefusedTests(unittest.TestCase):
+    """A lease request refused before acquisition never ran and frees its identity."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.receipt = self.root / (BATCH + '.chain_receipt.json')
+        self.claim = self.root / (BATCH + '.controller_claim')
+        self.claim.write_text(BATCH + '\n', encoding='utf-8')
+        self.receipt.write_text(json.dumps({
+            'batch': BATCH, 'phase': 'kvcheck', 'status': 'CHAIN_FAILED_NO_REPLAY',
+            'return_code': 75, 'release': None, 'source_commit': 'a' * 40}), encoding='utf-8')
+        refusal = {'event': 'acquire_refused', 'batch': BATCH, 'reasons': 'CPU_BUSY load1=7.53>=6.0'}
+        self.history = ('\n'.join(json.dumps(r) for r in [
+            dict(ACQUIRE, batch='earlier'), dict(RELEASE, batch='earlier'), refusal]) + '\n').encode()
+
+    def run_it(self, **changes):
+        arguments = dict(receipt_path=self.receipt, claim_path=self.claim,
+                         run_dir=self.root / BATCH, history_raw=self.history, unit_active=False)
+        arguments.update(changes)
+        return reconcile.release_refused(BATCH, **arguments)
+
+    def test_a_refused_request_keeps_its_record_and_frees_the_identity(self):
+        receipt = self.run_it()
+        self.assertEqual(receipt['status'], 'LEASE_REFUSED_RELEASED')
+        self.assertEqual(receipt['source_commit'], 'a' * 40)
+        self.assertEqual(receipt['lease_refusals'][0]['reasons'], 'CPU_BUSY load1=7.53>=6.0')
+        kept = self.root / (BATCH + '.lease_refused.json')
+        self.assertEqual(json.loads(kept.read_bytes())['status'], 'LEASE_REFUSED_RELEASED')
+        self.assertFalse(self.receipt.exists() or self.claim.exists())
+
+    def test_only_a_refused_request_is_released(self):
+        acquire = {'event': 'acquire', 'batch': BATCH, 'unit': BATCH}
+        for changes, message in (
+                (dict(history_raw=self.history + json.dumps(acquire).encode() + b'\n'), 'only refusals'),
+                (dict(history_raw=json.dumps(acquire).encode() + b'\n'), 'only refusals'),
+                (dict(unit_active=True), 'ran or is running'),
+                (dict(run_dir=self.root), 'ran or is running')):
+            with self.assertRaisesRegex(SystemExit, message):
+                self.run_it(**changes)
+        self.receipt.write_text(json.dumps({
+            'batch': BATCH, 'phase': 'kvcheck', 'status': 'CHAIN_FAILED_NO_REPLAY',
+            'return_code': 4, 'release': None}), encoding='utf-8')
+        with self.assertRaisesRegex(SystemExit, 'not a refused lease request'):
+            self.run_it()                                    # a real failure keeps its identity
+        self.assertTrue(self.receipt.exists() and self.claim.exists())
+
+
 if __name__ == '__main__':
     unittest.main()
