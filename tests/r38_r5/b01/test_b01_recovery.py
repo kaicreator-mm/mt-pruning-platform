@@ -154,5 +154,55 @@ class RecoveryTests(unittest.TestCase):
                 b01_worker.resolve_batch(bad)
 
 
+class LeaseAdmissionTests(unittest.TestCase):
+    """A lease request is claimed only when the lease would admit it, and a request the
+    lease still refuses frees its identity instead of failing the chain."""
+
+    def status(self, **changes):
+        state = {'lease': None, 'locks_all_free': 1, 'gpu_used_mib': 0, 'gpu_compute_apps': 0,
+                 'mt_active_units': '', 'mt_procs': 0, 'load1': 1.5, 'free_bytes': 100 << 30}
+        state.update(changes)
+        line = json.dumps(state).replace('"lease": null', '"lease":null')
+        done = mock.Mock(returncode=0, stdout=line + '\n')
+        with mock.patch.object(b01_worker.subprocess, 'run', return_value=done):
+            return b01_worker.lease_admits()
+
+    def test_every_signal_the_lease_checks_gates_the_claim(self):
+        self.assertEqual(self.status(), (True, ''))
+        for changes, reason in (
+                (dict(lease={'batch': 'other'}), 'lease held'),
+                (dict(locks_all_free=0), 'shared locks busy'),
+                (dict(gpu_used_mib=995), 'GPU memory busy'),
+                (dict(gpu_compute_apps=1), 'GPU apps busy'),
+                (dict(mt_active_units='r99-x'), 'MT wave active'),
+                (dict(mt_procs=2), 'MT processes active'),
+                (dict(load1=6.0), 'host load busy'),
+                (dict(free_bytes=11 << 30), 'disk guard')):
+            admitted, reasons = self.status(**changes)
+            self.assertFalse(admitted, changes)
+            self.assertIn(reason, reasons)
+        self.assertTrue(self.status(load1=5.99)[0])
+
+    def test_only_an_acquire_uses_an_identity_and_only_a_refusal_frees_it(self):
+        refused = {'event': 'acquire_refused', 'batch': 'b', 'reasons': 'CPU_BUSY load1=7.53>=6.0'}
+        acquire, release = {'event': 'acquire', 'batch': 'b'}, {'event': 'release', 'batch': 'b'}
+        self.assertEqual(b01_worker.used_identity([refused, acquire, release]), [acquire])
+        earlier = (json.dumps(dict(refused, batch='other')) + '\n').encode()
+
+        def found(*records, **changes):
+            raw = earlier + ''.join(json.dumps(r) + '\n' for r in records).encode()
+            with mock.patch.object(b01_worker.l02_worker, 'lease_history', return_value=((1, 2), raw)):
+                return b01_worker.refused_request(
+                    'b', ((9, 9), earlier), return_code=75, release=None, ran=False, **changes)
+
+        self.assertEqual(found(refused), [refused])
+        self.assertEqual(found()[0]['event'], 'LEASE_BUSY_UNRECORDED')  # a lock held by someone else
+        self.assertIsNone(found(refused, acquire))                      # it ran
+        self.assertIsNone(found(acquire))
+        # Another exit code, a release or a run directory keep the failed identity.
+        for changes in (dict(return_code=4), dict(return_code=124), dict(release=release), dict(ran=True)):
+            self.assertIsNone(found(refused, **changes))
+
+
 if __name__ == '__main__':
     unittest.main()

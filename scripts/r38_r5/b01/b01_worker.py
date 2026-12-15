@@ -8,6 +8,7 @@ Decoupled phases, each with its own no-replay batch and lease:
             with the cached decoder after that decoder passed the token-level check
   kvcheck   token-level equivalence check of the cached decoder against a terminal
             full-prefix run
+  moecheck grouped expert dequantization against the pinned forward on the real model
 """
 import argparse
 import ast
@@ -32,7 +33,11 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v12'
+PANEL = ROOT / 'r38-r5-b01-panel-v13'
+# The admission rule of v100_lease.sh `run`, mirrored so that a claim is never written
+# while the lease would refuse the request.
+LEASE_LOAD_MAX = 6.0                   # 1-minute load average of the 16-core host
+LEASE_MIN_FREE_BYTES = 12 * 1024 ** 3
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -577,6 +582,55 @@ def worker(args):
     return 0
 
 
+def lease_admits():
+    """Whether the shared lease would admit a GPU batch right now, by the lease's own
+    signals: GPU memory and apps, the lease state and the lock files, MT units and
+    processes, the host load and free disk. No claim is written while it would refuse."""
+    out = subprocess.run([str(l02_worker.LEASE), 'status'], capture_output=True, text=True, timeout=30)
+    if out.returncode != 0:
+        return False, 'lease status failed'
+    state = l02_worker.parse_legacy_json(out.stdout.strip().splitlines()[0])
+    reasons = []
+    if state.get('lease') is not None:
+        reasons.append('lease held')
+    if not state.get('locks_all_free'):
+        reasons.append('shared locks busy')
+    if state.get('gpu_used_mib') != 0:
+        reasons.append('GPU memory busy')
+    if state.get('gpu_compute_apps') != 0:
+        reasons.append('GPU apps busy')
+    if state.get('mt_active_units'):
+        reasons.append('MT wave active')
+    if state.get('mt_procs') != 0:
+        reasons.append('MT processes active')
+    if float(state.get('load1') or 0) >= LEASE_LOAD_MAX:
+        reasons.append('host load busy')
+    if int(state.get('free_bytes') or 0) < LEASE_MIN_FREE_BYTES:
+        reasons.append('disk guard')
+    return not reasons, ', '.join(reasons)
+
+
+def used_identity(records):
+    """Lease-history records that show a batch identity has been used: an acquire means the
+    worker started. A refused request never ran and does not use the identity."""
+    return [record for record in records if record.get('event') == 'acquire']
+
+
+def refused_request(batch, before, *, return_code, release, ran):
+    """Refusals in the lease history when the lease turned a request down before it acquired
+    anything: its refusal exit code, no release and no run directory, and not one acquire
+    of the batch since the request. None for anything that ran or failed for another reason."""
+    if return_code != 75 or release is not None or ran:
+        return None
+    _, prefix = before
+    _, raw = l02_worker.lease_history()
+    records = l02_worker.batch_records(raw[len(prefix):] if raw.startswith(prefix) else b'', batch)
+    if used_identity(records):
+        return None
+    # A lock held by someone else leaves no record; an acquire always leaves one.
+    return records or [{'event': 'LEASE_BUSY_UNRECORDED'}]
+
+
 def controller(args):
     os.umask(0o077)
     batch = args.batch
@@ -585,11 +639,11 @@ def controller(args):
     claim = out.with_name(out.name + '.controller_claim')
     if any(p.exists() or p.is_symlink() for p in (out, receipt_path, claim)):
         raise SystemExit('run or receipt identity exists; no replay')
-    status = l02_worker.lease_status()
-    if status['gpu_used_mib'] != 0 or not status['locks_all_free']:
-        raise SystemExit('GPU or shared locks busy; defer without acquiring')
+    admitted, reasons = lease_admits()
+    if not admitted:
+        raise SystemExit('GPU or shared locks busy (%s); defer without acquiring' % reasons)
     before = l02_worker.lease_history()
-    if l02_worker.batch_records(before[1], batch):
+    if used_identity(l02_worker.batch_records(before[1], batch)):
         raise SystemExit('batch identity exists; no replay')
     receipt = {'label': 'MT_PRUNING_R38_R5_B01_' + args.phase.upper(),
                'batch': batch, 'phase': args.phase, 'status': 'CONTROLLER_RESERVED',
@@ -613,6 +667,19 @@ def controller(args):
         release = fresh_release(batch, before)
         worker_path = out / 'worker_receipt.json'
         complete = rc == 0 and release is not None and worker_path.is_file()
+        refusals = None if complete else refused_request(
+            batch, before, return_code=rc, release=release, ran=out.exists())
+        if refusals:
+            # The lease turned the request down before anything ran: keep that record and
+            # free the identity, so a waiting queue may ask again.
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+            receipt.update(return_code=rc, status='LEASE_REFUSED_RELEASED', lease_refusals=refusals)
+            write_new(receipt_path.with_name('%s.lease_refused-%s.json' % (batch, stamp)), receipt)
+            receipt_path.unlink()
+            claim.unlink()
+            print('GPU or shared locks busy; the lease refused the request before acquisition',
+                  file=sys.stderr, flush=True)
+            return 75
         receipt.update(return_code=rc, release=release,
                        worker_receipt_sha256=sha256_file(worker_path) if worker_path.is_file() else None,
                        status='CHAIN_TERMINAL' if complete else 'CHAIN_FAILED_NO_REPLAY')

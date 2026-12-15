@@ -435,11 +435,11 @@ def controller(args):
     claim = out.with_name(out.name + '.controller_claim')
     if any(p.exists() or p.is_symlink() for p in (out, receipt_path, claim)):
         raise SystemExit('run or receipt identity exists; no replay')
-    status = l02_worker.lease_status()
-    if status['gpu_used_mib'] != 0 or not status['locks_all_free']:
-        raise SystemExit('GPU or shared locks busy; defer without acquiring')
+    admitted, reasons = b01_worker.lease_admits()
+    if not admitted:
+        raise SystemExit('GPU or shared locks busy (%s); defer without acquiring' % reasons)
     before = l02_worker.lease_history()
-    if l02_worker.batch_records(before[1], batch):
+    if b01_worker.used_identity(l02_worker.batch_records(before[1], batch)):
         raise SystemExit('batch identity exists; no replay')
     receipt = {'label': 'MT_PRUNING_R38_R6_B01_' + args.phase.upper(), 'batch': batch,
                'phase': args.phase,
@@ -467,6 +467,18 @@ def controller(args):
         release = fresh_release(batch, before)
         worker_path = out / 'worker_receipt.json'
         complete = rc == 0 and release is not None and worker_path.is_file()
+        refusals = None if complete else b01_worker.refused_request(
+            batch, before, return_code=rc, release=release, ran=out.exists())
+        if refusals:
+            # The lease turned the request down before anything ran (b01_worker.controller).
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+            receipt.update(return_code=rc, status='LEASE_REFUSED_RELEASED', lease_refusals=refusals)
+            write_new(receipt_path.with_name('%s.lease_refused-%s.json' % (batch, stamp)), receipt)
+            receipt_path.unlink()
+            claim.unlink()
+            print('GPU or shared locks busy; the lease refused the request before acquisition',
+                  file=sys.stderr, flush=True)
+            return 75
         receipt.update(return_code=rc, release=release,
                        worker_receipt_sha256=l02_worker.sha256_file(worker_path) if worker_path.is_file() else None,
                        status='CHAIN_TERMINAL' if complete else 'CHAIN_FAILED_NO_REPLAY')
