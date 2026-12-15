@@ -59,8 +59,30 @@ Z01 Convergence and experience
   lease by a CPU preflight against the real files (`scripts/r38_r6/b01/preflight.py`):
   the worker handed the driver the whole panel where the driver takes the roles, and the
   row validation refused the seeded repeats of the R5 sample list.
+- 2026-12-16, stage A done (source 03bcc24b): the difficulty probe
+  `r38-r6-b01-difficulty-v2` ran on the grouped expert path from the R5 candidate B01@128:
+  `CHAIN_TERMINAL` at 18:56:57Z after 10 min 18 s (599 s of GPU work, 172 rows, 13,082 MiB
+  reserved). Against BASE, the start checkpoint lowers the teacher-forced NLL of the 110 ALT
+  reference rows (my-zh −15.89%, zh-my −20.90%) and raises that of the 62 kept teacher-token
+  rows (my-zh +6.59%, zh-my +15.16%): where the teacher disagrees with the reference, the R5
+  adapter had moved toward the reference. 46 teacher outputs equal to their reference and 2
+  truncated ones were skipped. Stage panel v1 (`bfffed9c…`, 172 training rows): pools my-zh
+  normal 33 / persistent 22 / retention 12 / teacher-corrections 18, zh-my 33 / 20 / 14 / 20.
+  Evidence in `b01-stage-a/`: hashes and metrics only; `panel.json` carries text and stays on
+  the V100 until the stage-B archive.
+- CPU preflight of both arms against the frozen panel (source 04938929, 18:59:51Z):
+  `PREFLIGHT_PASS` for uniform (512 draws, no row more than 4 times, ALT 328 / teacher 184)
+  and for curriculum (no row more than 5 times, ALT 288 / teacher 224; per direction
+  persistent 90, teacher-corrections 64, normal 64, retention 38). A third mismatch was the
+  preflight's own: it passed the stage panel's hash where the worker takes the R5 start's
+  data manifest (commit 04938929).
+- Stage B launched at 19:02:36Z from source 04938929 (panel v1, R5 batch
+  `r38-r5-b01-train-v8`, step 128): A1 uniform as one segment on the grouped path, its
+  generation at 256 and 192 steps, then A2 curriculum and its generation. A first launch at
+  19:00:30Z was stopped by the queue's own guard before any job, because the launcher did not
+  pass the panel version; no lease was taken.
 
-## A03 / B01 — continued fine-tuning of the R5 best model (coded, not yet run)
+## A03 / B01 — continued fine-tuning of the R5 best model (stage A done 2026-12-16, stage B running)
 
 `scripts/r38_r6/b01/stage2_driver.py`, `stage_rows.py`, `stage2_worker.py`, `queue.sh`.
 

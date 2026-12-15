@@ -402,3 +402,95 @@ Rung 3 is training; no generation of a rung-3 checkpoint exists yet.
   checkpoints (candidate against candidate, `analyze_rung3.pairwise` on the existing
   batches) is my-zh +0.99 and zh-my −0.96 for 128 against 64, with no decisive difference
   in either direction.
+
+## B01 rung 3 — 256 steps (2026-12-16)
+
+Evidence: `docs/research/r38-r5/b01-rung3/` (redacted), `experience/b01-rung3-256step-actual-training-20261216.yaml`,
+`actual-status-20261216-rung3.json`; raw text on V100 and `gdrive:MT-Pruning/R38-R5/B01-256step-v1/`.
+
+### How it ran
+
+- Training: batch `r38-r5-b01-rung3-v1`, source `ae717012`, one lease of 65 min 13 s for
+  all 128 updates on the grouped expert path (27.5 to 28.4 s per update; rung 2 took 72.8 s
+  on the pinned forward). Peak 13,150 MiB reserved. The loaded start reproduced the
+  128-step probe exactly (largest absolute difference 0.0).
+- Loss per block of 32 updates: 0.745, 0.657, 0.613, 0.600 (the last block of rung 2 was
+  0.779). The gradient norm stays at 1.18 to 1.30; the clip at 1.0 is active in 19 to 24
+  of 32 updates in every block. The adapter weight norm grows from 3.50 to 3.90.
+- Four verified checkpoints (160, 192, 224, 256) in one segment; four generation batches
+  of 10.7 to 11.0 min each.
+- Fixed probe, 32 rows never trained on (token-weighted NLL against this lease's BASE
+  control, which equals the earlier BASE probe): the change against BASE goes from
+  −5.98% / −10.95% at 128 steps to −10.84% / −15.05% at 160, −13.26% / −15.96% at 192,
+  −13.60% / −15.95% at 224 and −14.14% / −15.84% at 256. The teacher-forced loss on
+  held-out rows improves at every checkpoint while free generation degrades (below).
+
+### Generation (cached decoder, 16 rows, the batch's own BASE control)
+
+The BASE text is identical to the rung-2 batch's BASE on all 16 rows (means 13.922 and
+28.358). Paired deltas count complete pairs only; "decisive" means the first differing
+decision has margins above 0.25 on both arms.
+
+| Checkpoint | my-zh B01 | against BASE: delta, better / worse / same text, decisive / tie-level | zh-my B01 | against BASE | paired against B01@128 (my-zh / zh-my) | Rules |
+|---|---|---|---|---|---|---|
+| 128 | 16.889 | +2.97, 4 / 0 / 4, 1 / 3 | 29.104 | +0.75, 4 / 2 / 2, 1 / 5 | — | 1, 2, 3 met |
+| 160 | 15.368 | +1.45, 4 / 1 / 3, 2 / 3 | 30.246 | +3.45, 4 / 1 / 1, 0 / 7 (6 complete pairs) | −1.52 / +3.73 | 1, 2, 3 met; loses to 128 in my-zh |
+| 192 | 15.875 | +1.95, 4 / 1 / 2, 1 / 5 | 26.245 | −2.11, 4 / 4 / 0, 4 / 4 | −1.01 / −2.86 | rule 1 fails |
+| 224 | 14.497 | +0.58, 4 / 2 / 1, 3 / 4 | 24.480 | −3.16, 4 / 3 / 0, 5 / 3 (7 complete pairs) | −2.39 / −3.36 | rules 1 and 2 fail |
+| 256 | 13.758 | −0.17, 4 / 2 / 1, 3 / 4 | 24.531 | −3.10, 3 / 4 / 0, 5 / 3 (7 complete pairs) | −3.13 / −3.30 | rules 1 and 2 fail |
+
+K128, the original model, on the same 16 rows: 19.539 and 30.437.
+
+### Semantic review (bound in `b01-rung3/derived/semantic-review-s*.json`)
+
+| Arm | my-zh correct / major | zh-my correct / minor / major | new errors against BASE | capped generations |
+|---|---|---|---|---|
+| BASE | 7 / 1 | 2 / 2 / 4 | — | 0 |
+| B01@128 | 7 / 1 | 2 / 2 / 4 | 0 | 0 |
+| B01@160 | 7 / 1 | 2 / 2 / 4 | 0 | 2 |
+| B01@192 | 7 / 1 | 2 / 2 / 4 | 0 | 0 |
+| B01@224 | 6 / 2 | 2 / 2 / 4 | 1 major | 1 |
+| B01@256 | 6 / 2 | 2 / 2 / 4 | 1 major | 1 |
+
+- No checkpoint corrects one of the seven semantic errors of BASE. The only class change
+  is a new major error from 224 steps on: one my-zh row reverses the sense ("she should be
+  grateful" becomes "she should have been thanked").
+- From 160 steps on, one zh-my row degenerates: after a garbled city name the word for
+  "man" repeats until the length cap (at 160, 224 and 256; at 192 the same row names
+  another wrong museum), and at 160 a second row runs to the cap. These are the first
+  capped generations of any arm. chrF++ still scores the truncated text, on rows that are
+  wrong in every arm.
+- The zh-my loss from 192 steps on is concentrated in register, not in meaning: the same
+  two correct or persisting-error rows are re-rendered in formal Burmese where the single
+  reference is colloquial, and lose 12.9 and 10.3 points on decisive decisions. The
+  largest gain is also register: at 160 steps a colloquial to-do-list sentence reaches
+  47.7 against 29.0 for BASE, a correct sentence either way.
+- Reviewer: the same agent as for rungs 1 and 2, Chinese high and Burmese moderate
+  confidence; classes are consistent with the earlier reviews.
+
+### Verdict
+
+- **B01@128 remains the R5 candidate.** 160 steps is a positive candidate by the three
+  rules (gains in both directions, no new semantic error, one decisive improvement
+  against BASE: a plainer camping sentence, +3.1) but does not displace 128: paired
+  against it, my-zh loses 1.52. From 192 steps on, zh-my is below BASE.
+  `select_incumbent.py` applies the rule fixed before any rung-3 generation: incumbent 128
+  after every checkpoint (`b01-rung3/incumbent.json`).
+- **The ladder ends at 256; 512 is not run.** The gate is read on the 256-step
+  checkpoint (see the correction above): it is below BASE in both directions and adds a
+  major semantic error.
+- **Teacher-forced NLL on held-out rows does not select the checkpoint.** It improves
+  monotonically to −14% / −16% against BASE while generation peaks at 128 to 160 steps and
+  then degrades. Selection needs generation and a semantic review.
+- **The gap to K128 is unchanged.** 19.54 against 16.89 and 30.44 against 29.10 for the
+  R5 candidate; 15 of 16 rows semantically correct against 9.
+
+### Rung-3 notes on the tooling
+
+- Two analysis bugs cost no GPU time and were fixed after the chain: the stage analysis
+  read the stage length from a receipt field that does not exist, and mixed integer and
+  text keys in one JSON object. The analysis now runs end to end on one command
+  (`rung3_analysis.sh mechanical|bound`).
+- The first two R6 stage-A launches were refused by the no-replay guard before any lease
+  was taken: the difficulty probe is versioned by the batch version, which the queue did
+  not pass. `queue.sh` now passes it.

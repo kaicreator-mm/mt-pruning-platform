@@ -1,0 +1,62 @@
+{
+  "chain": {
+    "160": {
+      "becomes_incumbent": false,
+      "incumbent_before": 128,
+      "metric_not_negative_against_incumbent": false,
+      "positive_candidate": true,
+      "rows_with_a_worse_class_than_the_incumbent": [],
+      "rules": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+        "rule_2_no_new_semantic_error": true,
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      }
+    },
+    "192": {
+      "becomes_incumbent": false,
+      "incumbent_before": 128,
+      "metric_not_negative_against_incumbent": false,
+      "positive_candidate": false,
+      "rows_with_a_worse_class_than_the_incumbent": [],
+      "rules": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": false,
+        "rule_2_no_new_semantic_error": true,
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      }
+    },
+    "224": {
+      "becomes_incumbent": false,
+      "incumbent_before": 128,
+      "metric_not_negative_against_incumbent": false,
+      "positive_candidate": false,
+      "rows_with_a_worse_class_than_the_incumbent": [
+        3
+      ],
+      "rules": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": false,
+        "rule_2_no_new_semantic_error": false,
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      }
+    },
+    "256": {
+      "becomes_incumbent": false,
+      "incumbent_before": 128,
+      "metric_not_negative_against_incumbent": false,
+      "positive_candidate": false,
+      "rows_with_a_worse_class_than_the_incumbent": [
+        3
+      ],
+      "rules": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": false,
+        "rule_2_no_new_semantic_error": false,
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      }
+    }
+  },
+  "gate_to_the_next_rung": false,
+  "incumbent_step": 128,
+  "promotion_eligible": false,
+  "reviewer": "agent; decoded source, reference and the BASE, B01 and K128 texts of the 160-step generation batch read next to the 128-step batch (cached decoder, own BASE control; the BASE text is identical in both batches on all 16 rows); Chinese judgements high confidence, Burmese judgements moderate confidence",
+  "rule": "docs/research/r38-r5/README.md, \"Rung 4 and the final candidate\" (2026-12-16)",
+  "start_step": 128
+}

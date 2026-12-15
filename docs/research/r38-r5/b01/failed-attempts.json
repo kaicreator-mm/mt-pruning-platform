@@ -76,6 +76,47 @@
       "fix": "resume_state compares the process-independent part (weight checksum, tensor names, order, version counters); covered by a cross-process test (commit f9ae3ac4)",
       "optimizer_updates": 0,
       "gpu_use": "model loaded, BASE probe taken, released; about 3.5 minutes"
+    },
+    {
+      "batch": "r38-r6-b01-difficulty-v1",
+      "node": "R38-R6 B01",
+      "source_commit": "789f652ed3170acc1277926d3aa0dca9a3ddcfec",
+      "chain_status": "CHAIN_FAILED_NO_REPLAY",
+      "return_code": 124,
+      "error": "timeout: the lease ended after 1500 s; the worker wrote no output",
+      "stopped_at": "teacher-forced NLL of 172 stage rows under two states on the pinned forward; 344 forward passes need about 40 minutes",
+      "cause": "the queue gave the probe a 25-minute lease",
+      "fix": "difficulty-v2 on the grouped expert path with a 170-minute lease",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "25 minutes without a report",
+      "evidence": "b01-rung3/r38-r6-b01-difficulty-v1.chain_receipt.json"
+    },
+    {
+      "batch": "r38-r6-b01-difficulty-v2 (first two launches)",
+      "node": "R38-R6 B01",
+      "source_commit": "277878fdfc35ce3f82263a0c75bc36364e3588ed, then 3db302ace0e08f6d061f313b90dc8bf757d8bebd",
+      "chain_status": "refused by the controller before a lease (run or receipt identity exists; no replay)",
+      "return_code": 1,
+      "error": "the queue did not pass the probe version, so the request named the identity of difficulty-v1",
+      "stopped_at": "controller argument handling; no lease requested, no worker directory",
+      "fix": "queue.sh passes the difficulty version as the batch version (commit 03bcc24b); difficulty-v2 then ran",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "none"
+    },
+    {
+      "batch": "r38-r6-b01-a1-uniform-v1 (first stage-B launch)",
+      "node": "R38-R6 B01 stage B",
+      "source_commit": "04938929b91f3825da010ed0fdd7cd0844cfa05e",
+      "chain_status": "refused by the queue guard before any job (no lease requested, no worker directory)",
+      "return_code": 1,
+      "error": "PANEL_VERSION: set PANEL_VERSION when PREP=0: the stage-B launcher passed PREP=0 to the queue without the panel version",
+      "stopped_at": "queue argument check at 19:00:30Z; no job started",
+      "fix": "the launcher (mt-ops/r6_stage_b.sh, outside the repository) passes the panel version; relaunched at 19:02:36Z",
+      "optimizer_updates": 0,
+      "generations": 0,
+      "gpu_use": "none"
     }
   ],
   "derived_analysis_failure": {

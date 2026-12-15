@@ -1,0 +1,95 @@
+# R38-R5 result. The ladder was evaluated at 32, 64, 128, 160, 192, 224 and 256 optimizer
+# steps; it ended at 256 because the 256-step checkpoint is below BASE in both directions
+# and adds a major semantic error. The R5 candidate is the 128-step checkpoint.
+OUTPUT_LABEL: MT_PRUNING_R38_R5_ACTUAL_TRAINING_RESULT
+as_of: "2026-12-15T19:10:00Z"
+status: R5_COMPLETE_CANDIDATE_IS_B01_AT_128_STEPS_LADDER_ENDED_AT_256_NO_512
+completed_nodes: [R00, A01, A02, A03 (partial), B00 (partial), B01 (rungs 32, 64, 128, 160, 192, 224, 256)]
+code_commit:
+  training_steps_1_96: aed768028e74e52be96aed7f987e2e46fb7d8cb9
+  training_steps_65_128: f9ae3ac4db5b14695625b7952bb0fa128ee55653
+  training_steps_129_256: ae7170121a360f54b6053233f8b352924d673152
+  evaluation_cached: 960c0632240937a742f737c279b2e05e6be81db0  # rungs 1 and 2
+  evaluation_rung_3: ae7170121a360f54b6053233f8b352924d673152
+  analysis: 277878fdfc35ce3f82263a0c75bc36364e3588ed
+  selection_rules: "docs/research/r38-r5/README.md: the three rules fixed on 2026-12-15; the incumbent rule in commit 15be42e0; the gate correction in commit a1281cde"
+artifact_commit: "the commit that adds docs/research/r38-r5/b01-rung3 (named in the Issue #30 comment; a file cannot name its own commit)"
+evidence:
+  rungs_1_and_2: docs/research/r38-r5/b01-128
+  rung_3: docs/research/r38-r5/b01-rung3
+  experience: [experience/b01-32step-actual-training-20261215.yaml, experience/b01-128step-actual-training-20261215.yaml, experience/b01-rung3-256step-actual-training-20261216.yaml]
+  status: actual-status-20261216-rung3.json
+  raw: "V100 and Google Drive (gdrive:MT-Pruning/R38-R5/B01-32step-v1, B01-128step-v1, B01-256step-v1)"
+model:
+  base: {name: K64 Fusion Q4MP GGUF, sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170}
+  candidate:
+    name: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
+    checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+    adapter_identity: 4542212a34c3690aee2f18a88d972d71336c89c360330932146f2a4ba0
+    file: docs/research/r38-r5/b01-128/run-v8/B01/128.pt
+    why: "A positive candidate by the three rules fixed before rung 2; no later checkpoint displaces it under the incumbent rule fixed before rung 3."
+  later_checkpoints:
+    - {step: 160, sha256: 7204566b7b6923156967a3f6c8b9aa811dd1217713e7faff910178d2dbc7a903, verdict: "positive candidate by the three rules; paired against step 128: my-zh -1.52, zh-my +3.73"}
+    - {step: 192, sha256: e6a08d85cf653bc8169915f1a5503f254774c9bc37ebad2e0121b686ef0f6054, verdict: "zh-my below BASE (-2.11)"}
+    - {step: 224, sha256: ae04b5a46cc5339509c5748f997f73fb791c52d662f0864d9ee714db248aa255, verdict: "zh-my below BASE (-3.16); one new major semantic error"}
+    - {step: 256, sha256: 3c57609129c2401df76552815c2a1a3b0c9632e22c87b96a0dd831fbd4899d13, verdict: "below BASE in both directions; one new major semantic error; one capped generation"}
+  trainable_parameters: 131072
+  adapter_size: "1,632,560 bytes (the 128-step checkpoint with optimizer and RNG state; the rung-3 checkpoints are 1,632,816 bytes)"
+training:
+  samples: 512 micro-samples for the candidate (the 128-sample list of 110 ALT110 fit rows plus 18 seeded repeats, four passes); 1,024 for the whole ladder
+  tokens: 39644 supervised for the candidate (my-zh 4232, zh-my 35412); 79288 for the whole ladder
+  optimizer_steps: 128 for the candidate; 256 for the whole ladder
+  train_seconds: 9312.1 to the candidate (72.75 s per update on the pinned forward); 3555.7 more for rung 3 (27.78 s per update on the grouped path)
+  peak_vram: "11108 MiB reserved on the pinned forward; 13150 MiB on the grouped path"
+  checkpoint: {step: 128, sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603, file: docs/research/r38-r5/b01-128/run-v8/B01/128.pt}
+quality:
+  scope: "16 revealed development rows (8 per direction), greedy, cached decoder, each batch with its own BASE control; not independent quality"
+  baseline_my_zh: 13.922
+  candidate_my_zh: 16.889   # +2.97 (4 better / 0 worse / 4 same text, 1 decisive / 3 tie-level)
+  baseline_zh_my: 28.358
+  candidate_zh_my: 29.104   # +0.75 (4 better / 2 worse / 2 same text, 1 decisive / 5 tie-level)
+  teacher_my_zh: 19.539     # original K128, Q4_K_M, same 16 rows
+  teacher_zh_my: 30.437
+  gap_to_teacher: {my-zh: 2.65, zh-my: 1.33}
+  ladder_my_zh: {64: 15.895, 128: 16.889, 160: 15.368, 192: 15.875, 224: 14.497, 256: 13.758}
+  ladder_zh_my: {64: 30.063, 128: 29.104, 160: 30.246, 192: 26.245, 224: 24.480, 256: 24.531}
+  fixed_probe_nll_vs_base: {step_128: "[-5.98%, -10.95%]", step_160: "[-10.84%, -15.05%]", step_192: "[-13.26%, -15.96%]", step_224: "[-13.60%, -15.95%]", step_256: "[-14.14%, -15.84%]"}
+  semantic_accuracy:
+    scope: "16 development rows, agent review (Chinese high, Burmese moderate confidence)"
+    BASE: {correct: 9, minor: 2, major: 5}
+    candidate_128: {correct: 9, minor: 2, major: 5}
+    step_160: {correct: 9, minor: 2, major: 5}
+    step_192: {correct: 9, minor: 2, major: 5}
+    step_224: {correct: 8, minor: 2, major: 6}
+    step_256: {correct: 8, minor: 2, major: 6}
+    k128_teacher: {correct: 15, minor: 0, major: 1}
+    errors_corrected_by_any_checkpoint: 0
+    new_errors_vs_base: {step_160: 0, step_192: 0, step_224: 1 major, step_256: 1 major}
+  severe_errors: "unchanged from BASE at the R5 candidate (front-bumper term taken for a place name; thigh as forearm; phallus museum with female terms; invented transliteration of a food name; boss as teacher; engagement as marriage contract; a garbled sofa loanword); from 224 steps a reversed gratitude is added and one Burmese row degenerates into a repeated word up to the length cap"
+  retention_delta: "no separate retention set; the fixed probe (development rows never trained on) improved in both directions at every checkpoint, which did not predict generation quality"
+analysis:
+  positive_findings:
+    - The ordinary multi-layer Adapter gives a development signal: paired chrF++ above BASE in both directions at 64, 128 and 160 steps with no new semantic error at 128, 160 and 192.
+    - One improved pair per direction at 128 steps rests on a decisive first decision, so the gain is not only tie noise.
+    - The grouped expert path is bitwise equal to the pinned forward on eight real rows and 2.6 times faster; rung 3 trained in one lease.
+  negative_findings:
+    - No checkpoint corrects one of the seven semantic errors of BASE.
+    - From 192 steps zh-my is below BASE; from 224 steps a new major semantic error appears; four generations hit the length cap (from 160 steps).
+    - The candidate does not reach K128: 2.65 and 1.33 chrF++ behind on 16 rows and 9 against 15 rows semantically correct.
+    - Teacher-forced NLL on rows never trained on keeps improving while generation degrades.
+  failure_causes: "The remaining errors need knowledge (loanwords, anatomy, roles) that 110 ALT sources cannot supply; more passes over the same list move register first and then damage content. chrF++ with one reference rewards and punishes register heavily."
+  reusable_experience:
+    - "A CPU preflight against the real files catches mismatches that toy tests miss (panel roles, seeded repeats, checkpoint identity) before a lease is spent."
+    - "A cached decoder is not token-identical at ties; every batch measures its own BASE control, and a selection rule needs a decisive-difference test."
+    - "Fix the selection and the continuation rule before results exist; apply them by code (select_incumbent.py), and record any correction of a rule with its time and reason."
+    - "Hold-out teacher-forced loss is not a sufficient checkpoint criterion for a small adapter on translation."
+gpu:
+  current_task: "R38-R6 B01 stage B: arm A1 uniform training from B01@128 on the frozen stage panel v1 (r38-r6-b01-a1-uniform-v1) on the shared V100 lease since 19:02:36Z"
+  queue: "[A1 generation at 256 and 192 steps, A2 curriculum training, A2 generation at 256 and 192 steps; then the evaluation under the rule fixed on 2026-12-16]"
+  resource_status: "shared lease of at most 180 minutes per batch; 72.75 s per update on the pinned forward and 27.8 s on the grouped path; GPU idle windows on 2026-12-15 were 39, 2, 16, 15 and 5 minutes"
+next_experiments:
+  - "R38-R6 B01 from B01@128: difficulty probe, stage panel, A1 uniform and A2 curriculum arms (128 updates at a third of the R5 peak learning rate), evaluated under the rule fixed on 2026-12-16."
+remaining_blockers:
+  - "No independent quality set has been evaluated; all numbers are development-only."
+  - "No teacher state cache; no separate retention panel."
+  - "16 development rows and one seed: no significance claim."
