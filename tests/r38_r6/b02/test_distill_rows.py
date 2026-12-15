@@ -100,7 +100,8 @@ class ScheduleTests(unittest.TestCase):
         for update in updates:
             self.assertEqual(len(update), 4)
             self.assertEqual(Counter(row['direction'] for row, _ in update), {'my-zh': 2, 'zh-my': 2})
-        return Counter((self.h[next(k for k, v in self.h.items() if v == row['token_record_sha256'])], tuple(sorted(terms)))
+        name_of = {digest: name for name, digest in self.h.items()}
+        return Counter((name_of[row['token_record_sha256']], tuple(sorted(terms)))
                        for update in updates for row, terms in update)
 
     def test_the_reference_arm_trains_every_source_on_its_reference(self):
