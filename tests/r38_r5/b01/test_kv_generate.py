@@ -83,8 +83,47 @@ class Model(nn.Module):
         return (x.float() @ self.head.T)
 
 
-def decode_toy(packed, _kind):
-    return packed.float()
+def decode_toy(packed, _kind, dtype=None):
+    return packed.to(dtype or packed.dtype)
+
+
+class ToyBank(nn.Module):
+    """Expert bank with the i61 layout: one packed (experts, out, in) buffer."""
+
+    def __init__(self, out, inn, experts):
+        super().__init__()
+        self.register_buffer('packed', torch.randn(experts, out, inn) * 0.3)
+        self.kind = 'toy'
+
+    def forward(self, x, expert):
+        return torch.nn.functional.linear(x, decode_toy(self.packed[expert], self.kind, x.dtype))
+
+
+class ToyMoE(nn.Module):
+    """Independent re-implementation of the pinned MoE forward at toy size."""
+
+    def __init__(self, width, hidden, experts, top_k):
+        super().__init__()
+        self.register_buffer('router', torch.randn(experts, width))
+        self.register_buffer('bias', torch.randn(experts) * 0.1)
+        self.gate, self.up, self.down = ToyBank(hidden, width, experts), ToyBank(hidden, width, experts), ToyBank(width, hidden, experts)
+        self.shared = nn.Sequential(nn.Linear(width, hidden), nn.GELU(), nn.Linear(hidden, width))
+        self.top_k = top_k
+
+    def forward(self, x):
+        shape = x.shape
+        v = x.reshape(-1, x.shape[-1])
+        p = torch.nn.functional.linear(v.float(), self.router).sigmoid()
+        ids = (p + self.bias).topk(self.top_k, dim=-1, sorted=False).indices
+        weights = p.gather(1, ids)
+        weights = weights / (weights.sum(-1, keepdim=True) + 1e-20) * 2.826
+        z = torch.zeros_like(v)
+        for expert in ids.unique().tolist():
+            row, slot = torch.where(ids == expert)
+            u = v[row]
+            y = self.down(torch.nn.functional.silu(self.gate(u, expert)) * self.up(u, expert), expert)
+            z.index_add_(0, row, (y * weights[row, slot, None]).to(v.dtype))
+        return (z + self.shared(v)).reshape(shape)
 
 
 def full_prefix(model, ids, adapter, layers):
@@ -188,6 +227,56 @@ class KVTests(unittest.TestCase):
             check=lambda: None, probe={}, probe_steps=0)
         self.assertEqual(report['arms']['BASE']['identical_rows'], 1)
         self.assertFalse(report['rows'][0]['identical_to_full_prefix'])
+
+    def test_batched_expert_decode_matches_pinned_moe_bitwise(self):
+        torch.manual_seed(11)
+        mlp = ToyMoE(WIDTH, 6, experts=6, top_k=3)
+        # Random routing exercises different expert subsets and orders.
+        for _ in range(40):
+            x = torch.randn(1, 1, WIDTH)
+            self.assertTrue(torch.equal(kv_generate.moe_single_token(mlp, x, decode_toy, top_k=3), mlp(x)))
+        x = torch.randn(1, 3, WIDTH)
+        self.assertTrue(torch.equal(kv_generate.moe_single_token(mlp, x, decode_toy, top_k=3), mlp(x)))
+
+    def test_cached_greedy_through_routed_blocks_matches_full_prefix(self):
+        torch.manual_seed(13)
+        for block in self.model.blocks[1:]:
+            block.mlp = ToyMoE(WIDTH, 6, experts=10, top_k=8)  # the pinned top-k
+        layers = (0, 1, 2, 4)
+        adapter = MultiLayerOutputAdapter(WIDTH, layers, rank=2, alpha=4)
+        for candidate in (None, adapter):
+            for prompt in ([1, 5, 2, 9, 4, 7], [8, 0, 12, 3, 6, 2, 2, 14]):
+                row = {'ids': prompt, 'start': len(prompt), 'generation_cap': 12}
+                expected = full_greedy(self.model, prompt, candidate, layers, 12)
+                new, _ = kv_generate.cached_greedy(self.decoder(layers), row, candidate, EOS)
+                self.assertEqual(new, expected)
+
+    def test_first_divergence_locates_a_forced_mismatch(self):
+        layers = (0, 1, 2, 3)
+        decoder = self.decoder(layers)
+        original, calls = decoder.step, []
+
+        def forced(token):
+            z = original(token)
+            calls.append(token)
+            if len(calls) == 2:  # third generated token: demote the leading logit by a wide margin
+                z = z.clone()
+                z[0, 0, int(z.argmax(-1))] -= 5.0
+            return z
+
+        decoder.step = forced
+        row = {'ids': [1, 5, 2, 9, 4, 7], 'start': 6, 'generation_cap': 8}
+        split = kv_generate.first_divergence(
+            decoder, row, None, lambda a, ids: full_prefix(self.model, ids, a, layers), EOS, max_steps=8)
+        self.assertEqual((split['step'], len(calls)), (2, 2))
+        self.assertNotEqual(split['cached_token'], split['full_prefix_token'])
+        # Each path prefers its own token; the gap is the logit distance between the two.
+        self.assertGreater(split['full_prefix_logit_gap'], 0.0)
+        self.assertGreater(split['cached_logit_gap'], 0.0)
+        # Without the forced change both decoders agree on every step.
+        decoder.step = original
+        self.assertIsNone(kv_generate.first_divergence(
+            decoder, row, None, lambda a, ids: full_prefix(self.model, ids, a, layers), EOS, max_steps=8))
 
     def test_geometry_is_derived_from_block(self):
         self.assertEqual(kv_generate.geometry(self.model.blocks[0]), (HEAD, Q, KV, Q // KV))

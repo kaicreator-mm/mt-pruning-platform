@@ -29,7 +29,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v5'
+PANEL = ROOT / 'r38-r5-b01-panel-v6'
 HOLDER = 'mt-r38r5-b01-local'
 PROJECT = 'mt-pruning-platform'
 LAYERS = (3, 8, 15, 31)
@@ -38,7 +38,7 @@ LR, WEIGHT_DECAY = 0.0001, 0.01
 CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
-BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v2'}
+BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v3'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH = BATCHES['train']
 KVCHECK_BATCH = BATCHES['kvcheck']
@@ -268,7 +268,7 @@ def validated_kv_decoder(preflight, model):
         raise RuntimeError('KV cache has not been validated; use the full-prefix decoder')
     report = json.loads(path.read_bytes())
     module = sha256_file(HERE / 'kv_generate.py')
-    if (report['status'] != 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'
+    if (report['status'] not in ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES')
             or report['kv_generate_sha256'] != module
             or report['model_sha256'] != l02_worker.MODEL_SHA256
             or report['panel_sha256'] != preflight['panel_sha256']):
@@ -320,9 +320,7 @@ def worker_kvcheck(args, out, preflight, panel):
         kv_generate.KVDecoder(model['model'], LAYERS), rows, reference,
         adapters={'BASE': None, 'B01': adapter}, full_logits=full_logits, eos=EOS,
         check=check, probe=probe, probe_steps=args.probe_steps)
-    identical = all(arm['identical_rows'] == len(rows) for arm in report['arms'].values())
     report.update(
-        status='KV_CACHE_TOKEN_IDENTICAL_ON_PANEL' if identical else 'KV_CACHE_DIVERGENCE_DO_NOT_USE',
         batch=args.batch, source_commit=args.source_commit,
         kv_generate_sha256=sha256_file(HERE / 'kv_generate.py'),
         model_sha256=l02_worker.MODEL_SHA256, panel_sha256=preflight['panel_sha256'],
@@ -333,6 +331,7 @@ def worker_kvcheck(args, out, preflight, panel):
     receipt = {
         'batch': args.batch, 'phase': 'kvcheck', 'source_commit': args.source_commit,
         'status': report['status'], 'arms': report['arms'],
+        'divergences': report['divergences'],
         'logit_probe_steps': len(report['logit_probes']),
         'max_abs_logit_diff': max((p['max_abs_logit_diff'] for p in report['logit_probes']), default=None),
         'kv_generate_sha256': report['kv_generate_sha256'],
@@ -495,6 +494,9 @@ def main():
         args.arms = []
         if args.decoder != 'full' or args.resume_step:
             raise SystemExit('kvcheck takes no decoder and no resume step')
+    elif args.decoder == 'kv' and args.arms != ['BASE', 'B01']:
+        # A cached run must measure its own control: ties resolve differently per decoder.
+        raise SystemExit('cached generation needs the BASE and B01 arms in one lease')
     elif args.arms not in (['BASE'], ['B01'], ['BASE', 'B01']):
         raise SystemExit('unsupported arm set')
     if args.mode == 'controller':

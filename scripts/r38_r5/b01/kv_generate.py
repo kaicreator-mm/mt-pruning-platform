@@ -40,6 +40,41 @@ def geometry(block):
     return head_dim, q_heads, kv_heads, q_heads // kv_heads
 
 
+TOP_K, ROUTING_SCALE = 8, 2.826  # pinned i61 MoE routing constants
+TIE_EPSILON = 0.25  # logit units; about eight float16 steps of a logit near 40
+
+
+def moe_single_token(mlp, x, decode, *, top_k=TOP_K, scale=ROUTING_SCALE):
+    """The pinned MoE forward for one token with the same arithmetic and accumulation order.
+
+    The only change is that the expert banks of one operation are dequantized in a single
+    call instead of once per expert; dequantization is row-wise, so the weights are
+    bit-identical and the per-expert products keep their shapes.
+    """
+    shape = x.shape
+    v = x.reshape(-1, mlp.router.shape[1])
+    p = torch.nn.functional.linear(v.float(), mlp.router).sigmoid()
+    ids = (p + mlp.bias).topk(top_k, dim=-1, sorted=False).indices
+    weights = p.gather(1, ids)
+    weights = weights / (weights.sum(-1, keepdim=True) + 1e-20) * scale
+    order = ids.unique().tolist()
+    banks = {}
+    for name in ('gate', 'up', 'down'):
+        bank = getattr(mlp, name)
+        rows = bank.packed[order]  # (selected experts, output rows, packed bytes)
+        banks[name] = decode(rows.reshape(-1, rows.shape[-1]), bank.kind, v.dtype).reshape(
+            len(order), rows.shape[1], -1)
+    z = torch.zeros_like(v)
+    for slot, expert in enumerate(order):
+        row, position = torch.where(ids == expert)
+        u = v[row]
+        y = torch.nn.functional.linear(
+            torch.nn.functional.silu(torch.nn.functional.linear(u, banks['gate'][slot]))
+            * torch.nn.functional.linear(u, banks['up'][slot]), banks['down'][slot])
+        z.index_add_(0, row, (y * weights[row, position, None]).to(v.dtype))
+    return (z + mlp.shared(v)).reshape(shape)
+
+
 def prefill_block(block, x, hook, theta=ROPE_THETA):
     """The pinned block forward, optionally with a post-o pre-residual hook.
 
@@ -68,12 +103,13 @@ def prefill_block(block, x, hook, theta=ROPE_THETA):
     return x + block.mlp(block.n2(x)), k, v
 
 
-def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA):
+def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA, experts=None):
     """One token through the same block, attending to the stored keys and values.
 
     `position` is the absolute index of the token. The stored and new keys and values are
     concatenated, so the only difference from full-prefix decoding is the shape of the
-    attention matmul.
+    attention matmul. `experts(mlp, x)`, when given, replaces the MoE forward of routed
+    blocks; dense blocks always use their own module.
     """
     head_dim, q_heads, kv_heads, repeat = geometry(block)
     b, n, width = x.shape
@@ -95,17 +131,21 @@ def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA):
     if projected.shape != x.shape or projected.dtype != x.dtype:
         raise ValueError('attention output geometry')
     x = x + (projected if hook is None else hook(projected))
-    return x + block.mlp(block.n2(x)), keys, values
+    normed = block.n2(x)
+    routed = experts is not None and hasattr(block.mlp, 'router')
+    return x + (experts(block.mlp, normed) if routed else block.mlp(normed)), keys, values
 
 
 class KVDecoder:
     """prefill(prompt_ids, adapter) and step(token) return the next-token logits."""
 
-    def __init__(self, model, layers, *, theta=ROPE_THETA, decode=None):
+    def __init__(self, model, layers, *, theta=ROPE_THETA, decode=None, batched_experts=True):
         if decode is None:
             from i60_gguf_linear import decode
         self.model, self.layers, self.theta = model, tuple(layers), theta
         self._decode = decode
+        self._experts = ((lambda mlp, value: moe_single_token(mlp, value, self._decode))
+                         if batched_experts else None)
         self.cache, self.position, self.adapter = None, -1, None
         self._stats = {}
 
@@ -150,7 +190,7 @@ class KVDecoder:
             for index, block in enumerate(self.model.blocks):
                 keys, values = self.cache[index]
                 x, keys, values = decode_block(block, x, keys, values, self.position + 1,
-                                               self._hook(index), self.theta)
+                                               self._hook(index), self.theta, self._experts)
                 self.cache[index] = (keys, values)
             logits = self.model.logits(self.model.norm(x))
         seconds = time.monotonic() - started
@@ -205,17 +245,52 @@ def cached_greedy(decoder, row, adapter, eos, *, full_logits=None, probe_steps=0
     return new, comparisons
 
 
+def first_divergence(decoder, row, adapter, full_logits, eos, *, max_steps):
+    """Step both decoders on the same prefix and report the first differing token.
+
+    Returns None when the two paths agree on every step up to `max_steps`. The two logit
+    gaps are non-negative: each path prefers its own token by that distance.
+    """
+    prefix, new = list(row['ids'][:row['start']]), []
+    z = decoder.prefill(prefix, adapter)
+    for index in range(min(row['generation_cap'], max_steps)):
+        reference = full_logits(adapter, prefix + new).detach()
+        cached_token, reference_token = int(z.argmax(-1)), int(reference.argmax(-1))
+        if cached_token != reference_token:
+            cached_top = z.detach().float()[0, 0].topk(2).values
+            reference_top = reference.float()[0, 0].topk(2).values
+            return {'step': index, 'prefix_tokens': len(prefix) + len(new),
+                    'cached_token': cached_token, 'full_prefix_token': reference_token,
+                    'cached_margin': float(cached_top[0] - cached_top[1]),
+                    'full_prefix_margin': float(reference_top[0] - reference_top[1]),
+                    'cached_logit_gap': float(z.detach().float()[0, 0, cached_token]
+                                               - z.detach().float()[0, 0, reference_token]),
+                    'full_prefix_logit_gap': float(reference.float()[0, 0, reference_token]
+                                                   - reference.float()[0, 0, cached_token])}
+        new.append(cached_token)
+        if cached_token == eos:
+            break
+        z = decoder.step(cached_token)
+    return None
+
+
 def validate_decoder(decoder, rows, reference, *, adapters, full_logits, eos, check, probe,
-                     probe_steps):
+                     probe_steps, tie_epsilon=TIE_EPSILON, diagnosis_budget_seconds=2400.0):
     """Compare cached greedy decoding with reference full-prefix outputs, arm by arm.
 
     `reference[arm][token_record_sha256]` is the token-record digest of a full-prefix run.
     `full_logits(adapter, ids)` is the uncached next-token logits of a prefix. `probe[arm]`
     lists row indices whose first `probe_steps` logits are compared directly with it.
+
+    Every divergent row is then re-decoded step by step to locate the first differing
+    token. The cached decoder is reported usable only if no row diverges, or if every
+    divergence happens where the two leading logits are within `tie_epsilon` in both
+    paths: there the greedy choice is a rounding coin flip rather than a decoding error.
     """
     if set(adapters) != set(reference):
         raise ValueError('reference arms')
-    report = {'decoder': 'kv_cache', 'arms': {}, 'rows': [], 'logit_probes': []}
+    report = {'decoder': 'kv_cache', 'arms': {}, 'rows': [], 'logit_probes': [],
+              'tie_epsilon': tie_epsilon}
     for arm, adapter in adapters.items():
         identical, tokens, decode_seconds, margins = 0, 0, 0.0, []
         for index, row in enumerate(rows):
@@ -249,4 +324,38 @@ def validate_decoder(decoder, rows, reference, *, adapters, full_logits, eos, ch
             'rows': len(rows), 'identical_rows': identical, 'generated_tokens': tokens,
             'mean_decode_seconds_per_token': decode_seconds / tokens if tokens else None,
             'min_top2_margin': min(margins) if margins else None}
+    report['divergences'] = diagnose_divergences(
+        decoder, rows, adapters, full_logits, eos, report['rows'], check,
+        tie_epsilon=tie_epsilon, budget_seconds=diagnosis_budget_seconds)
+    kinds = [item['kind'] for item in report['divergences']]
+    if not kinds:
+        report['status'] = 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'
+    elif all(kind == 'TOP2_TIE' for kind in kinds):
+        report['status'] = 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES'
+    else:
+        report['status'] = 'KV_CACHE_DIVERGENCE_DO_NOT_USE'
     return report
+
+
+def diagnose_divergences(decoder, rows, adapters, full_logits, eos, records, check, *,
+                         tie_epsilon, budget_seconds):
+    """Locate the first differing token of every divergent row within a time budget."""
+    started, found = time.monotonic(), []
+    for record in records:
+        if record['identical_to_full_prefix']:
+            continue
+        check()
+        summary = {k: record[k] for k in ('arm', 'index', 'direction', 'token_record_sha256')}
+        if time.monotonic() - started > budget_seconds:
+            found.append(dict(summary, kind='UNDIAGNOSED_BUDGET_EXHAUSTED'))
+            continue
+        row, adapter = rows[record['index']], adapters[record['arm']]
+        split = first_divergence(decoder, row, adapter, full_logits, eos, max_steps=row['generation_cap'])
+        if split is None:
+            found.append(dict(summary, kind='UNDIAGNOSED_BEYOND_CAP'))
+        else:
+            widest = max(split['cached_margin'], split['full_prefix_margin'])
+            found.append(dict(summary, split, seconds=time.monotonic() - started,
+                              kind='TOP2_TIE' if widest <= tie_epsilon else 'NOT_A_TIE'))
+        print(json.dumps({'kvcheck_divergence': found[-1]}), flush=True)
+    return found
