@@ -5,7 +5,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / 'scripts/r38_r6/b01'))
+for _p in ('scripts/r38_r6/b01', 'scripts/r38_r5/b01'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
 
 import analyze_run
 import select_stage
