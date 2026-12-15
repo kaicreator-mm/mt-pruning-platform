@@ -77,7 +77,7 @@ Conclusion: the cached decoder is numerically equivalent up to float16 rounding 
 token-identical, because greedy decoding under float16 is a coin flip at ties. Cached
 generation therefore measures its own BASE control in the same lease, every generated token
 records its leading-logit gap, and paired differences are split into decisive and tie-level
-ones. `kvcheck-v3` (queued) adds a step-by-step diagnosis of each divergent row.
+ones. `kvcheck-v3` was meant to add a step-by-step diagnosis of each divergent row.
 
 `kvcheck-v3` failed after its 32 row comparisons (7 divergent rows): the diagnosis
 stored its first located difference with `dict(summary, split, ...)`, which is not a
@@ -137,7 +137,7 @@ went off the network at about 10:08Z, during the step-96 probe of `r38-r5-b01-tr
 
 `queue.sh` runs each remaining job as its own no-replay controller run, waits for the
 predecessor receipt, retries only while the GPU or the shared locks are busy, and stops at
-the first failed chain. Cached generation is used only if `kvcheck-v3` reports every
+the first failed chain. Cached generation is used only if `kvcheck-v4` reports every
 divergence at a top-2 tie.
 
 ## B01 rung 1 — 32 steps (2026-12-15)
@@ -198,7 +198,7 @@ assumed gain.
 - A sequential queue (`scripts/r38_r5/b01/queue.sh`) then runs, in order and each under its
   own no-replay lease: `kvcheck-v4` (final cached decoder with first-divergence
   diagnosis) and cached BASE+B01 generation for the 64- and 128-step checkpoints. It
-  stops at the first failed chain and does not use the cache unless `kvcheck-v3` reports
+  stops at the first failed chain and does not use the cache unless `kvcheck-v4` reports
   every divergence on a top-2 tie. `moecheck-v3` follows from a source with the fixed
   grouped-MoE path.
 - If the training lease ends the chain early, `recover_and_queue.sh` (source `d9076aac`)
