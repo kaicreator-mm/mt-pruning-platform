@@ -59,13 +59,17 @@ def run_blocks(blocks, x, adapter, layers, rot, *, training, decode, block_forwa
     def experts(mlp, value):
         return grouped_moe(mlp, value, decode)
 
+    def output(result):
+        # kv_generate.prefill_block also returns the rotated keys and values for the cache.
+        return result[0] if isinstance(result, tuple) else result
+
     for index, block in enumerate(blocks):
         if index in selected:
             def forward(value, block=block, index=index):
-                return block_forward(block, value, lambda projected: adapter(index, projected),
-                                     experts=experts)
+                return output(block_forward(block, value, lambda projected: adapter(index, projected),
+                                            experts=experts))
         else:
             def forward(value, block=block):
-                return block_forward(block, value, None, experts=experts)
+                return output(block_forward(block, value, None, experts=experts))
         x = checkpoint(forward, x, use_reentrant=False) if training else forward(x)
     return x
