@@ -91,7 +91,9 @@ def assign_pools(reference, teacher, difficulty, *, bands=BANDS):
     `difficulty` maps a row's token record to its teacher-forced NLL under the stage start
     model; higher is harder. Bands are fractions of the sources of one direction.
     """
-    nll = {sha: value['nll'] / value['tokens'] for sha, value in difficulty.items()}
+    # The probe reports the mean loss per supervised token of a row; that is its difficulty.
+    # Dividing by the token count again would rank the shortest rows as the hardest.
+    nll = {sha: value['nll'] for sha, value in difficulty.items()}
     for row in reference:
         if row['token_record_sha256'] not in nll:
             raise ValueError('difficulty missing for a reference row')

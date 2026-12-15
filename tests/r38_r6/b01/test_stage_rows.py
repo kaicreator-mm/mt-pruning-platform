@@ -69,7 +69,10 @@ class StageRowTests(unittest.TestCase):
         teacher_rows, _ = stage_rows.teacher_token_rows(sources, teacher([[400 + i, 500 + i]
                                                                          for i in range(20)]))
         # my-zh: even indices, hardness decreasing with the index; zh-my: odd indices, increasing.
-        difficulty = {'ref-%02d' % i: {'nll': (20 - i) if i % 2 == 0 else i, 'tokens': 10}
+        # The probe's NLL is already per token, and the hardest rows here are the longest:
+        # dividing by the token count again would turn the ranking upside down.
+        difficulty = {'ref-%02d' % i: {'nll': (20 - i) if i % 2 == 0 else i,
+                                       'tokens': (20 - i) ** 2 if i % 2 == 0 else (i + 1) ** 2}
                       for i in range(20)}
         pools = stage_rows.assign_pools(reference, teacher_rows, difficulty)
         pool_of = {r['token_record_sha256']: r['pool'] for r in reference}
