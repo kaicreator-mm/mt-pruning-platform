@@ -86,7 +86,7 @@ def preflight(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--arm', required=True, choices=tuple(stage2_worker.TRAIN_BATCH))
+    parser.add_argument('--arm', required=True, choices=stage2_worker.ARMS)
     parser.add_argument('--source-commit', required=True)
     parser.add_argument('--version', type=int, default=1, help='training batch version')
     parser.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')

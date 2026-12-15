@@ -43,6 +43,7 @@ DIFFICULTY_BATCH = 'r38-r6-b01-difficulty-v%d'
 # other two arms are the R38-R6 stage. Rung 3 goes from 128 to 256 steps, rung 4 from 256
 # to 512 (scripts/r38_r6/b01/stage2_driver.py has both configurations).
 TRAIN_BATCH = {'uniform': 'r38-r6-b01-a1-uniform-v%d', 'curriculum': 'r38-r6-b01-a2-curriculum-v%d'}
+ARMS = ('uniform', 'curriculum', 'repeat')
 GENERATE_TEMPLATE = {'uniform': 'r38-r6-b01-generate-v1-a1-s%03d',
                      'curriculum': 'r38-r6-b01-generate-v1-a2-s%03d'}
 START_STEP = 128                       # rung 3, and the stage unless a later checkpoint is the R5 best
@@ -591,7 +592,7 @@ def main():
         p = sub.add_parser(name)
         p.add_argument('--phase', default='difficulty', choices=('difficulty', 'train', 'generate'))
         p.add_argument('--source-commit', required=True)
-        p.add_argument('--arm', default='uniform', choices=tuple(TRAIN_BATCH))
+        p.add_argument('--arm', default='uniform', choices=ARMS)
         p.add_argument('--version', type=int, default=1, help='batch identity version')
         p.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')
         p.add_argument('--step', type=int, default=256, choices=STEPS)  # a checkpoint of the arm
