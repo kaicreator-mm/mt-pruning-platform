@@ -137,6 +137,25 @@ the arm's start, start + 64 and start + 128, and the arm's result is its last on
 - When A0 is the 128-step checkpoint, the end checkpoint of R5 rung 3 (the same recipe
   continued for the same number of updates from the same start) is reported next to the
   arms as the plain-continuation reference.
+- Clarified on 2026-12-15 at 19:22Z (V100 time), in writing before any arm checkpoint was
+  generated (A1 was in its 43rd of 128 updates; no stage generation batch existed): "decisive" keeps the R5
+  definition (a complete pair, a positive delta, a first decision with margins above 0.25 on
+  both arms); the arm's result is its last checkpoint, and the middle one is evaluated and
+  reported the same way without deciding. Where the uniform arm does not improve on A0 but
+  the curriculum arm does, the curriculum arm is reported as improving on A0 and not adopted
+  over uniform unless it also meets the comparison with uniform: the rule's last sentence
+  ("neither if none does") speaks of arms that do not improve on A0, and an improvement that
+  exists is reported as what it is.
+
+The rule is applied by code, committed before any stage generation existed:
+`scripts/r38_r6/b01/stage_pairs.py` (the curriculum arm against the uniform arm at every
+common update count, each arm checkpoint against the plain continuation, the R5 rules
+against BASE) and `select_stage.py` (`selection.json`: positive candidate, improves on A0,
+curriculum over uniform, the reported arm, the plain-continuation reference). Rule 2 and the
+class comparisons read the bound semantic review of each arm checkpoint. The review sheet
+(`review_sheet.py A0_BATCH:A0 PLAIN_BATCH:PLAIN ARM_BATCH:LABEL ... --teacher --base-once
+--reference A0`) prints BASE once and marks which arm texts equal A0's, whose judgement they
+share.
 
 Segments: the shared lease ends after 180 minutes. On the pinned forward the R5 chain took
 73 s per update, so 128 updates need about 156 minutes of optimizer work on top of the
