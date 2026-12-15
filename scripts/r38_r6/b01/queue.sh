@@ -72,7 +72,10 @@ run_job() {
 }
 
 if [ "${PREP:-1}" = "1" ]; then
-  run_job difficulty 30 1500 "" || exit $?
+  # Teacher-forced NLL of every stage row under two states; about 80 minutes with the pinned
+  # forward, a third of that with the grouped one (DIFFICULTY_EXTRA=--grouped).
+  run_job difficulty "${DIFFICULTY_MINUTES:-170}" "${DIFFICULTY_TIMEOUT:-9900}" \
+      "${DIFFICULTY_EXTRA:-}" || exit $?
   # The panel is built on the CPU from the finished probe; no lease is involved.
   PANEL_VERSION=$(ls "$ROOT" | grep -E '^r38-r6-b01-stage-panel-v[0-9]+$' | sed 's/.*-v//' | sort -n | tail -1)
   PANEL_VERSION=$(( ${PANEL_VERSION:-0} + 1 ))

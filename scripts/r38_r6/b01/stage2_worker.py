@@ -63,6 +63,11 @@ def write_new(path, value):
         os.fsync(handle.fileno())
 
 
+def torch_load(checkpoint):
+    import torch
+    return torch.load(checkpoint, map_location='cpu', weights_only=True)
+
+
 def guard(batch):
     def check():
         state = l02_worker.LEASE_DIR / 'lease.json'
@@ -298,19 +303,25 @@ def stage_resume(args):
             'chain_status': chain['status']}
 
 
+def arm_rows(args):
+    """The fixed roles an arm trains on and the preflight they are bound to. Both panels keep
+    their rows under a `rows` key; the driver takes the roles themselves. Rung 3 (the repeat
+    arm) trains on the R5 panel: the samples of rungs 1 and 2."""
+    if args.arm == 'repeat':
+        panel, preflight = b01_worker.load_panel()
+    else:
+        panel, preflight = load_stage_panel(args.panel_version)
+    return panel['rows'], preflight
+
+
 def worker_train(args, out):
     """GPU: one segment of an arm of the continued-training stage."""
     import torch
     import b01_driver
     import stage2_driver
-    if args.arm == 'repeat':
-        # The R5 panel and the R5 schedule: rung 3 trains on the rung-1 and rung-2 samples.
-        rows, r5_preflight = b01_worker.load_panel()
-        stage_preflight = {'panel_sha256': r5_preflight['panel_sha256']}
-        config = dict(stage2_driver.RUNG)
-    else:
-        rows, stage_preflight = load_stage_panel(args.panel_version)
-        config = dict(stage2_driver.STAGE)
+    rows, stage_preflight = arm_rows(args)
+    # Rung 3 is the R5 recipe again, the R5 learning rate included.
+    config = dict(stage2_driver.RUNG if args.arm == 'repeat' else stage2_driver.STAGE)
     start, record, _ = r5_start(args)
     resume = stage_resume(args) if args.resume_from else None
     model = build_model(args.grouped)
@@ -327,7 +338,7 @@ def worker_train(args, out):
         stage_config=config, stop_after=args.stop_after or None, resume=resume)
     if args.arm == 'repeat' and resume is None:
         # The BASE probe of this lease, so that the chain is analysed like an R5 run.
-        base = b01_driver.probe_rows(rows['rows']['probe'], None, model['hidden'], model['logits'],
+        base = b01_driver.probe_rows(rows['probe'], None, model['hidden'], model['logits'],
                                      check, 'cuda')
         write_new(out / 'run' / 'BASE' / 'probe.json', base)
     receipt = {
@@ -372,12 +383,23 @@ def stage_checkpoint(args):
                             batch=source.name)
 
 
+def load_arm_checkpoint(args):
+    """The arm checkpoint and its saved state for generation, after the identity checks."""
+    checkpoint, record = stage_checkpoint(args)
+    state = torch_load(checkpoint)
+    if (state['adapter_identity'] != record['adapter_identity'] or state['step'] != args.step
+            or state['source_commit'] != record['source_commit']
+            or state['dataset_manifest_sha256'] != record['stage_panel_sha256']):
+        raise RuntimeError('stage checkpoint identity mismatch')
+    return checkpoint, record, state
+
+
 def worker_generate(args, out):
     """GPU: BASE and the arm's checkpoint on the fixed panel, both in this lease."""
     import torch
     import b01_driver
     panel, preflight = b01_worker.load_panel()
-    checkpoint, record = stage_checkpoint(args)
+    checkpoint, record, state = load_arm_checkpoint(args)
     model = build_model(args.grouped)
     score = b01_worker.score_factory(b01_worker.load_tokenizer(preflight))
 
@@ -393,11 +415,6 @@ def worker_generate(args, out):
         adapter = None
         if arm == 'B01':
             adapter = b01_worker.new_adapter('cuda')
-            state = torch.load(checkpoint, map_location='cpu', weights_only=True)
-            if (state['adapter_identity'] != record['adapter_identity'] or state['step'] != args.step
-                    or state['source_commit'] != record['source_commit']
-                    or state['dataset_manifest_sha256'] != record['stage_panel_sha256']):
-                raise RuntimeError('stage checkpoint identity mismatch')
             adapter.load_state_dict(state['adapter'], strict=True)
             adapter.eval()
             adapter.requires_grad_(False)

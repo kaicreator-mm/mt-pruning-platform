@@ -308,6 +308,42 @@ class StageTests(unittest.TestCase):
                 stage2_driver.repeat_schedule(rows, steps=33)
 
 
+class ArmRowsTests(unittest.TestCase):
+    def test_both_panels_hand_the_driver_the_roles_themselves(self):
+        import stage2_worker
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def frozen(name, panel, status):
+                """A panel directory as the two builders write it: rows under a `rows` key."""
+                out = root / name
+                out.mkdir()
+                raw = json.dumps(panel).encode('utf-8')
+                (out / 'panel.json').write_bytes(raw)
+                (out / 'preflight.json').write_text(json.dumps({
+                    'status': status, 'panel_sha256': hashlib.sha256(raw).hexdigest(),
+                    'source_hashes': {}}), encoding='utf-8')
+                return panel, hashlib.sha256(raw).hexdigest()
+            r5, r5_sha = frozen('r38-r5-b01-panel-v1', {'layers': LAYERS, 'rows': make_rows()},
+                                'B01_PANEL_PREFLIGHT_PASS')
+            stage, stage_sha = frozen('r38-r6-b01-stage-panel-v1',
+                                      {'rows': stage_panel(), 'stage': {}}, stage2_worker.PANEL_STATUS)
+            old_root, old_panel = stage2_worker.ROOT, b01_worker.PANEL
+            stage2_worker.ROOT, b01_worker.PANEL = root, root / 'r38-r5-b01-panel-v1'
+            try:
+                for arm, whole, bound in (('repeat', r5, r5_sha), ('uniform', stage, stage_sha),
+                                          ('curriculum', stage, stage_sha)):
+                    rows, preflight = stage2_worker.arm_rows(SimpleNamespace(arm=arm, panel_version=1))
+                    self.assertEqual(preflight['panel_sha256'], bound)
+                    # The driver's first check, on what the worker hands it; the whole panel
+                    # is refused, which is what the first lease would have met.
+                    stage2_driver.validate_stage_rows(rows, arm)
+                    with self.assertRaisesRegex(ValueError, 'fixed roles'):
+                        stage2_driver.validate_stage_rows(whole, arm)
+            finally:
+                stage2_worker.ROOT, b01_worker.PANEL = old_root, old_panel
+
+
 class ResumeEvidenceTests(unittest.TestCase):
     def test_a_segment_resumes_only_from_an_ended_segment_with_a_verified_reload(self):
         import stage2_worker
