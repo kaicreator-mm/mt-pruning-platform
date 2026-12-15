@@ -33,7 +33,7 @@ for _p in (HERE, OLD, HERE.parents[1] / 'r38_r4' / 'l02', HERE.parents[1] / 'r32
 
 import l02_worker
 
-PANEL = ROOT / 'r38-r5-b01-panel-v13'
+PANEL = ROOT / 'r38-r5-b01-panel-v14'
 # The admission rule of v100_lease.sh `run`, mirrored so that a claim is never written
 # while the lease would refuse the request.
 LEASE_LOAD_MAX = 6.0                   # 1-minute load average of the 16-core host
@@ -47,7 +47,7 @@ CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
 BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v4',
-           'moecheck': 'r38-r5-b01-moecheck-v3'}
+           'moecheck': 'r38-r5-b01-moecheck-v4'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH_PATTERN = re.compile(r'r38-r5-b01-train-v[0-9]+')
 # Recovery from an interrupted chain requires byte-identical adapter and model modules and

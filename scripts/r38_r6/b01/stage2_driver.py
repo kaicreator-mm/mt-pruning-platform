@@ -12,6 +12,10 @@ learning rate is the R5 peak times 0.3 under a new cosine schedule; the fixed pr
 verified checkpoint come every 64 updates. The caller supplies the stage rows (reference
 rows or teacher-token rows), the frozen model and a guard; this module confers no data or
 promotion authority and never replays a run.
+
+A third arm, `repeat`, is rung 3 of the R38-R5 ladder: the R5 recipe again from the
+128-step checkpoint, over the R5 sample list, with the R5 learning-rate schedule and a
+verified checkpoint every 32 updates.
 """
 import copy
 import hashlib
@@ -32,7 +36,7 @@ from response_ce import response_ce
 
 import b01_driver
 
-ARMS = ('uniform', 'curriculum')
+ARMS = ('uniform', 'curriculum', 'repeat')
 POOLS = ('persistent_errors', 'teacher_corrections', 'normal_translation', 'retention')
 ORIGINS = ('ALT_REFERENCE', 'K128_TEACHER_TOKENS')
 MIX = {'persistent_errors': 0.35, 'teacher_corrections': 0.25,
@@ -40,6 +44,11 @@ MIX = {'persistent_errors': 0.35, 'teacher_corrections': 0.25,
 STAGE = {'initial_optimizer_steps': 128, 'learning_rate_multiplier': 0.3,
          'checkpoint_interval': 64, 'gradient_accumulation': b01_driver.ACCUM,
          'warmup_steps': b01_driver.WARMUP, 'seed': b01_driver.SEED, 'max_row_repeats': 8}
+# Rung 3 of the R38-R5 ladder: the R5 schedule again (peak learning rate, six warmup
+# updates, cosine over the 128 updates), checkpoints every 32 updates.
+RUNG = dict(STAGE, learning_rate_multiplier=1.0, checkpoint_interval=32, max_row_repeats=8)
+RUNG_PASSED_BEFORE = 4   # passes of the R5 sample list that steps 1-128 consumed
+STAGE_LABEL = {'repeat': 'R38_R5_B01_RUNG_3'}
 DIRECTIONS = b01_driver.DIRECTIONS
 MAX_GRAD_NORM = b01_driver.MAX_GRAD_NORM
 
@@ -55,13 +64,14 @@ def validate_stage_rows(panel, arm):
                 or len(ids) > 512 or any(type(t) is not int or t < 0 for t in ids)):
             raise ValueError('row geometry')
         if (row.get('direction') not in DIRECTIONS or not row.get('group')
-                or row.get('pool') not in POOLS or row.get('origin') not in ORIGINS):
+                or (arm != 'repeat' and (row.get('pool') not in POOLS
+                                         or row.get('origin') not in ORIGINS))):
             raise ValueError('row identity, pool or origin')
         if row.get('token_record_sha256') in records:
             raise ValueError('duplicate training token record')
         records.add(row['token_record_sha256'])
         groups.add(row['group'])
-        per_direction[row['direction']][row['pool']] += 1
+        per_direction[row['direction']][row.get('pool', 'repeat')] += 1
     for direction in DIRECTIONS:
         if sum(per_direction[direction].values()) < 2 * b01_driver.ACCUM:
             raise ValueError('too few training rows in ' + direction)
@@ -139,12 +149,27 @@ def stage_schedule(train_rows, arm, *, steps=STAGE['initial_optimizer_steps'],
     return schedule
 
 
+def repeat_schedule(train_rows, *, steps=RUNG['initial_optimizer_steps'],
+                   accum=b01_driver.ACCUM, first=RUNG_PASSED_BEFORE, seed=RUNG['seed']):
+    """Whole passes over the fixed sample list of the R5 recipe, each a seeded reshuffle
+    exactly as `b01_driver.train_schedule` does it: pass number `n` is drawn with seed
+    42 + n. Steps 1-128 consumed passes 0-3, so rung 3 runs passes 4-7."""
+    passes, rest = divmod(steps * accum, len(train_rows))
+    if rest or passes < 1:
+        raise ValueError('the rung must cover whole passes over the sample list')
+    schedule = []
+    for number in range(first, first + passes):
+        schedule += random.Random(seed + number).sample(train_rows, len(train_rows))
+    return schedule
+
+
 def schedule_summary(schedule):
     counts = Counter(row['token_record_sha256'] for row in schedule)
     return {'micro_samples': len(schedule),
             'max_row_repeats': max(counts.values()),
-            'pools': dict(Counter('%s:%s' % (row['direction'], row['pool']) for row in schedule)),
-            'origins': dict(Counter(row['origin'] for row in schedule))}
+            'pools': dict(Counter('%s:%s' % (row['direction'], row.get('pool', 'repeat'))
+                                 for row in schedule)),
+            'origins': dict(Counter(row.get('origin', 'ALT_REFERENCE') for row in schedule))}
 
 
 def stage_learning_rate(update, base_lr, steps, warmup, multiplier):
@@ -261,8 +286,10 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
             raise RuntimeError('frozen identity drift')
 
     config_digest = b01_driver.digest(stage_config)
-    schedule = stage_schedule(panel['train'], arm, steps=steps, seed=stage_config['seed'],
-                              cap=stage_config['max_row_repeats'])
+    schedule = (repeat_schedule(panel['train'], steps=steps, seed=stage_config['seed'])
+                if arm == 'repeat' else
+                stage_schedule(panel['train'], arm, steps=steps, seed=stage_config['seed'],
+                               cap=stage_config['max_row_repeats']))
     out = Path(out)
     out.mkdir(mode=0o700, exist_ok=False)
     base_dir, arm_dir = out / 'BASE', out / 'B01'
@@ -270,7 +297,8 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
     arm_dir.mkdir(mode=0o700)
     run_started = time.monotonic()
     write(out / 'attempt.json', {
-        'status': 'RESERVED_NO_REPLAY', 'scope': 'B01_DEVELOPMENT_ONLY', 'stage': 'R38_R6_B01_CONTINUED',
+        'status': 'RESERVED_NO_REPLAY', 'scope': 'B01_DEVELOPMENT_ONLY',
+        'stage': STAGE_LABEL.get(arm, 'R38_R6_B01_CONTINUED'),
         'arm': arm, 'source_commit': source_commit, 'dataset_manifest_sha256': dataset_manifest_sha256,
         'stage_config': stage_config, 'stage_config_sha256': config_digest,
         'model_identity': expected_frozen, 'promotion_eligible': False,
@@ -376,8 +404,8 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
                 'direction_tokens': {direction: sum(len(row['ids']) - row['start'] for row in micro
                                                    if row['direction'] == direction) for direction in DIRECTIONS},
                 'micro_samples': [{'token_record_sha256': row['token_record_sha256'],
-                                   'direction': row['direction'], 'pool': row['pool'],
-                                   'origin': row['origin'],
+                                   'direction': row['direction'], 'pool': row.get('pool', 'repeat'),
+                                   'origin': row.get('origin', 'ALT_REFERENCE'),
                                    'tokens': len(row['ids']) - row['start']} for row in micro],
                 'gpu': memory, 'elapsed_seconds': elapsed,
                 'gpu_memory_allocated': memory['allocated_bytes'],
@@ -446,7 +474,7 @@ def run_stage(out, panel, adapter, hidden, logits, *, arm, start, guard, frozen_
         result = {
             'status': 'DEVELOPMENT_TRAINING_TERMINAL' if complete
             else 'DEVELOPMENT_TRAINING_SEGMENT_END', 'promotion_eligible': False,
-            'stage': 'R38_R6_B01_CONTINUED', 'arm': arm, 'segment': segment,
+            'stage': STAGE_LABEL.get(arm, 'R38_R6_B01_CONTINUED'), 'arm': arm, 'segment': segment,
             'resumed_from': dict(resume, path=str(resume['path'])) if resume else None,
             'totals': totals, 'train_seconds': train_seconds,
             'wall_seconds': time.monotonic() - run_started,

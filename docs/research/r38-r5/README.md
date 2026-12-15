@@ -328,7 +328,9 @@ semantic regression.
 
 - Start: the verified 128-step checkpoint (sha256 `5306c37f…94603`) with its optimizer
   state; the loaded state must reproduce the checkpoint's own probe before it trains on.
-- 128 more updates on the same 128-sample list in the same order (four more passes), peak
+- 128 more updates on the same 128-sample list: four more whole passes, each a seeded
+  reshuffle by the rule the first 128 steps used (`b01_driver.train_schedule`: pass number
+  n is drawn with seed 42 + n; steps 1-128 used passes 0-3, rung 3 uses passes 4-7); peak
   learning rate 1e-4, six warmup updates, a new cosine over the 128 updates: the same
   schedule as the first 128 steps, run again from this checkpoint.
 - Fixed probe and a verified checkpoint every 32 updates (160, 192, 224, 256); generation

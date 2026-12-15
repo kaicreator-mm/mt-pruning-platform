@@ -1,5 +1,6 @@
 import hashlib
 import json
+import random
 import sys
 import tempfile
 import unittest
@@ -262,6 +263,41 @@ class StageTests(unittest.TestCase):
                           'frozen'):  # not the structured identity
                 with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
                     load(other)
+
+    def test_the_repeat_arm_is_the_r5_recipe_again_from_step_128(self):
+        rows = make_rows()['train']
+        # Pass n of the R5 list is the seeded reshuffle b01_driver.train_schedule draws;
+        # steps 1-128 used passes 0-3, so rung 3 uses passes 4-7 and nothing else.
+        self.assertEqual(stage2_driver.repeat_schedule(rows, steps=96, first=1),
+                         b01_driver.train_schedule(rows)[len(rows):])
+        schedule = stage2_driver.repeat_schedule(rows)
+        self.assertEqual((len(schedule), len(rows) * 4), (512, 512))
+        for number in range(4):
+            self.assertEqual(schedule[number * len(rows):(number + 1) * len(rows)],
+                             random.Random(42 + 4 + number).sample(rows, len(rows)))
+        self.assertEqual(sorted(map(id, schedule)), sorted(map(id, rows)) * 4)
+        with tempfile.TemporaryDirectory() as tmp:
+            start = start_from(tmp)
+            panel = make_rows()  # R5 rows: no pool, no origin
+            self.assertNotIn('pool', panel['train'][0])
+            result = stage2_driver.run_stage(
+                Path(tmp) / 'rung3', panel, adapter(), *binding()[:2], arm='repeat', start=start,
+                guard=lambda: None, frozen_identity=binding()[2], expected_frozen=binding()[2](),
+                eos=0, device='cpu', source_commit='c' * 40, dataset_manifest_sha256=MANIFEST,
+                stage_config=dict(stage2_driver.RUNG, initial_optimizer_steps=32))
+            self.assertEqual((result['status'], result['stage'], result['segment']['complete_stage']),
+                             ('DEVELOPMENT_TRAINING_TERMINAL', 'R38_R5_B01_RUNG_3', True))
+            self.assertEqual([c['step'] for c in result['checkpoints']], [160])
+            self.assertEqual(result['totals']['optimizer_steps'], 160)
+            self.assertEqual(set(result['schedule']['pools']), {'my-zh:repeat', 'zh-my:repeat'})
+            self.assertAlmostEqual(max(s['learning_rate'] for s in result['steps']), 1e-4)
+            self.assertTrue(all(m['pool'] == 'repeat' and m['origin'] == 'ALT_REFERENCE'
+                                for s in result['steps'] for m in s['micro_samples']))
+            # The stage arms still refuse rows without pools.
+            with self.assertRaisesRegex(ValueError, 'pool or origin'):
+                stage2_driver.validate_stage_rows(panel, 'uniform')
+            with self.assertRaisesRegex(ValueError, 'whole passes'):
+                stage2_driver.repeat_schedule(rows, steps=33)
 
 
 class ResumeEvidenceTests(unittest.TestCase):

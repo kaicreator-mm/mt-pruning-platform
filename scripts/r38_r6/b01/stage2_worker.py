@@ -39,11 +39,17 @@ TEACHER_BATCH = 'r38-r6-a02-teacher-v1'
 TEACHER_MODEL_SHA256 = '5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619'
 PANEL_BATCH = 'r38-r6-b01-stage-panel-v%d'
 DIFFICULTY_BATCH = 'r38-r6-b01-difficulty-v%d'
-TRAIN_BATCH = {'uniform': 'r38-r6-b01-a1-uniform-v%d', 'curriculum': 'r38-r6-b01-a2-curriculum-v%d'}
-ARM_TAG = {'uniform': 'a1', 'curriculum': 'a2'}
-GENERATE_TEMPLATE = 'r38-r6-b01-generate-v1-%s-s%03d'
+# `repeat` is rung 3 of the R38-R5 ladder (the R5 recipe again from step 128); the other
+# two arms are the R38-R6 stage.
+TRAIN_BATCH = {'uniform': 'r38-r6-b01-a1-uniform-v%d', 'curriculum': 'r38-r6-b01-a2-curriculum-v%d',
+               'repeat': 'r38-r5-b01-rung3-v%d'}
+GENERATE_TEMPLATE = {'uniform': 'r38-r6-b01-generate-v1-a1-s%03d',
+                     'curriculum': 'r38-r6-b01-generate-v1-a2-s%03d',
+                     'repeat': 'r38-r5-b01-generate-v3-s%03d'}
+LABEL = {'repeat': 'MT_PRUNING_R38_R5_B01_RUNG3_'}
 START_STEP = 128
-CHECKPOINTS = (192, 256)
+CHECKPOINTS = {'uniform': (192, 256), 'curriculum': (192, 256), 'repeat': (160, 192, 224, 256)}
+STEPS = (160, 192, 224, 256)
 DIRECTIONS = ('my-zh', 'zh-my')
 SOURCES = ('stage2_driver.py', 'stage_rows.py', 'stage2_worker.py')
 PANEL_STATUS = 'R38_R6_B01_STAGE_PANEL_PASS'
@@ -139,7 +145,7 @@ def build_model(grouped):
     model = binding['model']
     base = binding['frozen_identity']()
     if grouped:
-        path = ROOT / 'r38-r5-b01-moecheck-v3' / 'moecheck.json'
+        path = ROOT / b01_worker.BATCHES['moecheck'] / 'moecheck.json'
         if not path.is_file():
             raise RuntimeError('grouped expert path has not been validated')
         report = json.loads(path.read_bytes())
@@ -293,23 +299,42 @@ def stage_resume(args):
 def worker_train(args, out):
     """GPU: one segment of an arm of the continued-training stage."""
     import torch
+    import b01_driver
     import stage2_driver
-    rows, stage_preflight = load_stage_panel(args.panel_version)
+    if args.arm == 'repeat':
+        # The R5 panel and the R5 schedule: rung 3 trains on the rung-1 and rung-2 samples.
+        rows, r5_preflight = b01_worker.load_panel()
+        stage_preflight = {'panel_sha256': r5_preflight['panel_sha256']}
+        config = dict(stage2_driver.RUNG)
+    else:
+        rows, stage_preflight = load_stage_panel(args.panel_version)
+        config = dict(stage2_driver.STAGE)
     start, record, _ = r5_start(args)
     resume = stage_resume(args) if args.resume_from else None
     model = build_model(args.grouped)
+
+    def check():
+        guard(args.batch)()
+
     result = stage2_driver.run_stage(
         out / 'run', rows, b01_worker.new_adapter('cuda'), model['hidden'], model['logits'],
-        arm=args.arm, start=start, guard=lambda: guard(args.batch)(),
+        arm=args.arm, start=start, guard=check,
         frozen_identity=model['frozen_identity'], expected_frozen=model['frozen_identity'](),
         eos=l02_worker.EOS, device='cuda', lr=b01_worker.LR, weight_decay=b01_worker.WEIGHT_DECAY,
         source_commit=args.source_commit, dataset_manifest_sha256=stage_preflight['panel_sha256'],
-        stage_config=dict(stage2_driver.STAGE), stop_after=args.stop_after or None, resume=resume)
+        stage_config=config, stop_after=args.stop_after or None, resume=resume)
+    if args.arm == 'repeat' and resume is None:
+        # The BASE probe of this lease, so that the chain is analysed like an R5 run.
+        base = b01_driver.probe_rows(rows['rows']['probe'], None, model['hidden'], model['logits'],
+                                     check, 'cuda')
+        write_new(out / 'run' / 'BASE' / 'probe.json', base)
     receipt = {
         'batch': args.batch, 'phase': 'train', 'arm': args.arm, 'source_commit': args.source_commit,
         'model_sha256': l02_worker.MODEL_SHA256, 'panel_sha256': start['dataset_manifest_sha256'],
         'stage_panel_sha256': stage_preflight['panel_sha256'],
         'stage_config_sha256': result['stage_config_sha256'],
+        'training_config_sha256': result['stage_config_sha256'],
+        'grouped_experts': args.grouped,
         'checkpoint_sha256': result['checkpoint_sha256'],
         'adapter_identity': result['final_reload']['adapter_identity'],
         'checkpoints': [{k: c[k] for k in ('step', 'path', 'sha256', 'adapter_identity', 'reload_verified')}
@@ -320,7 +345,7 @@ def worker_train(args, out):
         if resume else None,
         'totals': result['totals'], 'train_seconds': result['train_seconds'],
         'probe': result['probe'], 'reload': result['final_reload']['status'],
-        'schedule': result['schedule'], 'grouped_experts': args.grouped,
+        'schedule': result['schedule'],
         'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                    'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
         'promotion_eligible': False}
@@ -408,7 +433,7 @@ def resolve_batch(args):
     if args.phase == 'train':
         return TRAIN_BATCH[args.arm] % args.version
     if args.phase == 'generate':
-        return GENERATE_TEMPLATE % (ARM_TAG[args.arm], args.step)
+        return GENERATE_TEMPLATE[args.arm] % args.step
     raise SystemExit('unknown phase')
 
 
@@ -441,7 +466,7 @@ def controller(args):
     before = l02_worker.lease_history()
     if b01_worker.used_identity(l02_worker.batch_records(before[1], batch)):
         raise SystemExit('batch identity exists; no replay')
-    receipt = {'label': 'MT_PRUNING_R38_R6_B01_' + args.phase.upper(), 'batch': batch,
+    receipt = {'label': LABEL.get(args.arm, 'MT_PRUNING_R38_R6_B01_') + args.phase.upper(), 'batch': batch,
                'phase': args.phase,
                'arm': args.arm if args.phase in ('train', 'generate') else None,
                'status': 'CONTROLLER_RESERVED', 'source_commit': args.source_commit}
@@ -501,7 +526,7 @@ def main():
         p.add_argument('--arm', default='uniform', choices=tuple(TRAIN_BATCH))
         p.add_argument('--version', type=int, default=1, help='batch identity version')
         p.add_argument('--panel-version', type=int, default=1, help='frozen stage panel version')
-        p.add_argument('--step', type=int, default=CHECKPOINTS[-1], choices=CHECKPOINTS)
+        p.add_argument('--step', type=int, default=256, choices=STEPS)  # the last checkpoint of every arm
         p.add_argument('--decoder', default='kv', choices=('full', 'kv'))
         p.add_argument('--difficulty-version', type=int, default=1)
         p.add_argument('--r5-batch', default='')
@@ -511,7 +536,7 @@ def main():
                        help='training: end this segment at this update (a checkpoint interval)')
         p.add_argument('--resume-from', default='',
                        help='training: the batch of the earlier segment of this arm')
-        p.add_argument('--resume-step', type=int, default=CHECKPOINTS[0], choices=CHECKPOINTS[:-1])
+        p.add_argument('--resume-step', type=int, default=192, choices=(160, 192, 224))
         p.add_argument('--grouped', action='store_true',
                        help='dequantize expert banks once per call (needs the real-model check)')
         if name == 'controller':
@@ -525,6 +550,8 @@ def main():
     if args.stop_after and args.resume_from:
         parser.error('a resumed segment runs to the end of the stage; it does not stop early')
     args.batch = resolve_batch(args)
+    if args.phase == 'train' and args.resume_from and args.resume_step not in CHECKPOINTS[args.arm][:-1]:
+        parser.error('the resume step is not a checkpoint of this arm')
     if args.mode == 'controller':
         raise SystemExit(controller(args))
     try:
