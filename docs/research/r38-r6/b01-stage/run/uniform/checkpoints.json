@@ -1,0 +1,125 @@
+{
+  "checkpoints": [
+    {
+      "adapter_identity": "cf64c12c83e35142a9035c55bd1f4f268230b9deaeef0d04cbc7446dbe2c0b44",
+      "path": "192.pt",
+      "probe": {
+        "directions": {
+          "my-zh": {
+            "rows": 16,
+            "tokens": 258,
+            "weighted_nll": 1.9719963046007378
+          },
+          "zh-my": {
+            "rows": 16,
+            "tokens": 1364,
+            "weighted_nll": 0.5527458620364191
+          }
+        },
+        "mean_nll": 1.2533427639864385,
+        "rows": 32,
+        "tokens": 1622,
+        "weighted_nll": 0.7784959324319766
+      },
+      "reload_verified": true,
+      "sha256": "c589d4fdcb8b9a8fa25055d9ddb58d87cbd1c5b046078946e206caba0042f629",
+      "step": 192
+    },
+    {
+      "adapter_identity": "9586c133ab80a63380c2a92d9dffc0acc43e31bbe7517fe15056732b7f50351e",
+      "path": "256.pt",
+      "probe": {
+        "directions": {
+          "my-zh": {
+            "rows": 16,
+            "tokens": 258,
+            "weighted_nll": 1.9648286016412484
+          },
+          "zh-my": {
+            "rows": 16,
+            "tokens": 1364,
+            "weighted_nll": 0.552707527717712
+          }
+        },
+        "mean_nll": 1.2499117022380233,
+        "rows": 32,
+        "tokens": 1622,
+        "weighted_nll": 0.7773235801667085
+      },
+      "reload_verified": true,
+      "sha256": "3d86504ef6a026f642ac7771e645bcf938da98fa8923e899479ee200bf51410f",
+      "step": 256
+    }
+  ],
+  "recovery": "EXPLICIT_CHECKPOINT_RELOAD_VERIFIED_NO_AUTOMATIC_RESUME",
+  "segment": {
+    "complete_stage": true,
+    "first_update": 1,
+    "last_update": 128,
+    "stop_after": 128
+  },
+  "started_from": {
+    "dataset_manifest_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+    "path": "/home/cc/.cache/mt-pruning/r38-r5-b01-train-v8/run/B01/128.pt",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+    "step": 128,
+    "training_config_sha256": "89fbf2f8202f7e7354de7e2c12a36a365a3155b2c8e1c7659e180c4567fc71cc"
+  },
+  "validation_result": {
+    "after": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 1.9648286016412484
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.552707527717712
+        }
+      },
+      "mean_nll": 1.2499117022380233,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.7773235801667085
+    },
+    "before": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 1.985978552537371
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.5623985435868288
+        }
+      },
+      "mean_nll": 1.2639132589101791,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.7888372873039927
+    },
+    "r5_base": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 2.1122196788011594
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.6315422292219753
+        }
+      },
+      "mean_nll": 1.3614880884997547,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.8670630565903042
+    }
+  }
+}

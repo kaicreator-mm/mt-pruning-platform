@@ -1,0 +1,441 @@
+{
+  "arms": {
+    "curriculum": {
+      "192": {
+        "arm_mean_chrfpp": {
+          "my-zh": 16.88875940731903,
+          "zh-my": 28.928479842251306
+        },
+        "base_mean_chrfpp": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.358363540369403
+        },
+        "checkpoint_sha256": "a5e1f65f8a9ef4f8c85c39b99a8e90c623a23a3752833ff4521fd87d3db080ca",
+        "classes": {
+          "correct": 9,
+          "major": 5,
+          "minor": 2
+        },
+        "generation_batch": "r38-r6-b01-generate-v1-a2-s192",
+        "improves_on_a0": false,
+        "new_errors_vs_base": {
+          "my-zh": {
+            "major": 0,
+            "minor": 0
+          },
+          "zh-my": {
+            "major": 0,
+            "minor": 0
+          }
+        },
+        "positive_candidate": true,
+        "rules": {
+          "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+          "rule_2_no_new_semantic_error": true,
+          "rule_3_improved_pair_on_a_decisive_difference": true
+        },
+        "versus_a0": {
+          "decisive_improvements": 0,
+          "decisive_losses": 0,
+          "improved": 2,
+          "mean_paired_delta": {
+            "my-zh": 0.0,
+            "zh-my": -0.1759356011247033
+          },
+          "not_negative_in_either_direction": false,
+          "positive_mean": false,
+          "rows_with_a_worse_class_than_a0": [],
+          "same_output": 10,
+          "worsened": 4
+        },
+        "versus_base": {
+          "my-zh": {
+            "b01_mean_chrfpp": 16.88875940731903,
+            "base_mean_chrfpp": 13.922162166844258,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 2.966597240474772,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 1,
+            "same_output": 4,
+            "tie_level_differences": 3,
+            "unchanged": 4,
+            "worsened": 0
+          },
+          "zh-my": {
+            "b01_mean_chrfpp": 28.928479842251306,
+            "base_mean_chrfpp": 28.358363540369403,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 0.5701163018819035,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 0,
+            "same_output": 3,
+            "tie_level_differences": 5,
+            "unchanged": 3,
+            "worsened": 1
+          }
+        }
+      },
+      "256": {
+        "arm_mean_chrfpp": {
+          "my-zh": 16.29073070107287,
+          "zh-my": 27.997120496237013
+        },
+        "base_mean_chrfpp": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.358363540369403
+        },
+        "checkpoint_sha256": "cbd86ca2d25332a894368d9696ea9d47c02dfbcf299b47b565733ba92257403b",
+        "classes": {
+          "correct": 9,
+          "major": 5,
+          "minor": 2
+        },
+        "generation_batch": "r38-r6-b01-generate-v1-a2-s256",
+        "improves_on_a0": false,
+        "new_errors_vs_base": {
+          "my-zh": {
+            "major": 0,
+            "minor": 0
+          },
+          "zh-my": {
+            "major": 0,
+            "minor": 0
+          }
+        },
+        "positive_candidate": true,
+        "rules": {
+          "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+          "rule_2_no_new_semantic_error": true,
+          "rule_3_improved_pair_on_a_decisive_difference": true
+        },
+        "versus_a0": {
+          "decisive_improvements": 0,
+          "decisive_losses": 0,
+          "improved": 1,
+          "mean_paired_delta": {
+            "my-zh": -0.5980287062461569,
+            "zh-my": 0.28149117699610116
+          },
+          "not_negative_in_either_direction": false,
+          "positive_mean": false,
+          "rows_with_a_worse_class_than_a0": [],
+          "same_output": 10,
+          "worsened": 4
+        },
+        "versus_base": {
+          "my-zh": {
+            "b01_mean_chrfpp": 16.29073070107287,
+            "base_mean_chrfpp": 13.922162166844258,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 3,
+            "mean_paired_delta": 2.368568534228615,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 1,
+            "same_output": 5,
+            "tie_level_differences": 2,
+            "unchanged": 5,
+            "worsened": 0
+          },
+          "zh-my": {
+            "b01_mean_chrfpp": 27.997120496237013,
+            "base_mean_chrfpp": 28.358363540369403,
+            "complete_pairs": 7,
+            "fixed_digit_errors": 0,
+            "improved": 3,
+            "mean_paired_delta": 0.4812810931689607,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 0,
+            "same_output": 3,
+            "tie_level_differences": 5,
+            "unchanged": 3,
+            "worsened": 1
+          }
+        }
+      }
+    },
+    "uniform": {
+      "192": {
+        "arm_mean_chrfpp": {
+          "my-zh": 15.054365269502396,
+          "zh-my": 27.38089966928179
+        },
+        "base_mean_chrfpp": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.358363540369403
+        },
+        "checkpoint_sha256": "c589d4fdcb8b9a8fa25055d9ddb58d87cbd1c5b046078946e206caba0042f629",
+        "classes": {
+          "correct": 9,
+          "major": 5,
+          "minor": 2
+        },
+        "generation_batch": "r38-r6-b01-generate-v1-a1-s192",
+        "improves_on_a0": false,
+        "new_errors_vs_base": {
+          "my-zh": {
+            "major": 0,
+            "minor": 0
+          },
+          "zh-my": {
+            "major": 0,
+            "minor": 0
+          }
+        },
+        "positive_candidate": false,
+        "rules": {
+          "rule_1_delta_not_negative_in_both_directions_and_positive_mean": false,
+          "rule_2_no_new_semantic_error": true,
+          "rule_3_improved_pair_on_a_decisive_difference": true
+        },
+        "versus_a0": {
+          "decisive_improvements": 0,
+          "decisive_losses": 0,
+          "improved": 1,
+          "mean_paired_delta": {
+            "my-zh": -1.8343941378166333,
+            "zh-my": -0.4227611966670161
+          },
+          "not_negative_in_either_direction": false,
+          "positive_mean": false,
+          "rows_with_a_worse_class_than_a0": [],
+          "same_output": 11,
+          "worsened": 3
+        },
+        "versus_base": {
+          "my-zh": {
+            "b01_mean_chrfpp": 15.054365269502396,
+            "base_mean_chrfpp": 13.922162166844258,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 1.1322031026581385,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 1,
+            "same_output": 4,
+            "tie_level_differences": 3,
+            "unchanged": 4,
+            "worsened": 0
+          },
+          "zh-my": {
+            "b01_mean_chrfpp": 27.38089966928179,
+            "base_mean_chrfpp": 28.358363540369403,
+            "complete_pairs": 7,
+            "fixed_digit_errors": 0,
+            "improved": 2,
+            "mean_paired_delta": -0.22297128049415654,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 1,
+            "same_output": 3,
+            "tie_level_differences": 4,
+            "unchanged": 3,
+            "worsened": 2
+          }
+        }
+      },
+      "256": {
+        "arm_mean_chrfpp": {
+          "my-zh": 15.354750797059506,
+          "zh-my": 28.50030972294316
+        },
+        "base_mean_chrfpp": {
+          "my-zh": 13.922162166844258,
+          "zh-my": 28.358363540369403
+        },
+        "checkpoint_sha256": "3d86504ef6a026f642ac7771e645bcf938da98fa8923e899479ee200bf51410f",
+        "classes": {
+          "correct": 10,
+          "major": 4,
+          "minor": 2
+        },
+        "generation_batch": "r38-r6-b01-generate-v1-a1-s256",
+        "improves_on_a0": false,
+        "new_errors_vs_base": {
+          "my-zh": {
+            "major": 0,
+            "minor": 0
+          },
+          "zh-my": {
+            "major": 0,
+            "minor": 0
+          }
+        },
+        "positive_candidate": true,
+        "rules": {
+          "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+          "rule_2_no_new_semantic_error": true,
+          "rule_3_improved_pair_on_a_decisive_difference": true
+        },
+        "versus_a0": {
+          "decisive_improvements": 0,
+          "decisive_losses": 0,
+          "improved": 2,
+          "mean_paired_delta": {
+            "my-zh": -1.5340086102595236,
+            "zh-my": -0.604105720432849
+          },
+          "not_negative_in_either_direction": false,
+          "positive_mean": false,
+          "rows_with_a_worse_class_than_a0": [],
+          "same_output": 9,
+          "worsened": 5
+        },
+        "versus_base": {
+          "my-zh": {
+            "b01_mean_chrfpp": 15.354750797059506,
+            "base_mean_chrfpp": 13.922162166844258,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 1.4325886302152482,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 2,
+            "same_output": 4,
+            "tie_level_differences": 2,
+            "unchanged": 4,
+            "worsened": 0
+          },
+          "zh-my": {
+            "b01_mean_chrfpp": 28.50030972294316,
+            "base_mean_chrfpp": 28.358363540369403,
+            "complete_pairs": 8,
+            "fixed_digit_errors": 0,
+            "improved": 4,
+            "mean_paired_delta": 0.1419461825737578,
+            "new_digit_errors": 0,
+            "pairs": 8,
+            "robust_differences": 0,
+            "same_output": 2,
+            "tie_level_differences": 6,
+            "unchanged": 2,
+            "worsened": 2
+          }
+        }
+      }
+    }
+  },
+  "curriculum_vs_uniform": {
+    "192": {
+      "curriculum_better": false,
+      "decisive_improvements": 0,
+      "decisive_losses": 0,
+      "improved": 3,
+      "mean_paired_delta": {
+        "my-zh": 1.8343941378166333,
+        "zh-my": 0.6224847840042901
+      },
+      "not_negative_in_either_direction": true,
+      "positive_mean": true,
+      "rows_with_a_worse_class_than_uniform": [],
+      "same_output": 11,
+      "worsened": 1
+    },
+    "256": {
+      "curriculum_better": false,
+      "decisive_improvements": 0,
+      "decisive_losses": 0,
+      "improved": 3,
+      "mean_paired_delta": {
+        "my-zh": 0.9359799040133667,
+        "zh-my": 0.9090410954419968
+      },
+      "not_negative_in_either_direction": true,
+      "positive_mean": true,
+      "rows_with_a_worse_class_than_uniform": [
+        "9d4dd51ace0c395d5ff72b33993a9a7a7f8bf91a5d3bd67e2d819093585c76f9"
+      ],
+      "same_output": 9,
+      "worsened": 3
+    }
+  },
+  "decision": {
+    "curriculum_adopted_over_uniform": false,
+    "improves_on_a0": {
+      "curriculum": false,
+      "uniform": false
+    },
+    "reading": "neither arm improves on the R5 candidate",
+    "reported": null,
+    "result_step": 256
+  },
+  "plain_continuation_reference": {
+    "arms": {
+      "curriculum-s192": {
+        "decisive_improvements": 2,
+        "decisive_losses": 2,
+        "improved": 10,
+        "mean_paired_delta": {
+          "my-zh": 3.131102757981166,
+          "zh-my": 3.499515693831658
+        },
+        "not_negative_in_either_direction": true,
+        "positive_mean": true,
+        "rows_with_a_worse_class_than_the_plain_continuation": [],
+        "same_output": 0,
+        "worsened": 4
+      },
+      "curriculum-s256": {
+        "decisive_improvements": 2,
+        "decisive_losses": 2,
+        "improved": 9,
+        "mean_paired_delta": {
+          "my-zh": 2.533074051735009,
+          "zh-my": 3.5812832834904853
+        },
+        "not_negative_in_either_direction": true,
+        "positive_mean": true,
+        "rows_with_a_worse_class_than_the_plain_continuation": [],
+        "same_output": 1,
+        "worsened": 4
+      },
+      "uniform-s192": {
+        "decisive_improvements": 1,
+        "decisive_losses": 2,
+        "improved": 9,
+        "mean_paired_delta": {
+          "my-zh": 1.2967086201645326,
+          "zh-my": 2.877030909827368
+        },
+        "not_negative_in_either_direction": true,
+        "positive_mean": true,
+        "rows_with_a_worse_class_than_the_plain_continuation": [],
+        "same_output": 1,
+        "worsened": 4
+      },
+      "uniform-s256": {
+        "decisive_improvements": 2,
+        "decisive_losses": 1,
+        "improved": 9,
+        "mean_paired_delta": {
+          "my-zh": 1.5970941477216423,
+          "zh-my": 2.6722421880484886
+        },
+        "not_negative_in_either_direction": true,
+        "positive_mean": true,
+        "rows_with_a_worse_class_than_the_plain_continuation": [],
+        "same_output": 1,
+        "worsened": 4
+      }
+    },
+    "generation_batch": "r38-r5-b01-generate-v3-s256",
+    "role": "the R5 recipe continued for the same number of updates from the same start; reported, no role in the rule",
+    "step": 256
+  },
+  "promotion_eligible": false,
+  "r5_best_generation": "r38-r5-b01-generate-v2-s128",
+  "reviewer": "agent; decoded source, reference and the BASE, B01 and K128 texts read for every row of the 128-step generation batch (cached decoder, own BASE control); Chinese judgements high confidence, Burmese judgements moderate confidence",
+  "rule": "docs/research/r38-r6/README.md, evaluation rule fixed on 2026-12-16 (select_stage.py)",
+  "stage_panel_sha256": "bfffed9c08aec5da5891254547f292ebe23e844d35f7b49427891ff47456ac0d",
+  "start_step": 128
+}

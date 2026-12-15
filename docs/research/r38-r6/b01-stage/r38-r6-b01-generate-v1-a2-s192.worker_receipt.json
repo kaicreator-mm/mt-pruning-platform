@@ -1,0 +1,38 @@
+{
+  "arm": "curriculum",
+  "arms": {
+    "B01": {
+      "capped": 0,
+      "chrfpp_mean": 22.908619624785167,
+      "eos": 16,
+      "generation_tokens_per_second": 2.914417737947809,
+      "rows": 16,
+      "seconds": 304.01151641199976
+    },
+    "BASE": {
+      "capped": 0,
+      "chrfpp_mean": 21.140262853606828,
+      "eos": 16,
+      "generation_tokens_per_second": 2.9295445436742806,
+      "rows": 16,
+      "seconds": 308.5842371990002
+    }
+  },
+  "batch": "r38-r6-b01-generate-v1-a2-s192",
+  "checkpoint_sha256": "a5e1f65f8a9ef4f8c85c39b99a8e90c623a23a3752833ff4521fd87d3db080ca",
+  "checkpoint_source": "r38-r6-b01-a2-curriculum-v1",
+  "checkpoint_source_commit": "04938929b91f3825da010ed0fdd7cd0844cfa05e",
+  "checkpoint_step": 192,
+  "decoder": "kv",
+  "grouped_experts": false,
+  "kv_generate_sha256": "bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb",
+  "memory": {
+    "allocated_peak_mib": 12499,
+    "reserved_peak_mib": 13094
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "phase": "generate",
+  "promotion_eligible": false,
+  "source_commit": "04938929b91f3825da010ed0fdd7cd0844cfa05e"
+}

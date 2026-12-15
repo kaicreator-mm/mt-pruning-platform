@@ -1,0 +1,68 @@
+# R38-R6 experience record: node A03 / B01, continued training of the R5 candidate with two
+# samplings. Neither arm improves on the R5 candidate; nothing is retained. Numbers are copied
+# from docs/research/r38-r6/b01-stage by gen_r6_stage_yaml.py.
+experiment_id: R38R6-A03-B01-STAGE-CONTINUED-TRAINING
+output_label: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
+dag_node: A03 / B01
+record_date: 2026-12-16
+hypothesis: "Continued training of the R5 candidate on its 110 ALT110 sources, each with its reference row and, where the K128 teacher answers differently, a teacher-token row, gives at 192 or 256 optimizer steps a checkpoint that improves on the R5 candidate under the rule fixed before any run; difficulty-weighted draws (curriculum) do this better than uniform draws."
+why_this_experiment: "R5 ended with a positive candidate at 128 steps whose seven remaining semantic errors are right for the K128 teacher. A01 maps them to content words; A03 ranks the training sources by difficulty under the candidate; B01 tests whether more supervised training, with the teacher tokens and with emphasis on the hard sources, moves the candidate."
+base_model_identity: {base: K64 Fusion Q4MP GGUF, base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170}
+code_commit:
+  trained_and_generated_source: 04938929b91f3825da010ed0fdd7cd0844cfa05e  # both arms and the four generation batches
+  analysis_and_selection_source: fb1cd21e379cc043f89b6d3f9f2bfdcea9ff6be7
+  selection_rule_source: "docs/research/r38-r6/README.md: evaluation rule fixed on 2026-12-16, clarified 2026-12-15 19:22Z (V100 time); path correction of select_stage.py in 4edb49e3 before any stage analysis ran"
+dataset_manifest:
+  scope: ALT110_CORE_LIMITED_TRAIN__OMNIL2L_EVAL_GROUPS_AS_REVEALED_DEV
+  r5_panel_sha256: 70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088
+  stage_panel: "v1, sha256 bfffed9c08aec5da5891254547f292ebe23e844d35f7b49427891ff47456ac0d, 172 training rows (110 reference rows, 62 K128 teacher-token rows); pools per direction my-zh normal 33 / persistent 22 / retention 12 / teacher-corrections 18, zh-my 33 / 20 / 14 / 20"
+  probe: 32 approved OmniL2L evaluation rows, never trained on
+  generation: the same 16 evaluation rows as the R5 ladder
+  independent_quality: false
+  raw_redistribution: "ALT and OmniL2L text remains on V100 and the Google Drive research space; GitHub keeps hashes, metrics and descriptions."
+trainable_parameters: 131072
+stage_config: {initial_optimizer_steps: 128, learning_rate_multiplier: 0.3, warmup_steps: 6, scheduler: cosine, checkpoint_interval: 64, gradient_accumulation: 4, seed: 42}
+start: {batch: r38-r5-b01-train-v8, step: 128, sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603, probe_reproduced: "max abs NLL difference 0.0"}
+arms:
+  - name: A1 uniform
+    batch: r38-r6-b01-a1-uniform-v1
+    status: {chain: CHAIN_TERMINAL, lease_wall_ms: 3576509, train_seconds: 12709.3, reserved_peak_mib: 13150, grouped_experts: true}
+    schedule: {micro_samples: 512, max_row_repeats: 4, origins: {"ALT_REFERENCE": 328, "K128_TEACHER_TOKENS": 184}, pools: {"my-zh:normal_translation": 100, "my-zh:persistent_errors": 66, "my-zh:retention": 36, "my-zh:teacher_corrections": 54, "zh-my:normal_translation": 97, "zh-my:persistent_errors": 59, "zh-my:retention": 41, "zh-my:teacher_corrections": 59}}
+    loss_blocks: {"129-160": 0.5794, "161-192": 0.6279, "193-224": 0.5784, "225-256": 0.6559}
+    gradient_norm_blocks: {"129-160": 0.9235, "161-192": 0.9766, "193-224": 1.0984, "225-256": 1.104}
+    probe_nll_vs_base: {start: {"my-zh": -5.98, "zh-my": -10.95}, 192: {"my-zh": -6.64, "zh-my": -12.48}, 256: {"my-zh": -6.98, "zh-my": -12.48}}
+    checkpoints:
+      - {step: 192, sha256: c589d4fdcb8b9a8fa25055d9ddb58d87cbd1c5b046078946e206caba0042f629, adapter_identity: cf64c12c83e35142a9035c55bd1f4f268230b9deaeef0d04cbc7446dbe2c0b44}
+      - {step: 256, sha256: 3d86504ef6a026f642ac7771e645bcf938da98fa8923e899479ee200bf51410f, adapter_identity: 9586c133ab80a63380c2a92d9dffc0acc43e31bbe7517fe15056732b7f50351e}
+    generation:
+      192: {batch: r38-r6-b01-generate-v1-a1-s192, lease_wall_ms: 642714, decoder: kv, paired: {"my_zh": {"B01": "15.054", "BASE": "13.922", "decisive_improved": 1, "improved": 4, "mean_paired_delta": "1.132", "paired_vs_a0": "-1.834", "same_output": 4, "worsened": 0}, "zh_my": {"B01": "27.381", "BASE": "28.358", "decisive_improved": 0, "improved": 2, "mean_paired_delta": "-0.223", "paired_vs_a0": "-0.423", "same_output": 3, "worsened": 2}}}
+      256: {batch: r38-r6-b01-generate-v1-a1-s256, lease_wall_ms: 635248, decoder: kv, paired: {"my_zh": {"B01": "15.355", "BASE": "13.922", "decisive_improved": 2, "improved": 4, "mean_paired_delta": "1.433", "paired_vs_a0": "-1.534", "same_output": 4, "worsened": 0}, "zh_my": {"B01": "28.500", "BASE": "28.358", "decisive_improved": 0, "improved": 4, "mean_paired_delta": "0.142", "paired_vs_a0": "-0.604", "same_output": 2, "worsened": 2}}}
+  - name: A2 curriculum
+    batch: r38-r6-b01-a2-curriculum-v1
+    status: {chain: CHAIN_TERMINAL, lease_wall_ms: 3568761, train_seconds: 12699.5, reserved_peak_mib: 13150, grouped_experts: true}
+    schedule: {micro_samples: 512, max_row_repeats: 5, origins: {"ALT_REFERENCE": 288, "K128_TEACHER_TOKENS": 224}, pools: {"my-zh:normal_translation": 64, "my-zh:persistent_errors": 90, "my-zh:retention": 38, "my-zh:teacher_corrections": 64, "zh-my:normal_translation": 64, "zh-my:persistent_errors": 90, "zh-my:retention": 38, "zh-my:teacher_corrections": 64}}
+    loss_blocks: {"129-160": 0.6428, "161-192": 0.6346, "193-224": 0.632, "225-256": 0.6985}
+    gradient_norm_blocks: {"129-160": 0.9719, "161-192": 1.0294, "193-224": 1.068, "225-256": 1.0595}
+    probe_nll_vs_base: {start: {"my-zh": -5.98, "zh-my": -10.95}, 192: {"my-zh": -6.93, "zh-my": -12.39}, 256: {"my-zh": -7.2, "zh-my": -12.39}}
+    checkpoints:
+      - {step: 192, sha256: a5e1f65f8a9ef4f8c85c39b99a8e90c623a23a3752833ff4521fd87d3db080ca, adapter_identity: 8b9c022b59cbcbda7217567b6446cf1a96d2c4cc1f1240ade03dfd7a967eae93}
+      - {step: 256, sha256: cbd86ca2d25332a894368d9696ea9d47c02dfbcf299b47b565733ba92257403b, adapter_identity: eaf0b0c3fb0e589753317dfb63a82bda2e9d8f66c643dc819e7c9cc457062add}
+    generation:
+      192: {batch: r38-r6-b01-generate-v1-a2-s192, lease_wall_ms: 631184, decoder: kv, paired: {"my_zh": {"B01": "16.889", "BASE": "13.922", "decisive_improved": 1, "improved": 4, "mean_paired_delta": "2.967", "paired_vs_a0": "0.000", "same_output": 4, "worsened": 0}, "zh_my": {"B01": "28.928", "BASE": "28.358", "decisive_improved": 0, "improved": 4, "mean_paired_delta": "0.570", "paired_vs_a0": "-0.176", "same_output": 3, "worsened": 1}}}
+      256: {batch: r38-r6-b01-generate-v1-a2-s256, lease_wall_ms: 643293, decoder: kv, paired: {"my_zh": {"B01": "16.291", "BASE": "13.922", "decisive_improved": 1, "improved": 3, "mean_paired_delta": "2.369", "paired_vs_a0": "-0.598", "same_output": 5, "worsened": 0}, "zh_my": {"B01": "27.997", "BASE": "28.358", "decisive_improved": 0, "improved": 3, "mean_paired_delta": "0.481", "paired_vs_a0": "0.281", "same_output": 3, "worsened": 1}}}
+pairings:
+  curriculum_vs_uniform: {"192": {"curriculum_better": false, "decisive_improvements": 0, "decisive_losses": 0, "improved": 3, "mean_paired_delta": {"my-zh": 1.8343941378166333, "zh-my": 0.6224847840042901}, "rows_with_a_worse_class_than_uniform": [], "same_output": 11, "worsened": 1}, "256": {"curriculum_better": false, "decisive_improvements": 0, "decisive_losses": 0, "improved": 3, "mean_paired_delta": {"my-zh": 0.9359799040133667, "zh-my": 0.9090410954419968}, "rows_with_a_worse_class_than_uniform": ["9d4dd51ace0c395d5ff72b33993a9a7a7f8bf91a5d3bd67e2d819093585c76f9"], "same_output": 9, "worsened": 3}}
+  plain_continuation: {generation_batch: r38-r5-b01-generate-v3-s256, step: 256, arms: {"curriculum-s192": {"decisive_improvements": 2, "decisive_losses": 2, "improved": 10, "mean_paired_delta": {"my-zh": 3.131102757981166, "zh-my": 3.499515693831658}, "same_output": 0, "worsened": 4}, "curriculum-s256": {"decisive_improvements": 2, "decisive_losses": 2, "improved": 9, "mean_paired_delta": {"my-zh": 2.533074051735009, "zh-my": 3.5812832834904853}, "same_output": 1, "worsened": 4}, "uniform-s192": {"decisive_improvements": 1, "decisive_losses": 2, "improved": 9, "mean_paired_delta": {"my-zh": 1.2967086201645326, "zh-my": 2.877030909827368}, "same_output": 1, "worsened": 4}, "uniform-s256": {"decisive_improvements": 2, "decisive_losses": 1, "improved": 9, "mean_paired_delta": {"my-zh": 1.5970941477216423, "zh-my": 2.6722421880484886}, "same_output": 1, "worsened": 4}}}
+selection: {"curriculum_adopted_over_uniform": false, "improves_on_a0": {"curriculum": false, "uniform": false}, "reading": "neither arm improves on the R5 candidate", "reported": null, "result_step": 256}
+semantic_review:
+  method: "16 revealed development rows, the same agent as the R5 ladder; texts read on V100 only; classes correct / minor / major; reviews bound to the redacted records by bind_review.py"
+  uniform_192: {classes: {"correct": 9, "major": 5, "minor": 2}, new_errors_vs_base: 0, rows_worse_than_a0: 0, identical_to_a0: 11}
+  uniform_256: {classes: {"correct": 10, "major": 4, "minor": 2}, new_errors_vs_base: 0, rows_worse_than_a0: 0, identical_to_a0: 9}
+  curriculum_192: {classes: {"correct": 9, "major": 5, "minor": 2}, new_errors_vs_base: 0, rows_worse_than_a0: 0, identical_to_a0: 10}
+  curriculum_256: {classes: {"correct": 9, "major": 5, "minor": 2}, new_errors_vs_base: 0, rows_worse_than_a0: 0, identical_to_a0: 10}
+  k128_teacher_same_rows: {my_zh: 19.539, zh_my: 30.437}
+  errors_fixed_by_any_checkpoint: "A1@256 fixes the garbled sofa loanword (row 8); A2 at both steps and A1@192 give the text of BASE on that row"
+  capped_generations: "A1@192 one row, A2@256 one row (a word repeated to the length cap), A1@256 and A2@192 none"
+reading: "With the teacher-token rows and a third of the R5 peak learning rate, 128 more updates no longer degrade the model as the plain continuation of the R5 recipe did (every checkpoint is above it), and they do not move it past the R5 candidate. The hard pool barely loses under a 35% draw share, and the errors that persist are content words the K64 does not know and the K128 gets right."
+limitations: "Sixteen revealed development pairs with one reference each; the reviewer is the agent that authored the R5 reviews; one seed; no independent quality set."
+gpu: {lease_of_180_minutes: "each arm and each generation fits one lease on the grouped path (about 60 and 11 minutes)", idle_window: "15 minutes after stage B while the first B02 capture was corrected"}

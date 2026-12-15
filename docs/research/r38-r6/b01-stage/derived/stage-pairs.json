@@ -1,0 +1,196 @@
+{
+  "pairings": {
+    "curriculum_vs_uniform": {
+      "192": {
+        "file": "pairwise-curriculum-s192-vs-uniform-s192.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 16.88875940731903,
+          "improved": 1,
+          "mean_paired_delta": 1.8343941378166333,
+          "pairs": 8,
+          "reference_mean_chrfpp": 15.054365269502396,
+          "robust_improvements": 0,
+          "robust_losses": 0,
+          "same_output": 7,
+          "unchanged": 7,
+          "worsened": 0
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 28.928479842251306,
+          "improved": 2,
+          "mean_paired_delta": 0.6224847840042901,
+          "pairs": 8,
+          "reference_mean_chrfpp": 27.38089966928179,
+          "robust_improvements": 0,
+          "robust_losses": 0,
+          "same_output": 4,
+          "unchanged": 4,
+          "worsened": 1
+        }
+      },
+      "256": {
+        "file": "pairwise-curriculum-s256-vs-uniform-s256.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 16.29073070107287,
+          "improved": 1,
+          "mean_paired_delta": 0.9359799040133667,
+          "pairs": 8,
+          "reference_mean_chrfpp": 15.354750797059506,
+          "robust_improvements": 0,
+          "robust_losses": 0,
+          "same_output": 6,
+          "unchanged": 6,
+          "worsened": 1
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 27.997120496237013,
+          "improved": 2,
+          "mean_paired_delta": 0.9090410954419968,
+          "pairs": 8,
+          "reference_mean_chrfpp": 28.50030972294316,
+          "robust_improvements": 0,
+          "robust_losses": 0,
+          "same_output": 3,
+          "unchanged": 3,
+          "worsened": 2
+        }
+      }
+    },
+    "versus_base_rules": {
+      "curriculum-s192": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+        "rule_2_no_new_semantic_error": "see the bound semantic review",
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      },
+      "curriculum-s256": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+        "rule_2_no_new_semantic_error": "see the bound semantic review",
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      },
+      "uniform-s192": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": false,
+        "rule_2_no_new_semantic_error": "see the bound semantic review",
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      },
+      "uniform-s256": {
+        "rule_1_delta_not_negative_in_both_directions_and_positive_mean": true,
+        "rule_2_no_new_semantic_error": "see the bound semantic review",
+        "rule_3_improved_pair_on_a_decisive_difference": true
+      }
+    },
+    "versus_plain_continuation": {
+      "curriculum-s192": {
+        "file": "pairwise-curriculum-s192-vs-plain-s256.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 16.88875940731903,
+          "improved": 4,
+          "mean_paired_delta": 3.131102757981166,
+          "pairs": 8,
+          "reference_mean_chrfpp": 13.757656649337862,
+          "robust_improvements": 0,
+          "robust_losses": 1,
+          "same_output": 0,
+          "unchanged": 1,
+          "worsened": 3
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 28.928479842251306,
+          "improved": 6,
+          "mean_paired_delta": 3.499515693831658,
+          "pairs": 8,
+          "reference_mean_chrfpp": 24.53115384128525,
+          "robust_improvements": 2,
+          "robust_losses": 1,
+          "same_output": 0,
+          "unchanged": 0,
+          "worsened": 1
+        }
+      },
+      "curriculum-s256": {
+        "file": "pairwise-curriculum-s256-vs-plain-s256.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 16.29073070107287,
+          "improved": 3,
+          "mean_paired_delta": 2.533074051735009,
+          "pairs": 8,
+          "reference_mean_chrfpp": 13.757656649337862,
+          "robust_improvements": 0,
+          "robust_losses": 1,
+          "same_output": 1,
+          "unchanged": 2,
+          "worsened": 3
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 27.997120496237013,
+          "improved": 6,
+          "mean_paired_delta": 3.5812832834904853,
+          "pairs": 8,
+          "reference_mean_chrfpp": 24.53115384128525,
+          "robust_improvements": 2,
+          "robust_losses": 1,
+          "same_output": 0,
+          "unchanged": 0,
+          "worsened": 1
+        }
+      },
+      "uniform-s192": {
+        "file": "pairwise-uniform-s192-vs-plain-s256.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 15.054365269502396,
+          "improved": 3,
+          "mean_paired_delta": 1.2967086201645326,
+          "pairs": 8,
+          "reference_mean_chrfpp": 13.757656649337862,
+          "robust_improvements": 0,
+          "robust_losses": 1,
+          "same_output": 1,
+          "unchanged": 2,
+          "worsened": 3
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 27.38089966928179,
+          "improved": 6,
+          "mean_paired_delta": 2.877030909827368,
+          "pairs": 8,
+          "reference_mean_chrfpp": 24.53115384128525,
+          "robust_improvements": 1,
+          "robust_losses": 1,
+          "same_output": 0,
+          "unchanged": 0,
+          "worsened": 1
+        }
+      },
+      "uniform-s256": {
+        "file": "pairwise-uniform-s256-vs-plain-s256.json",
+        "my-zh": {
+          "candidate_mean_chrfpp": 15.354750797059506,
+          "improved": 3,
+          "mean_paired_delta": 1.5970941477216423,
+          "pairs": 8,
+          "reference_mean_chrfpp": 13.757656649337862,
+          "robust_improvements": 0,
+          "robust_losses": 1,
+          "same_output": 1,
+          "unchanged": 2,
+          "worsened": 3
+        },
+        "zh-my": {
+          "candidate_mean_chrfpp": 28.50030972294316,
+          "improved": 6,
+          "mean_paired_delta": 2.6722421880484886,
+          "pairs": 8,
+          "reference_mean_chrfpp": 24.53115384128525,
+          "robust_improvements": 2,
+          "robust_losses": 0,
+          "same_output": 0,
+          "unchanged": 0,
+          "worsened": 1
+        }
+      }
+    }
+  },
+  "plain_continuation_generation": "r38-r5-b01-generate-v3-s256",
+  "plain_continuation_step": 256,
+  "promotion_eligible": false,
+  "tie_epsilon": 0.25
+}

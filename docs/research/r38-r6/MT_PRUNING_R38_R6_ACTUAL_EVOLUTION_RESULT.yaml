@@ -1,0 +1,90 @@
+# R38-R6 result, interim: nodes R00, A01, A02, A03 and B01 are done; B02 is running.
+# Nothing in R6 has replaced the R5 candidate so far. The gap to K128 is reported as it is.
+OUTPUT_LABEL: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
+as_of: "2026-12-15T22:10:00Z"
+status: R6_IN_PROGRESS_B01_DONE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_B02_RUNNING
+r5_inherited_results:
+  candidate: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
+  checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+  verdict: "positive against BASE by the three rules fixed on 2026-12-15; paired chrF++ +2.97 my-zh and +0.75 zh-my on the 16 development rows; the ladder ended at 256 steps; no checkpoint of the ladder displaced it"
+  evidence: docs/research/r38-r5/MT_PRUNING_R38_R5_ACTUAL_TRAINING_RESULT.yaml
+starting_model:
+  name: the R5 candidate (B01@128)
+  batch: r38-r5-b01-train-v8
+  checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+completed_nodes: [R00, A01, A02, A03, B01]
+running_nodes: [B02]
+evolution_round:
+  round: 1
+  node: A03 / B01
+  hypotheses:
+    - "A1 uniform: 128 more updates on the 110 sources with the K128 teacher-token rows, at a third of the R5 peak learning rate, give a checkpoint that improves on the R5 candidate"
+    - "A2 curriculum: drawing the hard sources more often does this better than uniform draws"
+  targeted_capability_gaps: "seven semantic errors of the R5 candidate on the 16 development rows that the K128 gets right: a front-bumper loanword taken for a place name, thigh as forearm, the phallus museum with female terms, an invented food name, boss as teacher, engagement as a marriage contract, a garbled sofa loanword"
+  training_samples: 1024   # 512 per arm
+  training_tokens: 78682   # 39499 (A1) and 39183 (A2) supervised this stage
+  optimizer_updates: 256   # 128 per arm
+  trainable_parameters: 131072
+  candidate_models:
+    - {arm: A1 uniform, step: 192, checkpoint_sha256: c589d4fdcb8b9a8fa25055d9ddb58d87cbd1c5b046078946e206caba0042f629, verdict: "not a positive candidate (zh-my below BASE by 0.22); against the R5 candidate -1.83 / -0.42"}
+    - {arm: A1 uniform, step: 256, checkpoint_sha256: 3d86504ef6a026f642ac7771e645bcf938da98fa8923e899479ee200bf51410f, verdict: "positive candidate; against the R5 candidate -1.53 / -0.60; fixes the sofa loanword, no new error; not retained"}
+    - {arm: A2 curriculum, step: 192, checkpoint_sha256: a5e1f65f8a9ef4f8c85c39b99a8e90c623a23a3752833ff4521fd87d3db080ca, verdict: "positive candidate; against the R5 candidate +0.00 / -0.18; not retained"}
+    - {arm: A2 curriculum, step: 256, checkpoint_sha256: cbd86ca2d25332a894368d9696ea9d47c02dfbcf299b47b565733ba92257403b, verdict: "positive candidate; against the R5 candidate -0.60 / +0.28; the sofa error is back and one generation is capped; not retained"}
+quality:
+  scope: "16 revealed development rows (8 per direction), greedy, cached decoder, each batch with its own BASE control; not independent quality"
+  original_k128: {my_zh: 19.539, zh_my: 30.437}
+  original_k64: {my_zh: 13.922, zh_my: 28.358}
+  r5_best: {my_zh: 16.889, zh_my: 29.104}
+  r6_current: {model: the R5 candidate, unchanged, my_zh: 16.889, zh_my: 29.104}
+  r6_best: {model: the R5 candidate, unchanged, my_zh: 16.889, zh_my: 29.104}
+  my_zh_delta: 0.0      # R6 current against the R5 best
+  zh_my_delta: 0.0
+  gap_to_k128: {my_zh: -2.651, zh_my: -1.332}
+  recovered_errors: 0   # in the retained model; A1@256 recovered one (the sofa loanword) and was not retained
+  new_errors: 0
+  severe_error_delta: 0
+  semantic_accuracy_16_rows:
+    BASE: {correct: 9, minor: 2, major: 5}
+    r5_candidate: {correct: 9, minor: 2, major: 5}
+    A1_at_192: {correct: 9, minor: 2, major: 5}
+    A1_at_256: {correct: 10, minor: 2, major: 4}
+    A2_at_192: {correct: 9, minor: 2, major: 5}
+    A2_at_256: {correct: 9, minor: 2, major: 5}
+    k128_teacher: {correct: 15, minor: 0, major: 1}
+architecture:
+  expert_configuration: "K64 Fusion (pruned Hy-MT3-30B, Q4MP GGUF, 11,294,002,976 bytes), unchanged"
+  adapter_configuration: "four-layer rank-8 attention-output Adapter, 131,072 parameters, at 128 optimizer steps (the R5 candidate)"
+  loop_configuration: none
+  engram_configuration: none
+resources:
+  model_size: {k64_gguf_bytes: 11294002976, adapter_checkpoint_bytes: 1632560, k128_teacher_gguf_bytes: 18236702240}
+  peak_vram: "13150 MiB reserved (grouped expert path)"
+  training_time: "25,409 s of optimizer work for both arms (12,709 s and 12,700 s; 26.5 s per update); 7,145 s of lease time"
+  inference_speed: "about 2.9 generated tokens per second with the cached decoder on the V100"
+conclusion:
+  supported_hypotheses: []
+  rejected_hypotheses:
+    - "A1 uniform continued training displaces the R5 candidate under the fixed rule"
+    - "A2 difficulty-weighted draws improve on the R5 candidate, or on the uniform arm"
+  retained_components: ["the R5 Adapter at 128 optimizer steps"]
+  removed_components: ["the four checkpoints of A1 and A2 (not adopted)"]
+  what_was_learned:
+    - "With the teacher-token rows and a third of the R5 peak learning rate, 128 more updates no longer degrade the model as the plain continuation of the R5 recipe did, and do not move it past the R5 candidate either."
+    - "The hard training sources barely lose under a 35% draw share; the errors that persist on the evaluation rows are content words the K64 does not know and the K128 gets right."
+    - "A CPU probe against the real files is not enough for a new server feature: one row can pass where most fail (see B02)."
+  next_experiments:
+    - "R38-R6 B02: output distillation from the K128 on the training sources, four arms (K1 teacher, R2 reference control, S3 teacher chosen by a digit attribute, M4 both), from the R5 candidate, under the rule fixed on 2026-12-15."
+experience_assets:
+  readme: docs/research/r38-r6/README.md
+  experience: [docs/research/r38-r6/experience/b01-stage-continued-training-20261216.yaml]
+  evidence: [docs/research/r38-r6/r00, docs/research/r38-r6/a01, docs/research/r38-r6/a02, docs/research/r38-r6/b01-stage-a, docs/research/r38-r6/b01-stage]
+code_commit:
+  stage_trained_and_generated_source: 04938929b91f3825da010ed0fdd7cd0844cfa05e
+  analysis_and_selection_source: fb1cd21e379cc043f89b6d3f9f2bfdcea9ff6be7
+  b02_source: ad9e22194e46e3931dabf37b5a44f83b7d05994a
+artifact_commit: "the commit that adds docs/research/r38-r6/b01-stage (named in the Issue #30 comment; a file cannot name its own commit)"
+drive_archive: "gdrive:MT-Pruning/R38-R6/B01-stage-v1/r38-r6-b01-stage-v1-raw.tar.gz (25 items, 13,278,475 bytes, sha256 504a90e645aaf91faff14ce389ecd0bfb49e91f3c04a7452471e8f6e054b1ef5, md5 2c2f73fdc73169553f6ae7bcfbd06a47)"
+remaining_blockers:
+  - "No independent quality set has been evaluated; all numbers are development-only."
+  - "16 development rows and one seed: no significance claim."
+  - "The teacher's distribution is available only at the positions where the server lists it, and it is nearly one-hot; B02 measures how much that adds."

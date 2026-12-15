@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: PREPARING. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: IN PROGRESS (2026-12-16): A02 and A03/B01 are done and change nothing in the model; B02 (distillation) is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -34,7 +34,7 @@ Z01 Convergence and experience
 - If R6 does not beat K128, report the real gap; the evaluation rule is not changed.
 - R5 experiments are not repeated and R5 success is not assumed.
 
-## State (2026-12-15)
+## State (2026-12-16)
 
 - R00 waits for the R5 128-step result and its evaluation. The R5 chain was interrupted by
   a host reboot and continued as `r38-r5-b01-train-v8` (see the R5 README).
@@ -81,8 +81,14 @@ Z01 Convergence and experience
   generation at 256 and 192 steps, then A2 curriculum and its generation. A first launch at
   19:00:30Z was stopped by the queue's own guard before any job, because the launcher did not
   pass the panel version; no lease was taken.
+- Stage B done (2026-12-16, source 04938929): both arms trained 128 updates in one lease each
+  and were generated at 192 and 256 steps; neither improves on the R5 candidate (result
+  below). The queue ended at 21:44:23Z; 34 s later the B02 preparation took the lease.
+- B02: the first capture batch failed on its first row (see Attempts) and ran again as
+  `r38-r6-b02-teacher-logprobs-v2` from 22:00:18Z; distillation panel v1 and the four arms
+  follow from the R5 candidate B01@128, the B01 result model.
 
-## A03 / B01 — continued fine-tuning of the R5 best model (stage A done 2026-12-16, stage B running)
+## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
 `scripts/r38_r6/b01/stage2_driver.py`, `stage_rows.py`, `stage2_worker.py`, `queue.sh`.
 
@@ -173,21 +179,121 @@ stage, bit for bit. A test also covers what a first lease would have hit: the fr
 identity in a checkpoint is process-specific, so a stage start written by another process
 is compared on its process-independent part.
 
+**Stage B result (2026-12-16).** **Neither arm improves on the R5 candidate. The B01 result
+model is the R5 candidate B01@128, unchanged; no checkpoint of either arm is retained.**
+Evidence: `b01-stage/` (derived results, the four bound reviews, receipts and checkpoints).
+Raw batches on V100 and in `gdrive:MT-Pruning/R38-R6/B01-stage-v1/` as
+`r38-r6-b01-stage-v1-raw.tar.gz` (25 items, 13,278,475 bytes, sha256 `504a90e6…`, md5
+`2c2f73fd…`, verified against the Drive copy).
+
+Training, 128 updates each in one lease (grouped expert path, 26.5 s per update, 12,709 s and
+12,699 s of training, 13,150 MiB reserved at peak; chain walls 3,576 s and 3,569 s):
+
+| Arm | Loss by block of 32 updates | Probe NLL vs BASE at the start | at 192 | at 256 |
+|---|---|---|---|---|
+| A1 uniform | 0.5794, 0.6279, 0.5784, 0.6559 | -5.98% / -10.95% | -6.64% / -12.48% | -6.98% / -12.48% |
+| A2 curriculum | 0.6428, 0.6346, 0.6320, 0.6985 | -5.98% / -10.95% | -6.93% / -12.39% | -7.20% / -12.39% |
+
+Checkpoints (sha256): A1 192 `c589d4fd…`, 256 `3d86504e…`; A2 192 `a5e1f65f…`, 256 `cbd86ca2…`.
+
+Generation on the fixed 16 rows, cached decoder, the batch's own BASE control (BASE text
+identical on all 16 rows in every batch; paired chrF++, my-zh / zh-my):
+
+| Checkpoint | chrF++ BASE | chrF++ arm | paired vs BASE | improved / worsened / same text vs BASE | paired vs A0 | improved / worsened / same text vs A0 | decisive vs A0 won / lost | classes correct / minor / major | new errors vs BASE | rules 1 / 2 / 3 | improves on A0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1 uniform @192 | 13.922 / 28.358 | 15.054 / 27.381 | +1.132 / -0.223 | 6 / 2 / 7 | -1.834 / -0.423 | 1 / 3 / 11 | 0 / 0 | 9 / 2 / 5 | 0 | no / yes / yes | no |
+| A1 uniform @256 | 13.922 / 28.358 | 15.355 / 28.500 | +1.433 / +0.142 | 8 / 2 / 6 | -1.534 / -0.604 | 2 / 5 / 9 | 0 / 0 | 10 / 2 / 4 | 0 | yes / yes / yes | no |
+| A2 curriculum @192 | 13.922 / 28.358 | 16.889 / 28.928 | +2.967 / +0.570 | 8 / 1 / 7 | +0.000 / -0.176 | 2 / 4 / 10 | 0 / 0 | 9 / 2 / 5 | 0 | yes / yes / yes | no |
+| A2 curriculum @256 | 13.922 / 28.358 | 16.291 / 27.997 | +2.369 / +0.481 | 6 / 1 / 8 | -0.598 / +0.281 | 1 / 4 / 10 | 0 / 0 | 9 / 2 / 5 | 0 | yes / yes / yes | no |
+
+A0 is the R5 candidate at 128 steps (16.889 / 29.104 on these rows). Paired deltas are taken
+over complete pairs, so the capped row of A2@256 (zh-my) is in no mean.
+
+| Comparison | step | paired my-zh | paired zh-my | improved / worsened / same text | decisive won / lost | rows with a worse class | stands |
+|---|---|---|---|---|---|---|---|
+| A2 against A1 | 192 | +1.834 | +0.622 | 3 / 1 / 11 | 0 / 0 | 0 | no |
+| A2 against A1 | 256 | +0.936 | +0.909 | 3 / 3 / 9 | 0 / 0 | 1 | no |
+| A1 against the plain continuation @256 | 192 | +1.297 | +2.877 | 9 / 4 / 1 | 1 / 2 | 0 | - |
+| A1 against the plain continuation @256 | 256 | +1.597 | +2.672 | 9 / 4 / 1 | 2 / 1 | 0 | - |
+| A2 against the plain continuation @256 | 192 | +3.131 | +3.500 | 10 / 4 / 0 | 2 / 2 | 0 | - |
+| A2 against the plain continuation @256 | 256 | +2.533 | +3.581 | 9 / 4 / 1 | 2 / 2 | 0 | - |
+
+**Reviews** (the same agent as the R5 ladder; sixteen revealed development pairs, one
+reference each; classes correct / minor / major):
+
+- A1 @256, 10 / 2 / 4: fixes the garbled sofa loanword that BASE and every earlier checkpoint
+  had (row 8), with no new error; four rows differ from A0 in wording only.
+- A1 @192, 9 / 2 / 5: the text of BASE on the sofa row; one capped generation that repeats a
+  word to the length cap (row 11).
+- A2 @256, 9 / 2 / 5: the sofa error is back as the text of BASE; one capped generation that
+  repeats a word for 'man' to the length cap (row 11); ten rows are identical to A0.
+- A2 @192, 9 / 2 / 5: no capped generation; the text of BASE on the sofa row; ten rows are
+  identical to A0.
+- No checkpoint has a new semantic error against BASE, and none has a row with a worse class
+  than A0. Six rows carry the same error in every arm as in BASE and A0 (front bumper, thigh
+  rendered as the forearm, phallus museum, burrito, boss, engagement).
+
+**Decision by the rule** (`selection.json`): `improves_on_a0` is false for both arms and the
+curriculum is not adopted; no arm is reported. Against the generation of the R5 candidate the
+paired chrF++ is negative in at least one direction for every checkpoint (A1@256 -1.534 /
+-0.604, A2@256 -0.598 / +0.281, A2@192 +0.000 / -0.176, A1@192 -1.834 / -0.423), and A1@192 is
+not a positive candidate (zh-my below BASE). A2 does not stand against A1: no decisive
+improvement at either update count, and one row of a worse class at 256.
+
+**Reading.**
+
+- With the teacher-token rows and the gentler stage schedule, 128 more updates no longer pull
+  the model down the way the plain continuation of the R5 recipe did: every checkpoint is
+  above that continuation (+1.30 to +3.58 in both directions). They do not move it past the R5
+  candidate either.
+- The curriculum drew the hard pool 35% of the time and its loss barely moved (my-zh
+  persistent errors 1.83 in the first half of the stage, 1.71 in the second; zh-my 0.50,
+  0.55). More exposure to the hard training sources does not fix the errors on the evaluation
+  rows. Those errors sit on content words (loanwords, a body part, a name), and the K128 gets
+  them right: the teacher is above the arm on 9 or 10 of the 16 rows for every checkpoint.
+- K128 on the same 16 rows: 19.539 / 30.437. The R5 candidate: 16.889 / 29.104 (gap -2.651 /
+  -1.332). The arms at 256: A1 15.355 / 28.500, A2 16.291 / 27.997. R6 has not closed any of
+  the gap to K128 at this node.
+
+One correction before the analysis ran (commit 4edb49e3, while A2 was still training): the
+committed `select_stage.py` read the versus files at the top of the derived directory where
+`analyze_stage.py` writes them next to the arm's paired files. The path was corrected and the
+unit-test layout with it; the rule is unchanged. A dry run of `analyze_stage.py` on the finished
+A1 batches confirmed the layout before the real analysis.
+
+What this means for R6: continued supervised training from the R5 candidate is exhausted at 128
+updates under both samplings. B02 changes the supervision (the teacher's own output and its
+distribution) rather than the sampling.
+
 ## B02 — selective multi-teacher distillation (designed 2026-12-15, before any run)
 
 Written at 20:28Z on 2026-12-15 (V100 time), while A2 was in its 9th update: no B02 batch had
 run and only the code named below existed.
 
 **Starting point S**: the result model of B01 under the rule above — the R5 candidate B01@128
-when no arm improves on it, otherwise the last checkpoint of the reported arm.
+when no arm improves on it, otherwise the last checkpoint of the reported arm. No arm did:
+**S is B01@128** (`r38-r5-b01-train-v8`, step 128, sha256 `5306c37f…`), and the arms train from
+it with checkpoints at 192 and 256.
 
 **Teachers.** Two, on the same 110 ALT110 training sources: the human reference (ALT), and the
 original K128, whose greedy output for every training prompt is captured once together with
-its distribution over the top-8 tokens at every position (`scripts/r38_r6/b02/teacher_logprobs.py`,
-batch `r38-r6-b02-teacher-logprobs-v1`; no development row is requested). The rows of the
-sources where the teacher differs from the reference are the teacher-token rows of the frozen
-stage panel v1 (the same 172 token records); a row that carries the teacher's tokens also
-carries that distribution.
+its distribution over the top-8 tokens (`scripts/r38_r6/b02/teacher_logprobs.py`, batch
+`r38-r6-b02-teacher-logprobs-v2`; no development row is requested). The rows of the sources
+where the teacher differs from the reference are the teacher-token rows of the frozen stage
+panel v1 (the same 172 token records); a row that carries the teacher's tokens also carries
+that distribution.
+
+What the server can give, learned from the first capture (see Attempts): the pinned llama-server
+lists a probability entry for a generated token only when the text is complete UTF-8 after it.
+A Chinese or Burmese character built from byte fragments leaves its fragments out of
+`completion_probabilities` while they stay in `tokens`. At those positions the teacher's token
+is all that is known, and it stands alone with all the mass; at the others the target is the
+teacher's top-8 distribution renormalized. The receipts and the panel count both kinds of
+position. The probabilities are the pre-sampling ones (`post_sampling_probs` is off), and
+under the greedy protocol the teacher is very confident: in a CPU check of 16 training rows
+the eight listed candidates carried 99.95% of the mass on average. The soft part of this
+distillation is therefore small, and K1 is read as "the teacher's tokens, plus what its
+distribution adds", not as soft distillation in general.
 
 **Supervision** (`scripts/r38_r6/b02/distill_driver.py`): a micro-sample is one forward pass with
 one or two terms — `translation` (response cross-entropy on the reference) and `distillation`
@@ -254,9 +360,17 @@ beats the single teacher. H-M4: mixing both teachers beats either.
   and reads the four hypotheses from the same facts (`selection.json`). Both were committed at
   4edb49e3, before any B02 generation existed.
 
-Run log: the preparation queue (`b02-prep`) was armed at 20:48:14Z on 2026-12-15 (V100
-time), waiting for the last generation batch of stage B; it takes the lease for the capture
-from source 5f85e478 and then builds distillation panel v1 on the CPU.
+Run log:
+- The preparation queue (`b02-prep`) was armed at 20:48:14Z on 2026-12-15 (V100 time) to wait
+  for the last generation batch of stage B, and re-armed twice while it waited, on corrected
+  sources (5f85e478, 10164316, fb1cd21e). A CPU dry run on the real 172 stage rows found one
+  more defect before the panel was frozen: a source's reference row and its teacher-token row
+  can sit in different pools, which the pool lookup refused (fixed in fb1cd21e).
+- Stage B's queue ended at 21:44:23Z; the capture took the lease at 21:44:57Z and failed at
+  21:45:22Z on its first row (Attempts). The parser was corrected, checked on real responses
+  of the pinned server on the CPU (16 rows, 1,424 positions), and the capture ran again as
+  `r38-r6-b02-teacher-logprobs-v2` from 22:00:18Z (source ad9e2219); two launch attempts
+  between them failed at start on a wrong working directory (no batch, no lease).
 
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
@@ -290,4 +404,5 @@ lease.
 
 | Batch | Stage | Error | GPU use | Resolution |
 |---|---|---|---|---|
+| `r38-r6-b02-teacher-logprobs-v1` | First capture of the K128 distributions (lease 21:44:57Z, source fb1cd21e) | `the server returned no probability for every generated token` on row 0 after 20 s of GPU work: the pinned llama-server keeps a generated token out of `completion_probabilities` when the text is incomplete UTF-8 after it (40 of the 82 tokens of that row); the capture required one entry per token. A CPU probe before the run had hit a row without such tokens | 20.7 s, no cache written, `CHAIN_FAILED_NO_REPLAY`; the identity is spent and its directory stays on V100 | Entries are aligned to token positions and a position the server leaves out carries the teacher's token alone (904baa9b); the parser was checked on 16 real rows on the CPU; rerun as `r38-r6-b02-teacher-logprobs-v2` |
 | `r38-r6-a02-teacher-v1` | CPU preflight before any lease (source `04d35a5d`) | The preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it (`shared lease held by another batch`) | none: no controller claim, no lease request, no lease-history record | Fixed in `d9076aac` (the preflight returns); the never-claimed directory was removed and its error log kept on V100 as `r38-r6-a02-teacher-v1.preflight-bug-20261215.worker_error.log` |

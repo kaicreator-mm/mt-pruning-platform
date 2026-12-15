@@ -30,55 +30,17 @@
       "zh-my": {
         "capped": 0,
         "digit_errors": 0,
-        "mean_chrfpp": 30.436633788500355,
+        "mean_chrfpp": 30.43663378850036,
         "mean_generated_tokens": 93.625,
         "rows": 8,
-        "tokens_per_second": 20.461071813772666
+        "tokens_per_second": 20.46107181377267
       }
     }
   },
   "generation": {
-    "r38-r5-b01-generate-v1": {
+    "r38-r6-b01-generate-v1-a1-s192": {
       "my-zh": {
-        "B01_mean_chrfpp": 15.897286519993932,
-        "BASE_mean_chrfpp": 16.043191601564033,
-        "b01_digit_errors": 0,
-        "base_digit_errors": 0,
-        "max_teacher_minus_base": 16.536105151344678,
-        "min_teacher_minus_base": -7.278853277593939,
-        "rows": 8,
-        "same_text_teacher_b01": 0,
-        "same_text_teacher_base": 0,
-        "teacher_above_b01": 5,
-        "teacher_above_base": 5,
-        "teacher_below_b01": 3,
-        "teacher_below_base": 3,
-        "teacher_capped": 0,
-        "teacher_digit_errors": 0,
-        "teacher_mean_chrfpp": 19.539466447285804
-      },
-      "zh-my": {
-        "B01_mean_chrfpp": 28.582354034807995,
-        "BASE_mean_chrfpp": 27.76795187785095,
-        "b01_digit_errors": 0,
-        "base_digit_errors": 0,
-        "max_teacher_minus_base": 11.849611308743217,
-        "min_teacher_minus_base": -10.052851525019182,
-        "rows": 8,
-        "same_text_teacher_b01": 0,
-        "same_text_teacher_base": 0,
-        "teacher_above_b01": 5,
-        "teacher_above_base": 5,
-        "teacher_below_b01": 3,
-        "teacher_below_base": 3,
-        "teacher_capped": 0,
-        "teacher_digit_errors": 0,
-        "teacher_mean_chrfpp": 30.436633788500355
-      }
-    },
-    "r38-r5-b01-generate-v2-s064": {
-      "my-zh": {
-        "B01_mean_chrfpp": 15.894958783479119,
+        "B01_mean_chrfpp": 15.054365269502396,
         "BASE_mean_chrfpp": 13.922162166844258,
         "b01_digit_errors": 0,
         "base_digit_errors": 0,
@@ -96,8 +58,8 @@
         "teacher_mean_chrfpp": 19.539466447285804
       },
       "zh-my": {
-        "B01_mean_chrfpp": 30.062551589478318,
-        "BASE_mean_chrfpp": 28.3583635403694,
+        "B01_mean_chrfpp": 27.38089966928179,
+        "BASE_mean_chrfpp": 28.358363540369403,
         "b01_digit_errors": 0,
         "base_digit_errors": 0,
         "max_teacher_minus_base": 11.849611308743217,
@@ -111,10 +73,48 @@
         "teacher_below_base": 3,
         "teacher_capped": 0,
         "teacher_digit_errors": 0,
-        "teacher_mean_chrfpp": 30.436633788500355
+        "teacher_mean_chrfpp": 30.43663378850036
       }
     },
-    "r38-r5-b01-generate-v2-s128": {
+    "r38-r6-b01-generate-v1-a1-s256": {
+      "my-zh": {
+        "B01_mean_chrfpp": 15.354750797059506,
+        "BASE_mean_chrfpp": 13.922162166844258,
+        "b01_digit_errors": 0,
+        "base_digit_errors": 0,
+        "max_teacher_minus_base": 19.160828613020882,
+        "min_teacher_minus_base": -7.278853277593939,
+        "rows": 8,
+        "same_text_teacher_b01": 0,
+        "same_text_teacher_base": 0,
+        "teacher_above_b01": 5,
+        "teacher_above_base": 5,
+        "teacher_below_b01": 3,
+        "teacher_below_base": 3,
+        "teacher_capped": 0,
+        "teacher_digit_errors": 0,
+        "teacher_mean_chrfpp": 19.539466447285804
+      },
+      "zh-my": {
+        "B01_mean_chrfpp": 28.50030972294316,
+        "BASE_mean_chrfpp": 28.358363540369403,
+        "b01_digit_errors": 0,
+        "base_digit_errors": 0,
+        "max_teacher_minus_base": 11.849611308743217,
+        "min_teacher_minus_base": -10.052851525019182,
+        "rows": 8,
+        "same_text_teacher_b01": 0,
+        "same_text_teacher_base": 0,
+        "teacher_above_b01": 5,
+        "teacher_above_base": 5,
+        "teacher_below_b01": 3,
+        "teacher_below_base": 3,
+        "teacher_capped": 0,
+        "teacher_digit_errors": 0,
+        "teacher_mean_chrfpp": 30.43663378850036
+      }
+    },
+    "r38-r6-b01-generate-v1-a2-s192": {
       "my-zh": {
         "B01_mean_chrfpp": 16.88875940731903,
         "BASE_mean_chrfpp": 13.922162166844258,
@@ -134,8 +134,8 @@
         "teacher_mean_chrfpp": 19.539466447285804
       },
       "zh-my": {
-        "B01_mean_chrfpp": 29.104415443376013,
-        "BASE_mean_chrfpp": 28.3583635403694,
+        "B01_mean_chrfpp": 28.928479842251306,
+        "BASE_mean_chrfpp": 28.358363540369403,
         "b01_digit_errors": 0,
         "base_digit_errors": 0,
         "max_teacher_minus_base": 11.849611308743217,
@@ -149,7 +149,45 @@
         "teacher_below_base": 3,
         "teacher_capped": 0,
         "teacher_digit_errors": 0,
-        "teacher_mean_chrfpp": 30.436633788500355
+        "teacher_mean_chrfpp": 30.43663378850036
+      }
+    },
+    "r38-r6-b01-generate-v1-a2-s256": {
+      "my-zh": {
+        "B01_mean_chrfpp": 16.29073070107287,
+        "BASE_mean_chrfpp": 13.922162166844258,
+        "b01_digit_errors": 0,
+        "base_digit_errors": 0,
+        "max_teacher_minus_base": 19.160828613020882,
+        "min_teacher_minus_base": -7.278853277593939,
+        "rows": 8,
+        "same_text_teacher_b01": 0,
+        "same_text_teacher_base": 0,
+        "teacher_above_b01": 4,
+        "teacher_above_base": 5,
+        "teacher_below_b01": 4,
+        "teacher_below_base": 3,
+        "teacher_capped": 0,
+        "teacher_digit_errors": 0,
+        "teacher_mean_chrfpp": 19.539466447285804
+      },
+      "zh-my": {
+        "B01_mean_chrfpp": 27.997120496237013,
+        "BASE_mean_chrfpp": 28.358363540369403,
+        "b01_digit_errors": 0,
+        "base_digit_errors": 0,
+        "max_teacher_minus_base": 11.849611308743217,
+        "min_teacher_minus_base": -10.052851525019182,
+        "rows": 8,
+        "same_text_teacher_b01": 0,
+        "same_text_teacher_base": 0,
+        "teacher_above_b01": 5,
+        "teacher_above_base": 5,
+        "teacher_below_b01": 3,
+        "teacher_below_base": 3,
+        "teacher_capped": 0,
+        "teacher_digit_errors": 0,
+        "teacher_mean_chrfpp": 30.43663378850036
       }
     }
   },
