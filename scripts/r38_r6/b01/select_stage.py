@@ -120,7 +120,7 @@ def select(out, a0_review, plain_review=None):
             if rules != dict(pairs['pairings']['versus_base_rules'][tag], **{RULE_2: rules[RULE_2]}):
                 raise ValueError('%s: the rules read here differ from stage_pairs.py' % tag)
             positive = bool(rules[RULE_1] and rules[RULE_2] and rules[RULE_3])
-            rows = analyze_run.load(out / ('versus-r5-best-%s.json' % tag))['rows']
+            rows = analyze_run.load(out / arm / ('versus-r5-best-%s.json' % tag))['rows']
             against = versus(generation['versus_r5_best'], rows)
             against['rows_with_a_worse_class_than_a0'] = worse_rows(classes(review), a0)
             improves[arm, step] = bool(positive and against['not_negative_in_either_direction']

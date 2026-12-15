@@ -78,7 +78,7 @@ def build(out, arms, a0_classes=None, plain=True):
                   {'checkpoint_sha256': sha('%s%d' % (arm, step)), 'directions': summary(base), 'rows': base})
             write(out, '%s/semantic-review-s%03d.json' % (arm, step),
                   review(generation, step, sha('%s%d' % (arm, step)), entry['classes'], entry['rule2']))
-            write(out, 'versus-r5-best-%s.json' % tag, {'rows': a0})
+            write(out, '%s/versus-r5-best-%s.json' % (arm, tag), {'rows': a0})
             results['generation'][tag] = {'generation_batch': generation, 'versus_base': summary(base),
                                           'versus_r5_best': summary(a0)}
             rules['versus_base_rules'][tag] = dict(

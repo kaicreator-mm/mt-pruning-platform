@@ -91,8 +91,11 @@ def arm(out, name, batches, base_probe, r5_best_probe):
     return summary
 
 
-def versus(out, name, step, r5_best, generation, panel_rows):
-    """Candidate against candidate: the arm checkpoint against the R5 best checkpoint."""
+def versus(out, name, step, reference, generation, panel_rows, *, label='r5-best', key='r5_best',
+          baseline='R5 best checkpoint, same decoder family'):
+    """Candidate against candidate: an arm checkpoint against the generation of an earlier
+    checkpoint (the R5 candidate for the stage, the B01 result model for the distillation arms)."""
+    r5_best = reference
     reference_rows = [load(r5_best / 'B01' / ('gen-%02d.result.json' % i)) for i in range(16)]
     candidate_rows = [load(generation / 'B01' / ('gen-%02d.result.json' % i)) for i in range(16)]
     receipt = load(generation / 'worker_receipt.json')
@@ -121,7 +124,7 @@ def versus(out, name, step, r5_best, generation, panel_rows):
         eligible = [r['delta'] for r in subset if r['complete_pair']]
         summary[direction] = {
             'pairs': len(subset),
-            'r5_best_mean_chrfpp': sum(r['base_chrfpp'] for r in subset) / len(subset),
+            '%s_mean_chrfpp' % key: sum(r['base_chrfpp'] for r in subset) / len(subset),
             'arm_mean_chrfpp': sum(r['b01_chrfpp'] for r in subset) / len(subset),
             'mean_paired_delta': sum(eligible) / len(eligible) if eligible else None,
             'improved': sum(r['complete_pair'] and r['delta'] > 0 for r in subset),
@@ -129,15 +132,15 @@ def versus(out, name, step, r5_best, generation, panel_rows):
             'unchanged': sum(r['complete_pair'] and r['delta'] == 0 for r in subset),
             'same_output': sum(r['same_output'] for r in subset),
             'robust_differences': sum(bool(r['first_difference'] and r['first_difference']['robust']) for r in subset)}
-    analyze_run.dump(out, 'versus-r5-best-%s-v100-only.json' % name, [
+    analyze_run.dump(out, 'versus-%s-%s-v100-only.json' % (label, name), [
         {'index': r['index'], 'direction': r['direction'], 'token_record_sha256': r['token_record_sha256'],
-         'r5_best': reference_rows[i]['hypothesis'], 'arm': candidate_rows[i]['hypothesis'],
+         key: reference_rows[i]['hypothesis'], 'arm': candidate_rows[i]['hypothesis'],
          'reference': panel_rows[i]['reference']}
         for i, r in enumerate(records)])
-    analyze_run.dump(out, 'versus-r5-best-%s.json' % name, {
+    analyze_run.dump(out, 'versus-%s-%s.json' % (label, name), {
         'generation_batch': generation.name, 'checkpoint_step': receipt['checkpoint_step'],
         'checkpoint_sha256': receipt['checkpoint_sha256'], 'arm': receipt.get('arm'),
-        'baseline': 'R5 best checkpoint, same decoder family', 'directions': summary, 'rows': records})
+        'baseline': baseline, 'directions': summary, 'rows': records})
     return summary
 
 
