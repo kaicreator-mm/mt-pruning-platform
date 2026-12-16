@@ -38,6 +38,7 @@ INDEX = ROOT / 'r38-r4-m02-memory-v1-01/worker/hierarchical-index.json'
 INDEX_SHA256 = 'cc1eb078926021fcc2c54b0cd42776af9b982a3d3501a5920813e61fe9414509'
 MEMORY_MODULE_SHA256 = 'e718c14593558dfb145689f4846043111401ffd270263642e572f09f949f3b0a'
 CHECK_BATCH = 'r38-r6-1-memory-check-v%d'
+OFF_CHECK_BATCH = 'r38-r6-1-memory-off-check-v%d'
 GENERATE_BATCH = {'n01': 'r38-r6-1-n01-generate-v%d', 'n02': 'r38-r6-1-n02-generate-v%d',
                   'n03': 'r38-r6-1-n03-generate-v%d'}
 CHECK_STEPS = 24
@@ -271,6 +272,24 @@ def check_rows(rows):
     return chosen
 
 
+def check_configurations(scope, zero, recovered):
+    """Full memory validation, or only the ordinary decoder used by N03 prompt hints."""
+    configurations = [('off_base', None, None), ('zero_adapter', zero, None),
+                      ('off_recovered', recovered, None),
+                      ('prompt_base', None, 'prompt'), ('prompt_recovered', recovered, 'prompt'),
+                      ('source_base', None, 'source'), ('source_recovered', recovered, 'source')]
+    return configurations[:3] if scope == 'off' else configurations
+
+
+def off_report_pass(report):
+    """Off-only evidence, never a filtered pass of a failed full source-memory check."""
+    return (report.get('check_scope') == 'off' and report.get('zero_adapter_equals_base') is True
+            and report.get('configurations') == ['off_base', 'zero_adapter', 'off_recovered']
+            and len(report.get('reports', [])) == 12
+            and all(r['configuration'] in report['configurations'] and r['status'] in ACCEPTED
+                    for r in report['reports']))
+
+
 def worker_check(args, out):
     """GPU: full-prefix and cached outputs on real rows, for every runtime path used later."""
     import torch
@@ -289,10 +308,7 @@ def worker_check(args, out):
         stage2_worker.guard(args.batch)()
 
     reports, baseline_ids = [], {}
-    configurations = [('off_base', None, None), ('zero_adapter', zero, None),
-                      ('off_recovered', recovered, None),
-                      ('prompt_base', None, 'prompt'), ('prompt_recovered', recovered, 'prompt'),
-                      ('source_base', None, 'source'), ('source_recovered', recovered, 'source')]
+    configurations = check_configurations(args.check_scope, zero, recovered)
     for name, adapter, arm in configurations:
         for index, row in enumerate(rows):
             decision = {'enabled': True, 'reason': 'real_row_config_check'} if arm else {
@@ -327,16 +343,21 @@ def worker_check(args, out):
                             'max_abs_logit_diff': max((p['max_abs_logit_diff'] for p in report['logit_probes']),
                                                       default=None)})
             print(json.dumps({'memory_check': name, 'row': index, 'status': report['status']}), flush=True)
-    status = ('MEMORY_KV_CHECK_PASS' if all(r['status'] in ACCEPTED for r in reports)
-              else 'MEMORY_KV_CHECK_FAILED')
+    passed = all(r['status'] in ACCEPTED for r in reports)
+    if args.check_scope == 'off':
+        status = 'MEMORY_OFF_KV_CHECK_PASS' if passed else 'MEMORY_OFF_KV_CHECK_FAILED'
+    else:
+        status = 'MEMORY_KV_CHECK_PASS' if passed else 'MEMORY_KV_CHECK_FAILED'
     report = {'status': status, 'batch': args.batch, 'source_commit': args.source_commit,
+              'check_scope': args.check_scope,
               'panel_sha256': panel_report['panel_sha256'], 'start_checkpoint': start,
               'ngram_sha256': NGRAM_SHA256, 'kv_generate_sha256': l02_worker.sha256_file(R5 / 'kv_generate.py'),
               'check_steps': CHECK_STEPS, 'configurations': [c[0] for c in configurations],
               'zero_adapter_equals_base': True, 'reports': reports, 'promotion_eligible': False}
     write_new(out / 'memory-check.json', report)
     receipt = {'batch': args.batch, 'phase': 'check', 'source_commit': args.source_commit,
-               'status': status, 'panel_sha256': panel_report['panel_sha256'],
+               'status': status, 'check_scope': args.check_scope,
+               'panel_sha256': panel_report['panel_sha256'],
                'memory_check_sha256': l02_worker.sha256_file(out / 'memory-check.json'),
                'start_checkpoint_sha256': start['sha256'], 'ngram_sha256': NGRAM_SHA256,
                'kv_generate_sha256': report['kv_generate_sha256'],
@@ -362,6 +383,22 @@ def validated_check(version, panel_sha256, start_sha256):
         raise RuntimeError('the memory runtime check does not cover this panel, start and code')
     return {'batch': source.name, 'receipt_sha256': chain['worker_receipt_sha256'],
             'status': receipt['status']}
+
+
+def validated_off_check(version, panel_sha256, start_sha256):
+    """Terminal off-only evidence for N03, which uses no N-gram residual."""
+    source = ROOT / (OFF_CHECK_BATCH % version)
+    chain = json.loads(source.with_name(source.name + '.chain_receipt.json').read_bytes())
+    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
+    report = json.loads((source / 'memory-check.json').read_bytes())
+    if (chain.get('status') != 'CHAIN_TERMINAL' or receipt['status'] != 'MEMORY_OFF_KV_CHECK_PASS'
+            or receipt['memory_check_sha256'] != l02_worker.sha256_file(source / 'memory-check.json')
+            or report['panel_sha256'] != panel_sha256 or report['start_checkpoint']['sha256'] != start_sha256
+            or report['kv_generate_sha256'] != l02_worker.sha256_file(R5 / 'kv_generate.py')
+            or not off_report_pass(report)):
+        raise RuntimeError('the ordinary decoder check does not cover this panel, start and code')
+    return {'batch': source.name, 'receipt_sha256': chain['worker_receipt_sha256'],
+            'status': receipt['status'], 'check_scope': 'off'}
 
 
 def summarize_generation(records):
@@ -455,7 +492,8 @@ def worker(args):
 
 def resolve_batch(args):
     if args.phase == 'check':
-        return CHECK_BATCH % args.version
+        template = OFF_CHECK_BATCH if getattr(args, 'check_scope', 'full') == 'off' else CHECK_BATCH
+        return template % args.version
     return GENERATE_BATCH[args.experiment] % args.version
 
 
@@ -485,6 +523,7 @@ def controller(args):
                '--kill-after=10s', '%ds' % args.timeout_s, str(l02_worker.WORKER_PY_GPU), '-B',
                str(Path(__file__).resolve()), 'worker', '--phase', args.phase,
                '--experiment', args.experiment, '--source-commit', args.source_commit,
+               '--check-scope', args.check_scope,
                '--version', str(args.version), '--panel-version', str(args.panel_version),
                '--check-version', str(args.check_version),
                '--start-batch', args.start_batch, '--start-step', str(args.start_step)]
@@ -523,6 +562,7 @@ def main():
     for name in ('preflight', 'controller', 'worker'):
         p = sub.add_parser(name)
         p.add_argument('--phase', default='generate', choices=('check', 'generate'))
+        p.add_argument('--check-scope', default='full', choices=('full', 'off'))
         p.add_argument('--experiment', default='n01', choices=('n01', 'n02', 'n03'))
         p.add_argument('--source-commit', required=True)
         p.add_argument('--version', type=int, default=1)

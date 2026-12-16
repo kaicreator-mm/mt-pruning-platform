@@ -32,6 +32,9 @@ class WorkerTests(unittest.TestCase):
     def test_batch_identities(self):
         self.assertEqual(memory_worker.resolve_batch(SimpleNamespace(phase='check', version=2, experiment='n01')),
                          'r38-r6-1-memory-check-v2')
+        self.assertEqual(memory_worker.resolve_batch(
+            SimpleNamespace(phase='check', version=2, experiment='n03', check_scope='off')),
+            'r38-r6-1-memory-off-check-v2')
         for experiment in ('n01', 'n02', 'n03'):
             self.assertEqual(memory_worker.resolve_batch(
                 SimpleNamespace(phase='generate', version=1, experiment=experiment)),
@@ -74,6 +77,27 @@ class WorkerTests(unittest.TestCase):
                          [('my-zh', 10), ('my-zh', 100), ('zh-my', 20), ('zh-my', 80)])
         self.assertTrue(all(r['generation_cap'] == memory_worker.CHECK_STEPS for r in chosen))
         self.assertEqual(rows[0]['generation_cap'] if 'generation_cap' in rows[0] else None, None)
+
+    def test_off_scope_is_ordinary_decoder_only(self):
+        zero, recovered = object(), object()
+        off = memory_worker.check_configurations('off', zero, recovered)
+        full = memory_worker.check_configurations('full', zero, recovered)
+        self.assertEqual([c[0] for c in off], ['off_base', 'zero_adapter', 'off_recovered'])
+        self.assertEqual(len(full), 7)
+        names = [c[0] for c in off]
+        reports = [{'configuration': name, 'status': 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'}
+                   for name in names for _ in range(4)]
+        report = {'check_scope': 'off', 'zero_adapter_equals_base': True,
+                  'configurations': names, 'reports': reports}
+        self.assertTrue(memory_worker.off_report_pass(report))
+        self.assertFalse(memory_worker.off_report_pass(dict(report, check_scope='full')))
+        self.assertFalse(memory_worker.off_report_pass(dict(report, zero_adapter_equals_base=False)))
+        failed = dict(report, reports=[dict(reports[0], status='KV_CACHE_DIVERGENCE_DO_NOT_USE')] + reports[1:])
+        self.assertFalse(memory_worker.off_report_pass(failed))
+        source = dict(report, configurations=names + ['source_base'],
+                      reports=reports + [{'configuration': 'source_base',
+                                          'status': 'KV_CACHE_DIVERGENCE_DO_NOT_USE'}])
+        self.assertFalse(memory_worker.off_report_pass(source))
 
     def test_generation_summary_has_no_text(self):
         records = [{'generated_tokens': 4, 'elapsed_seconds': 2.0, 'eos': True, 'capped': False,

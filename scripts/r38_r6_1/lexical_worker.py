@@ -94,7 +94,7 @@ def worker_n03_generate(args, out):
     recovered = eval_worker.loaded_adapter(state)
     model = stage2_worker.build_model(args.grouped)
     score = b01_worker.score_factory(b01_worker.load_tokenizer(b01_worker.load_panel()[1]))
-    check_pass = memory_worker.validated_check(
+    check_pass = memory_worker.validated_off_check(
         args.check_version, panel_report['panel_sha256'], start['sha256'])
 
     def check():
