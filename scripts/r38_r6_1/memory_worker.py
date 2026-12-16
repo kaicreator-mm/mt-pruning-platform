@@ -281,6 +281,12 @@ def check_configurations(scope, zero, recovered):
     return configurations[:3] if scope == 'off' else configurations
 
 
+def check_status(scope, passed):
+    if scope == 'off':
+        return 'MEMORY_OFF_KV_CHECK_PASS' if passed else 'MEMORY_OFF_KV_CHECK_FAILED'
+    return 'MEMORY_KV_CHECK_PASS' if passed else 'MEMORY_KV_CHECK_FAILED'
+
+
 def off_report_pass(report):
     """Off-only evidence, never a filtered pass of a failed full source-memory check."""
     return (report.get('check_scope') == 'off' and report.get('zero_adapter_equals_base') is True
@@ -344,10 +350,7 @@ def worker_check(args, out):
                                                       default=None)})
             print(json.dumps({'memory_check': name, 'row': index, 'status': report['status']}), flush=True)
     passed = all(r['status'] in ACCEPTED for r in reports)
-    if args.check_scope == 'off':
-        status = 'MEMORY_OFF_KV_CHECK_PASS' if passed else 'MEMORY_OFF_KV_CHECK_FAILED'
-    else:
-        status = 'MEMORY_KV_CHECK_PASS' if passed else 'MEMORY_KV_CHECK_FAILED'
+    status = check_status(args.check_scope, passed)
     report = {'status': status, 'batch': args.batch, 'source_commit': args.source_commit,
               'check_scope': args.check_scope,
               'panel_sha256': panel_report['panel_sha256'], 'start_checkpoint': start,
@@ -366,7 +369,7 @@ def worker_check(args, out):
                           'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
                'promotion_eligible': False}
     write_new(out / 'worker_receipt.json', receipt)
-    if status != 'MEMORY_KV_CHECK_PASS':
+    if not passed:
         raise RuntimeError('memory cached decoder is not qualified on the real rows')
     return receipt
 

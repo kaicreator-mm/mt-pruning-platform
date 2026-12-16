@@ -84,6 +84,9 @@ class WorkerTests(unittest.TestCase):
         full = memory_worker.check_configurations('full', zero, recovered)
         self.assertEqual([c[0] for c in off], ['off_base', 'zero_adapter', 'off_recovered'])
         self.assertEqual(len(full), 7)
+        self.assertEqual(memory_worker.check_status('off', True), 'MEMORY_OFF_KV_CHECK_PASS')
+        self.assertEqual(memory_worker.check_status('off', False), 'MEMORY_OFF_KV_CHECK_FAILED')
+        self.assertEqual(memory_worker.check_status('full', True), 'MEMORY_KV_CHECK_PASS')
         names = [c[0] for c in off]
         reports = [{'configuration': name, 'status': 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'}
                    for name in names for _ in range(4)]
