@@ -700,7 +700,7 @@ the comparison with S uses `r38-r5-b01-generate-v2-s128` and the fixed tie epsil
 
 ### Evidence and archive
 
-- GitHub: `docs/research/r38-r6/b03/arms/` (62 redacted files: actual results, selection,
+- GitHub: `docs/research/r38-r6/b03/arms/` (58 redacted files: actual results, selection,
   bound semantic reviews, pairwise comparisons, training steps, receipts, reference pass,
   preflight and six checkpoints) and the three teacher comparisons in
   `docs/research/r38-r6/a01/`. Experience: `experience/b03-preference-20261216.yaml`.

@@ -116,7 +116,7 @@ conclusion:
   next_experiments:
     - "R38-R6 F01 on the existing independent Fresh and Retention assets; protected Final sets remain unopened and no F01 result returns to training."
     - "R38-R6.1 N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 only on positive evidence."
-issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7762608296"
+issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7769690370"
 experience_assets:
   readme: docs/research/r38-r6/README.md#b03-result--contrastive-margin-and-bounded-dpo-done-2026-12-16
   experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml, docs/research/r38-r6/experience/b03-preference-20261216.yaml]
@@ -129,7 +129,7 @@ code_commit:
   preference_analysis_correction: 07bc4e565b35b90f6bb76e71ec51358bdf1ca457
   generation_wrapper: 865cd8fd3782307f792c89aaa0c618622a5ac988
   moecheck: d3db2bf95340564367f0c191a068244385576dce
-artifact_commit: "the commit that adds docs/research/r38-r6/b03/arms and the B03 result records (named in the Issue #30 comment; a file cannot name its own commit)"
+artifact_commit: adf3b1bae2a5401b080209bebaafe6e54f60f3d1
 drive_archive: "gdrive:MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz (18,866,799 bytes, sha256 57b0c6b9e873ee081073d27ffd932a83f10d7d4c2c58e65b580aa711c989f2a8, md5 216a78bca2b26ac8d5f2c0f73db07655 verified)"
 remaining_blockers:
   - "No independent quality set has been evaluated yet; all current numbers are development-only."
