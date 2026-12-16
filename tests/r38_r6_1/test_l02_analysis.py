@@ -58,6 +58,8 @@ class AnalysisTests(unittest.TestCase):
         rows = [row('my-zh', 0), row('my-zh', 1), row('zh-my', 2), row('zh-my', 3)]
         result = l02_analyze.derive(rows, outputs())
         self.assertTrue(result['mechanical_gate']['eligible'])
+        self.assertEqual(result['row_count'], 4)
+        self.assertIsInstance(result['rows'], list)
         losing = l02_analyze.derive(rows, outputs(score=11))
         self.assertFalse(losing['mechanical_gate']['eligible'])
 

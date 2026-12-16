@@ -58,7 +58,7 @@ def derive(rows, outputs):
         gate[name] = {'eligible': bool(eligible), 'basis': {
             direction: per['all:' + direction] for direction in analyze_memory.DIRECTIONS}}
     eligible = all(item['eligible'] for item in gate.values())
-    return {'scores': scores, 'paired': pairs, 'rows': table,
+    return {'scores': scores, 'paired': pairs, 'row_count': len(rows), 'rows': table,
             'mechanical_gate': {'eligible': eligible, 'comparisons': gate,
                                 'semantic_review_required': True, 'adopted': False}}
 
@@ -97,7 +97,7 @@ def main():
                   panel_sha256=panel_report['panel_sha256'], generation_batch=batch,
                   generation_receipt_sha256=chain['worker_receipt_sha256'],
                   start_checkpoint=receipt['start_checkpoint'],
-                  config_sha256=receipt['config_sha256'], rows=len(rows),
+                  config_sha256=receipt['config_sha256'], row_count=len(rows),
                   optimizer_updates_per_arm=32, promotion_eligible=False)
     out.mkdir(mode=0o700)
     analyze_run.dump(out, 'actual-results.json', result)
