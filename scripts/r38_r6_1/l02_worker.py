@@ -54,7 +54,7 @@ def validated_check(version, start_sha256, source_commit=None):
     return {'batch': source.name, 'receipt_sha256': chain['worker_receipt_sha256']}
 
 
-def trained_checkpoint(arm, step, version, start, r5_manifest, source_commit=None):
+def trained_checkpoint(arm, step, version, start, r5_manifest):
     import l02_adapter
     import real_driver
     source = ROOT / (l02_rows.TRAIN_BATCH % version)
@@ -75,10 +75,10 @@ def trained_checkpoint(arm, step, version, start, r5_manifest, source_commit=Non
             or payload['start_checkpoint_sha256'] != start['sha256']
             or payload['r5_training_manifest_sha256'] != r5_manifest
             or payload['config_sha256'] != l02_rows.config_sha256()
-            or (source_commit is not None and payload['source_commit'] != source_commit)
+            or payload['source_commit'] != receipt['source_commit']
             or payload['adapter_identity'] != record['adapter_identity']):
         raise RuntimeError('L02 checkpoint identity mismatch')
-    adapter = l02_adapter.StateDeltaAdapter(payload['adapter']['down.weight'].shape[0],
+    adapter = l02_adapter.StateDeltaAdapter(payload['adapter']['down.weight'].shape[1],
                                             l02_rows.RANK, l02_rows.BOUND).to('cuda')
     adapter.load_state_dict(payload['adapter'])
     if real_driver._adapter_identity(adapter) != record['adapter_identity']:
@@ -223,9 +223,9 @@ def worker_generate(args, out):
     decode, experts = memory_worker.model_extras()
     score = b01_worker.score_factory(b01_worker.load_tokenizer(b01_worker.load_panel()[1]))
     adapters = {'direct': trained_checkpoint('direct', 32, args.train_version, start,
-                                             r5_report['panel_sha256'], args.source_commit)[0],
+                                             r5_report['panel_sha256'])[0],
                 'recurrent': trained_checkpoint('recurrent', 32, args.train_version, start,
-                                                r5_report['panel_sha256'], args.source_commit)[0]}
+                                                r5_report['panel_sha256'])[0]}
     rows = [row for row in panel['rows'] if row['screen']]
     summaries = {}
     for arm in ('r5', 'direct', 'recurrent'):
