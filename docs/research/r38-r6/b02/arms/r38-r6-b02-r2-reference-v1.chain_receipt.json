@@ -1,0 +1,54 @@
+{
+  "arm": "reference",
+  "batch": "r38-r6-b02-r2-reference-v1",
+  "claim_utc": "2026-12-15T23:48:53Z",
+  "host_boot_utc": "2026-12-16T02:41:08Z",
+  "interrupted_by": "HOST_REBOOT",
+  "label": "MT_PRUNING_R38_R6_B02_TRAIN",
+  "lease_acquire": {
+    "batch": "r38-r6-b02-r2-reference-v1",
+    "event": "acquire",
+    "gpu_used_mib": 0,
+    "holder": "mt-r38r6-b01-local",
+    "kind": "gpu",
+    "load1": 1.52,
+    "max_minutes": 170,
+    "mt_procs": 0,
+    "mt_units": "",
+    "project": "mt-pruning-platform",
+    "time": "2026-12-15T23:48:53Z",
+    "unit": "r38-r6-b02-r2-reference-v1"
+  },
+  "note": "controller and worker died with the host; run files untouched",
+  "phase": "train",
+  "release": null,
+  "return_code": null,
+  "source_commit": "96020b99bd0b7d87de191e12f682dd43b5db61f5",
+  "stale_lease": {
+    "acquired_utc": "2026-12-15T23:48:53Z",
+    "batch": "r38-r6-b02-r2-reference-v1",
+    "deadline_utc": "2026-12-16T02:38:53Z",
+    "format": "v100-shared-lease/1",
+    "holder": "mt-r38r6-b01-local",
+    "kind": "gpu",
+    "locks_held": [
+      "shared",
+      "mt-pipeline",
+      "mt-batch",
+      "akg-manual-full"
+    ],
+    "max_minutes": 170,
+    "precheck": {
+      "free_bytes": 111255592960,
+      "gpu_apps": 0,
+      "gpu_used_mib": 0,
+      "load1": 1.52,
+      "mt_procs": 0,
+      "mt_units": ""
+    },
+    "project": "mt-pruning-platform",
+    "unit": "r38-r6-b02-r2-reference-v1"
+  },
+  "status": "CHAIN_FAILED_NO_REPLAY",
+  "worker_receipt_sha256": null
+}

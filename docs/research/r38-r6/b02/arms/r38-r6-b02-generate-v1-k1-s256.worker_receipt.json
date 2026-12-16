@@ -1,0 +1,38 @@
+{
+  "arm": "teacher",
+  "arms": {
+    "B01": {
+      "capped": 0,
+      "chrfpp_mean": 22.01062565213986,
+      "eos": 16,
+      "generation_tokens_per_second": 2.9171064883442033,
+      "rows": 16,
+      "seconds": 311.27494594599557
+    },
+    "BASE": {
+      "capped": 0,
+      "chrfpp_mean": 21.140262853606828,
+      "eos": 16,
+      "generation_tokens_per_second": 2.9035528133477344,
+      "rows": 16,
+      "seconds": 311.3470340979984
+    }
+  },
+  "batch": "r38-r6-b02-generate-v1-k1-s256",
+  "checkpoint_sha256": "27745911a1553760639408d6bd22a4e1eec1a90825f8c7cc9bf8b48cb736ef4d",
+  "checkpoint_source": "r38-r6-b02-k1-teacher-v1",
+  "checkpoint_source_commit": "96020b99bd0b7d87de191e12f682dd43b5db61f5",
+  "checkpoint_step": 256,
+  "decoder": "kv",
+  "grouped_experts": true,
+  "kv_generate_sha256": "bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb",
+  "memory": {
+    "allocated_peak_mib": 12499,
+    "reserved_peak_mib": 13092
+  },
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "phase": "generate",
+  "promotion_eligible": false,
+  "source_commit": "96020b99bd0b7d87de191e12f682dd43b5db61f5"
+}

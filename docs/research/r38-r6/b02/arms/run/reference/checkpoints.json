@@ -1,0 +1,100 @@
+{
+  "checkpoints": [
+    {
+      "adapter_identity": "e2586fe6486b117ded7521eb2d1b9b511b03036f227f5d71717f315eb42c7362",
+      "path": "256.pt",
+      "probe": {
+        "directions": {
+          "my-zh": {
+            "rows": 16,
+            "tokens": 258,
+            "weighted_nll": 1.9246006215265554
+          },
+          "zh-my": {
+            "rows": 16,
+            "tokens": 1364,
+            "weighted_nll": 0.5374626742451946
+          }
+        },
+        "mean_nll": 1.2223552060313523,
+        "rows": 32,
+        "tokens": 1622,
+        "weighted_nll": 0.758104838486003
+      },
+      "reload_verified": true,
+      "sha256": "fc1b5067979681419fc697ecad948b4746ba0af59841a445fb3c48eecd65e391",
+      "step": 256
+    }
+  ],
+  "recovery": "EXPLICIT_CHECKPOINT_RELOAD_VERIFIED_NO_AUTOMATIC_RESUME",
+  "segment": {
+    "complete_stage": true,
+    "first_update": 65,
+    "last_update": 128,
+    "stop_after": 128
+  },
+  "started_from": {
+    "dataset_manifest_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+    "path": "/home/cc/.cache/mt-pruning/r38-r5-b01-train-v8/run/B01/128.pt",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+    "step": 128,
+    "training_config_sha256": "89fbf2f8202f7e7354de7e2c12a36a365a3155b2c8e1c7659e180c4567fc71cc"
+  },
+  "validation_result": {
+    "after": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 1.9246006215265554
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.5374626742451946
+        }
+      },
+      "mean_nll": 1.2223552060313523,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.758104838486003
+    },
+    "before": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 1.9360676186029302
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.5395346323131991
+        }
+      },
+      "mean_nll": 1.229329380672425,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.7616711985664362
+    },
+    "r5_base": {
+      "directions": {
+        "my-zh": {
+          "rows": 16,
+          "tokens": 258,
+          "weighted_nll": 2.1122196788011594
+        },
+        "zh-my": {
+          "rows": 16,
+          "tokens": 1364,
+          "weighted_nll": 0.6315422292219753
+        }
+      },
+      "mean_nll": 1.3614880884997547,
+      "rows": 32,
+      "tokens": 1622,
+      "weighted_nll": 0.8670630565903042
+    }
+  }
+}

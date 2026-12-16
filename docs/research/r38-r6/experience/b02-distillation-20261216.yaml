@@ -1,0 +1,107 @@
+experiment_id: r38-r6-b02-distillation-v1
+hypotheses:
+  - "K1 output distillation: improve on the R5 candidate B01@128 under the fixed three-rule candidate test and the S-pair test"
+  - "R2 reference-only control: improve on the R5 candidate B01@128 under the fixed three-rule candidate test and the S-pair test"
+  - "S3 digit-attribute-selected teacher: improve on the R5 candidate B01@128 under the fixed three-rule candidate test and the S-pair test"
+  - "M4 mixed teachers: improve on the R5 candidate B01@128 under the fixed three-rule candidate test and the S-pair test"
+historical_basis:
+  - "R5 and R6 B01: continued Adapter training does not recover the remaining lexical and entity errors."
+  - "B02 was pre-registered before any run: K1, R2, S3 and M4, 128 updates each from the same start, last checkpoint decides."
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+mechanism:
+  teacher_cache: "r38-r6-b02-teacher-logprobs-v3; top-8 probabilities are incomplete at multi-byte positions and are nearly one-hot where present"
+  distillation_panel_sha256: 765fb6ac658e501ce2e45c57f4f058be7d456458744fb662639c1f677e6c640f
+  optimizer: "B01 schedule, 0.3x R5 peak learning rate, grouped MoE, 128 updates per arm"
+data_manifest:
+  train: "512 micro-samples per arm from the admitted ALT110 plus teacher rows; no fresh/retention/final data"
+  evaluation: "16 revealed development rows, cached decoder, own BASE control per batch, bound semantic review"
+trainable_parameters: 131072 per arm
+actual_optimizer_updates: 128 per arm; 512 total
+actual_training_tokens:
+  teacher: 79026
+  reference: 79072
+  selected: 79124
+  mixed: 78984
+  total: 316206
+checkpoint_identity:
+  teacher@192: ae8ab42c38055f93891efab24a85d1b45e9e580eaa7f3c350023311978fe7a41
+  teacher@256: 27745911a1553760639408d6bd22a4e1eec1a90825f8c7cc9bf8b48cb736ef4d
+  reference@192: 246c518906153536982406855171622472d94241f1cfcac10dcb5d6fe6c4e1f8
+  reference@256: fc1b5067979681419fc697ecad948b4746ba0af59841a445fb3c48eecd65e391
+  selected@192: b101e4855f4d56a7809ce5acb9c2b046c8c22ce309f59cea725a4ae1fd414575
+  selected@256: 981bd367d80b8f1a6b8d3345b2b50250761358b2360a36120a2dd428b0e3850d
+  mixed@192: 1ce5a9da402dcd61221e840767221a80403c727e0b9d810146dc89504c98b820
+  mixed@256: dd18bc19ec551edca04167734ac1e78114608d194b4af8e278a5f3a274927720
+paired_generation_results:
+  teacher:
+    versus_S_my_zh: -0.522996335
+    versus_S_zh_my: -1.448927211
+    versus_BASE_my_zh: 2.443600905
+    versus_BASE_zh_my: -0.702875308
+    improves_on_S: false
+  reference:
+    versus_S_my_zh: -0.077923940
+    versus_S_zh_my: -0.210745835
+    versus_BASE_my_zh: 2.888673300
+    versus_BASE_zh_my: 0.535306068
+    improves_on_S: false
+  selected:
+    versus_S_my_zh: -0.598028706
+    versus_S_zh_my: -0.276672565
+    versus_BASE_my_zh: 2.368568534
+    versus_BASE_zh_my: -0.076882648
+    improves_on_S: false
+  mixed:
+    versus_S_my_zh: 0.000000000
+    versus_S_zh_my: -0.961194178
+    versus_BASE_my_zh: 2.966597240
+    versus_BASE_zh_my: -0.215142275
+    improves_on_S: false
+semantic_results:
+  scope: "16 revealed development rows; agent review, Chinese high confidence and Burmese moderate confidence"
+  all_arms_last_checkpoint: {correct: 9, minor: 2, major: 5}
+  new_errors_vs_BASE: 0 for every arm
+  rows_worse_than_S: 0 for every arm
+  recovered_errors: "none of the seven persistent errors is recovered"
+  special_failure: "S3 repeats one word for man to the length cap on the museum row at both 192 and 256"
+resource_usage:
+  teacher: {train_seconds: 12736.05, reserved_peak_mib: 13150}
+  reference: {train_seconds: 12849.74, reserved_peak_mib: 13150}
+  selected: {train_seconds: 12738.56, reserved_peak_mib: 13150}
+  mixed: {train_seconds: 12938.03, reserved_peak_mib: 13150}
+  total_optimizer_seconds: 51262.38
+  decoder: "cached KV decoder with per-batch BASE control"
+  drive_archive: "gdrive:MT-Pruning/R38-R6/B02-arms-v1/r38-r6-b02-arms-v1-raw.tar.gz"
+  archive_sha256: 07295d76266ae7251b74af6238d91e66d88ec5fcf8130efec6ff7e6a13a80e6c
+  archive_md5_verified: 7795e429d6a6a614bbb27c08fa8090da
+  archive_bytes: 36243335
+positive_findings:
+  - "H-R2 is supported: the reference-only control does not improve on S; the other three improvement hypotheses are rejected."
+  - "All last checkpoints have no new semantic error against BASE and no row with a worse class than S."
+  - "The host-interrupted R2 chain is recovered from verified evidence, not from a blind continuation: v1@192 plus v2@256 forms a complete 256-step chain."
+negative_findings:
+  - "No arm improves on S; S remains the R6 current model."
+  - "Teacher output distillation, digit-selected teacher and mixed teachers do not recover the missing lexical knowledge."
+  - "Teacher-forced NLL improvement is not generation improvement."
+failure_cause:
+  - "The remaining errors are content words that the pruned K64 lacks and K128 knows; the admitted 110 sources do not supply them."
+  - "The teacher distribution is incomplete at multi-byte positions and nearly one-hot where present, limiting useful soft information."
+applicability_boundary:
+  - "Development-only: 16 rows, one seed, no independent quality or product qualification."
+  - "Recovery is from verified checkpoints and reload evidence only; failed identities were never replayed."
+next_action:
+  - "B03 plain CE, contrastive margin and bounded DPO from B01@128, then F01."
+  - "R6.1 N01/N02, conditional N03 hint generation and L01 after the existing work, with N04/L02 conditional on positive evidence."
+attempts:
+  - "R2 v1 was reconciled as HOST_REBOOT after update 230; v2 resumed the verified 192 checkpoint and completed at 256."
+  - "MoE v1 used a controller-only wrapper whose worker found the old directory; v2 used a checkpoint without reload evidence; v3 passed with the wrapper as worker and the final R5 checkpoint."
+  - "R2 generation v1 failed on grouped source identity and v2 on the controller path; the generation-only wrapper at 865cd8fd runs the v3 generation identities."
+  - "Analysis fixes infer the continuation start and retain every verified checkpoint of an interrupted chain (d842296b)."
+evidence:
+  github: docs/research/r38-r6/b02/arms
+  selection: docs/research/r38-r6/b02/arms/derived/selection.json
+  readme: docs/research/r38-r6/README.md#b02-result--selective-multi-teacher-distillation-done-2026-12-16
+  recovery_wrapper: 865cd8fd3782307f792c89aaa0c618622a5ac988
+  analysis: d842296b500e0c10e875e9c9383b19c0b6117cf7
+  moecheck: d3db2bf95340564367f0c191a068244385576dce
+  drive_archive: gdrive:MT-Pruning/R38-R6/B02-arms-v1/r38-r6-b02-arms-v1-raw.tar.gz

@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: IN PROGRESS (2026-12-16): A02 and A03/B01 are done and change nothing in the model; B02 (distillation) is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: IN PROGRESS (2026-12-16): A02 and A03/B01 are done; B02 is complete with no improvement on S; B03 is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -84,10 +84,9 @@ Z01 Convergence and experience
 - Stage B done (2026-12-16, source 04938929): both arms trained 128 updates in one lease each
   and were generated at 192 and 256 steps; neither improves on the R5 candidate (result
   below). The queue ended at 21:44:23Z; 34 s later the B02 preparation took the lease.
-- B02: the capture took three batches (two failed; see Attempts); `r38-r6-b02-teacher-logprobs-v3`
-  is complete, distillation panel v1 (`765fb6ac…`) is frozen with the source hashes of its five
-  files, and the four arms run from 22:27:16Z on 2026-12-15 from the R5 candidate B01@128, the
-  B01 result model (source 96020b99).
+- B02 is complete (2026-12-16): four arms, 128 updates each from B01@128, with generation at
+  192 and 256. No arm improves on S; S stays the R6 current model. B03 started its reference
+  pass at 07:08:26Z after the gate confirmed that no B02 arm can improve on S.
 - 2026-12-16: B03 is designed and coded while the B02 arms train (section B03 below): 110
   contrast pairs from the admitted training rows, three arms of 128 updates (plain
   cross-entropy, contrastive margin, DPO against the start model), under the rule fixed
@@ -408,6 +407,93 @@ Run log:
   and the redacted record of the 110 teacher outputs: hashes, counts and the mass of the listed
   candidates per position) and `b02/panel/` (the panel preflight with the source hashes of the
   five files it is frozen with).
+
+## B02 result — selective multi-teacher distillation (done 2026-12-16)
+
+**Outcome: no arm improves on S. The R6 current model remains the R5 candidate B01@128
+(`5306c37f…`), unchanged.** H-R2 (the reference-only control does not improve on S) is
+supported. K1 output distillation, S3 teacher selection by the digit attribute and M4 mixing
+both teachers do not improve on S. This is reported as measured; it is not a success against
+K128.
+
+### Training
+| Arm | Batch | Samples (term sets) | Loss by block of 32 updates | Probe NLL vs BASE: start | at 192 | at 256 |
+|---|---|---|---|---|---|---|
+| K1 teacher | `r38-r6-b02-k1-teacher-v1` | 512 (distillation 512) | 0.3744, 0.3372, 0.3671, 0.3279 | -5.98% / -10.95% | -5.06% / -8.62% | -5.03% / -8.19% |
+| R2 reference | `r38-r6-b02-r2-reference-v1+r38-r6-b02-r2-reference-v2` | 512 (translation 512) | 0.9248, 0.7303, 0.7005, 0.6596 | -5.98% / -10.95% | -8.34% / -14.57% | -8.88% / -14.90% |
+| S3 selected | `r38-r6-b02-s3-selected-v1` | 512 (distillation 411, translation 101) | 0.5453, 0.5343, 0.4921, 0.4538 | -5.98% / -10.95% | -6.37% / -11.43% | -6.23% / -11.15% |
+| M4 mixed | `r38-r6-b02-m4-mixed-v1` | 512 (distillation 124, distillation+translation 215, translation 173) | 0.6672, 0.5930, 0.5728, 0.5727 | -5.98% / -10.95% | -6.70% / -12.31% | -6.96% / -12.93% |
+- K1 teacher: 12736 s of training, 13150 MiB reserved at peak, checkpoint sha256 192 ae8ab42c3805, 256 27745911a155
+- R2 reference: 12849 s of training, 13150 MiB reserved at peak, checkpoint sha256 192 246c51890615, 256 fc1b50679796
+- S3 selected: 12738 s of training, 13150 MiB reserved at peak, checkpoint sha256 192 b101e4855f4d, 256 981bd367d80b
+- M4 mixed: 12938 s of training, 13150 MiB reserved at peak, checkpoint sha256 192 1ce5a9da402d, 256 dd18bc19ec55
+
+### Generation on the fixed 16 rows (paired chrF++, my-zh / zh-my)
+| Checkpoint | chrF++ BASE | chrF++ arm | paired vs BASE | improved / worsened / same text vs BASE | paired vs S | improved / worsened / same text vs S | decisive vs S won / lost | classes correct / minor / major | new errors vs BASE | rules 1 / 2 / 3 | improves on S |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| K1 teacher @192 | 13.922 / 28.358 | 14.143 / 27.138 | +0.220 / -1.220 | 6 / 3 / 6 | -2.746 / -1.966 | 1 / 8 / 7 | 0 / 0 | - | - | - / - / - | - |
+| K1 teacher @256 | 13.922 / 28.358 | 16.366 / 27.655 | +2.444 / -0.703 | 6 / 3 / 7 | -0.523 / -1.449 | 3 / 7 / 6 | 0 / 0 | 9 / 2 / 5 | 0 | no / yes / no | no |
+| R2 reference @192 | 13.922 / 28.358 | 16.889 / 28.809 | +2.967 / +0.451 | 9 / 2 / 5 | +0.000 / -0.295 | 2 / 3 / 10 | 0 / 0 | - | - | - / - / - | - |
+| R2 reference @256 | 13.922 / 28.358 | 16.811 / 28.894 | +2.889 / +0.535 | 8 / 3 / 5 | -0.078 / -0.211 | 3 / 4 / 9 | 0 / 1 | 9 / 2 / 5 | 0 | yes / yes / yes | no |
+| S3 selected @192 | 13.922 / 28.358 | 16.889 / 27.545 | +2.967 / -0.077 | 6 / 2 / 7 | +0.000 / -0.277 | 1 / 3 / 11 | 0 / 0 | - | - | - / - / - | - |
+| S3 selected @256 | 13.922 / 28.358 | 16.291 / 27.509 | +2.369 / -0.077 | 5 / 2 / 8 | -0.598 / -0.277 | 1 / 4 / 10 | 0 / 0 | 9 / 2 / 5 | 0 | no / yes / yes | no |
+| M4 mixed @192 | 13.922 / 28.358 | 16.811 / 27.498 | +2.889 / -0.860 | 6 / 4 / 6 | -0.078 / -1.606 | 0 / 4 / 12 | 0 / 0 | - | - | - / - / - | - |
+| M4 mixed @256 | 13.922 / 28.358 | 16.889 / 28.143 | +2.967 / -0.215 | 7 / 2 / 7 | +0.000 / -0.961 | 1 / 5 / 10 | 0 / 0 | 9 / 2 / 5 | 0 | no / yes / yes | no |
+
+### Decision and reading
+
+- `selection.json`: `improving_arms = []`, `retained_components = []`, `r6_current = S`.
+  The last checkpoint of every arm has classes 9 correct / 2 minor / 5 major on the 16
+  development rows, with no new semantic error against BASE and no row with a worse class
+  than S. These classes do not mean recovery: the same errors persist.
+- R2 is a positive candidate against BASE by all three R5 rules, but is below S in both
+  directions and therefore cannot be adopted. K1@192 is much worse than its own 256 checkpoint;
+  S3's museum row repeats one word to the length cap at both 192 and 256. M4 does not beat
+  either single teacher.
+- Distillation from the nearly one-hot teacher distribution and from the teacher's own tokens
+  does not supply the missing content words. The reference-only arm moves teacher-forced NLL
+  further down than the distillation arms, but that does not translate into generation gains.
+- The analysis and selection code is `analyze_distill.py` / `select_distillation.py`; the rule
+  is unchanged from the B02 design. The evidence is in `b02/arms/` (104 redacted files,
+  including all four training chains, eight generation batches, pairwise comparisons, bound
+  reviews and the four last-checkpoint checkpoints). Raw evidence is in the Drive archive below.
+
+### Recovery record (host reboot and wrapper attempts)
+
+- R2 v1 stopped after update 230 on the 2026-12-16 host reboot and was reconciled as
+  `CHAIN_FAILED_NO_REPLAY` from the boot time and the unreleased lease acquire. R2 v2 resumed
+  only the verified 192 checkpoint `246c5189…` and completed at 256 `fc1b5067…`. The analysis
+  assembles them as one chain: 256 optimizer steps, 1,024 micro-steps, 79,072 supervised
+  tokens, with both checkpoints and their segment identities. Its two generation identities
+  are v3, after an earlier v1 grouped-source failure and a v2 controller-path failure; the
+  generation-only wrapper (`865cd8fd`) reads normal receipts normally and a verified reload
+  only when the interrupted segment has no final receipt. The wrapper's real CPU identity
+  checks pass for both v1@192 and v2@256.
+- `r38-r6-1-moecheck-v3` is `CHAIN_TERMINAL`: the changed decoder module's grouped MoE path
+  is bitwise equal to the pinned forward on the real model. v1 used a controller-only wrapper
+  whose worker fell back to the old v4 directory; v2 used a default checkpoint without reload
+  evidence. v3 launches the wrapper itself and explicitly uses the final R5 checkpoint at 128.
+- Analysis fixes found by real-data dry runs: infer the whole chain's start from the
+  continuation receipt instead of zero, retain every verified checkpoint of an interrupted
+  chain (d842296b), and accept the distillation panel field of the training receipt
+  (00d186b5). The bound-analysis helpers were corrected for the actual `paired-generation-sNNN`
+  and `semantic-review-sNNN` filenames; these are not evaluation-rule changes.
+- B02 panel v2 was built to authenticate the changed generation worker and has exactly the
+  same content hash as v1 (`765fb6ac…`). The final recovery uses the old validated B02 runtime
+  and panel v1 plus the new generation-only wrapper, so no additional KV validation is needed.
+- `r38-r6-b02-generation-recovery-source.json` records the recovery source: all files are
+  byte-identical to the validated B02 source except `interrupted_generate.py`.
+
+### Evidence and archive
+
+- GitHub: `docs/research/r38-r6/b02/arms/` and `docs/research/r38-r6/a01/`; R6 result YAML and
+  experience record are updated. Source commits: training 96020b99, analysis d842296b,
+  generation wrapper 865cd8fd, MoE d3db2bf9, N03 research ba299a74.
+- Google Drive: `MT-Pruning/R38-R6/B02-arms-v1/r38-r6-b02-arms-v1-raw.tar.gz`
+  (36,243,335 bytes, sha256 `07295d76266ae7251b74af6238d91e66d88ec5fcf8130efec6ff7e6a13a80e6c`,
+  md5 `7795e429d6a6a614bbb27c08fa8090da`, verified against the Drive copy).
+- B03 started its reference pass at 07:08:26Z on 2026-12-16 from B01@128 after the gate found
+  no arm that could still satisfy the chrF++ part of the improvement rule.
 
 ## B03 — translation preference and contrastive margin (designed 2026-12-16, before any run)
 

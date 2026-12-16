@@ -1,0 +1,654 @@
+{
+  "checkpoint_sha256": "fc1b5067979681419fc697ecad948b4746ba0af59841a445fb3c48eecd65e391",
+  "checkpoint_step": 256,
+  "decoder": "kv",
+  "directions": {
+    "my-zh": {
+      "B01_mean_chrfpp": 16.810835467070238,
+      "BASE_mean_chrfpp": 13.922162166844258,
+      "b01_digit_errors": 0,
+      "base_digit_errors": 0,
+      "max_teacher_minus_base": 19.160828613020882,
+      "min_teacher_minus_base": -7.278853277593939,
+      "rows": 8,
+      "same_text_teacher_b01": 0,
+      "same_text_teacher_base": 0,
+      "teacher_above_b01": 4,
+      "teacher_above_base": 5,
+      "teacher_below_b01": 4,
+      "teacher_below_base": 3,
+      "teacher_capped": 0,
+      "teacher_digit_errors": 0,
+      "teacher_mean_chrfpp": 19.539466447285804
+    },
+    "zh-my": {
+      "B01_mean_chrfpp": 28.89366960819938,
+      "BASE_mean_chrfpp": 28.358363540369403,
+      "b01_digit_errors": 0,
+      "base_digit_errors": 0,
+      "max_teacher_minus_base": 11.849611308743217,
+      "min_teacher_minus_base": -10.052851525019182,
+      "rows": 8,
+      "same_text_teacher_b01": 0,
+      "same_text_teacher_base": 0,
+      "teacher_above_b01": 4,
+      "teacher_above_base": 5,
+      "teacher_below_b01": 4,
+      "teacher_below_base": 3,
+      "teacher_capped": 0,
+      "teacher_digit_errors": 0,
+      "teacher_mean_chrfpp": 30.43663378850036
+    }
+  },
+  "generation_batch": "r38-r6-b02-generate-v3-r2-s256",
+  "rows": [
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 5.088883519648628,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "f1ac0de63cfa21d1d5d4b676dce6c948bd67750cab24e66ea76dd5dabfb5a9c0",
+        "tokens": 16
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 5.088883519648628,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "f1ac0de63cfa21d1d5d4b676dce6c948bd67750cab24e66ea76dd5dabfb5a9c0",
+        "tokens": 16
+      },
+      "b01_minus_base": 0.0,
+      "direction": "my-zh",
+      "group": "OMNIL2L:e02109c8f397a50b27da5635",
+      "index": 0,
+      "reference_sha256": "ddc8a7907b1fa62bdf2322e4be2a5869a2ffe8d0829bb6dc4676ba5ba6752552",
+      "reference_tokens": 13,
+      "same_text_base_b01": true,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 4.5051832208293145,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "0df30f534f47bc80ec57734b7b1df492dfa1a31022e6cedd2548d8f54d1f3083",
+        "tokens": 10
+      },
+      "teacher_minus_b01": -0.5837002988193136,
+      "teacher_minus_base": -0.5837002988193136,
+      "teacher_token_record_sha256": "7591be975b03196bfd3da4d6586d17d52cfb7de3549d096290e78e5625edda97",
+      "token_record_sha256": "cef521e09bfec7a688b77aec60d98b3f6cc08277c441f7aed854cf4be0ee8fc3"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 7.81619659321969,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "19a4afdc97aaca33890c7279b11c9172a543c143dec584074c0711d33bc10143",
+        "tokens": 12
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 7.81619659321969,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "19a4afdc97aaca33890c7279b11c9172a543c143dec584074c0711d33bc10143",
+        "tokens": 12
+      },
+      "b01_minus_base": 0.0,
+      "direction": "my-zh",
+      "group": "OMNIL2L:50096553bd4cdd1a2244c903",
+      "index": 1,
+      "reference_sha256": "62431b19d981b524186639c21334b4db3ce5491476e9cc7dee26f95646781811",
+      "reference_tokens": 15,
+      "same_text_base_b01": true,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 8.357159796143918,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "aa79144a93ef8af68d2dd6a10b750a7b3ac3448159ef882ce40dae9afa971098",
+        "tokens": 13
+      },
+      "teacher_minus_b01": 0.5409632029242282,
+      "teacher_minus_base": 0.5409632029242282,
+      "teacher_token_record_sha256": "4bfb18e835497a721695876aea70a22b57e8a830173939f6e624861f70109ae6",
+      "token_record_sha256": "4d60eae48d388922d213ce8dfd6d80dcf5bbc05f9c7da10119ca501d6119fddc"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 13.36006007844674,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "905d58e08f227a22e6b36394830722cf2e7fa0795dfed043c9fb2ac8cc18efb9",
+        "tokens": 17
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 12.92556128334071,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "2baf72f68dd990f21e71233936b2a3580ce4ec341b15be07b37d488145fe0e46",
+        "tokens": 17
+      },
+      "b01_minus_base": 0.4344987951060304,
+      "direction": "my-zh",
+      "group": "OMNIL2L:2aedc197d9cea94ed138c9de",
+      "index": 2,
+      "reference_sha256": "aba7ba1721a1b88ebd4b4eecdfd3aec0b686e2d8603b8fdbebdc3cbf0b15a37f",
+      "reference_tokens": 16,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 10.84810047205874,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "dbed3b12f982da2949518ddf20272c124be529b95e49ffd98663dd8d17b7c147",
+        "tokens": 18
+      },
+      "teacher_minus_b01": -2.5119596063880003,
+      "teacher_minus_base": -2.07746081128197,
+      "teacher_token_record_sha256": "bbd27cdac38b90500003d2fe76ce645f236108b583c59bbb21c01520bcaca9ff",
+      "token_record_sha256": "a482753ca4947b4ac4040b5fc52d3da1ec409f162c951bc032d5c0e252fa98d5"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 18.783587442481284,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9e610619f57e5733e717ccdea93921a11a5dea5b1f6fc3ffd5a337dfca514cab",
+        "tokens": 15
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 18.783587442481284,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9e610619f57e5733e717ccdea93921a11a5dea5b1f6fc3ffd5a337dfca514cab",
+        "tokens": 15
+      },
+      "b01_minus_base": 0.0,
+      "direction": "my-zh",
+      "group": "OMNIL2L:75ed0735073e4fe7bf37eef2",
+      "index": 3,
+      "reference_sha256": "120247215b253045622a9718c2124af857a4779f8c10d516c8d0921e15dc22c2",
+      "reference_tokens": 16,
+      "same_text_base_b01": true,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 11.504734164887346,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "463ecb89515ccb7d1cf7a42209ebc00690282fa161410622c307fe699baf66f2",
+        "tokens": 13
+      },
+      "teacher_minus_b01": -7.278853277593939,
+      "teacher_minus_base": -7.278853277593939,
+      "teacher_token_record_sha256": "26aa0b4949261528eb85d150540bedfe4665eb2e98422866a0351985745cf395",
+      "token_record_sha256": "7b56673f2a5e07685df9884e6c66f5026e3b37af40ba871b9bb3e39aef19945a"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 14.225475834988599,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "e1d50f8f96be920d8c88907384fe34559bbf9ec3fe47bbcdd540f917777b811c",
+        "tokens": 15
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 14.449609417026817,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "fe43b507b8f7ceda1fe763c12ed5d560349b9f1e0b3fe1127043fbc0762c4fa9",
+        "tokens": 13
+      },
+      "b01_minus_base": -0.22413358203821865,
+      "direction": "my-zh",
+      "group": "OMNIL2L:d710bb489422625f8171426d",
+      "index": 4,
+      "reference_sha256": "6aba30a9a44b9712564a430cd3de0193f24b3b8a8bc821492e3fa8f3122810b8",
+      "reference_tokens": 16,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 27.001650564304068,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "07da96b734e4bdbe2e0df8fd30d8e2de2acc098492f272f09e3959e55d2ba2c0",
+        "tokens": 14
+      },
+      "teacher_minus_b01": 12.77617472931547,
+      "teacher_minus_base": 12.55204114727725,
+      "teacher_token_record_sha256": "16cee93e79d0dc7890b9fee9371b83cdd0fc2aab2f94fef2db85a0e9e3d62fd1",
+      "token_record_sha256": "bc3ba1e1f30104ef5ee86ba8850ce3b600b43b728f051494dcb774066e0b6fdf"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 20.98299354863232,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9719f621693d740d6c55592b209a8d80d16f76e7c55358a34861bfde84196f44",
+        "tokens": 15
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 20.98299354863232,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9719f621693d740d6c55592b209a8d80d16f76e7c55358a34861bfde84196f44",
+        "tokens": 15
+      },
+      "b01_minus_base": 0.0,
+      "direction": "my-zh",
+      "group": "OMNIL2L:0174f22a054c21e06fb84412",
+      "index": 5,
+      "reference_sha256": "2ef4af402f04d68fd4cbd81cbc6388d52ed051c2a73985f0dbfb1c39dc2fcf3b",
+      "reference_tokens": 17,
+      "same_text_base_b01": true,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 27.071504065292885,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "7b6e1c0ed9023a435a60ef033920caffb4ede1c18bc5dab009c8b08a2ca9665b",
+        "tokens": 17
+      },
+      "teacher_minus_b01": 6.088510516660566,
+      "teacher_minus_base": 6.088510516660566,
+      "teacher_token_record_sha256": "33f530146c56996b14749348e25eef8affe456cef7325e52a456c1dbabe4e3e8",
+      "token_record_sha256": "46bb8639fe2446846cfebe159976375f59d5dc52fdbf03ce4dfe906262b9ab97"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 14.200969720103013,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "0e21144987d451df0c9019ac69a5c0f120eb56e15d6ba0df7948b43eca525a1b",
+        "tokens": 19
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 9.416740070133757,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "43b2b6f6755fbb3440e4df2aec5446e4b121e0833b73923a8e6f9e1350000ade",
+        "tokens": 18
+      },
+      "b01_minus_base": 4.784229649969255,
+      "direction": "my-zh",
+      "group": "OMNIL2L:35f25cb32bed4f0f6c9e05e6",
+      "index": 6,
+      "reference_sha256": "f085b776795253e0c17e36b99b58b5de13423a14d6b2210de1524f04fb434313",
+      "reference_tokens": 17,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 28.57756868315464,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "98188efa52d4f0d85f5d31e63351ebf6dae9c32754bd1dd797fbdf306c619b76",
+        "tokens": 20
+      },
+      "teacher_minus_b01": 14.376598963051629,
+      "teacher_minus_base": 19.160828613020882,
+      "teacher_token_record_sha256": "28698ef1d9945b399a721ced7b31c668f0a9928c0ec3fe5a3359e22609bfec29",
+      "token_record_sha256": "4d289286ac630284b21ce7f476599c849bd7527386a54aa2cfaa698fff0e63ee"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 40.02851699904163,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "391eb1c8fe368cebca67ed4fa46677c572f4235a90d7f76573fca0c0296571db",
+        "tokens": 20
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 21.913725460270854,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "3c588c3ce7d119949550bfdc94e9e7c863707cdfe7f2dd65136ec299d19c6c64",
+        "tokens": 15
+      },
+      "b01_minus_base": 18.114791538770774,
+      "direction": "my-zh",
+      "group": "OMNIL2L:2e26857180de048a26852c3a",
+      "index": 7,
+      "reference_sha256": "256cc6fd7345e09a1a5bfd8a698a4eb3b59a37e410d1eecb477915f2e91c1e08",
+      "reference_tokens": 18,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 38.44983061161553,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "90da15c1b296c5d679accf0ca5b87289ddee5911873650b3231a3041e3786968",
+        "tokens": 20
+      },
+      "teacher_minus_b01": -1.578686387426096,
+      "teacher_minus_base": 16.536105151344678,
+      "teacher_token_record_sha256": "77b0590bc410b484c97e64a3f64284e36732ffe2511950b21e534029c4d4e9c4",
+      "token_record_sha256": "a57464221ab7633812411c781ff226394be83470e03af9c3718c8e75b34b8292"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 21.09601561203737,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "89b563b62083cf3a98536a7672173560d94f5d693a6ef95ba9d6dfb2da398c4b",
+        "tokens": 88
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 18.601424105405464,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "7213184fc94552eadc053e5e97728f2d5d67fa2baf3061de412cbf1281a26d4b",
+        "tokens": 86
+      },
+      "b01_minus_base": 2.494591506631906,
+      "direction": "zh-my",
+      "group": "OMNIL2L:6274c84b9ec7fccfc19353d3",
+      "index": 8,
+      "reference_sha256": "cb77b700497be42df6827fc4593c4d7e796e62ad33d562f57842cd48d1abffcf",
+      "reference_tokens": 77,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 18.383624846802583,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "a8ac4798108fa56d6cd66d52b439884521a2bdd4318c285e1cef0b8d7d404562",
+        "tokens": 76
+      },
+      "teacher_minus_b01": -2.7123907652347867,
+      "teacher_minus_base": -0.21779925860288074,
+      "teacher_token_record_sha256": "d1ba9cf9b1cb35a6d671ab68be14b180862e2eb25632fc71238e6a5e316761d6",
+      "token_record_sha256": "9d4dd51ace0c395d5ff72b33993a9a7a7f8bf91a5d3bd67e2d819093585c76f9"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 28.77129751044281,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "d94ddbf6c75dac005347ddcab49c2ccc738e9ebb05241cc51bf9b5a96b8de5b8",
+        "tokens": 101
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 26.195306483440987,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9fed3aac7dae2ca7686875ad1c57e1da9bbe0de80db45dd44d33fb19d308ced3",
+        "tokens": 109
+      },
+      "b01_minus_base": 2.575991027001823,
+      "direction": "zh-my",
+      "group": "OMNIL2L:690f9af0c63d883d3c9e2fe3",
+      "index": 9,
+      "reference_sha256": "36f9039a98e1455a090485f19ddcf8a608caed49254b903e582bde9c337f8bce",
+      "reference_tokens": 77,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 25.003865945628963,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "718d8e25f837852b3c7f51c0d09bc9c532af8817cbb0500d29911f9df2aff654",
+        "tokens": 120
+      },
+      "teacher_minus_b01": -3.7674315648138474,
+      "teacher_minus_base": -1.1914405378120243,
+      "teacher_token_record_sha256": "f5bea0e225614e702916b1a7a5a7be967c8e443fc7847ed7b74d5625a9c96dd7",
+      "token_record_sha256": "985d56bd3b63dac7b6437f9662ce73eb0041dda3492f8da2131def8383ad8b83"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 33.314143052864566,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "e7da01e022313e6a2dfa78728f18c2fde4491c360c407100c6f487605937befd",
+        "tokens": 82
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 40.74286111787244,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "17fe7d32f87f049ecaf8d06cf72317a3c81c4d244b426e32286497a20af20874",
+        "tokens": 86
+      },
+      "b01_minus_base": -7.428718065007871,
+      "direction": "zh-my",
+      "group": "OMNIL2L:1520f6ce222033dcd298edac",
+      "index": 10,
+      "reference_sha256": "394bd81d14aeec9f2ede2bf8fb53baada87dfe3e018b63744dd4a98b4c9e7683",
+      "reference_tokens": 78,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 50.6760008994566,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "6bf93dba87886d660ff6e7a7d69cbbbf03a6fa96df5c56b435b907a144b39340",
+        "tokens": 79
+      },
+      "teacher_minus_b01": 17.36185784659203,
+      "teacher_minus_base": 9.93313978158416,
+      "teacher_token_record_sha256": "cc6bed20b2d24e6d9b9333a51f67f997232fd65d764dccf17314ef9654538029",
+      "token_record_sha256": "63eeef9280bff41368df64128601d2776774ff054765d4843b58fdecff7065ea"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 24.90107766508842,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "96c839ff26deac07170243717a810d033c2f27064b06d02cfd2ea394fc96d2fc",
+        "tokens": 90
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 19.458172718943775,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "26dae6c30139e844ff97ff537452d84a735f0b86ea3340af554d6f2a0f8b48ed",
+        "tokens": 117
+      },
+      "b01_minus_base": 5.442904946144644,
+      "direction": "zh-my",
+      "group": "OMNIL2L:3fb569384dae680f187f10c3",
+      "index": 11,
+      "reference_sha256": "0e74ccc20d0f7c857372922bb973f92ae109a9d3cd709e062d8613d09b0b7420",
+      "reference_tokens": 80,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 31.307784027686992,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "ffb1e5d592da9b29def0147056db0aa5eb8117eb6c188f2b38ba9535e446ac5c",
+        "tokens": 85
+      },
+      "teacher_minus_b01": 6.406706362598573,
+      "teacher_minus_base": 11.849611308743217,
+      "teacher_token_record_sha256": "6407559c9d589a83780b75d125000f8507ea749bf9cd141fb638623e4b116186",
+      "token_record_sha256": "c2d738d90258e847a377640fd367cd4559bd3dd0bf27d345b84bf1c454050394"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 30.839548446045388,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "f39237023d368e6fb0bea9464d506eab816cbf2b928cab9354068ba804719889",
+        "tokens": 104
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 27.80840545460509,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "11b5072ad9474eafb67994cb8df89ef10a205a6c86e6ce3c65b3e21ce1bcbf44",
+        "tokens": 103
+      },
+      "b01_minus_base": 3.031142991440298,
+      "direction": "zh-my",
+      "group": "OMNIL2L:8b7bbc2b3379d501262f647b",
+      "index": 12,
+      "reference_sha256": "eee2a6b19487174a5db24177de8c2a389bdb80af154a8fa66d68839aaa4ae1b4",
+      "reference_tokens": 83,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 31.678956297465216,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "600dd429a938f940902b2358d1f20c9b628998e977d913705a3b0e0cbae24d4d",
+        "tokens": 126
+      },
+      "teacher_minus_b01": 0.8394078514198284,
+      "teacher_minus_base": 3.8705508428601263,
+      "teacher_token_record_sha256": "b83fb9e83c3313c69fe208c0ee2dc1c3b5a26c8417f1026061489cb4cd634014",
+      "token_record_sha256": "5a9e3967c61bba473f23f1cfe7b0502be4e882d3861b98c462da90e1ebdd86f7"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 34.836807808899536,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "7c69b4f4e75db87318c10a63f99b5857383db00bf2b37e2deef334098c95caff",
+        "tokens": 103
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 34.836807808899536,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "7c69b4f4e75db87318c10a63f99b5857383db00bf2b37e2deef334098c95caff",
+        "tokens": 103
+      },
+      "b01_minus_base": 0.0,
+      "direction": "zh-my",
+      "group": "OMNIL2L:f291aa41f2f39dd27a833cd9",
+      "index": 13,
+      "reference_sha256": "2911ab62b1bed926dbe02285030e2d6825b69ac1f5c1dc7e7f9b185f929d5b89",
+      "reference_tokens": 85,
+      "same_text_base_b01": true,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 37.248074392185806,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "d576e1f571fb26b02e01c3ea83e6b6ae4eff9b462cde73b5101ef6c4bbc41bdf",
+        "tokens": 100
+      },
+      "teacher_minus_b01": 2.4112665832862703,
+      "teacher_minus_base": 2.4112665832862703,
+      "teacher_token_record_sha256": "bc78af74205c7f81daee96478513eb6371a9f67a9dffa9797ca1d2d1438e6972",
+      "token_record_sha256": "46927a0ca0259c336b6323aa2a955c716c228b2ea4820e89eb36c6f8e932d01e"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 26.45244359082497,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "07a8b91798267055d0cb8acb15a6830e0a2c34af3dfe70f13b239a4f68785e35",
+        "tokens": 84
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 29.02177066148489,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "c7aa947c138ef82e59d4f9bc082e1ed6c5a79944e2b5588bb17ebcafcb02b657",
+        "tokens": 90
+      },
+      "b01_minus_base": -2.56932707065992,
+      "direction": "zh-my",
+      "group": "OMNIL2L:7f48f91477c29a2d4f97b25f",
+      "index": 14,
+      "reference_sha256": "10efb44d9e78625d234707f7278d6901a4d3ecd359fa92db9d2bdda47e35d9cb",
+      "reference_tokens": 86,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 18.968919136465708,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "a907721e16dbb634124942b5bb7f3b2a7bb087366908467fed48b9396bb7f831",
+        "tokens": 83
+      },
+      "teacher_minus_b01": -7.483524454359262,
+      "teacher_minus_base": -10.052851525019182,
+      "teacher_token_record_sha256": "1de71148376bd8e84bc35ca75b64ef69b8e2f833a13321bc9b59469a6487b30a",
+      "token_record_sha256": "e787c5267b60fb61643472f77a804eea672aa10eeebd21988ff42056fc6302de"
+    },
+    {
+      "B01": {
+        "capped": false,
+        "chrfpp": 30.938023179391983,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "8327c3b1e23656b3d81d7dec07653525c9824f7315f4113086d822779e11908c",
+        "tokens": 87
+      },
+      "BASE": {
+        "capped": false,
+        "chrfpp": 30.202159972303054,
+        "digit_multiset_diff": false,
+        "eos": true,
+        "text_sha256": "9dda2102cc3bc589bafe80e5036383d9ca887acda25cc03fc21a93fa14468672",
+        "tokens": 88
+      },
+      "b01_minus_base": 0.7358632070889293,
+      "direction": "zh-my",
+      "group": "OMNIL2L:d2f0bb2b92c76288ea6e956e",
+      "index": 15,
+      "reference_sha256": "50a95fb7c2e9742a3d290a8cdcc37b2628697172876efbd43d513ff358ede779",
+      "reference_tokens": 91,
+      "same_text_base_b01": false,
+      "same_text_teacher_b01": false,
+      "same_text_teacher_base": false,
+      "teacher": {
+        "chrfpp": 30.225844762311006,
+        "digit_multiset_diff": false,
+        "finish": "eos",
+        "text_sha256": "d66b44e709ac0118ef9cafe56486656fb8c345c97d662915dbbb063c7c4711a3",
+        "tokens": 80
+      },
+      "teacher_minus_b01": -0.7121784170809775,
+      "teacher_minus_base": 0.02368479000795176,
+      "teacher_token_record_sha256": "c0bebca3ee72ed8387e72111ca276d5722eb19d00b4c8423ad43fc8b2737b29c",
+      "token_record_sha256": "c22436e1ae555342b14ce51baa90e077c779ef89637e462e6663d4b42e48bc03"
+    }
+  ]
+}
