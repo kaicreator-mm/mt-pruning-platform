@@ -1,8 +1,8 @@
 # R38-R6 result, interim: nodes R00, A01, A02, A03, B01, B02 and B03 are done.
-# Neither B02 nor B03 replaces the R5 candidate. F01 is pending; the gap to K128 is reported as it is.
+# Neither B02 nor B03 replaces the R5 candidate. F01 is running; the gap to K128 is reported as it is.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
 as_of: "2026-12-16"
-status: R6_IN_PROGRESS_B03_COMPLETE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_F01_PENDING
+status: R6_IN_PROGRESS_B03_COMPLETE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_F01_RUNNING
 r5_inherited_results:
   candidate: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
@@ -13,7 +13,7 @@ starting_model:
   batch: r38-r5-b01-train-v8
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
 completed_nodes: [R00, A01, A02, A03, B01, B02, B03]
-running_nodes: []
+running_nodes: [F01]
 evolution_round:
   round: 3
   node: B03

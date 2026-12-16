@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02 and B03 are done; neither B02 nor B03 improves on S, which remains B01@128. F01 is next. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02 and B03 are done; neither B02 nor B03 improves on S, which remains B01@128. F01 is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -102,6 +102,12 @@ Z01 Convergence and experience
   fresh and retention rows of the research contract, K128 through the native server, K64 and
   the best checkpoints through the cached decoder, mechanical metrics and a bound review,
   under the rule fixed there. The rows were rebuilt once on the CPU: 96 bound.
+- F01 execution: the first waiter named a nonexistent DPO receipt and never started a job.
+  Kvcheck v1 failed on a missing full-prefix output parent; v2 failed the grouped-source guard.
+  The v3 recovery source retains the validated d8c8bf03 runtime and adds only the directory fix
+  from 1ef3dccf (`f01-recovery-source.json`). Panel v2 authenticates that source and has exactly
+  the v1 content hash `fa7fc598…`. Kvcheck v3 passed preflight at 12:08:22Z and is generating
+  the full-prefix controls; K128 and the shared R5/R6 generation follow only after it passes.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -834,3 +840,7 @@ lease.
 | (no batch) | Arms queue after the panel (22:22Z) | The launcher passed the empty WAIT argument on and the queue read it as an arm name: `distill_worker.py controller: error: argument --arm: expected one argument` | none: argparse stopped the controller before any claim | The launcher drops the WAIT from its tail, the queue skips empty words and refuses an unknown arm before any job (96020b99) |
 | `r38-r6-b03-panel-v1` | Preference panel on the CPU, then the preflights of the three arms (2026-12-16, source 7b5d3cdf) | The panel built; its preflight crashed in the worker (`b01_driver` not imported in `preflight`, a `NameError`), caught by the real-data CPU check before any lease | none: CPU only | Import added (8c6c7b4a). The panel pins the hashes of its sources, so it was built again as v2: the same 110 pairs under the same panel hash; the preflights pass |
 | `r38-r6-a02-teacher-v1` | CPU preflight before any lease (source `04d35a5d`) | The preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it (`shared lease held by another batch`) | none: no controller claim, no lease request, no lease-history record | Fixed in `d9076aac` (the preflight returns); the never-claimed directory was removed and its error log kept on V100 as `r38-r6-a02-teacher-v1.preflight-bug-20261215.worker_error.log` |
+| (no batch) | F01 waiter after B03 (2026-12-16) | The waiter watched the nonexistent receipt `r38-r6-b03-generate-v1-p3-dpo-s256.chain_receipt.json`; the completed identity is `r38-r6-b03-generate-v1-p3-s256` | none: 8 h 42 min of waiting, no F01 preflight, claim or generation | Only the waiter was restarted with the completed receipt path; panel, source, checkpoint and stage identities were unchanged |
+| `r38-r6-f01-kvcheck-v1` | First F01 decoder check (11:55:05Z, source d8c8bf03) | `generate_panel` could not create `full/BASE` because its parent `full/` did not exist | rc 4 after 19 s, `CHAIN_FAILED_NO_REPLAY`, no full-prefix or cached output | Create the parent explicitly, with a regression test (1ef3dccf); run a new v2 identity, never replay v1 |
+| `r38-r6-f01-kvcheck-v2` | F01 decoder check on panel v2 (12:05:34Z, source 1ef3dccf) | `grouped expert path validation does not cover this source and model`: the newer source carries the changed R6.1 decoder, before any full-prefix generation | rc 4 after 18 s, `CHAIN_FAILED_NO_REPLAY`, no generation output | New v3 on `r38-r5-b01-source-f01-recovery-v1`: the validated d8c8bf03 runtime plus only the F01 fix and test from 1ef3dccf, recorded in `f01-recovery-source.json`; panel v2's source hashes and content are unchanged |
+| `r38-r6-f01-panel-v2` | Source authentication for the F01 fix (CPU) | The first new source archive had CRLF shell/text files: Bash rejected the queue, panel v1 rejected the changed source hashes and the contract pin rejected the JSON bytes. The first panel-v2 build then found the unpinned CUDA-venv tokenizer versions | none: no v2 controller claim or batch directory; panel builds stopped before creating their output | Normalize text files to LF, verify the unchanged row builder and contract against the validated source, and build with the existing voxcpm runtime (numpy 2.2.6, tokenizers 0.22.2, transformers 5.12.1). Panel v2 has exactly the v1 content hash `fa7fc598…` and binds the fixed eval-worker source |
