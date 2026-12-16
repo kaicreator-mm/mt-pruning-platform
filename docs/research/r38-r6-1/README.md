@@ -50,7 +50,7 @@ post-block hook. The historical Memory residual remains after block 3; R5 attent
 remain at their own post-o sites. There are no repeated layer visits and no Loop cache slots
 in N01/N02.
 
-Before generation, a new `r38-r6-1-moecheck-v1` batch must prove the changed module's grouped
+Before generation, a new `r38-r6-1-moecheck-v2` batch must prove the changed module's grouped
 MoE path bitwise against the pinned forward; the old hash report is not reused. A real-model
 memory batch then compares full-prefix and cached decoding for memory OFF, prompt memory and
 source memory, with and without the R5 Adapter. It checks the shortest and longest prompt of
@@ -67,7 +67,7 @@ Only revealed development assets are reused:
 | Panel | Purpose | Actual design |
 |---|---|---|
 | DEV-K | lexical, terminology, entity knowledge | the fixed 16 R5/R6 generation rows |
-| DEV-C | complex semantics and computation | up to 42 unique R4 authored contrast cases after exact deduplication |
+| DEV-C | complex semantics and computation | 50 unique R4 authored contrast cases after exact deduplication |
 | DEV-R | ordinary translation retention | the other 16 rows of the revealed 32-row probe |
 
 The source span is located by rendered chat offset mapping and checked against direct chat
@@ -157,7 +157,8 @@ result. If no window qualifies, the Loop line stops with its full negative resul
 
 `queue.sh` waits for a terminal predecessor and runs CPU preflights, the N03 CPU lexical
 diagnosis, the new grouped-MoE bitwise check, the real memory KV check, N01 generation and
-analysis, N02 generation and analysis, then L01 diagnosis. Every GPU job has a new no-replay
+analysis, N02 generation and analysis, the conditional N03 hint generation and analysis, then
+L01 diagnosis. Every GPU job has a new no-replay
 identity and its own lease; only a busy GPU/lock is retried. A failed chain stops the queue.
 The same frozen start is passed to every job. CPU-only environment variables are scoped to
 individual analysis commands and never leak into GPU jobs.
@@ -185,3 +186,20 @@ After every actual batch: redacted evidence, an experience record, the result YA
 archive and an Issue #30 comment. Raw bilingual text, token ids, hidden states and hypotheses
 remain on the V100 and Google Drive. GitHub receives hashes, metrics and English descriptions.
 The output label is `MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT`.
+
+## Actual N03 occurrence result (2026-12-16, before any N03 generation)
+
+The raw ALT binding passed all 110 SNT identities and contract hashes (including the 56
+`LOCAL_K128_ALT_DISTILLATION` rows). The table has 12 entries: 4 my-zh and 8 zh-my. my-zh does
+not qualify (one candidate in 40 rows, occurrence 0). zh-my has 32 candidates in 20 of 42 rows,
+target occurrence rate 0.5625 against 0.34375 for the unrelated control (advantage 0.21875)
+and source coverage 0.0568. It passes the fixed gate for a bounded source-hint generation
+comparison. Occurrence is not semantic quality; no hint generation has run yet.
+
+## Attempts
+
+| Batch or step | What happened | Resolution |
+|---|---|---|
+| `r38-r6-1-moecheck-v1` | The first wrapper changed the batch only in its controller. The original worker then tried to create the old `r38-r5-b01-moecheck-v4` directory and failed before writing a new result | `CHAIN_FAILED_NO_REPLAY`; the wrapper now launches itself as the worker, and the new identity is `r38-r6-1-moecheck-v2` |
+| N03 preparation, first tokenizer path | The R5 scoring tokenizer does not expose `apply_chat_template`; the first preparation stopped before alignment | Separated fast-id decoding from transformers rendering (9bf083a7) |
+| N03 preparation, token-id text recovery | Some historical response token rows are truncated, so their decoded text cannot match the complete contract reference | Removed that recovery path. The raw ALT parallel file is bound by its receipt hash and each SNT id/direction/source/reference hash (e6d17464, 20c3d81f) |

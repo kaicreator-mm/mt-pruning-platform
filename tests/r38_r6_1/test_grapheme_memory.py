@@ -13,7 +13,7 @@ import grapheme_memory as memory
 
 def entry(source, target, support=5, dominance=0.8, ambiguity=0.0):
     return {'source_pattern': list(source), 'target_candidates': [list(target)], 'support': support,
-            'dominance': dominance, 'ambiguity': ambiguity, 'memory_id': 'm'}
+            'dominance': dominance, 'ambiguity': ambiguity, 'confidence': 0.5, 'memory_id': 'm'}
 
 
 class Graphemes(unittest.TestCase):
@@ -62,6 +62,17 @@ class Matching(unittest.TestCase):
         summary = memory.summarize_diagnosis(rows)
         self.assertEqual(summary['zh-my']['occurrence_advantage'], 1.0)
         self.assertEqual(summary['zh-my']['matched']['source_coverage'], 1.0)
+
+    def test_hint_block_is_capped_and_reports_omissions(self):
+        matches = [dict(entry(('a',), ('x',)), memory_id='m%d' % i) for i in range(10)]
+        text, count, omitted = memory.hint_block(matches)
+        self.assertEqual((count, omitted), (8, 2))
+        self.assertLessEqual(len(text.encode('utf-8')), 2048)
+        self.assertNotIn('reference', text)
+        long = [dict(entry(('a' * 2000,), ('x' * 2000,)), memory_id='long')]
+        text, count, omitted = memory.hint_block(long)
+        self.assertEqual((count, omitted), (0, 1))
+        self.assertLessEqual(len(text.encode('utf-8')), 2048)
 
     def test_generation_gate_is_not_a_quality_claim(self):
         good = {'matched': {'sentences_with_candidates': 8, 'candidates': 20, 'occurrence_rate': 0.3,

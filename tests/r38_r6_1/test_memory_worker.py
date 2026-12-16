@@ -32,7 +32,7 @@ class WorkerTests(unittest.TestCase):
     def test_batch_identities(self):
         self.assertEqual(memory_worker.resolve_batch(SimpleNamespace(phase='check', version=2, experiment='n01')),
                          'r38-r6-1-memory-check-v2')
-        for experiment in ('n01', 'n02'):
+        for experiment in ('n01', 'n02', 'n03'):
             self.assertEqual(memory_worker.resolve_batch(
                 SimpleNamespace(phase='generate', version=1, experiment=experiment)),
                 'r38-r6-1-%s-generate-v1' % experiment)
@@ -47,6 +47,7 @@ class WorkerTests(unittest.TestCase):
 
     def test_n02_arm_mapping_and_decisions(self):
         self.assertEqual(memory_worker.arm_config('N0', 'n02'), (True, None))
+        self.assertEqual(memory_worker.arm_config('N1', 'n03'), (True, 'lexical_hint'))
         for arm, memory in zip(memory_worker.N02_ARMS[1:], ('prompt', 'source', 'direction', 'confidence')):
             self.assertEqual(memory_worker.arm_config(arm, 'n02'), (True, memory))
         rows = [row('a', 'zh-my'), row('b', 'my-zh')]

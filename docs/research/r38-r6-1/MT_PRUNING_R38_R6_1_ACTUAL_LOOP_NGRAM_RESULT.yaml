@@ -1,8 +1,8 @@
-# R38-R6.1 interim result: implementation and real-file preparation, no actual R6.1 batch yet.
+# R38-R6.1 interim result: N03 occurrence diagnosis is complete; no R6.1 GPU batch yet.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
 as_of: "2026-12-16"
-status: R61_IMPLEMENTATION_IN_PROGRESS_NO_ACTUAL_BATCH
-completed_nodes: []
+status: R61_N03_OCCURRENCE_COMPLETE_GPU_QUEUE_PENDING
+completed_nodes: [A01, A03]
 starting_model:
   selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
   current_candidate: B01@128
@@ -11,9 +11,9 @@ starting_model:
 current_best_model:
   status: "unchanged; no R6.1 candidate has run"
 ngram:
-  completed_experiments: []
+  completed_experiments: [N03_grapheme_lexical_occurrence_diagnosis]
   memory_type: "historical frozen token NGRAM; source/direction/confidence gates implemented; grapheme lexical diagnosis implemented"
-  memory_entries: null
+  memory_entries: {my_zh: 4, zh_my: 8, total: 12}
   memory_size: null
   trained_parameters: 0
   optimizer_updates: 0
@@ -21,7 +21,7 @@ ngram:
   my_zh_quality_delta: null
   lexical_errors_recovered: null
   new_errors: null
-  adopted_candidate: null
+  adopted_candidate: "none yet; zh-my source-hint generation is eligible but has not run"
 loop:
   completed_experiments: []
   selected_blocks: [[15, 16], [30, 31]]
@@ -54,11 +54,11 @@ research:
     - "Source, wrapper and target need separate causal segments; confidence failure must fall back to the ordinary decoder exactly."
     - "Teacher logits are not teacher hidden states; no state-alignment result may be inferred from the B02 capture."
   remaining_blockers:
-    - "No actual R6.1 GPU batch has run; preflight and real-model checks are pending."
+    - "N03 occurrence diagnosis passed in zh-my only; hint generation, MoE and the other real-model checks are pending."
     - "No admitted POI dictionary or validated Burmese syllable segmenter."
     - "No aligned teacher hidden-state cache for L03."
   next_experiments:
-    - "Real-file panel and memory preflights, then the real memory KV check, N01, N02, N03 CPU diagnosis and L01 in the resource-aware queue after the existing work."
+    - "N03 source-hint generation, the new grouped-MoE check, N01, N02 and L01 in the resource-aware queue after the existing work."
 gpu_queue:
   status: "not launched; will wait for the existing B02/B03/F01 work and one frozen start"
 code_commit: "the commit adding the R6.1 implementation (named in the Issue #30 delivery comment)"

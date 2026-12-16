@@ -318,6 +318,29 @@ def select_matches(source_units, table):
     return sorted(selected, key=lambda item: item['start'])
 
 
+def hint_block(matches, max_hints=8, max_bytes=2048):
+    """Structured retrieval data for a prompt-side control, capped like the R4 hint builder.
+
+    Only frozen ALT-derived entries are included. Evaluation references are never inputs.
+    """
+    selected = []
+    for match in matches:
+        if len(selected) >= max_hints:
+            break
+        selected.append({'memory_id': match['memory_id'],
+                         'source_pattern': match['source_pattern'],
+                         'target_candidates': match['target_candidates'],
+                         'support': match['support'], 'confidence': match['confidence']})
+    omitted = max(0, len(matches) - len(selected))
+    while True:
+        text = json.dumps({'translation_memory': selected, 'omitted': omitted},
+                          ensure_ascii=False, sort_keys=True)
+        if len(text.encode('utf-8')) <= max_bytes or not selected:
+            return text, len(selected), omitted
+        omitted += 1
+        selected.pop()
+
+
 def occurrence_diagnosis(source, reference, table, unrelated_source):
     matched = select_matches(units(source), table)
     unrelated = select_matches(units(unrelated_source), table)

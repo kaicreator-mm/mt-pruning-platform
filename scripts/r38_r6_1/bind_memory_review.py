@@ -117,13 +117,17 @@ def derive(result, judgments):
     bound, systems = bind(result, judgments)
     summary = summarize(bound, systems)
     comparisons = {}
-    pairs = [('N2', 'N0'), ('N3', 'N1')] if result['experiment'] == 'n01' else [
-        ('N1', 'N0'), ('N2', 'N0'), ('N3', 'N0'), ('N4', 'N0'), ('N2', 'N1')]
+    if result['experiment'] == 'n01':
+        pairs = [('N2', 'N0'), ('N3', 'N1')]
+    elif result['experiment'] == 'n02':
+        pairs = [('N1', 'N0'), ('N2', 'N0'), ('N3', 'N0'), ('N4', 'N0'), ('N2', 'N1')]
+    else:
+        pairs = [('N1', 'N0')]
     for candidate, other in pairs:
         comparisons['%s-vs-%s' % (candidate, other)] = compare(bound, candidate, other)
     selection = {}
-    if result['experiment'] == 'n02':
-        for arm in ('N1', 'N2', 'N3', 'N4'):
+    if result['experiment'] in ('n02', 'n03'):
+        for arm in (('N1', 'N2', 'N3', 'N4') if result['experiment'] == 'n02' else ('N1',)):
             mechanical = result['screening_eligibility'][arm]['mechanical_expansion_eligible']
             comparison = comparisons['%s-vs-N0' % arm]
             all_rows = {direction: comparison['all:' + direction] for direction in analyze_memory.DIRECTIONS}

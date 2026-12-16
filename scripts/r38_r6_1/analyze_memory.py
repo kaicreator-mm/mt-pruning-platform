@@ -83,9 +83,13 @@ def derive(rows, outputs, experiment, decisions):
     members = {key: [i for i, row in enumerate(rows) if key in keys(row)] for key in groups}
     scores = {arm: {key: summary([records[i] for i in members[key]]) for key in groups}
               for arm, records in outputs.items()}
-    names = (('N2', 'N0'), ('N3', 'N1'), ('N1', 'N0'), ('N3', 'N2')) if experiment == 'n01' else (
-        ('N1', 'N0'), ('N2', 'N0'), ('N3', 'N0'), ('N4', 'N0'),
-        ('N2', 'N1'), ('N3', 'N2'), ('N4', 'N3'))
+    if experiment == 'n01':
+        names = (('N2', 'N0'), ('N3', 'N1'), ('N1', 'N0'), ('N3', 'N2'))
+    elif experiment == 'n02':
+        names = (('N1', 'N0'), ('N2', 'N0'), ('N3', 'N0'), ('N4', 'N0'),
+                 ('N2', 'N1'), ('N3', 'N2'), ('N4', 'N3'))
+    else:
+        names = (('N1', 'N0'),)
     pairs = {}
     for candidate, other in names:
         name = '%s-vs-%s' % (candidate, other)
@@ -118,8 +122,8 @@ def derive(rows, outputs, experiment, decisions):
                             for arm, record in ((arm, outputs[arm][index]) for arm in outputs)}
         table.append(entry)
     eligibility = {}
-    if experiment == 'n02':
-        for arm in ('N1', 'N2', 'N3', 'N4'):
+    if experiment in ('n02', 'n03'):
+        for arm in (('N1', 'N2', 'N3', 'N4') if experiment == 'n02' else ('N1',)):
             name = '%s-vs-N0' % arm
             per = pairs[name]
             if any('all:' + direction not in per for direction in DIRECTIONS):
@@ -164,7 +168,8 @@ def main():
     rows = panel['rows'] if experiment == 'n01' else [row for row in panel['rows'] if row['screen']]
     if receipt['rows'] != len(rows):
         raise SystemExit('the generation used another row set')
-    arms = memory_worker.N01_ARMS if experiment == 'n01' else memory_worker.N02_ARMS
+    arms = (memory_worker.N01_ARMS if experiment == 'n01' else
+            memory_worker.N02_ARMS if experiment == 'n02' else memory_worker.N03_ARMS)
     outputs = {}
     for arm in arms:
         records = [load(source / arm / ('gen-%02d.result.json' % i)) for i in range(len(rows))]

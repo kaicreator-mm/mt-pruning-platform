@@ -38,13 +38,15 @@ INDEX = ROOT / 'r38-r4-m02-memory-v1-01/worker/hierarchical-index.json'
 INDEX_SHA256 = 'cc1eb078926021fcc2c54b0cd42776af9b982a3d3501a5920813e61fe9414509'
 MEMORY_MODULE_SHA256 = 'e718c14593558dfb145689f4846043111401ffd270263642e572f09f949f3b0a'
 CHECK_BATCH = 'r38-r6-1-memory-check-v%d'
-GENERATE_BATCH = {'n01': 'r38-r6-1-n01-generate-v%d', 'n02': 'r38-r6-1-n02-generate-v%d'}
+GENERATE_BATCH = {'n01': 'r38-r6-1-n01-generate-v%d', 'n02': 'r38-r6-1-n02-generate-v%d',
+                  'n03': 'r38-r6-1-n03-generate-v%d'}
 CHECK_STEPS = 24
 ACCEPTED = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES')
 HOLDER, PROJECT = stage2_worker.HOLDER, stage2_worker.PROJECT
 SCOPE = 'R38_R6_1_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY'
 N01_ARMS = ('N0', 'N1', 'N2', 'N3')
 N02_ARMS = ('N0', 'N1', 'N2', 'N3', 'N4')
+N03_ARMS = ('N0', 'N1')
 ARM_NAMES = {'N0': 'memory_off', 'N1': 'existing_prompt_memory', 'N2': 'source_span_memory',
              'N3': 'source_span_direction_gate', 'N4': 'source_span_direction_confidence_gate'}
 write_new = stage2_worker.write_new
@@ -134,6 +136,10 @@ def arm_config(arm, experiment):
         if arm not in N01_ARMS:
             raise ValueError('not an N01 arm')
         return arm in ('N1', 'N3'), (None if arm in ('N0', 'N1') else 'prompt')
+    if experiment == 'n03':
+        if arm not in N03_ARMS:
+            raise ValueError('not an N03 arm')
+        return True, (None if arm == 'N0' else 'lexical_hint')
     if experiment == 'n02':
         if arm not in N02_ARMS:
             raise ValueError('not an N02 arm')
@@ -433,7 +439,13 @@ def worker(args):
     out = ROOT / args.batch
     out.mkdir(mode=0o700, exist_ok=False)
     try:
-        receipt = worker_check(args, out) if args.phase == 'check' else worker_generate(args, out)
+        if args.phase == 'check':
+            receipt = worker_check(args, out)
+        elif args.experiment == 'n03':
+            import lexical_worker
+            receipt = lexical_worker.worker_n03_generate(args, out)
+        else:
+            receipt = worker_generate(args, out)
     except Exception:
         (out / 'worker_error.log').write_text(traceback.format_exc(), encoding='utf-8')
         raise
@@ -511,11 +523,12 @@ def main():
     for name in ('preflight', 'controller', 'worker'):
         p = sub.add_parser(name)
         p.add_argument('--phase', default='generate', choices=('check', 'generate'))
-        p.add_argument('--experiment', default='n01', choices=('n01', 'n02'))
+        p.add_argument('--experiment', default='n01', choices=('n01', 'n02', 'n03'))
         p.add_argument('--source-commit', required=True)
         p.add_argument('--version', type=int, default=1)
         p.add_argument('--panel-version', type=int, default=1)
         p.add_argument('--check-version', type=int, default=1)
+        p.add_argument('--n03-version', type=int, default=1)
         p.add_argument('--start-batch', default='r38-r5-b01-train-v8')
         p.add_argument('--start-step', type=int, default=128)
         p.add_argument('--grouped', action='store_true')

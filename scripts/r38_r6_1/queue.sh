@@ -73,10 +73,15 @@ if [ "${PREP_N03:-1}" = "1" ]; then
   rm -f "$ROOT/.r38-r6-1-n03-$$.json"
 fi
 
-run grouped-moecheck "${MOECHECK_MINUTES:-150}" "${MOECHECK_TIMEOUT:-8700}" -- \
-    "$PY" -I -B "$SRC/scripts/r38_r6_1/moe_worker.py" controller --phase moecheck \
-    --step 128 --moe-samples 8 || exit $?
-python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"] == "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED", d["status"]'     "$ROOT/r38-r6-1-moecheck-v1/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
+if [ ! -f "$ROOT/r38-r6-1-moecheck-v2/moecheck.json" ]; then
+  run grouped-moecheck "${MOECHECK_MINUTES:-150}" "${MOECHECK_TIMEOUT:-8700}" -- \
+      "$PY" -I -B "$SRC/scripts/r38_r6_1/moe_worker.py" controller --phase moecheck \
+      --step 128 --moe-samples 8 || exit $?
+else
+  log "using the existing grouped-MoE check"
+fi
+python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"] == "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED", d["status"]' \
+    "$ROOT/r38-r6-1-moecheck-v2/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
 
 run memory-check "${CHECK_MINUTES:-150}" "${CHECK_TIMEOUT:-8700}" -- \
     "$PY" -I -B "$MEMORY" controller --phase check --experiment n01 --version "$CHECK_VERSION" \
@@ -99,6 +104,12 @@ CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B \
     "r38-r6-1-n02-derived-v$N02_VERSION" n02 "$PANEL_VERSION" \
     "r38-r6-1-n02-generate-v$N02_VERSION" > "$ROOT/.r38-r6-1-n02-analysis-$$.json" \
     || { cat "$ROOT/.r38-r6-1-n02-analysis-$$.json"; log "N02 analysis failed; queue stops"; exit 7; }
+if python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d.get("eligible_for_generation") else 1)'     "$ROOT/r38-r6-1-n03-lexical-v${N03_VERSION:-1}/result.json" 2>/dev/null; then
+  run n03-generate "${GENERATE_MINUTES:-175}" "${GENERATE_TIMEOUT:-10200}" --       "$PY" -I -B "$MEMORY" controller --phase generate --experiment n03 --version "${N03_VERSION:-1}"       --panel-version "$PANEL_VERSION" --check-version "$CHECK_VERSION" --n03-version "${N03_VERSION:-1}"       --start-batch "$START" --start-step "$STEP" --grouped || exit $?
+  CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B       "$SRC/scripts/r38_r6_1/analyze_memory.py"       "r38-r6-1-n03-derived-v${N03_VERSION:-1}" n03 "$PANEL_VERSION"       "r38-r6-1-n03-generate-v${N03_VERSION:-1}" > "$ROOT/.r38-r6-1-n03-analysis-$$.json"       || { cat "$ROOT/.r38-r6-1-n03-analysis-$$.json"; log "N03 analysis failed; queue stops"; exit 8; }
+else
+  log "N03 has no generation-eligible lexical memory; no hint generation"
+fi
 run l01-diagnose "${L01_MINUTES:-150}" "${L01_TIMEOUT:-8700}" -- \
     "$PY" -I -B "$LOOP" controller --version "$L01_VERSION" --panel-version "$PANEL_VERSION" \
     --start-batch "$START" --start-step "$STEP" --grouped || exit $?
