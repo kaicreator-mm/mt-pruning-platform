@@ -112,8 +112,11 @@ def source_from_prompt(prompt, direction, build_prompt, render=None):
     return prompt[len(prefix):len(prompt) - len(suffix) if suffix else None]
 
 
-def parallel_fit_rows(tokenizer, build_prompt):
-    """The 110 admitted ALT rows, authenticated against the contract, without the R3 ticket."""
+def parallel_fit_rows(tokenizer, build_prompt, render_tokenizer):
+    """The 110 admitted ALT rows, authenticated against the contract, without the R3 ticket.
+
+    The fast tokenizer decodes ids; the transformers tokenizer renders the chat template.
+    """
     panel, preflight = b01_worker.load_panel()
     contract_path = SOURCE / eval_rows.CONTRACT[0]
     if b01_worker.sha256_file(contract_path) != eval_rows.CONTRACT[1]:
@@ -129,7 +132,7 @@ def parallel_fit_rows(tokenizer, build_prompt):
         prompt = tokenizer.decode(row['ids'][:row['start']], skip_special_tokens=False)
         source = source_from_prompt(
             prompt, row['direction'], build_prompt,
-            render=lambda user: tokenizer.apply_chat_template(
+            render=lambda user: render_tokenizer.apply_chat_template(
                 [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
         target = tokenizer.decode(row['ids'][row['start']:-1], skip_special_tokens=True)
         if sha_text(source) != entry['source_sha256'] or sha_text(target) != entry['reference_sha256']:
@@ -371,9 +374,12 @@ def main():
     panel, panel_report = memory_worker.load_panel(args.panel_version)
     _, r5_preflight = b01_worker.load_panel()
     tokenizer = b01_worker.load_tokenizer(r5_preflight)
+    import transformers
+    render_tokenizer = transformers.AutoTokenizer.from_pretrained(
+        r5_preflight['evidence']['tokenizer_host_path'], local_files_only=True, trust_remote_code=False)
     sys.path.insert(0, str(Path.home() / 'mt-pruning-platform'))
     from mtpruning.corpus import build_prompt
-    fit_rows, _ = parallel_fit_rows(tokenizer, build_prompt)
+    fit_rows, _ = parallel_fit_rows(tokenizer, build_prompt, render_tokenizer)
     tables, entries, alignment_summary = build_table(fit_rows)
     dev_rows = []
     for row in panel['rows']:
