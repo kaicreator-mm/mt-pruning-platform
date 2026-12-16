@@ -282,6 +282,7 @@ def worker_kvcheck(args, out):
         stage2_worker.guard(args.batch)()
 
     adapters = {'BASE': None, 'B01': loaded_adapter(state)}
+    (out / 'full').mkdir(mode=0o700, exist_ok=False)
     reference, seconds = {arm: {} for arm in adapters}, {}
     for arm, adapter in adapters.items():
         started = time.monotonic()

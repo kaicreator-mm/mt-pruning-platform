@@ -10,6 +10,7 @@ import types
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 for _p in ('scripts/r38_r6/f01', 'scripts/r38_r6/a02', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01', 'scripts/r38_r4/l02'):
@@ -116,6 +117,40 @@ class RowsAndSummaries(unittest.TestCase):
         self.assertEqual(summary['all']['number_errors'], 1)
         self.assertAlmostEqual(summary['all']['generation_tokens_per_second'], 69 / 4.0)
         self.assertEqual(summary['by_group']['fresh:my-zh:OmniL2L']['rows'], 2)
+
+
+class KVCheckOutput(unittest.TestCase):
+    def test_full_prefix_parent_exists_before_generation(self):
+        class Ready(Exception):
+            pass
+
+        fake_driver = types.ModuleType('b01_driver')
+
+        def generate_panel(*args, **kwargs):
+            self.assertTrue(kwargs['target'].parent.is_dir(), 'full-prefix parent is missing')
+            raise Ready
+
+        fake_driver.generate_panel = generate_panel
+        modules = {'torch': types.ModuleType('torch'), 'b01_driver': fake_driver,
+                   'kv_generate': types.ModuleType('kv_generate')}
+        args = SimpleNamespace(batch='test', panel_version=1, checkpoint_batch='start',
+                               checkpoint_step=128, grouped=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'batch'
+            out.mkdir()
+            with (mock.patch.dict(sys.modules, modules),
+                  mock.patch.object(eval_worker, 'load_panel', return_value=({'rows': [{}]}, {})),
+                  mock.patch.object(eval_worker, 'check_rows', side_effect=lambda rows: rows),
+                  mock.patch.object(eval_worker, 'load_checkpoint', return_value=({}, {})),
+                  mock.patch.object(eval_worker.stage2_worker, 'build_model', return_value={
+                      'hidden': None, 'logits': None, 'frozen_identity': None}),
+                  mock.patch.object(eval_worker.b01_worker, 'load_panel', return_value=(None, None)),
+                  mock.patch.object(eval_worker.b01_worker, 'load_tokenizer', return_value=None),
+                  mock.patch.object(eval_worker.b01_worker, 'score_factory', return_value=None),
+                  mock.patch.object(eval_worker, 'loaded_adapter', return_value=None)):
+                with self.assertRaises(Ready):
+                    eval_worker.worker_kvcheck(args, out)
+            self.assertTrue((out / 'full').is_dir())
 
 
 class Guards(unittest.TestCase):
