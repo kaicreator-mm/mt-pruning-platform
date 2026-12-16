@@ -75,7 +75,7 @@ loop:
   l02_candidates: [{window: W15_16, direction: my-zh, status: RESEARCH_CANDIDATE_ONLY_NOT_ADOPTED}]
   l02_implementation:
     status: IMPLEMENTATION_COMMIT_PREFLIGHT_PASS_QUEUE_DEFERRED_BEHIND_N03
-    source_commit: b32fc3bfbffc55b280811e681b95184c9a63cd34
+    source_commit: 3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06
     direct: "48 block visits; delta=h1-h0"
     recurrent: "81 block visits; delta=h2-h1"
     residual: "0.1*tanh(up(down(delta))); zero up initialization; rank 4"
@@ -137,12 +137,12 @@ gpu_queue:
   n03_off_check: {batch: r38-r6-1-memory-off-check-v4, scope: off, configurations: [off_base, zero_adapter, off_recovered], required_reports: 12, status: MEMORY_OFF_KV_CHECK_PASS, chain_status: CHAIN_TERMINAL, worker_receipt_sha256: 513f75a5583b3c74952b9189aec4b555243ad7bb9c9194969bd7bf182d3e84bc, wall_seconds: 633.355}
   n03_generation: {batch: r38-r6-1-n03-generate-v1, check_version: 4, n03_version: 1, status: CHAIN_TERMINAL, wall_seconds: 980.222, zh_my_paired_delta: -1.7896158094235084, decisive_losses: 2, adopted: false}
   l02_unit: l02-state-delta-queue.service
-  l02_batches: {check: r38-r6-1-l02-check-v4, train: r38-r6-1-l02-train-v5, generate: r38-r6-1-l02-generate-v6, derived: r38-r6-1-l02-derived-v6}
+  l02_batches: {check: r38-r6-1-l02-check-v5, train: r38-r6-1-l02-train-v5, generate: r38-r6-1-l02-generate-v7, derived: r38-r6-1-l02-derived-v7}
   N01_N02: "blocked by source_base NOT_A_TIE in memory-check v1; not queued"
   source_commit: 6297b975af8f84a6e835ba45725b6cdb9da3e3a5
   start: {batch: r38-r5-b01-train-v8, step: 128, checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
-code_commit: b32fc3bfbffc55b280811e681b95184c9a63cd34
+code_commit: 3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06
 artifact_commit: e05895a7f1291984b6d5b86dd1d44d8d8a928d20
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz (776,602 bytes; sha256 4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837; md5 0e4ec526bd87ecda2708610a7c85c076 verified)"

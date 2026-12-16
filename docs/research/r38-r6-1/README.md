@@ -175,7 +175,7 @@ candidate; no Loop is adopted and no L02 parameter training has run yet.**
 
 ## L02 approved bounded experiment (implementation committed, queued)
 
-Source 4a471499 with worker, binding, zero-LR and checkpoint-width fixes through b32fc3bf implements the approved falsification experiment; it is not an adopted Loop.
+Source 4a471499 with worker, binding, zero-LR, checkpoint-width and generation-schema fixes through 3552e0dc implements the approved falsification experiment; it is not an adopted Loop.
 Direct training corrects `h1` with `h1-h0` after one W15_16 visit, while recurrent training
 corrects `h2` with `h2-h1` after the second visit. Both use the same frozen remainder and the
 frozen R5 hooks at `b01_worker.LAYERS` on every visit. The residual is
@@ -190,8 +190,8 @@ full-prefix only on all 32 screening rows, comparing R5-normal, direct and recur
 Recurrent must beat both direct and R5 mechanically and semantically before any adoption.
 Twelve L02 tests plus all existing R6.1/KV tests pass. Train v5 completed both arms with 32
 updates each in 651.251 s and verified checkpoints. Generation v5 failed at checkpoint-width
-loading, so generation-only recovery uses check v4, train v5 and generate v6 (b32fc3bf). No
-adoption or quality result exists yet.
+loading and v6 later failed on missing summary fields, so generation-only recovery uses check
+v5, train v5 and generate v7 (3552e0dc). No adoption or quality result exists yet.
 
 ## Queue and conditional work
 
