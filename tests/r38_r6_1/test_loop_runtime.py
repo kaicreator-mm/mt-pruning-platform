@@ -22,8 +22,8 @@ class PositionMetrics(unittest.TestCase):
         h0 = torch.zeros(1, 4, 2)
         h1 = torch.ones(1, 4, 2)
         h2 = h1 + 0.5
-        normal = torch.tensor([[[0., 0.], [0., 0.], [1., 2.], [1., 2.]]])
-        recurrent = torch.tensor([[[0., 0.], [0., 0.], [3., 1.], [1., 0.]]])
+        normal = torch.tensor([[[0., 0.], [1., 2.], [1., 2.], [0., 0.]]])
+        recurrent = torch.tensor([[[0., 0.], [3., 1.], [3., 0.], [0., 0.]]])
         targets = torch.tensor([0, 1])
         metrics = loop_diagnosis.position_metrics(h0, h1, h2, normal, recurrent, targets, 2)
         summary = loop_diagnosis.summarize_row(metrics)
@@ -50,7 +50,8 @@ class ExecutionPath(unittest.TestCase):
         row = {'ids': [1, 5, 2, 9, 4], 'response_ids': [6, 7, toy.EOS], 'start': 5}
         for window in loop_diagnosis.WINDOWS:
             for candidate in (None, adapter):
-                summary, raw = loop_worker.diagnose_row(model, row, candidate, window, toy.decode_toy)
+                summary, raw = loop_worker.diagnose_row(
+                    model, row, candidate, window, toy.decode_toy, theta=toy.THETA)
                 self.assertEqual(summary['positions'], 3)
                 self.assertEqual(summary['total'], loop_diagnosis.block_visits(window)['total'])
                 self.assertEqual(raw['h0'].shape, (1, 3, toy.WIDTH))
@@ -60,7 +61,8 @@ class ExecutionPath(unittest.TestCase):
                                     if key in ('h0', 'h1', 'h2')))
         # The optional normal-logit output used by the off-equivalence check has full shape.
         summary, raw, logits = loop_worker.diagnose_row(
-            model, row, adapter, loop_diagnosis.WINDOWS[0], toy.decode_toy, return_logits=True)
+            model, row, adapter, loop_diagnosis.WINDOWS[0], toy.decode_toy, return_logits=True,
+            theta=toy.THETA)
         self.assertEqual(tuple(logits.shape), (1, len(row['ids']) + len(row['response_ids']), toy.VOCAB))
 
 

@@ -31,12 +31,14 @@ class LoopGeneration(unittest.TestCase):
         for window in loop_diagnosis.WINDOWS:
             for candidate in (None, adapter):
                 normal = loop_generation.greedy(model, prompt, candidate, layers, window,
-                                                toy.decode_toy, toy.EOS, 8, recurrent=False)
+                                                toy.decode_toy, toy.EOS, 8, recurrent=False,
+                                                theta=toy.THETA)
                 expected = toy.full_greedy(model, prompt, candidate, layers, 8)
                 self.assertEqual(normal['generated_ids'], expected)
                 self.assertEqual(len(normal['top2_margins']), len(expected))
                 recurrent = loop_generation.greedy(model, prompt, candidate, layers, window,
-                                                   toy.decode_toy, toy.EOS, 8, recurrent=True)
+                                                   toy.decode_toy, toy.EOS, 8, recurrent=True,
+                                                   theta=toy.THETA)
                 self.assertLessEqual(len(recurrent['generated_ids']), 8)
                 self.assertEqual(len(recurrent['top2_margins']), len(recurrent['generated_ids']))
                 self.assertEqual(recurrent['capped'],

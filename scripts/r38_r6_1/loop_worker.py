@@ -50,7 +50,8 @@ def preflight(args):
             'optimizer_updates': 0, 'generation_requests': 0}
 
 
-def diagnose_row(model, row, adapter, window, decode, return_logits=False):
+def diagnose_row(model, row, adapter, window, decode, return_logits=False,
+                 theta=11158840.0):  # pinned model RoPE base; toy tests inject their own
     """One teacher-forced row through the normal and one-extra-visit paths."""
     import torch
     import fast_moe
@@ -75,7 +76,7 @@ def diagnose_row(model, row, adapter, window, decode, return_logits=False):
         context['visit'], context['block'] = visit, index
         hook = None if adapter is None or index not in b01_worker.LAYERS else lambda p: adapter(index, p)
         return kv_generate.prefill_block(block=model.blocks[index], x=value, hook=hook,
-                                         experts=experts)[0]
+                                         theta=theta, experts=experts)[0]
 
     started = time.monotonic()
     with torch.no_grad():
