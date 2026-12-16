@@ -1,8 +1,8 @@
 # R38-R6 result: R00, A01, A02, A03, B01, B02, B03 and F01 are done.
-# No R6 arm replaces the R5 candidate. F01 measures R6 below K128; R6.1 is separate targeted research.
+# No R6 arm replaces the R5 candidate. F01 measures R6 below K128; R6.1 is complete with no adoption.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
-as_of: "2026-12-16"
-status: R6_F01_COMPLETE_R6_BELOW_ORIGINAL_K128_R6_1_TARGETED_RESEARCH_IN_PROGRESS
+as_of: "2026-12-17"
+status: R6_F01_AND_R6_1_COMPLETE_NO_ADOPTION
 r5_inherited_results:
   candidate: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
@@ -16,10 +16,10 @@ completed_nodes: [R00, A01, A02, A03, B01, B02, B03, F01]
 running_nodes: []
 conditional_nodes:
   C01_C02: "not run: B02/B03 provide no adopted functional component or expert-recovery evidence"
-  C03_C04: "deferred to the separate R6.1 targeted Loop/Engram line; nothing adopted"
+  C03_C04: "R6.1 complete: N03 negative and L02 recurrent not adopted; no Engram/Loop component retained"
   D01_D02: "closed for this strategy: no component to compose and two consecutive no-gain training rounds"
   E01_E02: "not run: the F01 quality gate is unmet; R6 Compressed was not produced"
-  Z01: "pending the separate R6.1 targeted research and its experience records"
+  Z01: "complete for R6.1: N03 negative and L02 no adoption; result YAML, experience and Issue comments are delivered"
 evolution_round:
   round: 3
   node: B03
@@ -169,9 +169,13 @@ conclusion:
     - "R6 Compressed is not produced because the F01 quality gate is unmet; composition stops after B02/B03 supply no adopted component and two no-gain rounds."
     - "A host-interrupted chain can be recovered from verified checkpoints and reload evidence, never by replaying the failed identity or blind continuation."
   next_experiments:
-    - "R38-R6.1 recover the failed memory check, then N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 only on positive evidence."
+    - "R6.1 is complete with no adoption. Do not start N04/L03/L04/X01/X02 or continue L02 weights blindly; any new source-memory attempt requires new runtime evidence."
     - "No F01 output or judgment returns to training; protected Final sets remain unopened."
 issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7774456866"
+r61_result:
+  status: R61_N03_SOURCE_HINTS_NEGATIVE_NO_N04_L02_COMPLETE_NO_ADOPTION
+  evidence: docs/research/r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml
+  issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7785165600"
 experience_assets:
   readme: docs/research/r38-r6/README.md#f01-result--independent-research-evaluation-done-2026-12-16
   experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml, docs/research/r38-r6/experience/b03-preference-20261216.yaml, docs/research/r38-r6/experience/f01-independent-evaluation-20261216.yaml]
@@ -196,4 +200,4 @@ remaining_blockers:
   - "R6 remains below K128 on fresh rows: paired chrF++ -1.626071 my-zh and -1.112767 zh-my, with five fewer correct outputs per direction."
   - "The constructed preference errors did not match the persistent content-word and entity failures; F01 also shows wrong years, durations, organs and event structure."
   - "The teacher's distribution is incomplete at multi-byte positions and nearly one-hot where present."
-  - "R6.1 memory-check v1 ended MEMORY_KV_CHECK_FAILED before N01/N02/N03/L01; recovery must use its actual report and a new identity."
+  - "R6.1 is complete with no adoption: source_base blocks N01/N02, N03 hints are negative, and L02 recurrent loses the mechanical gate to direct and R5 despite one semantic recovery."

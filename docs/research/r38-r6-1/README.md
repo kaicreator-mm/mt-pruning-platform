@@ -372,3 +372,16 @@ directory. Experience: `experience/n03-source-hints-20261216.yaml`.
 | `r38-r6-1-moecheck-v2` | The wrapper launched itself correctly, but the check used the default R5 v6 source, which has no verified 128-step reload record | Failed at checkpoint identity before any comparison. The check now explicitly uses the final `r38-r5-b01-train-v8` checkpoint at 128 and runs as v3 |
 | N03 preparation, first tokenizer path | The R5 scoring tokenizer does not expose `apply_chat_template`; the first preparation stopped before alignment | Separated fast-id decoding from transformers rendering (9bf083a7) |
 | N03 preparation, token-id text recovery | Some historical response token rows are truncated, so their decoded text cannot match the complete contract reference | Removed that recovery path. The raw ALT parallel file is bound by its receipt hash and each SNT id/direction/source/reference hash (e6d17464, 20c3d81f) |
+
+## Z01 convergence and retained model
+
+R6.1 closes with **frozen B01@128 retained**. N01/N02 are not run because of the real
+source-memory divergence. N03 source hints fail mechanical and semantic gates, so N04 is not
+justified. L02 trains direct and recurrent state-delta adapters but recurrent loses the
+mechanical gate to both controls, so L03/L04/X01/X02 are not justified. L03 also lacks a
+verified teacher hidden-state cache.
+
+The final results are `n03/semantic-review.json` and `l02/derived/semantic-review.json`, with
+verified raw archives and Issue #30 comments `7779848309` and `7785165600`. No failed identity
+was replayed and no failed adapter was blindly continued. Future Loop work must first explain
+the increased L02 loss and decisive losses rather than extending these weights.

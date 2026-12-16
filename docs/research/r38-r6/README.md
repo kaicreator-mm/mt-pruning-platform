@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02, B03 and F01 are done; R6 remains B01@128 and is below K128 on F01. R6.1 is recovering its first memory check. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: COMPLETE WITH NO ADOPTION (2026-12-17): A02, A03/B01, B02, B03, F01 and R6.1 are done; R6 remains B01@128 and is below K128 on F01. N03 is negative and L02 is not adopted. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -107,9 +107,10 @@ Z01 Convergence and experience
   4,378.2 s. Derived v2 preserves all row records and the complete authored review is bound.
   R6 remains B01@128 and is below K128 on fresh rows: paired chrF++ -1.626071 my-zh and
   -1.112767 zh-my, with five fewer correct outputs per direction. Full results are below.
-- R6.1 started after the F01 student receipt. Its `r38-r6-1-memory-check-v1` wrote a 28-row
-  report but ended `MEMORY_KV_CHECK_FAILED`; the queue stopped before N01/N02/N03 generation or
-  L01. The failed identity is preserved and recovery is pending. This does not change F01.
+- R6.1 is complete with no adoption: source-base qualification keeps N01/N02 blocked, N03
+  source hints are negative and N04 is closed, and L02 recurrent loses the mechanical gate to
+  direct and R5 despite one semantic recovery. Verified archives and Issue #30 comments
+  `7779848309` and `7785165600` are delivered. This does not change F01's K128 gap.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
