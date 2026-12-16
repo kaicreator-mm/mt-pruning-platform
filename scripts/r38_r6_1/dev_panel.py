@@ -274,7 +274,7 @@ def main():
         span = locate_span(rendered, source, encoded['offset_mapping'])
         reference_ids = tokenizer.encode(reference, add_special_tokens=False) + [b01_worker.EOS]
         return {'ids': ids, 'response_ids': reference_ids, 'start': len(ids), 'source_span': span,
-                'reference': reference, 'reference_tokens': len(reference_ids),
+                'source': source, 'reference': reference, 'reference_tokens': len(reference_ids),
                 'generation_cap': min(192, max(64, len(reference_ids) + 48)),
                 'token_record_sha256': hashlib.sha256(canon(ids)).hexdigest(),
                 'source_sha256': sha_text(source), 'reference_sha256': sha_text(reference),

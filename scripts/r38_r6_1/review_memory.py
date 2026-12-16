@@ -13,8 +13,6 @@ for _p in (HERE, HERE.parent / 'r38_r5' / 'b01'):
         sys.path.insert(0, str(_p))
 
 import analyze_run
-import b01_worker
-import grapheme_memory
 import memory_worker
 
 
@@ -27,18 +25,12 @@ def main():
     texts = analyze_run.load(out / 'texts-v100-only.json')['rows']
     panel, _ = memory_worker.load_panel(result['panel_version'] if 'panel_version' in result else 1)
     rows = panel['rows'] if result['experiment'] == 'n01' else [row for row in panel['rows'] if row['screen']]
-    tokenizer = b01_worker.load_tokenizer(b01_worker.load_panel()[1])
-    sys.path.insert(0, str(Path.home() / 'mt-pruning-platform'))
-    from mtpruning.corpus import build_prompt
     arms = list(texts[0]['systems'])
     for index in range(first, min(last, len(rows))):
         row, record = rows[index], texts[index]
         if row['group'] != record['group']:
             raise SystemExit('review sheet/result row mismatch')
-        source = grapheme_memory.source_from_prompt(
-            tokenizer.decode(row['ids'], skip_special_tokens=False), row['direction'], build_prompt,
-            render=lambda user: tokenizer.apply_chat_template(
-                [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
+        source = row['source']  # the source verified when the panel was built
         print('=' * 100)
         print('[%02d] %s %s %s  key %s' % (index, row['panel'], row['direction'],
                                            row['diagnosis']['category'], row['token_record_sha256'][:12]))

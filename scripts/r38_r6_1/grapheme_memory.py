@@ -377,11 +377,7 @@ def main():
     tables, entries, alignment_summary = build_table(fit_rows)
     dev_rows = []
     for row in panel['rows']:
-        prompt = tokenizer.decode(row['ids'], skip_special_tokens=False)
-        source = source_from_prompt(
-            prompt, row['direction'], build_prompt,
-            render=lambda user: tokenizer.apply_chat_template(
-                [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
+        source = row['source']  # bound and verified when the V100-only panel was built
         if sha_text(source) != row['source_sha256']:
             raise RuntimeError('development source identity mismatch')
         dev_rows.append({'direction': row['direction'], 'source': source, 'reference': row['reference'],
