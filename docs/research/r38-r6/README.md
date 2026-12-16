@@ -394,6 +394,10 @@ Run log:
 - The arms were launched at 22:27:16Z from source 96020b99 with distillation panel v1
   (`b02-arms`: K1, R2, S3, M4; each one training segment, then the generation of its 256 and
   192 step checkpoint). K1 took the lease at once.
+- Evidence of the preparation: `b02/capture/` (the three chain receipts, the worker receipt
+  and the redacted record of the 110 teacher outputs: hashes, counts and the mass of the listed
+  candidates per position) and `b02/panel/` (the panel preflight with the source hashes of the
+  five files it is frozen with).
 
 ## A02 — original K128 teacher panel (done 2026-12-15)
 

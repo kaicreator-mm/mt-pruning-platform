@@ -1,0 +1,55 @@
+{
+  "b02": {
+    "distillation_rows": 62,
+    "per_direction": {
+      "my-zh": {
+        "distillation_rows": 30,
+        "sources": 55,
+        "sources_with_a_digit": 11
+      },
+      "zh-my": {
+        "distillation_rows": 32,
+        "sources": 55,
+        "sources_with_a_digit": 14
+      }
+    },
+    "positions": 8173,
+    "positions_with_a_distribution": 4497,
+    "reference_rows": 110,
+    "sources": 110,
+    "sources_where_the_teacher_agrees": 46,
+    "sources_with_a_digit": 25,
+    "sources_without_a_complete_teacher_output": 2
+  },
+  "panel_sha256": "765fb6ac658e501ce2e45c57f4f058be7d456458744fb662639c1f677e6c640f",
+  "promotion_eligible": false,
+  "r5_panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "source_commit": "36d226fa387c3461646416644f4fcd996f340b5f",
+  "source_hashes": {
+    "distill_driver.py": "3b77a9f32ac53b1dec0ffc84b2f9fe1ef4c2569afc83425fbe5a456511239152",
+    "distill_rows.py": "1d1b0aaaee7ee1d497fd8c5bd44fa17b0adcb3216fc90a7dd46a026caf172a9e",
+    "distill_worker.py": "f18815b069f43246d91fa4696de418953990720110893a118ccab9794f1b7257",
+    "kd_rows.py": "4d3093ec7aba7a8dba3d34ca7f4e35084c79e783c50e4e3fe907eee3c1c52a24",
+    "response_kd.py": "3050150792ca9aa037c02828f056f0beb3bd784d4dc3b564fb6d31063acb853b"
+  },
+  "stage_panel_sha256": "bfffed9c08aec5da5891254547f292ebe23e844d35f7b49427891ff47456ac0d",
+  "status": "R38_R6_B02_PANEL_PASS",
+  "teacher": {
+    "batch": "r38-r6-b02-teacher-logprobs-v3",
+    "cache_sha256": "ed192cfee57a316dde1dd8d823537c8bd72f350a09dfc76771a75badf6c01b10",
+    "receipt_sha256": "5436bb8653b904858cd6b6ee240c10a444a417d800f46e6cd2afaff04f41ac34",
+    "rows": 110,
+    "summary": {
+      "cached_rows": 108,
+      "capped": 2,
+      "eos": 108,
+      "generated_tokens": 8569,
+      "mean_top_k_mass": 0.9992143490684926,
+      "min_top_k_mass": 0.5712225241049755,
+      "positions": 8173,
+      "positions_with_a_distribution": 4497,
+      "rows_with_every_position_measured": 55,
+      "same_tokens_as_teacher_panel": 110
+    }
+  }
+}
