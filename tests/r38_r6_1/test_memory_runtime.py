@@ -44,10 +44,10 @@ class MemoryRuntimeTests(unittest.TestCase):
         return memory_runtime.MemoryKVDecoder(
             self.model, self.layers, residual(mode, span, enabled), theta=toy.THETA, decode=toy.decode_toy)
 
-    def full_logits(self, mode, span, adapter, ids):
+    def full_logits(self, mode, span, adapter, ids, prompt_tokens=None):
         return memory_runtime.full_prefix_logits(
             self.model, ids, adapter, self.layers, residual(mode, span), decode=toy.decode_toy,
-            theta=toy.THETA)
+            theta=toy.THETA, prompt_tokens=prompt_tokens)
 
     def greedy(self, decoder, prompt, adapter, cap=12):
         new = []
@@ -68,11 +68,13 @@ class MemoryRuntimeTests(unittest.TestCase):
                     row = {'ids': prompt, 'start': len(prompt), 'generation_cap': 12}
                     new, comparisons = kv_generate.cached_greedy(
                         decoder, row, adapter, toy.EOS,
-                        full_logits=lambda a, ids, m=mode, s=span: self.full_logits(m, s, a, ids),
+                        full_logits=lambda a, ids, m=mode, s=span, p=len(prompt): self.full_logits(
+                            m, s, a, ids, p),
                         probe_steps=12)
                     expected = []
                     for _ in range(12):
-                        token = int(self.full_logits(mode, span, adapter, prompt + expected).argmax(-1))
+                        token = int(self.full_logits(mode, span, adapter, prompt + expected,
+                                                     len(prompt)).argmax(-1))
                         expected.append(token)
                         if token == toy.EOS:
                             break
@@ -123,7 +125,7 @@ class MemoryRuntimeTests(unittest.TestCase):
         import hashlib
         import json
         first, second = [1, 5, 2, 9], [8, 11, 12, 13]
-        key = lambda ids: hashlib.sha256(json.dumps(ids, separators=(',', ':'))).hexdigest()  # noqa: E731
+        key = lambda ids: hashlib.sha256(json.dumps(ids, separators=(',', ':')).encode()).hexdigest()  # noqa: E731
         configs = {
             key(first): {'span': (1, 3), 'enabled': True, 'reason': 'confidence_gate_pass'},
             key(second): {'span': (1, 3), 'enabled': False, 'reason': 'confidence_gate_fallback'}}

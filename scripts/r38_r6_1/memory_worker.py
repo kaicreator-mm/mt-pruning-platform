@@ -246,7 +246,8 @@ def full_greedy(model, row, adapter, residual, decode, experts):
             model, ids + new, adapter, b01_worker.LAYERS,
             None if residual is None else type(residual)(residual.memory, mode=residual.mode,
                                                          span=residual.span, enabled=residual.enabled),
-            decode=decode, theta=__import__('kv_generate').ROPE_THETA, experts=experts)
+            decode=decode, theta=__import__('kv_generate').ROPE_THETA, experts=experts,
+            prompt_tokens=len(ids))
         token = int(logits.argmax(-1))
         new.append(token)
         if token == b01_worker.EOS:
@@ -307,7 +308,8 @@ def worker_check(args, out):
                 fresh = residual_for(memory, arm, row, decision)
                 return memory_runtime.full_prefix_logits(
                     model['model'], ids, candidate, b01_worker.LAYERS, fresh,
-                    decode=decode, theta=kv_generate.ROPE_THETA, experts=experts)
+                    decode=decode, theta=kv_generate.ROPE_THETA, experts=experts,
+                    prompt_tokens=len(row['ids']))
 
             report = kv_generate.validate_decoder(
                 decoder, [row], reference, adapters={name: adapter}, full_logits=full_logits,

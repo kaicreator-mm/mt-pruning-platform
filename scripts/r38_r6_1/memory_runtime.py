@@ -39,25 +39,29 @@ class MemoryResidual:
         self._index, self._mask, self._history = None, None, None
         self.calls = self.positions = 0
 
-    def begin_prompt(self, ids):
-        if not ids:
+    def begin_tokens(self, prompt_ids, continuation=()):
+        """Start a full-prefix pass with an explicit prompt/continuation boundary."""
+        if not prompt_ids:
             raise ValueError('empty prompt')
         span, self._active_enabled, self._active_reason = self.span, self.enabled, 'static'
         if self.row_configs is not None:
-            key = hashlib.sha256(json.dumps(list(ids), separators=(',', ':')).encode()).hexdigest()
+            key = hashlib.sha256(json.dumps(list(prompt_ids), separators=(',', ':')).encode()).hexdigest()
             if key not in self.row_configs:
                 raise RuntimeError('no memory configuration for this prompt')
             config = self.row_configs[key]
             span, self._active_enabled = config.get('span', span), config['enabled']
             self._active_reason = config['reason']
         if self.mode == 'prompt':
-            index, history = memory_policy.prompt_addresses(ids, seed=self.seed)
-            mask = memory_policy.prompt_mask(ids)
+            index, history = memory_policy.prompt_addresses(prompt_ids, continuation, seed=self.seed)
+            mask = memory_policy.prompt_mask(prompt_ids) + [True] * len(continuation)
         else:
-            index, history = memory_policy.source_addresses(ids, span, seed=self.seed)
-            mask = memory_policy.prompt_mask(ids, span)
+            index, history = memory_policy.source_addresses(prompt_ids, span, continuation, seed=self.seed)
+            mask = memory_policy.prompt_mask(prompt_ids, span) + [True] * len(continuation)
         self._index, self._mask, self._history = index, mask, history
         self.calls = self.positions = 0
+
+    def begin_prompt(self, ids):
+        self.begin_tokens(ids)
 
     def begin_step(self, token):
         if self._history is None:
@@ -113,10 +117,15 @@ class MemoryKVDecoder(kv_generate.KVDecoder):
 
 
 def full_prefix_logits(model, ids, adapter, layers, residual=None, *, decode, theta,
-                       experts=None):
-    """Next-token logits of a full-prefix pass with the same residual arithmetic."""
+                       experts=None, prompt_tokens=None):
+    """Next-token logits of a full-prefix pass with the same residual arithmetic.
+
+    `prompt_tokens` separates the original prompt from already generated tokens. Without it
+    every id is prompt (teacher forcing); with it, source-mode continuations are target segment.
+    """
     if residual is not None:
-        residual.begin_prompt(ids)
+        prompt_tokens = len(ids) if prompt_tokens is None else prompt_tokens
+        residual.begin_tokens(ids[:prompt_tokens], ids[prompt_tokens:])
     packed = model.emb[torch.tensor(ids, device=model.emb.device)].contiguous()
     x = decode(packed, model.emb_kind).reshape(1, len(ids), -1)
     for index, block in enumerate(model.blocks):
