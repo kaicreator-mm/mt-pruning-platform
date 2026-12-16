@@ -107,7 +107,7 @@ resources:
   inference_speed: null
   model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters"
 research:
-  issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7775089886"
+  issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7779848309"
   supported_hypotheses: []
   rejected_hypotheses: []
   experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml, docs/research/r38-r6-1/experience/memory-check-failure-20261216.yaml, docs/research/r38-r6-1/experience/l01-loop-diagnosis-20261216.yaml, docs/research/r38-r6-1/experience/n03-source-hints-20261216.yaml]
@@ -138,5 +138,5 @@ gpu_queue:
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
 code_commit: dd16359d930e91072799f91e5eeb9d594ffd932e
-artifact_commit: "the commit that adds the N03 source-hint evidence and result records (named in the Issue #30 comment)"
+artifact_commit: e05895a7f1291984b6d5b86dd1d44d8d8a928d20
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz (776,602 bytes; sha256 4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837; md5 0e4ec526bd87ecda2708610a7c85c076 verified)"
