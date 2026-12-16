@@ -41,6 +41,8 @@ class Analysis(unittest.TestCase):
         self.assertAlmostEqual(result['n01_interaction']['family:loanwords:my-zh'], 2.0)
         self.assertEqual(result['paired']['N2-vs-N0']['all:zh-my']['decisive_improvements'], 1)
         self.assertEqual(result['screening_eligibility'], {})
+        self.assertEqual(result['row_count'], 2)
+        self.assertIsInstance(result['rows'], list)
 
     def decisions(self, rows):
         result = {}

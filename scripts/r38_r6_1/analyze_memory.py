@@ -147,7 +147,7 @@ def derive(rows, outputs, experiment, decisions):
                                 'semantic_review_required': True, 'adopted': False,
                                 'basis': {d: per['all:' + d] for d in DIRECTIONS}}
     return {'scores': scores, 'paired': pairs, 'n01_interaction': interaction or None,
-            'gate': gate, 'screening_eligibility': eligibility, 'rows': table}
+            'gate': gate, 'screening_eligibility': eligibility, 'row_count': len(rows), 'rows': table}
 
 
 def main():
@@ -188,7 +188,7 @@ def main():
                   panel_sha256=panel_report['panel_sha256'], generation_batch=batch,
                   generation_receipt_sha256=chain['worker_receipt_sha256'],
                   start_checkpoint=receipt['start_checkpoint'], ngram_sha256=receipt['ngram_sha256'],
-                  runtime_check=receipt['runtime_check'], rows=len(rows),
+                  runtime_check=receipt['runtime_check'], row_count=len(rows),
                   optimizer_updates=0, promotion_eligible=False)
     out.mkdir(mode=0o700)
     analyze_run.dump(out, 'actual-results.json', result)
