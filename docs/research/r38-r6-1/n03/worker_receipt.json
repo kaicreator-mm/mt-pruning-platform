@@ -1,0 +1,70 @@
+{
+  "arms": {
+    "N0": {
+      "arm_meaning": "recovered_without_hints",
+      "capped": 0,
+      "chrfpp_mean": 37.39537897898726,
+      "digit_errors": 2,
+      "enabled_rows": 0,
+      "eos": 32,
+      "generated_tokens": 1380,
+      "generation_tokens_per_second": 2.8763795316262293,
+      "memory_positions": 0,
+      "rows": 32,
+      "seconds": 480.4798146480025
+    },
+    "N1": {
+      "arm_meaning": "recovered_with_ALT_grapheme_source_hints",
+      "capped": 0,
+      "chrfpp_mean": 36.50057107427551,
+      "digit_errors": 2,
+      "enabled_rows": 9,
+      "eos": 32,
+      "generated_tokens": 1375,
+      "generation_tokens_per_second": 2.8769511772916636,
+      "memory_positions": 0,
+      "rows": 32,
+      "seconds": 478.6391954110004
+    }
+  },
+  "batch": "r38-r6-1-n03-generate-v1",
+  "decisions_sha256": "8df8f5e9a80656ac155246719d9b74547ca3b9b2ab010e8f62a4b7ebbddc4a1b",
+  "decoder": "kv_cache",
+  "experiment": "n03",
+  "grouped_experts": true,
+  "kv_generate_sha256": "66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669",
+  "lexicon": {
+    "batch": "r38-r6-1-n03-lexical-v1",
+    "entries": 12,
+    "raw_sha256": "e4e5fe3ad821f9915b06842bdc1a1501323e463f9c10d8d120aa6f08e7c916a4"
+  },
+  "memory": {
+    "allocated_peak_mib": 12512,
+    "reserved_peak_mib": 13120
+  },
+  "memory_index_sha256": null,
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "ngram_sha256": null,
+  "panel_sha256": "2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05",
+  "phase": "generate",
+  "promotion_eligible": false,
+  "rows": 32,
+  "runtime_check": {
+    "batch": "r38-r6-1-memory-off-check-v4",
+    "check_scope": "off",
+    "receipt_sha256": "513f75a5583b3c74952b9189aec4b555243ad7bb9c9194969bd7bf182d3e84bc",
+    "status": "MEMORY_OFF_KV_CHECK_PASS"
+  },
+  "scope": "R38_R6_1_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY",
+  "source_commit": "6297b975af8f84a6e835ba45725b6cdb9da3e3a5",
+  "start_checkpoint": {
+    "adapter_identity": "4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0",
+    "batch": "r38-r5-b01-train-v8",
+    "bytes": 1632560,
+    "dataset_manifest_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+    "stage_arm": null,
+    "step": 128
+  }
+}

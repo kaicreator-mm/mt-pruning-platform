@@ -1,0 +1,797 @@
+{
+  "batch": "r38-r6-1-memory-off-check-v2",
+  "check_scope": "off",
+  "check_steps": 24,
+  "configurations": [
+    "off_base",
+    "zero_adapter",
+    "off_recovered"
+  ],
+  "kv_generate_sha256": "66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669",
+  "ngram_sha256": "baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313",
+  "panel_sha256": "2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05",
+  "promotion_eligible": false,
+  "reports": [
+    {
+      "arms": {
+        "off_base": {
+          "generated_tokens": 5,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.25831351959932364,
+          "min_top2_margin": 0.203125,
+          "rows": 1
+        }
+      },
+      "configuration": "off_base",
+      "direction": "my-zh",
+      "divergences": [],
+      "group": "R4CONTRAST:my-zh:7c616bbb78727d57:3fce2914",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 2.375,
+          "full_prefix_margin": 2.375,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 0.921875,
+          "full_prefix_margin": 0.9375,
+          "index": 0,
+          "max_abs_logit_diff": 0.09375,
+          "step": 1,
+          "top1_logit_diff": -0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 5.8125,
+          "full_prefix_margin": 5.765625,
+          "index": 0,
+          "max_abs_logit_diff": 0.6295166015625,
+          "step": 2,
+          "top1_logit_diff": 0.03125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 0.203125,
+          "full_prefix_margin": 0.265625,
+          "index": 0,
+          "max_abs_logit_diff": 0.296630859375,
+          "step": 3,
+          "top1_logit_diff": -0.046875
+        }
+      ],
+      "max_abs_logit_diff": 0.6295166015625,
+      "row": 0,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "off_base": {
+          "generated_tokens": 24,
+          "identical_rows": 0,
+          "mean_decode_seconds_per_token": 0.31067087953829287,
+          "min_top2_margin": 0.078125,
+          "rows": 1
+        }
+      },
+      "configuration": "off_base",
+      "direction": "my-zh",
+      "divergences": [
+        {
+          "arm": "off_base",
+          "cached_logit_gap": 0.109375,
+          "cached_margin": 0.109375,
+          "direction": "my-zh",
+          "full_prefix_logit_gap": 0.0,
+          "full_prefix_margin": 0.0,
+          "index": 0,
+          "kind": "TOP2_TIE",
+          "prefix_tokens": 236,
+          "seconds": 43.85843860299792,
+          "step": 21,
+          "token_record_sha256": "faa031221bb582dcf1200f5bca16e5bcf3517f14270c4d7fad0a8a06d60372de",
+          "tokens_redacted": true
+        }
+      ],
+      "group": "OMNIL2L:0bc30684aeb249f6f38efd8f",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 2.25,
+          "full_prefix_margin": 2.25,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 0.703125,
+          "full_prefix_margin": 0.8125,
+          "index": 0,
+          "max_abs_logit_diff": 0.3408203125,
+          "step": 1,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 5.671875,
+          "full_prefix_margin": 5.5625,
+          "index": 0,
+          "max_abs_logit_diff": 0.28515625,
+          "step": 2,
+          "top1_logit_diff": -0.03125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 3.6328125,
+          "full_prefix_margin": 3.609375,
+          "index": 0,
+          "max_abs_logit_diff": 0.28125,
+          "step": 3,
+          "top1_logit_diff": -0.078125
+        }
+      ],
+      "max_abs_logit_diff": 0.3408203125,
+      "row": 1,
+      "status": "KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES"
+    },
+    {
+      "arms": {
+        "off_base": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.30098511530511335,
+          "min_top2_margin": 0.546875,
+          "rows": 1
+        }
+      },
+      "configuration": "off_base",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "R4CONTRAST:zh-my:674a060e4adc8096:2f78981c",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 5.296875,
+          "full_prefix_margin": 5.296875,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 0.546875,
+          "full_prefix_margin": 0.609375,
+          "index": 0,
+          "max_abs_logit_diff": 0.3203125,
+          "step": 1,
+          "top1_logit_diff": -0.09375
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 11.6953125,
+          "full_prefix_margin": 11.578125,
+          "index": 0,
+          "max_abs_logit_diff": 0.103515625,
+          "step": 2,
+          "top1_logit_diff": 0.0625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 11.6796875,
+          "full_prefix_margin": 11.6640625,
+          "index": 0,
+          "max_abs_logit_diff": 0.095703125,
+          "step": 3,
+          "top1_logit_diff": 0.0
+        }
+      ],
+      "max_abs_logit_diff": 0.3203125,
+      "row": 2,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "off_base": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.3088875163998131,
+          "min_top2_margin": 0.03125,
+          "rows": 1
+        }
+      },
+      "configuration": "off_base",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "OMNIL2L:e2a3b10865651bb7aaf8ccd2",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 9.703125,
+          "full_prefix_margin": 9.703125,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 3.25,
+          "full_prefix_margin": 3.28125,
+          "index": 0,
+          "max_abs_logit_diff": 0.31494140625,
+          "step": 1,
+          "top1_logit_diff": -0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 4.03125,
+          "full_prefix_margin": 4.015625,
+          "index": 0,
+          "max_abs_logit_diff": 0.0517578125,
+          "step": 2,
+          "top1_logit_diff": 0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_base",
+          "cached_margin": 3.375,
+          "full_prefix_margin": 3.296875,
+          "index": 0,
+          "max_abs_logit_diff": 0.0859375,
+          "step": 3,
+          "top1_logit_diff": 0.03125
+        }
+      ],
+      "max_abs_logit_diff": 0.31494140625,
+      "row": 3,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "zero_adapter": {
+          "generated_tokens": 5,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.25845785819983574,
+          "min_top2_margin": 0.203125,
+          "rows": 1
+        }
+      },
+      "configuration": "zero_adapter",
+      "direction": "my-zh",
+      "divergences": [],
+      "group": "R4CONTRAST:my-zh:7c616bbb78727d57:3fce2914",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 2.375,
+          "full_prefix_margin": 2.375,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 0.921875,
+          "full_prefix_margin": 0.9375,
+          "index": 0,
+          "max_abs_logit_diff": 0.09375,
+          "step": 1,
+          "top1_logit_diff": -0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 5.8125,
+          "full_prefix_margin": 5.765625,
+          "index": 0,
+          "max_abs_logit_diff": 0.6295166015625,
+          "step": 2,
+          "top1_logit_diff": 0.03125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 0.203125,
+          "full_prefix_margin": 0.265625,
+          "index": 0,
+          "max_abs_logit_diff": 0.296630859375,
+          "step": 3,
+          "top1_logit_diff": -0.046875
+        }
+      ],
+      "max_abs_logit_diff": 0.6295166015625,
+      "row": 0,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "zero_adapter": {
+          "generated_tokens": 24,
+          "identical_rows": 0,
+          "mean_decode_seconds_per_token": 0.30457158492755654,
+          "min_top2_margin": 0.078125,
+          "rows": 1
+        }
+      },
+      "configuration": "zero_adapter",
+      "direction": "my-zh",
+      "divergences": [
+        {
+          "arm": "zero_adapter",
+          "cached_logit_gap": 0.109375,
+          "cached_margin": 0.109375,
+          "direction": "my-zh",
+          "full_prefix_logit_gap": 0.0,
+          "full_prefix_margin": 0.0,
+          "index": 0,
+          "kind": "TOP2_TIE",
+          "prefix_tokens": 236,
+          "seconds": 43.6194039990005,
+          "step": 21,
+          "token_record_sha256": "faa031221bb582dcf1200f5bca16e5bcf3517f14270c4d7fad0a8a06d60372de",
+          "tokens_redacted": true
+        }
+      ],
+      "group": "OMNIL2L:0bc30684aeb249f6f38efd8f",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 2.25,
+          "full_prefix_margin": 2.25,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 0.703125,
+          "full_prefix_margin": 0.8125,
+          "index": 0,
+          "max_abs_logit_diff": 0.3408203125,
+          "step": 1,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 5.671875,
+          "full_prefix_margin": 5.5625,
+          "index": 0,
+          "max_abs_logit_diff": 0.28515625,
+          "step": 2,
+          "top1_logit_diff": -0.03125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 3.6328125,
+          "full_prefix_margin": 3.609375,
+          "index": 0,
+          "max_abs_logit_diff": 0.28125,
+          "step": 3,
+          "top1_logit_diff": -0.078125
+        }
+      ],
+      "max_abs_logit_diff": 0.3408203125,
+      "row": 1,
+      "status": "KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES"
+    },
+    {
+      "arms": {
+        "zero_adapter": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.3056445660728792,
+          "min_top2_margin": 0.546875,
+          "rows": 1
+        }
+      },
+      "configuration": "zero_adapter",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "R4CONTRAST:zh-my:674a060e4adc8096:2f78981c",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 5.296875,
+          "full_prefix_margin": 5.296875,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 0.546875,
+          "full_prefix_margin": 0.609375,
+          "index": 0,
+          "max_abs_logit_diff": 0.3203125,
+          "step": 1,
+          "top1_logit_diff": -0.09375
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 11.6953125,
+          "full_prefix_margin": 11.578125,
+          "index": 0,
+          "max_abs_logit_diff": 0.103515625,
+          "step": 2,
+          "top1_logit_diff": 0.0625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 11.6796875,
+          "full_prefix_margin": 11.6640625,
+          "index": 0,
+          "max_abs_logit_diff": 0.095703125,
+          "step": 3,
+          "top1_logit_diff": 0.0
+        }
+      ],
+      "max_abs_logit_diff": 0.3203125,
+      "row": 2,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "zero_adapter": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.30745755979939476,
+          "min_top2_margin": 0.03125,
+          "rows": 1
+        }
+      },
+      "configuration": "zero_adapter",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "OMNIL2L:e2a3b10865651bb7aaf8ccd2",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 9.703125,
+          "full_prefix_margin": 9.703125,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 3.25,
+          "full_prefix_margin": 3.28125,
+          "index": 0,
+          "max_abs_logit_diff": 0.31494140625,
+          "step": 1,
+          "top1_logit_diff": -0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 4.03125,
+          "full_prefix_margin": 4.015625,
+          "index": 0,
+          "max_abs_logit_diff": 0.0517578125,
+          "step": 2,
+          "top1_logit_diff": 0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "zero_adapter",
+          "cached_margin": 3.375,
+          "full_prefix_margin": 3.296875,
+          "index": 0,
+          "max_abs_logit_diff": 0.0859375,
+          "step": 3,
+          "top1_logit_diff": 0.03125
+        }
+      ],
+      "max_abs_logit_diff": 0.31494140625,
+      "row": 3,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "off_recovered": {
+          "generated_tokens": 5,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.25422227539966114,
+          "min_top2_margin": 0.375,
+          "rows": 1
+        }
+      },
+      "configuration": "off_recovered",
+      "direction": "my-zh",
+      "divergences": [],
+      "group": "R4CONTRAST:my-zh:7c616bbb78727d57:3fce2914",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 2.28125,
+          "full_prefix_margin": 2.28125,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 0.375,
+          "full_prefix_margin": 0.34375,
+          "index": 0,
+          "max_abs_logit_diff": 0.4267578125,
+          "step": 1,
+          "top1_logit_diff": 0.046875
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 5.4375,
+          "full_prefix_margin": 5.4375,
+          "index": 0,
+          "max_abs_logit_diff": 0.375,
+          "step": 2,
+          "top1_logit_diff": 0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 0.921875,
+          "full_prefix_margin": 0.765625,
+          "index": 0,
+          "max_abs_logit_diff": 0.3486328125,
+          "step": 3,
+          "top1_logit_diff": -0.046875
+        }
+      ],
+      "max_abs_logit_diff": 0.4267578125,
+      "row": 0,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "off_recovered": {
+          "generated_tokens": 24,
+          "identical_rows": 0,
+          "mean_decode_seconds_per_token": 0.3032016604843193,
+          "min_top2_margin": 0.0078125,
+          "rows": 1
+        }
+      },
+      "configuration": "off_recovered",
+      "direction": "my-zh",
+      "divergences": [
+        {
+          "arm": "off_recovered",
+          "cached_logit_gap": 0.03125,
+          "cached_margin": 0.03125,
+          "direction": "my-zh",
+          "full_prefix_logit_gap": 0.015625,
+          "full_prefix_margin": 0.015625,
+          "index": 0,
+          "kind": "TOP2_TIE",
+          "prefix_tokens": 234,
+          "seconds": 39.89114585799689,
+          "step": 19,
+          "token_record_sha256": "faa031221bb582dcf1200f5bca16e5bcf3517f14270c4d7fad0a8a06d60372de",
+          "tokens_redacted": true
+        }
+      ],
+      "group": "OMNIL2L:0bc30684aeb249f6f38efd8f",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 1.125,
+          "full_prefix_margin": 1.125,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 0.171875,
+          "full_prefix_margin": 0.15625,
+          "index": 0,
+          "max_abs_logit_diff": 0.16796875,
+          "step": 1,
+          "top1_logit_diff": -0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 5.25,
+          "full_prefix_margin": 5.34375,
+          "index": 0,
+          "max_abs_logit_diff": 0.36474609375,
+          "step": 2,
+          "top1_logit_diff": -0.046875
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 2.984375,
+          "full_prefix_margin": 3.015625,
+          "index": 0,
+          "max_abs_logit_diff": 0.3828125,
+          "step": 3,
+          "top1_logit_diff": -0.109375
+        }
+      ],
+      "max_abs_logit_diff": 0.3828125,
+      "row": 1,
+      "status": "KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES"
+    },
+    {
+      "arms": {
+        "off_recovered": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.3015728182133696,
+          "min_top2_margin": 0.671875,
+          "rows": 1
+        }
+      },
+      "configuration": "off_recovered",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "R4CONTRAST:zh-my:674a060e4adc8096:2f78981c",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 4.59375,
+          "full_prefix_margin": 4.59375,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 0.671875,
+          "full_prefix_margin": 0.71875,
+          "index": 0,
+          "max_abs_logit_diff": 0.18359375,
+          "step": 1,
+          "top1_logit_diff": 0.03125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 12.046875,
+          "full_prefix_margin": 11.9453125,
+          "index": 0,
+          "max_abs_logit_diff": 0.31689453125,
+          "step": 2,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 9.34375,
+          "full_prefix_margin": 9.53125,
+          "index": 0,
+          "max_abs_logit_diff": 0.5625,
+          "step": 3,
+          "top1_logit_diff": -0.125
+        }
+      ],
+      "max_abs_logit_diff": 0.5625,
+      "row": 2,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    },
+    {
+      "arms": {
+        "off_recovered": {
+          "generated_tokens": 24,
+          "identical_rows": 1,
+          "mean_decode_seconds_per_token": 0.3018685188715911,
+          "min_top2_margin": 0.234375,
+          "rows": 1
+        }
+      },
+      "configuration": "off_recovered",
+      "direction": "zh-my",
+      "divergences": [],
+      "group": "OMNIL2L:e2a3b10865651bb7aaf8ccd2",
+      "logit_probes": [
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 8.921875,
+          "full_prefix_margin": 8.921875,
+          "index": 0,
+          "max_abs_logit_diff": 0.0,
+          "step": 0,
+          "top1_logit_diff": 0.0
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 2.0625,
+          "full_prefix_margin": 2.125,
+          "index": 0,
+          "max_abs_logit_diff": 0.40625,
+          "step": 1,
+          "top1_logit_diff": 0.078125
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 2.53125,
+          "full_prefix_margin": 2.5,
+          "index": 0,
+          "max_abs_logit_diff": 0.2421875,
+          "step": 2,
+          "top1_logit_diff": 0.015625
+        },
+        {
+          "argmax_equal": true,
+          "arm": "off_recovered",
+          "cached_margin": 3.328125,
+          "full_prefix_margin": 3.203125,
+          "index": 0,
+          "max_abs_logit_diff": 0.2041015625,
+          "step": 3,
+          "top1_logit_diff": 0.0625
+        }
+      ],
+      "max_abs_logit_diff": 0.40625,
+      "row": 3,
+      "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+    }
+  ],
+  "source_commit": "e0b7b6a2a6153b2d877e248dbab51c1ed040096d",
+  "start_checkpoint": {
+    "adapter_identity": "4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0",
+    "batch": "r38-r5-b01-train-v8",
+    "bytes": 1632560,
+    "dataset_manifest_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+    "stage_arm": null,
+    "step": 128
+  },
+  "status": "MEMORY_OFF_KV_CHECK_PASS",
+  "zero_adapter_equals_base": true
+}

@@ -254,6 +254,46 @@ comparison. The real prompt check passes: my-zh has 16/16 exact fallbacks; zh-my
 semantic quality; no hint generation has run yet. Issue #30 comment `7758865917` records this
 batch and its verified Drive archive.
 
+## N03 actual source-hint result (done 2026-12-16)
+
+**Outcome: no adoption and no N04.** The off-only decoder check is terminal, but the
+ALT-derived prompt hints do not improve the recovered model. N01/N02 remain separately blocked
+by the source-memory qualification failure.
+
+| Direction | chrF++ N0 without hints | chrF++ N1 with hints | paired delta | improved / worsened / same output | decisive wins / losses |
+|---|---:|---:|---:|---|---|
+| my-zh | 31.278705 | 31.278705 | +0.000000 | 0 / 0 / 16 | 0 / 0 |
+| zh-my | 43.512052 | 41.722437 | -1.789616 | 3 / 6 / 7 | 0 / 2 |
+
+Mechanical expansion eligibility is false. The 16 my-zh outputs are byte-identical. In zh-my,
+there are two robust losses and only three improved rows against six worsened rows.
+
+The authored review of all 41 unique outputs (23 byte-identical links) gives:
+
+| Arm | Direction | correct / minor / major | natural / awkward / broken | new worse classes |
+|---|---|---|---|---|
+| N0 without hints | my-zh | 13 / 1 / 2 | not applicable | 0 |
+| N1 with hints | my-zh | 13 / 1 / 2 | not applicable | 0 |
+| N0 without hints | zh-my | 11 / 1 / 4 | 15 / 1 / 0 | 0 |
+| N1 with hints | zh-my | 10 / 2 / 4 | 13 / 2 / 1 | 1 |
+
+The review recovers no error and introduces one worse zh-my class. Actual failures include a
+sofa-loanword corruption, thigh as upper arm, the phallus museum as a female-body museum,
+burrito as chili, boss as teacher, and number contradictions (18 to 8 and 9 to 6). These are
+not semantic recovery and do not justify trainable Engram expansion. Occurrence eligibility was
+only a generation gate, not a capability result.
+
+Resources: off-check 633.355 s; generation 980.222 s, 13,120 MiB reserved, 1,380 no-hint and
+1,375 hint-generated tokens, both about 2.877 tokens/s. Derived v1 overwrote row records with a
+count; derived v2 preserves them with exactly the same mechanical scores (ea40f042). The
+authored judgments are bound to `semantic-review.json`.
+
+Raw evidence is in Google Drive `MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz`
+(776,602 bytes, sha256 `4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837`,
+md5 `0e4ec526bd87ecda2708610a7c85c076`, verified against the Drive copy). Redacted reports,
+decisions, actual results, semantic review and the failed off-check attempts are in this research
+directory. Experience: `experience/n03-source-hints-20261216.yaml`.
+
 ## Attempts
 
 | Batch or step | What happened | Resolution |

@@ -1,0 +1,14 @@
+{
+  "base_commit": "d3db2bf95340564367f0c191a068244385576dce",
+  "changed_files": [
+    "scripts/r38_r6_1/memory_worker.py",
+    "scripts/r38_r6_1/lexical_worker.py",
+    "tests/r38_r6_1/test_memory_worker.py"
+  ],
+  "rationale": "Keep the independent off-only N03 path and fix its terminal condition to use measured pass/fail, not the full-scope status string.",
+  "recovery_commits": [
+    "e0b7b6a2a6153b2d877e248dbab51c1ed040096d",
+    "6297b975af8f84a6e835ba45725b6cdb9da3e3a5"
+  ],
+  "source": "/home/cc/.cache/mt-pruning/r38-r5-b01-source-r61-recovery-v2"
+}

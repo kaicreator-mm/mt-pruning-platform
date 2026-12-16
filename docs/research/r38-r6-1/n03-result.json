@@ -1,0 +1,119 @@
+{
+  "alignment": {
+    "my-zh": {
+      "fit_rows": 55,
+      "forward": {
+        "iterations": 6,
+        "last_weighted_log_likelihood": -1123.6035685034797,
+        "source_vocab": 293,
+        "target_vocab": 544
+      },
+      "phrase_keys": 361,
+      "qualified_keys": 4,
+      "reverse": {
+        "iterations": 6,
+        "last_weighted_log_likelihood": -2932.5798819841157,
+        "source_vocab": 544,
+        "target_vocab": 293
+      }
+    },
+    "zh-my": {
+      "fit_rows": 55,
+      "forward": {
+        "iterations": 6,
+        "last_weighted_log_likelihood": -3021.3850700367716,
+        "source_vocab": 617,
+        "target_vocab": 313
+      },
+      "phrase_keys": 527,
+      "qualified_keys": 8,
+      "reverse": {
+        "iterations": 6,
+        "last_weighted_log_likelihood": -1288.597662041073,
+        "source_vocab": 313,
+        "target_vocab": 617
+      }
+    }
+  },
+  "development_occurrence": {
+    "my-zh": {
+      "matched": {
+        "ambiguous_matches": 0,
+        "candidates": 1,
+        "occurrence_rate": 0.0,
+        "sentences_with_candidates": 1,
+        "source_coverage": 0.0018050541516245488,
+        "source_units": 1108,
+        "source_units_covered": 2,
+        "target_occurrences": 0
+      },
+      "occurrence_advantage": 0.0,
+      "sentences": 40,
+      "unrelated": {
+        "ambiguous_matches": 0,
+        "candidates": 1,
+        "occurrence_rate": 0.0,
+        "sentences_with_candidates": 1,
+        "source_coverage": 0.0018050541516245488,
+        "source_units": 1108,
+        "source_units_covered": 2,
+        "target_occurrences": 0
+      }
+    },
+    "zh-my": {
+      "matched": {
+        "ambiguous_matches": 22,
+        "candidates": 32,
+        "occurrence_rate": 0.5625,
+        "sentences_with_candidates": 20,
+        "source_coverage": 0.05676126878130217,
+        "source_units": 599,
+        "source_units_covered": 34,
+        "target_occurrences": 18
+      },
+      "occurrence_advantage": 0.21875,
+      "sentences": 42,
+      "unrelated": {
+        "ambiguous_matches": 22,
+        "candidates": 32,
+        "occurrence_rate": 0.34375,
+        "sentences_with_candidates": 20,
+        "source_coverage": 0.05676126878130217,
+        "source_units": 599,
+        "source_units_covered": 34,
+        "target_occurrences": 11
+      }
+    }
+  },
+  "eligible_for_generation": true,
+  "entries": 12,
+  "entries_by_direction": {
+    "my-zh": 4,
+    "zh-my": 8
+  },
+  "fit_rows": 110,
+  "generation_requests": 0,
+  "grapheme_memory": "NFC + extended grapheme clusters with original offset mapping",
+  "optimizer_updates": 0,
+  "panel_sha256": "2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05",
+  "poi_dictionary": "NOT_USED_NO_ADMITTED_RELEASE",
+  "promotion_eligible": false,
+  "r5_panel_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+  "raw_sha256": "e4e5fe3ad821f9915b06842bdc1a1501323e463f9c10d8d120aa6f08e7c916a4",
+  "scope": "DEVELOPMENT_OCCURRENCE_DIAGNOSTIC_NOT_SEMANTIC_QUALITY",
+  "source_commit": "20c3d81fe9adab295fe09fc2034c6773b0a17fb4",
+  "status": "N03_LEXICAL_CANDIDATE_FOR_BOUNDED_GENERATION",
+  "syllable_memory": "NOT_RUN_NO_VALIDATED_BURMESE_SYLLABLE_SEGMENTER_OR_WEIGHTS",
+  "thresholds": {
+    "dominance": 0.6,
+    "matched_advantage": 0.1,
+    "matched_occurrence": 0.3,
+    "matched_sentences": 8,
+    "max_units": 4,
+    "source_coverage": 0.05,
+    "source_occurrence": 0.25,
+    "support": 3
+  },
+  "token_memory": "handled separately by N01/N02 with the frozen NGRAM table",
+  "trainable_parameters": 0
+}

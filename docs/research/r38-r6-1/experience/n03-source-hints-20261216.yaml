@@ -1,0 +1,82 @@
+experiment_id: r38-r6-1-n03-source-hints-v1
+hypotheses:
+  - "ALT-derived grapheme/source-term hints improve the frozen recovered model on the R6.1 screening rows"
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+source_commit: 6297b975af8f84a6e835ba45725b6cdb9da3e3a5
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+lexicon:
+  batch: r38-r6-1-n03-lexical-v1
+  entries: 12
+  raw_sha256: e4e5fe3ad821f9915b06842bdc1a1501323e463f9c10d8d120aa6f08e7c916a4
+  generation_eligibility: "zh-my occurrence gate passed; occurrence is not semantic quality"
+  enabled_rows: {my_zh: 0, zh_my: 9}
+runtime_check:
+  batch: r38-r6-1-memory-off-check-v4
+  status: MEMORY_OFF_KV_CHECK_PASS
+  chain_status: CHAIN_TERMINAL
+  configurations: [off_base, zero_adapter, off_recovered]
+  reports: 12
+  zero_adapter_equals_base: true
+  wall_seconds: 633.355
+  worker_receipt_sha256: 513f75a5583b3c74952b9189aec4b555243ad7bb9c9194969bd7bf182d3e84bc
+  boundary: "off-only evidence cannot authorize N01/N02 source-memory generation"
+actual_optimizer_updates: 0
+actual_generation:
+  batch: r38-r6-1-n03-generate-v1
+  chain_status: CHAIN_TERMINAL
+  rows: 32
+  no_hint_tokens: 1380
+  hint_tokens: 1375
+  wall_seconds: 980.222
+  reserved_peak_mib: 13120
+  tokens_per_second: {N0: 2.8763795316262293, N1: 2.8769511772916636}
+mechanical_results:
+  my_zh: {N0_chrfpp: 31.278705496028905, N1_chrfpp: 31.278705496028905, paired_delta: 0.0, improved: 0, worsened: 0, same_output: 16, decisive_improvements: 0, decisive_losses: 0}
+  zh_my: {N0_chrfpp: 43.512052461945636, N1_chrfpp: 41.722436652522134, paired_delta: -1.7896158094235084, improved: 3, worsened: 6, same_output: 7, decisive_improvements: 0, decisive_losses: 2}
+  mechanical_expansion_eligible: false
+semantic_results:
+  unique_outputs_reviewed: 41
+  identical_links: 23
+  N0:
+    my_zh: {correct: 13, minor: 1, major: 2, semantic_accuracy: 0.8125}
+    zh_my: {correct: 11, minor: 1, major: 4, semantic_accuracy: 0.6875, natural: 15, awkward: 1, broken: 0}
+  N1:
+    my_zh: {correct: 13, minor: 1, major: 2, semantic_accuracy: 0.8125}
+    zh_my: {correct: 10, minor: 2, major: 4, semantic_accuracy: 0.625, natural: 13, awkward: 2, broken: 1}
+  recovered_errors: 0
+  new_worse_classes: 1
+  new_major_errors: 0
+  research_candidate: false
+  adopted: false
+failure_cause:
+  - "The hints change some zh-my outputs but do not supply reliable lexical/entity knowledge; the result is two robust losses and one worse semantic class."
+  - "Observed failures include a sofa-loanword corruption, thigh as upper arm, phallus museum as female-body museum, burrito as chili, boss as teacher, and number contradictions (18 to 8 and 9 to 6)."
+positive_findings:
+  - "The ordinary decoder is qualified independently of source memory, and all 16 my-zh outputs are exact no-hint fallbacks."
+  - "The complete negative result closes N03 source-hint expansion instead of inferring capability from occurrence."
+negative_findings:
+  - "zh-my paired chrF++ is -1.7896158094235084 with two decisive losses; N1 has 10 correct outputs versus N0's 11."
+  - "No error is recovered, one worse semantic class is introduced, and N04 trainable Engram is not opened."
+  - "N01/N02 remain NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED; this is a separate boundary, not a positive N-gram result."
+applicability_boundary:
+  - "Development-only 32 screening rows; no independent quality or product claim."
+  - "The off-only check proves only the ordinary decoder used by N03, not the failed source-memory path."
+next_action:
+  - "Do not start N04. Continue only the independently approved bounded L02 experiment and evaluate its actual direct/recurrent evidence."
+  - "Any later N01/N02 attempt needs new source-runtime evidence and a new full-check identity."
+attempts:
+  - "Off-check v2 passed all 12 measurements but failed its terminal condition; fixed in 6297b975."
+  - "Off-check v3 was aborted for an invalid concatenated source commit and reconciled OPERATOR_ABORT_INVALID_SOURCE_COMMIT; v4 is terminal with the exact commit."
+  - "The aborted v3 lease was cleared only through the wrapper's logged stale_lease_recovered path."
+  - "Derived v1 replaced row records with a count; derived v2 preserves them with identical mechanical scores (ea40f042)."
+resource_usage:
+  archive: gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz
+  archive_bytes: 776602
+  archive_sha256: 4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837
+  archive_md5_verified: 0e4ec526bd87ecda2708610a7c85c076
+evidence:
+  github: docs/research/r38-r6-1/n03
+  mechanical: docs/research/r38-r6-1/n03/actual-results.json
+  semantic: docs/research/r38-r6-1/n03/semantic-review.json
+  readme: docs/research/r38-r6-1/README.md#n03-actual-source-hint-result-done-2026-12-16
+  drive_archive: gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz
