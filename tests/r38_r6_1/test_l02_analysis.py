@@ -48,6 +48,12 @@ def judgments(result, introduced=False):
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_prompt_tokens_can_be_backfilled_from_row_ids(self):
+        source = row('my-zh', 0)
+        source['ids'] = [7, 8, 9]
+        normalized = l02_analyze.normalize_record(source, {})
+        self.assertEqual(normalized['prompt_tokens'], 3)
+
     def test_recurrent_must_beat_direct_and_r5_decisively(self):
         rows = [row('my-zh', 0), row('my-zh', 1), row('zh-my', 2), row('zh-my', 3)]
         result = l02_analyze.derive(rows, outputs())

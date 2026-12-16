@@ -16,6 +16,12 @@ import memory_worker
 PAIRS = (('recurrent', 'direct'), ('recurrent', 'r5'), ('direct', 'r5'))
 
 
+def normalize_record(row, record):
+    record = dict(record)
+    record.setdefault('prompt_tokens', len(row['ids']))
+    return record
+
+
 def derive(rows, outputs):
     groups = sorted({key for row in rows for key in analyze_memory.keys(row)})
     members = {key: [i for i, row in enumerate(rows) if key in analyze_memory.keys(row)]
@@ -78,8 +84,8 @@ def main():
         raise SystemExit('L02 generation row count mismatch')
     outputs = {}
     for arm in ('r5', 'direct', 'recurrent'):
-        records = [analyze_run.load(source / arm / ('gen-%02d.result.json' % i))
-                   for i in range(len(rows))]
+        records = [normalize_record(row, analyze_run.load(source / arm / ('gen-%02d.result.json' % i)))
+                   for i, row in enumerate(rows)]
         for index, (row, record) in enumerate(zip(rows, records)):
             if (record['token_record_sha256'] != row['token_record_sha256']
                     or record['reference_sha256'] != row['reference_sha256']):
