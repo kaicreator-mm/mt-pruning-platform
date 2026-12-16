@@ -36,9 +36,11 @@ def load(path):
     return analyze_run.load(path)
 
 
-def arm(out, name, batches, base_probe, r5_best_probe):
+def arm(out, name, batches, base_probe, r5_best_probe, *, panel_key='stage_panel_sha256'):
     """Probe and step records of one arm's training chain, in one or more segments
-    (`first+continuation`; see analyze_run.assemble)."""
+    (`first+continuation`; see analyze_run.assemble). `panel_key` names the receipt field
+    that holds the training panel's hash (the stage and preference receipts say
+    `stage_panel_sha256`, the distillation receipts `b02_panel_sha256`)."""
     segments, checkpoints, step_rows = analyze_run.assemble(batches.split('+'))
     receipt = segments[-1]['receipt']
     if receipt.get('phase') != 'train' or receipt.get('arm') != name:
@@ -82,7 +84,7 @@ def arm(out, name, batches, base_probe, r5_best_probe):
         'batch': batches, 'segments': [s['name'] for s in segments], 'arm': name,
         'resumed_from': receipt.get('resumed_from'),
         'source_commit': receipt['source_commit'],
-        'stage_panel_sha256': receipt['stage_panel_sha256'],
+        panel_key: receipt[panel_key],
         'stage_config_sha256': receipt['stage_config_sha256'],
         'start_checkpoint_sha256': receipt['start_checkpoint_sha256'],
         'checkpoints': receipt['checkpoints'], 'totals': receipt['totals'],

@@ -40,6 +40,15 @@ def arm_pair(first, second, step):
     return '%s-s%03d-vs-%s-s%03d' % (first, step, second, step)
 
 
+PANEL_KEY = 'b02_panel_sha256'  # the field of a distillation training receipt that names its panel
+
+
+def arm(out, name, batch, base_probe, start_probe):
+    """The training summary of one distillation arm. Its receipt names its panel with the
+    distillation field, not with the stage field the stage analysis reads by default."""
+    return analyze_stage.arm(out, name, batch, base_probe, start_probe, panel_key=PANEL_KEY)
+
+
 def generations_of(results):
     """{arm: {step: its generation entry}} of the analysis results."""
     found = {}
@@ -96,7 +105,7 @@ def main():
             raise SystemExit('%s is not one distillation arm from the B01 result model' % batch)
         if receipt['b02_panel_sha256'] != preflight['panel_sha256']:
             raise SystemExit('%s was trained on another distillation panel' % batch)
-        arms[name] = analyze_stage.arm(out, name, batch, base_probe, start_probe)
+        arms[name] = arm(out, name, batch, base_probe, start_probe)
     generation_summary = {}
     for name in generations:
         generation = ROOT / name
