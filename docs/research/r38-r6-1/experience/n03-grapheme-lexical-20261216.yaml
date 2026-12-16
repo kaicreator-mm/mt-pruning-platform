@@ -1,0 +1,53 @@
+experiment_id: r38-r6-1-n03-lexical-v1
+hypothesis: "A small ALT110-derived grapheme/phrase table can provide source-aware lexical memory for a direction-limited translation candidate without a trainable Engram."
+historical_basis:
+  - "R38-R4 NGRAM has only a directional small signal; prompt-wrapper coverage is not source coverage."
+  - "R32 statistical phrase/role memories are negative; unapproved POI dictionaries are not used."
+starting_model_sha256:
+  base: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+  adapter: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+mechanism:
+  alignment: "IBM1 with diagonal prior and explicit NULL, six EM iterations, grow-diag symmetrization; at most four Unicode grapheme units per phrase"
+  filtering: "support >= 3, dominance >= 0.60, source-occurrence coverage >= 0.25"
+  memory_entry_identity: "direction, source_pattern, normalized_pattern, target_candidates, provenance, confidence, ambiguity, embedding_identity"
+  normalization: "NFC per grapheme cluster with original offset mapping; no invented Burmese syllable segmenter"
+data_manifest:
+  fit: "110 admitted ALT rows from r29-alt-scale-v1/train.jsonl (sha256 30465b1f6a0444f974c41e67326526fa74135a0a9503f2116f58967fbd2a92f0); all 110 SNT ids and source/reference hashes match the contract"
+  development: "R38-R6.1 panel v1 sha256 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05; evaluation only after table freeze"
+  raw_lexicon_sha256: e4e5fe3ad821f9915b06842bdc1a1501323e463f9c10d8d120aa6f08e7c916a4
+trainable_parameters: 0
+actual_optimizer_updates: 0
+actual_training_tokens: 0
+checkpoint_identity:
+  ngram_checkpoint: "not trained; historical R4 NGRAM baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313 is separate"
+  lexical_table: "raw_sha256 e4e5fe3ad821f9915b06842bdc1a1501323e463f9c10d8d120aa6f08e7c916a4"
+paired_generation_results: "not run"
+semantic_results:
+  scope: "occurrence diagnostics only, not semantic quality"
+  my_zh: {entries: 4, candidates: 1, sentences_with_candidates: 1, occurrence_rate: 0.0, eligible: false}
+  zh_my: {entries: 8, candidates: 32, sentences_with_candidates: 20, occurrence_rate: 0.5625, unrelated_occurrence_rate: 0.34375, occurrence_advantage: 0.21875, source_coverage: 0.05676126878130217, eligible_for_bounded_generation: true}
+resource_usage:
+  optimizer_updates: 0
+  gpu_generation_requests: 0
+  compute: "CPU only, alignment and occurrence analysis"
+  prompt_preflight: "my-zh 16/16 exact fallback; zh-my 9/16 screening rows enabled with 12 hints, max 205 prompt tokens"
+positive_findings:
+  - "zh-my passes the pre-registered bounded hint-generation gate: at least 20 candidates in at least 8 rows, occurrence >= 0.30, advantage >= 0.10 and source coverage >= 0.05."
+  - "Raw ALT parallel records bind exactly to the contract; no truncated token-id response is used as complete text."
+negative_findings:
+  - "my-zh does not qualify for lexical generation."
+  - "Occurrence advantage is not a semantic gain; no quality improvement is claimed."
+failure_cause:
+  - "The first preparation used the scoring tokenizer for chat rendering, which it does not provide."
+  - "Decoded responses in some historical token rows are truncated, so they cannot reconstruct the complete contract reference."
+  - "The contract uses a teacher-distillation 't:' prefix on 56 SNT ids; it is now handled explicitly."
+applicability_boundary:
+  - "Only zh-my is eligible for a bounded hint-vs-no-hint generation comparison; my-zh remains off."
+  - "No approved POI dictionary, no syllable-level memory, no trainable Engram and no independent quality claim."
+next_action: "Run the 32-row N03 recovered-without-hints vs recovered-with-ALT-source-hints comparison after N01/N02, then bind semantic review before any N04 decision."
+experience_assets:
+  result: docs/research/r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml
+  raw_drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-lexical-v1/r38-r6-1-n03-lexical-v1-raw.tar.gz"
+  archive_sha256: 7b748119a41a48c4a42be80eb972b7016d95917ddfdf227d08c22bdb723cea60
+  archive_md5_verified: 1df6872c224648bd022e92193f0113b7
+  archive_bytes: 35315
