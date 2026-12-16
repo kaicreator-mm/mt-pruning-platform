@@ -1,7 +1,7 @@
-# R38-R6.1 interim result: N03 occurrence diagnosis is complete; no R6.1 GPU batch yet.
+# R38-R6.1 interim result: N03 occurrence and grouped-MoE checks are complete; no R6.1 quality generation yet.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
 as_of: "2026-12-16"
-status: R61_N03_OCCURRENCE_COMPLETE_GPU_QUEUE_PENDING
+status: R61_N03_OCCURRENCE_COMPLETE_MOECHECK_V3_PASS_GPU_QUEUE_ARMED_BEHIND_F01
 completed_nodes: [A01, A03]
 starting_model:
   selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
@@ -10,6 +10,18 @@ starting_model:
   adapter_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
 current_best_model:
   status: "unchanged; no R6.1 candidate has run"
+runtime_checks:
+  grouped_moe:
+    batch: r38-r6-1-moecheck-v3
+    status: GROUPED_MOE_BITWISE_EQUAL_TO_PINNED
+    source_commit: d3db2bf95340564367f0c191a068244385576dce
+    records: 8
+    same_losses: true
+    same_gradients: true
+    reserved_peak_mib: 13264
+    kv_generate_sha256: 66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669
+    fast_moe_sha256: 8e310167c59f8fcdc8c74d3ed692b4d8aebaa47bb63098ab57289aa8c02b1f0a
+  quality_generation: "not run; the MoE result is an engineering equivalence check only"
 ngram:
   completed_experiments: [N03_grapheme_lexical_occurrence_diagnosis]
   memory_type: "historical frozen token NGRAM; source/direction/confidence gates implemented; grapheme lexical diagnosis implemented"
@@ -56,13 +68,19 @@ research:
     - "Source, wrapper and target need separate causal segments; confidence failure must fall back to the ordinary decoder exactly."
     - "Teacher logits are not teacher hidden states; no state-alignment result may be inferred from the B02 capture."
   remaining_blockers:
-    - "N03 occurrence diagnosis passed in zh-my only; hint generation, MoE and the other real-model checks are pending."
+    - "N03 occurrence diagnosis passed in zh-my only; hint generation, memory KV/dynamic checks, N01, N02 and L01 are still pending."
     - "No admitted POI dictionary or validated Burmese syllable segmenter."
     - "No aligned teacher hidden-state cache for L03."
   next_experiments:
-    - "N03 source-hint generation, the new grouped-MoE check, N01, N02 and L01 in the resource-aware queue after the existing work."
+    - "Memory checks, N01, N02, conditional N03 source-hint generation and L01 in the resource-aware queue after F01; grouped-MoE v3 is reused without replay."
 gpu_queue:
-  status: "not launched; will wait for the existing B02/B03/F01 work and one frozen start"
+  status: "armed as loop-ngram-queue.service; waiting for a successful F01 R5 generation, no R6.1 GPU claim yet"
+  unit: loop-ngram-queue.service
+  wait_receipt: r38-r6-f01-generate-v1-r5-s128.chain_receipt.json
+  source_commit: d3db2bf95340564367f0c191a068244385576dce
+  start: {batch: r38-r5-b01-train-v8, step: 128, checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
+  panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
+  preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
 code_commit: "the commit adding the R6.1 implementation (named in the Issue #30 delivery comment)"
 artifact_commit: null
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-lexical-v1/r38-r6-1-n03-lexical-v1-raw.tar.gz (35,315 bytes; sha256 7b748119a41a48c4a42be80eb972b7016d95917ddfdf227d08c22bdb723cea60; md5 1df6872c224648bd022e92193f0113b7 verified)"

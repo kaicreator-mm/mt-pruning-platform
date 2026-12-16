@@ -50,15 +50,16 @@ post-block hook. The historical Memory residual remains after block 3; R5 attent
 remain at their own post-o sites. There are no repeated layer visits and no Loop cache slots
 in N01/N02.
 
-Before generation, a new `r38-r6-1-moecheck-v3` batch must prove the changed module's grouped
-MoE path bitwise against the pinned forward; the old hash report is not reused. A real-model
-memory batch then compares full-prefix and cached decoding for memory OFF, prompt memory and
-source memory, with and without the R5 Adapter. It checks the shortest and longest prompt of
-each direction, 24 steps per row, with logit probes and divergence analysis, plus a real
-zero-initialized-Adapter==BASE assertion and the per-row dynamic gate lookup. Memory OFF uses
-the ordinary KVDecoder. Source/target segments and per-request history are explicit; a
-low-confidence row has an exact ordinary-decoder fallback. No unverified Loop KV path is used
-for quality comparisons.
+`r38-r6-1-moecheck-v3` has proved the changed module's grouped MoE path bitwise against the
+pinned forward on eight real-model rows (source d3db2bf9, final B01@128 checkpoint): losses
+and gradients match exactly, with 13,264 MiB reserved at peak. The old hash report was not
+reused. A real-model memory batch still must compare full-prefix and cached decoding for
+memory OFF, prompt memory and source memory, with and without the R5 Adapter. It checks the
+shortest and longest prompt of each direction, 24 steps per row, with logit probes and
+divergence analysis, plus a real zero-initialized-Adapter==BASE assertion and the per-row
+dynamic gate lookup. Memory OFF uses the ordinary KVDecoder. Source/target segments and
+per-request history are explicit; a low-confidence row has an exact ordinary-decoder fallback.
+No unverified Loop KV path is used for quality comparisons.
 
 ## A03 — development panels and matched controls
 
@@ -155,13 +156,19 @@ result. If no window qualifies, the Loop line stops with its full negative resul
 
 ## Queue and conditional work
 
-`queue.sh` waits for a terminal predecessor and runs CPU preflights, the N03 CPU lexical
-diagnosis, the new grouped-MoE bitwise check, the real memory KV check, N01 generation and
-analysis, N02 generation and analysis, the conditional N03 hint generation and analysis, then
-L01 diagnosis. Every GPU job has a new no-replay
-identity and its own lease; only a busy GPU/lock is retried. A failed chain stops the queue.
-The same frozen start is passed to every job. CPU-only environment variables are scoped to
-individual analysis commands and never leak into GPU jobs.
+`queue.sh` waits for a terminal predecessor and runs CPU preflights, reuses the passing
+grouped-MoE v3 check without replaying it, then runs the real memory KV check, N01 generation
+and analysis, N02 generation and analysis, the conditional N03 hint generation and analysis,
+and L01 diagnosis. N03's completed CPU lexical result is also reused. Every new GPU job has a
+no-replay identity and its own lease; only a busy GPU/lock is retried. A failed chain stops the
+queue. The same frozen start is passed to every job. CPU-only environment variables are scoped
+to individual analysis commands and never leak into GPU jobs.
+
+At 12:13:09Z on 2026-12-16, `loop-ngram-queue.service` was armed behind
+`r38-r6-f01-generate-v1-r5-s128.chain_receipt.json`. Its source is d3db2bf9; the memory and L01
+real-file preflights pass again and the KV/fast-MoE hashes equal the passing v3 report. The
+unit name is outside the lease's `rNN-` pattern. It cannot start unless F01's student chain
+ends successfully; no R6.1 quality-generation batch has run.
 
 N04 trainable Engram and L02 state-delta Loop require positive N02/N03 or L01 evidence. They
 must use zero output initialization, bounded residuals, matched parameter and compute controls,
@@ -178,7 +185,7 @@ None is launched by the current queue.
 arms, paired analysis, lexical offsets, semantic binding, window selection and eligibility.
 Eight torch tests cover the cached/full-prefix memory path and the 48-block diagnosis and
 conditional-generation paths; they run on the V100 CPU because the Windows host has no torch.
-No real R6.1 result is claimed here.
+No R6.1 quality-generation result is claimed here; MoE v3 is an engineering equivalence check.
 
 ## Result reporting
 
