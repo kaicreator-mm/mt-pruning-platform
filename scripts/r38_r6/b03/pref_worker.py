@@ -422,6 +422,7 @@ def preflight(args):
     start passes the driver's own identity check, and, once the reference pass exists, it
     belongs to this panel and start. The frozen model is the one thing not rebuilt here, so
     the identity saved in the start checkpoint stands in for it."""
+    import b01_driver
     import pref_driver
     import pref_rows
     import stage2_driver
