@@ -246,19 +246,45 @@ def worker_train(args, out):
 
 
 def arm_checkpoint(args):
-    """Locate and authenticate the arm checkpoint that generation must load."""
+    """Locate and authenticate the arm checkpoint that generation must load.
+
+    A host interruption can leave a verified reload record but no final worker receipt.
+    That checkpoint is still valid generation evidence: the chain receipt names its source
+    commit, the reload record authenticates the file, and the saved state names its panel.
+    """
     source = ROOT / train_batch(args.arm, args.version)
-    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
-    if receipt.get('phase') != 'train' or receipt.get('arm') != args.arm:
-        raise RuntimeError('checkpoint source is not a training batch of this arm')
-    matches = [c for c in receipt['checkpoints'] if c['step'] == args.step]
-    if len(matches) != 1 or matches[0]['reload_verified'] is not True:
-        raise RuntimeError('checkpoint step missing or unverified: %d' % args.step)
-    checkpoint = source / 'run' / 'B01' / matches[0]['path']
-    if l02_worker.sha256_file(checkpoint) != matches[0]['sha256']:
-        raise RuntimeError('arm checkpoint drift')
-    return checkpoint, dict(matches[0], source_commit=receipt['source_commit'],
-                            stage_panel_sha256=receipt['b02_panel_sha256'], batch=source.name)
+    receipt_path = source / 'worker_receipt.json'
+    if receipt_path.is_file():
+        receipt = json.loads(receipt_path.read_bytes())
+        if receipt.get('phase') != 'train' or receipt.get('arm') != args.arm:
+            raise RuntimeError('checkpoint source is not a training batch of this arm')
+        matches = [c for c in receipt['checkpoints'] if c['step'] == args.step]
+        if len(matches) != 1 or matches[0]['reload_verified'] is not True:
+            raise RuntimeError('checkpoint step missing or unverified: %d' % args.step)
+        checkpoint = source / 'run' / 'B01' / matches[0]['path']
+        if l02_worker.sha256_file(checkpoint) != matches[0]['sha256']:
+            raise RuntimeError('arm checkpoint drift')
+        return checkpoint, dict(matches[0], source_commit=receipt['source_commit'],
+                                stage_panel_sha256=receipt['b02_panel_sha256'], batch=source.name)
+    chain_path = source.with_name(source.name + '.chain_receipt.json')
+    chain = json.loads(chain_path.read_bytes()) if chain_path.is_file() else {}
+    record_path = source / 'run' / 'B01' / ('reload-%03d.json' % args.step)
+    checkpoint = source / 'run' / 'B01' / ('%03d.pt' % args.step)
+    if (chain.get('phase') != 'train' or chain.get('arm') != args.arm
+            or chain.get('status') not in ('CHAIN_TERMINAL', 'CHAIN_FAILED_NO_REPLAY')
+            or not record_path.is_file() or not checkpoint.is_file()):
+        raise RuntimeError('no ended training segment has this checkpoint: %s %d' % (source.name, args.step))
+    record = json.loads(record_path.read_bytes())
+    if (record.get('status') != 'VERIFIED' or record.get('step') != args.step
+            or record.get('checkpoint_path') != checkpoint.name
+            or record.get('checkpoint_sha256') != l02_worker.sha256_file(checkpoint)
+            or record.get('optimizer_state_verified') is not True or not record.get('adapter_identity')):
+        raise RuntimeError('reload evidence does not match the checkpoint file')
+    state = torch_load(checkpoint)
+    if state['source_commit'] != chain.get('source_commit') or state['stage_arm'] != args.arm:
+        raise RuntimeError('interrupted checkpoint identity mismatch')
+    return checkpoint, dict(record, source_commit=chain['source_commit'],
+                            stage_panel_sha256=state['dataset_manifest_sha256'], batch=source.name)
 
 
 def load_arm_checkpoint(args):

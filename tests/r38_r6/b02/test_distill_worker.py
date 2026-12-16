@@ -1,5 +1,7 @@
+import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -65,6 +67,42 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(set(config), set(stage2_driver.STAGE) | {'temperature'})
         self.assertEqual({k: config[k] for k in stage2_driver.STAGE}, dict(stage2_driver.STAGE))
         self.assertEqual(config['temperature'], 1.0)
+    def test_generation_reads_a_verified_checkpoint_of_an_interrupted_segment(self):
+        old_root, old_load = distill_worker.ROOT, distill_worker.torch_load
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'r38-r6-b02-r2-reference-v1'
+            arm = source / 'run' / 'B01'
+            arm.mkdir(parents=True)
+            checkpoint = arm / '192.pt'
+            checkpoint.write_bytes(b'checkpoint')
+            digest = __import__('hashlib').sha256(b'checkpoint').hexdigest()
+            state = {'step': 192, 'source_commit': 'c' * 40, 'stage_arm': 'reference',
+                     'adapter_identity': 'adapter-1', 'dataset_manifest_sha256': 'd' * 64}
+            (arm / 'reload-192.json').write_text(json.dumps({
+                'status': 'VERIFIED', 'step': 192, 'checkpoint_path': '192.pt',
+                'checkpoint_sha256': digest, 'optimizer_state_verified': True,
+                'adapter_identity': 'adapter-1'}), encoding='utf-8')
+            (source.with_name(source.name + '.chain_receipt.json')).write_text(json.dumps({
+                'phase': 'train', 'arm': 'reference', 'status': 'CHAIN_FAILED_NO_REPLAY',
+                'source_commit': 'c' * 40}), encoding='utf-8')
+            distill_worker.ROOT = root
+            distill_worker.torch_load = lambda path: state
+            try:
+                args = SimpleNamespace(arm='reference', version=1, step=192)
+                path, record = distill_worker.arm_checkpoint(args)
+                self.assertEqual(path, checkpoint)
+                self.assertEqual(record['stage_panel_sha256'], 'd' * 64)
+                _, _, loaded = distill_worker.load_arm_checkpoint(args)
+                self.assertIs(loaded, state)
+                (arm / 'reload-192.json').write_text(json.dumps({
+                    'status': 'VERIFIED', 'step': 192, 'checkpoint_path': '192.pt',
+                    'checkpoint_sha256': '0' * 64, 'optimizer_state_verified': True,
+                    'adapter_identity': 'adapter-1'}), encoding='utf-8')
+                with self.assertRaisesRegex(RuntimeError, 'reload evidence'):
+                    distill_worker.arm_checkpoint(args)
+            finally:
+                distill_worker.ROOT, distill_worker.torch_load = old_root, old_load
 
 
 if __name__ == '__main__':
