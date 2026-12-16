@@ -112,11 +112,26 @@ def source_from_prompt(prompt, direction, build_prompt, render=None):
     return prompt[len(prefix):len(prompt) - len(suffix) if suffix else None]
 
 
-def parallel_fit_rows(tokenizer, build_prompt, render_tokenizer):
-    """The 110 admitted ALT rows, authenticated against the contract, without the R3 ticket.
+RAW_TRAIN = ROOT / 'r29-alt-scale-v1/train.jsonl'
+RAW_TRAIN_SHA256 = '30465b1f6a0444f974c41e67326526fa74135a0a9503f2116f58967fbd2a92f0'
 
-    The fast tokenizer decodes ids; the transformers tokenizer renders the chat template.
+
+def parallel_fit_rows():
+    """The 110 admitted ALT rows from the raw parallel file, never decoded from token ids.
+
+    Some historical token rows truncate a response, while the contract hashes the complete
+    reference. The raw file's own receipt hash is pinned; each admitted SNT id, direction,
+    source and reference must agree with both the contract and the authenticated R5 panel.
     """
+    if b01_worker.sha256_file(RAW_TRAIN) != RAW_TRAIN_SHA256:
+        raise RuntimeError('raw ALT train file drift')
+    raw = {}
+    with RAW_TRAIN.open(encoding='utf-8') as handle:
+        for line in handle:
+            record = json.loads(line)
+            if record['id'] in raw:
+                raise RuntimeError('duplicate raw SNT id')
+            raw[record['id']] = record
     panel, preflight = b01_worker.load_panel()
     contract_path = SOURCE / eval_rows.CONTRACT[0]
     if b01_worker.sha256_file(contract_path) != eval_rows.CONTRACT[1]:
@@ -129,15 +144,14 @@ def parallel_fit_rows(tokenizer, build_prompt, render_tokenizer):
         if group in rows:
             continue
         entry = entries[group]
-        prompt = tokenizer.decode(row['ids'][:row['start']], skip_special_tokens=False)
-        source = source_from_prompt(
-            prompt, row['direction'], build_prompt,
-            render=lambda user: render_tokenizer.apply_chat_template(
-                [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
-        target = tokenizer.decode(row['ids'][row['start']:-1], skip_special_tokens=True)
-        if sha_text(source) != entry['source_sha256'] or sha_text(target) != entry['reference_sha256']:
-            raise RuntimeError('an ALT110 row does not match the contract')
-        rows[group] = {'group': group, 'direction': row['direction'], 'source': source, 'target': target,
+        record = raw[entry['source_id'].removeprefix('ALT:')]
+        if (record['article'] != group.removeprefix('ALT_ARTICLE:')
+                or record['direction'] != row['direction']
+                or sha_text(record['source']) != entry['source_sha256']
+                or sha_text(record['target']) != entry['reference_sha256']):
+            raise RuntimeError('an ALT110 raw row does not match the contract and panel')
+        rows[group] = {'group': group, 'direction': row['direction'],
+                       'source': record['source'], 'target': record['target'],
                        'source_sha256': entry['source_sha256'], 'reference_sha256': entry['reference_sha256']}
     if len(rows) != 110:
         raise RuntimeError('not the 110 admitted ALT rows')
@@ -373,13 +387,7 @@ def main():
     import memory_worker
     panel, panel_report = memory_worker.load_panel(args.panel_version)
     _, r5_preflight = b01_worker.load_panel()
-    tokenizer = b01_worker.load_tokenizer(r5_preflight)
-    import transformers
-    render_tokenizer = transformers.AutoTokenizer.from_pretrained(
-        r5_preflight['evidence']['tokenizer_host_path'], local_files_only=True, trust_remote_code=False)
-    sys.path.insert(0, str(Path.home() / 'mt-pruning-platform'))
-    from mtpruning.corpus import build_prompt
-    fit_rows, _ = parallel_fit_rows(tokenizer, build_prompt, render_tokenizer)
+    fit_rows, _ = parallel_fit_rows()
     tables, entries, alignment_summary = build_table(fit_rows)
     dev_rows = []
     for row in panel['rows']:
