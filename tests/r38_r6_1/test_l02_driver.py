@@ -47,6 +47,32 @@ class DriverTests(unittest.TestCase):
             self.assertTrue(record['reload']['fresh_storage'])
             self.assertTrue(record['reload']['optimizer_state_verified'])
             self.assertEqual(record['step'], 16)
+    def test_one_update_uses_the_model_object_and_verified_identity(self):
+        class Norm(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.ones(1))
+
+            def forward(self, value):
+                return value
+
+        model = SimpleNamespace(
+            emb=torch.tensor([[1.0]]), emb_kind='toy', blocks=[lambda x: x + 1 for _ in range(3)],
+            norm=Norm(), logits=lambda x: torch.cat((x, -x), dim=-1))
+        initial = l02_adapter.StateDeltaAdapter(1, rank=l02_rows.RANK, bound=0.1).state_dict()
+        decode = lambda packed, kind: packed
+        prefill = lambda block, x, hook, theta, experts=None, post=None, index=None: (block(x), None, None)
+        with (tempfile.TemporaryDirectory() as tmp,
+              mock.patch.object(l02_rows, 'WINDOW', {'name': 'toy', 'start': 0, 'end': 1}),
+              mock.patch.object(l02_rows, 'CHECKPOINTS', (1,)),
+              mock.patch.object(l02_driver.memory_worker, 'model_extras', return_value=(decode, None)),
+              mock.patch.object(l02_adapter.kv_generate, 'prefill_block', side_effect=prefill)):
+            summary = l02_driver.train_arm(
+                'direct', model, None, initial, [[{'ids': [0, 0, 0], 'start': 2}]],
+                Path(tmp) / 'direct', {'sha256': 'start'}, 'd' * 64, lambda: None,
+                'c' * 40, 'model')
+            self.assertEqual(summary['totals']['optimizer_steps'], 1)
+            self.assertEqual(len(summary['checkpoints']), 1)
 
 
 if __name__ == '__main__':

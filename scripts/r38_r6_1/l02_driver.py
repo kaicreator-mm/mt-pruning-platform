@@ -10,7 +10,6 @@ import l02_adapter
 import l02_rows
 import memory_worker
 import real_driver
-import stage2_driver
 import stage2_worker
 import b01_worker
 
@@ -60,14 +59,14 @@ def save_checkpoint(path, adapter, optimizer, update, arm, start, r5_manifest, s
             'reload_verified': True}
 
 
-def train_arm(arm, model, adapter, initial, batches, out, start, r5_manifest, check, source_commit):
+def train_arm(arm, model, adapter, initial, batches, out, start, r5_manifest, check, source_commit,
+              model_identity):
     if arm not in l02_rows.ARMS:
         raise ValueError('unknown L02 arm')
     if any(key != 'up.weight' and key != 'down.weight' for key in initial) or \
             bool(initial['up.weight'].count_nonzero()):
         raise RuntimeError('L02 must start with zero output projection')
     device = model.emb.device
-    model_identity = stage2_driver.stable_identity(model['frozen_identity']())
     state_adapter = l02_adapter.StateDeltaAdapter(model.norm.weight.numel(), l02_rows.RANK,
                                                   l02_rows.BOUND).to(device)
     state_adapter.load_state_dict(initial)

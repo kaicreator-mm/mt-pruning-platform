@@ -164,10 +164,11 @@ def worker_train(args, out):
         stage2_worker.guard(args.batch)()
 
     summaries = {}
+    model_identity = __import__('stage2_driver').stable_identity(model['frozen_identity']())
     for arm in l02_rows.ARMS:
         summaries[arm] = __import__('l02_driver').train_arm(
             arm, model['model'], recovered, initial, batches, out / arm, start,
-            r5_report['panel_sha256'], check, args.source_commit)
+            r5_report['panel_sha256'], check, args.source_commit, model_identity)
         torch.cuda.empty_cache()
     write_new(out / 'arms.json', summaries)
     receipt = {'batch': args.batch, 'phase': 'train', 'source_commit': args.source_commit,
