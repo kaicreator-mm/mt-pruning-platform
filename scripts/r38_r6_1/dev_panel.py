@@ -49,6 +49,9 @@ COMPUTATION = {
     'time': 'time', 'negation': 'negation', 'scope': 'scope', 'unit': 'numerical_reasoning',
     'number': 'numerical_reasoning', 'ordinal': 'ordinal_relationship',
     'subject_object': 'subject_object_relationship', 'sequence': 'ordinal_relationship',
+    'quantity': 'numerical_reasoning', 'role': 'subject_object_relationship',
+    'condition': 'multi_clause_semantic_composition', 'modality': 'scope',
+    'location': 'multi_clause_semantic_composition',
     'long_context': 'long_context_consistency', 'multi_clause': 'multi_clause_semantic_composition',
 }
 REVIEWED_MECHANISMS = ('K128_correct_K64_wrong', 'K128_and_K64_wrong', 'plain_adapter_recovered',
@@ -142,15 +145,20 @@ def parse_r4_cases(source_dir=ROOT):
             if not values:
                 continue
             for index, value in enumerate(values):
+                alternative = None
                 if isinstance(value, dict):
                     direction, family = value['direction'], value.get('family', value.get('semantic_family'))
                     source, reference = value['source'], value['reference']
+                    alternative = value.get('alternative')
+                elif len(value) == 5:
+                    direction, family, source, reference, alternative = value
                 else:
                     direction, family, source, reference = value
                 if direction not in DIRECTIONS or not source or not reference:
                     raise ValueError('malformed R4 case: %s %s %d' % (relative, variable, index))
                 cases.append({'direction': direction, 'semantic_family': family,
                               'source': source, 'reference': reference,
+                              'contrast_alternative_sha256': sha_text(alternative) if alternative else None,
                               'provenance': {'driver': relative, 'variable': variable, 'index': index,
                                              'origin': origin,
                                              'driver_sha256': hashlib.sha256(path.read_bytes()).hexdigest()}})
