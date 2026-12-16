@@ -152,6 +152,45 @@ class KVCheckOutput(unittest.TestCase):
                     eval_worker.worker_kvcheck(args, out)
             self.assertTrue((out / 'full').is_dir())
 
+    def test_completed_check_binds_the_decoder_module_in_report_and_receipt(self):
+        row = {'token_record_sha256': 'row', 'direction': 'my-zh', 'group': 'g', 'start': 1}
+        fake_driver = types.ModuleType('b01_driver')
+
+        def generate_panel(*args, **kwargs):
+            kwargs['target'].mkdir()
+            return [{'generated_ids_sha256': 'generated'}]
+
+        fake_driver.generate_panel = generate_panel
+        fake_kv = types.ModuleType('kv_generate')
+        fake_kv.KVDecoder = lambda model, layers: object()
+        fake_kv.validate_decoder = lambda *args, **kwargs: {
+            'status': 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'arms': {}, 'divergences': [], 'logit_probes': []}
+        fake_torch = types.ModuleType('torch')
+        fake_torch.cuda = SimpleNamespace(max_memory_allocated=lambda: 0, max_memory_reserved=lambda: 0)
+        modules = {'torch': fake_torch, 'b01_driver': fake_driver, 'kv_generate': fake_kv}
+        args = SimpleNamespace(batch='test', panel_version=2, checkpoint_batch='start',
+                               checkpoint_step=128, grouped=False, probe_steps=12, source_commit='c' * 40)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'batch'
+            out.mkdir()
+            with (mock.patch.dict(sys.modules, modules),
+                  mock.patch.object(eval_worker, 'load_panel', return_value=({'rows': [row]}, {'panel_sha256': 'p'})),
+                  mock.patch.object(eval_worker, 'check_rows', side_effect=lambda rows: rows),
+                  mock.patch.object(eval_worker, 'load_checkpoint', return_value=({}, {'sha256': 'checkpoint'})),
+                  mock.patch.object(eval_worker.stage2_worker, 'build_model', return_value={
+                      'model': None, 'hidden': None, 'logits': None, 'frozen_identity': None}),
+                  mock.patch.object(eval_worker.b01_worker, 'load_panel', return_value=(None, None)),
+                  mock.patch.object(eval_worker.b01_worker, 'load_tokenizer', return_value=None),
+                  mock.patch.object(eval_worker.b01_worker, 'score_factory', return_value=None),
+                  mock.patch.object(eval_worker, 'loaded_adapter', return_value=None)):
+                receipt = eval_worker.worker_kvcheck(args, out)
+            expected = sha(ROOT / 'scripts/r38_r5/b01/kv_generate.py')
+            report = json.loads((out / 'kvcheck.json').read_text(encoding='utf-8'))
+            self.assertEqual(report['kv_generate_sha256'], expected)
+            self.assertEqual(receipt['kv_generate_sha256'], expected)
+            self.assertEqual(receipt['kvcheck_sha256'], sha(out / 'kvcheck.json'))
+            self.assertEqual(receipt['status'], 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL')
+
 
 class Guards(unittest.TestCase):
     """A checkpoint and a decoder check are loaded only when what is on disk says so."""

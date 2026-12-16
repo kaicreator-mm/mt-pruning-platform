@@ -311,6 +311,7 @@ def worker_kvcheck(args, out):
         checkpoint_batch=args.checkpoint_batch, checkpoint_step=args.checkpoint_step,
         checkpoint_sha256=record['sha256'], check_steps=CHECK_STEPS, probe_rows=probe,
         probe_steps=args.probe_steps, seconds_cached=time.monotonic() - started,
+        kv_generate_sha256=l02_worker.sha256_file(HERE.parents[1] / 'r38_r5' / 'b01' / 'kv_generate.py'),
         wall_seconds=dict(seconds, cached=time.monotonic() - started), promotion_eligible=False)
     write_new(out / 'kvcheck.json', report)
     receipt = {
