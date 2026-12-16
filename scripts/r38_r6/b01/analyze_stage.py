@@ -87,7 +87,9 @@ def arm(out, name, batches, base_probe, r5_best_probe, *, panel_key='stage_panel
         panel_key: receipt[panel_key],
         'stage_config_sha256': receipt['stage_config_sha256'],
         'start_checkpoint_sha256': receipt['start_checkpoint_sha256'],
-        'checkpoints': receipt['checkpoints'], 'totals': receipt['totals'],
+        # All verified checkpoints of the assembled chain, not only the last segment's.
+        'checkpoints': [dict(c, path=Path(c['path']).name) for c in checkpoints],
+        'totals': receipt['totals'],
         'train_seconds': receipt['train_seconds'], 'schedule': receipt['schedule'],
         'loss_blocks': blocks, 'probe': probes, 'memory': receipt['memory']}
     return summary
