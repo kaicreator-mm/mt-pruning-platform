@@ -209,10 +209,10 @@ that failure to block everything:
 - `loop-diagnosis.service` completed L01 terminally at 14:50:50Z with the unchanged d3db2bf9
   source and frozen start. L01 uses no N-gram decoder; its result and sole W15_16 my-zh L02
   research candidate are above.
-- `n03-hint-queue.service` was armed at 14:48:38Z. It first defers while L01 holds the lease,
-  then runs `r38-r6-1-memory-off-check-v2` and only afterwards N03 prompt-hint generation.
-  Recovery source e0b7b6a2 adds an off-only scope: exactly `off_base`, `zero_adapter` and
-  `off_recovered`, 12 reports, all accepted under the same tie rule. N03 calls
+- `n03-hint-queue.service` ran off-check v2 (receipt bug) and v3 (aborted invalid source
+  identity) before v4 became `CHAIN_TERMINAL` at 16:50:07Z with all 12 off-only reports
+  accepted. N03 prompt-hint generation is now running. The off scope is exactly `off_base`,
+  `zero_adapter` and `off_recovered`, all accepted under the same tie rule. N03 calls
   `validated_off_check`; N01/N02 still require the full check and cannot reuse this pass.
 
 No source-memory quality result is claimed and no failed identity was replayed. The recovery

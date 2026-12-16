@@ -1,8 +1,8 @@
 # R38-R6.1 interim result: source-base memory qualification failed; N01/N02 are blocked.
-# L01 is complete; the approved bounded L02 implementation is queued behind N03/off-check.
+# L01 is complete; off-check v4 passed. N03 generation is running and L02 is queued behind it.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
 as_of: "2026-12-16"
-status: R61_MEMORY_CHECK_V1_FAILED_L01_COMPLETE_L02_IMPLEMENTATION_QUEUED_N03_OFF_CHECK_RUNNING
+status: R61_MEMORY_OFF_CHECK_V4_PASS_N03_GENERATE_RUNNING_L02_QUEUED
 completed_nodes: [A01, A03]
 starting_model:
   selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
@@ -114,11 +114,11 @@ research:
     - "Complete N03 off-check v4, prompt-hint generation and semantic review while preserving N01/N02 as blocked."
     - "Run the approved L02 check/train/generate queue with matched direct controls and zero-initialized bounded residual; adopt only on mechanical and semantic gains."
 gpu_queue:
-  status: "L01 terminal with one L02 research candidate; N03 off-check/generation queued behind the shared lease; original full-memory queue stopped"
+  status: "L01 terminal with one L02 research candidate; off-check v4 terminal; N03 generation running; L02 queued; original full-memory queue stopped"
   l01: {batch: r38-r6-1-l01-diagnose-v1, status: CHAIN_TERMINAL, l02_candidates: [{window: W15_16, direction: my-zh}]}
   n03_unit: n03-hint-queue.service
-  n03_off_check: {batch: r38-r6-1-memory-off-check-v4, scope: off, configurations: [off_base, zero_adapter, off_recovered], required_reports: 12}
-  n03_generation: {batch: r38-r6-1-n03-generate-v1, check_version: 4, n03_version: 1}
+  n03_off_check: {batch: r38-r6-1-memory-off-check-v4, scope: off, configurations: [off_base, zero_adapter, off_recovered], required_reports: 12, status: MEMORY_OFF_KV_CHECK_PASS, chain_status: CHAIN_TERMINAL, worker_receipt_sha256: 513f75a5583b3c74952b9189aec4b555243ad7bb9c9194969bd7bf182d3e84bc, wall_seconds: 633.355}
+  n03_generation: {batch: r38-r6-1-n03-generate-v1, check_version: 4, n03_version: 1, status: RUNNING}
   l02_unit: l02-state-delta-queue.service
   l02_batches: {check: r38-r6-1-l02-check-v1, train: r38-r6-1-l02-train-v1, generate: r38-r6-1-l02-generate-v1, derived: r38-r6-1-l02-derived-v1}
   N01_N02: "blocked by source_base NOT_A_TIE in memory-check v1; not queued"
