@@ -37,6 +37,7 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual((result['token_record_sha256'], result['group'], result['direction']),
                          ('t', 'g', 'my-zh'))
         self.assertEqual(result['block_visits'], 48)
+        self.assertEqual(result['prompt_tokens'], 1)
 
 
 if __name__ == '__main__':

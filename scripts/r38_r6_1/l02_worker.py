@@ -210,6 +210,7 @@ def greedy_row(model, row, adapter, state_adapter, recurrent, decode, experts, s
                   token_record_sha256=row['token_record_sha256'], group=row['group'],
                   direction=row['direction'], generated_ids=new,
                   generated_ids_sha256=__import__('kv_generate').digest_ids(new),
+                  prompt_tokens=len(ids),
                   top2_margins=margins, min_top2_margin=min(margins) if margins else None,
                   elapsed_seconds=time.monotonic() - started,
                   decoder='full_prefix_l02', block_visits=81 if recurrent else 48)
