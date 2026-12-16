@@ -1,8 +1,8 @@
-# R38-R6 result, interim: nodes R00, A01, A02, A03, B01 and B02 are done.
-# B02 does not replace the R5 candidate; B03 is running. The gap to K128 is reported as it is.
+# R38-R6 result, interim: nodes R00, A01, A02, A03, B01, B02 and B03 are done.
+# Neither B02 nor B03 replaces the R5 candidate. F01 is pending; the gap to K128 is reported as it is.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
 as_of: "2026-12-16"
-status: R6_IN_PROGRESS_B02_COMPLETE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_B03_RUNNING
+status: R6_IN_PROGRESS_B03_COMPLETE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_F01_PENDING
 r5_inherited_results:
   candidate: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
@@ -12,30 +12,34 @@ starting_model:
   name: the R5 candidate (B01@128)
   batch: r38-r5-b01-train-v8
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
-completed_nodes: [R00, A01, A02, A03, B01, B02]
-running_nodes: [B03]
+completed_nodes: [R00, A01, A02, A03, B01, B02, B03]
+running_nodes: []
 evolution_round:
-  round: 2
-  node: B02
+  round: 3
+  node: B03
   hypotheses:
-    - "K1 output distillation from K128 improves on S"
-    - "R2 reference-only control does not improve on S"
-    - "S3 teacher chosen by the digit attribute beats the single teacher"
-    - "M4 mixing both teachers beats either teacher"
+    - "Plain cross-entropy on the admitted preference pairs improves on S"
+    - "Contrastive margin improves on S and stands against plain cross-entropy"
+    - "Bounded DPO improves on S and stands against plain cross-entropy"
   targeted_capability_gaps: "seven persistent semantic errors of the R5 candidate on the 16 development rows that K128 gets right: front-bumper loanword as a place name, thigh as forearm, the phallus museum with female terms, an invented food name, boss as teacher, engagement as a marriage contract, a garbled sofa loanword"
-  training_samples: 2048   # 512 micro-samples per arm
-  training_tokens: 316206  # 79026 K1, 79072 R2, 79124 S3, 78984 M4
-  optimizer_updates: 512   # 128 per arm
+  preference_panel_sha256: 5bf84e529706ca060d9c7976381f6551ef71d9be8d4749686d86bdabb58082e5
+  reference_pass:
+    batch: r38-r6-b03-reference-v1
+    reference_sha256: c5762c4866b85a13bc7c78d89dca33a1e28c406abf31bf325b6a5b39df64eb02
+    pairs: 110
+    normalized_mean_prefers_chosen: 109
+    summed_logp_prefers_chosen: 105
+  training_samples: "1024 micro-samples: 512 CE chosen-row draws, 256 margin pairs and 256 DPO pairs; 1536 translation passes including rejected twins"
+  training_tokens: 239820  # 79072 CE, 80374 margin, 80374 DPO, including rejected-twin tokens
+  optimizer_updates: 384   # 128 per arm
   trainable_parameters: 131072 per arm
   candidate_models:
-    - {arm: K1 teacher, step: 192, checkpoint_sha256: ae8ab42c38055f93891efab24a85d1b45e9e580eaa7f3c350023311978fe7a41, verdict: "below S in both directions; not retained"}
-    - {arm: K1 teacher, step: 256, checkpoint_sha256: 27745911a1553760639408d6bd22a4e1eec1a90825f8c7cc9bf8b48cb736ef4d, verdict: "below S in both directions; not retained"}
-    - {arm: R2 reference, step: 192, checkpoint_sha256: 246c518906153536982406855171622472d94241f1cfcac10dcb5d6fe6c4e1f8, verdict: "positive against BASE; below S in zh-my; not retained"}
-    - {arm: R2 reference, step: 256, checkpoint_sha256: fc1b5067979681419fc697ecad948b4746ba0af59841a445fb3c48eecd65e391, verdict: "positive against BASE by all three R5 rules; below S in both directions; not retained"}
-    - {arm: S3 selected, step: 192, checkpoint_sha256: b101e4855f4d56a7809ce5acb9c2b046c8c22ce309f59cea725a4ae1fd414575, verdict: "below S; one generation repeats to the cap; not retained"}
-    - {arm: S3 selected, step: 256, checkpoint_sha256: 981bd367d80b8f1a6b8d3345b2b50250761358b2360a36120a2dd428b0e3850d, verdict: "below S in both directions; one generation repeats to the cap; not retained"}
-    - {arm: M4 mixed, step: 192, checkpoint_sha256: 1ce5a9da402dcd61221e840767221a80403c727e0b9d810146dc89504c98b820, verdict: "below S in both directions; not retained"}
-    - {arm: M4 mixed, step: 256, checkpoint_sha256: dd18bc19ec551edca04167734ac1e78114608d194b4af8e278a5f3a274927720, verdict: "below S in zh-my; not retained"}
+    - {arm: CE, step: 192, checkpoint_sha256: 23854a9ffdaa9fe67693c1852c734f1e195f6796637c31c2a9fef88d37b3955b, verdict: "intermediate checkpoint; the pre-registered last checkpoint decides; not adopted"}
+    - {arm: CE, step: 256, checkpoint_sha256: 156655468dc87b80c5f72e91fbbab25ad81cd418a9103bbbc96513883a17db96, verdict: "positive against BASE; below S in both directions; not adopted"}
+    - {arm: margin, step: 192, checkpoint_sha256: 59e490d60cebb34e1136b9d25d01f3b55eadcdb4998b2c6f91d86ef81f092358, verdict: "intermediate checkpoint; the pre-registered last checkpoint decides; not adopted"}
+    - {arm: margin, step: 256, checkpoint_sha256: 1ed9a74fae24652f70d81ef6665474dcd7a32e34b88a666ad1c3f6720bbc712f, verdict: "paired zh-my +2.422084 against S but zero decisive improvements; does not stand against CE; not adopted"}
+    - {arm: DPO, step: 192, checkpoint_sha256: facc8bd09f6f0e079e2af3b702b11c3276455d3c8fc02ba208ba7891644df5e2, verdict: "intermediate checkpoint; the pre-registered last checkpoint decides; not adopted"}
+    - {arm: DPO, step: 256, checkpoint_sha256: 8e654a2377c5add3cd2de6ff1e98c0c37d37fcc8f5ebf8ac584fcef091c051c5, verdict: "below S in my-zh; zero decisive improvements; does not stand against CE; not adopted"}
 quality:
   scope: "16 revealed development rows (8 per direction), greedy, cached decoder, each batch with its own BASE control; not independent quality"
   original_k128: {my_zh: 19.539, zh_my: 30.437}
@@ -60,12 +64,27 @@ quality:
     S3_at_256: {correct: 9, minor: 2, major: 5}
     M4_at_192: {correct: 9, minor: 2, major: 5}
     M4_at_256: {correct: 9, minor: 2, major: 5}
+    CE_at_256: {correct: 9, minor: 2, major: 5}
+    margin_at_256: {correct: 9, minor: 2, major: 5}
+    DPO_at_256: {correct: 9, minor: 2, major: 5}
     k128_teacher: {correct: 15, minor: 0, major: 1}
   b02_paired_delta_vs_S:
     K1_at_256: {my_zh: -0.522996, zh_my: -1.448927}
     R2_at_256: {my_zh: -0.077924, zh_my: -0.210746}
     S3_at_256: {my_zh: -0.598029, zh_my: -0.276673}
     M4_at_256: {my_zh: 0.0, zh_my: -0.961194}
+  b03_paired_delta_vs_S:
+    CE_at_256: {my_zh: -0.07792394024879168, zh_my: -0.2107458351766307}
+    margin_at_256: {my_zh: 0.0, zh_my: 2.4220842466991614}
+    DPO_at_256: {my_zh: -1.8209776986734556, zh_my: 0.2019542526869489}
+  b03_selection:
+    result_step: 256
+    improving_arms: []
+    decisive_improvements_vs_S: {CE: 0, margin: 0, DPO: 0}
+    margin_stands_against_CE: false
+    DPO_stands_against_CE: false
+    contrastive_margin_component: false
+    DPO_default_component: false
 architecture:
   expert_configuration: "K64 Fusion (pruned Hy-MT3-30B, Q4MP GGUF, 11,294,002,976 bytes), unchanged"
   adapter_configuration: "four-layer rank-8 attention-output Adapter, 131,072 parameters, at 128 optimizer steps (the R5 candidate)"
@@ -73,8 +92,8 @@ architecture:
   engram_configuration: none
 resources:
   model_size: {k64_gguf_bytes: 11294002976, adapter_checkpoint_bytes: 1632816, k128_teacher_gguf_bytes: 18236702240}
-  peak_vram: "13150 MiB reserved on the grouped expert path"
-  training_time: "51,262.38 s of optimizer work across the four B02 arms (12,736.05 K1, 12,849.74 R2, 12,738.56 S3, 12,938.03 M4)"
+  peak_vram: "13580 MiB reserved on the B03 DPO grouped expert path; B02 peak 13150 MiB"
+  training_time: "B02 51,262.38 s across four arms; B03 38,390.72 s across three arms (12,890.01 CE, 12,759.88 margin, 12,740.82 DPO)"
   inference_speed: "about 2.9 generated tokens per second with the cached decoder on the V100"
 conclusion:
   supported_hypotheses:
@@ -83,29 +102,38 @@ conclusion:
     - "K1 output distillation improves on S"
     - "S3 digit-attribute-selected teacher beats the single teacher"
     - "M4 mixing both teachers beats either teacher"
+    - "Plain cross-entropy on the preference pairs improves on S"
+    - "Contrastive margin improves on S or stands against plain cross-entropy"
+    - "Bounded DPO improves on S or stands against plain cross-entropy"
   retained_components: ["the R5 Adapter at 128 optimizer steps"]
-  removed_components: ["the four B02 arm checkpoints (not adopted)"]
+  removed_components: ["the four B02 arm checkpoints and three B03 arm checkpoints (not adopted)", "contrastive margin and DPO as default components"]
   what_was_learned:
     - "Teacher output distillation, digit-selected teacher and mixed teachers do not supply the missing lexical knowledge."
     - "The reference-only arm moves teacher-forced NLL further down than the distillation arms, but that does not translate into generation gains."
+    - "The start model already ranks 109/110 chosen translations above their corruptions by normalized mean log-probability; this preference panel has limited ordering headroom."
+    - "Margin's numerical zh-my chrF++ gain has zero decisive improvements and is not adopted. Neither margin nor DPO stands against plain CE."
     - "A host-interrupted chain can be recovered from verified checkpoints and reload evidence, never by replaying the failed identity or blind continuation."
   next_experiments:
-    - "R38-R6 B03 plain CE, contrastive margin and bounded DPO from B01@128, then F01."
-    - "R38-R6.1 N01/N02, conditional N03 hint generation and L01 after the existing work; N04/L02 only on positive evidence."
+    - "R38-R6 F01 on the existing independent Fresh and Retention assets; protected Final sets remain unopened and no F01 result returns to training."
+    - "R38-R6.1 N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 only on positive evidence."
 issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7762608296"
 experience_assets:
-  readme: docs/research/r38-r6/README.md#b02-result--selective-multi-teacher-distillation-done-2026-12-16
-  experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml]
-  evidence: [docs/research/r38-r6/b02/arms, docs/research/r38-r6/a01]
+  readme: docs/research/r38-r6/README.md#b03-result--contrastive-margin-and-bounded-dpo-done-2026-12-16
+  experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml, docs/research/r38-r6/experience/b03-preference-20261216.yaml]
+  evidence: [docs/research/r38-r6/b02/arms, docs/research/r38-r6/b03/arms, docs/research/r38-r6/a01]
 code_commit:
   training: 96020b99bd0b7d87de191e12f682dd43b5db61f5
+  preference_training: 5df213a2b9b27608ecb798e19fad25593d382701
+  preference_validated_runtime: 00d186b5d82879601293472d9c5dfc4dc8ad5dcb
   analysis: d842296b500e0c10e875e9c9383b19c0b6117cf7
+  preference_analysis_correction: 07bc4e565b35b90f6bb76e71ec51358bdf1ca457
   generation_wrapper: 865cd8fd3782307f792c89aaa0c618622a5ac988
   moecheck: d3db2bf95340564367f0c191a068244385576dce
-artifact_commit: "the commit that adds docs/research/r38-r6/b02/arms (named in the Issue #30 comment; a file cannot name its own commit)"
-drive_archive: "gdrive:MT-Pruning/R38-R6/B02-arms-v1/r38-r6-b02-arms-v1-raw.tar.gz (36,243,335 bytes, sha256 07295d76266ae7251b74af6238d91e66d88ec5fcf8130efec6ff7e6a13a80e6c, md5 7795e429d6a6a614bbb27c08fa8090da verified)"
+artifact_commit: "the commit that adds docs/research/r38-r6/b03/arms and the B03 result records (named in the Issue #30 comment; a file cannot name its own commit)"
+drive_archive: "gdrive:MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz (18,866,799 bytes, sha256 57b0c6b9e873ee081073d27ffd932a83f10d7d4c2c58e65b580aa711c989f2a8, md5 216a78bca2b26ac8d5f2c0f73db07655 verified)"
 remaining_blockers:
   - "No independent quality set has been evaluated yet; all current numbers are development-only."
   - "16 development rows and one seed: no significance claim."
+  - "The constructed preference errors do not match the seven persistent content-word and entity failures; the start already orders almost all pairs correctly."
   - "The teacher's distribution is incomplete at multi-byte positions and nearly one-hot where present."
   - "No R6 arm has improved on the R5 candidate; the gap to K128 remains 2.651 my-zh and 1.332 zh-my on the 16 development rows."

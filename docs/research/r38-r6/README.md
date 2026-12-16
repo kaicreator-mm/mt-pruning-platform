@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: IN PROGRESS (2026-12-16): A02 and A03/B01 are done; B02 is complete with no improvement on S; B03 is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02 and B03 are done; neither B02 nor B03 improves on S, which remains B01@128. F01 is next. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -87,18 +87,17 @@ Z01 Convergence and experience
 - B02 is complete (2026-12-16): four arms, 128 updates each from B01@128, with generation at
   192 and 256. No arm improves on S; S stays the R6 current model. B03 started its reference
   pass at 07:08:26Z after the gate confirmed that no B02 arm can improve on S.
-- B03: reference pass `r38-r6-b03-reference-v1` completed at 07:15:32Z. CE v1 failed before any
-  update because the driver required a reference even for plain CE; CE v2 then hit the changed
-  KV hash against the old grouped report. The fixes allow CE without a reference and bind the
-  reference pass to the preference panel (c98ec8dc, 5df213a2). Preference panel v4 has the same
-  content hash as v2 (`5bf84e52…`), and CE v3 runs with the old validated KV runtime plus the
-  fixed preference code (`b03-recovery-source.json`).
-- 2026-12-16: B03 is designed and coded while the B02 arms train (section B03 below): 110
-  contrast pairs from the admitted training rows, three arms of 128 updates (plain
-  cross-entropy, contrastive margin, DPO against the start model), under the rule fixed
-  there. Preference panel v2 (`5bf84e52…`) is frozen and the CPU preflight of the three arms
-  passes against the real panel and the start B01@128. B03 starts once B02 has set the R6
-  current model.
+- B03 is complete (2026-12-16): plain CE v3, contrastive margin and bounded DPO each trained
+  128 updates from B01@128 and were generated at step 256. No arm improves on S;
+  `improving_arms = []`, margin and DPO are not default components, and S stays the R6 current
+  model. The reference pass, all three training chains, all three generation batches and the
+  bound reviews are complete.
+- B03 recovery: CE v1 failed before any update because the driver required a reference even
+  for plain CE; CE v2 then hit the changed KV hash against the old grouped report. The fixes
+  allow CE without a reference and bind the reference pass to the preference panel
+  (c98ec8dc, 5df213a2). Preference panel v4 has the same content hash as v2 (`5bf84e52…`),
+  and the completed CE v3 used the old validated KV runtime plus the fixed preference code
+  (`b03-recovery-source.json`). Failed identities were not replayed.
 - 2026-12-16: F01 is designed and coded while the B02 arms train (section F01 below): the
   fresh and retention rows of the research contract, K128 through the native server, K64 and
   the best checkpoints through the cached decoder, mechanical metrics and a bound review,
@@ -613,6 +612,105 @@ passes per arm, every pair five times (cross-entropy) or three times (pair arms)
 preflight of each arm against the real panel and the start B01@128 passes
 (`B03_PREFLIGHT_PASS`: checkpoints 192 and 256, the loaded start reproduces its own probe).
 The queue runs these preflights again before it asks for the lease.
+
+## B03 result — contrastive margin and bounded DPO (done 2026-12-16)
+
+**Outcome: no arm improves on S. The R6 current model remains the R5 candidate B01@128
+(`5306c37f…`), unchanged.** The last-checkpoint rule gives `improving_arms = []`. Contrastive
+margin is not a retained component and DPO is not a default component. The numerical zh-my
+gain of the margin arm is reported below, but it has zero decisive improvements and is not
+promoted by changing the fixed rule.
+
+### Reference pass of the start model
+
+| Batch | sha256 | pairs | margin target my-zh / zh-my (median normalized gap under the start) |
+|---|---|---|---|
+| `r38-r6-b03-reference-v1` | `c5762c4866b8…` | 110 | +0.9165 / +0.1450 |
+
+Under S, the normalized mean log-probability already prefers the chosen translation on
+109/110 pairs (55/55 my-zh, 54/55 zh-my); the summed log-probability prefers it on 105/110.
+This leaves little ordering headroom on these constructed pairs and is a boundary of this
+experiment, not evidence that the remaining development errors are solved.
+
+### Training (128 updates each, from the same start)
+
+| Arm | Batch | Loss by block of 32 updates | probe NLL vs BASE: before / at 192 / at 256 | pairs active (first half, second half) | mean gap first half / second half |
+|---|---|---|---|---|---|---|
+| CE plain cross-entropy | `r38-r6-b03-c1-ce-v3` | 0.9248, 0.7303, 0.7005, 0.6596 | -5.98% / -10.95% | -8.34% / -14.57% | -8.88% / -14.90% | n/a / n/a | n/a / n/a |
+| M contrastive margin | `r38-r6-b03-m2-margin-v1` | 0.8656, 0.9179, 0.8336, 0.8272 | -5.98% / -10.95% | -6.61% / -12.52% | -6.57% / -13.12% | 49.2% / 49.2% | 0.8492 / 0.7654 |
+| D DPO | `r38-r6-b03-p3-dpo-v1` | 0.6857, 0.6453, 0.6176, 0.6155 | -5.98% / -10.95% | -4.89% / -8.38% | -4.08% / -8.03% | 30.5% / 15.6% | 0.8668 / 0.8064 |
+
+- CE: 12,890.01 s of training, 13,150 MiB reserved at peak, checkpoints 192
+  `23854a9ffdaa9fe67693c1852c734f1e195f6796637c31c2a9fef88d37b3955b` and 256
+  `156655468dc87b80c5f72e91fbbab25ad81cd418a9103bbbc96513883a17db96`.
+- Margin: 12,759.88 s, 13,196 MiB, checkpoints 192
+  `59e490d60cebb34e1136b9d25d01f3b55eadcdb4998b2c6f91d86ef81f092358` and 256
+  `1ed9a74fae24652f70d81ef6665474dcd7a32e34b88a666ad1c3f6720bbc712f`.
+- DPO: 12,740.82 s, 13,580 MiB, checkpoints 192
+  `facc8bd09f6f0e079e2af3b702b11c3276455d3c8fc02ba208ba7891644df5e2` and 256
+  `8e654a2377c5add3cd2de6ff1e98c0c37d37fcc8f5ebf8ac584fcef091c051c5`.
+
+The three arms total 384 updates and 239,820 supervised tokens: 79,072 CE and 80,374 for
+each pair arm, including rejected-twin tokens. There are 512 CE chosen-row draws and 256
+pairs for each pair arm (1,536 translation passes including the rejected twins). All start
+from the same checkpoint and retain 131,072 trainable parameters.
+
+### Generation of the last checkpoint on the fixed 16 rows
+
+Paired chrF++ values are my-zh / zh-my. Every generation batch includes its own BASE control;
+the comparison with S uses `r38-r5-b01-generate-v2-s128` and the fixed tie epsilon 0.25.
+
+| Arm | chrF++ BASE | chrF++ arm | paired vs BASE | improved / worsened / same text vs BASE | paired vs S | improved / worsened / same text vs S | decisive vs S won / lost | classes correct / minor / major | new errors vs BASE | improves on S |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CE plain cross-entropy | 13.922 / 28.358 | 16.811 / 28.894 | +2.889 / +0.535 | 8 / 3 / 5 | -0.078 / -0.211 | 3 / 4 / 9 | 0 / 1 | 9 / 2 / 5 | 0 | no |
+| M contrastive margin | 13.922 / 28.358 | 16.889 / 31.526 | +2.967 / +3.168 | 11 / 1 / 4 | +0.000 / +2.422 | 4 / 3 / 9 | 0 / 0 | 9 / 2 / 5 | 0 | no |
+| D DPO | 13.922 / 28.358 | 15.068 / 29.306 | +1.146 / +0.948 | 9 / 2 / 5 | -1.821 / +0.202 | 4 / 3 / 9 | 0 / 0 | 9 / 2 / 5 | 0 | no |
+
+### Decision and reading
+
+- CE is positive against BASE but is below S in both directions. It cannot replace S.
+- Margin is non-negative against S in both directions and has a positive mean, but its
+  `decisive_improvements = 0`; the required decisive-pair condition fails. Against CE it has
+  paired deltas +0.078 / +2.633, again with zero decisive improvements, so it does not stand
+  against plain CE. Its 31.526 zh-my mean is therefore a development observation, not an
+  adopted gain or independent quality claim.
+- DPO is negative against S in my-zh (-1.821) and slightly positive in zh-my (+0.202), has no
+  decisive improvement, and does not stand against CE (-1.743 / +0.413, zero decisive wins).
+  Preference optimization is not a necessary or default component of the R6 model.
+- Every last checkpoint has 9 correct / 2 minor / 5 major on the 16 revealed development rows,
+  no new semantic error against BASE and no row with a worse class than S. These are persistent
+  classes, not recovery of the seven targeted errors. The result is development-only and does
+  not establish that R6 matches K128.
+
+### Recovery and analysis record
+
+- CE v1 failed before any update because `run_preference` unconditionally required the
+  reference pass. CE v2 failed before any update on grouped-source validation. CE v3 used the
+  old validated KV runtime plus the fixed preference driver/worker; it completed normally.
+  Preference panel v4 has exactly the v2 content hash
+  `5bf84e529706ca060d9c7976381f6551ef71d9be8d4749686d86bdabb58082e5`; no panel or batch
+  identity was replayed.
+- The first stage summary omitted the numeric preference fields from its redacted step records,
+  so the first gap table showed no pair activity. The fields were restored from the V100 step
+  records, the summaries recomputed, and `analyze_stage.py` now carries them with a regression
+  test (07bc4e56). This changes no generation, semantic review or selection result.
+- The table helper was corrected for the two actual comparison shapes: direction-keyed
+  `versus_base` and the direct `mean_paired_delta` map of `versus_start`. CE's undefined pair
+  gap is shown as `n/a`, not as a measured zero.
+
+### Evidence and archive
+
+- GitHub: `docs/research/r38-r6/b03/arms/` (62 redacted files: actual results, selection,
+  bound semantic reviews, pairwise comparisons, training steps, receipts, reference pass,
+  preflight and six checkpoints) and the three teacher comparisons in
+  `docs/research/r38-r6/a01/`. Experience: `experience/b03-preference-20261216.yaml`.
+- Code: fixed preference code 5df213a2 on validated runtime 00d186b5; analysis correction
+  07bc4e56. The evidence/result commit is named in the Issue #30 result comment.
+- Google Drive: `MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz`
+  (18,866,799 bytes, sha256 `57b0c6b9e873ee081073d27ffd932a83f10d7d4c2c58e65b580aa711c989f2a8`,
+  md5 `216a78bca2b26ac8d5f2c0f73db07655`, verified against the Drive copy). It includes the
+  actual CE v3 chain, both failed CE attempts, margin, DPO, all generations, the panel,
+  reference pass, derived analyses, lexicon and recovery-source records.
 
 ## F01 — final comparison (designed 2026-12-16, before any run)
 

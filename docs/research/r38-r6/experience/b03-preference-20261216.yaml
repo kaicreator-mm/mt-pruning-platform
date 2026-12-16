@@ -1,0 +1,129 @@
+experiment_id: r38-r6-b03-preference-v1
+hypotheses:
+  - "H-CE: plain cross-entropy on the admitted preference pairs improves on S"
+  - "H-M: contrastive margin improves on S and stands against plain cross-entropy"
+  - "H-D: bounded DPO improves on S and stands against plain cross-entropy"
+historical_basis:
+  - "R5 and R6 B01/B02: ordinary Adapter continuation and output distillation do not recover the remaining lexical and entity errors."
+  - "B03 was pre-registered before any run: CE, contrastive margin and DPO, 128 updates each from the same start, last checkpoint decides."
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+mechanism:
+  preference_panel: "r38-r6-b03-panel-v4; content identical to v2"
+  preference_panel_sha256: 5bf84e529706ca060d9c7976381f6551ef71d9be8d4749686d86bdabb58082e5
+  lexicon_sha256: cb0ebd0dcb71270df3143ed58feac164239a1aaa85dc695e7ff611e0c5d4e6d3
+  reference_pass: "r38-r6-b03-reference-v1; one cached start-model pass, not a second resident model"
+  reference_sha256: c5762c4866b85a13bc7c78d89dca33a1e28c406abf31bf325b6a5b39df64eb02
+  margin_target: {my_zh: 0.9165486358106136, zh_my: 0.14501351118087769}
+  objectives: "CE on chosen rows; CE plus normalized-log-probability hinge with weight 1; bounded DPO with beta 0.1 and start-model reference scores"
+  optimizer: "B01 schedule, 0.3x R5 peak learning rate, grouped MoE, 128 updates per arm"
+data_manifest:
+  train: "110 admitted ALT110-derived pairs; 512 CE chosen-row draws and 256 pairs for each pair arm; no fresh/retention/final data"
+  evaluation: "16 revealed development rows, cached decoder, own BASE control per batch, paired comparison with S, bound semantic review"
+trainable_parameters: 131072 per arm
+actual_optimizer_updates: 128 per arm; 384 total
+actual_translation_passes: 1536 including rejected twins
+actual_training_tokens:
+  ce: 79072
+  margin: 80374
+  dpo: 80374
+  total: 239820
+reference_pass_results:
+  pairs: 110
+  normalized_mean_prefers_chosen: 109
+  summed_logp_prefers_chosen: 105
+  per_direction:
+    my_zh: {pairs: 55, normalized_mean_prefers_chosen: 55, summed_logp_prefers_chosen: 52, mean_gap: 1.402031925523823}
+    zh_my: {pairs: 55, normalized_mean_prefers_chosen: 54, summed_logp_prefers_chosen: 53, mean_gap: 0.16990393948825924}
+training_pair_activity:
+  margin:
+    first_half: {pairs: 128, active: 63, share_active: 0.4921875, mean_gap: 0.8492423139687162}
+    second_half: {pairs: 128, active: 63, share_active: 0.4921875, mean_gap: 0.7653948378865607}
+  dpo:
+    first_half: {pairs: 128, active: 39, share_active: 0.3046875, mean_gap: 0.8667951424431521}
+    second_half: {pairs: 128, active: 20, share_active: 0.15625, mean_gap: 0.8064303403662052}
+  ce: "not applicable: no rejected twin or pair gap"
+checkpoint_identity:
+  ce@192: 23854a9ffdaa9fe67693c1852c734f1e195f6796637c31c2a9fef88d37b3955b
+  ce@256: 156655468dc87b80c5f72e91fbbab25ad81cd418a9103bbbc96513883a17db96
+  margin@192: 59e490d60cebb34e1136b9d25d01f3b55eadcdb4998b2c6f91d86ef81f092358
+  margin@256: 1ed9a74fae24652f70d81ef6665474dcd7a32e34b88a666ad1c3f6720bbc712f
+  dpo@192: facc8bd09f6f0e079e2af3b702b11c3276455d3c8fc02ba208ba7891644df5e2
+  dpo@256: 8e654a2377c5add3cd2de6ff1e98c0c37d37fcc8f5ebf8ac584fcef091c051c5
+paired_generation_results:
+  ce:
+    versus_S_my_zh: -0.07792394024879168
+    versus_S_zh_my: -0.2107458351766307
+    versus_BASE_my_zh: 2.88867330022598
+    versus_BASE_zh_my: 0.5353060678299761
+    decisive_improvements_vs_S: 0
+    decisive_losses_vs_S: 1
+    improves_on_S: false
+  margin:
+    versus_S_my_zh: 0.0
+    versus_S_zh_my: 2.4220842466991614
+    versus_BASE_my_zh: 2.966597240474772
+    versus_BASE_zh_my: 3.1681361497057683
+    decisive_improvements_vs_S: 0
+    decisive_losses_vs_S: 0
+    improves_on_S: false
+  dpo:
+    versus_S_my_zh: -1.8209776986734556
+    versus_S_zh_my: 0.2019542526869489
+    versus_BASE_my_zh: 1.1456195418013162
+    versus_BASE_zh_my: 0.9480061556935557
+    decisive_improvements_vs_S: 0
+    decisive_losses_vs_S: 0
+    improves_on_S: false
+arm_pair_results:
+  margin_against_ce: {my_zh: 0.07792394024879168, zh_my: 2.632830081875792, decisive_wins: 0, stands: false}
+  dpo_against_ce: {my_zh: -1.743053758424664, zh_my: 0.4127000878635796, decisive_wins: 0, stands: false}
+semantic_results:
+  scope: "16 revealed development rows; bound agent review, Chinese high confidence and Burmese moderate confidence"
+  all_arms_last_checkpoint: {correct: 9, minor: 2, major: 5}
+  new_errors_vs_BASE: 0 for every arm
+  rows_worse_than_S: 0 for every arm
+  recovered_errors: "none of the seven persistent errors is recovered"
+resource_usage:
+  ce: {train_seconds: 12890.01, reserved_peak_mib: 13150}
+  margin: {train_seconds: 12759.88, reserved_peak_mib: 13196}
+  dpo: {train_seconds: 12740.82, reserved_peak_mib: 13580}
+  total_optimizer_seconds: 38390.72
+  decoder: "cached KV decoder with per-batch BASE control"
+  drive_archive: "gdrive:MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz"
+  archive_sha256: 57b0c6b9e873ee081073d27ffd932a83f10d7d4c2c58e65b580aa711c989f2a8
+  archive_md5_verified: 216a78bca2b26ac8d5f2c0f73db07655
+  archive_bytes: 18866799
+positive_findings:
+  - "All last checkpoints have no new semantic error against BASE and no row with a worse class than S."
+  - "The start model already ranks the chosen translation above its corruption on 109/110 pairs by normalized mean log-probability, defining the limited headroom of this panel."
+  - "The margin arm has a numerical +2.4220842466991614 zh-my paired delta against S, reported without adoption because it has zero decisive improvements."
+negative_findings:
+  - "No arm improves on S; S remains the R6 current model."
+  - "Contrastive margin does not stand against plain CE; DPO neither improves on S nor stands against CE."
+  - "Preference optimization is not a default component. The result closes this B03 branch for this data and budget."
+  - "Teacher-forced probe and pair-ordering improvements do not imply generation or semantic recovery."
+failure_cause:
+  - "The constructed pair errors do not match the seven persistent development failures, which are dominated by missing content words and entities."
+  - "The start model already orders almost all chosen/rejected pairs correctly by normalized mean, leaving little contrastive headroom."
+  - "A large mean chrF++ difference on eight zh-my development rows is not sufficient under the pre-registered decisive-pair rule."
+applicability_boundary:
+  - "Development-only: 16 rows, one seed, no independent quality or product qualification."
+  - "The margin reading is limited by length effects on omission/addition pairs; DPO uses uncorrected summed log-probabilities as pre-registered."
+  - "No failed identity was replayed and no failed Adapter was blindly continued."
+next_action:
+  - "Run F01 on the existing independent Fresh and Retention assets without accessing protected Final sets or returning F01 results to training."
+  - "Run R6.1 N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 require positive mechanism evidence."
+attempts:
+  - "CE v1 failed before updates because the driver required a reference pass for CE; fixed to require it only for pair objectives."
+  - "CE v2 failed before updates on grouped-source validation; CE v3 completed with the old validated KV runtime and fixed preference code."
+  - "Preference panel v4 was built for source authentication and has exactly the same content hash as v2; no pair content changed."
+  - "The first stage summary omitted numeric preference fields; they were restored from V100 records and analyze_stage.py was fixed with a regression test at 07bc4e56. Selection was unchanged."
+  - "The table helper was corrected for direction-keyed versus_base and direct-map versus_start; CE pair gaps are undefined and displayed as n/a."
+evidence:
+  github: docs/research/r38-r6/b03/arms
+  selection: docs/research/r38-r6/b03/arms/derived/selection.json
+  readme: docs/research/r38-r6/README.md#b03-result--contrastive-margin-and-bounded-dpo-done-2026-12-16
+  preference_code: 5df213a2
+  validated_runtime: 00d186b5d82879601293472d9c5dfc4dc8ad5dcb
+  analysis_correction: 07bc4e56
+  drive_archive: gdrive:MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz
