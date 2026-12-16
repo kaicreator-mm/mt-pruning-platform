@@ -81,13 +81,22 @@ class ArmSummary(unittest.TestCase):
                  (out / 'teacher' / 'training-steps.jsonl').read_text(encoding='utf-8').splitlines()]
         self.assertEqual([s['step'] for s in steps], list(range(129, 161)))
         self.assertEqual(steps[0]['pools'], ['ALT'])
+        self.assertNotIn('pairs_active', steps[0])
 
     def test_stage_receipt_keeps_the_stage_field(self):
+        root = Path(self._tmp.name)
+        step_path = root / 'stage' / 'run' / 'B01' / '129.result.json'
+        step = json.loads(step_path.read_text(encoding='utf-8'))
+        step.update(pairs_active=1, pairs=2, mean_gap=0.5, mean_start_gap=0.25)
+        step_path.write_text(json.dumps(step), encoding='utf-8')
         out = Path(self._tmp.name) / 'stage-out'
         out.mkdir()
         summary = analyze_stage.arm(out, 'teacher', 'stage', self.base, self.start)
         self.assertEqual(summary['stage_panel_sha256'], PANEL['stage_panel_sha256'])
         self.assertNotIn('b02_panel_sha256', summary)
+        first = json.loads((out / 'teacher' / 'training-steps.jsonl').read_text(encoding='utf-8').splitlines()[0])
+        self.assertEqual({k: first[k] for k in ('pairs_active', 'pairs', 'mean_gap', 'mean_start_gap')},
+                         {'pairs_active': 1, 'pairs': 2, 'mean_gap': 0.5, 'mean_start_gap': 0.25})
 
     def test_assemble_uses_the_continuation_start_for_an_interrupted_first_segment(self):
         root = Path(self._tmp.name)

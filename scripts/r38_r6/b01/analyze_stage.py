@@ -62,6 +62,8 @@ def arm(out, name, batches, base_probe, r5_best_probe, *, panel_key='stage_panel
     for step in sorted(step_rows):
         row = step_rows[step]
         steps.append({k: row[k] for k in analyze_run.STEP_KEYS} | {
+            k: row[k] for k in ('ce_loss', 'margin_loss', 'preference_loss', 'pairs_active',
+                                'pairs', 'mean_gap', 'mean_start_gap') if k in row} | {
             'pools': [m['pool'] for m in row['micro_samples']],
             'origins': [m['origin'] for m in row['micro_samples']],
             'micro_losses': row['micro_losses']})
