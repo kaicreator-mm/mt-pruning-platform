@@ -118,6 +118,11 @@ class Bind(unittest.TestCase):
 
 
 class Sheet(unittest.TestCase):
+    def test_the_header_has_matching_fields(self):
+        result = result_of()
+        header = review_sheet.header(0, result['rows'][0])
+        self.assertEqual(header, '[00] fresh OmniL2L  my-zh  prompt 50 tokens  key tok0')
+
     def test_the_sheet_line_carries_the_key_of_the_output(self):
         result = result_of()
         line = review_sheet.line(result['rows'][0], 'K64')

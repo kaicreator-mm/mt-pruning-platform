@@ -34,6 +34,12 @@ def sources_of(rows):
     return {row['group']: eval_rows.texts(bound[row['group']], lines, projection)[0] for row in rows}
 
 
+def header(index, row):
+    return '[%02d] %s %s  %s%s  prompt %d tokens  key %s' % (
+        index, row['role'], row['corpus'], row['direction'], ' long' if row['long'] else '',
+        row['start'], row['token_record_sha256'][:12])
+
+
 def line(result, system):
     record = result['systems'][system]
     entity = '' if record['entity_ok'] is None else ' | entity %s' % ('ok' if record['entity_ok'] else 'off')
@@ -59,9 +65,7 @@ def main():
         if row['group'] != record['group'] or sources.get(row['group']) is None:
             raise SystemExit('the sheet does not line up with the result at row %d' % index)
         print('=' * 100)
-        print('[%02d] %s %s  %s:%s%s  prompt %d tokens  key %s' % (
-            index, row['role'], row['corpus'], row['direction'], ' long' if row['long'] else '',
-            row['start'], row['token_record_sha256'][:12]))
+        print(header(index, row))
         print('  SOURCE: ' + sources[row['group']])
         print('  REF   : ' + record['reference'])
         seen = {}
