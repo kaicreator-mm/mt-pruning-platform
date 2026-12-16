@@ -173,6 +173,24 @@ unchanged, one changed row has a robust negative decision, and two changed rows 
 This mixed four-row probe is not semantic adoption evidence. **W15_16 my-zh is an L02 research
 candidate; no Loop is adopted and no L02 parameter training has run yet.**
 
+## L02 approved bounded experiment (implementation committed, queued)
+
+Source 4a471499 implements the approved falsification experiment; it is not an adopted Loop.
+Direct training corrects `h1` with `h1-h0` after one W15_16 visit, while recurrent training
+corrects `h2` with `h2-h1` after the second visit. Both use the same frozen remainder and the
+frozen R5 hooks at `b01_worker.LAYERS` on every visit. The residual is
+`0.1 * tanh(up(down(delta)))`, with `up` zero-initialized and rank 4.
+
+Each arm has 32 updates and 64 draws from the 55 admitted my-zh ALT rows (1,061 response
+tokens), with response CE, LR 1e-5, four warmup updates and checkpoints 16/32. The last
+checkpoint decides. The real-file preflight passes with zero development overlap. The
+controller requires terminal L01 and a separate real-model zero-state check; checkpoints use
+exclusive fsync writes and fresh-storage/optimizer/RNG/probe verification. Generation is
+full-prefix only on all 32 screening rows, comparing R5-normal, direct and recurrent.
+Recurrent must beat both direct and R5 mechanically and semantically before any adoption.
+Twelve L02 tests plus all existing R6.1/KV tests pass. `l02-state-delta-queue` is queued
+behind N03's ordinary-decoder check; no L02 optimizer update or quality result exists yet.
+
 ## Queue and conditional work
 
 `queue.sh` waits for a terminal predecessor and runs CPU preflights, reuses the passing
@@ -241,6 +259,8 @@ batch and its verified Drive archive.
 | Batch or step | What happened | Resolution |
 |---|---|---|
 | `r38-r6-1-memory-check-v1` | The 28-row real check proved exact zero-adapter equality and accepted every prompt configuration, but `source_base` had a step-15 `NOT_A_TIE` divergence (cached margin 0.2421875, full-prefix 0.4140625). It wrote `MEMORY_KV_CHECK_FAILED` and stopped the original queue before N01/N02/N03/L01 | Do not relax the tie rule or replay v1. Keep N01/N02 blocked with no quality metric. Run L01 independently and use a separately identified off-only check for N03's no-residual prompt hints (e0b7b6a2) |
+| `r38-r6-1-memory-off-check-v2` | All 12 off-only measurements passed, but the new branch still compared against the full-scope success string and raised `memory cached decoder is not qualified` | Report `MEMORY_OFF_KV_CHECK_PASS` but `CHAIN_FAILED_NO_REPLAY`; N03 generation did not start | Use the measured boolean for the terminal condition and test both scopes (6297b975). Run a new off-check identity; do not replay v2 |
+| `r38-r6-1-memory-off-check-v3` | The launch accidentally concatenated the 6297b975 and e0b7b6a2 commit strings, producing an invalid source identity | The controller and worker were stopped and reconciled as `OPERATOR_ABORT_INVALID_SOURCE_COMMIT`; no result is used and the identity is never replayed | Off-check v4 uses the exact commit `6297b975af8f84a6e835ba45725b6cdb9da3e3a5`. The stale holder was later cleared only through the wrapper's logged `stale_lease_recovered` path |
 | `r38-r6-1-moecheck-v1` | The first wrapper changed the batch only in its controller. The original worker then tried to create the old `r38-r5-b01-moecheck-v4` directory and failed before writing a new result | `CHAIN_FAILED_NO_REPLAY`; the wrapper now launches itself as the worker, and the new identity is `r38-r6-1-moecheck-v3` |
 | `r38-r6-1-moecheck-v2` | The wrapper launched itself correctly, but the check used the default R5 v6 source, which has no verified 128-step reload record | Failed at checkpoint identity before any comparison. The check now explicitly uses the final `r38-r5-b01-train-v8` checkpoint at 128 and runs as v3 |
 | N03 preparation, first tokenizer path | The R5 scoring tokenizer does not expose `apply_chat_template`; the first preparation stopped before alignment | Separated fast-id decoding from transformers rendering (9bf083a7) |
