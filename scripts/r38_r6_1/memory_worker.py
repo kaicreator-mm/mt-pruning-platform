@@ -29,6 +29,7 @@ import dev_panel
 import eval_worker
 import l02_worker
 import memory_policy
+import moe_worker  # selects the R6.1 grouped-MoE report in this process only
 import stage2_worker
 
 NGRAM = ROOT / 'r38-r4-m02-memory-v1-01/worker/NGRAM/12.pt'

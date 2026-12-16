@@ -21,6 +21,7 @@ import eval_worker
 import l02_worker
 import loop_diagnosis
 import memory_worker
+import moe_worker  # selects the R6.1 grouped-MoE report in this process only
 import stage2_worker
 
 BATCH = 'r38-r6-1-l01-diagnose-v%d'

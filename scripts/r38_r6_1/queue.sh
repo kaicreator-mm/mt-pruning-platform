@@ -74,7 +74,7 @@ if [ "${PREP_N03:-1}" = "1" ]; then
 fi
 
 run grouped-moecheck "${MOECHECK_MINUTES:-150}" "${MOECHECK_TIMEOUT:-8700}" -- \
-    "$PY" -I -B "$SRC/scripts/r38_r5/b01/b01_worker.py" controller --phase moecheck \
+    "$PY" -I -B "$SRC/scripts/r38_r6_1/moe_worker.py" controller --phase moecheck \
     --step 128 --moe-samples 8 || exit $?
 python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"] == "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED", d["status"]'     "$ROOT/r38-r6-1-moecheck-v1/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
 
