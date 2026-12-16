@@ -18,7 +18,7 @@ for _p in (HERE.parent / 'r38_r5' / 'b01', HERE.parent / 'r38_r4' / 'l02'):
 import b01_worker
 import l02_worker
 
-MOECHECK_BATCH = 'r38-r6-1-moecheck-v2'
+MOECHECK_BATCH = 'r38-r6-1-moecheck-v3'
 b01_worker.BATCHES['moecheck'] = MOECHECK_BATCH
 
 

@@ -50,7 +50,7 @@ post-block hook. The historical Memory residual remains after block 3; R5 attent
 remain at their own post-o sites. There are no repeated layer visits and no Loop cache slots
 in N01/N02.
 
-Before generation, a new `r38-r6-1-moecheck-v2` batch must prove the changed module's grouped
+Before generation, a new `r38-r6-1-moecheck-v3` batch must prove the changed module's grouped
 MoE path bitwise against the pinned forward; the old hash report is not reused. A real-model
 memory batch then compares full-prefix and cached decoding for memory OFF, prompt memory and
 source memory, with and without the R5 Adapter. It checks the shortest and longest prompt of
@@ -202,6 +202,7 @@ semantic quality; no hint generation has run yet.
 
 | Batch or step | What happened | Resolution |
 |---|---|---|
-| `r38-r6-1-moecheck-v1` | The first wrapper changed the batch only in its controller. The original worker then tried to create the old `r38-r5-b01-moecheck-v4` directory and failed before writing a new result | `CHAIN_FAILED_NO_REPLAY`; the wrapper now launches itself as the worker, and the new identity is `r38-r6-1-moecheck-v2` |
+| `r38-r6-1-moecheck-v1` | The first wrapper changed the batch only in its controller. The original worker then tried to create the old `r38-r5-b01-moecheck-v4` directory and failed before writing a new result | `CHAIN_FAILED_NO_REPLAY`; the wrapper now launches itself as the worker, and the new identity is `r38-r6-1-moecheck-v3` |
+| `r38-r6-1-moecheck-v2` | The wrapper launched itself correctly, but the check used the default R5 v6 source, which has no verified 128-step reload record | Failed at checkpoint identity before any comparison. The check now explicitly uses the final `r38-r5-b01-train-v8` checkpoint at 128 and runs as v3 |
 | N03 preparation, first tokenizer path | The R5 scoring tokenizer does not expose `apply_chat_template`; the first preparation stopped before alignment | Separated fast-id decoding from transformers rendering (9bf083a7) |
 | N03 preparation, token-id text recovery | Some historical response token rows are truncated, so their decoded text cannot match the complete contract reference | Removed that recovery path. The raw ALT parallel file is bound by its receipt hash and each SNT id/direction/source/reference hash (e6d17464, 20c3d81f) |

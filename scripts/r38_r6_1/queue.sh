@@ -73,7 +73,7 @@ if [ "${PREP_N03:-1}" = "1" ]; then
   rm -f "$ROOT/.r38-r6-1-n03-$$.json"
 fi
 
-if [ ! -f "$ROOT/r38-r6-1-moecheck-v2/moecheck.json" ]; then
+if [ ! -f "$ROOT/r38-r6-1-moecheck-v3/moecheck.json" ]; then
   run grouped-moecheck "${MOECHECK_MINUTES:-150}" "${MOECHECK_TIMEOUT:-8700}" -- \
       "$PY" -I -B "$SRC/scripts/r38_r6_1/moe_worker.py" controller --phase moecheck \
       --step 128 --moe-samples 8 || exit $?
@@ -81,7 +81,7 @@ else
   log "using the existing grouped-MoE check"
 fi
 python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"] == "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED", d["status"]' \
-    "$ROOT/r38-r6-1-moecheck-v2/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
+    "$ROOT/r38-r6-1-moecheck-v3/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
 
 run memory-check "${CHECK_MINUTES:-150}" "${CHECK_TIMEOUT:-8700}" -- \
     "$PY" -I -B "$MEMORY" controller --phase check --experiment n01 --version "$CHECK_VERSION" \
