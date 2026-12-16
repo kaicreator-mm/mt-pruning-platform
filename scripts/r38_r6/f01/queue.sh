@@ -36,6 +36,10 @@ fi
 if [ -n "$WAIT" ]; then
   log "waiting for $WAIT"
   while ! grep -qE 'CHAIN_TERMINAL|CHAIN_FAILED_NO_REPLAY' "$WAIT" 2>/dev/null; do sleep 30; done
+  if ! grep -q CHAIN_TERMINAL "$WAIT"; then
+    log "the predecessor chain failed; the final comparison waits for a resolved R6; queue stops"
+    exit 3
+  fi
   sleep 20  # let the lease release settle
 fi
 
