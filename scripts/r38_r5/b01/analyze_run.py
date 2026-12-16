@@ -182,7 +182,12 @@ def assemble(names):
         checkpoints.update({c['step']: c for c in piece['checkpoints']})
         steps.update(piece['steps'])
     ordered = [checkpoints[step] for step in sorted(checkpoints)]
-    start = segments[0]['receipt'].get('start_step', 0) if segments[0]['receipt'] else 0
+    if segments[0]['receipt']:
+        start = segments[0]['receipt'].get('start_step', 0)
+    else:
+        # An interrupted first segment has no final receipt; the continuation still names
+        # the start of the whole chain. Falling back to zero would invent missing steps.
+        start = segments[-1]['receipt'].get('start_step', min(steps) - 1)
     if sorted(steps) != list(range(start + 1, ordered[-1]['step'] + 1)):
         raise ValueError('step records incomplete')
     return segments, ordered, steps

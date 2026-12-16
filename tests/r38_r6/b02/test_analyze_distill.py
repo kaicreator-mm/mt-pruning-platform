@@ -89,6 +89,32 @@ class ArmSummary(unittest.TestCase):
         self.assertEqual(summary['stage_panel_sha256'], PANEL['stage_panel_sha256'])
         self.assertNotIn('b02_panel_sha256', summary)
 
+    def test_assemble_uses_the_continuation_start_for_an_interrupted_first_segment(self):
+        root = Path(self._tmp.name)
+        first = 'r38-r6-b02-r2-reference-v1'
+        second = 'r38-r6-b02-r2-reference-v2'
+        for name, low, high in ((first, 129, 230), (second, 193, 256)):
+            run = root / name / 'run' / 'B01'
+            run.mkdir(parents=True)
+            for step in range(low, high + 1):
+                (run / ('%03d.result.json' % step)).write_text('{"step": %d}' % step, encoding='utf-8')
+        checkpoint = root / first / 'run' / 'B01' / '192.pt'
+        checkpoint.write_bytes(b'adapter')
+        digest = hashlib.sha256(b'adapter').hexdigest()
+        (root / first / 'run' / 'B01' / 'reload-192.json').write_text(json.dumps({
+            'status': 'VERIFIED', 'step': 192, 'checkpoint_path': '192.pt',
+            'checkpoint_sha256': digest, 'adapter_identity': 'a'}), encoding='utf-8')
+        final = root / second / 'run' / 'B01' / '256.pt'
+        final.write_bytes(b'adapter2')
+        (root / second / 'worker_receipt.json').write_text(json.dumps({
+            'start_step': 128, 'resumed_from': {'batch': first, 'step': 192, 'sha256': digest},
+            'checkpoints': [{'step': 256, 'path': '256.pt',
+                             'sha256': hashlib.sha256(b'adapter2').hexdigest()}]}), encoding='utf-8')
+        segments, checkpoints, steps = analyze_run.assemble([first, second])
+        self.assertEqual(sorted(steps), list(range(129, 257)))
+        self.assertEqual([c['step'] for c in checkpoints], [192, 256])
+        self.assertEqual([s['name'] for s in segments], [first, second])
+
     def test_stage_default_does_not_read_a_distillation_receipt(self):
         out = Path(self._tmp.name) / 'wrong'
         out.mkdir()
