@@ -88,6 +88,10 @@ Z01 Convergence and experience
   is complete, distillation panel v1 (`765fb6ac…`) is frozen with the source hashes of its five
   files, and the four arms run from 22:27:16Z on 2026-12-15 from the R5 candidate B01@128, the
   B01 result model (source 96020b99).
+- 2026-12-16: B03 is designed and coded while the B02 arms train (section B03 below): 110
+  contrast pairs from the admitted training rows, three arms of 128 updates (plain
+  cross-entropy, contrastive margin, DPO against the start model), under the rule fixed
+  there. It starts once B02 has set the R6 current model.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -398,6 +402,110 @@ Run log:
   and the redacted record of the 110 teacher outputs: hashes, counts and the mass of the listed
   candidates per position) and `b02/panel/` (the panel preflight with the source hashes of the
   five files it is frozen with).
+
+## B03 — translation preference and contrastive margin (designed 2026-12-16, before any run)
+
+Written at 23:20Z on 2026-12-15 (V100 time), while the B02 arms were training: no B03 batch
+had run; the code named below existed and its unit tests passed.
+
+**Why now.** The task opens preference research only when plain supervised training and
+semantic margin training have reached their benefit ceiling. Supervised training has: the
+R5 ladder ended at 256 steps with the 128-step checkpoint as its best, and neither
+continuation of the B01 stage moved past it. R5 built no semantic-contrast data (its C03 node
+was not run; see `completed_nodes` of the R5 result), and the 120 synthetic candidates of R4
+are unadmitted (`DATA_PREPARATION_ONLY_NO_TRAIN_NO_EVAL`). The contrast data therefore comes
+from the only admitted training rows, the 110 ALT110 sources.
+
+**Pairs (the preference panel).** One per training source. The chosen translation is the ALT
+reference; the rejected one is the reference with one corruption applied by rule
+(`scripts/r38_r6/b03/contrast_rows.py`), so that `semantic_difference` and `error_severity`
+are known by construction. The rules take a unit or a number error where the text has one;
+else one of a time word, an entity or a negation, drawn evenly; else a dropped clause or
+particle; else the translation of another training row added as a sentence. The word lists
+are a lexicon record that stays on V100 and Drive (sha256 `cb0ebd0d…`); every choice is
+seeded from the row's token record, and building twice gives the same panel. A CPU dry run
+on the real rows (no lease, nothing frozen) gave one pair for each of the 110 sources:
+
+| Category | my-zh | zh-my | The corruption |
+|---|---|---|---|
+| unit | 5 | 2 | the unit after a digit swapped (year and month, hour and minute, kilometre and metre, dollar and kyat) |
+| number | 5 | 13 | the last digit of a number moved one step |
+| time | 9 | 3 | a time word replaced (today and tomorrow, first and last, morning and afternoon) |
+| entity | 7 | 2 | a role noun replaced (president and prime minister, doctor and nurse, father and mother, city and village) |
+| negation | 10 | 26 | a negator removed, or a negation put on the final verb or on a modal |
+| omission | 12 | 3 | a clause of the translation dropped |
+| addition | 7 | 5 | another training row's translation appended as a sentence |
+| grammar | 0 | 1 | a grammatical particle dropped (the only pair of minor severity) |
+
+No model output and no development row is read: the 16 generation rows and the 32 probe rows
+are never among the pairs.
+
+**Arms.** All from the R6 current model S after B02, 128 updates (the initial research budget
+of the task), the B01 schedule (0.3 × the R5 peak, six warmup updates, cosine), checkpoints
+at S+64 and S+128, and 512 forward-and-backward passes each:
+
+| Arm | Code | Training batch | One update | Objective of a sample |
+|---|---|---|---|---|
+| plain cross-entropy | c1 | `r38-r6-b03-c1-ce-v1` | 4 chosen rows | the mean response cross-entropy |
+| contrastive margin | m2 | `r38-r6-b03-m2-margin-v1` | 2 pairs | `CE(chosen) + w · max(0, target − normalized_logP(chosen) + normalized_logP(rejected))`, the formula of the R5 task; `normalized_logP` is the mean token log-probability, `w = 1` |
+| DPO | p3 | `r38-r6-b03-p3-dpo-v1` | 2 pairs | `−log σ(β · [(log π(chosen) − log π_ref(chosen)) − (log π(rejected) − log π_ref(rejected))])` with summed token log-probabilities, `β = 0.1` |
+
+Every pair is drawn about equally often (four or five times by the cross-entropy arm, two or
+three times by the pair arms, whose other passes go to the rejected twin). One GPU batch
+before the arms, `r38-r6-b03-reference-v1`, measures the log-probability of every chosen and
+rejected translation under the start model, once.
+
+**Checked for DPO, as the task asks.** Objective: the sigmoid of the reference-relative
+difference of the summed log-probabilities, as written above (Rafailov et al., 2023). Length
+bias: none is corrected — the sums of translations of different lengths are compared as they
+are; 83 of the 110 twins differ from their reference by a word and keep about its length,
+and the 15 omission and 12 addition pairs differ in length by a clause or a sentence.
+Reference model: the start model S; it is
+no second set of weights (the base is frozen and shared) but one more forward pass per
+translation, done once in the reference pass and kept as numbers, so a training lease carries
+no reference model and no extra memory. The margin arm compares per-token means instead,
+which for the omission and addition pairs favours the longer translation; its reading is
+limited to the pairs of equal length. SimPO, the reference-free alternative, is not run: it
+would save the reference pass (about 20 minutes, once) and add two hyper-parameters that the
+budget of the task cannot tune.
+
+**Margin target.** Per direction, the median gap of that direction's pairs under the start
+model (the mean log-probability of the chosen translation minus that of its twin), measured
+in the reference pass, so that the hinge starts active on half of the pairs of a direction.
+The same pass records, per category, how often the start model already ranks the reference
+above its corruption: the relative score of the correct and the wrong translation that the
+R5 task asks to analyse.
+
+**Evaluation rule (fixed here).** The last checkpoint (S+128) decides for every arm, on the
+fixed 16 rows with the cached decoder and its own BASE control.
+
+- An arm *improves on S* under the four parts of the B02 rule, against the generation of S.
+- A contrastive arm *stands against the cross-entropy arm* when, at an equal update count, it
+  is not negative in either direction with a positive mean, has no row of a worse semantic
+  class, and has at least one improved pair on a decisive decision.
+- When more than one arm improves on S, the R6 current model is the one with the largest mean
+  of its two paired deltas against S; when none does, S stays.
+- Reading, in the order the task prescribes. When the margin arm improves on S, the
+  contrastive margin is a component of the R6 model (kept over plain cross-entropy only when
+  it stands against it). When it does not, semantic margin training has reached its ceiling,
+  and only then is the preference arm read: a component when it improves on S and stands
+  against the cross-entropy arm; otherwise preference optimization is no default component,
+  and the branch closes with that result.
+- The last checkpoint of every arm gets the bound semantic review. A teacher-forced margin
+  that improves is not a result in itself (R5 task).
+
+**Expectation, written before the run.** Little transfer to the development rows: their
+errors are content words that the K64 does not have (garbled loanwords, a wrong body part,
+boss as teacher, engagement as contract), not a wrong ordering between a correct and an
+incorrect translation that it can already write, and none of the eight categories above is
+among them. The experiment decides; a null result closes B03 for this data.
+
+**Code.** `scripts/r38_r6/b03/`: `contrast_rows.py` (the pairs), `pref_rows.py` (the panel
+and the schedules), `pref_driver.py` (the reference pass, the objectives, and the training
+loop on the skeleton of the B01 stage), `pref_worker.py` (panel, preflight, reference, train
+and generate; the controller stays torch-free) and `queue.sh`. Tests in
+`tests/r38_r6/b03/` (30). The analysis and the selection are written after the arms exist
+and follow the rule above; they do not change it.
 
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
