@@ -123,6 +123,8 @@ class Derive(unittest.TestCase):
         self.assertEqual(sorted(result['paired']), ['K128-vs-K64', 'K128-vs-R5', 'K128-vs-R6', 'R5-vs-K64',
                                                     'R6-vs-K64', 'R6-vs-R5'])
         self.assertEqual(len(result['rows']), 60)
+        self.assertEqual(result['row_count'], 60)
+        self.assertIsInstance(result['rows'], list)
         self.assertIsNone(result['rows'][30]['systems']['R5']['entity_ok'])  # zh-my: not defined
         self.assertEqual(result['rows'][0]['systems']['R5']['entity_ok'], True)
         self.assertEqual(result['rows'][0]['systems']['K64']['entity_ok'], False)

@@ -226,7 +226,7 @@ def derive(rows, outputs):
             entry['systems'][system]['entity_ok'] = (
                 entity_ok(record, wanted[index]['latin']) if wanted[index]['latin'] else None)
         table.append(entry)
-    return {'long_groups': sorted(long),
+    return {'long_groups': sorted(long), 'row_count': len(rows),
             'long_rule': 'per direction the %d longest prompts' % LONG_PER_DIRECTION,
             'scores': scores, 'paired': pairs, 'rows': table}
 
@@ -322,7 +322,7 @@ def main():
         status='F01_MECHANICAL_RESULT_SEE_BOUND_REVIEW', scope=eval_worker.SCOPE,
         panel_version=int(panel_version), panel_sha256=preflight['panel_sha256'],
         contract_sha256=eval_rows.CONTRACT[1], cap_rule=panel['f01']['cap_rule'],
-        rows=len(rows), roles=preflight['roles'], systems=systems,
+        row_count=len(rows), roles=preflight['roles'], systems=systems,
         tie_epsilon=analyze_run.TIE_EPSILON,
         not_accessed=preflight['not_read'], promotion_eligible=False)
     out.mkdir(mode=0o700)
