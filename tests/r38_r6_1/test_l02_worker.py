@@ -45,6 +45,8 @@ class WorkerTests(unittest.TestCase):
                 (Path(tmp) / 'r38-r6-1-l02-check-v1.chain_receipt.json').write_text(
                     json.dumps(chain), encoding='utf-8')
                 self.assertEqual(l02_worker.validated_check(1, 'start')['receipt_sha256'], 'receipt')
+                with self.assertRaisesRegex(RuntimeError, 'has not passed'):
+                    l02_worker.validated_check(1, 'start', 'wrong-source')
                 receipt['status'] = 'L02_CHECK_FAILED'
                 (source / 'worker_receipt.json').write_text(json.dumps(receipt), encoding='utf-8')
                 with self.assertRaisesRegex(RuntimeError, 'has not passed'):
