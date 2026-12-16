@@ -144,7 +144,7 @@ def parallel_fit_rows():
         if group in rows:
             continue
         entry = entries[group]
-        record = raw[entry['source_id'].removeprefix('ALT:')]
+        record = raw[entry['source_id'].removeprefix('ALT:').removeprefix('t:')]
         if (record['article'] != group.removeprefix('ALT_ARTICLE:')
                 or record['direction'] != row['direction']
                 or sha_text(record['source']) != entry['source_sha256']
