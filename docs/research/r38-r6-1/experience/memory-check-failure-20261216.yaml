@@ -1,0 +1,59 @@
+experiment_id: r38-r6-1-memory-check-v1
+hypotheses:
+  - "The full-prefix and cached runtimes are equivalent enough for all N01/N02 memory configurations on the real check rows"
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+source_commit: d3db2bf95340564367f0c191a068244385576dce
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+memory_identity:
+  ngram_sha256: baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313
+  kv_generate_sha256: 66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669
+  check_steps: 24
+actual_optimizer_updates: 0
+quality_generation_requests: 0
+actual_check:
+  configurations: [off_base, zero_adapter, off_recovered, prompt_base, prompt_recovered, source_base, source_recovered]
+  reports: 28
+  zero_adapter_equals_base: true
+  accepted_configurations: "off_base, zero_adapter, off_recovered, prompt_base, prompt_recovered and source_recovered are token-identical or diverge only at accepted top-2 ties"
+  failed_configuration:
+    name: source_base
+    row: 1
+    direction: my-zh
+    step: 15
+    kind: NOT_A_TIE
+    cached_margin: 0.2421875
+    full_prefix_margin: 0.4140625
+  status: MEMORY_KV_CHECK_FAILED
+  chain_status: CHAIN_FAILED_NO_REPLAY
+  memory_check_sha256: 360ae06a80e9c9a9a7e3d827d68783ef6a126976fdb66561677f57d0eeba18db
+  reserved_peak_mib: 14372
+quality_results:
+  N01: NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED
+  N02: NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED
+  quality_delta: "not measured; a runtime-qualification failure is not a semantic N-gram result"
+  root_cause: "not established; no source-runtime fix or numerical-benignity claim is made"
+positive_findings:
+  - "Zero-initialized R5 Adapter equals BASE exactly on every check row."
+  - "All prompt-memory configurations pass or differ only at accepted ties."
+  - "The failure is isolated to source_base rather than hidden in a pooled pass."
+negative_findings:
+  - "The cached source-base decoder is not qualified under the fixed acceptance rule."
+  - "N01/N02 did not run and have no quality evidence."
+independent_recovery:
+  L01: "completed terminally at 14:50:50Z with one W15_16 my-zh L02 research candidate; no Loop adopted"
+  N03: "n03-hint-queue.service uses off-only check v2, then prompt-hint generation; no N-gram residual"
+  recovery_commit: e0b7b6a2a6153b2d877e248dbab51c1ed040096d
+  off_check_requirement: "exactly off_base, zero_adapter and off_recovered, 12 accepted reports; a failed full report cannot be filtered into this pass"
+  acceptance_rule: unchanged
+  source_manifest: /home/cc/mt-ops/r61-recovery-source.json
+applicability_boundary:
+  - "Development engineering check only; no independent quality or product claim."
+  - "Do not infer source-memory semantic quality from this failed runtime qualification."
+  - "The off-only pass, if obtained, covers only N03's ordinary decoder and cannot authorize N01/N02."
+next_action:
+  - "Complete independent L01 and N03/off-check evidence before deciding any further source-memory work."
+  - "Any later N01/N02 attempt needs new source-runtime evidence and a new full-check identity; do not replay v1."
+evidence:
+  v100_report: /home/cc/.cache/mt-pruning/r38-r6-1-memory-check-v1/memory-check.json
+  worker_receipt: /home/cc/.cache/mt-pruning/r38-r6-1-memory-check-v1/worker_receipt.json
+  readme: docs/research/r38-r6-1/README.md#attempts

@@ -1,7 +1,8 @@
-# R38-R6.1 interim result: N03 occurrence and grouped-MoE checks are complete; no R6.1 quality generation yet.
+# R38-R6.1 interim result: source-base memory qualification failed; N01/N02 are blocked.
+# L01 is complete with one bounded L02 research candidate; N03/off-only recovery is queued.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
 as_of: "2026-12-16"
-status: R61_N03_OCCURRENCE_COMPLETE_MOECHECK_V3_PASS_GPU_QUEUE_ARMED_BEHIND_F01
+status: R61_MEMORY_CHECK_V1_FAILED_L01_COMPLETE_W15_16_MY_ZH_L02_CANDIDATE_N03_OFF_CHECK_QUEUED
 completed_nodes: [A01, A03]
 starting_model:
   selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
@@ -22,8 +23,19 @@ runtime_checks:
     kv_generate_sha256: 66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669
     fast_moe_sha256: 8e310167c59f8fcdc8c74d3ed692b4d8aebaa47bb63098ab57289aa8c02b1f0a
   quality_generation: "not run; the MoE result is an engineering equivalence check only"
+  full_memory_check:
+    batch: r38-r6-1-memory-check-v1
+    status: MEMORY_KV_CHECK_FAILED
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    reports: 28
+    zero_adapter_equals_base: true
+    failed_configuration: {name: source_base, direction: my-zh, row: 1, step: 15, kind: NOT_A_TIE, cached_margin: 0.2421875, full_prefix_margin: 0.4140625}
+    reserved_peak_mib: 14372
+    quality_delta: "not measured; runtime qualification failure is not semantic N-gram evidence"
 ngram:
   completed_experiments: [N03_grapheme_lexical_occurrence_diagnosis]
+  N01: NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED
+  N02: NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED
   memory_type: "historical frozen token NGRAM; source/direction/confidence gates implemented; grapheme lexical diagnosis implemented"
   memory_entries: {my_zh: 4, zh_my: 8, total: 12}
   memory_size: null
@@ -35,14 +47,21 @@ ngram:
   new_errors: null
   adopted_candidate: "none yet; zh-my source-hint generation is eligible but has not run"
 loop:
-  completed_experiments: []
+  completed_experiments: [L01]
   selected_blocks: [[15, 16], [30, 31]]
   extra_visits: 1
   state_adapter: "not trained; L01 diagnosis only"
   trained_parameters: 0
   optimizer_updates: 0
-  direct_control_delta: null
-  recurrent_delta: null
+  diagnosis_records: 128
+  normal_path_equivalence: true
+  recurrent_delta:
+    W15_16_my_zh: {relative_state_delta: 0.3689603271720174, target_logp_delta: 0.007601653425289052, target_margin_delta: 0.10319368103212052, recoveries: 5, harms: 2}
+    W15_16_zh_my: {relative_state_delta: 0.37675646979180466, target_logp_delta: -0.0025399147359272886, target_margin_delta: -0.16485164354179443, recoveries: 5, harms: 11}
+    W30_31_my_zh: {relative_state_delta: 0.43860626548201176, target_logp_delta: 0.014945917563246829, target_margin_delta: -0.3862036427298745, recoveries: 0, harms: 6}
+    W30_31_zh_my: {relative_state_delta: 0.48062392171639934, target_logp_delta: 0.0059395748754164516, target_margin_delta: -1.02816696802994, recoveries: 13, harms: 16}
+  generation_probe: {rows: 4, generation_requests: 8, mean_paired_chrfpp_delta: 1.5233822762741869, deltas: [8.587477337477337, 0.0, -3.628697525350706, 1.1347492929701168]}
+  l02_candidates: [{window: W15_16, direction: my-zh, status: RESEARCH_CANDIDATE_ONLY_NOT_ADOPTED}]
   state_distillation_delta: "NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE"
   semantic_errors_recovered: null
   new_errors: null
@@ -54,7 +73,7 @@ joint:
   interaction: null
   best_configuration: "not reached"
 resources:
-  peak_vram: null
+  peak_vram: "14372 MiB reserved on memory-check v1; L01 13466 MiB; grouped-MoE check 13264 MiB"
   training_time: "0 s of R6.1 optimizer work"
   inference_speed: null
   model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters"
@@ -62,25 +81,31 @@ research:
   issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7758865917"
   supported_hypotheses: []
   rejected_hypotheses: []
-  experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml]
+  experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml, docs/research/r38-r6-1/experience/memory-check-failure-20261216.yaml, docs/research/r38-r6-1/experience/l01-loop-diagnosis-20261216.yaml]
   reusable_experience:
     - "Historical HIER coverage is not NGRAM coverage: rebuild the index from the exact authenticated fit rows and require the HIER rebuild to match first."
     - "Source, wrapper and target need separate causal segments; confidence failure must fall back to the ordinary decoder exactly."
     - "Teacher logits are not teacher hidden states; no state-alignment result may be inferred from the B02 capture."
   remaining_blockers:
-    - "N03 occurrence diagnosis passed in zh-my only; hint generation, memory KV/dynamic checks, N01, N02 and L01 are still pending."
+    - "source_base has a NOT_A_TIE divergence; N01/N02 are not run and have no quality delta. N03's off-only check cannot authorize them."
+    - "N03 hint generation and its semantic result are still pending."
+    - "L01 offers only W15_16 my-zh as a research candidate; its four generation-probe rows are mixed and no L02 training has run."
     - "No admitted POI dictionary or validated Burmese syllable segmenter."
     - "No aligned teacher hidden-state cache for L03."
   next_experiments:
-    - "Memory checks, N01, N02, conditional N03 source-hint generation and L01 in the resource-aware queue after F01; grouped-MoE v3 is reused without replay."
+    - "Complete N03 off-check, prompt-hint generation and semantic review while preserving N01/N02 as blocked."
+    - "Decide bounded L02 parameter training for W15_16 my-zh with matched direct controls and zero-initialized bounded residual; no Loop is adopted from L01 alone."
 gpu_queue:
-  status: "armed as loop-ngram-queue.service; waiting for a successful F01 R5 generation, no R6.1 GPU claim yet"
-  unit: loop-ngram-queue.service
-  wait_receipt: r38-r6-f01-generate-v1-r5-s128.chain_receipt.json
-  source_commit: d3db2bf95340564367f0c191a068244385576dce
+  status: "L01 terminal with one L02 research candidate; N03 off-check/generation queued behind the shared lease; original full-memory queue stopped"
+  l01: {batch: r38-r6-1-l01-diagnose-v1, status: CHAIN_TERMINAL, l02_candidates: [{window: W15_16, direction: my-zh}]}
+  n03_unit: n03-hint-queue.service
+  n03_off_check: {batch: r38-r6-1-memory-off-check-v2, scope: off, configurations: [off_base, zero_adapter, off_recovered], required_reports: 12}
+  n03_generation: {batch: r38-r6-1-n03-generate-v1, check_version: 2, n03_version: 1}
+  N01_N02: "blocked by source_base NOT_A_TIE in memory-check v1; not queued"
+  source_commit: e0b7b6a2a6153b2d877e248dbab51c1ed040096d
   start: {batch: r38-r5-b01-train-v8, step: 128, checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
-code_commit: "the commit adding the R6.1 implementation (named in the Issue #30 delivery comment)"
+code_commit: e0b7b6a2a6153b2d877e248dbab51c1ed040096d
 artifact_commit: null
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-lexical-v1/r38-r6-1-n03-lexical-v1-raw.tar.gz (35,315 bytes; sha256 7b748119a41a48c4a42be80eb972b7016d95917ddfdf227d08c22bdb723cea60; md5 1df6872c224648bd022e92193f0113b7 verified)"

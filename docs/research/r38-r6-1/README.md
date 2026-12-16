@@ -53,13 +53,13 @@ in N01/N02.
 `r38-r6-1-moecheck-v3` has proved the changed module's grouped MoE path bitwise against the
 pinned forward on eight real-model rows (source d3db2bf9, final B01@128 checkpoint): losses
 and gradients match exactly, with 13,264 MiB reserved at peak. The old hash report was not
-reused. A real-model memory batch still must compare full-prefix and cached decoding for
-memory OFF, prompt memory and source memory, with and without the R5 Adapter. It checks the
-shortest and longest prompt of each direction, 24 steps per row, with logit probes and
-divergence analysis, plus a real zero-initialized-Adapter==BASE assertion and the per-row
-dynamic gate lookup. Memory OFF uses the ordinary KVDecoder. Source/target segments and
-per-request history are explicit; a low-confidence row has an exact ordinary-decoder fallback.
-No unverified Loop KV path is used for quality comparisons.
+reused. `r38-r6-1-memory-check-v1` then compared full-prefix and cached decoding on 28 real
+configuration/row pairs. It proved `zero_adapter_equals_base = true` and found only accepted
+ties outside `source_base`; one `source_base` my-zh row diverged at step 15 with
+`kind = NOT_A_TIE` (cached margin 0.2421875, full-prefix 0.4140625). Its status is therefore
+`MEMORY_KV_CHECK_FAILED` under the unchanged acceptance rule. N01/N02 did not run. This does
+not disqualify the ordinary decoder used by N03's prompt-only hints or the independent L01
+mechanism; those paths have separate evidence and identities.
 
 ## A03 — development panels and matched controls
 
@@ -154,6 +154,25 @@ tokens per arm, normal versus recurrent, using full-prefix generation rather tha
 Loop KV cache. This teacher-forced gate selects a bounded experiment; it is not a quality
 result. If no window qualifies, the Loop line stops with its full negative result and no probe.
 
+## L01 actual diagnosis result (done 2026-12-16)
+
+`r38-r6-1-l01-diagnose-v1` is `CHAIN_TERMINAL` after 509.877 s, with 128 diagnosis records,
+13,466 MiB reserved and exact normal-path equivalence (all four max logit differences 0.0).
+Teacher hidden-state alignment remains `NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE`.
+
+| Window | Direction | relative state delta | target logp delta | target margin delta | recoveries / harms | L02 gate |
+|---|---|---:|---:|---:|---|---|
+| W15_16 | my-zh | 0.368960 | +0.007602 | +0.103194 | 5 / 2 | eligible |
+| W15_16 | zh-my | 0.376756 | -0.002540 | -0.164852 | 5 / 11 | no |
+| W30_31 | my-zh | 0.438606 | +0.014946 | -0.386204 | 0 / 6 | no: zero recoveries and negative margin |
+| W30_31 | zh-my | 0.480624 | +0.005940 | -1.028167 | 13 / 16 | no: harms exceed recoveries and margin is negative |
+
+Only W15_16 my-zh received the bounded four-row full-prefix generation probe. The paired
+chrF++ deltas are +8.587477, 0.000000, -3.628698 and +1.134749 (mean +1.523382). One row is
+unchanged, one changed row has a robust negative decision, and two changed rows are non-robust.
+This mixed four-row probe is not semantic adoption evidence. **W15_16 my-zh is an L02 research
+candidate; no Loop is adopted and no L02 parameter training has run yet.**
+
 ## Queue and conditional work
 
 `queue.sh` waits for a terminal predecessor and runs CPU preflights, reuses the passing
@@ -164,11 +183,22 @@ no-replay identity and its own lease; only a busy GPU/lock is retried. A failed 
 queue. The same frozen start is passed to every job. CPU-only environment variables are scoped
 to individual analysis commands and never leak into GPU jobs.
 
-At 12:13:09Z on 2026-12-16, `loop-ngram-queue.service` was armed behind
-`r38-r6-f01-generate-v1-r5-s128.chain_receipt.json`. Its source is d3db2bf9; the memory and L01
-real-file preflights pass again and the KV/fast-MoE hashes equal the passing v3 report. The
-unit name is outside the lease's `rNN-` pattern. It cannot start unless F01's student chain
-ends successfully; no R6.1 quality-generation batch has run.
+After F01, `r38-r6-1-memory-check-v1` stopped the original queue on the source-base failure
+above. N01/N02 remain `NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED`; there is no generation
+metric to report for them. The two research lines were then separated rather than allowing
+that failure to block everything:
+
+- `loop-diagnosis.service` completed L01 terminally at 14:50:50Z with the unchanged d3db2bf9
+  source and frozen start. L01 uses no N-gram decoder; its result and sole W15_16 my-zh L02
+  research candidate are above.
+- `n03-hint-queue.service` was armed at 14:48:38Z. It first defers while L01 holds the lease,
+  then runs `r38-r6-1-memory-off-check-v2` and only afterwards N03 prompt-hint generation.
+  Recovery source e0b7b6a2 adds an off-only scope: exactly `off_base`, `zero_adapter` and
+  `off_recovered`, 12 reports, all accepted under the same tie rule. N03 calls
+  `validated_off_check`; N01/N02 still require the full check and cannot reuse this pass.
+
+No source-memory quality result is claimed and no failed identity was replayed. The recovery
+source manifest is `/home/cc/mt-ops/r61-recovery-source.json`.
 
 N04 trainable Engram and L02 state-delta Loop require positive N02/N03 or L01 evidence. They
 must use zero output initialization, bounded residuals, matched parameter and compute controls,
@@ -210,6 +240,7 @@ batch and its verified Drive archive.
 
 | Batch or step | What happened | Resolution |
 |---|---|---|
+| `r38-r6-1-memory-check-v1` | The 28-row real check proved exact zero-adapter equality and accepted every prompt configuration, but `source_base` had a step-15 `NOT_A_TIE` divergence (cached margin 0.2421875, full-prefix 0.4140625). It wrote `MEMORY_KV_CHECK_FAILED` and stopped the original queue before N01/N02/N03/L01 | Do not relax the tie rule or replay v1. Keep N01/N02 blocked with no quality metric. Run L01 independently and use a separately identified off-only check for N03's no-residual prompt hints (e0b7b6a2) |
 | `r38-r6-1-moecheck-v1` | The first wrapper changed the batch only in its controller. The original worker then tried to create the old `r38-r5-b01-moecheck-v4` directory and failed before writing a new result | `CHAIN_FAILED_NO_REPLAY`; the wrapper now launches itself as the worker, and the new identity is `r38-r6-1-moecheck-v3` |
 | `r38-r6-1-moecheck-v2` | The wrapper launched itself correctly, but the check used the default R5 v6 source, which has no verified 128-step reload record | Failed at checkpoint identity before any comparison. The check now explicitly uses the final `r38-r5-b01-train-v8` checkpoint at 128 and runs as v3 |
 | N03 preparation, first tokenizer path | The R5 scoring tokenizer does not expose `apply_chat_template`; the first preparation stopped before alignment | Separated fast-id decoding from transformers rendering (9bf083a7) |

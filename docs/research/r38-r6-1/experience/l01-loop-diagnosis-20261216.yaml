@@ -1,0 +1,61 @@
+experiment_id: r38-r6-1-l01-diagnose-v1
+hypotheses:
+  - "One extra visit of a fixed two-block window changes recurrent state without changing the ordinary path"
+  - "A window/direction with positive target-logp evidence and bounded recoveries may qualify for bounded L02 research"
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+source_commit: d3db2bf95340564367f0c191a068244385576dce
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+mechanism:
+  windows: {W15_16: [15, 16], W30_31: [30, 31]}
+  extra_visits: 1
+  arms: [BASE, R5]
+  block_visits: {W15_16: {normal: 48, total: 81}, W30_31: {normal: 48, total: 66}}
+  teacher_state_alignment: NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE
+actual_optimizer_updates: 0
+actual_diagnosis_records: 128
+normal_path_equivalence:
+  passed: true
+  max_abs_logit_diff: 0.0
+r5_window_direction_results:
+  W15_16:
+    my_zh: {positions: 182, relative_delta_mean: 0.3689603271720174, cosine_h1_h2_mean: 0.9471229655402047, target_logp_delta_mean: 0.007601653425289052, target_margin_delta_mean: 0.10319368103212052, margin_recoveries: 5, margin_harms: 2, argmax_changed_positions: 15, eligible: true}
+    zh_my: {positions: 1089, relative_delta_mean: 0.37675646979180466, cosine_h1_h2_mean: 0.9472680958834562, target_logp_delta_mean: -0.0025399147359272886, target_margin_delta_mean: -0.16485164354179443, margin_recoveries: 5, margin_harms: 11, argmax_changed_positions: 25, eligible: false}
+  W30_31:
+    my_zh: {positions: 182, relative_delta_mean: 0.43860626548201176, cosine_h1_h2_mean: 0.9548152125143743, target_logp_delta_mean: 0.014945917563246829, target_margin_delta_mean: -0.3862036427298745, margin_recoveries: 0, margin_harms: 6, argmax_changed_positions: 14, eligible: false}
+    zh_my: {positions: 1089, relative_delta_mean: 0.48062392171639934, cosine_h1_h2_mean: 0.9383144363336765, target_logp_delta_mean: 0.0059395748754164516, target_margin_delta_mean: -1.02816696802994, margin_recoveries: 13, margin_harms: 16, argmax_changed_positions: 40, eligible: false}
+l02_candidates:
+  - {window: W15_16, direction: my-zh, evidence: "teacher-forced research gate only; not adopted"}
+generation_probe:
+  decoder: "full-prefix only; no unverified Loop KV cache"
+  rows: 4
+  generation_requests: 8
+  paired_chrfpp_deltas: [8.587477337477337, 0.0, -3.628697525350706, 1.1347492929701168]
+  mean_paired_delta: 1.5233822762741869
+  unchanged_rows: 1
+  robust_negative_changed_rows: 1
+  nonrobust_changed_rows: 2
+  semantic_adoption: "not established by this mixed four-row probe"
+resource_usage:
+  chain_wall_seconds: 509.877
+  allocated_peak_mib: 12624
+  reserved_peak_mib: 13466
+  states_sha256: 1305a624195b18259c79837a7c955afa40cce8995aeb26c73d37b704ef5d8621
+  worker_receipt_sha256: ae4e505eff9a5f3d67240ecbf24bb913ac74eb3f6079b224ca64662ebc6cfe65
+positive_findings:
+  - "W15_16 my-zh passes the pre-registered teacher-forced L02 research gate: positive mean target logp, relative delta above 0.01, five recoveries and two harms."
+  - "The ordinary full-prefix hidden path is exactly preserved when recurrence is disabled."
+negative_findings:
+  - "No W30_31 direction qualifies; W15_16 zh-my has negative mean target logp and more harms than recoveries."
+  - "The small generation probe is mixed and contains a robust negative changed row; no Loop quality gain is adopted."
+  - "Teacher hidden-state alignment cannot be measured because no teacher state cache exists."
+applicability_boundary:
+  - "Development-only 32 screening rows, teacher-forced diagnosis plus four generation-probe rows; no independent quality or product claim."
+  - "L01 is mechanism evidence, not proof of trainable state-delta Loop quality."
+next_action:
+  - "Complete the independent N03 ordinary-decoder path and then decide bounded L02 parameter training for W15_16 my-zh with matched direct controls and zero-initialized bounded residual."
+  - "Do not open L03 without a verified teacher hidden-state cache. L04/X01/X02 remain conditional on later real gains."
+evidence:
+  diagnosis: /home/cc/.cache/mt-pruning/r38-r6-1-l01-diagnose-v1/diagnosis.json
+  worker_receipt: /home/cc/.cache/mt-pruning/r38-r6-1-l01-diagnose-v1/worker_receipt.json
+  chain: /home/cc/.cache/mt-pruning/r38-r6-1-l01-diagnose-v1.chain_receipt.json
+  readme: docs/research/r38-r6-1/README.md#l01-actual-diagnosis-result-done-2026-12-16
