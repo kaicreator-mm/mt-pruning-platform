@@ -1,8 +1,8 @@
 # R38-R6.1 interim result: source-base memory qualification failed; N01/N02 are blocked.
-# L01 is complete and off-check v4 passed. N03 hints are negative; N04 is closed. L02 is queued/running.
+# L01 is complete and off-check v4 passed. N03 hints are negative; N04 is closed. L02 is complete with no adoption.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
 as_of: "2026-12-16"
-status: R61_N03_SOURCE_HINTS_NEGATIVE_NO_N04_L02_TRAIN_COMPLETE_GENERATION_IN_PROGRESS
+status: R61_N03_SOURCE_HINTS_NEGATIVE_NO_N04_L02_COMPLETE_NO_ADOPTION
 completed_nodes: [A01, A03]
 starting_model:
   selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
@@ -61,7 +61,7 @@ loop:
   completed_experiments: [L01]
   selected_blocks: [[15, 16], [30, 31]]
   extra_visits: 1
-  state_adapter: "L02 direct/recurrent trained at 32 updates; generation/adoption pending"
+  state_adapter: "L02 direct/recurrent trained at 32 updates; not adopted"
   trained_parameters: 16384 per arm
   optimizer_updates: 32 per arm
   diagnosis_records: 128
@@ -74,8 +74,9 @@ loop:
   generation_probe: {rows: 4, generation_requests: 8, mean_paired_chrfpp_delta: 1.5233822762741869, deltas: [8.587477337477337, 0.0, -3.628697525350706, 1.1347492929701168]}
   l02_candidates: [{window: W15_16, direction: my-zh, status: RESEARCH_CANDIDATE_ONLY_NOT_ADOPTED}]
   l02_implementation:
-    status: IMPLEMENTATION_COMMIT_PREFLIGHT_PASS_QUEUE_DEFERRED_BEHIND_N03
+    status: COMPLETE_NO_ADOPTION
     source_commit: 3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06
+    analysis_commit: 8744d4b4
     direct: "48 block visits; delta=h1-h0"
     recurrent: "81 block visits; delta=h2-h1"
     residual: "0.1*tanh(up(down(delta))); zero up initialization; rank 4"
@@ -97,6 +98,21 @@ loop:
     trainable_parameters_per_arm: 16384
     last_checkpoint_sha256: {direct: e817134e403d26115f5b8599fb0f6d96b9d33613802948bc489c577490c1f0a4, recurrent: a85531a09d031975b0644159cb6e1f56a7e1fb54818ebc5fc0e61f9f72f581bf}
     adopted: false
+  l02_results:
+    status: COMPLETE_NO_ADOPTION
+    train_batch: r38-r6-1-l02-train-v5
+    generation_batch: r38-r6-1-l02-generate-v7
+    derived_batch: r38-r6-1-l02-derived-v9
+    recurrent_vs_direct: {my_zh: -2.8749399992442277, zh_my: -1.4172512959501782}
+    recurrent_vs_r5: {my_zh: -2.8749399992442277, zh_my: -2.3254876192420344}
+    direct_vs_r5: {my_zh: 0.0, zh_my: -0.908236323291856}
+    mechanical_eligible: false
+    semantic_recovered_classes: 1
+    new_semantic_classes: 0
+    adopted: false
+    last_checkpoint_sha256: {direct: e817134e403d26115f5b8599fb0f6d96b9d33613802948bc489c577490c1f0a4, recurrent: a85531a09d031975b0644159cb6e1f56a7e1fb54818ebc5fc0e61f9f72f581bf}
+    generation_seconds: 6109.231
+    reserved_peak_mib: 13086
   state_distillation_delta: "NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE"
   semantic_errors_recovered: null
   new_errors: null
@@ -108,15 +124,15 @@ joint:
   interaction: null
   best_configuration: "not reached"
 resources:
-  peak_vram: "14372 MiB reserved on memory-check v1; L01 13466 MiB; grouped-MoE check 13264 MiB"
-  training_time: "0 s of R6.1 optimizer work"
-  inference_speed: null
-  model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters"
+  peak_vram: "14372 MiB reserved on memory-check v1; L01 13466 MiB; L02 generation 13086 MiB; grouped-MoE check 13264 MiB"
+  training_time: "L02 direct 301.390 s + recurrent 304.411 s (605.801 s total optimizer work)"
+  inference_speed: "N03 about 2.877 tokens/s; L02 full-prefix R5 0.684, direct 0.687, recurrent 0.660 tokens/s"
+  model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters; each L02 state-delta adapter has 16,384 parameters"
 research:
   issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7779848309"
   supported_hypotheses: []
   rejected_hypotheses: []
-  experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml, docs/research/r38-r6-1/experience/memory-check-failure-20261216.yaml, docs/research/r38-r6-1/experience/l01-loop-diagnosis-20261216.yaml, docs/research/r38-r6-1/experience/n03-source-hints-20261216.yaml]
+  experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml, docs/research/r38-r6-1/experience/memory-check-failure-20261216.yaml, docs/research/r38-r6-1/experience/l01-loop-diagnosis-20261216.yaml, docs/research/r38-r6-1/experience/n03-source-hints-20261216.yaml, docs/research/r38-r6-1/experience/l02-state-delta-20261216.yaml]
   reusable_experience:
     - "Historical HIER coverage is not NGRAM coverage: rebuild the index from the exact authenticated fit rows and require the HIER rebuild to match first."
     - "Source, wrapper and target need separate causal segments; confidence failure must fall back to the ordinary decoder exactly."
@@ -124,25 +140,25 @@ research:
   remaining_blockers:
     - "source_base has a NOT_A_TIE divergence; N01/N02 are not run and have no quality delta. N03's off-only check cannot authorize them."
     - "N03 source hints are negative: zh-my -1.789616 with two decisive losses and one worse semantic class; N04 is closed."
-    - "L01 offers only W15_16 my-zh as a research candidate; L02 training/generation is still in progress and no Loop is adopted."
+    - "L02 recurrent loses the mechanical gate to both direct and R5 despite one semantic recovery; no Loop is adopted and L03/L04/X01/X02 do not open."
     - "No admitted POI dictionary or validated Burmese syllable segmenter."
     - "No aligned teacher hidden-state cache for L03."
   next_experiments:
-    - "Run the approved L02 check/train/generate queue with matched direct controls and zero-initialized bounded residual; adopt only on mechanical and semantic gains."
+    - "Retain frozen B01@128. Do not continue L02 weights blindly or start L03/L04/X01/X02. Analyze the increased loss and decisive losses before proposing another Loop."
     - "Do not start N04 or feed N03/F01 outputs into training."
 gpu_queue:
-  status: "N03 complete with negative result and no N04; L02 train v5 terminal with both arms; generation v6 in progress; original full-memory queue stopped"
+  status: "N03 complete with negative result and no N04; L02 train/generation/analysis complete with no adoption; original full-memory queue stopped"
   l01: {batch: r38-r6-1-l01-diagnose-v1, status: CHAIN_TERMINAL, l02_candidates: [{window: W15_16, direction: my-zh}]}
   n03_unit: n03-hint-queue.service
   n03_off_check: {batch: r38-r6-1-memory-off-check-v4, scope: off, configurations: [off_base, zero_adapter, off_recovered], required_reports: 12, status: MEMORY_OFF_KV_CHECK_PASS, chain_status: CHAIN_TERMINAL, worker_receipt_sha256: 513f75a5583b3c74952b9189aec4b555243ad7bb9c9194969bd7bf182d3e84bc, wall_seconds: 633.355}
   n03_generation: {batch: r38-r6-1-n03-generate-v1, check_version: 4, n03_version: 1, status: CHAIN_TERMINAL, wall_seconds: 980.222, zh_my_paired_delta: -1.7896158094235084, decisive_losses: 2, adopted: false}
   l02_unit: l02-state-delta-queue.service
-  l02_batches: {check: r38-r6-1-l02-check-v5, train: r38-r6-1-l02-train-v5, generate: r38-r6-1-l02-generate-v7, derived: r38-r6-1-l02-derived-v7}
+  l02_batches: {check: r38-r6-1-l02-check-v5, train: r38-r6-1-l02-train-v5, generate: r38-r6-1-l02-generate-v7, derived: r38-r6-1-l02-derived-v9}
   N01_N02: "blocked by source_base NOT_A_TIE in memory-check v1; not queued"
   source_commit: 6297b975af8f84a6e835ba45725b6cdb9da3e3a5
   start: {batch: r38-r5-b01-train-v8, step: 128, checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
-code_commit: 3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06
-artifact_commit: e05895a7f1291984b6d5b86dd1d44d8d8a928d20
-drive_archive: "gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz (776,602 bytes; sha256 4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837; md5 0e4ec526bd87ecda2708610a7c85c076 verified)"
+code_commit: 8744d4b4
+artifact_commit: "the commit that adds the L02 evidence and result records (named in the Issue #30 comment)"
+drive_archive: "gdrive:MT-Pruning/R38-R6.1/L02-v7/r38-r6-1-l02-v7-raw.tar.gz (2,579,597 bytes; sha256 e968fe56ab96753fc9fe339749b664a76079f03cba6622d61825d042a71f7191; md5 221dd789a249ffdba1e4521a755ac31c verified)"

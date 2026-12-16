@@ -193,6 +193,71 @@ updates each in 651.251 s and verified checkpoints. Generation v5 failed at chec
 loading and v6 later failed on missing summary fields, so generation-only recovery uses check
 v5, train v5 and generate v7 (3552e0dc). No adoption or quality result exists yet.
 
+## L02 actual training and generation result (done 2026-12-16)
+
+**Outcome: no Loop adoption.** Recurrent loses the fixed mechanical gate to both direct and R5,
+although it recovers one zh-my semantic class and has 16/16 natural Burmese outputs. The mixed
+mechanical and semantic evidence is retained; neither is used to hide the other.
+
+### Training
+
+| Arm | Updates / draws / tokens | trainable parameters | loss first / last | seconds | step-32 checkpoint |
+|---|---|---:|---:|---:|---|
+| Direct | 32 / 64 / 1,061 | 16,384 | 0.301410 / 1.207992 | 301.390 | `e817134e403d26115f5b8599fb0f6d96b9d33613802948bc489c577490c1f0a4` |
+| Recurrent | 32 / 64 / 1,061 | 16,384 | 0.324264 / 1.175271 | 304.411 | `a85531a09d031975b0644159cb6e1f56a7e1fb54818ebc5fc0e61f9f72f581bf` |
+
+Both chains are `CHAIN_TERMINAL`. Fresh storage, optimizer state, CPU/CUDA RNG and probe
+reproduction all verify. The increased losses mean training completion is not a quality gain.
+Direct reserved 13,162 MiB and recurrent 13,174 MiB at peak.
+
+### Mechanical result
+
+| Comparison | Direction | paired chrF++ delta | decisive wins / losses | improved / worsened / same output |
+|---|---|---:|---:|---|
+| Recurrent vs direct | my-zh | -2.874940 | 1 / 2 | 5 / 4 / 5 |
+| Recurrent vs direct | zh-my | -1.417251 | 0 / 5 | 3 / 8 / 5 |
+| Recurrent vs R5 | my-zh | -2.874940 | 1 / 2 | 5 / 4 / 5 |
+| Recurrent vs R5 | zh-my | -2.325488 | 0 / 5 | 3 / 9 / 4 |
+| Direct vs R5 | my-zh | +0.000000 | 0 / 0 | 0 / 0 / 16 |
+| Direct vs R5 | zh-my | -0.908236 | 0 / 0 | 0 / 1 / 15 |
+
+Mechanical eligibility is false in every recurrent comparison. Direct is exactly R5 in my-zh.
+
+### Bound semantic review
+
+All 54 unique outputs were reviewed (42 byte-identical links).
+
+| Arm | Direction | correct / minor / major | natural / awkward / broken |
+|---|---|---|---|
+| R5 / direct | my-zh | 12 / 2 / 2 | not applicable |
+| Recurrent | my-zh | 12 / 2 / 2 | not applicable |
+| R5 / direct | zh-my | 10 / 2 / 4 | 14 / 2 / 0 |
+| Recurrent | zh-my | 11 / 1 / 4 | 16 / 0 / 0 |
+
+Recurrent recovers the sofa class and produces only natural Burmese outputs, introducing no new
+semantic class. That isolated recovery does not outweigh its negative paired deltas and decisive
+losses. Other persistent failures include thigh as upper arm, the phallus museum as a female or
+relationship museum, burrito as chili, boss as teacher, and number contradictions (18 to 8 and
+9 to 6). **No Loop is adopted and L03/L04/X01/X02 do not open.**
+
+Generation v7 used 6,109.231 s and 13,086 MiB reserved. R5, direct and recurrent generated 1,362,
+1,365 and 1,392 tokens at 0.684, 0.687 and 0.660 tokens/s respectively, all full-prefix.
+
+### Attempts and evidence
+
+- Train v1 failed on model identity binding; v2 was correctly rejected for reusing a check under
+  another source commit; v3 exposed a stale worker signature; v4 failed at update 32 because zero
+  LR was treated as an error. Fresh train v5 completed after all fixes, without blind continuation.
+- Generation v5 failed at checkpoint-width loading; v6 completed all R5 outputs but omitted
+  summary fields. V7 completed after schema fixes. Analysis v8 preserves prompt length and v9
+  preserves row records for review (8744d4b4). No failed identity was replayed.
+- GitHub: `docs/research/r38-r6-1/l02/` contains training steps, all failed chain receipts, strict
+  checkpoints, mechanical results, the bound semantic review and source manifest.
+- Google Drive: `MT-Pruning/R38-R6.1/L02-v7/r38-r6-1-l02-v7-raw.tar.gz`
+  (2,579,597 bytes, sha256 `e968fe56ab96753fc9fe339749b664a76079f03cba6622d61825d042a71f7191`,
+  md5 `221dd789a249ffdba1e4521a755ac31c`, verified). Raw text and hidden states remain on
+  V100/Drive only. Experience: `experience/l02-state-delta-20261216.yaml`.
+
 ## Queue and conditional work
 
 `queue.sh` waits for a terminal predecessor and runs CPU preflights, reuses the passing

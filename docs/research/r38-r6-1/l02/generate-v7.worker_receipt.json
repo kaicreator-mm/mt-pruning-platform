@@ -1,0 +1,61 @@
+{
+  "arms": {
+    "direct": {
+      "capped": 0,
+      "chrfpp_mean": 36.71451281354721,
+      "digit_errors": 2,
+      "eos": 32,
+      "generated_tokens": 1365,
+      "generation_tokens_per_second": 0.6865133576911282,
+      "memory_positions": 0,
+      "rows": 32,
+      "seconds": 1988.3079982460185
+    },
+    "r5": {
+      "capped": 0,
+      "chrfpp_mean": 37.16863097519314,
+      "digit_errors": 2,
+      "eos": 32,
+      "generated_tokens": 1362,
+      "generation_tokens_per_second": 0.6840914833519253,
+      "memory_positions": 0,
+      "rows": 32,
+      "seconds": 1990.9617838340055
+    },
+    "recurrent": {
+      "capped": 0,
+      "chrfpp_mean": 34.56841716595002,
+      "digit_errors": 2,
+      "eos": 32,
+      "generated_tokens": 1392,
+      "generation_tokens_per_second": 0.6599486006928145,
+      "memory_positions": 0,
+      "rows": 32,
+      "seconds": 2109.2551731129934
+    }
+  },
+  "batch": "r38-r6-1-l02-generate-v7",
+  "config_sha256": "cb9061eed72c20ba7b819d83a11816f7985b66f700b2a62391d58988d1889702",
+  "decoder": "full_prefix_l02",
+  "memory": {
+    "allocated_peak_mib": 12500,
+    "reserved_peak_mib": 13086
+  },
+  "panel_sha256": "2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05",
+  "phase": "generate",
+  "promotion_eligible": false,
+  "rows": 32,
+  "source_commit": "3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06",
+  "start_checkpoint": {
+    "adapter_identity": "4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0",
+    "batch": "r38-r5-b01-train-v8",
+    "bytes": 1632560,
+    "dataset_manifest_sha256": "70336858f092ee186cbc1be18cfb11baaa55ebdb4030d2f37df3b417aa3c1088",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "source_commit": "aed768028e74e52be96aed7f987e2e46fb7d8cb9",
+    "stage_arm": null,
+    "step": 128
+  },
+  "status": "L02_GENERATION_COMPLETE",
+  "train_version": 5
+}

@@ -1,0 +1,97 @@
+experiment_id: r38-r6-1-l02-train-v5-generate-v7
+hypotheses:
+  - "A bounded recurrent state-delta adapter beats both the matched direct state-delta control and the frozen R5 start on the R6.1 screening rows"
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+source_commit: 3552e0dc1fb19fa9e1b7876a7519b5d3bcc9de06
+analysis_commit: 8744d4b4
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+l01_evidence:
+  candidate: {window: W15_16, direction: my-zh}
+  diagnosis_sha256: 1305a624195b18259c79837a7c955afa40cce8995aeb26c73d37b704ef5d8621
+mechanism:
+  direct: "48 block visits; correct h1 with bounded adapter(h1-h0)"
+  recurrent: "81 block visits; correct h2 with bounded adapter(h2-h1)"
+  residual: "0.1*tanh(up(down(delta))) with zero up initialization"
+  rank: 4
+  trainable_parameters_per_arm: 16384
+  decision_checkpoint: 32
+  decoder: full_prefix_l02
+actual_training:
+  batch: r38-r6-1-l02-train-v5
+  chain_status: CHAIN_TERMINAL
+  optimizer_updates_per_arm: 32
+  draws_per_arm: 64
+  supervised_tokens_per_arm: 1061
+  train_seconds: {direct: 301.38975348401436, recurrent: 304.4107990310076}
+  loss_first_last: {direct: [0.301410436630249, 1.207991600036621], recurrent: [0.32426416873931885, 1.1752711534500122]}
+  reserved_peak_mib: {direct: 13162, recurrent: 13174}
+  last_checkpoint_sha256: {direct: e817134e403d26115f5b8599fb0f6d96b9d33613802948bc489c577490c1f0a4, recurrent: a85531a09d031975b0644159cb6e1f56a7e1fb54818ebc5fc0e61f9f72f581bf}
+  checkpoint_verification: "fresh storage, optimizer state, CPU/CUDA RNG and probe reproduction all verified"
+actual_generation:
+  batch: r38-r6-1-l02-generate-v7
+  chain_status: CHAIN_TERMINAL
+  rows: 32
+  wall_seconds: 6109.231
+  reserved_peak_mib: 13086
+  generated_tokens: {r5: 1362, direct: 1365, recurrent: 1392}
+  tokens_per_second: {r5: 0.6840914833519253, direct: 0.6865133576911282, recurrent: 0.6599486006928145}
+mechanical_results:
+  recurrent_vs_direct:
+    my_zh: {paired_delta: -2.8749399992442277, decisive_improvements: 1, decisive_losses: 2, improved: 5, worsened: 4, same_output: 5}
+    zh_my: {paired_delta: -1.4172512959501782, decisive_improvements: 0, decisive_losses: 5, improved: 3, worsened: 8, same_output: 5}
+  recurrent_vs_r5:
+    my_zh: {paired_delta: -2.8749399992442277, decisive_improvements: 1, decisive_losses: 2, improved: 5, worsened: 4, same_output: 5}
+    zh_my: {paired_delta: -2.3254876192420344, decisive_improvements: 0, decisive_losses: 5, improved: 3, worsened: 9, same_output: 4}
+  direct_vs_r5:
+    my_zh: {paired_delta: 0.0, same_output: 16}
+    zh_my: {paired_delta: -0.908236323291856, improved: 0, worsened: 1, same_output: 15}
+  mechanical_eligible: false
+semantic_results:
+  unique_outputs_reviewed: 54
+  identical_links: 42
+  r5:
+    my_zh: {correct: 12, minor: 2, major: 2, semantic_accuracy: 0.75}
+    zh_my: {correct: 10, minor: 2, major: 4, semantic_accuracy: 0.625, natural: 14, awkward: 2, broken: 0}
+  direct:
+    my_zh: {correct: 12, minor: 2, major: 2, semantic_accuracy: 0.75}
+    zh_my: {correct: 10, minor: 2, major: 4, semantic_accuracy: 0.625, natural: 14, awkward: 2, broken: 0}
+  recurrent:
+    my_zh: {correct: 12, minor: 2, major: 2, semantic_accuracy: 0.75}
+    zh_my: {correct: 11, minor: 1, major: 4, semantic_accuracy: 0.6875, natural: 16, awkward: 0, broken: 0}
+  recurrent_vs_direct: {better_class: 1, worse_class: 0, recovered_errors: 1, new_errors: 0, new_major_errors: 0}
+  recurrent_vs_r5: {better_class: 1, worse_class: 0, recovered_errors: 1, new_errors: 0, new_major_errors: 0}
+  adopted: false
+positive_findings:
+  - "Recurrent recovers the sofa semantic class and produces 16/16 natural Burmese outputs, with no new semantic class introduced."
+  - "Direct exactly reproduces R5 in my-zh and does not introduce a semantic class."
+  - "Both training chains complete with verified checkpoints and no nonfinite parameters."
+negative_findings:
+  - "Recurrent loses the fixed mechanical gate to both direct and R5, with decisive losses in every comparison."
+  - "Training loss increases for both arms, so training completion is not a quality gain."
+  - "No Loop is adopted; L03/L04/X01/X02 do not open on this evidence."
+failure_cause:
+  - "The bounded recurrent correction changes outputs but does not yield a consistent mechanical advantage over the matched direct correction."
+  - "Isolated semantic recovery does not outweigh negative paired chrF++ and decisive losses under the pre-registered rule."
+applicability_boundary:
+  - "Development-only 32 screening rows; no independent quality or product claim."
+  - "Semantic and mechanical results are mixed; neither is discarded in favor of the other."
+  - "No teacher hidden-state cache exists, so teacher-state distillation is not established."
+next_action:
+  - "Retain frozen B01@128. Do not start L03/L04/X01/X02 and do not continue these L02 weights blindly."
+  - "If future Loop work is proposed, first analyze why the state-delta objective increases loss and why recurrent outputs lose decisively."
+attempts:
+  - "Train v1 failed on model identity binding; v2 was correctly rejected for reusing a check under another source commit; v3 exposed a stale worker signature; v4 failed at update 32 because zero LR was treated as an error. Fresh train v5 completed after all fixes."
+  - "Generation v5 failed at checkpoint-width loading; v6 completed all R5 outputs but omitted summary fields. V7 completed after schema fixes. Analysis v8 preserves prompt length; v9 preserves row records for semantic review."
+  - "No failed identity was replayed and no failed adapter was blindly continued."
+resource_usage:
+  archive: gdrive:MT-Pruning/R38-R6.1/L02-v7/r38-r6-1-l02-v7-raw.tar.gz
+  archive_bytes: 2579597
+  archive_sha256: e968fe56ab96753fc9fe339749b664a76079f03cba6622d61825d042a71f7191
+  archive_md5_verified: 221dd789a249ffdba1e4521a755ac31c
+evidence:
+  github: docs/research/r38-r6-1/l02
+  training: docs/research/r38-r6-1/l02/train-v5.arms.json
+  mechanical: docs/research/r38-r6-1/l02/derived/actual-results.json
+  semantic: docs/research/r38-r6-1/l02/derived/semantic-review.json
+  readme: docs/research/r38-r6-1/README.md#l02-actual-training-and-generation-result-done-2026-12-16
+  drive_archive: gdrive:MT-Pruning/R38-R6.1/L02-v7/r38-r6-1-l02-v7-raw.tar.gz
