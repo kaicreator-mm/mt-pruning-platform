@@ -108,8 +108,10 @@ Z01 Convergence and experience
   logit probes) but failed writing its receipt because the validator did not return
   `kv_generate_sha256`. Recovery source v2 adds the report/receipt fix 29b3cbb0 to the validated
   runtime and output-parent fix; panel v3 binds it with exactly the same content hash
-  `fa7fc598…`. Kvcheck v4 is the next no-replay identity; K128 and the shared R5/R6 generation
-  follow only after a terminal check and receipt.
+  `fa7fc598…`. Kvcheck v4 is `CHAIN_TERMINAL` at 12:39:45Z:
+  `KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for each arm, no divergences, 44 logit probes,
+  13,108 MiB reserved and module hash `bd791fce…`. K128 native generation is running; the
+  shared R5/R6 generation follows it.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -846,4 +848,5 @@ lease.
 | `r38-r6-f01-kvcheck-v1` | First F01 decoder check (11:55:05Z, source d8c8bf03) | `generate_panel` could not create `full/BASE` because its parent `full/` did not exist | rc 4 after 19 s, `CHAIN_FAILED_NO_REPLAY`, no full-prefix or cached output | Create the parent explicitly, with a regression test (1ef3dccf); run a new v2 identity, never replay v1 |
 | `r38-r6-f01-kvcheck-v2` | F01 decoder check on panel v2 (12:05:34Z, source 1ef3dccf) | `grouped expert path validation does not cover this source and model`: the newer source carries the changed R6.1 decoder, before any full-prefix generation | rc 4 after 18 s, `CHAIN_FAILED_NO_REPLAY`, no generation output | New v3 on `r38-r5-b01-source-f01-recovery-v1`: the validated d8c8bf03 runtime plus only the F01 fix and test from 1ef3dccf, recorded in `f01-recovery-source.json`; panel v2's source hashes and content are unchanged |
 | `r38-r6-f01-kvcheck-v3` | F01 decoder check on the validated recovery runtime (12:08:22Z) | The real check passed (`KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for each arm, no divergences, 44 logit probes), then receipt construction raised `KeyError: 'kv_generate_sha256'`: the validator report did not contain that field | `CHAIN_FAILED_NO_REPLAY` after the measurements; `kvcheck.json` is preserved, but no worker receipt or terminal chain | Hash the validated module directly into the report and receipt, with a completion-path regression test (29b3cbb0). Recovery source v2 and panel v3 bind the fix with unchanged row content; run v4, never replay v3 |
+| `r38-r6-f01-kvcheck-v4` | Corrected F01 decoder check on panel v3 (12:27:29Z, source 29b3cbb0) | None: `KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for BASE and B01, no divergences, 44 logit probes | `CHAIN_TERMINAL` at 12:39:45Z after 735.3 s; 13,108 MiB reserved; worker receipt `6c7f1803…`, report `682e9873…`, module `bd791fce…` | The corrected report and receipt bind one another and the validated module. K128 and the shared R5/R6 generation can now run |
 | `r38-r6-f01-panel-v2` | Source authentication for the F01 fix (CPU) | The first new source archive had CRLF shell/text files: Bash rejected the queue, panel v1 rejected the changed source hashes and the contract pin rejected the JSON bytes. The first panel-v2 build then found the unpinned CUDA-venv tokenizer versions | none: no v2 controller claim or batch directory; panel builds stopped before creating their output | Normalize text files to LF, verify the unchanged row builder and contract against the validated source, and build with the existing voxcpm runtime (numpy 2.2.6, tokenizers 0.22.2, transformers 5.12.1). Panel v2 has exactly the v1 content hash `fa7fc598…` and binds the fixed eval-worker source |
