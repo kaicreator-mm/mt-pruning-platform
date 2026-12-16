@@ -91,7 +91,9 @@ Z01 Convergence and experience
 - 2026-12-16: B03 is designed and coded while the B02 arms train (section B03 below): 110
   contrast pairs from the admitted training rows, three arms of 128 updates (plain
   cross-entropy, contrastive margin, DPO against the start model), under the rule fixed
-  there. It starts once B02 has set the R6 current model.
+  there. Preference panel v2 (`5bf84e52…`) is frozen and the CPU preflight of the three arms
+  passes against the real panel and the start B01@128. B03 starts once B02 has set the R6
+  current model.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -423,13 +425,14 @@ are known by construction. The rules take a unit or a number error where the tex
 else one of a time word, an entity or a negation, drawn evenly; else a dropped clause or
 particle; else the translation of another training row added as a sentence. The word lists
 are a lexicon record that stays on V100 and Drive (sha256 `cb0ebd0d…`); every choice is
-seeded from the row's token record, and building twice gives the same panel. A CPU dry run
-on the real rows (no lease, nothing frozen) gave one pair for each of the 110 sources:
+seeded from the row's token record, and building twice gives the same panel. Preference
+panel v2 (sha256 `5bf84e52…`, built on the CPU from source 8c6c7b4a; v1 holds the same pairs
+under the same panel hash, see Attempts) has one pair for each of the 110 sources:
 
 | Category | my-zh | zh-my | The corruption |
 |---|---|---|---|
-| unit | 5 | 2 | the unit after a digit swapped (year and month, hour and minute, kilometre and metre, dollar and kyat) |
-| number | 5 | 13 | the last digit of a number moved one step |
+| unit | 7 | 2 | the unit after a digit swapped (year and month, hour and minute, kilometre and metre, dollar and kyat) |
+| number | 3 | 13 | the last digit of a number moved one step |
 | time | 9 | 3 | a time word replaced (today and tomorrow, first and last, morning and afternoon) |
 | entity | 7 | 2 | a role noun replaced (president and prime minister, doctor and nurse, father and mother, city and village) |
 | negation | 10 | 26 | a negator removed, or a negation put on the final verb or on a modal |
@@ -503,9 +506,17 @@ among them. The experiment decides; a null result closes B03 for this data.
 **Code.** `scripts/r38_r6/b03/`: `contrast_rows.py` (the pairs), `pref_rows.py` (the panel
 and the schedules), `pref_driver.py` (the reference pass, the objectives, and the training
 loop on the skeleton of the B01 stage), `pref_worker.py` (panel, preflight, reference, train
-and generate; the controller stays torch-free) and `queue.sh`. Tests in
-`tests/r38_r6/b03/` (30). The analysis and the selection are written after the arms exist
-and follow the rule above; they do not change it.
+and generate; the controller stays torch-free), `queue.sh`, `analyze_pref.py` (the arms, every
+checkpoint against BASE, against S and against the other arms, plus the gaps of training) and
+`select_pref.py` (the rule above). Tests in `tests/r38_r6/b03/` (40; the loop is exercised on
+a toy model on the V100 CPU, since the Windows host has no torch). The analysis and the
+selection were written before any B03 batch ran.
+
+**Checks before any lease (2026-12-16).** Preference panel v2 and the three schedules: 512
+passes per arm, every pair five times (cross-entropy) or three times (pair arms). The CPU
+preflight of each arm against the real panel and the start B01@128 passes
+(`B03_PREFLIGHT_PASS`: checkpoints 192 and 256, the loaded start reproduces its own probe).
+The queue runs these preflights again before it asks for the lease.
 
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
@@ -542,4 +553,5 @@ lease.
 | `r38-r6-b02-teacher-logprobs-v1` | First capture of the K128 distributions (lease 21:44:57Z, source fb1cd21e) | `the server returned no probability for every generated token` on row 0 after 20 s of GPU work: the pinned llama-server keeps a generated token out of `completion_probabilities` when the text is incomplete UTF-8 after it (40 of the 82 tokens of that row); the capture required one entry per token. A CPU probe before the run had hit a row without such tokens | 20.7 s, no cache written, `CHAIN_FAILED_NO_REPLAY`; the identity is spent and its directory stays on V100 | Entries are aligned to token positions and a position the server leaves out carries the teacher's token alone (904baa9b); the parser was checked on 16 real rows on the CPU; rerun as `r38-r6-b02-teacher-logprobs-v2` |
 | `r38-r6-b02-teacher-logprobs-v2` | Second capture of the K128 distributions (lease 22:00:18Z, source ad9e2219) | All 110 rows captured and the cache written; the batch then failed writing `teacher-logprobs-v100-only.json`: `Out of range float values are not JSON compliant: -inf` (the padding of positions without a distribution) | 532 s of lease, `CHAIN_FAILED_NO_REPLAY`; the identity is spent, its directory and the 110 captures stay on V100 | Padding is `None` (no mass); the per-row record and the cache with its summary are functions and were checked on the 110 saved captures on the CPU (36d226fa); rerun as `r38-r6-b02-teacher-logprobs-v3`, `CHAIN_TERMINAL` |
 | (no batch) | Arms queue after the panel (22:22Z) | The launcher passed the empty WAIT argument on and the queue read it as an arm name: `distill_worker.py controller: error: argument --arm: expected one argument` | none: argparse stopped the controller before any claim | The launcher drops the WAIT from its tail, the queue skips empty words and refuses an unknown arm before any job (96020b99) |
+| `r38-r6-b03-panel-v1` | Preference panel on the CPU, then the preflights of the three arms (2026-12-16, source 7b5d3cdf) | The panel built; its preflight crashed in the worker (`b01_driver` not imported in `preflight`, a `NameError`), caught by the real-data CPU check before any lease | none: CPU only | Import added (8c6c7b4a). The panel pins the hashes of its sources, so it was built again as v2: the same 110 pairs under the same panel hash; the preflights pass |
 | `r38-r6-a02-teacher-v1` | CPU preflight before any lease (source `04d35a5d`) | The preflight mode fell through into the worker and created an empty batch directory before the lease guard stopped it (`shared lease held by another batch`) | none: no controller claim, no lease request, no lease-history record | Fixed in `d9076aac` (the preflight returns); the never-claimed directory was removed and its error log kept on V100 as `r38-r6-a02-teacher-v1.preflight-bug-20261215.worker_error.log` |
