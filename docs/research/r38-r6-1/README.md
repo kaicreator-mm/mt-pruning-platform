@@ -174,7 +174,7 @@ None is launched by the current queue.
 `memory_policy.py`, `memory_runtime.py`, `dev_panel.py`, `memory_worker.py`,
 `analyze_memory.py`, `grapheme_memory.py`, `loop_diagnosis.py`, `loop_worker.py`,
 `loop_generation.py`, `review_memory.py`, `bind_memory_review.py` and `queue.sh` are in
-`scripts/r38_r6_1/`. The 34 torch-free tests cover addressing, gates, panel identity, matched
+`scripts/r38_r6_1/`. The 35 torch-free tests cover addressing, gates, panel identity, matched
 arms, paired analysis, lexical offsets, semantic binding, window selection and eligibility.
 Eight torch tests cover the cached/full-prefix memory path and the 48-block diagnosis and
 conditional-generation paths; they run on the V100 CPU because the Windows host has no torch.
@@ -194,7 +194,9 @@ The raw ALT binding passed all 110 SNT identities and contract hashes (including
 not qualify (one candidate in 40 rows, occurrence 0). zh-my has 32 candidates in 20 of 42 rows,
 target occurrence rate 0.5625 against 0.34375 for the unrelated control (advantage 0.21875)
 and source coverage 0.0568. It passes the fixed gate for a bounded source-hint generation
-comparison. Occurrence is not semantic quality; no hint generation has run yet.
+comparison. The real prompt check passes: my-zh has 16/16 exact fallbacks; zh-my has hints in
+9 of the 16 screening rows (12 hint entries, at most 205 prompt tokens). Occurrence is not
+semantic quality; no hint generation has run yet.
 
 ## Attempts
 
