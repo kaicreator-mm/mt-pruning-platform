@@ -1,0 +1,66 @@
+# R38-R6.1 interim result: implementation and real-file preparation, no actual R6.1 batch yet.
+OUTPUT_LABEL: MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT
+as_of: "2026-12-16"
+status: R61_IMPLEMENTATION_IN_PROGRESS_NO_ACTUAL_BATCH
+completed_nodes: []
+starting_model:
+  selection: "B02/B03 rules first; one checkpoint is then frozen for every R6.1 arm"
+  current_candidate: B01@128
+  base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+  adapter_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+current_best_model:
+  status: "unchanged; no R6.1 candidate has run"
+ngram:
+  completed_experiments: []
+  memory_type: "historical frozen token NGRAM; source/direction/confidence gates implemented; grapheme lexical diagnosis implemented"
+  memory_entries: null
+  memory_size: null
+  trained_parameters: 0
+  optimizer_updates: 0
+  zh_my_quality_delta: null
+  my_zh_quality_delta: null
+  lexical_errors_recovered: null
+  new_errors: null
+  adopted_candidate: null
+loop:
+  completed_experiments: []
+  selected_blocks: [[15, 16], [30, 31]]
+  extra_visits: 1
+  state_adapter: "not trained; L01 diagnosis only"
+  trained_parameters: 0
+  optimizer_updates: 0
+  direct_control_delta: null
+  recurrent_delta: null
+  state_distillation_delta: "NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE"
+  semantic_errors_recovered: null
+  new_errors: null
+  adopted_candidate: null
+joint:
+  ngram_gain: null
+  loop_gain: null
+  joint_gain: null
+  interaction: null
+  best_configuration: "not reached"
+resources:
+  peak_vram: null
+  training_time: "0 s of R6.1 optimizer work"
+  inference_speed: null
+  model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters"
+research:
+  supported_hypotheses: []
+  rejected_hypotheses: []
+  reusable_experience:
+    - "Historical HIER coverage is not NGRAM coverage: rebuild the index from the exact authenticated fit rows and require the HIER rebuild to match first."
+    - "Source, wrapper and target need separate causal segments; confidence failure must fall back to the ordinary decoder exactly."
+    - "Teacher logits are not teacher hidden states; no state-alignment result may be inferred from the B02 capture."
+  remaining_blockers:
+    - "No actual R6.1 GPU batch has run; preflight and real-model checks are pending."
+    - "No admitted POI dictionary or validated Burmese syllable segmenter."
+    - "No aligned teacher hidden-state cache for L03."
+  next_experiments:
+    - "Real-file panel and memory preflights, then the real memory KV check, N01, N02, N03 CPU diagnosis and L01 in the resource-aware queue after the existing work."
+gpu_queue:
+  status: "not launched; will wait for the existing B02/B03/F01 work and one frozen start"
+code_commit: "the commit adding the R6.1 implementation (named in the Issue #30 delivery comment)"
+artifact_commit: null
+drive_archive: null

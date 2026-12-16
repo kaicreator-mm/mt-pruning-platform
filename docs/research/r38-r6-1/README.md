@@ -1,0 +1,177 @@
+# R38-R6.1 — Targeted Loop and N-gram Capability Research
+
+Status: IMPLEMENTATION IN PROGRESS (2026-12-16), before any R6.1 GPU batch. B02/B03 and the
+R6 F01 queue are not interrupted or duplicated. Parent issue #30; parent research R38-R6.
+
+Objective: test whether direction-aware external memory and evidence-selected recurrent state
+correction recover capabilities that ordinary Adapter, curriculum and distillation training
+did not. The two lines are independent; either may end with a documented negative result.
+
+## R00 — inherited evidence and frozen start
+
+Read on 2026-12-16: R5 final result (#30/7746815658), R6 B01 result (#30/7751594327), R4
+actual Loop training (#30/7708750327), expanded N-gram contrast (#30/7701718843), hard
+contrast (#30/7702753140), direction generation (#30/7706029439), and robust state
+experiment (#30/7703460032).
+
+The current start is the R5 candidate B01@128 on K64 Fusion Q4MP (`a196d5a4…`), four-layer
+rank-8 attention-output Adapter (`5306c37f…`, 131,072 parameters). If the B02/B03 selection
+rules adopt a better checkpoint, the R6.1 launch command will name that checkpoint instead.
+One start is then frozen for every R6.1 arm in the batch; it never changes mid-batch.
+
+Historical boundaries retained:
+
+- Bare or unconditional Loop is negative overall; the layer23/rank4 trainable configuration
+  has no independent quality gain and is not repeated.
+- Synthetic recurrent-state gains do not exceed a matched direct control and are not real
+  model evidence.
+- Historical NGRAM has only a small directional signal. One changed zh-my generation is not
+  proof of exact semantic recovery; prompt-wrapper coverage is not source coverage.
+- Existing teacher assets contain token ids and incomplete top-k probabilities, not aligned
+  hidden states. Teacher state alignment is therefore NOT_MEASURED in L01.
+
+## A01 — knowledge gaps versus computation gaps
+
+`dev_panel.py` binds the existing bound semantic review to development rows. Knowledge-gap
+categories include loanwords, terminology, anatomical terms and social roles. The R4 authored
+contrast families provide computation hypotheses: time, negation, scope, numerical reasoning,
+ordinal relations, subject/object relations and multi-clause composition. A family label is
+not a recovery claim. Each diagnosis records what K128, the plain Adapter, memory and Loop
+have actually established; unknown mechanisms remain NOT_ESTABLISHED.
+
+No development reference answer is written into training data or memory. Fresh, retention,
+native200, FINAL_NEW and issue-13 groups are not read.
+
+## A02 — runtime reuse and equivalence
+
+The implementation reuses the frozen K64 blocks, grouped MoE forward, R5 Adapter checkpoint,
+cached decoder, lease and no-replay controller. `kv_generate.py` has a backward-compatible
+post-block hook. The historical Memory residual remains after block 3; R5 attention Adapters
+remain at their own post-o sites. There are no repeated layer visits and no Loop cache slots
+in N01/N02.
+
+Before generation, a real-model batch compares full-prefix and cached decoding for memory OFF,
+prompt memory and source memory, with and without the R5 Adapter. It checks the shortest and
+longest prompt of each direction, 24 steps per row, with logit probes and divergence analysis.
+Memory OFF uses the ordinary KVDecoder. Source/target segments and per-request history are
+explicit; a low-confidence row has an exact ordinary-decoder fallback. No unverified Loop KV
+path is used for quality comparisons.
+
+## A03 — development panels and matched controls
+
+Only revealed development assets are reused:
+
+| Panel | Purpose | Actual design |
+|---|---|---|
+| DEV-K | lexical, terminology, entity knowledge | the fixed 16 R5/R6 generation rows |
+| DEV-C | complex semantics and computation | up to 42 unique R4 authored contrast cases after exact deduplication |
+| DEV-R | ordinary translation retention | the other 16 rows of the revealed 32-row probe |
+
+The source span is located by rendered chat offset mapping and checked against direct chat
+tokenization. R4 sources are read as literal data assignments without executing old drivers.
+Development sources must not overlap ALT110. N02 uses all DEV-K plus 16 DEV-C rows selected
+by deterministic direction/family round-robin (32 rows total). Results are reported by
+direction, panel and semantic family, never only as a pooled average.
+
+## N01 — unchanged memory transfer (no training)
+
+Frozen asset: R4 M02 NGRAM `12.pt` (`baddfb04…`), seed 20261211, 3,147,776 parameters. The
+module and address algorithm are checked by hash. Four arms run on every development row:
+
+```text
+N0 = K64_BASE
+N1 = RECOVERED_K64
+N2 = K64_BASE + EXISTING_NGRAM
+N3 = RECOVERED_K64 + EXISTING_NGRAM
+```
+
+The analysis reports `NGRAM_GAIN_BASE = N2-N0`, `NGRAM_GAIN_RECOVERED = N3-N1`, and their
+interaction separately by direction and family. N01 is transfer diagnosis, not adoption.
+
+## N02 — source-span, direction and confidence gates
+
+On the frozen recovered start and the fixed 32-row screening subset:
+
+| Arm | Mechanism |
+|---|---|
+| N0 | Memory OFF |
+| N1 | Historical prompt memory |
+| N2 | Source-span memory |
+| N3 | Source span + direction gate |
+| N4 | Source span + direction gate + confidence gate |
+
+Prompt, source and target are separate causal segments. Target generation never retrieves
+through the public wrapper or source suffix. The initial direction policy enables memory only
+for zh-my; my-zh remains a separate research control and must be exact OFF for N3/N4.
+
+The confidence features come only from source tokens: collision-safe coverage, longest match,
+matched span, support, retrieval confidence and ambiguity. The fit-time HIER index is not
+misused as NGRAM evidence: the twelve M02 training rows are recovered by token hash from the
+authenticated R5 ALT110 rows, the HIER index must rebuild exactly, and only then is the NGRAM
+2/2/3/3 index built. Fixed thresholds: coverage >= 0.20, confidence >= 0.20, longest match >=
+3, at least two support>=2 positions, ambiguity <= 0.05. Failure is exact memory OFF.
+
+Mechanical expansion eligibility is not semantic adoption. N1/N2 need non-negative paired
+chrF++ in both directions, a positive mean and a decisive improvement without a decisive loss.
+N3/N4 additionally require exact my-zh fallback and read the zh-my direction. Semantic review
+is required before any larger evaluation or adoption.
+
+## N03 — grapheme and lexical memory diagnosis (CPU first)
+
+The 110 admitted ALT rows are recovered from the authenticated R5 panel and checked against
+the contract. NFC normalization uses grapheme clusters with original offset mappings. The R32
+IBM1/grow-diag implementation is reused with at most four units per phrase; candidate entries
+need support >= 3, dominance >= 0.60 and source-occurrence coverage >= 0.25. Entries carry
+source/target candidates, direction, provenance, confidence, ambiguity and embedding identity.
+
+Development references are used only after the table is frozen. Matched-source occurrence is
+compared with an unrelated-source control. Any later hint generation requires at least 20
+matched candidates in at least 8 rows, occurrence rate >= 0.30, matched-minus-unrelated rate
+>= 0.10 and source coverage >= 0.05 in at least one direction. Otherwise N03 ends as
+NO_QUALIFIED_LEXICAL_MEMORY without GPU generation. No unapproved POI dictionary is used.
+There is no validated Burmese syllable segmenter or trained syllable table, so the syllable
+layer is not run. This occurrence diagnostic is not semantic quality evidence.
+
+## L01 — two-window recurrent state diagnosis (no training)
+
+Two windows are fixed from the R38-R2 layer map: [15,16] (historical comparator region, now
+length two) and [30,31] (high my-zh prefill drift and routing evidence). Layer23/rank4 is not
+repeated. On the 32 screening rows, both BASE and the frozen R5 Adapter measure `h0`, `h1`,
+`h2`, one extra visit with the same frozen blocks/Adapter and RoPE positions, target logp and
+margin changes, top-8 routing overlap, and actual block visits (81 and 66 total versus 48).
+
+Teacher hidden-state alignment is NOT_MEASURED because no teacher hidden-state cache exists.
+Raw states stay on the V100. A window/direction becomes an L02 research candidate only with
+relative state delta >= 0.01, positive mean target-logp delta, at least two margin recoveries,
+and harms no greater than recoveries. This teacher-forced gate selects a bounded experiment;
+it is not a quality result. If no window qualifies, the Loop line stops with its full negative
+result.
+
+## Queue and conditional work
+
+`queue.sh` waits for a terminal predecessor and runs CPU preflights, the real memory KV check,
+N01 generation and analysis, N02 generation and analysis, then L01 diagnosis. Every job has a
+new no-replay identity and its own lease; only a busy GPU/lock is retried. A failed chain
+stops the queue. The same frozen start is passed to every job.
+
+N04 trainable Engram and L02 state-delta Loop require positive N02/N03 or L01 evidence. They
+must use zero output initialization, bounded residuals, matched parameter and compute controls,
+and real generation. L03 requires a new, verified teacher-state capture and includes the S1
+direct-Adapter state-distillation control. L04, X01 and X02 are conditional on earlier gains.
+None is launched by the current queue.
+
+## Code and checks before any R6.1 lease
+
+`memory_policy.py`, `memory_runtime.py`, `dev_panel.py`, `memory_worker.py`,
+`analyze_memory.py`, `grapheme_memory.py`, `loop_diagnosis.py`, `loop_worker.py` and `queue.sh`
+are in `scripts/r38_r6_1/`. The 30 torch-free tests cover addressing, gates, panel identity,
+matched arms, paired analysis, lexical offsets, window selection and eligibility. Seven torch
+tests cover the cached/full-prefix memory path and the 48-block diagnosis path; they run on
+the V100 CPU because the Windows host has no torch. No real R6.1 result is claimed here.
+
+## Result reporting
+
+After every actual batch: redacted evidence, an experience record, the result YAML, a Drive
+archive and an Issue #30 comment. Raw bilingual text, token ids, hidden states and hypotheses
+remain on the V100 and Google Drive. GitHub receives hashes, metrics and English descriptions.
+The output label is `MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT`.

@@ -50,7 +50,17 @@ TIE_EPSILON = 0.25  # logit units; about eight float16 steps of a logit near 40
 moe_single_token = fast_moe.grouped_moe
 
 
-def prefill_block(block, x, hook, theta=ROPE_THETA, experts=None):
+def post_block(post, index, x):
+    """Optional post-block residual hook, used by mechanism research without changing K/V."""
+    if post is None:
+        return x
+    y = post(index, x)
+    if y.shape != x.shape or y.dtype != x.dtype or y.device != x.device:
+        raise ValueError('post-block output geometry')
+    return y
+
+
+def prefill_block(block, x, hook, theta=ROPE_THETA, experts=None, post=None, index=None):
     """The pinned block forward, optionally with a post-o pre-residual hook.
 
     Also returns the rotated keys and the values (grouped heads, not repeated) so that
@@ -78,10 +88,12 @@ def prefill_block(block, x, hook, theta=ROPE_THETA, experts=None):
     x = x + (projected if hook is None else hook(projected))
     normed = block.n2(x)
     routed = experts is not None and hasattr(block.mlp, 'router')
-    return x + (experts(block.mlp, normed) if routed else block.mlp(normed)), k, v
+    x = x + (experts(block.mlp, normed) if routed else block.mlp(normed))
+    return post_block(post, index, x), k, v
 
 
-def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA, experts=None):
+def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA, experts=None,
+                 post=None, index=None):
     """One token through the same block, attending to the stored keys and values.
 
     `position` is the absolute index of the token. The stored and new keys and values are
@@ -111,19 +123,22 @@ def decode_block(block, x, keys, values, position, hook, theta=ROPE_THETA, exper
     x = x + (projected if hook is None else hook(projected))
     normed = block.n2(x)
     routed = experts is not None and hasattr(block.mlp, 'router')
-    return x + (experts(block.mlp, normed) if routed else block.mlp(normed)), keys, values
+    x = x + (experts(block.mlp, normed) if routed else block.mlp(normed))
+    return post_block(post, index, x), keys, values
 
 
 class KVDecoder:
     """prefill(prompt_ids, adapter) and step(token) return the next-token logits."""
 
-    def __init__(self, model, layers, *, theta=ROPE_THETA, decode=None, batched_experts=True):
+    def __init__(self, model, layers, *, theta=ROPE_THETA, decode=None, batched_experts=True,
+                 post=None):
         if decode is None:
             from i60_gguf_linear import decode
         self.model, self.layers, self.theta = model, tuple(layers), theta
         self._decode = decode
         self._experts = ((lambda mlp, value: moe_single_token(mlp, value, self._decode))
                          if batched_experts else None)
+        self._post = post
         self.cache, self.position, self.adapter = None, -1, None
         self._stats = {}
 
@@ -152,7 +167,7 @@ class KVDecoder:
             x = self._embed(prompt_ids)
             for index, block in enumerate(self.model.blocks):
                 x, keys, values = prefill_block(block, x, self._hook(index), self.theta,
-                                                self._experts)
+                                                self._experts, post=self._post, index=index)
                 self.cache.append((keys, values))
             logits = self.model.logits(self.model.norm(x[:, -1:]))
         if not bool(torch.isfinite(logits).all()):
@@ -169,7 +184,8 @@ class KVDecoder:
             for index, block in enumerate(self.model.blocks):
                 keys, values = self.cache[index]
                 x, keys, values = decode_block(block, x, keys, values, self.position + 1,
-                                               self._hook(index), self.theta, self._experts)
+                                               self._hook(index), self.theta, self._experts,
+                                               post=self._post, index=index)
                 self.cache[index] = (keys, values)
             logits = self.model.logits(self.model.norm(x))
         seconds = time.monotonic() - started
