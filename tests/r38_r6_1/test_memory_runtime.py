@@ -22,6 +22,8 @@ class FakeMemory:
         scale = (index.float() / 120832.0).mean(-1, keepdim=True)
         return h + 0.2 * scale
 
+    __call__ = forward
+
 
 def residual(mode='prompt', span=None, enabled=True):
     return memory_runtime.MemoryResidual(FakeMemory(), mode=mode, span=span, enabled=enabled, layer=3)
