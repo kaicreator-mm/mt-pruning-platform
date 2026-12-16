@@ -129,7 +129,7 @@ resources:
   inference_speed: "N03 about 2.877 tokens/s; L02 full-prefix R5 0.684, direct 0.687, recurrent 0.660 tokens/s"
   model_size: "K64 GGUF 11,294,002,976 bytes; historical NGRAM has 3,147,776 parameters; each L02 state-delta adapter has 16,384 parameters"
 research:
-  issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7779848309"
+  issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7785165600"
   supported_hypotheses: []
   rejected_hypotheses: []
   experience_assets: [docs/research/r38-r6-1/experience/n03-grapheme-lexical-20261216.yaml, docs/research/r38-r6-1/experience/memory-check-failure-20261216.yaml, docs/research/r38-r6-1/experience/l01-loop-diagnosis-20261216.yaml, docs/research/r38-r6-1/experience/n03-source-hints-20261216.yaml, docs/research/r38-r6-1/experience/l02-state-delta-20261216.yaml]
@@ -160,5 +160,5 @@ gpu_queue:
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
 code_commit: 8744d4b4
-artifact_commit: "the commit that adds the L02 evidence and result records (named in the Issue #30 comment)"
+artifact_commit: fd217f582e50af628773d16a9fe9fb6803074a92
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/L02-v7/r38-r6-1-l02-v7-raw.tar.gz (2,579,597 bytes; sha256 e968fe56ab96753fc9fe339749b664a76079f03cba6622d61825d042a71f7191; md5 221dd789a249ffdba1e4521a755ac31c verified)"
