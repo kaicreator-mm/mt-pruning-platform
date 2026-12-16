@@ -102,7 +102,7 @@ def train_arm(arm, model, adapter, initial, batches, out, start, r5_manifest, ch
         change = math.sqrt(sum(float((parameter.detach() - previous[name]).norm())
                                for name, parameter in state_adapter.named_parameters()))
         up_change = float((state_adapter.up.weight.detach() - previous['up.weight']).norm())
-        if not math.isfinite(change) or change <= 0 or up_change <= 0:
+        if not math.isfinite(change) or (optimizer.param_groups[0]['lr'] > 0 and (change <= 0 or up_change <= 0)):
             raise RuntimeError('L02 adapter did not change its output projection')
         if not all(bool(torch.isfinite(parameter).all()) for parameter in state_adapter.parameters()):
             raise RuntimeError('nonfinite L02 adapter')

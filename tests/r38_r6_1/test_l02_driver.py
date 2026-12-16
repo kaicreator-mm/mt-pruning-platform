@@ -73,6 +73,13 @@ class DriverTests(unittest.TestCase):
                 'c' * 40, 'model')
             self.assertEqual(summary['totals']['optimizer_steps'], 1)
             self.assertEqual(len(summary['checkpoints']), 1)
+            with mock.patch.object(l02_rows, 'learning_rate', return_value=0.0):
+                zero = l02_driver.train_arm(
+                    'direct', model, None, initial, [[{'ids': [0, 0, 0], 'start': 2}]],
+                    Path(tmp) / 'zero', {'sha256': 'start'}, 'd' * 64, lambda: None,
+                    'c' * 40, 'model')
+                self.assertEqual(zero['totals']['optimizer_steps'], 1)
+                self.assertEqual(len(zero['checkpoints']), 1)
 
 
 if __name__ == '__main__':
