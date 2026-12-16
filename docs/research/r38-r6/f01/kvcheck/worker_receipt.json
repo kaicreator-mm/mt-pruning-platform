@@ -1,0 +1,62 @@
+{
+  "arms": {
+    "B01": {
+      "generated_tokens": 175,
+      "identical_rows": 4,
+      "mean_decode_seconds_per_token": 0.30529802246185617,
+      "min_top2_margin": 0.1875,
+      "rows": 4
+    },
+    "BASE": {
+      "generated_tokens": 176,
+      "identical_rows": 4,
+      "mean_decode_seconds_per_token": 0.3060998521472252,
+      "min_top2_margin": 0.046875,
+      "rows": 4
+    }
+  },
+  "batch": "r38-r6-f01-kvcheck-v4",
+  "check_rows": [
+    {
+      "direction": "my-zh",
+      "group": "OMNIL2L:fb9f5fad019f8e5e9d251be7",
+      "start": 88
+    },
+    {
+      "direction": "my-zh",
+      "group": "TICO19:e372a8d68aabd0f1a1ea57a0",
+      "start": 273
+    },
+    {
+      "direction": "zh-my",
+      "group": "OMNIL2L:593f8d8dbf0f032bb50ff73c",
+      "start": 44
+    },
+    {
+      "direction": "zh-my",
+      "group": "TICO19:d571a03e772b19d405b664e1",
+      "start": 72
+    }
+  ],
+  "check_steps": 64,
+  "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+  "divergences": [],
+  "kv_generate_sha256": "bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb",
+  "kvcheck_sha256": "682e9873048852aedb57d1d9799d7e668d43b8e4aec70d15d7963ee0ee2b2560",
+  "logit_probe_steps": 44,
+  "max_abs_logit_diff": 1.259765625,
+  "memory": {
+    "allocated_peak_mib": 12529,
+    "reserved_peak_mib": 13108
+  },
+  "panel_sha256": "fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f",
+  "phase": "kvcheck",
+  "promotion_eligible": false,
+  "seconds": {
+    "cached": 185.31487751900568,
+    "full_B01": 264.9546197239979,
+    "full_BASE": 266.4878636639987
+  },
+  "source_commit": "29b3cbb02dcac8051dfb04dd93275bd1d764a7d9",
+  "status": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL"
+}

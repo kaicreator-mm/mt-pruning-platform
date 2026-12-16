@@ -1,8 +1,8 @@
-# R38-R6 result, interim: nodes R00, A01, A02, A03, B01, B02 and B03 are done.
-# Neither B02 nor B03 replaces the R5 candidate. F01 is running; the gap to K128 is reported as it is.
+# R38-R6 result: R00, A01, A02, A03, B01, B02, B03 and F01 are done.
+# No R6 arm replaces the R5 candidate. F01 measures R6 below K128; R6.1 is separate targeted research.
 OUTPUT_LABEL: MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT
 as_of: "2026-12-16"
-status: R6_IN_PROGRESS_B03_COMPLETE_NO_ARM_IMPROVES_ON_THE_R5_CANDIDATE_F01_RUNNING
+status: R6_F01_COMPLETE_R6_BELOW_ORIGINAL_K128_R6_1_TARGETED_RESEARCH_IN_PROGRESS
 r5_inherited_results:
   candidate: B01 four-layer rank-8 attention-output Adapter at 128 optimizer steps
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
@@ -12,8 +12,14 @@ starting_model:
   name: the R5 candidate (B01@128)
   batch: r38-r5-b01-train-v8
   checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
-completed_nodes: [R00, A01, A02, A03, B01, B02, B03]
-running_nodes: [F01]
+completed_nodes: [R00, A01, A02, A03, B01, B02, B03, F01]
+running_nodes: []
+conditional_nodes:
+  C01_C02: "not run: B02/B03 provide no adopted functional component or expert-recovery evidence"
+  C03_C04: "deferred to the separate R6.1 targeted Loop/Engram line; nothing adopted"
+  D01_D02: "closed for this strategy: no component to compose and two consecutive no-gain training rounds"
+  E01_E02: "not run: the F01 quality gate is unmet; R6 Compressed was not produced"
+  Z01: "pending the separate R6.1 targeted research and its experience records"
 evolution_round:
   round: 3
   node: B03
@@ -85,16 +91,61 @@ quality:
     DPO_stands_against_CE: false
     contrastive_margin_component: false
     DPO_default_component: false
+f01:
+  status: COMPLETE_R6_DOES_NOT_MATCH_OR_EXCEED_ORIGINAL_K128_ON_FRESH_ROWS
+  scope: "LIMITED_INTERNAL_RESEARCH_ONLY; 64 fresh + 32 retention rows; independent LLM research references, not human gold; agent semantic review; formal qualification not established"
+  panel_sha256: fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f
+  r6_model: "exactly R5 B01@128; all 96 outputs and semantic classes identical to R5"
+  fresh_chrfpp:
+    K128: {my_zh: 26.22237838990317, zh_my: 38.955426241689366}
+    K64: {my_zh: 25.479564950928197, zh_my: 35.52048565619779}
+    R6: {my_zh: 24.59630725908698, zh_my: 37.272842979082355}
+  K128_paired_chrfpp_delta_against_R6:
+    fresh: {my_zh: 1.6260711308161881, zh_my: 1.1127667432082284}
+    long: {my_zh: 2.747549943329958, zh_my: 4.56727142870164}
+    decisive: "unknown: native K128 has no per-step margins"
+  fresh_semantic_accuracy:
+    K128: {my_zh: 0.84375, zh_my: 0.90625}
+    K64: {my_zh: 0.71875, zh_my: 0.78125}
+    R6: {my_zh: 0.6875, zh_my: 0.75}
+  fresh_classes:
+    K128: {my_zh: {correct: 27, minor: 5, major: 0}, zh_my: {correct: 29, minor: 2, major: 1}}
+    K64: {my_zh: {correct: 23, minor: 9, major: 0}, zh_my: {correct: 25, minor: 6, major: 1}}
+    R6: {my_zh: {correct: 22, minor: 9, major: 1}, zh_my: {correct: 24, minor: 7, major: 1}}
+  K128_better_same_worse_class_against_R6:
+    fresh_my_zh: [5, 27, 0]
+    fresh_zh_my: [5, 27, 0]
+    long_my_zh: [5, 7, 0]
+    long_zh_my: [6, 6, 0]
+  all_96_semantic_accuracy:
+    K128: {my_zh: 0.8333333333333334, zh_my: 0.9166666666666666}
+    K64: {my_zh: 0.6875, zh_my: 0.7708333333333334}
+    R6: {my_zh: 0.6666666666666666, zh_my: 0.75}
+  long_semantic_accuracy:
+    K128: {my_zh: 0.9166666666666666, zh_my: 1.0}
+    K64: {my_zh: 0.5, zh_my: 0.5}
+    R6: {my_zh: 0.5, zh_my: 0.5}
+  retention_tico19:
+    K128: {my_zh: {rows: 6, correct: 5, major: 0}, zh_my: {rows: 4, correct: 4, major: 0}}
+    K64: {my_zh: {rows: 6, correct: 2, major: 1}, zh_my: {rows: 4, correct: 0, major: 2}}
+    R6: {my_zh: {rows: 6, correct: 2, major: 1}, zh_my: {rows: 4, correct: 0, major: 3}}
+  unique_outputs_reviewed: 256
+  identical_output_links: 128
+  disagreements_with_mechanical_facts: 15
+  not_accessed: [NATIVE200_PROTECTED, FINAL_NEW_PROTECTED, ISSUE_13_PROTECTED, UNBOUND_TICO19_CANDIDATES]
+  feedback_to_training: none
+  r6_compressed: "not produced: E01 quality gate unmet"
 architecture:
   expert_configuration: "K64 Fusion (pruned Hy-MT3-30B, Q4MP GGUF, 11,294,002,976 bytes), unchanged"
   adapter_configuration: "four-layer rank-8 attention-output Adapter, 131,072 parameters, at 128 optimizer steps (the R5 candidate)"
   loop_configuration: none
   engram_configuration: none
 resources:
-  model_size: {k64_gguf_bytes: 11294002976, adapter_checkpoint_bytes: 1632816, k128_teacher_gguf_bytes: 18236702240}
-  peak_vram: "13580 MiB reserved on the B03 DPO grouped expert path; B02 peak 13150 MiB"
+  model_size: {k64_gguf_bytes: 11294002976, adapter_checkpoint_bytes: 1632560, k128_teacher_gguf_bytes: 18236702240}
+  peak_vram: "13580 MiB reserved on the B03 DPO grouped expert path; B02 peak 13150 MiB; F01 generation 13116 MiB"
   training_time: "B02 51,262.38 s across four arms; B03 38,390.72 s across three arms (12,890.01 CE, 12,759.88 margin, 12,740.82 DPO)"
-  inference_speed: "about 2.9 generated tokens per second with the cached decoder on the V100"
+  inference_speed: "F01: native K128 24.12/24.24 tokens/s; cached K64 2.51/3.03 and R5/R6 2.49/3.02 my-zh/zh-my (not like-for-like runtimes)"
+  f01_evaluation_time: "kvcheck 735.311 s; K128 chain 433.790 s (399.635 s measured generation); R5/R6 chain 4378.241 s (BASE 2197.921 s, adapter 2159.935 s)"
 conclusion:
   supported_hypotheses:
     - "H-R2: the reference-only control does not improve on S"
@@ -105,6 +156,7 @@ conclusion:
     - "Plain cross-entropy on the preference pairs improves on S"
     - "Contrastive margin improves on S or stands against plain cross-entropy"
     - "Bounded DPO improves on S or stands against plain cross-entropy"
+    - "R6 matches or exceeds original K128 on F01 fresh rows"
   retained_components: ["the R5 Adapter at 128 optimizer steps"]
   removed_components: ["the four B02 arm checkpoints and three B03 arm checkpoints (not adopted)", "contrastive margin and DPO as default components"]
   what_was_learned:
@@ -112,15 +164,18 @@ conclusion:
     - "The reference-only arm moves teacher-forced NLL further down than the distillation arms, but that does not translate into generation gains."
     - "The start model already ranks 109/110 chosen translations above their corruptions by normalized mean log-probability; this preference panel has limited ordering headroom."
     - "Margin's numerical zh-my chrF++ gain has zero decisive improvements and is not adopted. Neither margin nor DPO stands against plain CE."
+    - "F01 rejects the goal on fresh rows: K128 leads R6 by paired chrF++ 1.626071 my-zh and 1.112767 zh-my and by five correct outputs per direction, with no fresh row where R6 has the better class."
+    - "R6's fresh zh-my gain over K64 does not imply a semantic or K128 win. TICO19 remains weak: R6 has 2/6 correct my-zh and 0/4 correct zh-my."
+    - "R6 Compressed is not produced because the F01 quality gate is unmet; composition stops after B02/B03 supply no adopted component and two no-gain rounds."
     - "A host-interrupted chain can be recovered from verified checkpoints and reload evidence, never by replaying the failed identity or blind continuation."
   next_experiments:
-    - "R38-R6 F01 on the existing independent Fresh and Retention assets; protected Final sets remain unopened and no F01 result returns to training."
-    - "R38-R6.1 N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 only on positive evidence."
+    - "R38-R6.1 recover the failed memory check, then N01/N02, conditional N03 hint generation and L01 from the unchanged frozen start; N04/L02 only on positive evidence."
+    - "No F01 output or judgment returns to training; protected Final sets remain unopened."
 issue_comment: "https://github.com/kaicreator-mm/mt-pruning-platform/issues/30#issuecomment-7769690370"
 experience_assets:
-  readme: docs/research/r38-r6/README.md#b03-result--contrastive-margin-and-bounded-dpo-done-2026-12-16
-  experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml, docs/research/r38-r6/experience/b03-preference-20261216.yaml]
-  evidence: [docs/research/r38-r6/b02/arms, docs/research/r38-r6/b03/arms, docs/research/r38-r6/a01]
+  readme: docs/research/r38-r6/README.md#f01-result--independent-research-evaluation-done-2026-12-16
+  experience: [docs/research/r38-r6/experience/b02-distillation-20261216.yaml, docs/research/r38-r6/experience/b03-preference-20261216.yaml, docs/research/r38-r6/experience/f01-independent-evaluation-20261216.yaml]
+  evidence: [docs/research/r38-r6/b02/arms, docs/research/r38-r6/b03/arms, docs/research/r38-r6/f01, docs/research/r38-r6/a01]
 code_commit:
   training: 96020b99bd0b7d87de191e12f682dd43b5db61f5
   preference_training: 5df213a2b9b27608ecb798e19fad25593d382701
@@ -129,11 +184,16 @@ code_commit:
   preference_analysis_correction: 07bc4e565b35b90f6bb76e71ec51358bdf1ca457
   generation_wrapper: 865cd8fd3782307f792c89aaa0c618622a5ac988
   moecheck: d3db2bf95340564367f0c191a068244385576dce
-artifact_commit: adf3b1bae2a5401b080209bebaafe6e54f60f3d1
-drive_archive: "gdrive:MT-Pruning/R38-R6/B03-arms-v1/r38-r6-b03-arms-v1-raw.tar.gz (18,866,799 bytes, sha256 57b0c6b9e873ee081073d27ffd932a83f10d7d4c2c58e65b580aa711c989f2a8, md5 216a78bca2b26ac8d5f2c0f73db07655 verified)"
+  f01_output_parent: 1ef3dccf58ffeb14e50c5d9753fca019fa82974d
+  f01_kvcheck_receipt: 29b3cbb02dcac8051dfb04dd93275bd1d764a7d9
+  f01_analysis_schema: 6cff1bde7212a091fe21176cb59ad732897190aa
+  f01_review_sheet: 6b5a2abe823094d4f7fa8d818b47a4ce48bedc77
+artifact_commit: "the commit that adds docs/research/r38-r6/f01 and the F01 result records (named in the Issue #30 comment)"
+drive_archive: "gdrive:MT-Pruning/R38-R6/F01-v1/r38-r6-f01-v1-raw.tar.gz (4,833,788 bytes, sha256 c0deb6f3a18aa5836c585f9099f2cf6907d8cc09e6eda3b18534c666e2dc799f, md5 316b38ea62307fc5e655c95a145dc918 verified)"
 remaining_blockers:
-  - "No independent quality set has been evaluated yet; all current numbers are development-only."
-  - "16 development rows and one seed: no significance claim."
-  - "The constructed preference errors do not match the seven persistent content-word and entity failures; the start already orders almost all pairs correctly."
+  - "F01 is limited internal research evidence, not formal qualification; protected Final sets remain unopened and no F01 result returns to training."
+  - "16 development rows and one seed guided adoption but support no significance claim; F01 has 96 rows and small 6/4-row TICO19 groups."
+  - "R6 remains below K128 on fresh rows: paired chrF++ -1.626071 my-zh and -1.112767 zh-my, with five fewer correct outputs per direction."
+  - "The constructed preference errors did not match the persistent content-word and entity failures; F01 also shows wrong years, durations, organs and event structure."
   - "The teacher's distribution is incomplete at multi-byte positions and nearly one-hot where present."
-  - "No R6 arm has improved on the R5 candidate; the gap to K128 remains 2.651 my-zh and 1.332 zh-my on the 16 development rows."
+  - "R6.1 memory-check v1 ended MEMORY_KV_CHECK_FAILED before N01/N02/N03/L01; recovery must use its actual report and a new identity."

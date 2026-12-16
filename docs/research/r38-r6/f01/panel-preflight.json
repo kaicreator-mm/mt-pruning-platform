@@ -1,0 +1,169 @@
+{
+  "binding": {
+    "cap_rule": "min(384, max(64, reference_tokens + 48))",
+    "contract": {
+      "path": "docs/research/r38-r1/a01/final-research-contract.json",
+      "sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0"
+    },
+    "csv": {
+      "path": "r38-r1-a01-data-v1/burmese-chinese.csv",
+      "sha256": "4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82"
+    },
+    "eos": 120025,
+    "projection_sha256": "ce3fbcfe41fac0837afb2a1ca5019212a8ce182a9aea51e2fd5562c2dfd32da8",
+    "request_spec": {
+      "path": "r38-r1-a01-quota-v1/request-spec.json",
+      "sha256": "d7ada97740674b58aac9aaa75709915e66df156ebd7af16c32cdf0957921e2e4"
+    },
+    "tokenizer": {
+      "corpus_py_sha256": "5d536eaa8cd5e1a1b6798dbc89469349033ede228b083f88ef0bbd95b1c3d183",
+      "host_path": "/home/cc/.cache/mt-pruning/hf_home/hub/models--tencent--Hy-MT3-30B-A3B/snapshots/08ae9acea91abe265c6236e757e49d8851e1ce06",
+      "tokenizer_config_sha256": "3b5adc69f617f4999e636a53f0024aaded19d0b1830d2c8b4ac43b7af044fd7f",
+      "tokenizer_json_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7"
+    },
+    "versions": {
+      "numpy": "2.2.6",
+      "tokenizers": "0.22.2",
+      "transformers": "5.12.1"
+    }
+  },
+  "groups_shared_with_training_or_development_panels": 0,
+  "not_read": [
+    "NATIVE200_PROTECTED",
+    "FINAL_NEW_PROTECTED",
+    "ISSUE_13_PROTECTED",
+    "UNBOUND_TICO19_CANDIDATES"
+  ],
+  "panel_sha256": "fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f",
+  "roles": {
+    "fresh": 64,
+    "retention": 32
+  },
+  "scope": "R38_R6_F01_LIMITED_INTERNAL_RESEARCH_ONLY_NOT_INDEPENDENT_QUALIFICATION",
+  "source_commit": "29b3cbb02dcac8051dfb04dd93275bd1d764a7d9",
+  "source_hashes": {
+    "eval_rows.py": "d54aef4305d77f89c28afa11378028f81782bd143d1b8cb4a3d290b7ea837524",
+    "eval_worker.py": "c709b062da52471b33aa75243e6f2c0385b44e9aa68b60fa149251ae34dafc77"
+  },
+  "status": "R38_R6_F01_PANEL_PASS",
+  "summary": {
+    "caps": {
+      "100": 1,
+      "110": 1,
+      "112": 1,
+      "114": 1,
+      "115": 1,
+      "116": 1,
+      "117": 1,
+      "118": 2,
+      "119": 2,
+      "120": 2,
+      "122": 2,
+      "123": 1,
+      "126": 1,
+      "127": 2,
+      "130": 2,
+      "134": 1,
+      "137": 1,
+      "138": 2,
+      "139": 1,
+      "142": 1,
+      "152": 1,
+      "154": 1,
+      "156": 1,
+      "161": 1,
+      "163": 1,
+      "165": 1,
+      "169": 1,
+      "171": 1,
+      "179": 2,
+      "181": 1,
+      "187": 1,
+      "193": 1,
+      "204": 1,
+      "205": 1,
+      "206": 1,
+      "221": 1,
+      "302": 1,
+      "307": 1,
+      "308": 1,
+      "64": 34,
+      "65": 2,
+      "66": 1,
+      "67": 7,
+      "70": 1,
+      "73": 1,
+      "74": 1,
+      "82": 1,
+      "95": 1
+    },
+    "check_rows": [
+      {
+        "corpus": "OmniL2L",
+        "direction": "my-zh",
+        "group": "OMNIL2L:fb9f5fad019f8e5e9d251be7",
+        "reference_tokens": 9,
+        "role": "fresh",
+        "start": 88
+      },
+      {
+        "corpus": "TICO19",
+        "direction": "my-zh",
+        "group": "TICO19:e372a8d68aabd0f1a1ea57a0",
+        "reference_tokens": 34,
+        "role": "retention",
+        "start": 273
+      },
+      {
+        "corpus": "OmniL2L",
+        "direction": "zh-my",
+        "group": "OMNIL2L:593f8d8dbf0f032bb50ff73c",
+        "reference_tokens": 74,
+        "role": "fresh",
+        "start": 44
+      },
+      {
+        "corpus": "TICO19",
+        "direction": "zh-my",
+        "group": "TICO19:d571a03e772b19d405b664e1",
+        "reference_tokens": 254,
+        "role": "retention",
+        "start": 72
+      }
+    ],
+    "per_group": {
+      "fresh:my-zh:OmniL2L": {
+        "prompt_tokens_max": 168,
+        "reference_tokens_max": 22,
+        "rows": 32
+      },
+      "fresh:zh-my:OmniL2L": {
+        "prompt_tokens_max": 65,
+        "reference_tokens_max": 156,
+        "rows": 32
+      },
+      "retention:my-zh:OmniL2L": {
+        "prompt_tokens_max": 248,
+        "reference_tokens_max": 25,
+        "rows": 10
+      },
+      "retention:my-zh:TICO19": {
+        "prompt_tokens_max": 273,
+        "reference_tokens_max": 34,
+        "rows": 6
+      },
+      "retention:zh-my:OmniL2L": {
+        "prompt_tokens_max": 58,
+        "reference_tokens_max": 173,
+        "rows": 12
+      },
+      "retention:zh-my:TICO19": {
+        "prompt_tokens_max": 72,
+        "reference_tokens_max": 260,
+        "rows": 4
+      }
+    },
+    "prompt_plus_cap_max": 380,
+    "rows": 96
+  }
+}

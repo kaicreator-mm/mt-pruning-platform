@@ -1,6 +1,6 @@
 # R38-R6 — Error-Driven Model Specialization and Evolution
 
-Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02 and B03 are done; neither B02 nor B03 improves on S, which remains B01@128. F01 is running. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
+Status: IN PROGRESS (2026-12-16): A02, A03/B01, B02, B03 and F01 are done; R6 remains B01@128 and is below K128 on F01. R6.1 is recovering its first memory check. Parent issue #30; predecessor R38-R5 (`docs/research/r38-r5`).
 Prerequisite from the task: R5 finishes first and no parallel R6 training task is started.
 If R5 ends without a positive candidate, R6 does not assume its success and follows the
 error-diagnosis and targeted-recovery branch.
@@ -102,16 +102,14 @@ Z01 Convergence and experience
   fresh and retention rows of the research contract, K128 through the native server, K64 and
   the best checkpoints through the cached decoder, mechanical metrics and a bound review,
   under the rule fixed there. The rows were rebuilt once on the CPU: 96 bound.
-- F01 execution: the first waiter named a nonexistent DPO receipt and never started a job.
-  Kvcheck v1 failed on a missing full-prefix output parent; v2 failed the grouped-source guard.
-  V3 completed `KV_CACHE_TOKEN_IDENTICAL_ON_PANEL` (4/4 rows for both arms, no divergences, 44
-  logit probes) but failed writing its receipt because the validator did not return
-  `kv_generate_sha256`. Recovery source v2 adds the report/receipt fix 29b3cbb0 to the validated
-  runtime and output-parent fix; panel v3 binds it with exactly the same content hash
-  `fa7fc598…`. Kvcheck v4 is `CHAIN_TERMINAL` at 12:39:45Z:
-  `KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for each arm, no divergences, 44 logit probes,
-  13,108 MiB reserved and module hash `bd791fce…`. K128 native generation is running; the
-  shared R5/R6 generation follows it.
+- F01 execution and evaluation are complete. Kvcheck v4 is `CHAIN_TERMINAL` and token-identical
+  on all check rows; K128 finished in 433.8 s and the shared R5/R6 generation finished in
+  4,378.2 s. Derived v2 preserves all row records and the complete authored review is bound.
+  R6 remains B01@128 and is below K128 on fresh rows: paired chrF++ -1.626071 my-zh and
+  -1.112767 zh-my, with five fewer correct outputs per direction. Full results are below.
+- R6.1 started after the F01 student receipt. Its `r38-r6-1-memory-check-v1` wrote a 28-row
+  report but ended `MEMORY_KV_CHECK_FAILED`; the queue stopped before N01/N02/N03 generation or
+  L01. The failed identity is preserved and recovery is pending. This does not change F01.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -804,6 +802,125 @@ to 308; the longest prompt 273 tokens; the longest prompt plus cap 380 of the 20
 context. Estimated lease time: the decoder check about 45 minutes, K128 about 15, one
 generation with BASE about 70.
 
+## F01 result — independent research evaluation (done 2026-12-16)
+
+**Outcome: R6 does not match or exceed the original K128 on the fresh rows in either
+direction.** R6 best is exactly the R5 B01@128 checkpoint; all 96 outputs and all semantic
+classes are identical. On fresh rows, K128 leads R6 by paired chrF++ 1.626071 my-zh and
+1.112767 zh-my, and has five more correct outputs per direction (with no fresh row where R6
+has the better semantic class). This is a measured failure to reach the goal, not a success
+under a changed evaluation rule. R6 Compressed was not produced because E01's quality gate is
+unmet.
+
+The scope is `LIMITED_INTERNAL_RESEARCH_ONLY`: 64 fresh and 32 retention evaluation rows,
+independent LLM research references rather than human gold, and an authored agent review
+(Chinese high confidence, Burmese moderate). Formal qualification is not established.
+Protected native200, FINAL_NEW and issue-13 assets and unbound TICO19 candidates were not read.
+
+### Quality by direction and group
+
+Values are my-zh / zh-my. Semantic accuracy is the correct share; severe error is the major
+share. Burmese counts are natural / awkward / broken. R5 best and R6 best are the same system.
+
+| System | Rows | chrF++ | semantic accuracy | key facts kept | severe error | Burmese natural / awkward / broken |
+|---|---|---|---|---|---|---|
+| Original K128 | fresh | 26.22 / 38.96 | 84.4% / 90.6% | 100% / 96.9% | 0.0% / 3.1% | 29 / 1 / 2 |
+| Original K64 | fresh | 25.48 / 35.52 | 71.9% / 78.1% | 100% / 93.8% | 0.0% / 3.1% | 25 / 5 / 2 |
+| R5 best = R6 best | fresh | 24.60 / 37.27 | 68.8% / 75.0% | 100% / 93.8% | 3.1% / 3.1% | 28 / 2 / 2 |
+| Original K128 | all 96 | 26.57 / 39.87 | 83.3% / 91.7% | 97.9% / 97.9% | 2.1% / 2.1% | 44 / 2 / 2 |
+| Original K64 | all 96 | 24.20 / 37.22 | 68.8% / 77.1% | 95.8% / 89.6% | 4.2% / 6.2% | 37 / 8 / 3 |
+| R5 best = R6 best | all 96 | 24.45 / 37.84 | 66.7% / 75.0% | 97.9% / 89.6% | 6.2% / 8.3% | 40 / 5 / 3 |
+| Original K128 | long | 26.52 / 41.84 | 91.7% / 100% | 100% / 100% | 0.0% / 0.0% | 12 / 0 / 0 |
+| Original K64 | long | 20.90 / 38.38 | 50.0% / 50.0% | 91.7% / 66.7% | 8.3% / 16.7% | 8 / 4 / 0 |
+| R5 best = R6 best | long | 23.77 / 37.27 | 50.0% / 50.0% | 100% / 66.7% | 16.7% / 25.0% | 8 / 4 / 0 |
+
+Correct / minor / major on fresh rows is 27 / 5 / 0 my-zh and 29 / 2 / 1 zh-my for K128,
+against 22 / 9 / 1 and 24 / 7 / 1 for R6. Across all 96 rows, K128 has 40 / 7 / 1 and
+44 / 3 / 1, K64 has 33 / 13 / 2 and 37 / 8 / 3, and R6 has 32 / 13 / 3 and 36 / 8 / 4.
+The long group is only the twelve longest sentence-level prompts per direction, not a
+long-document evaluation.
+
+### Retention and corpus/domain groups
+
+| System | Role and corpus | Rows my-zh / zh-my | chrF++ my-zh / zh-my | semantic accuracy my-zh / zh-my | severe error my-zh / zh-my |
+|---|---|---|---|---|---|
+| Original K128 | retention OmniL2L | 10 / 12 | 22.64 / 40.23 | 80.0% / 91.7% | 10.0% / 0.0% |
+| Original K64 | retention OmniL2L | 10 / 12 | 19.93 / 40.26 | 80.0% / 100% | 10.0% / 0.0% |
+| R5 best = R6 best | retention OmniL2L | 10 / 12 | 20.16 / 38.83 | 80.0% / 100% | 10.0% / 0.0% |
+| Original K128 | retention TICO19 | 6 / 4 | 35.00 / 46.09 | 83.3% / 100% | 0.0% / 0.0% |
+| Original K64 | retention TICO19 | 6 / 4 | 24.51 / 41.71 | 33.3% / 0.0% | 16.7% / 50.0% |
+| R5 best = R6 best | retention TICO19 | 6 / 4 | 30.81 / 39.36 | 33.3% / 0.0% | 16.7% / 75.0% |
+
+The small TICO19 groups (six my-zh and four zh-my rows) show a direction and a domain
+weakness, not a statistical estimate. R6's severe TICO19 errors include wrong years and
+durations, a wrong curfew extent, and unintelligible medication names. The ordinary retention
+OmniL2L classes are strong for both K64 and R6, but that does not close the fresh or TICO19 gap.
+
+### Paired chrF++ and reviewed class comparisons
+
+| Candidate against | Rows | paired chrF++ my-zh | paired chrF++ zh-my | improved / worsened / same output | decisive |
+|---|---|---:|---:|---|---|
+| K128 against R6 | fresh | +1.626071 | +1.112767 | 37 / 20 / 0 | unknown: native run has no per-step margins |
+| K128 against R6 | long | +2.747550 | +4.567271 | 21 / 3 / 0 | unknown |
+| R6 against K64 | fresh | -0.883258 | +2.326382 | 23 / 17 / 21 | my-zh 3 / 3, zh-my 7 / 4 won / lost |
+| R6 against K64 | long | +2.869478 | -1.108586 | 8 / 10 / 6 | my-zh 2 / 1, zh-my 0 / 2 won / lost |
+| R6 against R5 | all 96 | +0.000000 | +0.000000 | 0 / 0 / 96 | 0 / 0 |
+
+K128 has a better reviewed class than R6 on 5 / 27 / 0 (better / same / worse) fresh my-zh
+rows and 5 / 27 / 0 fresh zh-my rows. On long rows the comparisons are 5 / 7 / 0 and
+6 / 6 / 0. K128 also wins the paired chrF++ comparison on long rows by 2.747550 my-zh and
+4.567271 zh-my. R6's mechanical improvement over K64 in fresh zh-my does not become a win
+against K128 and does not imply better semantic classes.
+
+The bound review has 15 listed disagreements with mechanical digit facts. Four are correct
+K128 TICO19 outputs whose digit script/format differs mechanically from the reference. The
+others are major semantic errors even though digits happen to match; fruit, animal, organ,
+and event errors are not made safe by correct numbers. Latin-entity flags likewise penalize
+some correct Chinese name translations and are reported separately from reviewed entity
+meaning. The complete disagreements are retained in `semantic-review.json`.
+
+### Model size, memory, termination and throughput
+
+| System | Size (bytes) | Runtime | Reserved memory | Seconds on 96 rows | tokens/s my-zh / zh-my |
+|---|---|---|---|---:|---|
+| Original K128 | 18,236,702,240 | pinned native llama.cpp, greedy | not measured by the Python receipt; server props retained | 400 | 24.12 / 24.24 |
+| Original K64 | 11,294,002,976 | Python cached decoder, validated on panel v3 | 13,116 MiB | 2,198 | 2.51 / 3.03 |
+| R5 best = R6 best | 11,294,002,976 + 1,632,560 | same K64 plus B01@128 | 13,116 MiB | 2,160 | 2.49 / 3.02 |
+
+These runtimes are not a like-for-like speed benchmark. Kvcheck v4 separately used 13,108 MiB
+and proved 4/4 token-identical rows for BASE and B01, with no divergences and 44 logit probes.
+K128 had two capped zh-my outputs and K64/R5 three; no my-zh output was capped. The review
+distinguishes semantically complete capped text from text truncated mid-word.
+
+### Recovery and analysis record
+
+- A stale waiter used a nonexistent DPO receipt name and never started a job. Kvcheck v1 failed
+  on the missing `full/` parent (fixed in 1ef3dccf); v2 failed the grouped-source guard. V3's
+  real check passed but its receipt lacked `kv_generate_sha256` (fixed in 29b3cbb0). V4 is the
+  terminal check used here. No failed identity was replayed.
+- Panel v1/v2/v3 have exactly the same 96-row content hash
+  `fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f`; each new version only
+  authenticates the corrected source. Recovery source v2 is the validated d8c8bf03 runtime plus
+  the two F01 fixes, recorded in `f01-recovery-source-v2.json`.
+- Derived v1 computed the mechanical scores but overwrote row records with their count. Derived
+  v2 preserves the records and adds `row_count` (6cff1bde), with exactly the same scores. A
+  review-sheet placeholder error was fixed in 6b5a2abe before any judgment was authored.
+- All 32 F01 tests pass. The authored review covers all 256 unique outputs; 128 identical-output
+  links (including R6=R5) were bound by text hash. No semantic class was inferred from a link.
+
+### Evidence and archive
+
+- GitHub: `docs/research/r38-r6/f01/` (12 redacted files): panel preflight, kvcheck report and
+  receipts, K128 receipt and server props, student generation receipt, mechanical results,
+  bound semantic review and recovery-source record. Experience:
+  `experience/f01-independent-evaluation-20261216.yaml`.
+- Google Drive: `MT-Pruning/R38-R6/F01-v1/r38-r6-f01-v1-raw.tar.gz`
+  (4,833,788 bytes, sha256 `c0deb6f3a18aa5836c585f9099f2cf6907d8cc09e6eda3b18534c666e2dc799f`,
+  md5 `316b38ea62307fc5e655c95a145dc918`, verified against the Drive copy). It includes all
+  panel/check attempts, K128 and student generation, both derived versions, the authored
+  judgments and mark chunks, and recovery manifests. Raw text and token-level records remain
+  only in this V100/Drive evidence path.
+
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
 One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
@@ -850,3 +967,5 @@ lease.
 | `r38-r6-f01-kvcheck-v3` | F01 decoder check on the validated recovery runtime (12:08:22Z) | The real check passed (`KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for each arm, no divergences, 44 logit probes), then receipt construction raised `KeyError: 'kv_generate_sha256'`: the validator report did not contain that field | `CHAIN_FAILED_NO_REPLAY` after the measurements; `kvcheck.json` is preserved, but no worker receipt or terminal chain | Hash the validated module directly into the report and receipt, with a completion-path regression test (29b3cbb0). Recovery source v2 and panel v3 bind the fix with unchanged row content; run v4, never replay v3 |
 | `r38-r6-f01-kvcheck-v4` | Corrected F01 decoder check on panel v3 (12:27:29Z, source 29b3cbb0) | None: `KV_CACHE_TOKEN_IDENTICAL_ON_PANEL`, 4/4 rows for BASE and B01, no divergences, 44 logit probes | `CHAIN_TERMINAL` at 12:39:45Z after 735.3 s; 13,108 MiB reserved; worker receipt `6c7f1803…`, report `682e9873…`, module `bd791fce…` | The corrected report and receipt bind one another and the validated module. K128 and the shared R5/R6 generation can now run |
 | `r38-r6-f01-panel-v2` | Source authentication for the F01 fix (CPU) | The first new source archive had CRLF shell/text files: Bash rejected the queue, panel v1 rejected the changed source hashes and the contract pin rejected the JSON bytes. The first panel-v2 build then found the unpinned CUDA-venv tokenizer versions | none: no v2 controller claim or batch directory; panel builds stopped before creating their output | Normalize text files to LF, verify the unchanged row builder and contract against the validated source, and build with the existing voxcpm runtime (numpy 2.2.6, tokenizers 0.22.2, transformers 5.12.1). Panel v2 has exactly the v1 content hash `fa7fc598…` and binds the fixed eval-worker source |
+| `r38-r6-f01-derived-v1` | First mechanical analysis on V100 CPU | Scores were computed, but `rows=len(rows)` overwrote the derived row-record list with an integer, so the review binder and skeleton could not consume it | CPU only; the malformed derived directory is preserved | Store `row_count` separately and preserve the list (6cff1bde). Derived v2 has exactly the same scores and is the analysis used for review |
+| (no batch) | First F01 review-sheet call (CPU) | The header had one extra format placeholder and stopped before printing a row | none: no judgment had been authored | Factor and test `header()` (6b5a2abe); all 96 rows were then printed and all 256 unique outputs reviewed |

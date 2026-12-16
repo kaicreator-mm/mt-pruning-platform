@@ -1,0 +1,124 @@
+{
+  "batch": "r38-r6-f01-k128-v1",
+  "panel_sha256": "fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f",
+  "phase": "k128",
+  "promotion_eligible": false,
+  "raw_sha256": "c0bdadbe8330d700631fb3c84aa040c9769d08cbb2f5c781834a26fa57a2eff7",
+  "rows": 96,
+  "scope": "R38_R6_F01_LIMITED_INTERNAL_RESEARCH_ONLY_NOT_INDEPENDENT_QUALIFICATION",
+  "seconds": 399.63510074600345,
+  "source_commit": "29b3cbb02dcac8051dfb04dd93275bd1d764a7d9",
+  "summary": {
+    "all": {
+      "capped": 2,
+      "chrfpp_mean": 33.22069791240137,
+      "eos": 94,
+      "generated_tokens": 6433,
+      "generation_tokens_per_second": 24.226920127376893,
+      "number_errors": 4,
+      "rows": 96
+    },
+    "by_group": {
+      "fresh:my-zh:OmniL2L": {
+        "capped": 0,
+        "chrfpp_mean": 26.222378389903167,
+        "eos": 32,
+        "generated_tokens": 443,
+        "generation_tokens_per_second": 24.046342676124524,
+        "number_errors": 0,
+        "rows": 32
+      },
+      "fresh:zh-my:OmniL2L": {
+        "capped": 2,
+        "chrfpp_mean": 38.95542624168936,
+        "eos": 30,
+        "generated_tokens": 3393,
+        "generation_tokens_per_second": 24.374331807110806,
+        "number_errors": 0,
+        "rows": 32
+      },
+      "retention:my-zh:OmniL2L": {
+        "capped": 0,
+        "chrfpp_mean": 22.640077887728737,
+        "eos": 10,
+        "generated_tokens": 149,
+        "generation_tokens_per_second": 24.331233988741666,
+        "number_errors": 0,
+        "rows": 10
+      },
+      "retention:my-zh:TICO19": {
+        "capped": 0,
+        "chrfpp_mean": 35.0008960367258,
+        "eos": 6,
+        "generated_tokens": 119,
+        "generation_tokens_per_second": 24.153368613489068,
+        "number_errors": 0,
+        "rows": 6
+      },
+      "retention:zh-my:OmniL2L": {
+        "capped": 0,
+        "chrfpp_mean": 40.227768030788106,
+        "eos": 12,
+        "generated_tokens": 1395,
+        "generation_tokens_per_second": 24.270400868208778,
+        "number_errors": 0,
+        "rows": 12
+      },
+      "retention:zh-my:TICO19": {
+        "capped": 0,
+        "chrfpp_mean": 46.0894699781179,
+        "eos": 4,
+        "generated_tokens": 934,
+        "generation_tokens_per_second": 23.71978612879605,
+        "number_errors": 4,
+        "rows": 4
+      }
+    }
+  },
+  "system": {
+    "binary_sha256": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f",
+    "model_bytes": 18236702240,
+    "model_path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+    "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+    "name": "Original K128, Q4_K_M native llama.cpp, greedy (temp 0, top-k 1)",
+    "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+    "server_command": [
+      "/home/cc/.cache/mt-pruning/r20-r1/build/bin/llama-server",
+      "--model",
+      "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+      "--n-gpu-layers",
+      "99",
+      "--n-cpu-moe",
+      "40",
+      "--ctx-size",
+      "2048",
+      "--batch-size",
+      "512",
+      "--threads",
+      "16",
+      "--parallel",
+      "1",
+      "--cache-type-k",
+      "f16",
+      "--cache-type-v",
+      "f16",
+      "--no-warmup",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "33039",
+      "--log-verbosity",
+      "2147483647",
+      "--temp",
+      "0",
+      "--top-k",
+      "1",
+      "--top-p",
+      "1",
+      "--seed",
+      "0",
+      "--n-predict",
+      "640"
+    ]
+  }
+}

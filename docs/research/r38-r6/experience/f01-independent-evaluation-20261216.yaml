@@ -1,0 +1,126 @@
+experiment_id: r38-r6-f01-independent-research-v1
+hypotheses:
+  - "R6 best matches or exceeds original K128 on fresh my-zh and zh-my rows"
+  - "R6 best differs from R5 best if and only if an R6 arm was adopted under the fixed selection rules"
+starting_model_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+systems:
+  K128: {model_sha256: 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619, runtime: pinned native llama.cpp greedy}
+  K64: {model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170, runtime: validated Python cached decoder}
+  R5: {base_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170, adapter_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
+  R6: "exactly the same checkpoint and outputs as R5"
+  R6_compressed: "not produced: E01 quality precondition unmet"
+data_manifest:
+  scope: LIMITED_INTERNAL_RESEARCH_ONLY
+  rows: {fresh: 64, retention: 32, total: 96, per_direction: 48}
+  corpora: "OmniL2L plus 10 bound TICO19 rows; references are independent LLM research references, not human gold"
+  panel_version: 3
+  panel_sha256: fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f
+  contract_sha256: d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0
+  not_accessed: [NATIVE200_PROTECTED, FINAL_NEW_PROTECTED, ISSUE_13_PROTECTED, UNBOUND_TICO19_CANDIDATES]
+  feedback_to_training: none
+actual_optimizer_updates: 0
+actual_generated_tokens: {K128: 6433, K64: 6506, R5: 6369, R6: "same outputs as R5"}
+decoder_check:
+  batch: r38-r6-f01-kvcheck-v4
+  status: KV_CACHE_TOKEN_IDENTICAL_ON_PANEL
+  identical_rows: {BASE: 4, B01: 4}
+  divergences: 0
+  logit_probes: 44
+  kv_generate_sha256: bd791fce66e87cf8572a18afc58ae9ca050947258508f56d5222117f0eb22ebb
+  memory_check_sha256: 682e9873048852aedb57d1d9799d7e668d43b8e4aec70d15d7963ee0ee2b2560
+  reserved_peak_mib: 13108
+mechanical_results:
+  chrfpp:
+    fresh:
+      K128: {my_zh: 26.22237838990317, zh_my: 38.955426241689366}
+      K64: {my_zh: 25.479564950928197, zh_my: 35.52048565619779}
+      R6: {my_zh: 24.59630725908698, zh_my: 37.272842979082355}
+    all:
+      K128: {my_zh: 26.573380491136323, zh_my: 39.86801533366643}
+      K64: {my_zh: 24.201855624064933, zh_my: 37.22184489978521}
+      R6: {my_zh: 24.4485917499586, zh_my: 37.83557875421817}
+  K128_paired_delta_against_R6:
+    fresh: {my_zh: 1.6260711308161881, zh_my: 1.1127667432082284}
+    long: {my_zh: 2.747549943329958, zh_my: 4.56727142870164}
+    decisive: "unknown: native run has no per-step margins"
+  R6_paired_delta_against_K64:
+    fresh: {my_zh: -0.8832576918412147, zh_my: 2.3263816512980475}
+    long: {my_zh: 2.8694778257774574, zh_my: -1.1085858849161767}
+  R6_paired_delta_against_R5: {my_zh: 0.0, zh_my: 0.0, same_outputs: 96}
+semantic_results:
+  review: "256 unique outputs reviewed by the same agent; 128 byte-identical links; Chinese high confidence, Burmese moderate confidence"
+  fresh:
+    K128:
+      my_zh: {correct: 27, minor: 5, major: 0, semantic_accuracy: 0.84375, key_fact_retention: 1.0}
+      zh_my: {correct: 29, minor: 2, major: 1, semantic_accuracy: 0.90625, key_fact_retention: 0.96875, natural: 29, awkward: 1, broken: 2}
+    K64:
+      my_zh: {correct: 23, minor: 9, major: 0, semantic_accuracy: 0.71875, key_fact_retention: 1.0}
+      zh_my: {correct: 25, minor: 6, major: 1, semantic_accuracy: 0.78125, key_fact_retention: 0.9375, natural: 25, awkward: 5, broken: 2}
+    R6:
+      my_zh: {correct: 22, minor: 9, major: 1, semantic_accuracy: 0.6875, key_fact_retention: 1.0}
+      zh_my: {correct: 24, minor: 7, major: 1, semantic_accuracy: 0.75, key_fact_retention: 0.9375, natural: 28, awkward: 2, broken: 2}
+  all_96:
+    K128: {my_zh: {correct: 40, minor: 7, major: 1}, zh_my: {correct: 44, minor: 3, major: 1}}
+    K64: {my_zh: {correct: 33, minor: 13, major: 2}, zh_my: {correct: 37, minor: 8, major: 3}}
+    R6: {my_zh: {correct: 32, minor: 13, major: 3}, zh_my: {correct: 36, minor: 8, major: 4}}
+  long_12_per_direction:
+    K128: {my_zh: {correct: 11, minor: 1, major: 0}, zh_my: {correct: 12, minor: 0, major: 0}}
+    K64: {my_zh: {correct: 6, minor: 5, major: 1}, zh_my: {correct: 6, minor: 4, major: 2}}
+    R6: {my_zh: {correct: 6, minor: 4, major: 2}, zh_my: {correct: 6, minor: 3, major: 3}}
+  retention_tico19:
+    K128: {my_zh: {rows: 6, correct: 5, major: 0}, zh_my: {rows: 4, correct: 4, major: 0}}
+    K64: {my_zh: {rows: 6, correct: 2, major: 1}, zh_my: {rows: 4, correct: 0, major: 2}}
+    R6: {my_zh: {rows: 6, correct: 2, major: 1}, zh_my: {rows: 4, correct: 0, major: 3}}
+  K128_better_same_worse_class_against_R6:
+    fresh_my_zh: [5, 27, 0]
+    fresh_zh_my: [5, 27, 0]
+    long_my_zh: [5, 7, 0]
+    long_zh_my: [6, 6, 0]
+  disagreements_with_mechanical_facts: 15
+  disagreement_reading: "Four correct K128 TICO19 outputs have digit script/format mismatches; other major errors have matching digits but wrong fruit, animals, organs or events. Latin-entity flags can penalize valid Chinese name translations."
+resource_usage:
+  model_bytes: {K128: 18236702240, K64: 11294002976, R5_adapter: 1632560, R6_compressed: null}
+  generation_seconds: {K128: 399.63510074600345, K64: 2197.9212143910045, R5: 2159.935203064997}
+  chain_wall_seconds: {K128: 433.790, R5_generation: 4378.241, kvcheck: 735.311}
+  reserved_peak_mib: {K64_and_R5_generation: 13116, kvcheck: 13108, native_K128: "not measured by Python receipt"}
+  tokens_per_second:
+    K128: {my_zh: 24.12, zh_my: 24.24}
+    K64: {my_zh: 2.51, zh_my: 3.03}
+    R5: {my_zh: 2.49, zh_my: 3.02}
+  capped: {K128: {my_zh: 0, zh_my: 2}, K64: {my_zh: 0, zh_my: 3}, R5: {my_zh: 0, zh_my: 3}}
+  archive: gdrive:MT-Pruning/R38-R6/F01-v1/r38-r6-f01-v1-raw.tar.gz
+  archive_bytes: 4833788
+  archive_sha256: c0deb6f3a18aa5836c585f9099f2cf6907d8cc09e6eda3b18534c666e2dc799f
+  archive_md5_verified: 316b38ea62307fc5e655c95a145dc918
+positive_findings:
+  - "R6 improves fresh zh-my chrF++ over K64 by 2.326382, but this is not a semantic or K128 victory."
+  - "K64 and R6 retain strong ordinary OmniL2L retention classes."
+  - "The cached decoder is token-identical to full-prefix decoding on the F01 check rows."
+negative_findings:
+  - "R6 does not match K128 on fresh rows in either direction; K128 has five more correct outputs per direction and no fresh row with a worse class than R6."
+  - "R6 is below K128 on all-96 and long-row semantic accuracy and severe-error rates."
+  - "R6 has no correct zh-my TICO19 output and three major errors out of four; K128 has four correct out of four."
+  - "R6 Compressed does not exist because the quality gate is unmet."
+failure_cause:
+  - "Remaining errors include wrong years, durations, weekdays, organ/medical terms, fruit and animal identities, and changed event structure."
+  - "B02/B03 did not improve the frozen start, so no R6 adaptation closes the lexical and domain gaps measured by F01."
+applicability_boundary:
+  - "Independent LLM research references and agent review, not human gold or formal independent qualification."
+  - "TICO19 has only 6 my-zh and 4 zh-my rows; domain results are directional, not significance estimates."
+  - "Long means the 12 longest sentence-level prompts per direction, not long-document translation."
+  - "Native and Python runtimes are not a like-for-like throughput benchmark."
+next_action:
+  - "Do not feed F01 outputs or judgments into training. Continue only the pre-registered R6.1 mechanism experiments with their separate development assets."
+  - "Recover the failed R6.1 memory check from its actual report, then decide N01/N02/N03/L01 independently of the F01 outcome."
+attempts:
+  - "A stale waiter used a nonexistent DPO receipt and never claimed a job."
+  - "Kvcheck v1 lacked the full-prefix parent; v2 failed grouped-source validation; v3 passed the real check but failed its module-hash receipt. V4 is terminal after fixes 1ef3dccf and 29b3cbb0."
+  - "Panel v1/v2/v3 have identical content hash fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f."
+  - "Derived v1 overwrote row records with a count; derived v2 preserves records with identical scores (6cff1bde). The review header was fixed before judgments (6b5a2abe)."
+evidence:
+  github: docs/research/r38-r6/f01
+  mechanical: docs/research/r38-r6/f01/derived/actual-results.json
+  semantic: docs/research/r38-r6/f01/derived/semantic-review.json
+  readme: docs/research/r38-r6/README.md#f01-result--independent-research-evaluation-done-2026-12-16
+  analysis_commits: [6cff1bde, 6b5a2abe]
+  drive_archive: gdrive:MT-Pruning/R38-R6/F01-v1/r38-r6-f01-v1-raw.tar.gz
