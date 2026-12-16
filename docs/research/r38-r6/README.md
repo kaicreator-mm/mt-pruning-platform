@@ -87,6 +87,12 @@ Z01 Convergence and experience
 - B02 is complete (2026-12-16): four arms, 128 updates each from B01@128, with generation at
   192 and 256. No arm improves on S; S stays the R6 current model. B03 started its reference
   pass at 07:08:26Z after the gate confirmed that no B02 arm can improve on S.
+- B03: reference pass `r38-r6-b03-reference-v1` completed at 07:15:32Z. CE v1 failed before any
+  update because the driver required a reference even for plain CE; CE v2 then hit the changed
+  KV hash against the old grouped report. The fixes allow CE without a reference and bind the
+  reference pass to the preference panel (c98ec8dc, 5df213a2). Preference panel v4 has the same
+  content hash as v2 (`5bf84e52…`), and CE v3 runs with the old validated KV runtime plus the
+  fixed preference code (`b03-recovery-source.json`).
 - 2026-12-16: B03 is designed and coded while the B02 arms train (section B03 below): 110
   contrast pairs from the admitted training rows, three arms of 128 updates (plain
   cross-entropy, contrastive margin, DPO against the start model), under the rule fixed
@@ -598,7 +604,7 @@ and the schedules), `pref_driver.py` (the reference pass, the objectives, and th
 loop on the skeleton of the B01 stage), `pref_worker.py` (panel, preflight, reference, train
 and generate; the controller stays torch-free), `queue.sh`, `analyze_pref.py` (the arms, every
 checkpoint against BASE, against S and against the other arms, plus the gaps of training) and
-`select_pref.py` (the rule above). Tests in `tests/r38_r6/b03/` (40; the loop is exercised on
+`select_pref.py` (the rule above). Tests in `tests/r38_r6/b03/` (42; the loop is exercised on
 a toy model on the V100 CPU, since the Windows host has no torch). The analysis and the
 selection were written before any B03 batch ran.
 
@@ -723,6 +729,8 @@ lease.
 | Batch | Stage | Error | GPU use | Resolution |
 |---|---|---|---|---|
 | (no batch) | B02 analysis, dry run on the finished K1 arm (2026-12-16, CPU) | `KeyError: 'stage_panel_sha256'`: the arm summary read the stage's receipt field, and a distillation receipt names its panel `b02_panel_sha256` | none: CPU only; the dry-run directory was removed and built again | The field is a parameter of `analyze_stage.arm` (00d186b5); a toy batch on disk locks the three cases; the dry run then passed on the real K1 batches |
+| `r38-r6-b03-c1-ce-v1` | First plain-CE training after the reference pass (2026-12-16, source 00d186b5) | `TypeError: 'NoneType' object is not subscriptable` because `run_preference` required the reference pass even for plain CE; no update ran | `CHAIN_FAILED_NO_REPLAY`, no checkpoint and no training output | CE is allowed to pass `reference=None` (c98ec8dc); pair objectives still require it. Preference panel v4 has the same content hash as v2, and CE v3 runs from S |
+| `r38-r6-b03-c1-ce-v2` | CE after the first reference fix (2026-12-16, source 5df213a2) | `grouped expert path validation does not cover this source and model`: the new KV hash did not match the old grouped report, before any update | `CHAIN_FAILED_NO_REPLAY`, no checkpoint and no training output | CE v3 uses the old validated KV runtime and the fixed preference code (`b03-recovery-source.json`); panel v4's content hash is unchanged |
 | `r38-r6-b02-teacher-logprobs-v1` | First capture of the K128 distributions (lease 21:44:57Z, source fb1cd21e) | `the server returned no probability for every generated token` on row 0 after 20 s of GPU work: the pinned llama-server keeps a generated token out of `completion_probabilities` when the text is incomplete UTF-8 after it (40 of the 82 tokens of that row); the capture required one entry per token. A CPU probe before the run had hit a row without such tokens | 20.7 s, no cache written, `CHAIN_FAILED_NO_REPLAY`; the identity is spent and its directory stays on V100 | Entries are aligned to token positions and a position the server leaves out carries the teacher's token alone (904baa9b); the parser was checked on 16 real rows on the CPU; rerun as `r38-r6-b02-teacher-logprobs-v2` |
 | `r38-r6-b02-teacher-logprobs-v2` | Second capture of the K128 distributions (lease 22:00:18Z, source ad9e2219) | All 110 rows captured and the cache written; the batch then failed writing `teacher-logprobs-v100-only.json`: `Out of range float values are not JSON compliant: -inf` (the padding of positions without a distribution) | 532 s of lease, `CHAIN_FAILED_NO_REPLAY`; the identity is spent, its directory and the 110 captures stay on V100 | Padding is `None` (no mass); the per-row record and the cache with its summary are functions and were checked on the 110 saved captures on the CPU (36d226fa); rerun as `r38-r6-b02-teacher-logprobs-v3`, `CHAIN_TERMINAL` |
 | (no batch) | Arms queue after the panel (22:22Z) | The launcher passed the empty WAIT argument on and the queue read it as an arm name: `distill_worker.py controller: error: argument --arm: expected one argument` | none: argparse stopped the controller before any claim | The launcher drops the WAIT from its tail, the queue skips empty words and refuses an unknown arm before any job (96020b99) |
