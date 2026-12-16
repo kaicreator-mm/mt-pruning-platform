@@ -174,8 +174,8 @@ def run_preference(out, panel, adapter, hidden, logits, *, arm, schedule, start,
                    stop_after=None, resume=None):
     """`config['initial_optimizer_steps']` updates of arm `arm` from the checkpoint `start`
     describes ({'path', 'sha256', 'step', 'training_config_sha256', 'dataset_manifest_sha256',
-    'stage_arm', 'source_commit'}), never replayed; `reference` is the pass of the start model
-    over the panel ({'by_chosen': {record: entry}, 'margin_targets'}).
+    'stage_arm', 'source_commit'}), never replayed. `reference` is the pass of the start model
+    over the panel, required for margin and DPO; plain CE passes None.
 
     `stop_after` ends this run at a verified checkpoint before the last update; `resume`
     ({'path', 'sha256', 'step', 'arm'}) continues the arm from such a checkpoint of an earlier
@@ -208,9 +208,12 @@ def run_preference(out, panel, adapter, hidden, logits, *, arm, schedule, start,
             dev = torch.device('cuda', torch.cuda.current_device())
     if type(eos) is not int or eos < 0:
         raise ValueError('EOS')
-    if set(reference['by_chosen']) != {pair['chosen'] for _, _, pair in
-                                       (sample for update in schedule for sample in update)}:
-        raise ValueError('the reference pass does not cover the schedule')
+    if arm != 'ce':
+        if reference is None:
+            raise ValueError('a pair objective needs the reference pass')
+        if set(reference['by_chosen']) != {pair['chosen'] for _, _, pair in
+                                           (sample for update in schedule for sample in update)}:
+            raise ValueError('the reference pass does not cover the schedule')
     weights = len(schedule[0])
 
     def bound(module):

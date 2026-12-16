@@ -183,6 +183,12 @@ class PreferenceDriverTests(unittest.TestCase):
             self.assertEqual((saved['stage_arm'], saved['stage_updates']), (arm, 8))
             self.assertEqual(saved['dataset_manifest_sha256'], PANEL)
 
+    def test_plain_ce_does_not_require_a_reference_pass(self):
+        result = self.run_arm('ce-without-reference', reference=None)
+        self.assertEqual(result['segment']['last_update'], 8)
+        self.assertEqual(result['totals']['micro_steps'], 64)
+        self.assertEqual(result['config']['initial_optimizer_steps'], 8)
+
     def test_the_same_schedule_and_reference_end_in_the_same_adapter(self):
         first = self.run_arm('again-1', 'dpo')
         second = self.run_arm('again-2', 'dpo')

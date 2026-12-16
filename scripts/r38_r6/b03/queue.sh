@@ -130,7 +130,12 @@ fi
 
 LAST=$((START_STEP + 128))
 for arm in "$@"; do
-  extra="--panel-version $PANEL_VERSION --reference-version $REFERENCE_VERSION --arm $arm --start-batch $START --start-step $START_STEP"
+  case "$arm" in
+    ce) version="${CE_VERSION:-1}" ;;
+    margin) version="${MARGIN_VERSION:-1}" ;;
+    dpo) version="${DPO_VERSION:-1}" ;;
+  esac
+  extra="--panel-version $PANEL_VERSION --reference-version $REFERENCE_VERSION --arm $arm --version $version --start-batch $START --start-step $START_STEP"
   run "$arm-train" "${TRAIN_MINUTES:-170}" "${TRAIN_TIMEOUT:-9900}" -- \
       "$PY" -I -B "$WORKER" controller --phase train $extra --grouped || exit $?
   run "$arm-generate-s$LAST" "${GENERATE_MINUTES:-45}" "${GENERATE_TIMEOUT:-2700}" -- \

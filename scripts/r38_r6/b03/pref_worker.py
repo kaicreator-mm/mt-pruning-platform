@@ -221,7 +221,10 @@ def arm_settings(args, start):
     if args.arm == 'ce':
         return pref_driver.config('ce'), None, None
     reference, bound = load_reference(args.reference_version)
-    if reference['panel_sha256'] != start['dataset_manifest_sha256'] or (
+    # The reference pass belongs to the preference panel, not to the start model's R5
+    # training manifest. The start checkpoint has its own separate identity check.
+    preference_panel_sha256 = load_panel(args.panel_version)[1]['panel_sha256']
+    if reference['panel_sha256'] != preference_panel_sha256 or (
             reference['start_checkpoint_sha256'] != start['sha256']
             or reference['start_step'] != start['step']):
         raise RuntimeError('the reference pass was measured under another panel or start')

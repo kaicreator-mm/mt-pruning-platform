@@ -65,6 +65,27 @@ class IdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'not the R5 candidate'):
             pref_worker.start_of(SimpleNamespace(start_batch='r38-r6-b02-generate-v1-k1-s256', start_step=256))
 
+    def test_the_reference_is_bound_to_the_preference_panel_not_the_r5_manifest(self):
+        args = SimpleNamespace(arm='margin', reference_version=1, panel_version=3)
+        reference = {'panel_sha256': 'pref-panel', 'start_checkpoint_sha256': 'start',
+                     'start_step': 128, 'margin_targets': {'my-zh': 0.0, 'zh-my': 0.0}}
+        bound = {'batch': 'reference-v1'}
+        old_reference, old_panel = pref_worker.load_reference, pref_worker.load_panel
+        pref_worker.load_reference = lambda version: (reference, bound)
+        pref_worker.load_panel = lambda version: ({}, {'panel_sha256': 'pref-panel'})
+        try:
+            settings, returned, returned_bound = pref_worker.arm_settings(
+                args, {'dataset_manifest_sha256': 'r5-panel', 'sha256': 'start', 'step': 128})
+            self.assertIs(returned, reference)
+            self.assertIs(returned_bound, bound)
+            self.assertEqual(settings['margin_target'], reference['margin_targets'])
+            pref_worker.load_reference = lambda version: (dict(reference, panel_sha256='other'), bound)
+            with self.assertRaisesRegex(RuntimeError, 'another panel or start'):
+                pref_worker.arm_settings(args, {'dataset_manifest_sha256': 'r5-panel',
+                                                'sha256': 'start', 'step': 128})
+        finally:
+            pref_worker.load_reference, pref_worker.load_panel = old_reference, old_panel
+
     def test_the_default_lease_fits_the_phases(self):
         self.assertEqual(pref_worker.DEFAULT_LEXICON, '/home/cc/mt-ops/b03-lexicon-v1.json')
 
