@@ -53,6 +53,7 @@ class WrapperTests(unittest.TestCase):
                 path, record = interrupted_generate.arm_checkpoint(args)
                 self.assertEqual(path, checkpoint)
                 self.assertEqual(record['stage_panel_sha256'], 'd' * 64)
+                self.assertEqual(record['sha256'], digest)
                 _, _, loaded = distill_worker.load_arm_checkpoint(args)
                 self.assertIs(loaded, state)
             finally:

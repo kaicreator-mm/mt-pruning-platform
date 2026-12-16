@@ -283,7 +283,7 @@ def arm_checkpoint(args):
     state = torch_load(checkpoint)
     if state['source_commit'] != chain.get('source_commit') or state['stage_arm'] != args.arm:
         raise RuntimeError('interrupted checkpoint identity mismatch')
-    return checkpoint, dict(record, source_commit=chain['source_commit'],
+    return checkpoint, dict(record, sha256=record['checkpoint_sha256'], source_commit=chain['source_commit'],
                             stage_panel_sha256=state['dataset_manifest_sha256'], batch=source.name)
 
 
