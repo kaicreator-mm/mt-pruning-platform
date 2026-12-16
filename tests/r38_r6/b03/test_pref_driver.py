@@ -12,6 +12,8 @@ for _p in ('scripts/r38_r4/l02', 'scripts/r38_r5/b01', 'scripts/r38_r6/b01', 'sc
 
 import torch
 
+torch.manual_seed(20261216)     # the toy adapter's random start
+
 import b01_driver
 import pref_driver
 import pref_rows
@@ -162,10 +164,21 @@ class PreferenceDriverTests(unittest.TestCase):
                 self.assertTrue(all(('rejected_tokens' in m) == (arm != 'ce') for m in record['micro_samples']))
                 self.assertTrue(all(m['semantic_difference'] == 'number' for m in record['micro_samples']
                                     if 'rejected_tokens' in m))
-            self.assertGreater(sum(record[term] for record in result['steps']), 0.0)
             if arm == 'margin':
-                self.assertTrue(all(0 <= record['pairs_active'] <= 2 for record in result['steps']))
-                self.assertGreater(sum(record['pairs_active'] for record in result['steps']), 0)
+                # A pair's loss is its cross-entropy plus the hinge on its gap; the hinge is at
+                # rest once the gap reaches the target (the median gap under the start).
+                target = result['config']['margin_target']
+                for record in result['steps']:
+                    self.assertTrue(0 <= record['pairs_active'] <= 2)
+                    self.assertEqual(record['pairs_active'], sum(m['active'] for m in record['micro_samples']))
+                    # The loss of an update is the cross-entropy of its two chosen rows plus
+                    # the mean hinge; a gap at or above the target leaves the hinge at rest.
+                    self.assertAlmostEqual(record['train_loss'], record['ce_loss'] + record['margin_loss'], places=5)
+                    for m in record['micro_samples']:
+                        if 'rejected_tokens' in m:
+                            self.assertEqual(m['active'], m['gap'] < target[m['direction']])
+            else:
+                self.assertGreater(sum(record[term] for record in result['steps']), 0.0)
             saved = torch.load(Path(self.tmp.name) / arm / 'B01' / '136.pt', weights_only=True)
             self.assertEqual((saved['stage_arm'], saved['stage_updates']), (arm, 8))
             self.assertEqual(saved['dataset_manifest_sha256'], PANEL)
