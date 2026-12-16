@@ -196,7 +196,8 @@ target occurrence rate 0.5625 against 0.34375 for the unrelated control (advanta
 and source coverage 0.0568. It passes the fixed gate for a bounded source-hint generation
 comparison. The real prompt check passes: my-zh has 16/16 exact fallbacks; zh-my has hints in
 9 of the 16 screening rows (12 hint entries, at most 205 prompt tokens). Occurrence is not
-semantic quality; no hint generation has run yet.
+semantic quality; no hint generation has run yet. Issue #30 comment `7758865917` records this
+batch and its verified Drive archive.
 
 ## Attempts
 
