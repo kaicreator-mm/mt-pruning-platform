@@ -1,0 +1,11 @@
+{
+  "base_commit": "d3db2bf95340564367f0c191a068244385576dce",
+  "changed_files": [
+    "scripts/r38_r6_1/memory_worker.py",
+    "scripts/r38_r6_1/lexical_worker.py",
+    "tests/r38_r6_1/test_memory_worker.py"
+  ],
+  "rationale": "N01/N02 full source-memory validation remains failed. N03 uses an independent ordinary-decoder-only check because it has no N-gram residual.",
+  "recovery_commit": "e0b7b6a2a6153b2d877e248dbab51c1ed040096d",
+  "source": "/home/cc/.cache/mt-pruning/r38-r5-b01-source-r61-recovery-v1"
+}
