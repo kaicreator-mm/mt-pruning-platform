@@ -94,6 +94,10 @@ Z01 Convergence and experience
   there. Preference panel v2 (`5bf84e52…`) is frozen and the CPU preflight of the three arms
   passes against the real panel and the start B01@128. B03 starts once B02 has set the R6
   current model.
+- 2026-12-16: F01 is designed and coded while the B02 arms train (section F01 below): the
+  fresh and retention rows of the research contract, K128 through the native server, K64 and
+  the best checkpoints through the cached decoder, mechanical metrics and a bound review,
+  under the rule fixed there. The rows were rebuilt once on the CPU: 96 bound.
 
 ## A03 / B01 — continued fine-tuning of the R5 best model (done 2026-12-16)
 
@@ -518,6 +522,88 @@ preflight of each arm against the real panel and the start B01@128 passes
 (`B03_PREFLIGHT_PASS`: checkpoints 192 and 256, the loaded start reproduces its own probe).
 The queue runs these preflights again before it asks for the lease.
 
+## F01 — final comparison (designed 2026-12-16, before any run)
+
+Written at 00:15Z on 2026-12-16 (V100 time), while the B02 arms were training: no F01 batch
+had run; the code named below existed and its unit tests passed, and the evaluation rows had
+been rebuilt once on the CPU to check the binding.
+
+**Systems.** Original K128 (the Q4_K_M GGUF `5c19d11c…`, through the pinned native
+`llama-server` with the frozen greedy protocol of A02); Original K64 (the Q4_K_M GGUF
+`a196d5a4…` without adapter, Python cached decoder); R5 best (B01@128, checkpoint
+`5306c37f…`, on the same K64); R6 best (whatever the B02 and B03 rules leave as the R6 current
+model; the same checkpoint as R5 best when no arm replaced it, and then one generation covers
+both). R6 Compressed is not compared because it does not exist: E01 opens only once R6 has
+reached the quality gate, and no R6 arm has improved on the R5 candidate so far.
+
+**Rows.** The evaluation-only groups of the R38-R1 research contract (`d21df01a…`) that no R5
+or R6 batch trained, probed or selected on: 64 fresh rows and 32 retention rows (22 OmniL2L,
+10 TICO19), 48 per direction, `INTERNAL_NONTRAINING_RESEARCH_EVALUATION`, `train_allowed`
+false. Every row is rebuilt on the V100 from the pinned public sources and checked against the
+contract before anything is generated: the source and the reference by sha256, the prompt
+text, the prompt token ids and the native request by their hashes, as `prepare_inputs.py`
+bound the calibration and selection rows. Of the TICO19 candidates only the ten bound rows
+are read. The contract calls its references "independent LLM research references, not human
+gold", tier `LIMITED_INTERNAL_RESEARCH_ONLY`, `formal_qualification: NOT_ESTABLISHED`; F01
+inherits that scope and promotes nothing. Not read: native200, FINAL_NEW and #13 (they sit
+behind the independent qualification authority) and the unbound TICO19 candidates.
+
+**Generation.** Greedy everywhere. Cap `min(384, max(64, reference tokens + 48))`, the rule
+of the development panel with a wider ceiling because the retention references reach 260
+tokens; K128 gets the same prompts as token ids and the same cap. K64 and the adapters use
+the cached decoder only after a check on this panel's own rows: the full-prefix decoder and
+the cached one on the shortest and the longest prompt of each direction (64 steps, with the
+adapter and without), admitted only when token-identical or diverging at top-2 ties only. A
+generation batch measures BASE in the same lease. A cached run costs about 0.25 s per token,
+the native one about 0.07 s.
+
+**Mechanical metrics**, per direction and by group (role fresh or retention; corpus; and
+"long", per direction the twelve longest prompts of the 96): chrF++ against the single
+reference with the student's scorer for every system; termination (eos, capped); number
+fidelity (the digit multiset of the output equals the reference's, among the rows whose
+reference has digits); entity fidelity (my-zh only: every Latin-script word of the reference
+is in the output, among the rows whose reference has such words); tokens per second. Paired,
+every system against every other, row by row: the mean paired chrF++ delta over complete
+pairs, improved, worsened, same output; "decisive" (a complete pair, a positive delta, a
+first decision above the tie epsilon on both sides) is reported between the student systems
+and is unknown against the native run, which has no per-step margins.
+
+**Bound review**, after every system is generated and never before the models are frozen.
+For every row and system: a class (correct; minor, meaning kept with wrong or missing
+content; major, meaning changed or lost), whether the key facts of the source are kept
+(numbers, names, negation, time), and for the Burmese outputs a fluency mark (natural,
+awkward, broken). From these: semantic accuracy (the correct share), severe fact error rate
+(the major share), key fact retention and Burmese naturalness. The reviewer is the same agent
+that authored the reviews of the R5 ladder and keeps their classes; Chinese judgements are
+high confidence, Burmese moderate. Every judgement is bound to the row key and to the hash
+of the output it describes, and a system whose text is another system's is marked so.
+
+**Domain adaptation** is read by corpus (TICO19 news and encyclopedia against OmniL2L), with
+6 and 4 TICO19 rows per direction: a direction, not a statistic. **Model size, inference
+memory and throughput** are reported as measured: file sizes of the GGUFs and of the adapter
+checkpoint, the reserved memory of the Python path from its receipts, the server properties
+of the native run, and tokens per second of both runtimes, which are different runtimes and
+not a like-for-like benchmark. Long-document translation is not covered by the accessible
+assets; the "long" group is the longest quarter of sentence-level rows.
+
+**Reading.** F01 reports where R6 best stands against K64, K128 and R5 best on rows no
+training saw. The goal of R6 (zh↔my matching or exceeding the original K128) is read on the
+fresh rows, both directions. If R6 does not reach K128, the gap is reported as measured and
+the evaluation rule is not changed. Nothing from F01 flows back into a training run.
+
+**Code.** `scripts/r38_r6/f01/`: `eval_rows.py` (the rows and their binding), `eval_worker.py`
+(panel, decoder check, native K128, generation; the controller stays torch-free), `queue.sh`,
+`analyze_eval.py` (scores, pairs, model facts; writes one file with text, for the V100 only),
+`review_sheet.py` (the sheet the reviewer reads) and `bind_eval_review.py` (binds the authored
+review to the redacted records and derives the rates). Tests in `tests/r38_r6/f01/` (29).
+
+**Checks before any lease (2026-12-16).** The panel was built on the CPU from a scratch copy
+of the source into a dry-run directory (removed afterwards): 96 rows bound, every hash equal
+to the contract, no group shared with a training or development panel. Caps from 64 (34 rows)
+to 308; the longest prompt 273 tokens; the longest prompt plus cap 380 of the 2048 native
+context. Estimated lease time: the decoder check about 45 minutes, K128 about 15, one
+generation with BASE about 70.
+
 ## A02 — original K128 teacher panel (done 2026-12-15)
 
 One no-replay batch, `r38-r6-a02-teacher-v1`, script `scripts/r38_r6/a02/teacher_panel.py`.
@@ -550,6 +636,7 @@ lease.
 
 | Batch | Stage | Error | GPU use | Resolution |
 |---|---|---|---|---|
+| (no batch) | B02 analysis, dry run on the finished K1 arm (2026-12-16, CPU) | `KeyError: 'stage_panel_sha256'`: the arm summary read the stage's receipt field, and a distillation receipt names its panel `b02_panel_sha256` | none: CPU only; the dry-run directory was removed and built again | The field is a parameter of `analyze_stage.arm` (00d186b5); a toy batch on disk locks the three cases; the dry run then passed on the real K1 batches |
 | `r38-r6-b02-teacher-logprobs-v1` | First capture of the K128 distributions (lease 21:44:57Z, source fb1cd21e) | `the server returned no probability for every generated token` on row 0 after 20 s of GPU work: the pinned llama-server keeps a generated token out of `completion_probabilities` when the text is incomplete UTF-8 after it (40 of the 82 tokens of that row); the capture required one entry per token. A CPU probe before the run had hit a row without such tokens | 20.7 s, no cache written, `CHAIN_FAILED_NO_REPLAY`; the identity is spent and its directory stays on V100 | Entries are aligned to token positions and a position the server leaves out carries the teacher's token alone (904baa9b); the parser was checked on 16 real rows on the CPU; rerun as `r38-r6-b02-teacher-logprobs-v2` |
 | `r38-r6-b02-teacher-logprobs-v2` | Second capture of the K128 distributions (lease 22:00:18Z, source ad9e2219) | All 110 rows captured and the cache written; the batch then failed writing `teacher-logprobs-v100-only.json`: `Out of range float values are not JSON compliant: -inf` (the padding of positions without a distribution) | 532 s of lease, `CHAIN_FAILED_NO_REPLAY`; the identity is spent, its directory and the 110 captures stay on V100 | Padding is `None` (no mass); the per-row record and the cache with its summary are functions and were checked on the 110 saved captures on the CPU (36d226fa); rerun as `r38-r6-b02-teacher-logprobs-v3`, `CHAIN_TERMINAL` |
 | (no batch) | Arms queue after the panel (22:22Z) | The launcher passed the empty WAIT argument on and the queue read it as an arm name: `distill_worker.py controller: error: argument --arm: expected one argument` | none: argparse stopped the controller before any claim | The launcher drops the WAIT from its tail, the queue skips empty words and refuses an unknown arm before any job (96020b99) |
