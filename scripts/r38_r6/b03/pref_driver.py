@@ -240,7 +240,7 @@ def run_preference(out, panel, adapter, hidden, logits, *, arm, schedule, start,
         'config': config, 'config_sha256': digest,
         'model_identity': expected_frozen, 'promotion_eligible': False,
         'start': dict(start, path=str(start['path'])), 'schedule': pref_rows.schedule_summary(schedule),
-        'margin_targets': reference.get('margin_targets'),
+        'margin_targets': reference.get('margin_targets') if reference is not None else None,
         'segment': {'first_update': (resume['step'] - start['step'] + 1) if resume else 1,
                     'last_update': last_update, 'stop_after': stop_after},
         'resumed_from': dict(resume, path=str(resume['path'])) if resume else None})

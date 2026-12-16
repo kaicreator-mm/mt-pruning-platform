@@ -143,7 +143,8 @@ class PreferenceDriverTests(unittest.TestCase):
             Path(self.tmp.name) / name, self.panel, adapter(), hidden, logits, arm=arm,
             schedule=pref_rows.schedule(self.panel, arm, steps=8), start=self.start, guard=lambda: None,
             frozen_identity=frozen, expected_frozen=frozen(), eos=0, device='cpu', source_commit=COMMIT,
-            dataset_manifest_sha256=PANEL, config=config, reference=self.reference, **extra)
+            dataset_manifest_sha256=PANEL, config=config,
+            **dict(extra, **({'reference': self.reference} if 'reference' not in extra else {})))
 
     def test_every_arm_trains_its_own_objective_and_ends_with_verified_checkpoints(self):
         expected = {'ce': (0, 'ce_loss'), 'margin': (2, 'margin_loss'), 'dpo': (2, 'preference_loss')}
@@ -184,9 +185,11 @@ class PreferenceDriverTests(unittest.TestCase):
             self.assertEqual(saved['dataset_manifest_sha256'], PANEL)
 
     def test_plain_ce_does_not_require_a_reference_pass(self):
-        result = self.run_arm('ce-without-reference', reference=None)
+        result = self.run_arm('ce-without-reference', 'ce', reference=None)
         self.assertEqual(result['segment']['last_update'], 8)
-        self.assertEqual(result['totals']['micro_steps'], 64)
+        start_micro = torch.load(self.start['path'], weights_only=True)['totals']['micro_steps']
+        weights = len(pref_rows.schedule(self.panel, 'ce', steps=8)[0])
+        self.assertEqual(result['totals']['micro_steps'], start_micro + 8 * weights)
         self.assertEqual(result['config']['initial_optimizer_steps'], 8)
 
     def test_the_same_schedule_and_reference_end_in_the_same_adapter(self):
