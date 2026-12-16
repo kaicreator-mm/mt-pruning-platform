@@ -24,8 +24,8 @@ class WrapperTests(unittest.TestCase):
         done = subprocess.run([sys.executable, '-I', '-B', '-c', code, str(ROOT / 'scripts/r38_r6/b02')],
                               capture_output=True, text=True, cwd=str(ROOT))
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(done.stdout.split(), ['False', 'r38-r6-b02-generate-v2-%s-s%03d'])
-        self.assertEqual(distill_worker.generate_batch('reference', 192), 'r38-r6-b02-generate-v2-r2-s192')
+        self.assertEqual(done.stdout.split(), ['False', 'r38-r6-b02-generate-v3-%s-s%03d'])
+        self.assertEqual(distill_worker.generate_batch('reference', 192), 'r38-r6-b02-generate-v3-r2-s192')
 
     def test_missing_receipt_uses_verified_reload_and_state_identity(self):
         old_root, old_load = distill_worker.ROOT, distill_worker.torch_load
