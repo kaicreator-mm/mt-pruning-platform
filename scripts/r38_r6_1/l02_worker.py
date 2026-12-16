@@ -204,7 +204,12 @@ def greedy_row(model, row, adapter, state_adapter, recurrent, decode, experts, s
             if token == b01_worker.EOS:
                 break
     result = score(row, new)
-    result.update(generated_ids=new, generated_ids_sha256=__import__('kv_generate').digest_ids(new),
+    eos = bool(new and new[-1] == b01_worker.EOS)
+    result.update(generated_tokens=len(new), eos=eos,
+                  capped=len(new) == row['generation_cap'] and not eos,
+                  token_record_sha256=row['token_record_sha256'], group=row['group'],
+                  direction=row['direction'], generated_ids=new,
+                  generated_ids_sha256=__import__('kv_generate').digest_ids(new),
                   top2_margins=margins, min_top2_margin=min(margins) if margins else None,
                   elapsed_seconds=time.monotonic() - started,
                   decoder='full_prefix_l02', block_visits=81 if recurrent else 48)
