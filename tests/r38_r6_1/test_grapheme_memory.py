@@ -35,6 +35,13 @@ class Graphemes(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             memory.source_from_prompt('another prompt', 'my-zh', builder)
 
+    def test_rendered_source_recovery_preserves_chat_scaffolding(self):
+        builder = lambda first, second, source: ('translate %s to %s: [%s]' % (first, second, source), None)  # noqa: E731
+        render = lambda user: '<user>\n' + user + '\n<assistant>\n'  # noqa: E731
+        rendered = render(builder('my', 'zh', 'actual source')[0])
+        self.assertEqual(memory.source_from_prompt(rendered, 'my-zh', builder, render=render),
+                         'actual source')
+
 
 class Matching(unittest.TestCase):
     def test_longest_non_overlapping_match(self):

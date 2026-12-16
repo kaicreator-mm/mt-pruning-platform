@@ -35,6 +35,8 @@ def preflight(args):
     rows = [row for row in panel['rows'] if row['screen']]
     if any(not row.get('response_ids') or row['response_ids'][-1] != b01_worker.EOS for row in rows):
         raise RuntimeError('L01 needs response ids ending in EOS')
+    if len(rows) != 32:
+        raise RuntimeError('L01 uses the fixed 32-row screening subset')
     return {'status': 'R38_R6_1_L01_PREFLIGHT_PASS', 'source_commit': args.source_commit,
             'panel_sha256': panel_report['panel_sha256'], 'start_checkpoint': start,
             'rows': len(rows), 'windows': loop_diagnosis.WINDOWS, 'arms': loop_diagnosis.ARMS,
@@ -47,7 +49,7 @@ def preflight(args):
             'optimizer_updates': 0, 'generation_requests': 0}
 
 
-def diagnose_row(model, row, adapter, window, decode):
+def diagnose_row(model, row, adapter, window, decode, return_logits=False):
     """One teacher-forced row through the normal and one-extra-visit paths."""
     import torch
     import fast_moe
@@ -109,7 +111,38 @@ def diagnose_row(model, row, adapter, window, decode):
     raw.update(h0=h0[:, row['start'] - 1:-1].half().cpu(),
                h1=h1[:, row['start'] - 1:-1].half().cpu(),
                h2=h2[:, row['start'] - 1:-1].half().cpu(), targets=targets.cpu())
+    if return_logits:
+        return summary, raw, normal_logits
     return summary, raw
+
+
+def generation_probe(model, row, adapter, window, decode, score, check):
+    """A tiny normal/recurrent free-generation pair for an eligible window only."""
+    import analyze_run
+    import loop_generation
+    normal = loop_generation.greedy(model, row['ids'], adapter, b01_worker.LAYERS, window, decode,
+                                    b01_worker.EOS, 32, recurrent=False, check=check)
+    recurrent = loop_generation.greedy(model, row['ids'], adapter, b01_worker.LAYERS, window, decode,
+                                       b01_worker.EOS, 32, recurrent=True, check=check)
+    normal_score, recurrent_score = score(row, normal['generated_ids']), score(row, recurrent['generated_ids'])
+    difference = analyze_run.first_difference(normal, recurrent)
+    def metrics(result, scored):
+        return {'chrfpp': scored['chrfpp'], 'generated_tokens': len(result['generated_ids']),
+                'generated_ids_sha256': __import__('kv_generate').digest_ids(result['generated_ids']),
+                'hypothesis_sha256': scored['hypothesis_sha256'],
+                'digit_multiset_diff': scored['digit_multiset_diff'],
+                'min_top2_margin': min(result['top2_margins']) if result['top2_margins'] else None,
+                'eos': result['eos'], 'capped': result['capped'], 'seconds': result['seconds']}
+    record = {'window': window['name'], 'direction': row['direction'], 'group': row['group'],
+              'token_record_sha256': row['token_record_sha256'],
+              'normal': metrics(normal, normal_score), 'recurrent': metrics(recurrent, recurrent_score),
+              'paired_chrfpp_delta': recurrent_score['chrfpp'] - normal_score['chrfpp'],
+              'complete_pair': normal['eos'] and recurrent['eos'] and not normal['capped'] and not recurrent['capped'],
+              'first_difference': difference}
+    raw = {'window': window['name'], 'group': row['group'], 'reference': row['reference'],
+           'normal': normal_score['hypothesis'], 'recurrent': recurrent_score['hypothesis'],
+           'normal_ids': normal['generated_ids'], 'recurrent_ids': recurrent['generated_ids']}
+    return record, raw
 
 
 def worker(args):
@@ -127,14 +160,26 @@ def worker(args):
     rows = [row for row in panel['rows'] if row['screen']]
     out = ROOT / args.batch
     out.mkdir(mode=0o700, exist_ok=False)
-    records, raw_states = [], []
+    records, raw_states, off_checks = [], [], []
     try:
         for window in loop_diagnosis.WINDOWS:
             for arm in loop_diagnosis.ARMS:
                 adapter = recovered if arm == 'R5' else None
                 for index, row in enumerate(rows):
                     stage2_worker.guard(args.batch)()
-                    summary, raw = diagnose_row(model, row, adapter, window, decode)
+                    if index == 0:
+                        summary, raw, normal_logits = diagnose_row(
+                            model, row, adapter, window, decode, return_logits=True)
+                        ids = list(row['ids']) + list(row['response_ids'])
+                        expected = binding['logits'](binding['hidden'](
+                            adapter, torch.tensor(ids, device=model.emb.device), False))
+                        difference = float((expected - normal_logits).abs().max())
+                        off_checks.append({'window': window['name'], 'arm': arm, 'row': index,
+                                           'max_abs_logit_diff': difference})
+                        if difference != 0.0:
+                            raise RuntimeError('L01 normal path differs from the existing hidden path')
+                    else:
+                        summary, raw = diagnose_row(model, row, adapter, window, decode)
                     record = {'window': window['name'], 'arm': arm, 'row': index,
                               'group': row['group'], 'direction': row['direction'],
                               'panel': row['panel'], 'family': row['diagnosis']['category'],
@@ -170,13 +215,35 @@ def worker(args):
             selection[window['name']] = {'eligible_directions': eligible, 'by_direction': by_direction,
                                          'evidence': window['evidence'],
                                          'teacher_forced_research_gate_only': True}
+        generation_records, generation_texts = [], []
+        if candidates:
+            score = b01_worker.score_factory(b01_worker.load_tokenizer(b01_worker.load_panel()[1]))
+            for candidate in candidates:
+                eligible_rows = sorted((row for row in rows if row['direction'] == candidate['direction']),
+                                       key=lambda row: (row['panel'] != 'dev-c', row['reference_tokens'], row['group']))[:4]
+                for row in eligible_rows:
+                    record, raw = generation_probe(model, row, recovered,
+                                                   next(w for w in loop_diagnosis.WINDOWS
+                                                        if w['name'] == candidate['window']),
+                                                   decode, score, stage2_worker.guard(args.batch))
+                    generation_records.append(record)
+                    generation_texts.append(raw)
+                    print(json.dumps({'l01_generation': candidate['window'], 'direction': candidate['direction'],
+                                      'group': row['group'], 'delta': record['paired_chrfpp_delta']}), flush=True)
+        if generation_texts:
+            write_new(out / 'generation-v100-only.json', {'rows': generation_texts})
         status = 'L01_COMPLETE_L02_RESEARCH_CANDIDATE' if candidates else 'L01_COMPLETE_NO_L02_CANDIDATE'
         report = {'status': status, 'batch': args.batch, 'source_commit': args.source_commit,
                   'panel_sha256': panel_report['panel_sha256'], 'start_checkpoint': start,
                   'windows': loop_diagnosis.WINDOWS, 'rows': len(rows),
                   'arms': loop_diagnosis.ARMS, 'extra_visits': loop_diagnosis.EXTRA_VISITS,
                   'records': records, 'aggregates': aggregates, 'selection': selection,
-                  'l02_candidates': candidates, 'optimizer_updates': 0, 'generation_requests': 0,
+                  'normal_path_equivalence': off_checks,
+                  'generation_probe': generation_records,
+                  'generation_requests': 2 * len(generation_records),
+                  'generation_texts_sha256': (l02_worker.sha256_file(out / 'generation-v100-only.json')
+                                               if generation_texts else None),
+                  'l02_candidates': candidates, 'optimizer_updates': 0,
                   'teacher_state_alignment': 'NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE',
                   'states_sha256': l02_worker.sha256_file(out / 'states-v100-only.pt'),
                   'scope': memory_worker.SCOPE, 'promotion_eligible': False}
@@ -186,6 +253,9 @@ def worker(args):
                    'start_checkpoint_sha256': start['sha256'],
                    'diagnosis_sha256': l02_worker.sha256_file(out / 'diagnosis.json'),
                    'rows': len(records), 'l02_candidates': candidates,
+                   'normal_path_equivalence': all(c['max_abs_logit_diff'] == 0.0 for c in off_checks),
+                   'generation_probe_rows': len(generation_records),
+                   'generation_requests': 2 * len(generation_records),
                    'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                               'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
                    'promotion_eligible': False}

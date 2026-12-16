@@ -93,11 +93,17 @@ def occurs(sequence, key):
     return [index for index in range(len(sequence) - len(key) + 1) if sequence[index:index + len(key)] == key]
 
 
-def source_from_prompt(prompt, direction, build_prompt):
-    """Recover the exact source between the pinned prompt's prefix and suffix."""
+def source_from_prompt(prompt, direction, build_prompt, render=None):
+    """Recover the exact source between the pinned prompt's prefix and suffix.
+
+    `render` applies the chat template to a user prompt. When ids were decoded, the caller
+    supplies it and decodes with special tokens included, so role scaffolding is preserved.
+    """
     marker = '__R61_SOURCE_7F3A__'
     first, second = direction.split('-')
     marked, _ = build_prompt(first, second, marker)
+    if render is not None:
+        marked = render(marked)
     if marked.count(marker) != 1:
         raise RuntimeError('source marker is not unique')
     prefix, suffix = marked.split(marker)
@@ -120,8 +126,11 @@ def parallel_fit_rows(tokenizer, build_prompt):
         if group in rows:
             continue
         entry = entries[group]
-        prompt = tokenizer.decode(row['ids'][:row['start']], skip_special_tokens=True)
-        source = source_from_prompt(prompt, row['direction'], build_prompt)
+        prompt = tokenizer.decode(row['ids'][:row['start']], skip_special_tokens=False)
+        source = source_from_prompt(
+            prompt, row['direction'], build_prompt,
+            render=lambda user: tokenizer.apply_chat_template(
+                [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
         target = tokenizer.decode(row['ids'][row['start']:-1], skip_special_tokens=True)
         if sha_text(source) != entry['source_sha256'] or sha_text(target) != entry['reference_sha256']:
             raise RuntimeError('an ALT110 row does not match the contract')
@@ -148,22 +157,25 @@ def alignfit(pairs):
         packed.append((x, y, prior))
         table[x[:, None], y[None, :]] = 1.0
     table /= np.maximum(table.sum(axis=1, keepdims=True), 1e-30)
-    likelihood = 0.0
     for _ in range(6):
         accumulated = np.zeros_like(table)
+        likelihood = 0.0
         for x, y, prior in packed:
             weights = table[x[:, None], y[None, :]] * prior
             denominator = weights.sum(axis=0)
             if not (denominator > 0).all():
                 raise RuntimeError('alignment normalization failed')
-            likelihood = float(np.log(denominator).sum())
+            likelihood += float(np.log(denominator).sum())
             weights /= denominator[None, :]
             np.add.at(accumulated, (x[:, None], y[None, :]), weights)
         table = accumulated / np.maximum(accumulated.sum(axis=1, keepdims=True), 1e-30)
     links = []
     for x, y, prior in packed:
         weights = table[x[:, None], y[None, :]] * prior
-        weights /= weights.sum(axis=0, keepdims=True)
+        denominator = weights.sum(axis=0, keepdims=True)
+        if not (denominator > 0).all():
+            raise RuntimeError('alignment link normalization failed')
+        weights /= denominator
         best = weights.argmax(axis=0)
         aligned = set()
         for j, i in enumerate(best):
@@ -365,8 +377,11 @@ def main():
     tables, entries, alignment_summary = build_table(fit_rows)
     dev_rows = []
     for row in panel['rows']:
-        prompt = tokenizer.decode(row['ids'], skip_special_tokens=True)
-        source = source_from_prompt(prompt, row['direction'], build_prompt)
+        prompt = tokenizer.decode(row['ids'], skip_special_tokens=False)
+        source = source_from_prompt(
+            prompt, row['direction'], build_prompt,
+            render=lambda user: tokenizer.apply_chat_template(
+                [{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True))
         if sha_text(source) != row['source_sha256']:
             raise RuntimeError('development source identity mismatch')
         dev_rows.append({'direction': row['direction'], 'source': source, 'reference': row['reference'],

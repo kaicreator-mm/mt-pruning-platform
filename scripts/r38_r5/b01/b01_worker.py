@@ -47,7 +47,8 @@ CHECKPOINT_STEPS = (32, 64, 96, 128)
 EOS = l02_worker.EOS
 WIDTH = l02_worker.WIDTH
 BATCHES = {'train': 'r38-r5-b01-train-v6', 'kvcheck': 'r38-r5-b01-kvcheck-v4',
-           'moecheck': 'r38-r5-b01-moecheck-v4'}
+           # R6.1 extends kv_generate with a post-block hook; a new bitwise check covers it.
+           'moecheck': 'r38-r6-1-moecheck-v1'}
 GENERATE_TEMPLATE = 'r38-r5-b01-generate-v2-s%03d'  # one no-replay identity per checkpoint step
 TRAIN_BATCH_PATTERN = re.compile(r'r38-r5-b01-train-v[0-9]+')
 # Recovery from an interrupted chain requires byte-identical adapter and model modules and

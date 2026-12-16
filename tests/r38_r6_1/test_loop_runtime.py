@@ -58,6 +58,10 @@ class ExecutionPath(unittest.TestCase):
                 self.assertEqual(raw['h2'].shape, (1, 3, toy.WIDTH))
                 self.assertTrue(all(torch.isfinite(value).all() for key, value in raw.items()
                                     if key in ('h0', 'h1', 'h2')))
+        # The optional normal-logit output used by the off-equivalence check has full shape.
+        summary, raw, logits = loop_worker.diagnose_row(
+            model, row, adapter, loop_diagnosis.WINDOWS[0], toy.decode_toy, return_logits=True)
+        self.assertEqual(tuple(logits.shape), (1, len(row['ids']) + len(row['response_ids']), toy.VOCAB))
 
 
 if __name__ == '__main__':

@@ -28,6 +28,8 @@ def load(path):
 
 
 def family(row):
+    if row.get('family') is not None:
+        return row['family']
     if row['panel'] == 'dev-c':
         return row['semantic_family']
     return row['diagnosis']['category']

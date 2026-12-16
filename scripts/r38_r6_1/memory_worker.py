@@ -136,7 +136,8 @@ def arm_config(arm, experiment):
     if experiment == 'n02':
         if arm not in N02_ARMS:
             raise ValueError('not an N02 arm')
-        return arm != 'N0', (None if arm == 'N0' else memory_policy.ARMS[int(arm[1]) - 1])
+        # Every N02 arm, including memory OFF, uses the one recovered frozen start.
+        return True, (None if arm == 'N0' else memory_policy.ARMS[int(arm[1]) - 1])
     raise ValueError('unknown experiment')
 
 
@@ -270,6 +271,7 @@ def worker_check(args, out):
     panel, panel_report = load_panel(args.panel_version)
     state, start = eval_worker.load_checkpoint(args.start_batch, args.start_step)
     recovered = eval_worker.loaded_adapter(state)
+    zero = b01_worker.new_adapter('cuda').eval().requires_grad_(False)
     memory = load_memory('cuda')
     model = stage2_worker.build_model(args.grouped)
     decode, experts = model_extras()
@@ -278,18 +280,27 @@ def worker_check(args, out):
     def check():
         stage2_worker.guard(args.batch)()
 
-    reports = []
-    configurations = [('off_base', None, None), ('off_recovered', recovered, None),
+    reports, baseline_ids = [], {}
+    configurations = [('off_base', None, None), ('zero_adapter', zero, None),
+                      ('off_recovered', recovered, None),
                       ('prompt_base', None, 'prompt'), ('prompt_recovered', recovered, 'prompt'),
-                      ('source_recovered', recovered, 'source')]
+                      ('source_base', None, 'source'), ('source_recovered', recovered, 'source')]
     for name, adapter, arm in configurations:
         for index, row in enumerate(rows):
-            decision = {'enabled': True} if arm else {'enabled': False}
+            decision = {'enabled': True, 'reason': 'real_row_config_check'} if arm else {
+                'enabled': False, 'reason': 'memory_off'}
             residual = residual_for(memory, arm, row, decision)
+            decoder_residual = (residual_for_rows(memory, arm, [row],
+                                                  {row['token_record_sha256']: decision})
+                                if arm == 'source' else residual)
             reference_ids = full_greedy(model['model'], row, adapter, residual, decode, experts)
+            if name == 'off_base':
+                baseline_ids[index] = reference_ids
+            if name == 'zero_adapter' and reference_ids != baseline_ids[index]:
+                raise RuntimeError('zero-initialized R5 Adapter is not BASE on row %d' % index)
             reference = {name: {row['token_record_sha256']: kv_generate.digest_ids(reference_ids)}}
             decoder = memory_runtime.decoder_factory(
-                model['model'], b01_worker.LAYERS, residual, decode=decode)
+                model['model'], b01_worker.LAYERS, decoder_residual, decode=decode)
 
             def full_logits(candidate, ids):
                 fresh = residual_for(memory, arm, row, decision)
@@ -313,7 +324,7 @@ def worker_check(args, out):
               'panel_sha256': panel_report['panel_sha256'], 'start_checkpoint': start,
               'ngram_sha256': NGRAM_SHA256, 'kv_generate_sha256': l02_worker.sha256_file(R5 / 'kv_generate.py'),
               'check_steps': CHECK_STEPS, 'configurations': [c[0] for c in configurations],
-              'reports': reports, 'promotion_eligible': False}
+              'zero_adapter_equals_base': True, 'reports': reports, 'promotion_eligible': False}
     write_new(out / 'memory-check.json', report)
     receipt = {'batch': args.batch, 'phase': 'check', 'source_commit': args.source_commit,
                'status': status, 'panel_sha256': panel_report['panel_sha256'],

@@ -63,6 +63,21 @@ for worker in "$MEMORY" "$LOOP"; do
 done
 log "memory and L01 preflights passed; start $START $STEP"
 
+if [ "${PREP_N03:-1}" = "1" ]; then
+  log "N03 train-only grapheme/lexical diagnosis on the CPU"
+  CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B \
+      "$SRC/scripts/r38_r6_1/grapheme_memory.py" prepare --source-commit "$COMMIT" \
+      --version "${N03_VERSION:-1}" --panel-version "$PANEL_VERSION" \
+      > "$ROOT/.r38-r6-1-n03-$$.json" || {
+    cat "$ROOT/.r38-r6-1-n03-$$.json"; log "N03 preparation failed; queue stops"; exit 6; }
+  rm -f "$ROOT/.r38-r6-1-n03-$$.json"
+fi
+
+run grouped-moecheck "${MOECHECK_MINUTES:-150}" "${MOECHECK_TIMEOUT:-8700}" -- \
+    "$PY" -I -B "$SRC/scripts/r38_r5/b01/b01_worker.py" controller --phase moecheck \
+    --step 128 --moe-samples 8 || exit $?
+python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"] == "GROUPED_MOE_BITWISE_EQUAL_TO_PINNED", d["status"]'     "$ROOT/r38-r6-1-moecheck-v1/moecheck.json" || { log "grouped MoE check did not pass; queue stops"; exit 6; }
+
 run memory-check "${CHECK_MINUTES:-150}" "${CHECK_TIMEOUT:-8700}" -- \
     "$PY" -I -B "$MEMORY" controller --phase check --experiment n01 --version "$CHECK_VERSION" \
     --panel-version "$PANEL_VERSION" --start-batch "$START" --start-step "$STEP" --grouped || exit $?
@@ -70,8 +85,8 @@ run n01-generate "${GENERATE_MINUTES:-175}" "${GENERATE_TIMEOUT:-10200}" -- \
     "$PY" -I -B "$MEMORY" controller --phase generate --experiment n01 --version "$N01_VERSION" \
     --panel-version "$PANEL_VERSION" --check-version "$CHECK_VERSION" \
     --start-batch "$START" --start-step "$STEP" --grouped || exit $?
-export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2
-nice -n 15 "$PYCPU" -I -B "$SRC/scripts/r38_r6_1/analyze_memory.py" \
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B \
+    "$SRC/scripts/r38_r6_1/analyze_memory.py" \
     "r38-r6-1-n01-derived-v$N01_VERSION" n01 "$PANEL_VERSION" \
     "r38-r6-1-n01-generate-v$N01_VERSION" > "$ROOT/.r38-r6-1-n01-analysis-$$.json" \
     || { cat "$ROOT/.r38-r6-1-n01-analysis-$$.json"; log "N01 analysis failed; queue stops"; exit 6; }
@@ -79,7 +94,8 @@ run n02-generate "${GENERATE_MINUTES:-175}" "${GENERATE_TIMEOUT:-10200}" -- \
     "$PY" -I -B "$MEMORY" controller --phase generate --experiment n02 --version "$N02_VERSION" \
     --panel-version "$PANEL_VERSION" --check-version "$CHECK_VERSION" \
     --start-batch "$START" --start-step "$STEP" --grouped || exit $?
-nice -n 15 "$PYCPU" -I -B "$SRC/scripts/r38_r6_1/analyze_memory.py" \
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B \
+    "$SRC/scripts/r38_r6_1/analyze_memory.py" \
     "r38-r6-1-n02-derived-v$N02_VERSION" n02 "$PANEL_VERSION" \
     "r38-r6-1-n02-generate-v$N02_VERSION" > "$ROOT/.r38-r6-1-n02-analysis-$$.json" \
     || { cat "$ROOT/.r38-r6-1-n02-analysis-$$.json"; log "N02 analysis failed; queue stops"; exit 7; }

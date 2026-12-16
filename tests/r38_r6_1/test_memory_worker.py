@@ -46,7 +46,7 @@ class WorkerTests(unittest.TestCase):
             memory_worker.arm_config('N4', 'n01')
 
     def test_n02_arm_mapping_and_decisions(self):
-        self.assertEqual(memory_worker.arm_config('N0', 'n02'), (False, None))
+        self.assertEqual(memory_worker.arm_config('N0', 'n02'), (True, None))
         for arm, memory in zip(memory_worker.N02_ARMS[1:], ('prompt', 'source', 'direction', 'confidence')):
             self.assertEqual(memory_worker.arm_config(arm, 'n02'), (True, memory))
         rows = [row('a', 'zh-my'), row('b', 'my-zh')]

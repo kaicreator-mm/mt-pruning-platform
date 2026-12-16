@@ -50,12 +50,15 @@ post-block hook. The historical Memory residual remains after block 3; R5 attent
 remain at their own post-o sites. There are no repeated layer visits and no Loop cache slots
 in N01/N02.
 
-Before generation, a real-model batch compares full-prefix and cached decoding for memory OFF,
-prompt memory and source memory, with and without the R5 Adapter. It checks the shortest and
-longest prompt of each direction, 24 steps per row, with logit probes and divergence analysis.
-Memory OFF uses the ordinary KVDecoder. Source/target segments and per-request history are
-explicit; a low-confidence row has an exact ordinary-decoder fallback. No unverified Loop KV
-path is used for quality comparisons.
+Before generation, a new `r38-r6-1-moecheck-v1` batch must prove the changed module's grouped
+MoE path bitwise against the pinned forward; the old hash report is not reused. A real-model
+memory batch then compares full-prefix and cached decoding for memory OFF, prompt memory and
+source memory, with and without the R5 Adapter. It checks the shortest and longest prompt of
+each direction, 24 steps per row, with logit probes and divergence analysis, plus a real
+zero-initialized-Adapter==BASE assertion and the per-row dynamic gate lookup. Memory OFF uses
+the ordinary KVDecoder. Source/target segments and per-request history are explicit; a
+low-confidence row has an exact ordinary-decoder fallback. No unverified Loop KV path is used
+for quality comparisons.
 
 ## A03 — development panels and matched controls
 
@@ -94,7 +97,7 @@ On the frozen recovered start and the fixed 32-row screening subset:
 
 | Arm | Mechanism |
 |---|---|
-| N0 | Memory OFF |
+| N0 | Recovered start, memory OFF |
 | N1 | Historical prompt memory |
 | N2 | Source-span memory |
 | N3 | Source span + direction gate |
@@ -141,18 +144,23 @@ repeated. On the 32 screening rows, both BASE and the frozen R5 Adapter measure 
 margin changes, top-8 routing overlap, and actual block visits (81 and 66 total versus 48).
 
 Teacher hidden-state alignment is NOT_MEASURED because no teacher hidden-state cache exists.
-Raw states stay on the V100. A window/direction becomes an L02 research candidate only with
-relative state delta >= 0.01, positive mean target-logp delta, at least two margin recoveries,
-and harms no greater than recoveries. This teacher-forced gate selects a bounded experiment;
-it is not a quality result. If no window qualifies, the Loop line stops with its full negative
-result.
+Raw states stay on the V100. Eligibility is read on the R5 arm; BASE is the matched control.
+A window/direction becomes an L02 research candidate only with relative state delta >= 0.01,
+positive mean target-logp delta, at least two margin recoveries, and harms no greater than
+recoveries. The normal path is asserted elementwise equal to the existing full-prefix hidden
+path. Only an eligible window/direction receives a further probe of at most four rows and 32
+tokens per arm, normal versus recurrent, using full-prefix generation rather than an unverified
+Loop KV cache. This teacher-forced gate selects a bounded experiment; it is not a quality
+result. If no window qualifies, the Loop line stops with its full negative result and no probe.
 
 ## Queue and conditional work
 
-`queue.sh` waits for a terminal predecessor and runs CPU preflights, the real memory KV check,
-N01 generation and analysis, N02 generation and analysis, then L01 diagnosis. Every job has a
-new no-replay identity and its own lease; only a busy GPU/lock is retried. A failed chain
-stops the queue. The same frozen start is passed to every job.
+`queue.sh` waits for a terminal predecessor and runs CPU preflights, the N03 CPU lexical
+diagnosis, the new grouped-MoE bitwise check, the real memory KV check, N01 generation and
+analysis, N02 generation and analysis, then L01 diagnosis. Every GPU job has a new no-replay
+identity and its own lease; only a busy GPU/lock is retried. A failed chain stops the queue.
+The same frozen start is passed to every job. CPU-only environment variables are scoped to
+individual analysis commands and never leak into GPU jobs.
 
 N04 trainable Engram and L02 state-delta Loop require positive N02/N03 or L01 evidence. They
 must use zero output initialization, bounded residuals, matched parameter and compute controls,
@@ -163,11 +171,13 @@ None is launched by the current queue.
 ## Code and checks before any R6.1 lease
 
 `memory_policy.py`, `memory_runtime.py`, `dev_panel.py`, `memory_worker.py`,
-`analyze_memory.py`, `grapheme_memory.py`, `loop_diagnosis.py`, `loop_worker.py` and `queue.sh`
-are in `scripts/r38_r6_1/`. The 30 torch-free tests cover addressing, gates, panel identity,
-matched arms, paired analysis, lexical offsets, window selection and eligibility. Seven torch
-tests cover the cached/full-prefix memory path and the 48-block diagnosis path; they run on
-the V100 CPU because the Windows host has no torch. No real R6.1 result is claimed here.
+`analyze_memory.py`, `grapheme_memory.py`, `loop_diagnosis.py`, `loop_worker.py`,
+`loop_generation.py`, `review_memory.py`, `bind_memory_review.py` and `queue.sh` are in
+`scripts/r38_r6_1/`. The 34 torch-free tests cover addressing, gates, panel identity, matched
+arms, paired analysis, lexical offsets, semantic binding, window selection and eligibility.
+Eight torch tests cover the cached/full-prefix memory path and the 48-block diagnosis and
+conditional-generation paths; they run on the V100 CPU because the Windows host has no torch.
+No real R6.1 result is claimed here.
 
 ## Result reporting
 

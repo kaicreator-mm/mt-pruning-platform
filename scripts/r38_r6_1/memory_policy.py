@@ -25,6 +25,7 @@ SEGMENTS = {'system': 0, 'source': 1, 'target': 2}
 MIN_COVERAGE = 0.20
 MIN_CONFIDENCE = 0.20
 MIN_LONGEST_MATCH = 3
+MIN_SOURCE_TOKENS = 3
 MIN_SUPPORT2_POSITIONS = 2
 MAX_AMBIGUITY = 0.05
 
@@ -122,7 +123,7 @@ def source_features(ids, span, slots, *, seed=SEED):
 
 def confidence_passes(features):
     """The pre-registered source retrieval gate."""
-    return bool(features['source_tokens'] >= MIN_LONGEST_MATCH
+    return bool(features['source_tokens'] >= MIN_SOURCE_TOKENS
                 and features['source_ngram_coverage'] >= MIN_COVERAGE
                 and features['retrieval_confidence'] >= MIN_CONFIDENCE
                 and features['longest_match'] >= MIN_LONGEST_MATCH

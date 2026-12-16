@@ -117,7 +117,7 @@ def summarize_row(metrics, route_overlap=None):
     }
     if route_overlap is not None:
         result['router_top8_overlap_mean'] = mean(route_overlap)
-        result['router_changed_positions'] = int((route_overlap < 1).sum())
+        result['router_changed_block_positions'] = int((route_overlap < 1).sum())
     return result
 
 
