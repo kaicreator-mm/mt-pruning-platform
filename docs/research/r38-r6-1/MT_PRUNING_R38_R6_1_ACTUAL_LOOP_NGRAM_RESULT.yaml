@@ -64,7 +64,7 @@ loop:
   l02_candidates: [{window: W15_16, direction: my-zh, status: RESEARCH_CANDIDATE_ONLY_NOT_ADOPTED}]
   l02_implementation:
     status: IMPLEMENTATION_COMMIT_PREFLIGHT_PASS_QUEUE_DEFERRED_BEHIND_N03
-    source_commit: 4a4714990e31753cee01342962e986239e92b175
+    source_commit: c62123b57831a8f0bb54ecfd63611e308df11bc5
     direct: "48 block visits; delta=h1-h0"
     recurrent: "81 block visits; delta=h2-h1"
     residual: "0.1*tanh(up(down(delta))); zero up initialization; rank 4"
@@ -126,6 +126,6 @@ gpu_queue:
   start: {batch: r38-r5-b01-train-v8, step: 128, checkpoint_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603}
   panel: {version: 1, sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05}
   preflights: [R38_R6_1_MEMORY_PREFLIGHT_PASS, R38_R6_1_L01_PREFLIGHT_PASS]
-code_commit: 4a4714990e31753cee01342962e986239e92b175
+code_commit: c62123b57831a8f0bb54ecfd63611e308df11bc5
 artifact_commit: 3f37b61eebedb2bee2f050390eb7ba77d6bab2f4
 drive_archive: "gdrive:MT-Pruning/R38-R6.1/L01-memory-v1/r38-r6-1-l01-memory-v1-raw.tar.gz (66,806,926 bytes; sha256 58d33155228065d5bb4595f99e4809b388e60142c399c4e0d76cdc39503a8924; md5 d78fa3d50aaa5d9eeb73def22ade04ed verified)"

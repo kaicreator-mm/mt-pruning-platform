@@ -175,7 +175,7 @@ candidate; no Loop is adopted and no L02 parameter training has run yet.**
 
 ## L02 approved bounded experiment (implementation committed, queued)
 
-Source 4a471499 implements the approved falsification experiment; it is not an adopted Loop.
+Source 4a471499 plus source-identity guard c62123b5 implements the approved falsification experiment; it is not an adopted Loop.
 Direct training corrects `h1` with `h1-h0` after one W15_16 visit, while recurrent training
 corrects `h2` with `h2-h1` after the second visit. Both use the same frozen remainder and the
 frozen R5 hooks at `b01_worker.LAYERS` on every visit. The residual is
