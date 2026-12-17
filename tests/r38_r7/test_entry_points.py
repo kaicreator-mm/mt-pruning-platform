@@ -32,6 +32,7 @@ ENTRIES = (
     'scripts/r38_r7/a03/analyze_baselines.py',
     'scripts/r38_r7/a03/review_panel.py',
     'scripts/r38_r7/a03/baseline_worker.py',
+    'scripts/r38_r7/b01/same_state_worker.py',
     'scripts/r38_r7/b02/b02_analyze.py',
     'scripts/r38_r7/b02/review_screen.py',
     'scripts/r38_r7/b02/b02_worker.py',
@@ -76,6 +77,7 @@ QUEUE_COMMANDS = (
      'r38-r7-b02-generate-f3-64-v1'),
     ('b02/routed_tokens.py', '--phase routed-tokens --version 1 --profile-version 3 --grouped',
      'r38-r7-b02-routed-tokens-v1'),
+    ('b01/same_state_worker.py', '--phase same-state --version 1 --grouped', 'r38-r7-b01-same-state-v1'),
     ('l01/l01_worker.py', '--phase check --version 1 --grouped', 'r38-r7-l01-check-v1'),
     ('l01/l01_worker.py',
      '--phase train --arm L4 --version 2 --resume-version 1 --check-version 1 --grouped',
@@ -152,7 +154,8 @@ class QueueCommandTests(unittest.TestCase):
                                            ['--phase', 'generate', '--version', '1', '--arms', 'F0', 'F2@64'])
 
 
-WORKERS = ('a03/baseline_worker.py', 'b02/b02_worker.py', 'b02/routed_tokens.py', 'l01/l01_worker.py',
+WORKERS = ('a03/baseline_worker.py', 'b01/same_state_worker.py', 'b02/b02_worker.py', 'b02/routed_tokens.py',
+           'l01/l01_worker.py',
            'n01/full_prefix_worker.py', 'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py',
            'b02/b02_analyze.py', 'l01/l01_analyze.py')
 # generic module names that earlier rounds use as well: unaliased, they resolve to another
@@ -213,8 +216,10 @@ class LazyImportTests(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr[-800:])
             for name, outcome in json.loads(done.stdout).items():
                 with self.subTest(worker=relative, module=name):
-                    # torch itself may be absent on a host without the research environment
-                    self.assertTrue(outcome == 'ok' or outcome.startswith('missing:torch'), outcome)
+                    # torch, numpy and the gguf reader of the pinned build may be absent on a
+                    # host without the research environment
+                    self.assertTrue(outcome == 'ok' or outcome.startswith(('missing:torch', 'missing:numpy',
+                                                                          'missing:gguf')), outcome)
 
     def test_no_bare_generic_module_names(self):
         for relative in WORKERS:
