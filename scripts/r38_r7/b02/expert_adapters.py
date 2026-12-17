@@ -158,9 +158,10 @@ def run_blocks(blocks, x, attention, experts, *, training, decode, kv):
 
 
 def make_hidden(model, *, decode, kv, width):
-    """hidden(adapter, ids, training): the full-prefix forward with a composite adapter."""
+    """hidden(adapter, ids, training): the full-prefix forward with a composite adapter. It
+    ends with the output norm as the plain path does (b01_worker.make_hidden); the first
+    registration returned the raw residual stream, and its logits were not the model's."""
     import contextlib
-
 
     def hidden(adapter, ids, training):
         attention, experts = composite(adapter)
@@ -168,8 +169,8 @@ def make_hidden(model, *, decode, kv, width):
         with context:
             packed = model.emb[ids.reshape(-1)].contiguous()
             x = decode(packed, model.emb_kind).reshape(1, -1, width)
-            return run_blocks(tuple(model.blocks), x, attention, experts, training=training,
-                              decode=decode, kv=kv)
+            return model.norm(run_blocks(tuple(model.blocks), x, attention, experts, training=training,
+                                         decode=decode, kv=kv))
     return hidden
 
 

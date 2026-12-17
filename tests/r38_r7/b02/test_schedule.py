@@ -146,7 +146,21 @@ class ScheduleTests(unittest.TestCase):
                        'zero_adapter_equals_base': {'F3': [True], 'F4': [True]}})
                 with self.assertRaises(RuntimeError):
                     worker.admitted_check(2)
+                # the receipt of check v3 of the first registration: every zero adapter equal,
+                # and the composite path without the output norm recorded as not the plain path
                 write({'status': worker.ZERO_STATUS, 'zero_adapter_equals_base': equal,
+                       'composite_path_equals_plain_path': [False, False, False, False]})
+                with self.assertRaisesRegex(RuntimeError, 'plain path'):
+                    worker.admitted_check(2)
+                write({'status': worker.ZERO_STATUS, 'zero_adapter_equals_base': equal})
+                with self.assertRaisesRegex(RuntimeError, 'plain path'):
+                    worker.admitted_check(2)
+                write({'status': worker.ZERO_STATUS, 'zero_adapter_equals_base': equal,
+                       'composite_path_equals_plain_path': [True, True, False, True]})
+                with self.assertRaisesRegex(RuntimeError, 'plain path'):
+                    worker.admitted_check(2)
+                write({'status': worker.ZERO_STATUS, 'zero_adapter_equals_base': equal,
+                       'composite_path_equals_plain_path': [True, True, True, True],
                        'cached_decoder_status': worker.CACHED_DECODER})
                 self.assertEqual(worker.admitted_check(2)['cached_decoder_status'], worker.CACHED_DECODER)
         finally:

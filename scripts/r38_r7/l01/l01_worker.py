@@ -273,20 +273,27 @@ def worker_check(args, out):
             base = model['logits'](hidden(None, ids, False)[:, -1:])
             for arm, loop in zeros.items():
                 equal[arm].append(bool(torch.equal(base, model['logits'](hidden(loop, ids, False)[:, -1:]))))
-            # for the record only: whether the base of the loop runtime is the plain path bitwise
-            # (the composite path of B02 is not; F0 and S0 are two fp16 realizations of K64)
-            plain.append(bool(torch.equal(base, model['logits'](model['hidden'](None, ids, False)[:, -1:]))))
+            # a gate: the base of the loop runtime is the plain path, every position bitwise
+            plain.append(b02_worker.same_path(model['hidden'], None, hidden, None, model['logits'], ids))
     if not all(all(values) for values in equal.values()):
         raise RuntimeError('a zero module changes the logits: %s' % equal)
+    if not all(plain):
+        raise RuntimeError('the base of the loop runtime is not the plain path: %s' % plain)
     batches, _ = loop_rows(args.dataset_version)
     planned = [row for batch in batches for row in batch]
     rms_h1, rms_change = state_statistics(hidden, planned, check)
     bound = l01_adapter.BOUND_SHARE * rms_h1
-    smoke = {}
+    smoke, plain_smoke = {}, {}
     for name, mode in (('L0', None), ('L1', l01_adapter.BARE)):
         new = b02_worker.greedy_full(hidden, model['logits'], dict(probes[0], generation_cap=b02_worker.CHECK_TOKENS),
                                      mode, common.mw.b01_worker.EOS, check)
         smoke[name] = {'tokens': len(new), 'generated_ids_sha256': kv_generate.digest_ids(new)}
+    new = b02_worker.greedy_full(model['hidden'], model['logits'],
+                                 dict(probes[0], generation_cap=b02_worker.CHECK_TOKENS), None,
+                                 common.mw.b01_worker.EOS, check)
+    plain_smoke = {'tokens': len(new), 'generated_ids_sha256': kv_generate.digest_ids(new)}
+    if smoke['L0']['generated_ids_sha256'] != plain_smoke['generated_ids_sha256']:
+        raise RuntimeError('L0 does not generate what the plain path generates on the check row')
     longest = max(planned, key=lambda r: len(r['ids']))
     memory = {}
     for arm in TRAIN_ARMS:
@@ -304,7 +311,7 @@ def worker_check(args, out):
     return {'batch': args.batch, 'phase': 'check', 'source_commit': args.source_commit, 'status': ZERO_STATUS,
             'zero_loop_equals_base': equal, 'base_equals_plain_path': plain,
             'mean_gate_at_start': float(torch.sigmoid(zeros['L4'].gate_up.bias).mean()),
-            'smoke_generation': smoke,
+            'smoke_generation': smoke, 'plain_path_smoke_generation': plain_smoke,
             'state_statistics': {'rows': len(planned), 'rms_h1': rms_h1, 'rms_h2_minus_h1': rms_change,
                                  'rule': 'RMS over every position and coordinate of h1 and of h2 - h1 '
                                          'on the planned training rows'},

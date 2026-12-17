@@ -130,11 +130,11 @@ class CandidateAnalysisTests(unittest.TestCase):
                                (analyze_baselines, dict(ROOT=self.root, RESAMPLES=20)),
                                (panels, dict(load_panels=lambda version: ({'rows': self.rows},
                                                                            {'panel_sha256': PANEL_SHA}))),
-                               (candidate_analyze.b02_analyze, dict(batch_rows=lambda *a, **k: [
+                               (candidate_analyze.b02_analyze, dict(batch_rows=lambda *a, **k: ([
                                    {'chrfpp': score('S0', row), 'capped': False,
                                     'generated_ids_sha256': 'S0|%s' % row['token_record_sha256'],
                                     'hypothesis': 'the output of S0 on %s' % row['group']}
-                                   for row in self.rows]))):
+                                   for row in self.rows], 's0-commit')))):
             patcher = mock.patch.multiple(target, **values)
             patcher.start()
             self.addCleanup(patcher.stop)

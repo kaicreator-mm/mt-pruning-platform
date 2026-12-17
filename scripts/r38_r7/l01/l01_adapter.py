@@ -78,9 +78,10 @@ class GatedLoop(nn.Module):
 
 
 def make_loop_hidden(model, *, decode, kv, width=WIDTH, window=WINDOW):
-    """hidden(mode, ids, training): the full-prefix forward with the optional loop. `mode` is
-    None (the base), BARE (h2 without a module), a GatedLoop, or STATES, which returns the
-    states h0, h1 and h2 of the window instead of the block output."""
+    """hidden(mode, ids, training): the full-prefix forward with the optional loop, closed by
+    the output norm as the plain path does. `mode` is None (the base), BARE (h2 without a
+    module), a GatedLoop, or STATES, which returns the states h0, h1 and h2 of the window
+    instead of the block output."""
     import fast_moe
     from torch.utils.checkpoint import checkpoint
     start, end = window
@@ -118,5 +119,7 @@ def make_loop_hidden(model, *, decode, kv, width=WIDTH, window=WINDOW):
                 x = mode(h1, h0, window_pass(h1, training) if mode.arm == 'L4' else None)
             for index in range(end + 1, len(model.blocks)):
                 x = run(index, x, training)
-            return x
+            # the output norm closes the forward as in the plain path; the states above are the
+            # residual stream the loop corrects and are returned before it
+            return model.norm(x)
     return hidden

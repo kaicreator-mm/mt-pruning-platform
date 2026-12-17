@@ -126,13 +126,19 @@ CACHED_DECODER = 'NOT_RUN_NOT_ADMITTED_SEE_A03_KVCHECK'
 
 def admitted_check(version):
     """The gate before training and generation: a terminal check in which every arm's zero
-    adapter left the logits unchanged on every check row. The cached decoder is not required:
-    every arm is generated with the full-prefix path, the only admitted one for these panels."""
+    adapter left the logits unchanged on every check row and the composite path without an
+    adapter was the plain path. A check batch of the first registration, whose composite path
+    returned the residual stream without the output norm, does not pass here. The cached
+    decoder is not required: every arm is generated with the full-prefix path, the only
+    admitted one for these panels."""
     _, receipt = terminal(BATCHES['check'] % version)
     equal = receipt.get('zero_adapter_equals_base') or {}
-    complete = set(TRAIN_ARMS) <= set(equal) and all(v and all(v) for v in equal.values())
+    plain = receipt.get('composite_path_equals_plain_path') or []
+    complete = (set(TRAIN_ARMS) <= set(equal) and all(v and all(v) for v in equal.values())
+                and bool(plain) and all(plain))
     if receipt['status'] != ZERO_STATUS or not complete:
-        raise RuntimeError('the zero adapter check has not passed: %s %s' % (receipt['status'], equal))
+        raise RuntimeError('the zero adapter and plain path check has not passed: %s %s %s'
+                           % (receipt['status'], equal, plain))
     return receipt
 
 
@@ -243,13 +249,24 @@ def argument(arm, adapter):
     return adapter if arm == 'F2' else (None, adapter)
 
 
+def same_path(first, first_adapter, second, second_adapter, logits, ids):
+    """Whether two full-prefix paths are one function bitwise on `ids`: every position of
+    the hidden state and the next-token logits. A path that returns the residual stream
+    without the output norm, or skips a block, fails here and not after a training batch."""
+    import torch
+    with torch.no_grad():
+        one, two = first(first_adapter, ids, False), second(second_adapter, ids, False)
+        return bool(torch.equal(one, two) and torch.equal(logits(one[:, -1:]), logits(two[:, -1:])))
+
+
 def measure_check(paths, logits, rows, zeros, eos, check, longest, device='cuda'):
     """The measurements of the check phase on the given full-prefix paths: for every arm and
     check row, whether a fresh adapter leaves the logits bitwise unchanged; whether the
-    composite path without an adapter equals the plain path (F0 against S0); a short
-    generation of every arm family on the shortest row; and the memory of one optimizer
-    update on the longest planned row. The zero adapters are scratch: the memory probe moves
-    them."""
+    composite path without an adapter is the plain path (F0 against S0), on every position
+    and in a short generation; a short generation of every arm family on the shortest row;
+    and the memory of one optimizer update on the longest planned row. The first two are
+    gates: the first registration recorded the second as false and trained anyway. The zero
+    adapters are scratch: the memory probe moves them."""
     import torch
     import b02_driver as driver
     import kv_generate as kv
@@ -264,14 +281,20 @@ def measure_check(paths, logits, rows, zeros, eos, check, longest, device='cuda'
         with torch.no_grad():
             base = {arm: logits(path(argument(arm, None), ids, False)[:, -1:])
                     for arm, path in paths.items()}
-            composite_equals_plain.append(bool(torch.equal(base['F2'], base['F3'])))
+            composite_equals_plain.append(same_path(paths['F2'], None, paths['F3'], (None, None), logits, ids))
             for arm, adapter in zeros.items():
                 equal[arm].append(bool(torch.equal(
                     base[arm], logits(paths[arm](argument(arm, adapter), ids, False)[:, -1:]))))
     if not all(all(v) for v in equal.values()):
         raise RuntimeError('a zero adapter changes the logits: %s' % equal)
+    if not all(composite_equals_plain):
+        raise RuntimeError('the composite path without an adapter is not the plain path: %s'
+                           % composite_equals_plain)
     smoke = {}
     row = min(rows, key=lambda r: r['start'])
+    plain = greedy_full(paths['F2'], logits, dict(row, generation_cap=CHECK_TOKENS), None, eos, check, device)
+    plain_smoke = {'row': row['token_record_sha256'], 'tokens': len(plain),
+                   'generated_ids_sha256': kv.digest_ids(plain)}
     for arm in (None,) + TRAIN_ARMS:
         path = paths[arm or 'F3']
         if device == 'cuda':
@@ -283,6 +306,8 @@ def measure_check(paths, logits, rows, zeros, eos, check, longest, device='cuda'
             'row': row['token_record_sha256'], 'tokens': len(new), 'generated_ids_sha256': kv.digest_ids(new),
             'seconds_per_token': (time.monotonic() - started) / max(len(new), 1),
             'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20 if device == 'cuda' else None}
+    if smoke['F0']['generated_ids_sha256'] != plain_smoke['generated_ids_sha256']:
+        raise RuntimeError('F0 does not generate what the plain path generates on the check row')
     memory = {}
     for arm, adapter in zeros.items():
         if device == 'cuda':
@@ -298,6 +323,7 @@ def measure_check(paths, logits, rows, zeros, eos, check, longest, device='cuda'
         del record
     return {'zero_adapter_equals_base': equal, 'composite_path_equals_plain_path': composite_equals_plain,
             'check_rows': [row['token_record_sha256'] for row in rows], 'smoke_generation': smoke,
+            'plain_path_smoke_generation': plain_smoke,
             'one_row_probe_memory': memory, 'longest_planned_row_tokens': len(longest['ids'])}
 
 

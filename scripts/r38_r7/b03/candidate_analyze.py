@@ -69,10 +69,10 @@ def load(version, panel_version, baseline_version, source_commit):
         by_key[arm] = native_records(batches[arm], arm, preflight, None)
     # S0 is the research path on the same rows: the torch full-prefix batch of the A03 stage.
     s0 = torch_batch('S0', 'screen', baseline_version)
-    records = b02_analyze.batch_rows(s0, 'S0', rows, preflight, None)
-    if records is None:
+    read = b02_analyze.batch_rows(s0, 'S0', rows, preflight)
+    if read is None:
         raise SystemExit('the torch S0 screen batch is missing: ' + s0)
-    by_key['S0'] = {row['token_record_sha256']: record for row, record in zip(rows, records)}
+    by_key['S0'] = {row['token_record_sha256']: record for row, record in zip(rows, read[0])}
     batches['S0'] = s0
     for arm, found in by_key.items():
         missing = [row['token_record_sha256'][:12] for row in rows if row['token_record_sha256'] not in found]

@@ -116,6 +116,29 @@ class ExpertAdapterTests(unittest.TestCase):
                 driver.verified_reload(path, 'F3', {}, device, 2, builder=toy)
             self.assertEqual(len(sha), 64)
 
+    def test_the_composite_hidden_closes_with_the_output_norm(self):
+        """The first registration returned the raw residual stream; the plain path returns
+        model.norm(x) after the last block, and so must the composite path."""
+        from unittest import mock
+        import expert_adapters
+        width, vocab = 6, 20
+        model = SimpleNamespace(emb=torch.randn(vocab, width), emb_kind='f32',
+                                norm=lambda value: value * 0.5 - 1.0, blocks=[object()])
+
+        def blocks(all_blocks, x, attention, experts, **options):
+            self.assertEqual(len(all_blocks), 1)
+            self.assertIsNone(attention)
+            self.assertIsNone(experts)
+            return x * 3.0
+
+        ids = torch.tensor([1, 2, 3])
+        with mock.patch.object(expert_adapters, 'run_blocks', blocks):
+            hidden = expert_adapters.make_hidden(model, decode=lambda packed, kind: packed, kv=None, width=width)
+            with torch.no_grad():
+                none, pair = hidden(None, ids, False), hidden((None, None), ids, False)
+        expected = model.norm(model.emb[ids.reshape(-1)].reshape(1, -1, width) * 3.0)
+        self.assertTrue(torch.equal(none, expected) and torch.equal(pair, expected))
+
     def test_the_check_measurements_on_two_toy_paths(self):
         """measure_check, the exact code of the check phase, on a plain and a composite path."""
         import b02_worker as worker
@@ -156,6 +179,8 @@ class ExpertAdapterTests(unittest.TestCase):
         self.assertEqual(result['composite_path_equals_plain_path'], [True, True])
         self.assertEqual(result['check_rows'], ['long', 'short'])
         smoke = result['smoke_generation']
+        self.assertEqual(result['plain_path_smoke_generation']['generated_ids_sha256'],
+                         smoke['F0']['generated_ids_sha256'])
         self.assertEqual(sorted(smoke), ['F0', 'F2', 'F3', 'F4'])
         self.assertTrue(all(record['row'] == 'short' and 1 <= record['tokens'] <= worker.CHECK_TOKENS
                             for record in smoke.values()))
@@ -165,6 +190,21 @@ class ExpertAdapterTests(unittest.TestCase):
         self.assertFalse(driver.zero_output(zeros['F3']))          # the memory probe moved the scratch adapters
         with self.assertRaisesRegex(RuntimeError, 'zero output'):  # a moved adapter stops the check
             worker.measure_check(paths, logits, rows, zeros, eos, lambda: None, longest, device='cpu')
+        # a composite path that ends without the output norm, as the first registration did:
+        # its zero adapter still equals itself, and the check stops on the plain-path gate
+        def closed(adapter, ids, training):
+            x = embedding[ids.reshape(-1)].unsqueeze(0)
+            return 2.0 * (x if adapter is None else x + adapter(x))
+
+        def raw(adapter, ids, training):
+            attention, expert = adapter if isinstance(adapter, tuple) else (None, adapter)
+            x = embedding[ids.reshape(-1)].unsqueeze(0)
+            return x + (0 if attention is None else attention(x)) + (0 if expert is None else expert(x))
+
+        with self.assertRaisesRegex(RuntimeError, 'not the plain path'):
+            worker.measure_check({'F2': closed, 'F3': raw, 'F4': raw}, logits, rows,
+                                  {arm: Site() for arm in ('F2', 'F3', 'F4')}, eos, lambda: None, longest,
+                                  device='cpu')
         moved = {arm: Site() for arm in ('F2', 'F3', 'F4')}
         torch.nn.init.normal_(moved['F3'].blocks['a'].up.weight, std=0.5)
         former, driver.zero_output = driver.zero_output, (lambda adapter: True)

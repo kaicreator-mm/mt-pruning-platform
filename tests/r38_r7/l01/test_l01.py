@@ -132,10 +132,12 @@ class LoopRegistrationTests(unittest.TestCase):
 
 
 def toy_runtime(width=8, blocks=20, window=(15, 16), vocab=50, seed=0):
-    """A toy of the loop runtime: blocks scale and shift the state; nothing else is needed."""
+    """A toy of the loop runtime: blocks scale and shift the state and the output norm scales
+    it; nothing else is needed."""
     import l01_adapter
     g = torch.Generator().manual_seed(seed)
     model = SimpleNamespace(emb=torch.randn(vocab, width, generator=g), emb_kind='f32',
+                            norm=lambda value: value * 0.25,
                             blocks=[{'scale': 1.0 + 0.01 * i, 'shift': 0.02 * i} for i in range(blocks)])
     kv = SimpleNamespace(prefill_block=lambda block, value, hook, experts=None, **kwargs:
                          (value * block['scale'] + block['shift'],))
@@ -156,7 +158,9 @@ class GatedLoopTests(unittest.TestCase):
 
     def test_base_states_and_bare_loop_follow_the_ordinary_pass(self):
         base = self.hidden(None, self.ids, False)[0]
-        self.assertTrue(torch.equal(base, self.ordinary(self.model.emb[self.ids], self.model.blocks)))
+        # the base is the ordinary block order closed by the output norm, as the plain path is
+        self.assertTrue(torch.equal(base, self.model.norm(self.ordinary(self.model.emb[self.ids],
+                                                                        self.model.blocks))))
         h0, h1, h2 = self.hidden('states', self.ids, False)
         # h0 enters block 15, h1 leaves block 16, and h2 is the window applied to h1 once more
         before = self.ordinary(self.model.emb[self.ids], self.model.blocks[:15])
@@ -165,10 +169,28 @@ class GatedLoopTests(unittest.TestCase):
         self.assertTrue(torch.equal(h0[0], before) and torch.equal(h1[0], through) and torch.equal(h2[0], again))
         self.assertFalse(torch.equal(h2, h1))
         bare = self.hidden('bare', self.ids, False)[0]
-        self.assertTrue(torch.equal(bare, self.ordinary(h2[0], self.model.blocks[17:])))
+        self.assertTrue(torch.equal(bare, self.model.norm(self.ordinary(h2[0], self.model.blocks[17:]))))
         self.assertFalse(torch.equal(bare, base))
         with self.assertRaises(ValueError):
             self.hidden('nonsense', self.ids, False)
+
+    def test_the_base_is_the_plain_path_or_the_check_gate_refuses(self):
+        """same_path, the gate of the real check, on the toy: a runtime that returns the
+        residual stream without the output norm, or skips a block, is not the plain path."""
+        import b02_worker
+        def plain(adapter, ids, training):
+            return self.model.norm(self.ordinary(self.model.emb[ids], self.model.blocks)).unsqueeze(0)
+
+        def raw(adapter, ids, training):
+            return self.ordinary(self.model.emb[ids], self.model.blocks).unsqueeze(0)
+
+        def skipped(adapter, ids, training):
+            return self.model.norm(self.ordinary(self.model.emb[ids], self.model.blocks[:15]
+                                                 + self.model.blocks[16:])).unsqueeze(0)
+        logits = lambda h: h.float() @ torch.ones(8, 3)
+        self.assertTrue(b02_worker.same_path(plain, None, self.hidden, None, logits, self.ids))
+        self.assertFalse(b02_worker.same_path(plain, None, raw, None, logits, self.ids))
+        self.assertFalse(b02_worker.same_path(plain, None, skipped, None, logits, self.ids))
 
     def test_zero_modules_keep_the_base_bitwise_and_the_bound_holds(self):
         import l01_adapter
