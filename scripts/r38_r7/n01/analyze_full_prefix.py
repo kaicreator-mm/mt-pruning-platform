@@ -19,7 +19,7 @@ for _p in (HERE, HERE.parent, HERE.parents[1] / 'r38_r6_1'):
 import analyze_memory
 import analyze_run
 import memory_worker as mw
-from full_prefix_worker import ARMS, BATCH, DECODER, N02_NAMES, PARTS, screened_rows
+from full_prefix_worker import (ARMS, ARM_MEANING, BATCH, DECODER, N02_NAMES, PARTS, screened_rows)
 
 ROOT = mw.ROOT
 STATUS = 'R38_R7_N01_N02_FULL_PREFIX_MECHANICAL_RESULT_SEE_SEMANTIC_REVIEW'
@@ -79,7 +79,9 @@ def derive(version, panel_version, source_commit=None):
     n02_decisions = {name: decisions[arm] for name, arm in N02_NAMES.items()}
     result_n01 = analyze_memory.derive(rows, n01, 'n01', decisions)
     result_n02 = analyze_memory.derive(rows, n02, 'n02', n02_decisions)
-    runtime = {'decoder': DECODER, 'arms': {arm: dict(ARMS[arm]) for arm in ARMS},
+    runtime = {'decoder': DECODER,
+               'arms': {arm: {'uses_r5_adapter': ARMS[arm][0], 'memory_arm': ARMS[arm][1],
+                              'meaning': ARM_MEANING[arm]} for arm in ARMS},
                'lease_parts': {part: receipts[part]['batch'] for part in sorted(PARTS)},
                'runtime_check': receipts['a']['runtime_check']}
     for result, experiment in ((result_n01, 'n01'), (result_n02, 'n02')):
