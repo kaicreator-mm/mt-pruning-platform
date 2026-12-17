@@ -1,0 +1,79 @@
+experiment_id: r38-r7-a03-panels-v1
+companion_id: r38-r7-a01-dataset-v1
+kind: DATA_ASSETS_NOT_A_MODEL_EXPERIMENT
+date: 2026-12-17
+hypotheses:
+  - "Development panels can be built from evaluation-only OmniL2L candidates that no earlier batch used, with no near-duplicate of any R7 training sentence"
+  - "The unused ALT train split holds 300 clean, pool-balanced pairs for a first training batch"
+starting_model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+source_commits:
+  panels: 299012af88ad28ccaf1f5a602a1a3eaeb7b6a5b9
+  dataset: 56c0855ac671726fd9429cfe6acfa1786617f738
+labels_sha256: ab978fb0bcb8616ec74fb1dad50ebc64bc439bd84cdd72dc968f415ab52364dd
+pool_sha256: af8c528bd8ff83ec4019845364aafb4d86b1988eb8f74739321724055c366fcb
+omnil2l_csv_sha256: 4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82
+actual_optimizer_updates: 0
+quality_generation_requests: 0
+labelling:
+  candidates: 384
+  by_reference_quality: {adequate: 349, questionable: 33, wrong: 2}
+  by_primary_capability: {multi_clause: 77, condition_cause: 64, negation: 51, number_time_unit: 47,
+                           rare_word_loanword: 41, entity_poi: 32, roles_relations: 26, terminology: 26,
+                           idiom_culture: 12, ordinary: 8}
+  by_difficulty: {1: 94, 2: 262, 3: 28}
+  method: authored from the sentence pair alone before any R7 model output on these rows; the full notes stay on the V100 and Drive, the repository holds the labels
+  correction: one wrong group hash in a pre-existing label was fixed against the pool file; 25 direction or hash transcription slips of the labelling pass were caught by a programmatic check against the pool
+panels:
+  batch: r38-r7-a03-panels-v1
+  sha256: 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a
+  rows: 192
+  screen_rows: 64
+  families: 192
+  per_direction: {my-zh: 96, zh-my: 96}
+  rule: panels.py select(), fixed before any R7 measurement
+  source_chars_of_selected_rows:
+    DEV_LONG_CONTEXT: {my-zh: "111 to 199", zh-my: "35 to 53"}
+    DEV_KNOWLEDGE: {my-zh: "39 to 106", zh-my: "13 to 34"}
+  isolation: {alt_train_indexed: 18088, adequate_candidates_checked: 349, isolated: 0,
+              note: "the preflight field alt_train_sentences reports 20106, the whole ALT corpus; the index held its train split of 18088 sentences"}
+  exposure_scan: {hits: 2, files: "the two copies of the R38-R1 public candidate pool", earlier_use: none,
+                   scope: "every json, jsonl and ndjson file of the cache outside the protected final-evaluation directories"}
+  tokenizer_proof: "four R6.1 panel rows reproduced bitwise with transformers 5.24.1 (the CPU environment)"
+dataset:
+  batch: r38-r7-a01-dataset-v1
+  train_sha256: 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878
+  rows: 600
+  pairs: 300
+  pools: {rare_word_loanword: 50, entity_poi: 50, number_time_unit: 50, negation_roles: 50, long_sentence: 50, general_retention: 50}
+  rows_per_direction: {my-zh: 300, zh-my: 300}
+  supervised_tokens: {my-zh: 8837, zh-my: 76785}
+  articles: 224
+  max_sequence_tokens: 512
+  candidates: {after_split_and_history: 10336, after_length: 10047}
+  excluded: {earlier_alt_batch: 3355, near_duplicate_of_evaluation_or_training: 33, not_train_split: 2018,
+             quality_digits_differ: 4194, quality_empty: 6, quality_junk: 49, quality_length: 109,
+             quality_length_ratio: 6, sequence_too_long: 289}
+  used_alt_sentences_scanned: 3903
+  evaluation_texts_indexed: 4271
+technical_failures_and_fixes:
+  - "The tokenizer proof compared a tuple with a list and rejected a correct path; two builds stopped before any output was accepted."
+  - "Source hashes were resolved one directory too high; an incomplete output directory was removed and rebuilt."
+  - "57 of 110 contract fit rows carry a t: prefix or a -k suffix that no scanned file names; the contract is their authority and base ids are excluded."
+  - "The data plan identified rows by the pair's sample id; both directions of a pair share it, so rows are identified by their token record."
+  - "Contract rows differ in which hash keys they carry; optional keys are read as optional."
+positive_findings:
+  - "No OmniL2L development row is an exact or near-duplicate of an ALT train sentence."
+  - "The my-zh side of the training rows is short: 8,837 supervised tokens against 76,785 zh-my tokens over the same 300 rows."
+negative_findings:
+  - "The evaluation-only corpus is conversational; its longest sources are 199 Burmese or 53 Chinese characters, so DEV_LONG_CONTEXT is long only relative to this corpus."
+  - "ALT train loses 4,194 of about 16,000 unused pairs to digits that differ between the two sides."
+applicability_boundary:
+  - "Development assets; no model quality follows from them."
+  - "Labels are one author's judgement of the reference; a wrong reference would misjudge every system on that row in the same way."
+drive_archive: "gdrive:MT-Pruning/R38-R7/A01-A03-A02-v1/r38-r7-a01-a03-a02-v1-raw.tar.gz (768335 bytes; sha256 0d92571e2a7acde0bdf32a4d9156e9af38848e1990a3b25fc29a5da8fe3e2449; md5 23ab4c8e17aa359d2fd58d6f3ad1d92e verified)"
+evidence:
+  labels: docs/research/r38-r7/a03/labels-v1.json
+  panel_manifest: docs/research/r38-r7/a03/manifest-v1.json
+  panel_preflight: docs/research/r38-r7/a03/preflight-v1.json
+  dataset_manifest: docs/research/r38-r7/a01/manifest-v1.json
+  readme: docs/research/r38-r7/README.md
