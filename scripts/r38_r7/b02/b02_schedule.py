@@ -60,9 +60,16 @@ def plan(rows):
         for key in keys:
             if buckets[key]:
                 order.append(buckets[key].pop())
-    if len({r['sample_id'] for r in order[:UPDATES * ACCUM]}) != UPDATES * ACCUM:
+    chosen = order[:UPDATES * ACCUM]
+    # A dataset pair yields two directional rows that share a sample id; the token record
+    # is the identity of a row.
+    if len({row_key(r) for r in chosen}) != UPDATES * ACCUM:
         raise ValueError('a row is scheduled twice')
-    return order[:UPDATES * ACCUM]
+    return chosen
+
+
+def row_key(row):
+    return row.get('token_record_sha256') or row['sample_id']
 
 
 def updates(order):
