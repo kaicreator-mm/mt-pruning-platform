@@ -32,6 +32,7 @@ ENTRIES = (
     'scripts/r38_r7/a03/analyze_baselines.py',
     'scripts/r38_r7/a03/review_panel.py',
     'scripts/r38_r7/a03/baseline_worker.py',
+    'scripts/r38_r7/b01/same_state_analyze.py',
     'scripts/r38_r7/b01/same_state_worker.py',
     'scripts/r38_r7/b02/b02_analyze.py',
     'scripts/r38_r7/b02/review_screen.py',
