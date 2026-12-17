@@ -210,29 +210,41 @@ def worker(args):
     return common.worker_shell(args, generate, resolve_batch(args))
 
 
-def main():
+FORWARDED = ('part', 'version', 'panel_version', 'start_batch', 'start_step', 'reuse_batch')
+
+
+def forward(args):
+    """The worker arguments after the source commit, in the order the worker parser expects."""
+    return ([item for name in FORWARDED for item in ('--' + name.replace('_', '-'), str(getattr(args, name)))]
+            + (['--grouped'] if args.grouped else []))
+
+
+def build_parser():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest='mode', required=True)
     for name in ('controller', 'worker'):
         p = sub.add_parser(name)
         p.add_argument('--source-commit', required=True)
-        p.add_argument('--part', choices=sorted(PARTS), required=True)
-        p.add_argument('--version', type=int, default=1)
-        p.add_argument('--panel-version', type=int, default=1)
-        p.add_argument('--start-batch', default='r38-r5-b01-train-v8')
-        p.add_argument('--start-step', type=int, default=128)
-        p.add_argument('--reuse-batch', default='r38-r7-n01n02-fullprefix-a-v1')
+        for field in FORWARDED:
+            p.add_argument('--' + field.replace('_', '-'),
+                           default=None if field == 'reuse_batch' else
+                           'r38-r5-b01-train-v8' if field == 'start_batch' else
+                           128 if field == 'start_step' else
+                           1 if field in ('version', 'panel_version') else
+                           'r38-r7-n01n02-fullprefix-a-v%d' % 1,
+                           required=field == 'part')
         p.add_argument('--grouped', action='store_true')
         if name == 'controller':
             p.add_argument('--max-minutes', type=int, default=175)
             p.add_argument('--timeout-s', type=int, default=10200)
-    args = parser.parse_args()
+    return parser
+
+
+def main():
+    args = build_parser().parse_args()
     args.batch = resolve_batch(args)
-    extras = ('--part', '--version', '--panel-version', '--start-batch', '--start-step', '--reuse-batch')
     if args.mode == 'controller':
-        def worker_args(a):
-            return [getattr(a, name) for name in extras] + (['--grouped'] if a.grouped else [])
-        raise SystemExit(common.controller(args, Path(__file__), LABEL, 'generate', worker_args))
+        raise SystemExit(common.controller(args, Path(__file__), LABEL, 'generate', forward))
     try:
         raise SystemExit(worker(args))
     except SystemExit:

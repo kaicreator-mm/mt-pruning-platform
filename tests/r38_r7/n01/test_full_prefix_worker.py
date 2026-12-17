@@ -64,6 +64,24 @@ class FullPrefixWorkerTests(unittest.TestCase):
         self.assertEqual(check['tie_epsilon_unchanged'], 0.25)
         self.assertEqual(full_prefix_worker.DECODER, 'full_prefix_memory_research_path')
 
+    def test_controller_forwarding(self):
+        args = SimpleNamespace(part='c', version=2, panel_version=1, start_batch='b', start_step=64,
+                               reuse_batch='r38-r7-n01n02-fullprefix-a-v2', grouped=True)
+        forwarded = full_prefix_worker.forward(args)
+        self.assertEqual(forwarded[:4], ['--part', 'c', '--version', '2'])
+        parsed = full_prefix_worker.build_parser().parse_args(['worker', '--source-commit', 'x'] + forwarded)
+        self.assertEqual((parsed.part, parsed.version, parsed.panel_version, parsed.start_batch,
+                          parsed.start_step, parsed.reuse_batch, parsed.grouped),
+                         ('c', 2, 1, 'b', 64, 'r38-r7-n01n02-fullprefix-a-v2', True))
+        plain = full_prefix_worker.forward(SimpleNamespace(part='a', version=1, panel_version=1,
+                                                           start_batch='r', start_step=128,
+                                                           reuse_batch='x', grouped=False))
+        self.assertNotIn('--grouped', plain)
+        defaults = full_prefix_worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'x', '--part', 'a'])
+        self.assertEqual(full_prefix_worker.resolve_batch(defaults), 'r38-r7-n01n02-fullprefix-a-v1')
+        self.assertEqual(defaults.reuse_batch, 'r38-r7-n01n02-fullprefix-a-v1')
+
     def test_analysis_names_and_status(self):
         self.assertEqual(analyze_full_prefix.batch_name('c', 2), 'r38-r7-n01n02-fullprefix-c-v2')
         self.assertTrue(analyze_full_prefix.STATUS.endswith('SEE_SEMANTIC_REVIEW'))
