@@ -23,6 +23,7 @@ for _p in (HERE, HERE.parent, HERE.parent / 'a03', HERE.parents[1] / 'r38_r6_1',
 
 import analyze_run
 import bind_memory_review
+import textutil
 import panels
 from b02_analyze import PAIRS, parse_arm
 
@@ -108,7 +109,7 @@ def main():
         shaped = {'rows': [dict(texts[i], token_record_sha256=rows[i]['token_record_sha256'],
                                 group=rows[i]['group'], panel=rows[i]['panel'], direction=rows[i]['direction'],
                                 family=rows[i]['family'], systems={
-                                    arm: {'hypothesis_sha256': analyze_run.sha(text)}
+                                    arm: {'hypothesis_sha256': textutil.sha(text)}
                                     for arm, text in texts[i]['systems'].items()})
                           for i in range(len(rows))], 'scores': {arm: {} for arm in texts[0]['systems']}}
         review = bind(analyze_run.load(sys.argv[2]), dict(result, **shaped))
