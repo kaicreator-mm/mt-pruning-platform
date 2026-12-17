@@ -3,13 +3,15 @@
   review_screen.py sheet DERIVED_DIR PANEL_VERSION FROM TO
       prints the review sheet on the V100 only: source, reference and the output of every
       generated arm with its chrF++, identical outputs collapsed
-  review_screen.py bind JUDGMENTS DERIVED_DIR
+  review_screen.py bind JUDGMENTS DERIVED_DIR [DIRECTION]
       binds the authored judgments (row key = first twelve signs of the token-record hash;
       one mark per arm: class correct/minor/major, facts kept/lost, an English note, Burmese
       fluency natural/awkward/broken for zh-my, same_as for identical text) and applies the
       screen rule: paired chrF++ not negative in either direction and at most one new major
-      class against the matched control (S0 for F2, F0 for F3 and F4). Writes
-      semantic-review.json; nothing is adopted here.
+      class against the matched control that the analysis names for the arm (S0 for F2, F0
+      for F3 and F4; L0 for the L01 arms). DIRECTION restricts the rows to one direction, as
+      the L01 analysis holds the my-zh screen rows only. Writes semantic-review.json; nothing
+      is adopted here.
 """
 import json
 import sys
@@ -25,7 +27,6 @@ import analyze_run
 import bind_memory_review
 import textutil
 import panels
-from b02_analyze import PAIRS, parse_arm
 
 ROOT = panels.ROOT
 MAX_NEW_MAJOR = 1
@@ -66,10 +67,9 @@ def bind(judgments, result):
     summary = bind_memory_review.summarize(bound, systems)
     screens = {}
     for name in systems:
-        if name in ('F0', 'S0'):            # the controls carry no screen of their own
+        if name not in result['results']:   # the controls carry no screen of their own
             continue
-        arm = parse_arm(name)[0]
-        control = PAIRS[arm]
+        control = result['results'][name]['control']
         comparison = bind_memory_review.compare(bound, name, control)
         whole = [row for row in bound]
         new_major = sum(row['systems'][control]['class'] != 'major'
@@ -102,11 +102,15 @@ def main():
         print(sheet(out, int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])))
         return 0
     if mode == 'bind':
-        if len(sys.argv) != 4:
-            raise SystemExit('bind JUDGMENTS DERIVED_DIR')
+        if len(sys.argv) not in (4, 5):
+            raise SystemExit('bind JUDGMENTS DERIVED_DIR [DIRECTION]')
         result = analyze_run.load(out / 'actual-results.json')
         texts = analyze_run.load(out / 'texts-v100-only.json')['rows']
         rows = screen_rows(1)
+        if len(sys.argv) == 5:
+            rows = [row for row in rows if row['direction'] == sys.argv[4]]
+        if len(rows) != len(texts):
+            raise SystemExit('the result holds %d rows; the selection holds %d' % (len(texts), len(rows)))
         shaped = {'rows': [dict(texts[i], token_record_sha256=rows[i]['token_record_sha256'],
                                 group=rows[i]['group'], panel=rows[i]['panel'], direction=rows[i]['direction'],
                                 family=rows[i]['family'], systems={

@@ -2,10 +2,12 @@
 
 Usage: l01_analyze.py OUT_NAME VERSION PANEL_VERSION [SOURCE_COMMIT]
 
-Paired chrF++ of L1@32 and L1@64 against L0 (the same full-prefix runtime) on the 32 my-zh
-rows of SCREEN-64, by panel, with the family bootstrap of the baseline analysis. The
-mechanical screen is a paired delta that is not negative; the semantic classes need the
-authored review. Raw text is written only to texts-v100-only.json.
+Paired chrF++ of every trained arm (L3 and L4 at 32 and 64 updates) against L0 (the base of
+the same full-prefix runtime), against L1 (the bare loop) and, for L4, against L3 at the
+same checkpoint (the matched direct adapter), on the 32 my-zh rows of SCREEN-64, by panel,
+with the family bootstrap of the baseline analysis. The mechanical screen is a paired
+delta against every control that is not negative; the semantic classes need the authored
+review. Raw text is written only to texts-v100-only.json.
 """
 import json
 import sys
@@ -19,11 +21,16 @@ for _p in (HERE, HERE.parent, HERE.parent / 'a03', HERE.parents[1] / 'r38_r6_1',
 
 import analyze_baselines
 import panels
-from l01_worker import ARMS, BATCHES, DIRECTION, parse_arm
+from l01_worker import BATCHES, DIRECTION, GENERATED, parse_arm
 from b02_worker import terminal
 
 ROOT = panels.ROOT
 STATUS = 'R38_R7_L01_SCREEN_MECHANICAL_RESULT_SEE_SEMANTIC_REVIEW'
+
+
+def controls(arm, step):
+    """The controls of one trained arm: the base, the bare loop, and for the loop its direct twin."""
+    return ('L0', 'L1', 'L3@%d' % step) if arm == 'L4' else ('L0', 'L1')
 
 
 def derive(version, panel_version, source_commit=None):
@@ -33,8 +40,10 @@ def derive(version, panel_version, source_commit=None):
     if receipt['panel_sha256'] != preflight['panel_sha256'] or (
             source_commit is not None and receipt['source_commit'] != source_commit):
         raise SystemExit('the generation batch belongs to another panel or commit')
+    if tuple(sorted(receipt['arms'])) != tuple(sorted(GENERATED)):
+        raise SystemExit('the generation batch does not hold exactly the registered arms')
     arms = {}
-    for name in receipt['arms']:
+    for name in GENERATED:
         records = [json.loads((source / name / ('gen-%02d.result.json' % i)).read_bytes()) for i in range(len(rows))]
         for index, (row, record) in enumerate(zip(rows, records)):
             if record['token_record_sha256'] != row['token_record_sha256'] or record['index'] != index:
@@ -45,19 +54,21 @@ def derive(version, panel_version, source_commit=None):
     results = {}
     for name in sorted(arms):
         arm, step = parse_arm(name)
-        if arm == 'L0':
+        if arm in ('L0', 'L1'):
             continue
-        groups = analyze_baselines.paired(rows, arms[name], arms['L0'])
-        delta = groups['all:%s' % DIRECTION]['mean_paired_delta']
-        results[name] = {'control': 'L0', 'paired': groups, 'mean_paired_delta': delta,
-                         'screen_chrf_not_negative': delta >= 0}
+        paired = {control: analyze_baselines.paired(rows, arms[name], arms[control]) for control in controls(arm, step)}
+        deltas = {control: paired[control]['all:%s' % DIRECTION]['mean_paired_delta'] for control in paired}
+        results[name] = {'control': 'L0', 'controls': list(paired), 'paired': paired['L0'], 'against': paired,
+                         'mean_paired_delta': deltas['L0'], 'mean_paired_delta_by_control': deltas,
+                         'screen_chrf_not_negative': all(v >= 0 for v in deltas.values())}
     return {'status': STATUS, 'scope': panels.SCOPE, 'panel_sha256': preflight['panel_sha256'],
-            'rows': len(rows), 'direction': DIRECTION, 'arms': sorted(arms), 'results': results,
+            'rows': len(rows), 'direction': DIRECTION, 'arms': list(GENERATED), 'results': results,
             'bootstrap': {'resamples': analyze_baselines.RESAMPLES, 'seed': analyze_baselines.SEED,
                           'unit': 'semantic family'},
             'optimizer_updates': 64, 'promotion_eligible': False,
-            'note': 'L0, L1@32 and L1@64 are all full-prefix outputs of the loop runtime; zh-my is '
-                    'not admitted for this window.'}, rows, arms
+            'note': 'L0, L1, L3 and L4 are all full-prefix outputs of the loop runtime; zh-my is '
+                    'not admitted for this window. L4 is read against the base, the bare loop and '
+                    'the matched direct adapter L3 at the same checkpoint.'}, rows, arms
 
 
 def main():
@@ -72,9 +83,9 @@ def main():
     analyze_baselines.analyze_run.dump(out, 'actual-results.json', result)
     analyze_baselines.analyze_run.dump(out, 'texts-v100-only.json', {
         'rows': [{'index': i, 'group': row['group'], 'panel': row['panel'], 'direction': row['direction'],
-                  'reference': row['reference'], 'systems': {arm: arms[arm][i]['hypothesis'] for arm in sorted(arms)}}
+                  'reference': row['reference'], 'systems': {arm: arms[arm][i]['hypothesis'] for arm in GENERATED}}
                  for i, row in enumerate(rows)]})
-    print(json.dumps({name: {'delta': r['mean_paired_delta'], 'screen': r['screen_chrf_not_negative'],
+    print(json.dumps({name: {'deltas': r['mean_paired_delta_by_control'], 'screen': r['screen_chrf_not_negative'],
                              'all': r['paired'].get('all:%s' % DIRECTION)}
                       for name, r in result['results'].items()}, sort_keys=True, indent=1))
 
