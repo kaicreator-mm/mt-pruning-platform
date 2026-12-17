@@ -48,7 +48,7 @@ R00  Historical Evidence Reconciliation                      done
  |                                           |
 A01 + A03 + B01                             |
  |                                          |
- +--> B02  Expert-level FFN Adaptation      |
+ +--> B02  Expert-level FFN Adaptation      |               queued
  |     +--> B03  Fixed-capacity Expert Substitution
  |     +--> B04  Router Calibration
  |
@@ -168,5 +168,7 @@ gradient norms each selected expert actually received.
 | 2026-12-17 | N01/N02 | full-prefix generation running on the V100 (32 screening rows, seven arms) |
 | 2026-12-17 | A03 | 384 OmniL2L evaluation-only candidates labelled (349 adequate, 33 questionable, 2 wrong references); panels v1 built, sha256 `9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a`: 192 rows, SCREEN-64, 192 distinct families; no candidate is a near-duplicate of an ALT train sentence; a cache-wide scan found no earlier use (`a03/`) |
 | 2026-12-17 | A01 | dataset v1 built, train sha256 `50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878`: 600 rows (300 ALT pairs, six pools of 50), 300 rows per direction, supervised tokens my-zh 8,837 / zh-my 76,785, 224 articles; 3,355 earlier ALT sentences and 33 near-duplicates of evaluation or earlier training rows excluded (`a01/manifest-v1.json`) |
+
+| 2026-12-17 | B02 | registered and queued (`scripts/r38_r7/b02/`): F2 attention adapter control, F3 shared-expert residual, F4 residual on two routed experts per selected block; each 131,072 parameters, same 256 A01 rows, same order, AdamW 1e-4, 64 updates, checkpoints 32/64; controls F0 (zero adapter on the B02 runtime) and S0 |
 
 Evidence and experience files are added under this directory as each node completes.
