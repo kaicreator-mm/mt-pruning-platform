@@ -1,0 +1,23 @@
+experiment_id: r38-r7-l01-output-norm-defect-20261218
+hypothesis: "The re-registered L01 stage (425cb7c1) would have measured the gated loop against the K64 base"
+historical_basis: "The defect of the composite path of B02 was found from F0 against S0 on 2026-12-18; the loop runtime of L01 was written in the same way and had the same omission"
+code_commit: "re-registration 425cb7c1; corrected 894abcf82716777b07313b5de8fa4ff806ce49e2"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64); nothing was loaded for L01"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; no row was consumed"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "Found before the stage ran: the stage unit was stopped while it was only waiting, and no batch identity of the re-registration was used"
+  - "The toy of the loop runtime now carries an output norm, and the test asserts that the base is the ordinary block order closed by it; same_path, the gate of the real check, is exercised on a toy that lacks the norm and on one that skips a block"
+negative_findings:
+  - "Defect in the re-registration: make_loop_hidden returned the residual stream without model.norm, so L0 would not have been the model and every arm would have been read on logits that were not the model's; its check computed base_equals_plain_path for the record only"
+  - "Two more failures waited in the same queue: the check identity r38-r7-l01-check-v1 had already been used and ended CHAIN_FAILED_NO_REPLAY on the first registration (972fe22e, ModuleNotFoundError for panels under isolated mode, 2026-12-17T21:22Z), so the re-registration would have been refused at its first controller"
+  - "The toy tests of the first re-registration compared modes of one runtime with each other and could not see a norm missing from all of them"
+root_cause: "The same three omissions as in B02 (experience/b02-composite-path-norm-20261218.yaml), plus a queue command that reused a burned identity"
+remaining_uncertainty: "Whether the corrected loop runtime is the plain path bitwise on the real model is measured by check v2; the loop has no measurement yet"
+resource_usage: "No GPU time for L01 in R7 beyond the 18 seconds of the failed check v1 of the first registration"
+reuse_value: "tests/r38_r7/l01/test_l01.py holds the toy every loop mode must pass; fullprefix_queue_v5_l01.sh names identities that were never used"
+next_action: "fullprefix-l01c behind the B02 redo: check v2, training v3 for L4 and L3, generation v2, analysis r38-r7-l01-derived-v2"
+scope: R38_R7_TECHNICAL_DEFECT_CAUGHT_BEFORE_EXECUTION
