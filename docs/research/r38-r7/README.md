@@ -38,9 +38,9 @@ training, memory construction or candidate selection.
 ```text
 R00  Historical Evidence Reconciliation                      done
  |
- +--> A01  Specialized Dataset Factory      -+               in progress
+ +--> A01  Specialized Dataset Factory      -+               built on the V100
  |     |                                     |
- |     +--> A03  New Development Panels     -+               in progress
+ |     +--> A03  New Development Panels     -+               built (v1)
  |                                           |
  +--> A02  Memory and Teacher Runtime Recovery               closed: not repairable
  |                                           |
@@ -166,6 +166,7 @@ gradient norms each selected expert actually received.
 | 2026-12-17 | R00 | `r00/history-index.yaml`: 71 indexed experiments, 15 reusable assets, 10 open hypotheses |
 | 2026-12-17 | A02 | closed: cached and full-prefix are different fp16 realizations; no memory arm qualified on the cached KV path; N01/N02 moved to the full-prefix research path (`a02/`, `experience/a02-cached-full-prefix-rounding-20261217.yaml`) |
 | 2026-12-17 | N01/N02 | full-prefix generation running on the V100 (32 screening rows, seven arms) |
-| 2026-12-17 | A01/A03 | 384 OmniL2L evaluation-only candidates labelled (349 adequate, 33 questionable, 2 wrong references); panel builder next |
+| 2026-12-17 | A03 | 384 OmniL2L evaluation-only candidates labelled (349 adequate, 33 questionable, 2 wrong references); panels v1 built, sha256 `9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a`: 192 rows, SCREEN-64, 192 distinct families; no candidate is a near-duplicate of an ALT train sentence; a cache-wide scan found no earlier use (`a03/`) |
+| 2026-12-17 | A01 | Dataset Factory code and rules fixed (`scripts/r38_r7/a01/dataset_factory.py`); build pending |
 
 Evidence and experience files are added under this directory as each node completes.

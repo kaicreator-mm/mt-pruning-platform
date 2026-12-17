@@ -181,8 +181,9 @@ def select(candidates, quota):
 
 
 def used_alt_ids(path, contract):
-    """Sentence ids every earlier ALT-derived batch used: the cache scan plus the fit rows."""
-    ids = {line.strip() for line in Path(path).read_text().splitlines() if line.startswith('SNT.')}
+    """Sentence ids every earlier ALT-derived batch used: the cache scan (every SNT id in
+    any json or jsonl file outside the protected directories) plus the fit rows."""
+    ids = set(re.findall(r'SNT\.\d+\.\d+', Path(path).read_text()))
     fit = {r['source_id'].split(':', 1)[1] for r in contract['rows'] if r['source_corpus'] == 'ALT'}
     if not fit <= ids:
         raise RuntimeError('the cache scan misses %d fit rows' % len(fit - ids))

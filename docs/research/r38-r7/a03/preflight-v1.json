@@ -1,0 +1,253 @@
+{
+ "csv_sha256": "4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82",
+ "exposure": {
+  "hits": 2,
+  "pool_files_only": true,
+  "scan": "sha256 of group and text hashes of the 384 candidates over every json/jsonl/ndjson file of the cache, excluding the protected final-evaluation directories"
+ },
+ "generation_requests": 0,
+ "isolation": {
+  "adequate_candidates": 349,
+  "alt_train_sentences": 20106,
+  "family_dropped": "a family label shared by two adequate candidates keeps the lower source hash",
+  "isolated": {},
+  "isolated_candidates": 0,
+  "rule": "normalized exact or character trigram Jaccard >= 0.80 in either language"
+ },
+ "labels_sha256": "ab978fb0bcb8616ec74fb1dad50ebc64bc439bd84cdd72dc968f415ab52364dd",
+ "optimizer_updates": 0,
+ "panel_batch": "r38-r7-a03-panels-v1",
+ "panel_sha256": "9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a",
+ "promotion_eligible": false,
+ "source_commit": "299012af88ad28ccaf1f5a602a1a3eaeb7b6a5b9",
+ "source_hashes": {
+  "a03/build_panels.py": "469edaa989001b57b68b017947bda47d95244b7fb8dd305e746d48330ca1c97a",
+  "a03/panels.py": "6878c41c651f3c61d05212e6c1f633d27ef91ba6c686906cba844730c4c81725",
+  "textutil.py": "4b41d5f045aa6a740a7ddc077aa14673e64168ba0a82927be3fd1fba14aa5de8"
+ },
+ "status": "R38_R7_A03_PANEL_PASS",
+ "summary": {
+  "directions": {
+   "my-zh": 96,
+   "zh-my": 96
+  },
+  "families": 192,
+  "groups": {
+   "DEV_COMPUTATION:my-zh": {
+    "difficulty": {
+     "1": 9,
+     "2": 22,
+     "3": 1
+    },
+    "families": 32,
+    "pool_role": {
+     "fresh": 22,
+     "retention": 10
+    },
+    "primary_capability": {
+     "condition_cause": 13,
+     "negation": 8,
+     "number_time_unit": 7,
+     "roles_relations": 4
+    },
+    "prompt_tokens_max": 153,
+    "reference_tokens_max": 20,
+    "rows": 32,
+    "screen": 8,
+    "source_chars": {
+     "max": 103,
+     "median": 70.0,
+     "min": 46
+    }
+   },
+   "DEV_COMPUTATION:zh-my": {
+    "difficulty": {
+     "1": 2,
+     "2": 30
+    },
+    "families": 32,
+    "pool_role": {
+     "fresh": 23,
+     "retention": 9
+    },
+    "primary_capability": {
+     "condition_cause": 8,
+     "negation": 10,
+     "number_time_unit": 8,
+     "roles_relations": 6
+    },
+    "prompt_tokens_max": 56,
+    "reference_tokens_max": 145,
+    "rows": 32,
+    "screen": 8,
+    "source_chars": {
+     "max": 34,
+     "median": 21.0,
+     "min": 13
+    }
+   },
+   "DEV_KNOWLEDGE:my-zh": {
+    "difficulty": {
+     "1": 7,
+     "2": 23,
+     "3": 2
+    },
+    "families": 32,
+    "pool_role": {
+     "fresh": 26,
+     "retention": 6
+    },
+    "primary_capability": {
+     "entity_poi": 11,
+     "idiom_culture": 6,
+     "rare_word_loanword": 9,
+     "terminology": 6
+    },
+    "prompt_tokens_max": 161,
+    "reference_tokens_max": 23,
+    "rows": 32,
+    "screen": 8,
+    "source_chars": {
+     "max": 106,
+     "median": 78.0,
+     "min": 39
+    }
+   },
+   "DEV_KNOWLEDGE:zh-my": {
+    "difficulty": {
+     "1": 4,
+     "2": 24,
+     "3": 4
+    },
+    "families": 32,
+    "pool_role": {
+     "fresh": 21,
+     "retention": 11
+    },
+    "primary_capability": {
+     "entity_poi": 11,
+     "idiom_culture": 3,
+     "rare_word_loanword": 9,
+     "terminology": 9
+    },
+    "prompt_tokens_max": 58,
+    "reference_tokens_max": 178,
+    "rows": 32,
+    "screen": 8,
+    "source_chars": {
+     "max": 34,
+     "median": 22.0,
+     "min": 13
+    }
+   },
+   "DEV_LONG_CONTEXT:my-zh": {
+    "difficulty": {
+     "2": 9,
+     "3": 7
+    },
+    "families": 16,
+    "pool_role": {
+     "fresh": 11,
+     "retention": 5
+    },
+    "primary_capability": {
+     "condition_cause": 2,
+     "multi_clause": 6,
+     "negation": 1,
+     "number_time_unit": 2,
+     "rare_word_loanword": 4,
+     "roles_relations": 1
+    },
+    "prompt_tokens_max": 280,
+    "reference_tokens_max": 32,
+    "rows": 16,
+    "screen": 8,
+    "source_chars": {
+     "max": 199,
+     "median": 131.5,
+     "min": 111
+    }
+   },
+   "DEV_LONG_CONTEXT:zh-my": {
+    "difficulty": {
+     "2": 13,
+     "3": 3
+    },
+    "families": 16,
+    "pool_role": {
+     "fresh": 11,
+     "retention": 5
+    },
+    "primary_capability": {
+     "condition_cause": 2,
+     "entity_poi": 1,
+     "multi_clause": 2,
+     "negation": 3,
+     "number_time_unit": 3,
+     "rare_word_loanword": 3,
+     "roles_relations": 1,
+     "terminology": 1
+    },
+    "prompt_tokens_max": 64,
+    "reference_tokens_max": 291,
+    "rows": 16,
+    "screen": 8,
+    "source_chars": {
+     "max": 53,
+     "median": 39.0,
+     "min": 35
+    }
+   },
+   "DEV_RETENTION:my-zh": {
+    "difficulty": {
+     "1": 16
+    },
+    "families": 16,
+    "pool_role": {
+     "fresh": 11,
+     "retention": 5
+    },
+    "primary_capability": {
+     "multi_clause": 13,
+     "ordinary": 3
+    },
+    "prompt_tokens_max": 136,
+    "reference_tokens_max": 14,
+    "rows": 16,
+    "screen": 8,
+    "source_chars": {
+     "max": 83,
+     "median": 68.0,
+     "min": 52
+    }
+   },
+   "DEV_RETENTION:zh-my": {
+    "difficulty": {
+     "1": 16
+    },
+    "families": 16,
+    "pool_role": {
+     "fresh": 11,
+     "retention": 5
+    },
+    "primary_capability": {
+     "multi_clause": 11,
+     "ordinary": 5
+    },
+    "prompt_tokens_max": 52,
+    "reference_tokens_max": 98,
+    "rows": 16,
+    "screen": 8,
+    "source_chars": {
+     "max": 24,
+     "median": 18.5,
+     "min": 12
+    }
+   }
+  },
+  "prompt_plus_cap_max": 395,
+  "rows": 192,
+  "screen_rows": 64
+ },
+ "tokenizer_proven_on_r61_rows": 4
+}
