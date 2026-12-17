@@ -37,7 +37,7 @@ if torch is not None:
     class MoE(nn.Module):
         def __init__(self, width, experts, mid, generator):
             super().__init__()
-            self.router = nn.Linear(width, experts, bias=False)
+            self.router = nn.Parameter(torch.randn(experts, width, generator=generator))
             self.bias = nn.Parameter(torch.zeros(experts))
             self.gate = Bank(torch.randn(experts, mid, width, generator=generator))
             self.up = Bank(torch.randn(experts, mid, width, generator=generator))
@@ -145,7 +145,7 @@ class ExactRuntimeTests(unittest.TestCase):
         ids = [3, 4, 5, 6, 7]
         layers = (1,)
         expected = memory_runtime.full_prefix_logits(self.model, ids, None, layers, None,
-                                                     decode=self.decode)
+                                                     decode=self.decode, theta=kv_generate.ROPE_THETA)
         for padded in (False, True):
             runtime = exact_runtime.Runtime(self.decode, padded_experts=padded)
             actual = runtime.full_logits(self.model, ids, None, layers, None, len(ids))
