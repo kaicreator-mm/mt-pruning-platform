@@ -244,7 +244,7 @@ def known_index(evaluation, zh, my, used):
 def contract_hashes(contract):
     """Normalized text hashes bound by the research contract, every role."""
     return {r[k] for r in contract['rows']
-            for k in ('source_normalized_sha256', 'target_normalized_sha256')}
+            for k in ('source_normalized_sha256', 'target_normalized_sha256') if k in r}
 
 
 def near_evaluation(zh, my, hashes, index):
