@@ -81,6 +81,16 @@ later_batches_at_the_fixed_code:
     lease: "acquired 14:23:14Z, released 14:36:34Z, result success; wall 800,443 ms"
     status: KV_CACHE_DIVERGENCE_DO_NOT_USE
     report: docs/research/r38-r7/a03/kvcheck-v3.json
+  - experiment_id: r38-r7-b02-check-v2
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 123,575 ms"
+    status: ZERO_ADAPTER_EQUALS_BASE
+    zero_adapter_equals_base: "F2, F3 and F4 on all four check rows"
+    composite_path_equals_plain_path: "false on all four check rows: the composite path without an adapter and the plain path are different fp16 realizations, which is why F3 and F4 are compared with F0 and F2 with S0"
+    one_row_probe_memory: "512-token row: F2 12,683 MiB allocated and 13,176 reserved; F3 12,685 and 13,192; F4 12,684 and 13,192"
+    smoke_generation: "F0, F2, F3 and F4: 8 tokens each on the shortest check row, 1.38 to 1.41 seconds per token"
+    report: docs/research/r38-r7/b02/check-v2.json
 decisions:
   cached_decoder_for_r7_torch_arms: NOT_ADMITTED
   r7_torch_generation_path: "full-prefix for S0, S1, F0, F2, F3, F4, L0 and L1: one arm and one row set per lease (commit 455f96271a37524b417698b843e40af7f2d401dd)"
@@ -90,6 +100,14 @@ gpu_cost_of_the_failures:
   lease_minutes_total: 17.6
   breakdown: "profile-v1 0.02, kvcheck-v1 0.4, profile-v2 0.03, check-v1 15.5; kvcheck-v2 was a complete measurement of 13.6 minutes"
   lease_ledger: "every failed batch released its lease; read with v100_lease.sh history on 2026-12-17"
+queue_script_incident:
+  - time: 2026-12-17T16:32:14Z
+    unit: fullprefix-b02
+    outcome: "the queue stopped after a passed check; no batch identity affected, no lease time lost"
+    reason: "The gate line of the queue script read the receipt of r38-r7-b02-check-2, the version letter was missing, and took the missing file for a failed check."
+    effect: "The check had ended CHAIN_TERMINAL. The B02 stage did not start and the post stage took the GPU with the native T0 batch."
+    fix: "The line names r38-r7-b02-check-v$CHECK. The GPU was handed to the B02 stage between two phases by a unit that stops the post queue only after the T0 chain receipt is terminal; the post stage is queued behind it."
+    lesson: "A queue script is code. Its gate lines must be run against the receipt names the workers write before they guard hours of GPU work."
 queue_naming_incident:
   - unit: r7-fullprefix-queue
     time: 2026-12-17T14:08:33Z
