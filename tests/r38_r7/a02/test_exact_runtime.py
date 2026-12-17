@@ -157,6 +157,40 @@ class ExactRuntimeTests(unittest.TestCase):
                                    expected, rtol=1e-3, atol=1e-5)
         exact_runtime.Runtime.restore()
 
+    def test_padded_decoder_applies_the_memory_residual_to_every_copy(self):
+        import exact_runtime
+
+        class Residual:
+            layer, _active_enabled, mode, span, enabled = 1, True, 'source', (1, 2), True
+            calls = positions = 0
+
+            def __init__(self):
+                self.memory = lambda hidden, addresses: hidden + 1.0
+                self._index, self._mask = [[0, 0, 0, 0]], [True]
+
+            def begin_prompt(self, ids):
+                self._index, self._mask = [[0, 0, 0, 0] for _ in ids], [True] * len(ids)
+
+            def begin_step(self, token):
+                self._index, self._mask = [[0, 0, 0, 0]], [True]
+
+            def post(self, index, x):
+                return x + 1.0 if index == self.layer else x
+
+            def stats(self):
+                return {'memory_calls': self.calls}
+
+        for min_rows in (2, 8):
+            residual = Residual()
+            runtime = exact_runtime.Runtime(self.decode, min_rows=min_rows, padded_experts=True)
+            decoder = runtime.decoder(self.model, (1,), residual)
+            z = decoder.prefill([3, 4, 5, 6], None)
+            z = decoder.step(int(z.argmax(-1)))
+            self.assertEqual(residual.calls, 1)
+            self.assertEqual(residual.positions, min_rows)
+            self.assertEqual(decoder.stats()['decoder'], 'kv_cache_memory')
+        exact_runtime.Runtime.restore()
+
     def test_moe_entry_is_restored(self):
         import fast_moe
         import kv_generate

@@ -8,8 +8,8 @@ module repeats the new position so that every product of a decode step sees at l
 expert batches in the MoE of both paths. It changes no weight, no tolerance, no address and
 no output selection. Whether the two paths then agree is measured on the real model.
 """
-import math
 import time
+from functools import partial
 
 import torch
 
@@ -121,10 +121,10 @@ class PaddedKVDecoder(kv_generate.KVDecoder):
             x = self._embed([token]).repeat(1, self.min_rows, 1)
             for index, block in enumerate(self.model.blocks):
                 keys, values = self.cache[index]
+                post = None if self.residual is None else partial(memory_post_rows, self.residual)
                 x, keys, values = padded_decode_block(
                     block, x, keys, values, self.position + 1, self._hook(index), self.theta,
-                    self._experts, post=memory_post_rows if self.residual is not None else None,
-                    index=index)
+                    self._experts, post=post, index=index)
                 self.cache[index] = (keys, values)
             logits = self.model.logits(self.model.norm(x[:, :1]))
         seconds = time.monotonic() - started
