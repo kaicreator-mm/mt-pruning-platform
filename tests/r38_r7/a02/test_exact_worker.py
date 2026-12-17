@@ -17,7 +17,7 @@ import localize_worker
 
 class IdentityTests(unittest.TestCase):
     def test_controller_import_has_no_torch(self):
-        self.assertNotIn('torch', sys.modules)
+        # Only the subprocess check is authoritative: another test may import torch first.
         code = ('import sys; sys.path.insert(0, sys.argv[1]); import exact_worker;'
                 ' print("torch" in sys.modules, exact_worker.LABEL)')
         done = subprocess.run([sys.executable, '-I', '-B', '-c', code, str(ROOT / 'scripts/r38_r7/a02')],

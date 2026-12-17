@@ -101,8 +101,10 @@ class ExactRuntimeTests(unittest.TestCase):
         import kv_generate
         import exact_runtime
         block = self.model.blocks[0]
+        import fast_moe
+        grouped = lambda mlp, value: fast_moe.grouped_moe(mlp, value, self.decode)
         prompt = torch.randn(1, 7, 16)
-        _, keys, values = kv_generate.prefill_block(block, prompt, None, experts=None)
+        _, keys, values = kv_generate.prefill_block(block, prompt, None, experts=grouped)
         token = torch.randn(1, 1, 16)
         for copies in (2, 5):
             out, padded_keys, padded_values = exact_runtime.padded_decode_block(
@@ -111,7 +113,8 @@ class ExactRuntimeTests(unittest.TestCase):
             self.assertEqual(padded_values.shape[2], 8)
             for row in range(1, copies):
                 self.assertTrue(torch.equal(out[:, row], out[:, 0]))
-        ordinary, ordinary_keys, _ = kv_generate.decode_block(block, token, keys, values, 7)
+        ordinary, ordinary_keys, _ = kv_generate.decode_block(block, token, keys, values, 7,
+                                                              experts=grouped)
         self.assertTrue(torch.equal(padded_keys, ordinary_keys))
         self.assertTrue(torch.equal(out[:, 0], ordinary))
 
