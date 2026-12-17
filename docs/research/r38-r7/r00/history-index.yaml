@@ -1,0 +1,1219 @@
+# R38-R7 R00: unified index of prior experiments, compiled by a read-only survey of docs/research.
+# Every entry cites the file(s) it was taken from; numbers, hashes and paths are copied verbatim.
+# Key entries were spot-checked against their sources (I55 capacity table, R38-R2 layer map,
+# R38-R5/R6/R6.1 results). Entries with status "unknown" or "interrupted" are not evidence of
+# either a positive or a negative result. Compiled 2026-12-17 before any R38-R7 quality result.
+# Draft compiled by a read-only survey; every entry cites the file(s) it was taken from.
+# Survey scope: docs/research of mt-pruning-platform (Hy-MT3-30B-A3B zh-my/my-zh MoE pruning program).
+# Rounds r32 ... r38-r6-1 (plus D01-R31 history recorded in the experience ledgers). All numbers, hashes,
+# batch names and paths are copied verbatim from the cited files. No Burmese or Chinese script is reproduced.
+scope: "docs/research survey for R38-R7 R00"
+entries:
+
+  # ---------------- experts ----------------
+  - experiment_id: R32-I11
+    round: "r32"
+    topic: "experts"
+    mechanism: "Same-state deleted-expert localization. 8 hooked V100 trajectories on source-verified TRAIN correct/incorrect minimal pairs; first-divergence mapping of original expert IDs; single candidate L43:E122 selected for same-hidden slot replacement."
+    hypothesis: "Deleted-expert routing mass on real failure sources identifies a functionally important deleted expert (not K128's own errors)."
+    actual_result: "8/8 on/off argmax consistent; 188 first-divergence and 799 earlier-layer records; 4-source mean deleted mass L3 .33592, L32 .32577, L41 .30730, L46 .30417; excluding role, L43 .330808, +.217634 relative to earlier prefix; L43:E122 repeated on time/fraction sources with weight share .242938/.056086; L40:E114 also repeated (.245228/.059365)."
+    negative_findings: "Routing correlation is not expert semantic function; the two witnesses selected different weakest experts, so no global delete decision is licensed."
+    reusable_assets:
+      - "plan 98b55a2337b5dc39d1c27f408235760196e4e84634abb989f48418172c1867a2; result 62b2286021fbd89ca570fb2982b55f8dd1dd70dcde576b35a93ff362cffed40a; controller job_01M93GFXK800VHYE7PKT852N2Q"
+    applicability: "When R38-R7 needs candidate deleted-expert localization on current student states, reuse the hook-capture + first-divergence mapping method and the 8 historical trajectories instead of re-capturing."
+    avoid_repetition: "Do not re-run routing-frequency expert ranking or re-scan the same 8 trajectories for new candidates."
+    status: "positive"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R32-I12
+    round: "r32"
+    topic: "experts"
+    mechanism: "Single-position same-hidden expert swap in the real GGUF runtime (off/observe/swap three arms, frozen prefix), replacing the weakest slot by teacher-route oracle with dequantized reconstruction."
+    hypothesis: "A local same-hidden reconstruction gain transfers to a real downstream decision margin."
+    actual_result: "Two reconstruction arms error .010097-.011414 (gate .15); fixed teacher-route errors time .472061->.425688 (slot 58) and fraction .253696->.221329 (slot 119); runtime: 4 sources, 12 forwards, off historical KL=0, observer KL max .000175703, 4/4 slots consistent, target margins +.111551/+.048426, controls -.030807/+.031838."
+    negative_findings: "Second target margin +.048426 below the pre-frozen .05 gate; configuration stopped without post-hoc threshold adjustment; scoped positive causal one-position evidence only, no translation improvement claim."
+    reusable_assets:
+      - "I12 runtime result 82f8f2a4d916fd7ee73e689cb6ce03e72f08c7619fac5ff1887dfb838ab595c8; sidecar 7120613a453ca69a05a952631732fb5c937cf1c8470e2220407857a6dad48bea"
+    applicability: "Method template for any single-expert counterfactual in R7: off/observe/swap arms with historical off replication before interpreting effects."
+    avoid_repetition: "Do not repeat the same slot/weight sweep or lower the frozen margin gate."
+    status: "mixed"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R32-I13-I14
+    round: "r32"
+    topic: "experts"
+    mechanism: "Cross-layer coactivation causal test: observe/A/B/AB four arms on L40:E114 + L43:E122 (I13, 16 forwards on 4 TRAIN cases), then pre-frozen replication on 4 new sources (I14, 24 forwards)."
+    hypothesis: "A coactivated cross-layer expert pair has super-additive local recovery (interaction AB-A-B+observe)."
+    actual_result: "I13 time/fraction interaction +.032587/+.038092, joint over best single arm +.120350/+.063427; I14 new sources: time joint -.137749 (below best single -.072008), interaction +.083323 only as non-additive cancellation; score source joint -.010727; controls within bounds."
+    negative_findings: "New-source replication failed; positive interaction alone is not recovery; I13 posterior combination retained as fixed negative."
+    reusable_assets:
+      - "I13/I14 four-arm observe/A/B/AB intervention harness and controls"
+    applicability: "Any cross-layer expert-combination hypothesis in R7 must pre-freeze new sources and require actual positive gain, exceed-best-single, positive interaction and mechanism support together."
+    avoid_repetition: "Do not reuse the I13 posterior expert pair as positive evidence or re-run the same combination."
+    status: "negative"
+    source:
+      - "model-pruning-playbook.md"
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R32-I15
+    round: "r32"
+    topic: "experts"
+    mechanism: "Four-term same-state decomposition on the actual Fusion hidden: T = D (deleted weighted output) + (T-D-C) + (C-S) + (S-A) across 8 TRAIN sources, 4 fixed layers, 32 states, with byte-identity checks of routed matrices."
+    hypothesis: "Separates upstream state, routing and retained-representation error terms to locate where pruning loss actually lives."
+    actual_result: "366/366 used retained matrices byte-identical, 32/32 restricted/actual route sets consistent; routing and retained-representation terms near numerical noise; deleted-item exact oracle remaining error .528329/.545798 vs redistribution-only .869664/.834010; component cancellation exists so exact oracle is not deployable."
+    negative_findings: "Oracle decomposition does not give a deployable replacement; no inference about all model weights or downstream semantic cause."
+    reusable_assets:
+      - "r32-i15-same-state-summary.json (top-level summary of the same-state decomposition)"
+    applicability: "Use the decomposition vocabulary (D / redistribution / routing / representation) when attributing R7 recovery targets on same student states."
+    avoid_repetition: "Do not re-derive the decomposition on the same 32 states or treat co-activation as a replacement rule."
+    status: "positive"
+    source:
+      - "r32-i15-same-state-summary.json"
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R32-I16
+    round: "r32"
+    topic: "experts"
+    mechanism: "On identical student states, fit any-signed affine projection of the 8 retained expert outputs, then ridge-fit a collapsible down-proj linear update (I11 four sources fit / I14 four sources holdout); prefix-hash dedup audit."
+    hypothesis: "Retained experts have enough compensation capacity to restore deleted contributions linearly."
+    actual_result: "L3/L43 ideal affine remaining error 95.93%/96.29%; ridge fit 9.89%/10.14% but holdout 97.28%/100.74%, below gate; after prefix dedup absolute error L3 .520780->.504726, L43 .893202->.897154; near-zero-residual states show perturbations .002257-.032524."
+    negative_findings: "COMPLETE_NEGATIVE_NO_PROMOTION; fit-only improvement is not holdout evidence; template prefix overlap can fake generalization."
+    reusable_assets:
+      - "I16 ridge/affine same-state compensation harness; prefix-hash dedup method"
+    applicability: "Any R7 compensation-fitting must use causal prefix dedup and holdout sources; fit gains on the 8 historical sources mean nothing."
+    avoid_repetition: "No coefficient/rank scan or physical down-proj merge from I16; do not re-fit on the same source groups."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R32-I17
+    round: "r32"
+    topic: "experts"
+    mechanism: "Same fitting rank compared uniform64 against fixed-total 3008-slot variable width 48-80 over 1151 actual Fusion states (863 fit / 288 holdout), with causal prefix dedup and 54097/54097 route-set bridging."
+    hypothesis: "Non-uniform per-layer expert width gives routing-coverage gains over uniform64 at equal total slots."
+    actual_result: "Holdout two-direction uniform re-selection coverage ~92.48%/91.28%; variable adds only +.25/+1.01 percentage points, below the pre-set 1-point both-direction gate; variable incremental gain .002525/.010118, gate false."
+    negative_findings: "COMPLETE_VARIABLE_PROXY_BELOW_GATE; routing coverage is only a proxy; variable widths 48-80 also violate the per-layer 64 cap."
+    reusable_assets:
+      - "I17 result 67b9935e7b9e7db9f0aab59e4a9124b118cef4d70d3aa02351c29963dbfd75de; 1151-state route database"
+    applicability: "Do not build variable-width candidates in R7 without new functional (not coverage) evidence and runtime support."
+    avoid_repetition: "Do not re-run the uniform-vs-variable coverage proxy; C02/R33 wave09 extended this negatively (see R33-C02)."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r33/wave08-d03-terminal-c02-entry.md"
+
+  - experiment_id: R32-I18-I19-I20
+    round: "r32"
+    topic: "experts"
+    mechanism: "Same-state functional screening at L11/L32/L41 (I18, 864 GGUF states), then physical export of a fixed three-layer 88-slot transplant (I19, 15 patched tensors, 751 untouched, 11294002976 bytes), then native200 paired evaluation (I20, 220 requests / 1320 raw files)."
+    hypothesis: "Same-state functional gains at three layers transfer to real free-translation quality after physical replacement."
+    actual_result: "I18 all six functional gates passed (e.g. L11 zh-my .477636->.136686 16/16, my-zh .464347->.172864 14/16); I19 model sha256 45bebc988d1918a99aa78d8ae9b9be50b52411d48c942673d648717e7f1f685e; I20 native chrF++ Fusion/three-layer zh-my 37.11044949691679/36.72057551904085, my-zh 19.43251940126127/19.102749683034315 - both gates 39.069/21.135 failed, 2 new repetition truncations and one severe 2009->9900 source error."
+    negative_findings: "I20 COMPLETE_NEGATIVE_NO_PROMOTION; local same-state functional improvement does not imply real-trajectory gain; sentence-mean bootstrap CIs cross zero."
+    reusable_assets:
+      - "I19 physical export receipt 3c6fd0473cb6f1e3c5105baf911a07dd36adc3a9d15fe8aa390d5c880f1e95ab and the three-layer mask 305df2a6793d9f2fa51069b468fb5de5d008cba358c5869c1cd18a375f146d87"
+    applicability: "R7 expert-replacement candidates must be judged on real native generation, never on same-state proxies."
+    avoid_repetition: "No more mask/capacity sweeps based on I18-style local proxies; the fixed three-layer candidate is closed."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R32-I21-I22
+    round: "r32"
+    topic: "experts"
+    mechanism: "Real-trajectory decision-fidelity diagnostics after the I20 failure: 36 same-prefix off/on captures across three models with observer-exclusion rules (I21), then frozen RMS-norm/output-head CPU projection of last hidden states onto vocabulary decisions (I22, 18/18 argmax rebuild)."
+    hypothesis: "Geometric proximity of final hidden states predicts decision fidelity of the modified model."
+    actual_result: "I21: original server reproduced 12/12 next tokens under K64; one observer flipped a Fusion argmax (KL .000986) and was excluded; 5 valid sources: last-layer hidden distance improved 5/5 but teacher KL and pair-margin only 3/5; year/repetition decision distributions worsened; 34 unmodified-weight MoE layers changed output. I22: argmax rebuild 18/18, max margin error .014271, KL .0000544."
+    negative_findings: "Geometry-only recovery failed; hidden distance is not decision fidelity; local structural modification propagates through the whole downstream trajectory."
+    reusable_assets:
+      - "r32-i21-trajectory-summary.json; r32-i22-i23-decision-alignment-summary.json (top-level summaries)"
+    applicability: "R7 must evaluate candidate impact on decision margins and per-source semantics, not mean hidden distance or KL."
+    avoid_repetition: "Do not re-run the five I21 witnesses or treat observer runs as hook-free root cause."
+    status: "mixed"
+    source:
+      - "model-pruning-playbook.md"
+      - "r32-i21-trajectory-summary.json"
+      - "r32-i22-i23-decision-alignment-summary.json"
+
+  - experiment_id: R32-I40-I41
+    round: "r32"
+    topic: "experts"
+    mechanism: "I40: offline T-A decomposition of same-state expert contributions on 4 zh-my sources / 32 states with 686 weight hashes; I41: single-expert single-position runtime swap (L30:E5) with 8/8 historical off witnesses, 24 forwards."
+    hypothesis: "Deleted-expert contribution mass (I40) predicts a beneficial single-slot swap (I41)."
+    actual_result: "I40 reconstruction 32/32, max relative teacher/student .0185878/.0191507, deleted/redistribution terms dominate selected states; L30:E5 ideal additive local discrepancy norm reduction 57.917% at target (E63 also important on retained control). I41: observer max KL .001496923, 8/8 slot and natural witnesses; target margin -3.1656704 -> -3.1172867, delta +.0483837 below the .05 gate; no argmax change; all 7 control gates pass."
+    negative_findings: "I41 complete below gate; no promotion, no further single-expert sweep; I40 contribution is zh-my-only with no my-zh causal generalization."
+    reusable_assets:
+      - "I40 same-state contribution records (82 deleted-contribution records collapsing to 4 distinct zh-my source IDs, reused by R33 B02)"
+    applicability: "Same-state contribution oracles can pre-screen R7 swap candidates but must be confirmed by runtime margins; the L30:E5 configuration is closed."
+    avoid_repetition: "Do not lower the .05 margin gate or repeat single-slot swaps of the same candidates."
+    status: "mixed"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r33/wave02-functional-memory.md"
+
+  - experiment_id: R32-I42
+    round: "r32"
+    topic: "experts"
+    mechanism: "Joint local computation oracle versus deleted-only oracle (8 vector rows, 32 forwards planned) on source-bound joint expert combinations."
+    hypothesis: "Restoring multiple jointly-lost experts beats restoring deleted-only contributions."
+    actual_result: "Deleted-only relative norms .1509720-.7733634, joint .2023025-.8188577, reconstruction residual .0099260-.0120401; GPU terminal pending at record time."
+    negative_findings: "None recorded beyond the boundary conditions; no training, production oracle, semantic claim, mask change or promotion permitted by the entry."
+    reusable_assets:
+      - "I42 joint oracle preparation and gates (state relative <=.02, injection norm <=2)"
+    applicability: "Baseline numbers for any R7 joint-restoration oracle comparison."
+    avoid_repetition: "No repeat of single-expert or affine compensation sweeps."
+    status: "unknown"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R32-I47-I48
+    round: "r32"
+    topic: "experts"
+    mechanism: "I47: fixed L41 reciprocal state transfer between archived donor and recipient states with exact observation-profile qualification (V1 partial flips then V2 exact profile); I48: cross-source shared direction geometry projection probe (one fixed L41 selective projection)."
+    hypothesis: "Archived residual state can be reciprocally transferred, and a shared cross-source direction can recover target decisions."
+    actual_result: "I47 V1: first pair 8 forwards complete with both reciprocal argmax flips; a third row observe rejected on recipient mismatch (later measured .03205545); V2 qualified the remaining four states with KL 0. I48: cosine .140981178, projected recovery energy .01987569255 vs retained .00035423443."
+    negative_findings: "I47 full residual transfer changes token decisions but harms retained margin (playbook: do not deploy); I48 selective direction failed its gate (EXP-200/201: which ordinary facts remain wrong became the next question)."
+    reusable_assets:
+      - "I47 exact observation-profile qualification fixtures; I48 pinned state geometry"
+    applicability: "Any R7 state-transfer intervention needs exact profile identity (same logits do not guarantee hidden identity)."
+    avoid_repetition: "No broader sweep or training from I47/I48 configurations."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R32-I55
+    round: "r32"
+    topic: "experts"
+    mechanism: "Exact historical common-panel capacity and training comparison: 11 existing model arms on the pinned native200 (SHA256 2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63, 200 unique sources, 202 requests, 6600 files re-hashed), no new inference."
+    hypothesis: "Compare expert-count variants (K64/K96/K128) and training recipes at fixed evaluation protocol to locate the quality gap."
+    actual_result: "chrF++ zh-my/my-zh: robust64_q4 31.531350/16.652295; primary64_q4 33.373957/19.140292; early64_q4 33.949568/18.372016; robust64_mp 31.393046/17.438383; s214_mp 36.787106/18.507605; s250_mp 30.919566/19.519417; fusion 37.110449/19.432519; three64_mp 36.720576/19.102750; swap96_q4 39.276071/20.840967; distill96_mp 39.357406/20.865896; teacher128_q4 40.069283/22.135310. K96 Q4 vs robust64 Q4 +7.744721/+4.188672; vs Fusion +2.165622/+1.408448."
+    negative_findings: "Both K96 arms miss the my-zh 21.135 gate despite zh-my >= 39.069; no isolated expert-count causal claim (quantization/training/selection differ); no promotion."
+    reusable_assets:
+      - "native200 panel sha256 2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63; robust mask b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3; primary mask 0a819154c0306d3208220f05d8334d706cf99797964e014706a37c179207aefc"
+    applicability: "This is the definitive K64 vs K96 vs K128 quality table for R7 target setting; reuse instead of re-running any arm."
+    avoid_repetition: "No new K80/K96 builds or native200 re-evaluation of these arms without semantic benefit and retention evidence."
+    status: "positive"
+    source:
+      - "experience/i55-capacity-evidence-receipt.md"
+      - "r34/a02-mechanism-synthesis.md"
+
+  - experiment_id: R32-I56-I57
+    round: "r32"
+    topic: "experts"
+    mechanism: "Transfer of the complete fixed Primary mask (552 slot changes across 47 layers) onto Fusion nonrouting tensors with a matched untrained Primary-MP control (I56), then a fixed 20-source fact/retention transfer evaluation (I57)."
+    hypothesis: "A better historical expert composition (Primary) combines with trained Fusion nonrouting weights for real quality."
+    actual_result: "I56 chrF++ robust 37.971875/25.124480, primary 42.649911/27.988218, Fusion 41.775430/27.937383, Primary-Fusion 45.580474/33.820340 on its 32-source panel; mask gain base +4.678035/+2.863739, trained +3.805044/+5.882956, interaction -.872991/+3.019218; prior named-fact PASS retained 11/11, prior FAIL recovered 9/18, collateral FAIL 2, HOLD 3."
+    negative_findings: "Collateral source-fact regressions (definite Wi-Fi->video stream; suspected battery wording); I57 retention/transfer failed the collateral gate; scoped improvement only, no native200 or promotion."
+    reusable_assets:
+      - "Primary-Fusion anchor sha256 14cc4dd490da88962e37d6dedce98a51ccc2d66fce17d5ad250e0a7fa5bf520e (research anchor only)"
+    applicability: "Primary-Fusion remains the only scoped-positive alternative anchor for R7 comparisons; never a product candidate."
+    avoid_repetition: "Do not re-run I56-style small CE or partial mask sweeps; the collateral failure is recorded."
+    status: "mixed"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r33-task-dag.md"
+
+  - experiment_id: R32-I58-I59-I64-I65
+    round: "r32"
+    topic: "experts"
+    mechanism: "I58 built the Primary cohort bridge; I59 ran direct one-pass CE on the fixed 40 sources under the Primary mask with physical exports; I64 repeated matched stored-weight training; I65 analyzed early-layer update differences descriptively."
+    hypothesis: "Direct supervised training under the better mask recovers held source facts without collateral damage."
+    actual_result: "I59: all 40 EOS, 13/40 exact unchanged; chrF++ Primary-Fusion->direct held 48.105858->48.915231 / 31.887784->31.428007, retention 38.505112->42.964363 / 32.930118->34.883179; full held recovery 1/4 zh-my, 0/6 my-zh; PF collateral FAIL 3, HOLD 4; gate admitted=false. I64: 336 targets/94 route-bias identical, 10,076,160 trainable params, peak reserved 11722 MiB."
+    negative_findings: "Same one-pass direct CE failed (I59 and I64); I65 is descriptive only; stop tested 72-row one-pass CE, no sweep."
+    reusable_assets:
+      - "I59 direct candidate checkpoints and 498 raw rehash evidence (negative-evidence assets)"
+    applicability: "R7 must not repeat one-pass direct CE at this budget on the same 72 rows; treat early-layer update differences as descriptive."
+    avoid_repetition: "No I56/I57 extension, native200, optimizer/LR/mask sweep or promotion from these arms."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r33-task-dag.md"
+
+  - experiment_id: R29-K96-DYNAMIC-THRESHOLDS
+    round: "r32"
+    topic: "experts"
+    mechanism: "R29 (recorded in the R27-R32 ledger): dynamic weight-mask thresholds .70/.50 on the K96 variant, six directions averaged; weight masking without true sparse dispatch."
+    hypothesis: "Lowering expert activation thresholds reduces compute without quality loss."
+    actual_result: "Mean delta -1.953/-6.523; no measured speedup from weight masking."
+    negative_findings: "Dynamic weight masking produced no measured acceleration and low thresholds damaged quality."
+    reusable_assets:
+      - "R29 archived result sha256 ad3dfe09821aaa4b23e6d2fab84255b936d34db24f0992fd94a8839122060598 (reused by R38-R1 D01)"
+    applicability: "Any R7 adaptive-K idea must use true sparse dispatch and measure real speed; masked-weight thresholds are refuted."
+    avoid_repetition: "Do not re-scan masking thresholds; K96 historical results are comparator-only."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r38-r1/d01/result.md"
+
+  - experiment_id: R33-B02-B03
+    round: "r33"
+    topic: "experts"
+    mechanism: "B01/B02/B03 expert database waves: 3008 retained-expert source-balanced contribution mass per direction/split/phase, Primary replaces 552 of 3008 slots; adjacent-layer complement pairs screened on exact coactivation (45 candidates, train-only threshold >= 8/64 sources, lift >= 1.5)."
+    hypothesis: "Contribution mass and complement structure can direct expert selection without frequency-only labels."
+    actual_result: "My-zh fit largest removed mass prefill L15 .185084, L6 .146567, L9 .109813; forced decode L3 .101935, L9 .099670, L4 .097439; 42/45 complement candidates positive in historical holdout, 33 supported by >= 3 holdout sources; 160 captured source IDs have zero overlap with I56/I57/I58 outcome panels."
+    negative_findings: "Contribution mass is not causal; I13 pair positive but I14 replication negative; no expert label from frequency alone."
+    reusable_assets:
+      - "B02 result ddf92a09c37d18c3f00693684ff26764009cf40ea5791926093c2af27d4339aa; B03 result 5043cff4dd5f4bf503dd1b86035f2dd08a5b9e99aa7ced60b76233ea454e0227; the pinned 160-capture Fusion trajectory database"
+    applicability: "R7 can query the existing expert mass/complement database instead of re-capturing routing trajectories."
+    avoid_repetition: "Do not re-screen the same adjacent-layer pairs or claim causal function from mass."
+    status: "mixed"
+    source:
+      - "r33/wave02-functional-memory.md"
+      - "r33-task-dag.md"
+
+  - experiment_id: R33-D02
+    round: "r33"
+    topic: "experts"
+    mechanism: "Rank-one update screen on a single retained L15 Down projection (expert83, local slot40), selected from fit-only active IDs with frozen ridge scale."
+    hypothesis: "A single retained expert's output function can be repaired by a rank-1 delta within tight magnitude limits."
+    actual_result: "Fit relative error reductions 10.5544%/9.1509%; dev gains 11.9346%/8.4853%; outcome my-zh gain 6.9971%, known-P 7.7693%; but dev my-zh worst-source relative worsening 22.2949% > 5% and delta Down Frobenius 8.9201% > 2%, so the frozen gate failed."
+    negative_findings: "Scoped negative screen; mean local gain hid large per-source collateral; no physical export or training."
+    reusable_assets:
+      - "D02 result SHA114427bbebfe852c209c8c9aa16287a9bbe76e16805e2ec76a008b0a4368d49b; delta factors c41a3cd2bfd679a9bee0a914fc752dac3ad19bc12c050021a0d242062b9c5777"
+    applicability: "R7 single-expert parameter repairs must report per-source worst-case worsening and update-magnitude bounds, not just means."
+    avoid_repetition: "Close the exact rank-1 expert83 configuration; no automatic scale/rank/regularization sweep."
+    status: "negative"
+    source:
+      - "r33/wave12-d02-rank1-retained-entry.md"
+
+  - experiment_id: R33-C02
+    round: "r33"
+    topic: "experts"
+    mechanism: "Equal-byte two-layer non-uniform capacity probe (L6/L15 56/64 vs 60/60 vs 64/64 at exactly 8584113888 routed payload bytes, 3000/47 mean slots), teacher same-state reconstruction as the functional metric."
+    hypothesis: "At equal payload, slightly non-uniform width beats uniform at two layers."
+    actual_result: "Fit-only choice 56/64; uniform max-direction fit error .415449 vs ragged .415462; dev relative gain vs 60/60 is -4.685740% (zh-my) / -1.310613% (my-zh); outcome my-zh gain -0.585252%; worst individual dev relative worsening 37.3850% zh-my / 31.1679% my-zh. An earlier run with empty dev dictionaries (result 88f519bd...) was declared INVALID and retained."
+    negative_findings: "Gate false; native runtime has a global n_expert scalar boundary (hy-v3.cpp lines 58-61), so ragged physical counts are unsupported; expected payload saving only ~20.31 MiB."
+    reusable_assets:
+      - "Corrected C02 result 9a0a318022946507fc0025d52a601c193ce3c4db66afc927d6b37a31d6172771; per-expert payload figures 2662404 (Q4_K-down) / 3067908 (Q6_K-down) bytes"
+    applicability: "R7 capacity allocation must compare exact bytes per layer/type; non-uniform width is unsupported without runtime changes."
+    avoid_repetition: "Do not implement ragged runtime or re-run the L6/L15 pair probe."
+    status: "negative"
+    source:
+      - "r33/wave09-c02-equal-byte-functional-terminal.md"
+
+  - experiment_id: R37-D01
+    round: "r37"
+    topic: "experts"
+    mechanism: "Fixed L15 online donor mechanism: detached deleted-expert contribution D(h) recomputed on the current student state (not cached teacher trajectories), CPU chunk16 provider, original teacher Top8 weights; distinguishes D from R = T-S-D."
+    hypothesis: "A live detached donor term on current student states is a different, feasible mechanism versus prior static/permanent donor or plain CE/KD."
+    actual_result: "CPU feasibility positive: D/T ratios .181363/.371973 (zh-my) and .197540/.459145 (my-zh) at prefill/fixed prefix; half-donor remaining error .719961/.667507 and .681542/.712934; max actual D reconstruction relative delta 4.4813e-8; native bridge .016421; batch diagnostic output max relative error 8.83094e-7."
+    negative_findings: "None recorded at this node; explicitly no translation-quality claim and no GPU use."
+    reusable_assets:
+      - "Live donor probe assets: r37/d01/live-l15-result.json, batched-donor-result.json, detached-donor-preflight.json, i61-bridge-fixture-receipt.json"
+    applicability: "R7 donor work can reuse the detached-D(h) implementation and its resource bounds (<= 4096 extra expert-token calls per 512-token sequence, one float32 triple 18MiB)."
+    avoid_repetition: "Do not re-run the L15 CPU feasibility probes; do not treat feasibility as a training result."
+    status: "positive"
+    source:
+      - "r37/d01/d01-terminal.md"
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R37-D02-D03
+    round: "r37"
+    topic: "experts"
+    mechanism: "Donor migration training: matched two-arm (direct alpha=0 vs donor-alpha annealed 0.5->0 with last 25% pure student), 110 fit rows (54 ALT references + 56 local K128 distillations), 21,157 tokens, 11 matched updates per arm, then physical Q4 GGUF exports with 336 intended F16 targets and 430 untouched tensors."
+    hypothesis: "Training with a scheduled donor withdrawal beats direct K64 training on matched data."
+    actual_result: "Training completed: donor arm 4106.450 s vs direct 1937.569 s (ratio 2.1194), 65,966 extra deleted-expert calls, 32,006 triple loads; donor alpha zero from update 9; peak reserved 13314 MiB. Exports: direct sha256 69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44, donor sha256 d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd, each 11,294,002,976 bytes; native load PASS for both; per-update gradient norms close between arms at every step."
+    negative_findings: "None at this node by design (training/export facts only, model_quality NOT_RUN); no quality attribution."
+    reusable_assets:
+      - "Direct model /home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/direct/k64-r37.gguf (sha256 69df1efd...5efe44) and donor model .../donor/k64-r37.gguf (sha256 d1fba3e3...21e9bd); R37.1-COMMON-RESEARCH-CONTRACT-v1 sha256 9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc"
+    applicability: "R7 can start from these two trained physical artifacts and the frozen 110-row fit contract instead of rebuilding."
+    avoid_repetition: "Do not repeat the 11-update matched donor/direct training; treat gradient-norm similarity as an observation, not a conclusion."
+    status: "mixed"
+    source:
+      - "r37/d03/execution-report.md"
+      - "r37/d02/d02-terminal.md"
+
+  - experiment_id: R37-D04
+    round: "r37"
+    topic: "experts"
+    mechanism: "Matched three-arm (fusion/direct/donor) greedy free-generation evaluation, 98 requests per arm (294 total) over 96 panel rows + 2 fixed repeats, blinded LLM source-fact review with frozen gates."
+    hypothesis: "Donor-withdrawal training produces pure-K64 models that beat Fusion and direct training on fresh gain, retention and semantics."
+    actual_result: "chrF++ fresh zh-my/my-zh: fusion 32.4424/23.9594, direct 32.9820/24.1059, donor 32.5704/24.6180; retention zh-my/my-zh: fusion 35.7202/24.9962, direct 35.1033/24.9327, donor 34.5743/24.8788; all gain/retention/semantic gates FAIL for all three comparisons; 11 of 12 bootstrap intervals include zero; resources pass (peak 11299 MiB, decode ~114 tok/s); new serious errors mostly quantities (27 of 41 flagged fresh zh-my outputs)."
+    negative_findings: "donor_mechanism_proven False; product_qualification NOT_ESTABLISHED; the degenerate-repetition flag fires on 47/96 rows in every arm (Burmese word-boundary detector limitation, disclosed); NO_GO with no sweep, extra training or further export."
+    reusable_assets:
+      - "D04 evidence: score-result.json sha256 0eb90baac1f1e320aa137cfa89a84012f5e36040d9e94a2494da6383b3e1bbf4; panel sha256 daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119; per-arm raw-requests.tar.gz archives"
+    applicability: "The 96-row fresh/retention panel, frozen request-spec and blinded-review process are directly reusable for R7 candidate screening."
+    avoid_repetition: "Do not re-run the same three arms or tune the repetition detector on this panel; NO_GO does not establish what more training would do."
+    status: "negative"
+    source:
+      - "r37/d04/execution-report.md"
+      - "r37/z01/closeout-report.md"
+
+  - experiment_id: R37-L01
+    round: "r37"
+    topic: "experts"
+    mechanism: "Recipient-router shared-bank diagnostic on the fixed R35-selected pair L15->L16: keep recipient L16 router, compute all 64 physical L15 donor functions plus active L16 recipient functions, fit one collision-free permutation on 8 fit groups, test 8 holdout groups against zero-donor control."
+    hypothesis: "A shared physical routed bank across two adjacent layers with recipient router identity can substitute the duplicated bank."
+    actual_result: "Mapped residual zh-my 1.133318, my-zh 1.152921 vs zero 1.0 (identity 1.174715/1.184721); mapped better than zero in 0/8 groups per direction; only 9/64 fit-observed target slots, 55 unsupported mappings; theoretical recipient-bank removal 169869312 bytes (162 MiB) not realized."
+    negative_findings: "COMPLETE_SCOPED_NO_GO_NO_SUPPORTED_SHARED_BANK_CANDIDATE; L02 shared-bank branch skipped."
+    reusable_assets:
+      - "L01 result sha256 d76b454e082c22edee0103f7e11f41abbfee18442b90fa3300dca96e6b3428f3; script sha256 15d0819b5ef258108edba25780edab1474526df4fa83854fe4ae9224c208ea92"
+    applicability: "Cross-layer physical sharing needs actual function-substitution support and full slot/phase coverage before R7 may consider it."
+    avoid_repetition: "Do not admit L02 shared-bank training, sweep another pair or lower the gate."
+    status: "negative"
+    source:
+      - "r37/l01/recipient-router-mapping-terminal.md"
+      - "r37/z01/closeout-report.md"
+
+  - experiment_id: R37-A01-C01-Z01
+    round: "r37"
+    topic: "experts"
+    mechanism: "Terminal decisions after D04: A01 re-read all terminal receipts and froze the joint research anchor decision; C01 composition decision; Z01 append-only closeout EXP-296..305."
+    hypothesis: "Composition of qualified single modules could yield a joint candidate."
+    actual_result: "All fresh gain, retention and semantic gates failed for direct and donor; no positive L01 or N01; zero qualified candidates; C01 accepted zero-candidate; original Fusion retained as unqualified research anchor; 12 predecessors terminal (8 executed, 4 explicit skips L02/N02/Q01/Q02)."
+    negative_findings: "No combination, Q01 or Q02 execution; no human/product qualification; R37.1 closes COMPLETE_SCOPED_RESEARCH_NO_GO."
+    reusable_assets:
+      - "r37/z01/native-terminal-snapshot.json (native terminal receipt body digests); EXP-296..305 ledger entries"
+    applicability: "R7 inherits the negative dispositions and must not revive the same recipes without new mechanisms."
+    avoid_repetition: "No re-run of D03/D04 arms, L02 or N02; Q02 private human gate stays reserved."
+    status: "negative"
+    source:
+      - "r37/a01/decision-report.md"
+      - "r37/z01/closeout-report.md"
+
+  - experiment_id: R38-R1-D01
+    round: "r38-r1"
+    topic: "experts"
+    mechanism: "Bounded same-state dynamic-K diagnostic: recompute K4/K6 outputs by renormalizing retained router weights to mass 2.826 on 48 captured L18 states (16 historical fit groups), compare to reconstructed Top8."
+    hypothesis: "Local K4/K6 reduction could be safe on some states/groups."
+    actual_result: "zh-my mean relative routed-output L2 K4 .628993 / K6 .290235; my-zh .534982/.239928; all 48 positions exceed the prespecified .05 for both K4 and K6; zero supported groups; scaled weight bridge max 4.62893e-7."
+    negative_findings: "COMPLETE_SCOPED_NO_GO_NO_SUPPORTED_DYNAMIC_K_CANDIDATE for immediate dynamic K; a conditional calibration-only decision API was implemented but no certificate issued and no native sparse kernel tested."
+    reusable_assets:
+      - "Conditional calibration-only original-ID decision API (research infrastructure); historical EXP004/270/271 archived results"
+    applicability: "R7 adaptive-expert work must start from true sparse dispatch evidence, not weight renormalization; the API is reusable scaffolding."
+    avoid_repetition: "Do not re-run the K4/K6 renormalization diagnostic or auto-dispatch D02."
+    status: "negative"
+    source:
+      - "r38-r1/d01/result.md"
+
+  - experiment_id: R38-R1-M01
+    round: "r38-r1"
+    topic: "experts"
+    mechanism: "One-slot memory migration screen: remove one retained L18 expert (original expert17/local slot5, chosen by balanced fit-group activation), renormalize same router mass to the next-ranked expert, run leave-one-source-group-out 3/2-gram key diagnostics on same student hidden states."
+    hypothesis: "A removed expert's function is recoverable from local token-key memory."
+    actual_result: "Both directions 8/8 hit groups but memory prediction equals the global non-memory mean exactly: zh-my error .24254037, my-zh .31240295 (zero control 1.0); decomposition closure 6.08e-8; captured output bridge .0259946."
+    negative_findings: "COMPLETE_SCOPED_NO_GO_NO_DISTINCT_MEMORY_MIGRATION_SIGNAL; no evidence of semantic specialization of the removed slot; all selected activations at initial position (common prompt suffix confound)."
+    reusable_assets:
+      - "M01 same-state slot-removal harness and old-to-new 63-slot mapping"
+    applicability: "R7 expert-removal compensation claims need distinct memory signals, not global means."
+    avoid_repetition: "Do not dispatch M02-style slot sweeps or physical deletion on this evidence."
+    status: "negative"
+    source:
+      - "r38-r1/m01/result.md"
+
+  - experiment_id: R38-R2-A01
+    round: "r38-r2"
+    topic: "experts"
+    mechanism: "Full authorized 110-group fit cohort layer evidence: 8818 positions, 17636/17636 no-fusion observer checks, native-vs-diagnostic OFF argmax 17465/17636 with zero within abs .002; all-48-layer x 4 direction/phase crosswalk to the pinned historical 29184-row map."
+    hypothesis: "A layer-level map of pruning loss locates windows for Loop/Engram placement."
+    actual_result: "Group-balanced teacher/student NLL zh-my HUMAN 1.218713/.993344 (24/26 student lower), DISTILL .024326/.066295 (0/29); my-zh HUMAN 3.487966/2.556212 (26/28), DISTILL .140374/.329745 (1/27); crosswalk rank rho zh-my prefill .98806/decode .97167; L47 largest accumulated distance in all 4 cells; low mapped top8 overlap zh-my decode L8=4.85323, L3=4.87515, L9=5.01644; my-zh prefill L35=4.87868, L31=4.90193; all causal language functions UNKNOWN."
+    negative_findings: "Diagnostic profile is not native-equivalent; L47 confounding blocks layer promotion on distance alone."
+    reusable_assets:
+      - "Final aggregate sha256 3ea06443d23d3ac63e4a201dc157ad9c3b399a2f41bc6a0d5798cf7520888ca6; full map sha256 df2e65095569f82a8949cc89aa017f9cf3bf1e3fde9a8f59238ade12f51533d7 (r38-r2/a01/final-fit110-layer-map.json)"
+    applicability: "R7 layer/window selection should reuse this map (L3, L15-18, L30-33 loop shortlist; L4/L15 Engram hypotheses) rather than re-profiling."
+    avoid_repetition: "No L47 loop based solely on largest distance; do not re-run the fit110 observer passes."
+    status: "positive"
+    source:
+      - "r38-r2/a01/final-fit110-research-disposition.md"
+      - "r38-r2/a01/final-fit110-layer-map.json"
+
+  - experiment_id: R34-B01-B03
+    round: "r34"
+    topic: "experts"
+    mechanism: "Aggregation of 29,184 layer observations across 12 source groups, 4 models, prefill/decode and 4 layer bands (B01); 2x2 same-request component contrast Attention vs dense+shared (B02); routing-quality train/dev correlation and I40 cross-check over 3008 retained experts / 160 source groups (B03)."
+    hypothesis: "Layer-band residual behavior, component interactions and routing correlations explain where pruning loss lives."
+    actual_result: "B01: all 16 layer-band/direction/phase Fusion residual distances to K128 farther than base while real translation is better. B02: full Fusion real gain +.3233/+.9249 chrF++; interaction -.0318/+.7740 with both per-sentence CIs crossing 0. B03: train/dev routing Pearson prefill .983091 / decode .972827, train cross-phase median only .294982; I40 importance is layer-dependent with no my-zh causal generalization."
+    negative_findings: "Route overlap/hidden distance are not quality; phase association is descriptive, not language-expert ownership."
+    reusable_assets:
+      - "r34/wave02-functional-evidence.json (sha256 eebab6be75d739fd8aa3e93d2fd043fe3a5370a7); wave03 task-and-cost evidence 86c49f5e43adbea042d2b3a6ce1a196bf14a22d2"
+    applicability: "R7 interpretation of routing/phase metrics must keep the descriptive boundary established here."
+    avoid_repetition: "Do not re-aggregate the 29,184 observations or re-run the 2x2 component contrast."
+    status: "positive"
+    source:
+      - "r34-task-dag.md"
+      - "r34/wave02-functional-evidence.json"
+
+  # ---------------- adapters / training ----------------
+  - experiment_id: R32-I05-I08
+    round: "r32"
+    topic: "adapters_training"
+    mechanism: "Matched paired low-rank training on semantic-path contrasts (W0/W0+C/W0+T arms, 10,076,160 trainable params, 11 steps, peak allocated 11065.886 MiB), then differential intervention W0+D where D = T-C in low-rank product space (672 parent-target reconstructions, 336 target and 430 unmodified tensors, same 11294002976 bytes)."
+    hypothesis: "Auxiliary paired-path losses and their difference restore translation quality over matched CE."
+    actual_result: "Paired arm: native200 both directions below original Fusion with shared new-loop truncation; auxiliary paired-difference interval crosses 0. Differential-only model: native both directions below gate, same new truncation; local action/role gains mainly from the CE update, differential alone weak; two-arm update cosine .970511, difference norm 24.3252% of CE."
+    negative_findings: "EXP-105..112/114/115 negative terminal; low update norm does not guarantee capability stability; small positive local margin (3/4) did not transfer."
+    reusable_assets:
+      - "Matched export/anchored-export pipeline and exact reuse-guard method (EXP-125)"
+    applicability: "R7 adapter training must keep training-terminal and deployment-terminal separate and reuse historical baselines via exact identity checks."
+    avoid_repetition: "Do not re-run paired low-rank arms or differential-only builds at this budget; do not treat local path margins as quality."
+    status: "negative"
+    source:
+      - "model-pruning-playbook.md"
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R32-I10
+    round: "r32"
+    topic: "adapters_training"
+    mechanism: "Capability-retention KL training: two matched arms, 11 steps, 672 adapter tensor updates, update-before KL on frozen correct paths, topK+aggregated-complement KL with logsumexp; exact native evaluation reuse pre-check."
+    hypothesis: "Preserving retained-path distributions during CE training prevents quality collapse."
+    actual_result: "KL visit-mean lowered 13.59%/11.86%, source-equal-weight 15.85%/14.73%; but zh-my only 1/3 retained sources improved and removing that source flips the mean direction; CE export byte-identical to historical I05 CE; proxy-positive did not translate: both directions below gate with repetition truncations and date/quantity errors."
+    negative_findings: "EXP-124 negative terminal: KL reduction did not convert to translation gain; chrF equality masked digit errors."
+    reusable_assets:
+      - "eval-exact-reuse-check.py method: 1320 raw verification showing I05/I10 CE native202+dev18 requests and outputs all identical"
+    applicability: "R7 retention objectives must be judged by real generation; exact-reuse pre-check should gate any re-evaluation scheduling."
+    avoid_repetition: "Do not enlarge this KL configuration or repeat the identical CE evaluation."
+    status: "negative"
+    source:
+      - "model-pruning-playbook.md"
+      - "experience/hy-mt3-r27-r32.jsonl"
+
+  - experiment_id: R32-I50-I51
+    round: "r32"
+    topic: "adapters_training"
+    mechanism: "Source-only reversible literal-marker protection (I50: 12 pairs, 26 forwards) and bounded Chinese temporal/transport marker extension (I51: 9 pairs, 19 forwards)."
+    hypothesis: "Explicit source-literal markers preserve numbers/times through generation without collateral damage."
+    actual_result: "I50: 12/12 marker guard, 23 literal occurrences, five pairs with explicit value improvement, but one substantive collateral time regression (13:40->1130) and uncovered MU2031; chrF++ raw->restored zh-my 48.928116->44.447599, my-zh 28.281470->29.745150. I51: 8/9 guards, 17 literals restored in passing pairs, new 000771 correct 6:30 degraded; chrF++ raw->selected 42.18018->41.09188."
+    negative_findings: "Hard marker injection causes collateral failures; route closed, code kept as exploratory tooling only."
+    reusable_assets:
+      - "Marker guard implementation retained as exploratory tooling"
+    applicability: "R7 fact-preservation designs must include uncovered-token and collateral regression controls."
+    avoid_repetition: "No marker spelling sweep, wider grammar or default serving policy from these configs."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "r33-task-dag.md"
+
+  - experiment_id: R32-I52-I54
+    round: "r32"
+    topic: "adapters_training"
+    mechanism: "Concept-family composition: I52 exact lexical gap screen, I53 bilingual concept grouping with frozen 48-article roles (payment/delivery/contract/repair/appliance/refund), I54 precision-focused data composition and functional composition training with held fact gates."
+    hypothesis: "Composition training on time/quantity/ID precision families transfers to distinct held facts."
+    actual_result: "I53 eligible rows per family (zh-my/my-zh): payment 4/3, delivery 14/15, contract 16/10, repair 10/8, appliance 10/9, refund 3/1; I54 limited local learning and no held transfer (see EXP-209/210 receipts); the failed held gate triggered the I55 capacity question."
+    negative_findings: "Held fact transfer failed; composition training did not generalize beyond exposed families."
+    reusable_assets:
+      - "Frozen 48-article concept role manifest (12 each concept fit/held/ordinary fit/retention)"
+    applicability: "R7 targeted-data composition can reuse the frozen roles but must expect held-gate failure without a distinct mechanism."
+    avoid_repetition: "Do not re-run the same composition training on the same 48 articles."
+    status: "negative"
+    source:
+      - "experience/hy-mt3-r27-r32.jsonl"
+      - "experience/i53-composition-baseline-receipt.md"
+
+  - experiment_id: R32-I60-I62
+    round: "r32"
+    topic: "adapters_training"
+    mechanism: "Stored-GGUF quantization bridge: differentiable research model over actual packed Q4_K/Q6_K GGUF weights (custom autograd storing compressed bytes), full 766-tensor zero-update forward, then matched zero-update NF4 vs stored-GGUF comparison on 4 prompts."
+    hypothesis: "Training directly on deployed quantized weights removes the HF->NF4 representation confound suspected in I59's failure."
+    actual_result: "I60: 26/26 canonical FP32 decode max absolute error 0; Q4_K median weight/forward/input-gradient difference vs NF4 0.1167697/0.1165476/0.1167966. I61: native->bridge KL 0.00000169498 (zh-my held) to 0.00998999114 (my-zh held), top32 overlap 31/32 all four. I62: stored-GGUF lower KL 4/4 and greater top32 overlap 4/4 (sum 114->124 of 128); KL reduced ~88.2%/93.0%/69.7%/54.3% per prompt."
+    negative_findings: "Closer bridge is not proof that NF4 caused I59 failure; four first-token prompts insufficient for sequence equivalence; no training or promotion admitted."
+    reusable_assets:
+      - "Full stored-weight bridge implementation and result 9d8faa6137c1275972520957a0f7f2fda4251821b78e3c47d0e732498e6cea5c; Primary-Fusion anchor 14cc4dd490da88962e37d6dedce98a51ccc2d66fce17d5ad250e0a7fa5bf520e inventory (766 tensors, 11288874752 payload bytes)"
+    applicability: "R7 quantization-aware training should reuse the stored-GGUF bridge rather than HF->NF4 reconstruction."
+    avoid_repetition: "Do not re-run the zero-update comparisons; continuation and whole-model backward remain unverified."
+    status: "mixed"
+    source:
+      - "experience/i60-stored-gguf-bridge-receipt.md"
+      - "experience/i61-full-gguf-bridge-receipt.md"
+      - "experience/i62-nf4-stored-gguf-comparison-receipt.md"
+
+  - experiment_id: R33-D03
+    round: "r33"
+    topic: "adapters_training"
+    mechanism: "Matched two-arm recovery training on 26 distinct source groups (5 actual Fusion failures + 5 selected supplements + 3 correct replays per direction): CE arm vs fact arm (.5 full CE + .5 fact-span CE + .25 coarse KL on nonfact), rank8/scale2 adapters, 7 updates, then fixed40/dev32/gap10 evaluation and physical exports."
+    hypothesis: "Fact-span-weighted supervision beats plain CE at equal budget on named-fact recovery."
+    actual_result: "Fixed40 chrF++ (zh-my/my-zh) Fusion 46.504814/29.102236, PF 48.105858/31.887784, CE 42.394194/29.005179, Fact 43.764484/29.947009; decisive necessary-condition failure: fixed known-P identity to frozen Fusion nonpass CE 6 / Fact 5; gap10 Fact==Fusion 8/10; both arms rejected; exports 31f81a7f87336f409116d9bf66a608b5c959e4198507a6e0b0cc7aeef6e757a9 (CE) and 5f811e1857d2b1cc581df8e316b4e98746ed28dbbf3b5fea742bd90c923b715f (Fact), each 11294002976 bytes."
+    negative_findings: "Fact-objective superiority not established at this budget; protection failures on both arms; no native200."
+    reusable_assets:
+      - "E02 supplement review blobs (a31b85ad6d0ad7bb5e114bd29442ad673a035581) and 204 prior raw files; training terminal cecfd4efb5d56faeae4bda42183c70113d94e8e1eba87e7937c5aba92659d74f"
+    applicability: "R7 targeted supervision must pass protection (known-P) necessary conditions before wider semantic review."
+    avoid_repetition: "Close the exact D03 configuration; do not scale it without a new falsifiable objective."
+    status: "negative"
+    source:
+      - "r33/wave06-e02-d03-fact-distill.md"
+      - "r33/wave08-d03-terminal-c02-entry.md"
+
+  - experiment_id: R34-QUANT-DOWNGATE
+    round: "r34"
+    topic: "adapters_training"
+    mechanism: "Quantization precision study (C04/D01/D02/D03): source-screen verified 16/16 sampled experts reproduce Fusion Q4 bytes exactly from original F16 with Q6 error mean 7.1076%->1.7697%; two equal-payload arms (192 attention F16->Q8_0 common, plus 24 same-layer Q4_K Down or Gate banks raised to Q6_K), each payload 11062382336 bytes, saving 226492416 bytes; dev02 (16 sources, 54 requests) then Gate-only native200 (202 requests)."
+    hypothesis: "Precision reallocation (Down vs Gate to Q6_K) recovers translation quality at equal bytes."
+    actual_result: "dev02 chrF++: Fusion 45.555854/31.234710, Down 44.368727/34.303797 (zh-my -1.187127, out), Gate 46.277207/32.903693 (Gate +.721353/+1.668983 as recorded; decode 114.956432 vs 114.746905 tok/s, peak 11089 vs 11293 MiB). Gate native200: 36.950412/19.129482 vs Fusion 37.110449/19.432519 - both gates 39.069/21.135 failed, 1 new truncation; Down sha256 3629476320b00595d551b95226dd7dff132d8556b9a10c53ccb186fbfb75bfb4, Gate sha256 e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641."
+    negative_findings: "Small-sample Gate gain did not reproduce on native200; C04 fixed route terminated; R34 terminal NO_GO with Fusion retained."
+    reusable_assets:
+      - "Gate model sha256 e2fe80c3a07f9bbc6d94d833cd920d60ec99b2cd5377951f9ec8d635b31ad641 and Down sha256 3629476320b00595d551b95226dd7dff132d8556b9a10c53ccb186fbfb75bfb4; frozen dev02 panel (r34/d01-prospective-panel.json, sha256 0a9dc0d6681fb5e6f44264c010eb72c147a1b6e511097c5b0049230536824ab4)"
+    applicability: "R7 quantization studies can reuse the byte-exact F16->Q4/Q6 source-screen method and the two built arms as comparators."
+    avoid_repetition: "Do not re-run Down/Gate native200; the quality verdict is terminal for this recipe."
+    status: "negative"
+    source:
+      - "r34-task-dag.md"
+      - "r34/wave04-mechanism-portfolio.md"
+      - "r34/wave08-native200-terminal.md"
+
+  - experiment_id: R34-NATIVE200-REPLAY
+    round: "r34"
+    topic: "evaluation"
+    mechanism: "CPU-only re-verification of the historical Fusion native200 evidence: 200 unique sources, 202 requests, 606 raw files, 2 deterministic repeats, SHA/protocol/output/score exact match, no new inference."
+    hypothesis: "Historical native raw evidence can be reused for paired comparisons without re-running the baseline."
+    actual_result: "Paired replay chrF++ 37.11044949691679 / 19.43251940126127 exactly reproduced; script a1a50aa6b901606381928bfba9e9a83f680e87e6; replay result 72198aa7e793f889351ae3aefd145c5fd36dcb81."
+    negative_findings: "None recorded; --paired branch extension awaited Gate terminal (which then failed quality)."
+    reusable_assets:
+      - "Verified Fusion native200 baseline journal and 606 raw files"
+    applicability: "R7 should reuse this verified baseline instead of re-running Fusion on native200 (exact-reuse guard)."
+    avoid_repetition: "Never re-run Fusion native200 when protocol and hashes match; run only missing candidate arms."
+    status: "positive"
+    source:
+      - "r34/wave07-native200-replay.md"
+      - "r34/wave07-native200-baseline-replay.json"
+
+  - experiment_id: R36-A01
+    round: "r36"
+    topic: "adapters_training"
+    mechanism: "R36 historical-recipe crosswalk and new-mechanism admission: full-sequence preference objective (whole correct/incorrect translation pairs, frozen reference margin) audited against all prior CE/KD/first-decision/source-contrast objectives; required a proven-untested mechanism plus real source-verified pairs."
+    hypothesis: "A whole-path sequence preference objective is mathematically distinct from prior suffix/first-token objectives."
+    actual_result: "A01 closed NO_GO: the proposed full-response mean-logprob preference under equal-length shared-prefix conditions has the same sign behavior as the existing suffix contrast; no genuinely new, source-verified correct/incorrect pair evidence was admitted; A02-H01 all SKIPPED_NOT_ADMITTED, C01/H02 deferred."
+    negative_findings: "R36 main line NO_GO with zero candidates; Fusion remains incumbent at native200 37.110449/19.432519 vs gates 39.069/21.135 (gap 1.958551/1.702481)."
+    reusable_assets:
+      - "r36/a01/crosswalk.md + crosswalk.json: per-recipe formula/code/receipt identities for all historical sequence objectives (EXP-014/099/102/106/108/112/124/155/167/181/185/210/223/231/233/257/262/283)"
+    applicability: "R7 must consult this crosswalk before proposing any sequence-preference objective; equal-length counterexamples are already recorded."
+    avoid_repetition: "Do not re-admit suffix-softplus or source-contrast objectives under a new name."
+    status: "negative"
+    source:
+      - "r36/z01/terminal.md"
+      - "r36/a01/crosswalk.md"
+
+  - experiment_id: R38-R5-B00
+    round: "r38-r5"
+    topic: "runtime"
+    mechanism: "Cached KV decoding (kv_generate.KVDecoder) plus grouped expert path (fast_moe.grouped_moe) engineering: kvcheck-v2/v4 equivalence checks against full-prefix decoding; moecheck-v3/v4 real-model bitwise checks of the grouped path."
+    hypothesis: "Cached decoding and grouped MoE arithmetic can cut evaluation/training cost without changing results beyond float16 ties."
+    actual_result: "Cached decode 0.68-0.74 s/token (6.1-6.6x faster; later 0.31 s/token); 25/32 rows token-identical, 7 divergences all at top-2 ties; kvcheck-v4 4/4 token-identical rows, 44 logit probes. moecheck-v3: grouped path reproduces pinned forward bit for bit (largest difference 0.0), 6.2-6.8 s vs 16.4-17.1 s per micro-sample; moecheck-v4: 8/8 rows bitwise equal, 27.5 s vs 72.8 s per update."
+    negative_findings: "Greedy decoding under float16 is a coin flip at ties, so cached generation measures its own BASE control in the same lease; kvcheck-v3 failed on a wrong reference digest and a dict(summary, ...) bug (fixed in kvcheck-v4, commit e6634210)."
+    reusable_assets:
+      - "kv_generate.KVDecoder with leading-logit gap recording; fast_moe.grouped_moe validated on the real model; kvcheck-v4 batch r38-r5-b01-kvcheck-v4"
+    applicability: "R7 evaluation and training infrastructure: use the cached decoder with per-batch BASE controls and the grouped path (2.6x training speedup)."
+    avoid_repetition: "Do not re-run kvcheck/moecheck equivalence proofs for the same module hashes; record leading-logit gaps instead."
+    status: "positive"
+    source:
+      - "r38-r5/README.md"
+      - "r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml"
+
+  - experiment_id: R38-R5-B01
+    round: "r38-r5"
+    topic: "adapters_training"
+    mechanism: "Four-layer rank-8 attention-output residual Adapter (layers 3, 8, 15, 31; down random, up zero, alpha/rank 2.0; 131,072 trainable params) trained on 128 micro-samples of the 110 ALT110 fit rows (9,911 supervised tokens), optimizer ladder 32->64->128->160->192->224->256 steps with fixed 32-row probe, 16-row generation panel and pre-registered three-rule selection."
+    hypothesis: "A multi-layer attention-output adapter recovers pruned translation ability the single-layer rank-4 adapter of R38-R4 could not."
+    actual_result: "B01@128 is the candidate: chrF++ BASE->B01 my-zh 13.922->16.889 (+2.97), zh-my 28.358->29.104 (+0.75); probe NLL -5.98%/-10.95%; ladder ends at 256 (below BASE both directions, one new major error); K128 teacher 19.539/30.437 on the same rows (gap 2.65/1.33); semantic classes unchanged (9 correct/2 minor/5 major; teacher 15/0/1); checkpoint sha256 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603, file docs/research/r38-r5/b01-128/run-v8/B01/128.pt."
+    negative_findings: "No checkpoint corrected any of the seven BASE semantic errors; from 192 steps zh-my below BASE; from 224 steps a new major semantic error (reversed gratitude) and capped degenerate generation; teacher-forced NLL kept improving while generation degraded, so held-out NLL does not select checkpoints; R4's 120 synthetic candidates were unadmitted so contrast data had to come from ALT110."
+    reusable_assets:
+      - "B01@128 checkpoint (above) and adapter identity 4542212a34c3690aee2f18a88d972d71336c89c360330932146f2a4ba0; later checkpoints 160 7204566b..., 192 e6a08d85..., 224 ae04b5a4..., 256 3c576091...; raw archives gdrive:MT-Pruning/R38-R5/B01-32step-v1, B01-128step-v1, B01-256step-v1"
+    applicability: "The R5 candidate is the current best K64+adapter model and the mandatory starting point for R7 training experiments."
+    avoid_repetition: "Do not continue the ladder beyond 256 or blind-continue failed checkpoints; do not repeat the same 128-sample recipe expecting different results."
+    status: "mixed"
+    source:
+      - "r38-r5/README.md"
+      - "r38-r5/MT_PRUNING_R38_R5_ACTUAL_TRAINING_RESULT.yaml"
+
+  - experiment_id: R38-R6-B01
+    round: "r38-r6"
+    topic: "adapters_training"
+    mechanism: "Difficulty-aware continued training from B01@128: difficulty probe over 110 ALT reference rows + 62 teacher-token rows under BASE and start checkpoint, frozen stage panel v1 (172 rows; pools my-zh 33 normal/22 persistent/12 retention/18 teacher-corrections, zh-my 33/20/14/20), arms A1 uniform vs A2 curriculum (35% hardest, 25% middle each, 15% easiest), 128 updates each at 0.3x R5 peak LR."
+    hypothesis: "Curriculum sampling of hard/teacher-correction pools beats uniform sampling for error correction."
+    actual_result: "Difficulty probe: start checkpoint lowers reference-row NLL (my-zh -15.89%, zh-my -20.90%) but raises teacher-token rows (+6.59%/+15.16%) - the R5 adapter moved toward the reference where the teacher disagrees. Stage B: neither arm improves on the R5 candidate; best paired vs A0 (B01@128 at 16.889/29.104): A2@256 -0.598/+0.281, A1@256 -1.534/-0.604; both arms above the plain continuation (+1.30 to +3.58); checkpoints A1 192 c589d4fd..., 256 3d86504e..., A2 192 a5e1f65f..., 256 cbd86ca2..."
+    negative_findings: "More exposure to hard pools does not fix content-word errors (loanwords, body part, name) that K128 gets right; curriculum not adopted over uniform."
+    reusable_assets:
+      - "Stage panel v1 sha256 bfffed9c... (172 rows); difficulty probe batch r38-r6-b01-difficulty-v2; stage evidence b01-stage/ and gdrive:MT-Pruning/R38-R6/B01-stage-v1 archive (sha256 504a90e6...)"
+    applicability: "R7 continued training should treat supervised continuation from B01@128 as exhausted at 128 updates under both samplings and change supervision, not sampling."
+    avoid_repetition: "Do not re-run uniform/curriculum arms on the same panel."
+    status: "negative"
+    source:
+      - "r38-r6/README.md"
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+
+  - experiment_id: R38-R6-A02
+    round: "r38-r6"
+    topic: "adapters_training"
+    mechanism: "Original K128 teacher panel: Q4_K_M GGUF 5c19d11c...fab619 through pinned native llama-server cf2b8861...86972f with frozen greedy protocol f1e766db...6be383b4 over the 32 development prompts and 110 ALT110 training prompts (cap min(640, reference+64)); outputs feed B02 distillation."
+    hypothesis: "The original model's outputs on training prompts provide a correct supervision signal where the reference and teacher disagree."
+    actual_result: "Teacher chrF++ on the 32 development rows 20.97 (my-zh) and 35.06 (zh-my); on the 16-row generation panel 19.539/30.437 with 15/16 semantically correct; 110 training captures: 108 end with EOS, 2 hit the cap; teacher-token rows (62 kept) became part of stage panel v1."
+    negative_findings: "Teacher outputs are diagnostic/short-listed only; the teacher's distribution is incomplete at multi-byte (Burmese byte-fragment) positions (55% of positions have a distribution; top-1 median 0.99999 where listed)."
+    reusable_assets:
+      - "Teacher panel batch r38-r6-a02-teacher-v1; distillation panel v1 sha256 765fb6ac... (8,173 positions, 4,497 with distribution); pinned runtime and protocol hashes above"
+    applicability: "R7 can reuse the cached teacher outputs and their top-8 distributions instead of re-running the K128 server."
+    avoid_repetition: "Do not re-request teacher generations for the same 110 prompts or 32 development rows."
+    status: "positive"
+    source:
+      - "r38-r6/README.md"
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+
+  - experiment_id: R38-R6-B02
+    round: "r38-r6"
+    topic: "adapters_training"
+    mechanism: "Selective multi-teacher distillation, four arms x 128 updates from B01@128: K1 teacher-only distillation, R2 reference-only control, S3 digit-attribute teacher selection, M4 mixed teachers; supervision = reference CE and/or top-8 teacher distribution distillation on teacher tokens (temperature 1)."
+    hypothesis: "Teacher output distribution (alone, selected, or mixed) supplies the missing lexical knowledge that reference CE cannot."
+    actual_result: "improving_arms = []; paired vs S at 256: K1 -0.522996/-1.448927, R2 -0.077924/-0.210746, S3 -0.598029/-0.276673, M4 0.0/-0.961194; all arms classes 9/2/5, no new errors; H-R2 (reference-only does not improve on S) supported; distillation panel 765fb6ac...; checkpoints e.g. K1@256 27745911a155, R2@256 fc1b50679796, S3@256 981bd367d80b, M4@256 dd18bc19ec55."
+    negative_findings: "Distillation from a nearly one-hot teacher (median top-1 0.99999) does not supply content words; K1@192 much worse than its own 256; S3 museum row repeats to cap; M4 does not beat either single teacher; 3 failed capture identities (v1 UTF-8 probability gaps, v2 -inf JSON) documented without replay."
+    reusable_assets:
+      - "Four arm checkpoints (above) and the teacher-logprobs cache (110 rows) - negative-evidence assets"
+    applicability: "R7 distillation designs must assume the soft signal is nearly one-hot; the four negative arms are the reference point."
+    avoid_repetition: "Do not repeat output distillation on the same 110 sources at this budget."
+    status: "negative"
+    source:
+      - "r38-r6/README.md"
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+
+  - experiment_id: R38-R6-B03
+    round: "r38-r6"
+    topic: "adapters_training"
+    mechanism: "Preference/contrastive training on 110 rule-corrupted preference pairs (unit/number/time/entity/negation/omission/addition/grammar; panel sha256 5bf84e52...), three arms x 128 updates from S: plain CE, contrastive margin (hinge on normalized logP difference, w=1), bounded DPO (beta=0.1, summed log-probabilities, reference pass once)."
+    hypothesis: "Preference optimization (margin or DPO) improves on S and stands against plain CE."
+    actual_result: "Reference pass: start model already prefers chosen on 109/110 pairs by normalized mean (margin target +0.9165/+0.1450). Generation at 256: CE +2.889/+0.535 vs BASE but -0.078/-0.211 vs S; margin +2.967/+3.168 vs BASE, +0.000/+2.4220842466991614 vs S with zero decisive improvements; DPO -1.8209776986734556/+0.2019542526869489 vs S. improving_arms = []; margin_stands_against_CE false; DPO_default_component false; checkpoints CE@256 156655468dc87b80c5f72e91fbbab25ad81cd418a9103bbbc96513883a17db96, margin@256 1ed9a74fae24652f70d81ef6665474dcd7a32e34b88a666ad1c3f6720bbc712f, DPO@256 8e654a2377c5add3cd2de6ff1e98c0c37d37fcc8f5ebf8ac584fcef091c051c5."
+    negative_findings: "Constructed corruptions left little ordering headroom; the numerical zh-my margin gain has zero decisive improvements; SimPO not run (would add untuned hyperparameters); R6 remains below K128 on F01."
+    reusable_assets:
+      - "Preference panel v2/v4 sha256 5bf84e529706ca060d9c7976381f6551ef71d9be8d4749686d86bdabb58082e5; reference pass sha256 c5762c4866b85a13bc7c78d89dca33a1e28c406abf31bf325b6a5b39df64eb02; three arm checkpoints"
+    applicability: "R7 preference work must construct pairs from real model errors (not reference corruptions) to have ordering headroom."
+    avoid_repetition: "Do not re-run margin/DPO on the same 110 constructed pairs; do not adopt components by changing the fixed last-checkpoint rule."
+    status: "negative"
+    source:
+      - "r38-r6/README.md"
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+
+  # ---------------- memory ----------------
+  - experiment_id: R32-NGRAM-M0-M2
+    round: "r32"
+    topic: "memory"
+    mechanism: "Conditional N-gram memory pilot on R31 admitted data (train2000/dev400): M0 offline coverage of global and source-conditioned 1-3 token history tables; M1 fixed-prefix probability interpolation p=(1-.15)p_K64+.15p_mem on gated positions; M2 same-hidden residual predictability (static ngram / rank8 / zero) at L18/L22 on 414 positions each."
+    hypothesis: "External n-gram statistics over target history or hidden residuals can restore pruned knowledge."
+    actual_result: "M0 coverage: zh-my 32607 positions, global gate 18821, top1-on-gate 13621; source gate 656, top1 347; my-zh 4128/259/110 and 91/51. M1: interpolation worsened NLL and teacher KL in both directions (zh-my NLL .484018->.507757; my-zh 1.574883->1.577742). M2: all simple predictors fail to beat zero in group means (L18 zh-my zero .247637 vs static ngram .290136 vs rank8 .269237); ngram better than shuffled but insufficient; HF/GGUF local gap .105-.108."
+    negative_findings: "Byte-fallback coverage inflates exact short-token counts; no model-quality gain; M2b conditional gates fail to beat zero group means; learned branch not advanced."
+    reusable_assets:
+      - "M0 result f1a9203defa50bdecb17314c2829ebdafb24e9fce368dd69aff3ceeb925f7499; M2 CPU result a4c2456c2a44a5380c60ec90345a96834c2f0521e4b2ce7f7d42c3dc488dc47d"
+    applicability: "R7 memory designs must start from complete source-bound semantic units, not raw n-gram coverage statistics."
+    avoid_repetition: "Do not re-sweep global mix weights or repeat static-ngram residual prediction at L18/L22."
+    status: "negative"
+    source:
+      - "r32-ngram-conditional-memory.md"
+
+  - experiment_id: R32-NGRAM-SIDECAR
+    round: "r32"
+    topic: "memory"
+    mechanism: "Per-expert-namespace residual sidecar (fit-only rank<=16 records plus ngram+M predictors, 32328936 bytes for two layers, original router/bias preserved) integrated into the GGUF runtime as a callback; four-mode free-translation pilots (off/observe/reroute/joint) on two disjoint 16-source native cohorts plus decode-only and layer-selective variants."
+    hypothesis: "Local per-expert residual memory improves real free translation without touching weights."
+    actual_result: "First cohort chrF++ off/observe/reroute/joint zh-my 43.262718/43.290734/43.890831/44.537096, my-zh 15.546423/15.506311/15.668495/16.581830 (joint-observe paired mean +1.489976/+1.776063, zh-my CI crossing 0); two-cohort cumulative joint-observe paired mean -.136819/+.611982 (first cohort positive, second negative); observer itself changes logits; M/D ablation M-only disjoint cohort mean -.366858 CI[-.852643,-.018072]; L18 zh-my native confirmation paired mean +.289540 CI[.016081,.631825]."
+    negative_findings: "Gains unstable across cohorts; decode-only observer exactly matches off on 16/16 (prior observer-associated length finish disappears); M-only replication negative; no promotion."
+    reusable_assets:
+      - "Sidecar artifact (32328936 bytes, manifest dbd4d332e159688cb734508dcceba94ec4643eb182692d4a1c8bfeaf2828d0e6) and the L18 zh-my experimental candidate (retained, not promoted)"
+    applicability: "R7 residual-memory candidates must replicate on disjoint cohorts before any claim; observer runs need same-hook controls."
+    avoid_repetition: "Do not re-run the same two cohorts or widen gates to raise hit rates."
+    status: "mixed"
+    source:
+      - "r32-ngram-conditional-memory.md"
+
+  - experiment_id: R32-NUMERIC-ANCHORS
+    round: "r32"
+    topic: "memory"
+    mechanism: "Deterministic source-bound fact repair: train-derived numeric anchors + explicit role grammar (year/amount/rooms/month/contract-ID) applied conservatively to existing outputs with wrong-source/wrong-token/unknown-ID rejection controls; cumulative across EXP-051/053/060/063/066/073/078."
+    hypothesis: "Exact numeric/role facts can be repaired post-hoc without model changes and without collateral edits."
+    actual_result: "Cumulative distinct correct edits grew 3 (years 995->1995, 2008->2009, 1955->1759) -> 5 -> 6 -> 9 -> 14 -> 20 -> 23 (e.g. 200->320 tonnes, CT-2026-102->108); frozen consumer validation: 64 outputs consumed with zero edits, 64 each wrong source/token/id rejected; unrelated-source controls caused misedits (preserved as negative evidence)."
+    negative_findings: "Post-processing only, no independent generalization; magnitude errors (hundreds of millions) too sparse to learn safely; coverage 19/2400 frozen paired samples for the range guard."
+    reusable_assets:
+      - "Numeric-anchor lexicon 689675361ed8b0d1ce43ca9a5fd1f2134e164797e6c0189e709f8a4d9fe33be5; bound consumer wrapper ffd99bdf6df1fd88a29e042334c57480fdb6cb20"
+    applicability: "R7 can reuse the validated fact-repair consumer on new cohorts; its precision/abstention contract is the template."
+    avoid_repetition: "Do not relax source-binding or repair all numeric mismatches wholesale."
+    status: "mixed"
+    source:
+      - "r32-ngram-conditional-memory.md"
+
+  - experiment_id: R35-N01-M01
+    round: "r35"
+    topic: "memory"
+    mechanism: "R35 wave03: N01 semantic memory units restricted to a narrow numeric+unit grammar (admission key 0/2; held-out hits 0/0; valid residual memory keys 0) and M01 expert function alignment (fit-only 23 candidates, fixed E71->E36 with 768-channel permutation and Up/Down sign alignment)."
+    hypothesis: "Semantic memory can cover enough lawful sources; expert function can be migrated by permutation alignment."
+    actual_result: "N01: L15 native bridge max error .02302633; coverage NO_GO, N02/N03 not admitted. M01: aligned holdout .794451/.821491 vs unaligned .861709/.868175, random .862880/.864949, recipient .995946/.990481; relative improvement 7.805%/5.377%, below the >= 10% both-direction all-control gate; permutation function preserved error 5.03984e-7."
+    negative_findings: "Both routes NO_GO at wave03; R35 terminal research NO_GO with zero candidates (10 complete, 9 condition-skipped, 1 deferred)."
+    reusable_assets:
+      - "r35/wave03-memory-alignment-result.json sha256 1ec56d2ec9f3a4a8feb963e4b2f6d935266d7f57 (alignment machinery and E71->E36 mapping)"
+    applicability: "R7 expert-migration attempts must beat 10% on held-out both-direction error before physical export."
+    avoid_repetition: "Do not re-run the same 23-candidate alignment search or the typed numeric grammar."
+    status: "negative"
+    source:
+      - "r35-task-dag.md"
+      - "r35/wave03-terminal.md"
+      - "r35/wave03-memory-alignment-result.json"
+
+  - experiment_id: R38-R1-N01
+    round: "r38-r1"
+    topic: "memory"
+    mechanism: "Fit-only Engram index over the 110 accepted ALT fit rows: causal original-ID suffix keys, 2636 bigram and 5197 trigram keys; collision screen over uniform 1024..16384 rows/head then one asymmetric follow-up (two heads/order: 8192 bigram, 32768 trigram); fixed one-table layout with disjoint partitions, 2,621,440 allocated parameters (5,242,880 bytes FP16)."
+    hypothesis: "A hashed bigram/trigram embedding table with acceptable collisions is feasible as an internal memory module."
+    actual_result: "Directional support (all fit prefixes, not held coverage): my-zh 105/906 bigram and 76/906 trigram; zh-my 7469/7579 and 6759/7579; final layout recurring collisions 6.96-7.09% bigram, 5.68-6.23% trigram, joint-head signature zero measured collisions but marginal singleton contamination 24.68-26.96% / 15.15-15.31%; 14140/81920 active rows (17.26%)."
+    negative_findings: "Fit support is not held coverage; no trained table, quality, savings or product claim; N02 runtime/gradient preflight still required."
+    reusable_assets:
+      - "Fixed table layout (partitions 0,8192,16384,49152; row dim 32; concat 128; L15 input) and census results r38-r1/n01/fit-census-result.json"
+    applicability: "R7 Engram work can adopt this exact table geometry as the starting layout and must measure held coverage separately."
+    avoid_repetition: "Do not repeat the uniform-size collision sweep; do not treat fit support as coverage."
+    status: "positive"
+    source:
+      - "r38-r1/n01/result.md"
+
+  - experiment_id: R38-R3-NG01
+    round: "r38-r3"
+    topic: "memory"
+    mechanism: "Public-source mechanism comparison of Qwen4-35B-A3B / Qwen3.8-Flash-Next PLE versus DeepSeek Engram demo at exact pinned source blobs; history audit of R1/R2 N01 negative coverage; proposal of one single-stream trainable memory architecture (zero-init table 2 heads/order 8192/32768, 32-dim rows, learned value projection, no convolution)."
+    hypothesis: "A learned hashed memory can extract distributed context where exact next-token rules abstain."
+    actual_result: "R2 N01 fixed three families 23411 causal checks: calibration my-zh 0/127 across all six family/order combos; zh-my token2 36/674, token3 67/674, lexical2 25/674, lexical3 4/674; lexical2 per-head collisions above 10%; no bidirectional qualified support, N02 not released. Proposed storage 3,147,776 parameters (FP16 payload 6,295,552 bytes); baseline Fusion already at the 11294002976-byte deployed ceiling so any sidecar fails the byte gate without reclamation."
+    negative_findings: "Tokenizer normalization must not strip Burmese combining marks; Qwen PLE and Engram implementations differ in cache/convolution semantics; no table training authorized."
+    reusable_assets:
+      - "r38-r3/ng01/source-and-geometry.json (pinned source blobs, FP16 payload computations); Hy-MT3 tokenizer facts 120832 vocab, EOS 120025"
+    applicability: "R7 memory designs must respect the byte ceiling and the directional asymmetry documented here."
+    avoid_repetition: "Do not re-run the static-rule coverage checks or copy Qwen table weights."
+    status: "negative"
+    source:
+      - "r38-r3/ng01/result.md"
+
+  - experiment_id: R38-R4-M01-M02
+    round: "r38-r4"
+    topic: "memory"
+    mechanism: "Hierarchical Engram coverage analysis (M01, CPU prerequisite) and graded memory fine-tuning (M02: UNIGRAM/NGRAM/HIERARCHICAL arms, 12 updates each of the W1 84-update budget) on a K96 comparator (sha256 adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d), followed by a 6-case direction generation diagnostic (10 requests, BASE vs NGRAM)."
+    hypothesis: "Hierarchical/graded memory beats flat NGRAM on real generation directionally."
+    actual_result: "W1 termination screen: M02 HIERARCHICAL vs NGRAM +.454976558 zh-my chrF++, vs BASE +.736524027; my-zh output unchanged with persistent digit flag; hierarchical probe NLL .9237954960273097/.805111821086262 did not surpass Unigram. Direction generation: zh-my mean BASE 28.194242811478276 vs NGRAM 28.944779379597893 (paired +0.750536568119617); one unit case +3.002146272478459; 3 of 4 paired outputs byte-identical; my-zh NGRAM NOT_RUN; M02 generation ledger 66/48 (18 over cap, disclosed)."
+    negative_findings: "No promotion; single changed development output is not semantic recovery; K96 is a research comparator, not the K64 anchor; M02/M03 closed negative at R38-R4 status (M02 COMPLETE_NEGATIVE, M03 NOT_RUN)."
+    reusable_assets:
+      - "R4 M02 NGRAM checkpoint 12.pt sha256 baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313 (3,147,776 parameters, seed 20261211); direction-generation raw artifacts under r38-r4/experience/artifacts/direction-generation-20261214"
+    applicability: "The frozen NGRAM checkpoint is the historical memory asset reused by R38-R6.1 N01; HIER remains a hypothesis only."
+    avoid_repetition: "Do not expand M02 generation or promote NGRAM from the single unit-case change."
+    status: "negative"
+    source:
+      - "r38-r4/experience/m02-direction-generation-terminal-20261215.yaml"
+      - "r38-r4/experience/w1-actual-termination-replay-l02-local-integration-20261213.md"
+      - "r38-r4/actual-status-20261215.json"
+
+  - experiment_id: R37-1-N01
+    round: "r37"
+    topic: "memory"
+    mechanism: "Source-only conditional-memory eligibility on 12 fixed seeds over 32 ordinary source groups per direction with unrelated-challenge rejection tests; independent pre-gate freeze and source-only result receipts."
+    hypothesis: "Lawful semantic memory coverage (complete word senses, numeric/unit roles, entities) reaches the 8/32 per-direction threshold with >= 90% wrong-candidate rejection."
+    actual_result: "Surface hits 5 per direction; independently usable coverage zh-my 3/32, my-zh 2/32 (threshold 8/32); unrelated challenge rejection 8/8 per direction; compound entity and prime-minister false matches observed."
+    negative_findings: "NO_GO_COVERAGE; N02 not admitted; learned contextual gate and model inference NOT_RUN; narrow rejection is not a learned gate."
+    reusable_assets:
+      - "r37/n01/independent-pre-gate-freeze.md and independent-result.md (exposure registers to keep isolated)"
+    applicability: "R7 memory coverage screens should reuse this eligibility protocol and treat 3/32-level coverage as insufficient."
+    avoid_repetition: "Do not expand the 12 seeds, rerun the experiment, lower thresholds or move exposed groups into another role."
+    status: "negative"
+    source:
+      - "r37/n01/n01-terminal.md"
+
+  - experiment_id: R38-R6-1-N01-N02
+    round: "r38-r6-1"
+    topic: "memory"
+    mechanism: "Frozen NGRAM transfer and gated source-span memory design (arms N0 memory-off, N1 prompt memory, N2 source-span, N3 + direction gate, N4 + confidence gate) blocked by the real-model memory KV qualification check (r38-r6-1-memory-check-v1, 28 configuration/row pairs)."
+    hypothesis: "The historical NGRAM module plus source/direction/confidence gates transfers to the recovered R5 start."
+    actual_result: "zero_adapter_equals_base true; all non-source_base configurations accepted; but one source_base my-zh row diverged at step 15 with kind NOT_A_TIE (cached margin 0.2421875, full-prefix 0.4140625) - status MEMORY_KV_CHECK_FAILED; N01/N02 remain NOT_RUN_SOURCE_MEMORY_DECODER_NOT_QUALIFIED with no generation metrics."
+    negative_findings: "The tie rule was not relaxed and v1 not replayed; N03's off-only check cannot authorize N01/N02."
+    reusable_assets:
+      - "memory-check receipts (r38-r6-1/memory-check.chain_receipt.json) and recovery-source-v2.json; N1-N4 gate design with thresholds coverage >= 0.20, confidence >= 0.20, longest match >= 3, ambiguity <= 0.05"
+    applicability: "R7 source-memory work must first pass the same full-scope KV qualification including the source_base configuration."
+    avoid_repetition: "Do not reuse the failed check as a pass or replay identity v1."
+    status: "interrupted"
+    source:
+      - "r38-r6-1/README.md"
+      - "r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml"
+
+  - experiment_id: R38-R6-1-N03
+    round: "r38-r6-1"
+    topic: "memory"
+    mechanism: "Grapheme/lexical memory diagnosis (IBM1/grow-diag, <= 4 units per phrase; entries need support >= 3, dominance >= 0.60, coverage >= 0.25) over the 110 ALT rows, then bounded prompt-hint generation on the 16-row screening panel with off-only decoder check v4."
+    hypothesis: "ALT-derived source hints improve the recovered model's translation."
+    actual_result: "Occurrence: table 12 entries (4 my-zh, 8 zh-my); zh-my 32 candidates in 20/42 rows, target occurrence 0.5625 vs 0.34375 unrelated control, source coverage 0.0568 (passes gate); my-zh does not qualify. Hint generation chrF++: my-zh 31.278705 -> 31.278705 (+0.000000, 16/16 byte-identical); zh-my 43.512052 -> 41.722437 (paired -1.7896158094235084, 2 decisive losses); semantic review: one new worse zh-my class, zero recovered errors."
+    negative_findings: "Mechanical and semantic gates both fail; N04 closed; N01/N02 remain separately blocked; syllable layer not run (no validated Burmese syllable segmenter); no unapproved POI dictionary used."
+    reusable_assets:
+      - "n03-result.json and the frozen lexical table (12 entries); Drive archive gdrive:MT-Pruning/R38-R6.1/N03-hints-v1/r38-r6-1-n03-hints-v1-raw.tar.gz (sha256 4fd13c5ccda2b694c11da0f8e55f8f2626934ba49b3f5c113edc8c57e4f36837)"
+    applicability: "R7 prompt-hint or lexical-memory attempts have a validated negative baseline on exactly this panel."
+    avoid_repetition: "Do not open N04 or feed N03/F01 outputs into training."
+    status: "negative"
+    source:
+      - "r38-r6-1/README.md"
+      - "r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml"
+      - "r38-r6-1/n03-result.json"
+
+  # ---------------- loop ----------------
+  - experiment_id: R32-R02-LOOP-NONFINITE
+    round: "r32"
+    topic: "loop"
+    mechanism: "Loop numerical fault localization: extra FFN repeat at L18 produced nonfinite logits; 32-token real probe localized first anomaly to the second L18 gate/up at token31, slot6, local expert24; nine expert matrices verified finite by read-only dequantization."
+    hypothesis: "Nonfinite outputs come from corrupted weights or broken arithmetic that a gamma/layer sweep could fix."
+    actual_result: "First observation: second L18 gate216/up204 nonfinite while finite maxima 2.8925e8/1.83956e8; static weights finite, so the fault is in the computation path (later R33 wave10 traced it to partial expert copying in the scheduler)."
+    negative_findings: "No reliable model repair at the time; gamma/layer/count sweeps forbidden; hook may change scheduling so no-hook root cause was not provable then."
+    reusable_assets:
+      - "Saved trace c15489677bf39d850bfa7d1e4206efb6c42c02443c6f28522e21defa2824c347 (route IDs per pass); r32-loop-transformer-optimization.md roadmap"
+    applicability: "R7 loop work inherits the fault localization and the rule that finite weights do not prove a normal computation path."
+    avoid_repetition: "No gamma/layer/loop-count sweeps."
+    status: "negative"
+    source:
+      - "r32-loop-transformer-optimization.md"
+      - "model-pruning-playbook.md"
+
+  - experiment_id: R33-L01
+    round: "r33"
+    topic: "loop"
+    mechanism: "Expert-copy repair of the loop runtime: extend the full-copy condition only for HY_V3 (MT_R32_FFN_LOOP_MODE=loop) after auditing llama-context.cpp partial expert copying; isolated rebuild + GPU witness with off/identity/loop arms."
+    hypothesis: "The nonfinite loop failure was caused by incomplete scheduler expert copying, not model mathematics."
+    actual_result: "Witness: off 2/2 token-exact to original; loop 2/2 no-hook EOS (113/14 tokens); prior second L18 gate/up maxima 216/204/2048 nonfinite -> finite 2.28451/2.42463 (down .609892); repaired library sha256 7c79b0efe2f2b657bedd05e0990e7a2afc8483eaa27d4e6456fbe7cb54199c86."
+    negative_findings: "None technical; explicitly not a quality or general-scheduler proof; CPU-only historical failure not fully explained."
+    reusable_assets:
+      - "Repaired isolated loop library (sha256 above) and witness result 511ac323d73199467bb4c1d3c3315d8aea693ec842484a2218b1ac1e073bfe43"
+    applicability: "R7 loop experiments should reuse the repaired runtime rather than re-deriving the copy fix."
+    avoid_repetition: "Do not re-probe the L18 nonfinite fault; L01 COMPLETE_SCOPED_ACTUAL_COPY_REPAIR_POSITIVE is terminal."
+    status: "positive"
+    source:
+      - "r33/wave10-l01-expert-copy-repair-entry.md"
+
+  - experiment_id: R33-L02
+    round: "r33"
+    topic: "loop"
+    mechanism: "Fixed global Top4 x1 pass vs Top4 + one extra L18 top4 FFN pass vs Top8, same physical Fusion and repaired runtime, frozen 16 dev sources (8/direction), corpus chrF++ with corrected metric shape."
+    hypothesis: "Top4 plus one local loop pass approximates Top8 quality at lower cost."
+    actual_result: "Corpus chrF++ zh-my/my-zh: k8 once 48.430336/27.829740; k4 once 40.619389/25.071641; k4+L18 loop 41.606488/26.563782; loop vs k8 -6.823847/-1.265959; loop decode ~14.55%/15.09% faster than k8; source review found new regressions (currency rendered as dollar, order -> large item, auditor -> finance office; one July 33 date)."
+    negative_findings: "COMPLETE_SCOPED_ACTUAL_PARTIAL_RECOVERY_QUALITY_NEGATIVE; k4-loop beats k4 but far below k8 and fails semantic protection; close this exact configuration."
+    reusable_assets:
+      - "L02 result b15299f0e514f7a9050026bc6e5d6f0caf31a6cdf9e969700b0276c341fcfbbd (57 raw files verified)"
+    applicability: "R7 loop quality claims must clear both corpus recovery to incumbent and semantic protection gates."
+    avoid_repetition: "No further loop-layer/gamma sweeps on this configuration; the corrected corpus-metric cardinality check is a permanent QA rule."
+    status: "negative"
+    source:
+      - "r33/wave11-l02-terminal-metric-correction.md"
+
+  - experiment_id: R33-L06
+    round: "r33"
+    topic: "loop"
+    mechanism: "Residual-budget-conserving fixed complementary routing: same-layer real weights with frozen trajectory replay, original Top8 weight sum preserved, 4+4 non-repeated allocation, 252 positions / 84 source groups replayed and re-aggregated by the controller from SHA-verified raw results."
+    hypothesis: "A fixed 4+4 complementary split within the Top8 weight budget reduces local error without changing total routing mass."
+    actual_result: "Local functional gate failed for both directions and the protection group (per-direction relative Top8 improvement >= 1% and worst-source degradation <= 5% not met); L06 = COMPLETE_SCOPED_ACTUAL_REPLAY_NEGATIVE_LOCAL_PROXY_GATE_FAIL; L07/L08 blocked."
+    negative_findings: "Keep the negative result; no gamma/layer/count/expert-diversity sweeps; the separate local executor branch (task/mp-r33-la1-l06-zc, head 2ea10a0215976e7cf5943e4ebc494536f62f009f) remains unpublished."
+    reusable_assets:
+      - "L06 replay evidence in r33/wave16-la1-l06-controller-terminal.md (252 positions / 84 source groups)"
+    applicability: "R7 complementary-routing designs must beat this frozen negative before GPU admission."
+    avoid_repetition: "Do not re-run L06 or unblock L07/L08 from it."
+    status: "negative"
+    source:
+      - "r33/wave16-la1-l06-controller-terminal.md"
+      - "r33-task-dag.md"
+
+  - experiment_id: R33-L10-W19
+    round: "r33"
+    topic: "loop"
+    mechanism: "Full four-block loop runtime (window [15,19), two passes, original input re-entry, per-token RMS matching, carry .125, exit delta writeback .25, 48 physical / 52 logical layers with KV slots 192->208 MiB); GPU technical witness plus a matched 16-source-group bilingual panel (8/direction)."
+    hypothesis: "Untrained full-block recurrence improves real bidirectional translation."
+    actual_result: "Technical: off vs identity exact; first nonzero loop logits relative L2 .03358435395660164/.03524455611520782 with tokens unchanged; buffer CUDA 10633.17 MiB, sampled peaks 11231->11241 MiB. Quality: chrF++ off->loop zh-my 55.8270486661914->57.056629708910414 (paired +1.444694528048216, CI[-.1477926870708366, 4.247019510333984]); my-zh 45.88913021741973->44.83969174773602 (-.8398192098557518); new fact regression (battery charge -> voltage); both-direction nondecrease fails."
+    negative_findings: "COMPLETE_SCOPED_ACTUAL_FULL_BLOCK_RUNTIME_POSITIVE_UNTRAINED_QUALITY_NEGATIVE; runtime retained as research infrastructure only."
+    reusable_assets:
+      - "Block-loop runtime build (r33_block_loop_runtime.py final 796063d030987133d6bae6ce561312b954c28317) and dev01 panel b33a920ff61e412bfdb5adbe3243c42ad6a49eaa"
+    applicability: "R7 trained-loop candidates can reuse the verified native multi-block runtime and its off/identity fixtures."
+    avoid_repetition: "No gamma/window/depth sweep of the untrained configuration; do not treat the technical pass as quality."
+    status: "negative"
+    source:
+      - "r33/wave19-full-block-loop-native-terminal.md"
+
+  - experiment_id: R33-L11-L12
+    round: "r33"
+    topic: "loop"
+    mechanism: "Trained cross-round state bridge + exit gate: L11 data/feasibility freeze (single minimal bridge, real K64/K128 aligned signals, frozen L15-18 / two passes / Top8), L12 matched two-arm training (8 steps per arm, 856 target tokens, equal-parameter single-pass control), wave24 directional token-weight audit."
+    hypothesis: "A trained per-round state bridge beats an equal-parameter single-pass control on both directions (>= 1% each, worst source <= 5% worse)."
+    actual_result: "L12: zh-my loop vs base CE gain 0.122032% (vs single 0.106404%); my-zh 4.740341% (vs single 3.219300%, 4/4 improved); zh-my fails both >= 1% thresholds; token-weight audit: fit token ratio 7.392:1, held base CE my-zh ~3.97x zh-my; L12 COMPLETE_SCOPED_ACTUAL_MATCHED_TRAINING_SELECTION_NEGATIVE; L13 blocked."
+    negative_findings: "Direction-asymmetric gains reflect baseline headroom/tokenizer length, not established capacity; single/loop train time 153.799633651/212.965821094 s (+38.47%)."
+    reusable_assets:
+      - "L12 single-pass factor fe8dba4fc076297f9df1172407acd0f3e20d3b222b949ece77421c826f2696da and loop factor 5cac0e9f3e036f54a759531f8659c4aaaa5f06c17f42494687c1fae941312961 (research evidence); unconsumed dev02 panel (la2-l13-dev02.json)"
+    applicability: "R7 trained-loop work inherits this frozen negative and the unconsumed dev02 panel as a fresh evaluation asset."
+    avoid_repetition: "Do not integrate/compile L13 on this negative evidence or re-use the 8 selection rows for fitting."
+    status: "negative"
+    source:
+      - "r33/wave23-la2-l12-terminal.md"
+      - "r33/wave24-la2-directional-signal-audit.md"
+
+  - experiment_id: R33-W17-ADAPTER
+    round: "r33"
+    topic: "loop"
+    mechanism: "Matched loop-vs-single adapter feature probe: rank-4 (16,384 params) residual on routed features, single-pass vs two-pass loop arms, fit on train128, evaluated on dev32/outcome20 with zero-init local identity."
+    hypothesis: "A second visit with a learned adapter adds incremental local gain (>= .01 each direction)."
+    actual_result: "Single-pass dev gains .01777753987722519 (zh-my) / .01777926145293951 (my-zh) vs Top8; loop adds only .0009650214652534572/.0015877460040180091 (required >= .01); protected 8/8 improved both arms; outcome20 loop gain -.0003898222593630152."
+    negative_findings: "Incremental gate fails; single-pass factor candidate retained as a research lead under separate admission only."
+    reusable_assets:
+      - "Probe result 2e0173b8a447b7a47237c0446ae888ef3f18a42dcdb6c006d1f5a4c1c027c5b4 and factors.npz 454766e33613078cf10e39c7a747584fac4cc08971b03a139a88215034a93429"
+    applicability: "R7 recurrence value must be measured against an equally trainable single-pass control at equal parameter count."
+    avoid_repetition: "Close the gate-only and this recurrent feature mechanism; do not refit on consumed dev."
+    status: "negative"
+    source:
+      - "r33/wave17-loop-adapter-probe-terminal.md"
+
+  - experiment_id: R35-L02-W02
+    round: "r35"
+    topic: "loop"
+    mechanism: "R35 four-route wave02: Loop donor training across a fit-selected adjacent pair (L15->16) versus zero control, and W02 channel compression 768->512 with activation-contribution masks (four arms, 64 CPU training steps)."
+    hypothesis: "Donor-based weight sharing or channel-pruning plus recovery training beats zero/controls on held-out error."
+    actual_result: "Loop donor held .688252/.704126 vs zero control .528026/.515321 (donor worse than control, gate .15); W02 contribution-mask training .224542/.276124 vs amplitude .318281/.318392, decode .393337/.500340 - all above the local gate; wave01 context: fit-selected L15 768->512 holdout error .250907/.301863 vs amplitude .535135/.526855 and random .543406/.537288; gross saving 56,623,104 B estimated only."
+    negative_findings: "L02/W02 NO_GO; L03/W03 not admitted; no physical model or free generation."
+    reusable_assets:
+      - "r35/wave02-local-training-result.json sha256 98d7fe3bbb4752b441ed240809849a40bf3d4e0b and wave01 functional result 5473fdb369755340666232d87ad93c5d833c2cda"
+    applicability: "R7 channel/width compression needs stage-aware recovery training and must beat the recorded negative numbers."
+    avoid_repetition: "Do not re-run donor training or the same 768->512 arms."
+    status: "negative"
+    source:
+      - "r35/wave02-local-training-result.json"
+      - "r35/wave02-local-training-terminal.md"
+      - "r35/wave01-functional-result.json"
+
+  - experiment_id: R38-R3-L01
+    round: "r38-r3"
+    topic: "loop"
+    mechanism: "R38-R3 Loop-first L01 native loop training (issue #97): external snapshots report 53/192 then 57/192 actual requests; owner stop #97/7610609099 with independent disposition #97/7611284674 accepting 105/192 actual request custody as administrative supersession (UNPROVEN), remaining 87 never run."
+    hypothesis: "A trained multi-pass loop candidate could be trained and evaluated natively."
+    actual_result: "Owner-stopped incomplete: HOLD_NO_REPLAY preserved, no scientific acceptance, no partial selection, no replay of the discontinued panel; EL01/EL02 CPU research (visit-specific rank-4 router/attention deltas; full nonexpert copy cost 38,290,688 B; visit-specific 312,320 B) completed as design evidence."
+    negative_findings: "R2 L01 105/192 owner-stopped UNPROVEN; no quality result exists either way."
+    reusable_assets:
+      - "r38-r3/r00/l01-v3-hold-reconciliation.md and EL01/EL02 reference modules (six visit-aware modules, 31/31 CPU tests, job_01M9J2524900WHB3N51GWY33BH)"
+    applicability: "R7 must treat the stopped L01 as unproven, not negative or positive; the EL01 cost model is reusable for window sizing."
+    avoid_repetition: "Do not replay the discontinued 192-request panel or inherit any L01 positivity."
+    status: "interrupted"
+    source:
+      - "r38-r3/product-and-research-design.md"
+      - "r38-r3/r00/l01-v3-hold-reconciliation.md"
+      - "r38-r3/el01/result.md"
+
+  - experiment_id: R38-R4-L01-L02
+    round: "r38-r4"
+    topic: "loop"
+    mechanism: "R38-R4 W1/W2 loop lane: L01 multi-layer loop state transfer (24 updates, 16 generations) and L02 real ALT110 fit v4 (24 real updates, 8 real generations; arms BASE/BARE_REPEAT/NONREPEAT_ADAPTER/REPEAT_ADAPTER) under CORE_LIMITED_ALT110 scope re-authorized 2026-12-15."
+    hypothesis: "Loop state transfer plus trained repeat adapters improve generation over non-repeat controls."
+    actual_result: "L01 COMPLETE_NEGATIVE (no Loop-state improvement, shared repeat directional regression); L02 COMPLETE_NEGATIVE with my-zh interaction 0 and zh-my -0.096627; real-fit v4 worker receipt 02f143bd9ecd3bc93ae3849a59d7f637904127f7caae76b40c94c056ef1e0b83, 6 checkpoints, final reload verified; failed v1-v3 starts consumed zero updates."
+    negative_findings: "No independent Loop gain; L03 NOT_RUN; prior layer23/rank4 trainable configuration has no independent quality gain and is not repeated (R6.1 boundary)."
+    reusable_assets:
+      - "r38-r4/l02/real-fit-v4/ (checkpoints, probe and generation records, attribution.json) and delivery manifest sha256 3fe0cccc4337dd3e750deace2508a6e5f6097c6f5bd07ae73121188271e60578"
+    applicability: "R7 loop arms must include the BASE and BARE_REPEAT controls used here; the negative interactions bound expected effect sizes."
+    avoid_repetition: "Do not re-run L01/L02 arms or extend L02 weights blindly."
+    status: "negative"
+    source:
+      - "r38-r4/actual-status-20261215.json"
+      - "r38-r4/l02/real-fit-v4/derived/actual-results.json"
+
+  - experiment_id: R38-R6-1-L01-L02
+    round: "r38-r6-1"
+    topic: "loop"
+    mechanism: "Two-window recurrent state diagnosis (W15_16, W30_31; one extra visit, 128 records, exact normal-path equivalence) then a bounded direct-vs-recurrent state-delta training (32 updates, 64 draws, 1,061 response tokens per arm, residual 0.1*tanh(up(down(delta))), rank 4, up zero-init), full-prefix generation on 32 screening rows."
+    hypothesis: "An eligible window/direction (relative state delta >= .01, positive logp delta, recoveries > harms) supports a recurrent adapter that beats direct and R5 controls."
+    actual_result: "L01: only W15_16 my-zh eligible (state delta 0.3689603271720174, logp +0.007601653425289052, margin +0.10319368103212052, recoveries 5/2); four-row probe mean +1.5233822762741869. L02: recurrent vs direct chrF++ my-zh -2.8749399992442277 / zh-my -1.4172512959501782; recurrent vs R5 zh-my -2.3254876192420344; losses rose (direct 0.301410->1.207992, recurrent 0.324264->1.175271); recurrent recovers one zh-my semantic class (sofa) with 16/16 natural Burmese but loses the mechanical gate; checkpoints direct e817134e403d26115f5b8599fb0f6d96b9d33613802948bc489c577490c1f0a4, recurrent a85531a09d031975b0644159cb6e1f56a7e1fb54818ebc5fc0e61f9f72f581bf."
+    negative_findings: "No Loop adopted; L03/L04/X01/X02 closed; teacher hidden-state alignment NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE; future Loop work must first explain the increased loss and decisive losses."
+    reusable_assets:
+      - "L01 diagnosis records and the sole W15_16 my-zh research candidate; L02 l02/ evidence and Drive archive r38-r6-1-l02-v7-raw.tar.gz (sha256 e968fe56ab96753fc9fe339749b664a76079f03cba6622d61825d042a71f7191)"
+    applicability: "R7 loop work should reuse the window-eligibility gates and treat the W15_16 my-zh signal as an unconfirmed lead only."
+    avoid_repetition: "Do not continue L02 weights blindly or start L03/L04/X01/X02."
+    status: "negative"
+    source:
+      - "r38-r6-1/README.md"
+      - "r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml"
+
+  # ---------------- data ----------------
+  - experiment_id: R38-R5-R00-DATA
+    round: "r38-r5"
+    topic: "data"
+    mechanism: "Data role freeze for R5/R6 training: 110 ALT110 fit rows (55 per direction, train_allowed, max 253 tokens) under the owner authority of 2026-12-15; fixed 32-row probe and 16-row generation panel from the approved OmniL2L calibration/selection groups reused as revealed development only; excluded FT120 (HOLD), Native200 and #13 (protected), unadmitted synthetic candidates."
+    hypothesis: "A small lawful fit set with strictly separated evaluation roles is sufficient for controlled recovery experiments."
+    actual_result: "B01 consumed 128 micro-samples (one epoch + 18 seeded repeats) = 9,911 supervised tokens (my-zh 1,058 / zh-my 8,853); generation cap min(192, max(64, reference+48)); panel preflight authenticates historical bundles and records source hashes before GPU use."
+    negative_findings: "None recorded (role contract node); the boundary itself is the deliverable."
+    reusable_assets:
+      - "ALT110 fit row list and OmniL2L 16+16 panel definitions in r38-r5/README.md; scripts/r38_r5/b01/panel.py preflight"
+    applicability: "R7 must inherit these exact roles: ALT110 for fit, OmniL2L 32-row probe and 16-row panel for revealed development only."
+    avoid_repetition: "Never train on the probe/generation rows, FT120, native200, FINAL_NEW or #13."
+    status: "positive"
+    source:
+      - "r38-r5/README.md"
+
+  - experiment_id: R37-1-COMMON-CONTRACT
+    round: "r37"
+    topic: "data"
+    mechanism: "R37.1 common research contract: 110 fit rows (54 ALT human references + 56 historical local K128 distillation targets, 21,157 tokens) and a 96-unique-group evaluation panel (32 fresh + 16 retention per direction, 2 fixed repeats, 98 requests per model), reconstruction-verified with zero mismatches."
+    hypothesis: "A single frozen data contract shared across all arms prevents role drift and hidden reuse."
+    actual_result: "Contract frozen at commit ebe00eb6cd5d76fc388c033df73efc3324b7d417, sha256 9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc; fit sha256 34f06d493aa2...; evaluation panel sha256 daa1595d7c...; 39851 bounded historical index strings plus 2400 Wave01 source-only records; 253 candidate reads, 96 accepted."
+    negative_findings: "Research-tier only: independent LLM data evidence is not human gold; #13 formal private/human qualification deferred to Q02 (never run)."
+    reusable_assets:
+      - "R37.1-COMMON-RESEARCH-CONTRACT-v1 (path r37/d02/common-research-contract.json, sha256 9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc)"
+    applicability: "R7 can adopt this exact contract or extend it, keeping the same role separation and reconstruction checks."
+    avoid_repetition: "Do not regenerate fit data or move exposed groups between roles."
+    status: "positive"
+    source:
+      - "r37/d02/d02-terminal.md"
+      - "r37/d04/execution-report.md"
+
+  - experiment_id: R38-R4-P01-POI
+    round: "r38-r4"
+    topic: "data"
+    mechanism: "POI data asset curation: V3 archive with 950 priority rows, 824 provisional dictionary candidates (239 Wikidata source declaration, 585 MIMU), 126 issue-review rows, 468 context-free / 482 context-required flags, 85 shared-QID review flags; prior 495 secondary reviews and 144 structural-only reviews retained; zero admitted."
+    hypothesis: "A curated POI dictionary can supply exact entity translations for training or memory."
+    actual_result: "Owner direction 2026-12-13 allows prioritizing the curated POI data; counts overlap and are not qualification results; MIMU geodata permission and row-level Wikidata rights review remain unresolved; P01 status PARTIAL_RESEARCH (495 secondary + 144 structural-only, zero admitted), P02/P03 HOLD with zero admitted roles."
+    negative_findings: "An attempted internal candidate-only diagnostic execution was blocked by a platform safety check and never executed; no training admission."
+    reusable_assets:
+      - "V3 POI archive (SHA-verified in r38-r4/experience/curated-poi-priority-20261213.md, job_01M9Q8PQYZ002QXGYNX27SRAY7) with the 824-candidate inventory and 126 issue rows"
+    applicability: "R7 terminology work can consume the 824 candidates after resolving the recorded rights questions; the 126 issue rows serve as ambiguity/negative diagnostics."
+    avoid_repetition: "Do not enrich all 950 candidates as a prerequisite and do not treat the inventory as an approved translation reference."
+    status: "unknown"
+    source:
+      - "r38-r4/experience/curated-poi-priority-20261213.md"
+      - "r38-r4/actual-status-20261215.json"
+
+  - experiment_id: PROTECTED-PANELS
+    round: "r38-r6"
+    topic: "data"
+    mechanism: "Cross-round protected/holdout rules: native200 (exposed research gate, sha256 2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63), FINAL_NEW and issue-13 assets protected behind independent qualification; F01 fresh/retention evaluation rows (64 fresh + 32 retention: 22 OmniL2L + 10 TICO19 per direction set, 48 rows per direction) bound from the R38-R1 contract d21df01a... with train_allowed false; only the 10 bound TICO19 rows read."
+    hypothesis: "Strict separation of exposed development, fresh, retention and protected formal sets preserves evaluation validity."
+    actual_result: "F01 scope LIMITED_INTERNAL_RESEARCH_ONLY with formal_qualification NOT_ESTABLISHED; not_accessed lists NATIVE200_PROTECTED, FINAL_NEW_PROTECTED, ISSUE_13_PROTECTED, UNBOUND_TICO19_CANDIDATES; feedback_to_training none; native200 gates 39.069/21.135 unchanged since R33; #13 custodian overlap commitments recorded since R36/R37."
+    negative_findings: "No formal qualification was ever obtained (Q01/Q02 not run in R37/R38-R4/R6); TICO19 groups (6 my-zh / 4 zh-my retention rows in F01) show a domain weakness direction, not a statistic."
+    reusable_assets:
+      - "F01 panel sha256 fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f; R38-R1 final research contract d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0 (r38-r1/a01/final-research-contract.json); native200 sha256 2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63"
+    applicability: "R7 must keep these exact protected sets unopened for training and reuse the F01 fresh/retention rows as the standing research evaluation panel."
+    avoid_repetition: "Never train on native200, FINAL_NEW, #13 or unbound TICO19 candidates; never feed F01 outputs back into training."
+    status: "positive"
+    source:
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+      - "r38-r6/README.md"
+
+  # ---------------- evaluation ----------------
+  - experiment_id: R38-R6-F01
+    round: "r38-r6"
+    topic: "evaluation"
+    mechanism: "Independent research evaluation of K128 (native server), K64 (cached decoder), R5 best = R6 best (B01@128) over 64 fresh + 32 retention rows (48 per direction), greedy, corpus chrF++ plus paired deltas, bound semantic review of 256 unique outputs, number/entity fidelity and throughput."
+    hypothesis: "R6 best matches or exceeds original K128 on fresh rows in both directions."
+    actual_result: "Fresh chrF++: K128 26.22237838990317/38.955426241689366; K64 25.479564950928197/35.52048565619779; R6 24.59630725908698/37.272842979082355. K128 leads R6 by paired chrF++ +1.6260711308161881 (my-zh) and +1.1127667432082284 (zh-my), five more correct outputs per direction; fresh semantic accuracy K128 .84375/.90625 vs R6 .6875/.75; retention TICO19: R6 2/6 correct my-zh and 0/4 zh-my (K128 5/6 and 4/4); all-96 chrF++ K128 26.57/39.87, K64 24.20/37.22, R6 24.45/37.84; hypothesis R6 >= K128 rejected."
+    negative_findings: "Goal failure reported as measured; the evaluation rule was not changed; K64/R6 long-group semantic accuracy 50%/50% vs K128 91.7%/100%; 15 disagreements with mechanical digit facts documented."
+    reusable_assets:
+      - "F01 panel fa7fc598... (96 rows), kvcheck v4 report, Drive archive r38-r6-f01-v1-raw.tar.gz (sha256 c0deb6f3a18aa5836c585f9099f2cf6907d8cc09e6eda3b18534c666e2dc799f); f01/semantic-review.json classes"
+    applicability: "This is the standing fresh/retention benchmark for R7 candidates; reuse panel and scorer rather than rebuilding."
+    avoid_repetition: "Do not rerun K128/K64/R5 arms on this panel (exact-reuse guard); R6 Compressed was never produced (E01 gate unmet)."
+    status: "negative"
+    source:
+      - "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+      - "r38-r6/README.md"
+
+  # ---------------- runtime ----------------
+  - experiment_id: R38-R2-T01
+    round: "r38-r2"
+    topic: "runtime"
+    mechanism: "L47 numerical deviation investigation: source inspection of the pinned CUDA backend (ggml-cuda.cu sha c683114b...), host-only diagnostic logging patch for the 3-node MUL_MAT/GLU fused dispatch path near L47 node names; prior original/zero profiles fail the global abs .002 gate."
+    hypothesis: "A fused-kernel dispatch difference explains the L47 residual deviation."
+    actual_result: "Observer patch generated and syntax-tested only; no CUDA compile, profiler run, model request or dispatch proof; 975 output hashes must match same-arm no-observer for any later witness; T01 remained implementing/HOLD with L47 repair unreleased and C01 not opened."
+    negative_findings: "No causal proof obtained; log success alone or changed output is not causal evidence; L47 numerical confounding explicitly blocks layer promotion in the A01 map."
+    reusable_assets:
+      - "Observer patch r38-r2/t01/dispatch-observer.patch; prior same-arm 325-output x3 arms evidence reusable only on exact identity"
+    applicability: "R7 runtime-precision work must reproduce this non-perturbation discipline (observer arms must be output-identical)."
+    avoid_repetition: "Do not apply global fusion/precision toggles or a zero-output shortcut as fixes."
+    status: "interrupted"
+    source:
+      - "r38-r2/t01/progress.md"
+      - "r38-r2/a01/final-fit110-research-disposition.md"
+
+  - experiment_id: R38-R1-X01
+    round: "r38-r1"
+    topic: "runtime"
+    mechanism: "Static value-only Q8 layout candidate: exactly 48 learned Fusion F16 value projection tensors converted to native Q8_0 with everything else unchanged; mean/max relative weight L2 .00541004/.00552249."
+    hypothesis: "Value-only Q8 saves payload without touching the failed broad attention-Q8 + expert-Q6 exchange recipes."
+    actual_result: "Aligned payload 11288874752 -> 11241688832 B, net 47185920 B (45 MiB, ~0.418% of the Fusion file); projected file 11294002976 -> 11246817056 B; no full candidate inference or quality/speed claim."
+    negative_findings: "Prior broad attention Q8 + expert Q6 exchange failed quality (EXP264/287/291) and is not repeated; candidate gated on E01 positive and exact combined gates which were never met."
+    reusable_assets:
+      - "X01 conversion result r38-r1/x01/value-q8-result.json (per-tensor SHAs) and the quantizer identity used"
+    applicability: "R7 byte-reclamation candidates can reuse this measured 45 MiB figure and per-tensor conversion receipts."
+    avoid_repetition: "Do not re-run the broad Q8/Q6 exchange arms."
+    status: "positive"
+    source:
+      - "r38-r1/x01/result.md"
+
+  - experiment_id: R38-R4-R01
+    round: "r38-r4"
+    topic: "runtime"
+    mechanism: "Numerical-sensitive-region cache study (R01): recovery baseline and trace work concluded the full-prefix path must be retained because the cache was not numerically qualified."
+    hypothesis: "An incremental KV cache can serve evaluation for the sensitive layers."
+    actual_result: "R01 COMPLETE_NEGATIVE: \"Full-prefix retained; cache not numerically qualified\" (r38-r4/actual-status-20261215.json); 0 updates, 0 generations."
+    negative_findings: "Cache rejected for evaluation use in R4; later R38-R5 B00 built a separately validated cached decoder instead."
+    reusable_assets:
+      - "R01 trace receipts under r38-r4/experience/w1-r01-*.md"
+    applicability: "R7 should use the R38-R5 validated KVDecoder (with tie rules) rather than the R4 cache."
+    avoid_repetition: "Do not re-qualify the rejected R4 cache."
+    status: "negative"
+    source:
+      - "r38-r4/actual-status-20261215.json"
+      - "r38-r4/experience/w1-r01-recovery-baseline-20261213.md"
+
+unexperienced_attempts:
+  - "R38-LN memory-conditioned Loop/N-gram track LN01-LN07: design only (DESIGN_INPUT_NOT_EXECUTION_ADMISSION), never executed (r38/ln-research-track.md)."
+  - "R38 12-node DAG (A01/N01/N02/L01/C01-C04/E01/E02/Q01/Z01) with Engram-Lite token 2/3-gram hash tables and four-arm F00/F10/F01/F11 training: full design frozen, no R38-level execution (r38/r38-task-dag.md)."
+  - "R38-R1 parked nonterminal tasks: C01 knowledge intervention, C02/C03/C04 joint training/integration, E01 six-arm evaluation, D02 dynamic-K single-axis, M02 Engram migration training, P01 physical pruning, X02 static mixed quantization, J01/Q01/Q02 - R1 closed with five terminals and fifteen parked open nonterminals (r38-r2/r00/result.md, r38-r1/r38-r1-task-dag.md)."
+  - "R38-R2 packed lanes L01/L02 loop, N01-N05 Myanmar Engram, M01/M02 adaptive MoE, C01-C04 joint arms, P01 compression, J01/F01/Q01-Q03/Z01: design candidate frozen, never activated (r38-r2/task-dag.md)."
+  - "R38-R3 EL03-EL08 (visit-specialized loop training, adaptive depth, native Loop qualification, physical capacity replacement) and NG02/NG03: never executed; EL03 only has a preactivation real-model entry (r38-r3/el03/preactivation-real-model-entry.md); L01 owner-stopped at 105/192 requests (r38-r3/r00/l01-v3-hold-reconciliation.md)."
+  - "R38-R4 L03 loop depth adaptation, M03 selective memory, P02 POI dictionary retrieval, P03 POI specialized memory and translation, T02 student-error-prefix distillation, X01 matched combination, Q01/Q02/Q03, F01, Z01: NOT_RUN/HOLD at R4 close (r38-r4/actual-status-20261215.json)."
+  - "R33 N03 external conditional memory native validation, N04 internal Engram module, N05 Engram-vs-capacity substitution, N06 N-gram speculative decoding: never admitted (N02 screen negative in r33/wave02-functional-memory.md; node contracts in r33-task-dag.md)."
+  - "R35 M02/M03 expert migration training/export, N02/N03 conditional memory runtime, W03 expert-internal export, L03 loop physical sharing, D01-D03 candidate selection and validation, H01/H02: condition-skipped at R35 terminal NO_GO (r35/wave03-terminal.md)."
+  - "R36 B01-B04/H01 (sequence-preference training line) and C02: SKIPPED_NOT_ADMITTED after A01 crosswalk NO_GO (r36/z01/terminal.md)."
+  - "R37 N02 source-condition memory module, L02 shared-bank learning, C01 composition, Q01 native200 gate, Q02 independent formal qualification: explicitly skipped with no execution (r37/z01/closeout-report.md)."
+  - "R38-R6 C01 functional adapters, C02 expert function recovery, C03 adaptive Loop, C04 adaptive Engram, D01/D02 composition and iterative evolution, E01/E02 compression and native deployment: conditional nodes never run after B02/B03 produced no adopted component (r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml conditional_nodes)."
+  - "K48 and K32 capacity variants: permanently deferred behind formal K64 qualification, never started in any round (r33-task-dag.md H02; r36/z01/terminal.md)."
+  - "R32 I23 deployment of the 16-source minimal-contrast scoring controller: blocked by deployment safety rejection, actual capture never started (model-pruning-playbook.md EXP-150)."
+
+key_reusable_assets_for_r7:
+  - asset: K64 Fusion base model (the research anchor and deployment base)
+    identifier_or_path: "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf, sha256 a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170, 11294002976 bytes"
+    evidence: "r37/d04/execution-report.md and r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+  - asset: Original K128 teacher (Q4_K_M GGUF) with pinned native server and greedy protocol
+    identifier_or_path: "teacher sha256 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (18,236,702,240 bytes); llama-server cf2b8861...86972f; protocol f1e766db...6be383b4"
+    evidence: "r37/d03/execution-report.md and r38-r6/README.md (A02)"
+  - asset: R5 candidate adapter (current best K64+adapter model)
+    identifier_or_path: "B01@128 checkpoint sha256 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603, docs/research/r38-r5/b01-128/run-v8/B01/128.pt, adapter identity 4542212a34c3690aee2f18a88d972d71336c89c360330932146f2a4ba0, 131,072 params"
+    evidence: "r38-r5/MT_PRUNING_R38_R5_ACTUAL_TRAINING_RESULT.yaml"
+  - asset: R37 donor-migration trained pair (direct and donor-withdrawal physical exports)
+    identifier_or_path: "/home/cc/.cache/mt-pruning/r37-d03-donor-migration-v1/direct/k64-r37.gguf sha256 69df1efda44a1d0197b6f2791b860c0874060c278fdbdfe4381a9989db5efe44; .../donor/k64-r37.gguf sha256 d1fba3e3c90903de91ef9f12670478d6a3635ff19ca4dcac446a7455d121e9bd"
+    evidence: "r37/d03/execution-report.md and r37/d04/execution-report.md"
+  - asset: F01 fresh/retention evaluation panel with bound review
+    identifier_or_path: "96 rows (64 fresh + 32 retention), panel sha256 fa7fc5983cdd2735e39afc3f1662764aeee47b6b44d5210a6e06f27eed32735f, contract d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0 (r38-r1/a01/final-research-contract.json)"
+    evidence: "r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml"
+  - asset: K64/K96/K128 capacity-quality table on pinned native200 (definitive capacity comparison)
+    identifier_or_path: "native200 sha256 2ac3d14bd1f55a11e539be4a44f230fac0f35e63b570d54638b9470f160bcd63; Fusion 37.110449/19.432519; swap96_q4 39.276071/20.840967; distill96_mp 39.357406/20.865896; teacher128_q4 40.069283/22.135310; gates 39.069/21.135"
+    evidence: "experience/i55-capacity-evidence-receipt.md"
+  - asset: Expert masks (robust/incumbent and Primary)
+    identifier_or_path: "robust mask sha256 b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3; primary mask sha256 0a819154c0306d3208220f05d8334d706cf99797964e014706a37c179207aefc; Primary-Fusion anchor 14cc4dd490da88962e37d6dedce98a51ccc2d66fce17d5ad250e0a7fa5bf520e"
+    evidence: "experience/i55-capacity-evidence-receipt.md and experience/i60-stored-gguf-bridge-receipt.md"
+  - asset: R37.1 common data contract (110 fit rows + 96-group eval panel)
+    identifier_or_path: "R37.1-COMMON-RESEARCH-CONTRACT-v1, r37/d02/common-research-contract.json, sha256 9b291c931e6f64dc7b60af36da567f566b52e74e12c57ed40a2b4d81300428fc; panel sha256 daa1595d7ccea6ea2ba548aafcf09d702d1ae59c6a5cd10982b9e679b7294119"
+    evidence: "r37/d02/d02-terminal.md"
+  - asset: R5/R6 development and training panels (probe, generation, stage, distillation, preference)
+    identifier_or_path: "32-row probe + 16-row OmniL2L generation panel; stage panel v1 bfffed9c... (172 rows); distillation panel 765fb6ac...; preference panel 5bf84e529706ca060d9c7976381f6551ef71d9be8d4749686d86bdabb58082e5"
+    evidence: "r38-r5/README.md and r38-r6/README.md"
+  - asset: Grouped MoE fast path and cached decoder (validated runtime infrastructure)
+    identifier_or_path: "fast_moe.grouped_moe bitwise-equal on real model (kv_generate sha256 66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669, fast_moe sha256 8e310167c59f8fcdc8c74d3ed692b4d8aebaa47bb63098ab57289aa8c02b1f0a); kv_generate.KVDecoder 6.1-6.6x faster with tie rules"
+    evidence: "r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml and r38-r5/README.md"
+  - asset: Historical NGRAM module checkpoint (R4 M02)
+    identifier_or_path: "12.pt sha256 baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313, 3,147,776 parameters, seed 20261211"
+    evidence: "r38-r4/experience/m02-direction-generation-terminal-20261215.yaml and r38-r6-1/README.md"
+  - asset: Experience ledgers (complete negative-result and method index)
+    identifier_or_path: "experience/hy-mt3-r27-r32.jsonl (EXP-001..305) and experience/hy-mt3-d01-r30-history.jsonl (HIST-001..018); r34/evidence-index.json (283 receipts)"
+    evidence: "experience/README.md and r34-task-dag.md"
+  - asset: R38-R2 full-cohort layer map (Loop/Engram placement evidence)
+    identifier_or_path: "8818 positions / 17636 checks; aggregate sha256 3ea06443d23d3ac63e4a201dc157ad9c3b399a2f41bc6a0d5798cf7520888ca6; map sha256 df2e65095569f82a8949cc89aa017f9cf3bf1e3fde9a8f59238ade12f51533d7"
+    evidence: "r38-r2/a01/final-fit110-research-disposition.md"
+  - asset: POI V3 curated inventory (terminology asset, rights unresolved)
+    identifier_or_path: "950 priority rows, 824 provisional dictionary candidates, 126 issue-review rows (SHA-verified V3 archive, job_01M9Q8PQYZ002QXGYNX27SRAY7)"
+    evidence: "r38-r4/experience/curated-poi-priority-20261213.md"
+  - asset: R33 captured Fusion trajectory / expert-contribution database and repaired loop runtime
+    identifier_or_path: "160-capture database reused by R33 B02 (B02 result ddf92a09...); repaired loop library sha256 7c79b0efe2f2b657bedd05e0990e7a2afc8483eaa27d4e6456fbe7cb54199c86; block-loop runtime r33_block_loop_runtime.py final 796063d030987133d6bae6ce561312b954c28317"
+    evidence: "r33/wave02-functional-memory.md, r33/wave10-l01-expert-copy-repair-entry.md, r33/wave19-full-block-loop-native-terminal.md"
+
+open_hypotheses:
+  - "Whole-path sequence preference training on real source-verified complete correct/incorrect translation pairs (not constructed corruptions): demanded by R36 A01, never satisfied - R36 A01 NO_GO and R38-R6 B03 tested only reference corruptions (r36-task-dag.md; r36/z01/terminal.md; r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml)."
+  - "Joint memory-conditioned Loop x N-gram interaction (F11 vs F00/F10/F01 factorial): designed in R38-LN and the R38/R38-R2 DAGs, never executed (r38/ln-research-track.md; r38/r38-task-dag.md)."
+  - "Trained Loop with a verified teacher hidden-state cache (R6.1 L03): NOT_MEASURED_NO_TEACHER_HIDDEN_STATE_CACHE - no aligned teacher hidden states exist, so state distillation is untested (r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml)."
+  - "Source-span/direction/confidence-gated memory transfer of the historical NGRAM module to the recovered start (R6.1 N01/N02): blocked by the source_base NOT_A_TIE decoder divergence, no quality delta measured (r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml)."
+  - "True sparse dynamic expert dispatch (adaptive K) with measured speed and quality: R29 masking refuted, R38-R1 D01 renormalization diagnostic negative, and the calibrated sparse-executor path was designed but never run (r38-r1/d01/result.md)."
+  - "Exact recovery of the persistent lexical/knowledge errors (loanwords, anatomy, social roles, numbers) that K128 gets right: no method through R38-R6.1 corrected them; mechanism unknown (r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml what_was_learned; r38-r6-1/README.md L02 section)."
+  - "Composition (X01) of two independently quality-positive mechanisms: never available because no round produced two qualifying modules (r37/z01/closeout-report.md; r38/r38-task-dag.md)."
+  - "Donor-assisted training beyond the 11-update budget: R37 D04 NO_GO explicitly does not establish what more training would do (r37/d04/execution-report.md Limits section)."
+  - "Internal Engram conditional memory (R33 N04 / R38-R6.1 N04): closed for lack of coverage evidence, explicitly not disproved as a family (r33/wave02-functional-memory.md; r38-r6-1/MT_PRUNING_R38_R6_1_ACTUAL_LOOP_NGRAM_RESULT.yaml)."
+  - "K48/K32 compression with memory: deferred behind a formal K64 qualification that no candidate has yet achieved (r33-task-dag.md H02; r38-r6/MT_PRUNING_R38_R6_ACTUAL_EVOLUTION_RESULT.yaml)."

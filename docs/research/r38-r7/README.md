@@ -1,0 +1,156 @@
+# R38-R7 — Capability-Oriented Expert Recovery
+
+```yaml
+OUTPUT_LABEL: MT_PRUNING_R38_R7_CAPABILITY_ORIENTED_EXPERT_RECOVERY
+PARENT_ISSUE: 30
+PREDECESSOR: R38-R6.1
+TARGET: Hy-MT3-30B-A3B, at most 64 physical experts, V100 16 GB
+PRIMARY_OBJECTIVE: CHINESE_MYANMAR_TRANSLATION_QUALITY
+STATUS: IN_PROGRESS
+```
+
+Research record of R38-R7. Every number here was measured on the real models; nothing is a
+design estimate. Raw text, token ids and model states stay on the V100 and Google Drive;
+this tree holds code identities, hashes, metrics and English descriptions.
+
+## 1. Starting points and references
+
+Two parallel student starts; neither is assumed to be the better one.
+
+| id | model | identity |
+|---|---|---|
+| S0 | K64 Fusion Q4MP, 48 blocks, top-8 of 64 experts | GGUF sha256 `a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170`, 11,294,002,976 bytes |
+| S1 | S0 + B01@128 four-layer rank-8 attention-output Adapter (131,072 parameters, layers 3/8/15/31) | checkpoint sha256 `5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603` |
+| T0 | Original K128, frozen teacher and quality reference | GGUF sha256 `5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619`, 18,236,702,240 bytes |
+| T1 | Existing K96 (swap8), intermediate-capacity diagnostic reference | `r28-candidates/swap8-96-q4_k_m.gguf`, sha256 `adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d`, 13,933,995,680 bytes |
+
+B01@128 is no longer the only admissible start. The F01 independent research evaluation
+(`docs/research/r38-r6/f01`) showed that its development advantage did not carry to fresh
+rows: fresh chrF++ K128 26.2224 / 38.9554, K64 25.4796 / 35.5205, B01@128 24.5963 / 37.2728
+(my-zh / zh-my); all-96 semantic accuracy 84 / 70 / 68 rows correct. Every later R7 candidate
+keeps a real comparison with un-tuned K64.
+
+F01 rows, outputs and judgments are history only. No F01 sample, answer or feedback enters
+training, memory construction or candidate selection.
+
+## 2. Task DAG
+
+```text
+R00  Historical Evidence Reconciliation                      done
+ |
+ +--> A01  Specialized Dataset Factory      -+               in progress
+ |     |                                     |
+ |     +--> A03  New Development Panels     -+               in progress
+ |                                           |
+ +--> A02  Memory and Teacher Runtime Recovery               localization done
+ |                                           |
+ +--> B01  Expert Function and Capacity Diagnosis           pending panels
+ |                                           |
+A01 + A03 + B01                             |
+ |                                          |
+ +--> B02  Expert-level FFN Adaptation      |
+ |     +--> B03  Fixed-capacity Expert Substitution
+ |     +--> B04  Router Calibration
+ |
+A02 + A03                                   |
+ +--> N01  Existing N-gram Transfer         |
+ |     +--> N02  Directional Source-aware Memory
+ |
+A01 + A03 + N01 + N02                       |
+ +--> N03  Semantic Memory and Trainable Engram
+ |
+A02 + A03 + B01                             |
+ +--> L01  Baseline-preserving Residual Loop
+       +--> L02  Teacher-guided State Distillation
+       +--> L03  Adaptive Computation Controller
+
+B02/B03/B04 + N03 + L03 --> X01 Qualified Component Ablation
+                          --> X02 Conditional Joint Training and Compression
+                          --> Q01 Independent Research Evaluation
+                          --> Q02 Native Runtime and Resource Qualification
+                          --> Z01 Research Convergence
+```
+
+The B, N and L lines run independently. A line may end `COMPLETE_NEGATIVE` without blocking the
+others. X01 combines only components that each passed the adoption rule of section 5 on their own.
+
+## 3. Paths that are not repeated
+
+Sufficient negative evidence exists for: longer ALT110 attention-adapter training, uniform
+sampling and curriculum schedules on the same rows, distillation from incomplete teacher
+probabilities, the existing margin and DPO recipes, the R37.1 donor-withdrawal configuration,
+the fixed single-layer rank-4/layer-23 loop, the R6.1 h2-based recurrent correction,
+unconditional N-gram/HIER strength sweeps, the twelve ALT-derived lexical hints, and expert
+replacement by activation correlation alone. Their controls and parameters are reused as
+history (`r00/history-index.yaml`); a new experiment must carry a different falsifiable
+hypothesis.
+
+## 4. Runtime note: the cached decoder and full-prefix are different fp16 realizations
+
+A02 localized the R6.1 `source_base NOT_A_TIE` failure (`a02/`). On real rows, the first
+difference between the cached decode step and the full-prefix pass is in the **first linear
+projection of block 0** for every configuration, memory on or off: computed alone, the same
+input row through the same fp16 weight reproduces the cached value bitwise and differs from the
+batched value in 10–16 of 2048 elements by one ULP. A full-prefix pass also changes its own
+prompt rows from the first MoE block onward as the batch grows. Memory addresses agree exactly
+(82 rows, 1,425 continuation tokens, zero mismatches in both modes). Disabling fp16
+reduced-precision reductions or ordering expert accumulation changes nothing (maximum logit
+difference stays 0.2–1.1). The cached decoder therefore stays a validated research runtime only
+under the existing rule (divergence at top-2 ties of at most 0.25 in both paths), and the
+memory arms are not granted that qualification by a wider tolerance. The measurement of a
+padded decode step and the decision for N01/N02 are recorded in `a02/`.
+
+## 5. Evaluation rules frozen on 2026-12-17, before any R7 quality measurement
+
+**Panels (A03).** 192 development rows, 96 per direction, built only from evaluation-only
+OmniL2L candidates that no earlier batch trained, probed or selected on: DEV_KNOWLEDGE 64,
+DEV_COMPUTATION 64, DEV_LONG_CONTEXT 32, DEV_RETENTION 32. A row whose reference is judged
+questionable or wrong is not admitted. Groups are distinct inside a panel, and no panel row
+shares a semantic family or near-duplicate group with any R7 training row. SCREEN-64 is the
+first eight rows of each panel and direction in `source_sha256` order.
+
+**Baselines.** T0 (native), T1 (native), S0 and S1 are generated once on all 192 rows. A
+candidate is compared with baselines produced by the same runtime as the candidate; native and
+torch runtimes are never mixed in one paired comparison of speed.
+
+**Measures per arm and direction.** Paired chrF++ against the reference; an authored semantic
+class per row (`correct`, `minor`, `major`; `major` means wrong meaning, a changed key fact
+such as a number, negation, entity or role, an omitted main clause, or unintelligible output);
+severe error rate (`major` share); recovered and new errors by class transition against the
+control; Burmese naturalness for zh-my (`natural`, `awkward`, `broken`); repetition,
+truncation and cap rates; and 1,000-resample bootstrap intervals over semantic families for
+the paired chrF++ delta and the class transitions. No single chrF++ or NLL value substitutes
+for the semantic classes.
+
+**Adoption rule R7-GATE-v1, candidate against its matched control** (same start, data,
+schedule and runtime):
+
+1. Screen on SCREEN-64: paired chrF++ not negative in either direction and at most one new
+   `major` class. Otherwise the candidate is closed as negative at screen.
+2. Full panel, all of: paired chrF++ delta ≥ 0 in both directions; `correct` share not below
+   the control in either direction; zero new `major` classes and at least one net recovery
+   (`recovered` minus `new`, both non-major and major classes counted); no direction with more
+   capped or truncated outputs.
+3. A candidate that fails any item is recorded `COMPLETE_NEGATIVE` with its numbers.
+4. The gap to T0 (chrF++ and `correct` share, both directions) is reported for every candidate
+   whether or not it is adopted; the goal is recovery towards K128, not a win over B01@128.
+5. Two consecutive screen failures of one training strategy close that strategy (D02). The
+   best checkpoint is never overwritten by a later one.
+6. N01/N02 keep the R6.1 rule they were registered under (`scripts/r38_r6_1/analyze_memory.py`).
+
+No threshold is changed after a result is seen. A change requires a new dated rule version and
+applies only to experiments registered after it.
+
+**Training record.** Every training arm reports its actual trainable parameters, optimizer
+updates, supervised tokens per direction, and for routed-expert adapters the tokens and
+gradient norms each selected expert actually received.
+
+## 6. Progress
+
+| date | node | state |
+|---|---|---|
+| 2026-12-17 | R00 | `r00/history-index.yaml`: 71 indexed experiments, 15 reusable assets, 10 open hypotheses |
+| 2026-12-17 | A02 | localization complete on the real model; see `a02/` |
+| 2026-12-17 | A01/A03 | asset inventory and candidate labelling in progress |
+
+Evidence and experience files are added under this directory as each node completes.
