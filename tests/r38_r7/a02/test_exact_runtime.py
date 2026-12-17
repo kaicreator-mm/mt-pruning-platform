@@ -118,7 +118,7 @@ class ExactRuntimeTests(unittest.TestCase):
                                                               experts=grouped)
         torch.testing.assert_close(padded_keys, ordinary_keys, rtol=1e-3, atol=1e-5)
         # Repeating a row changes the reduction shape of a product, so only closeness holds.
-        torch.testing.assert_close(out[:, 0], ordinary, rtol=1e-3, atol=1e-5)
+        torch.testing.assert_close(out[:, :1], ordinary, rtol=1e-3, atol=1e-5)
 
     def test_padded_decoder_matches_the_ordinary_decoder(self):
         import kv_generate
