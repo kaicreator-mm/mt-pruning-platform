@@ -211,6 +211,8 @@ def worker(args):
 
 
 FORWARDED = ('part', 'version', 'panel_version', 'start_batch', 'start_step', 'reuse_batch')
+DEFAULTS = {'version': 1, 'panel_version': 1, 'start_batch': 'r38-r5-b01-train-v8', 'start_step': 128,
+            'reuse_batch': 'r38-r7-n01n02-fullprefix-a-v1', 'part': None}
 
 
 def forward(args):
@@ -226,13 +228,9 @@ def build_parser():
         p = sub.add_parser(name)
         p.add_argument('--source-commit', required=True)
         for field in FORWARDED:
-            p.add_argument('--' + field.replace('_', '-'),
-                           default=None if field == 'reuse_batch' else
-                           'r38-r5-b01-train-v8' if field == 'start_batch' else
-                           128 if field == 'start_step' else
-                           1 if field in ('version', 'panel_version') else
-                           'r38-r7-n01n02-fullprefix-a-v%d' % 1,
-                           required=field == 'part')
+            p.add_argument('--' + field.replace('_', '-'), choices=sorted(PARTS) if field == 'part' else None,
+                           type=int if field in ('version', 'panel_version', 'start_step') else None,
+                           default=DEFAULTS[field], required=field == 'part')
         p.add_argument('--grouped', action='store_true')
         if name == 'controller':
             p.add_argument('--max-minutes', type=int, default=175)
