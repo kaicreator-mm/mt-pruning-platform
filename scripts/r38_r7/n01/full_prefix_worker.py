@@ -120,7 +120,7 @@ def generate(args, out):
     slots, _ = mw.load_index()
     model = mw.stage2_worker.build_model(args.grouped)
     decode, experts = mw.model_extras()
-    score = mw.b01_worker.score_factory(mw.b01_worker.load_panel()[1])
+    score = mw.b01_worker.score_factory(mw.b01_worker.load_tokenizer(mw.b01_worker.load_panel()[1]))
     rows = screened_rows(panel)
     features = mw.source_features(rows, slots)
     n02 = {name: mw.decisions(rows, features, mw.arm_config(name, 'n02')[1], 'n02')
