@@ -1,0 +1,21 @@
+experiment_id: r38-r7-b03-layout-dimension-order-20261218
+hypothesis: "A fixed-64 candidate can be built as a byte copy of S0 when the expert rows of the two GGUF files are located by the dimension that counts the experts"
+historical_basis: "R38-R7 section 10 asks for a K64 file whose swapped slot holds the router row and the whole expert of a deleted K128 expert; the same-state reading of B01 simulates that swap on the captured state"
+code_commit: "first version 40b8a11f (unpushed, superseded the same hour); corrected 117349da"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0) and 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (K128); both were only read"
+data_identity: "no row was consumed"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "Caught before any file was written, by a test that writes a small GGUF with the pinned build's own writer and reads it back with the build's reader: the reader lists the fastest axis first, so the experts of every expert tensor are the last axis, not the first"
+  - "A read-only check on the real files passed after the correction: at layers 3, 8, 15 and 31 the expert tensors of S0 and K128 share kind and the non-expert dimensions, one expert is one contiguous block (884,736 bytes for gate and up; 1,290,240 for down at layers 3 and 8 and 884,736 at 15 and 31; 8,192 for a router row; 4 for a bias), and the bytes at the computed offsets equal the reader's view of the same expert"
+negative_findings:
+  - "Defect in the first version: the row range was computed from axis 0 of the reader's shape; on the real files that is the hidden dimension, so a swap would have written 64-byte fragments across the whole tensor"
+root_cause: "The layout was written from the common numpy convention (experts first) without asking which order the pinned reader returns; the model loader of the research path reverses the shape itself, which hid the order"
+remaining_uncertainty: "The build has run on byte files and on toy GGUF files only; its first run on the real S0 and K128 is the B03 stage, and only if the frozen reading proposes a candidate"
+resource_usage: "no GPU time; CPU reads of the two headers and of a few expert blocks"
+reuse_value: "scripts/r38_r7/b03/candidate_build.py locates the expert axis by its length and requires it to be the slowest axis; tests/r38_r7/b03/test_candidate_native.py holds the writer-reader check that every gguf-py version must pass"
+next_action: "b03-candidate-queue behind the routed-token count (b03_queue.sh at 117349da): build only what the reading proposes, native N0 and the candidates on SCREEN-64, mechanical analysis"
+scope: R38_R7_TECHNICAL_DEFECT_CAUGHT_BEFORE_EXECUTION
