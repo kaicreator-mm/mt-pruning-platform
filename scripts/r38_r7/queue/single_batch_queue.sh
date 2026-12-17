@@ -31,9 +31,11 @@ done
 [ -z "$WAIT_UNIT" ] || log "waited ${waited} minutes for $WAIT_UNIT"
 
 if [ -e "$R/$BATCH" ] || [ -e "$R/$BATCH.chain_receipt.json" ]; then log "$BATCH exists; not repeated"; exit 0; fi
+# scripts/r38_r7 holds the shared controller module; isolated mode adds no directory of ours
 "$PY" -I -B - "$WORKER" "$BATCH" "$COMMIT" "$@" <<'PY' || exit 4
 import sys
-sys.path[:0] = [sys.argv[1].rsplit('/', 1)[0]]
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]).parents[1]))
 import common
 common.admitted_worker_command(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:])
 print('worker command admitted')
