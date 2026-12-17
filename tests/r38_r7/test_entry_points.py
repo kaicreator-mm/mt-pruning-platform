@@ -40,8 +40,9 @@ ENTRIES = (
 )
 
 # The controller command of every queue step, copied from the queue scripts, and the batch it
-# reserves. The A03 chain and the B02 profile run as version 3: earlier identities failed
-# technically (argument forwarding, missing import paths, a missing receipt file).
+# reserves. The A03 chain and the B02 profile run as version 3 and the B02 check as version 2:
+# earlier identities failed technically (argument forwarding, missing import paths, a missing
+# receipt file, a cached-decoder validation that ran out of memory).
 QUEUE_COMMANDS = (
     ('a03/baseline_worker.py',
      '--phase kvcheck --version 3 --panel-version 1 --grouped', 'r38-r7-a03-kvcheck-v3'),
@@ -56,20 +57,21 @@ QUEUE_COMMANDS = (
     ('a03/baseline_worker.py',
      '--phase native --version 3 --panel-version 1 --arms T1', 'r38-r7-a03-native-t1-v3'),
     ('b02/b02_worker.py', '--phase profile --version 3 --grouped', 'r38-r7-b02-profile-v3'),
-    ('b02/b02_worker.py', '--phase check --version 1 --profile-version 3 --grouped', 'r38-r7-b02-check-v1'),
+    ('b02/b02_worker.py', '--phase check --version 2 --profile-version 3 --grouped', 'r38-r7-b02-check-v2'),
     ('b02/b02_worker.py',
-     '--phase train --arm F2 --version 2 --resume-version 1 --profile-version 3 --grouped',
+     '--phase train --arm F2 --version 2 --resume-version 1 --profile-version 3 --check-version 2 --grouped',
      'r38-r7-b02-train-f2-v2'),
     ('b02/b02_worker.py',
-     '--phase train --arm F3 --version 1 --resume-version 0 --profile-version 3 --grouped',
+     '--phase train --arm F3 --version 1 --resume-version 0 --profile-version 3 --check-version 2 --grouped',
      'r38-r7-b02-train-f3-v1'),
     ('b02/b02_worker.py',
-     '--phase train --arm F4 --version 1 --resume-version 0 --profile-version 3 --grouped',
+     '--phase train --arm F4 --version 1 --resume-version 0 --profile-version 3 --check-version 2 --grouped',
      'r38-r7-b02-train-f4-v1'),
     ('b02/b02_worker.py',
-     '--phase generate --version 1 --profile-version 3 --grouped --arms F0', 'r38-r7-b02-generate-f0-v1'),
+     '--phase generate --version 1 --profile-version 3 --check-version 2 --grouped --arms F0',
+     'r38-r7-b02-generate-f0-v1'),
     ('b02/b02_worker.py',
-     '--phase generate --version 1 --profile-version 3 --grouped --arms F3@64',
+     '--phase generate --version 1 --profile-version 3 --check-version 2 --grouped --arms F3@64',
      'r38-r7-b02-generate-f3-64-v1'),
     ('l01/l01_worker.py', '--phase check --version 1 --grouped', 'r38-r7-l01-check-v1'),
     ('l01/l01_worker.py', '--phase train --version 2 --resume-version 1 --grouped', 'r38-r7-l01-train-v2'),

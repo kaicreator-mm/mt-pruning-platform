@@ -102,6 +102,56 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(analyze.PAIRS, {'F3': 'F0', 'F4': 'F0', 'F2': 'S0'})
         self.assertTrue(analyze.STATUS.endswith('SEE_SEMANTIC_REVIEW'))
 
+    def test_each_arm_is_handed_to_its_own_path(self):
+        """F2's attention adapter is one object on the plain path; the composite path of F3 and
+        F4 takes (attention adapter, expert adapter)."""
+        attention, expert = object(), object()
+        self.assertIs(worker.argument('F2', attention), attention)
+        self.assertIsNone(worker.argument('F2', None))
+        self.assertEqual(worker.argument('F3', expert), (None, expert))
+        self.assertEqual(worker.argument('F4', None), (None, None))
+
+    def test_the_gate_reads_a_terminal_check_with_every_arm_equal(self):
+        """Training and generation start only from a terminal check whose zero adapters all
+        left the logits unchanged; a failed decoder check or one unequal arm keeps the gate."""
+        import hashlib
+        import json
+        import tempfile
+        module, former = worker.common.mw, worker.common.mw.ROOT
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                module.ROOT = root
+                with self.assertRaises(FileNotFoundError):
+                    worker.admitted_check(2)
+                source = root / 'r38-r7-b02-check-v2'
+                source.mkdir()
+
+                def write(receipt):
+                    path = source / 'worker_receipt.json'
+                    path.write_text(json.dumps(receipt), encoding='utf-8')
+                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    (root / 'r38-r7-b02-check-v2.chain_receipt.json').write_text(
+                        json.dumps({'status': 'CHAIN_TERMINAL', 'worker_receipt_sha256': digest}), encoding='utf-8')
+                equal = {'F2': [True, True], 'F3': [True, True], 'F4': [True, True]}
+                write({'status': 'KV_CACHE_DIVERGENCE_DO_NOT_USE', 'zero_adapter_equals_base': equal})
+                with self.assertRaises(RuntimeError):
+                    worker.admitted_check(2)
+                # one unequal row of one arm keeps the gate, and so does a missing arm
+                write({'status': worker.ZERO_STATUS,
+                       'zero_adapter_equals_base': dict(equal, F3=[True, False])})
+                with self.assertRaises(RuntimeError):
+                    worker.admitted_check(2)
+                write({'status': worker.ZERO_STATUS,
+                       'zero_adapter_equals_base': {'F3': [True], 'F4': [True]}})
+                with self.assertRaises(RuntimeError):
+                    worker.admitted_check(2)
+                write({'status': worker.ZERO_STATUS, 'zero_adapter_equals_base': equal,
+                       'cached_decoder_status': worker.CACHED_DECODER})
+                self.assertEqual(worker.admitted_check(2)['cached_decoder_status'], worker.CACHED_DECODER)
+        finally:
+            module.ROOT = former
+
 
 if __name__ == '__main__':
     unittest.main()

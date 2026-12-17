@@ -116,6 +116,64 @@ class ExpertAdapterTests(unittest.TestCase):
                 driver.verified_reload(path, 'F3', {}, device, 2, builder=toy)
             self.assertEqual(len(sha), 64)
 
+    def test_the_check_measurements_on_two_toy_paths(self):
+        """measure_check, the exact code of the check phase, on a plain and a composite path."""
+        import b02_worker as worker
+        width, vocab, eos = 16, 24, 7
+        g = torch.Generator().manual_seed(3)
+        table, embedding = torch.randn(width, vocab, generator=g), torch.randn(vocab, width, generator=g)
+
+        def plain(adapter, ids, training):
+            x = embedding[ids.reshape(-1)].unsqueeze(0)
+            return x if adapter is None else x + adapter(x)
+
+        def composite(adapter, ids, training):
+            # as the real one: a pair, or a bare expert adapter
+            attention, expert = adapter if isinstance(adapter, tuple) else (None, adapter)
+            x = embedding[ids.reshape(-1)].unsqueeze(0)
+            return x + (0 if attention is None else attention(x)) + (0 if expert is None else expert(x))
+
+        class Site(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                inner = torch.nn.ModuleDict({'down': torch.nn.Linear(width, 4, bias=False),
+                                             'up': torch.nn.Linear(4, width, bias=False)})
+                torch.nn.init.zeros_(inner['up'].weight)
+                self.blocks = torch.nn.ModuleDict({'a': inner})
+
+            def forward(self, value):
+                return self.blocks['a'].up(self.blocks['a'].down(value))
+
+        rows = [{'ids': [1, 2, 3, 4, 5], 'start': 4, 'token_record_sha256': 'long'},
+                {'ids': [3, 1, 2], 'start': 2, 'token_record_sha256': 'short'}]
+        longest = {'ids': [1, 2, 3, 4, 5, 6], 'start': 3, 'response_ids': [4, 5, 6],
+                   'token_record_sha256': 'l', 'direction': 'my-zh'}
+        paths, logits = {'F2': plain, 'F3': composite, 'F4': composite}, (lambda value: value @ table)
+        zeros = {arm: Site() for arm in ('F2', 'F3', 'F4')}
+        result = worker.measure_check(paths, logits, rows, zeros, eos, lambda: None, longest, device='cpu')
+        self.assertEqual(result['zero_adapter_equals_base'],
+                         {'F2': [True, True], 'F3': [True, True], 'F4': [True, True]})
+        self.assertEqual(result['composite_path_equals_plain_path'], [True, True])
+        self.assertEqual(result['check_rows'], ['long', 'short'])
+        smoke = result['smoke_generation']
+        self.assertEqual(sorted(smoke), ['F0', 'F2', 'F3', 'F4'])
+        self.assertTrue(all(record['row'] == 'short' and 1 <= record['tokens'] <= worker.CHECK_TOKENS
+                            for record in smoke.values()))
+        self.assertEqual(len({record['generated_ids_sha256'] for record in smoke.values()}), 1)
+        self.assertTrue(all(result['one_row_probe_memory'][arm]['loss'] > 0 for arm in zeros))
+        self.assertEqual(result['one_row_probe_memory']['F3']['tokens'], 6)
+        self.assertFalse(driver.zero_output(zeros['F3']))          # the memory probe moved the scratch adapters
+        with self.assertRaisesRegex(RuntimeError, 'zero output'):  # a moved adapter stops the check
+            worker.measure_check(paths, logits, rows, zeros, eos, lambda: None, longest, device='cpu')
+        moved = {arm: Site() for arm in ('F2', 'F3', 'F4')}
+        torch.nn.init.normal_(moved['F3'].blocks['a'].up.weight, std=0.5)
+        former, driver.zero_output = driver.zero_output, (lambda adapter: True)
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'changes the logits'):
+                worker.measure_check(paths, logits, rows, moved, eos, lambda: None, longest, device='cpu')
+        finally:
+            driver.zero_output = former
+
 
 if __name__ == '__main__':
     unittest.main()

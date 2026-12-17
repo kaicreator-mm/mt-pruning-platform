@@ -4,12 +4,14 @@ Phases, each one no-replay batch under the shared lease (the controller stays to
   profile  GPU. Routing mass of every expert on the 256 planned training rows; selects the
            two routed experts of each selected layer for F4 and records a first Expert
            Capability Map (which pools drive which experts).
-  check    GPU. Zero output equals BASE bitwise; the composite cached decoder against the
-           full-prefix path on the panel's check rows; memory of one training update.
+  check    GPU. Gate before training: a fresh adapter of F2, F3 and F4 leaves the logits
+           bitwise unchanged; the full-prefix generation path of every arm family runs; one
+           optimizer update on the longest planned row fits in memory. The cached decoder is
+           not validated (the A03 check did not admit it for these panels).
   train    GPU. One arm (F2, F3 or F4): 64 updates, checkpoints at 32 and 64, each verified
            by a fresh reload.
   generate GPU. F0 (zero adapter), F2, F3 and F4 at their checkpoints on SCREEN-64 with the
-           cached decoders their own checks admitted.
+           full-prefix path, one arm per lease.
 
 Raw text and token ids stay on the V100; receipts hold hashes, counts and losses.
 """
@@ -36,7 +38,6 @@ SCOPE = 'R38_R7_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY'
 BATCHES = {'profile': 'r38-r7-b02-profile-v%d', 'check': 'r38-r7-b02-check-v%d',
            'train': 'r38-r7-b02-train-%s-v%d', 'generate': 'r38-r7-b02-generate-v%d'}
 LEASES = {'profile': (90, 5100), 'check': (90, 5100), 'train': (175, 10200), 'generate': (175, 10200)}
-ACCEPTED = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES')
 TRAIN_ARMS = ('F2', 'F3', 'F4')
 FORWARDED = ('dataset_version', 'panel_version', 'profile_version', 'check_version',
              'baseline_version', 'train_version', 'resume_version', 'deadline_minutes')
@@ -119,16 +120,19 @@ def find_checkpoint(version, arm, step):
 
 
 ZERO_STATUS = 'ZERO_ADAPTER_EQUALS_BASE'
+CHECK_TOKENS = 8                         # smoke generation on the shortest check row
+CACHED_DECODER = 'NOT_RUN_NOT_ADMITTED_SEE_A03_KVCHECK'
 
 
 def admitted_check(version):
-    """The zero check of the composite path passed. The cached decoder is not required: every
-    arm is generated with the full-prefix path, which the A03 kvcheck left as the only
-    admitted one for these panels."""
+    """The gate before training and generation: a terminal check in which every arm's zero
+    adapter left the logits unchanged on every check row. The cached decoder is not required:
+    every arm is generated with the full-prefix path, the only admitted one for these panels."""
     _, receipt = terminal(BATCHES['check'] % version)
     equal = receipt.get('zero_adapter_equals_base') or {}
-    if receipt['status'] != ZERO_STATUS or not equal or not all(equal.values()):
-        raise RuntimeError('the zero adapter check has not passed: ' + receipt['status'])
+    complete = set(TRAIN_ARMS) <= set(equal) and all(v and all(v) for v in equal.values())
+    if receipt['status'] != ZERO_STATUS or not complete:
+        raise RuntimeError('the zero adapter check has not passed: %s %s' % (receipt['status'], equal))
     return receipt
 
 
@@ -149,14 +153,14 @@ def guard(args):
     return check
 
 
-def greedy_full(hidden, logits, row, adapter, eos, check):
+def greedy_full(hidden, logits, row, adapter, eos, check, device='cuda'):
     """Full-prefix greedy generation with the next-token logits of a composite adapter."""
     import torch
     ids, new = list(row['ids'][:row['start']]), []
     with torch.no_grad():
         for _ in range(row['generation_cap']):
             check()
-            z = logits(hidden(adapter, torch.tensor(ids + new, device='cuda'), False)[:, -1:])
+            z = logits(hidden(adapter, torch.tensor(ids + new, device=device), False)[:, -1:])
             token = int(z.argmax(-1))
             new.append(token)
             if token == eos:
@@ -233,67 +237,102 @@ def worker_profile(args, out):
             'promotion_eligible': False}
 
 
-def worker_check(args, out):
-    """GPU: zero output equals BASE, the composite decoder against full prefix, memory."""
+def argument(arm, adapter):
+    """How a phase hands an adapter to its full-prefix path: the attention adapter of F2 is
+    one object, the composite path takes (attention adapter, expert adapter)."""
+    return adapter if arm == 'F2' else (None, adapter)
+
+
+def measure_check(paths, logits, rows, zeros, eos, check, longest, device='cuda'):
+    """The measurements of the check phase on the given full-prefix paths: for every arm and
+    check row, whether a fresh adapter leaves the logits bitwise unchanged; whether the
+    composite path without an adapter equals the plain path (F0 against S0); a short
+    generation of every arm family on the shortest row; and the memory of one optimizer
+    update on the longest planned row. The zero adapters are scratch: the memory probe moves
+    them."""
     import torch
+    import b02_driver as driver
+    import kv_generate as kv
+    for arm, adapter in zeros.items():
+        if not driver.zero_output(adapter):
+            raise RuntimeError('a fresh %s adapter does not start at zero output' % arm)
+    equal = {arm: [] for arm in zeros}
+    composite_equals_plain = []
+    for row in rows:
+        check()
+        ids = torch.tensor(row['ids'][:row['start']], device=device)
+        with torch.no_grad():
+            base = {arm: logits(path(argument(arm, None), ids, False)[:, -1:])
+                    for arm, path in paths.items()}
+            composite_equals_plain.append(bool(torch.equal(base['F2'], base['F3'])))
+            for arm, adapter in zeros.items():
+                equal[arm].append(bool(torch.equal(
+                    base[arm], logits(paths[arm](argument(arm, adapter), ids, False)[:, -1:]))))
+    if not all(all(v) for v in equal.values()):
+        raise RuntimeError('a zero adapter changes the logits: %s' % equal)
+    smoke = {}
+    row = min(rows, key=lambda r: r['start'])
+    for arm in (None,) + TRAIN_ARMS:
+        path = paths[arm or 'F3']
+        if device == 'cuda':
+            torch.cuda.reset_peak_memory_stats()
+        started = time.monotonic()
+        new = greedy_full(path, logits, dict(row, generation_cap=CHECK_TOKENS),
+                          (None, None) if arm is None else argument(arm, zeros[arm]), eos, check, device)
+        smoke[arm or 'F0'] = {
+            'row': row['token_record_sha256'], 'tokens': len(new), 'generated_ids_sha256': kv.digest_ids(new),
+            'seconds_per_token': (time.monotonic() - started) / max(len(new), 1),
+            'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20 if device == 'cuda' else None}
+    memory = {}
+    for arm, adapter in zeros.items():
+        if device == 'cuda':
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
+        record = driver.update(adapter, [longest], paths[arm], logits, driver.optimizer(adapter), 1, check,
+                               device=device)
+        memory[arm] = {
+            'tokens': len(longest['ids']), 'loss': record['loss'],
+            'gradient_norm_before_clip': record['gradient_norm_before_clip'],
+            'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20 if device == 'cuda' else None,
+            'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20 if device == 'cuda' else None}
+        del record
+    return {'zero_adapter_equals_base': equal, 'composite_path_equals_plain_path': composite_equals_plain,
+            'check_rows': [row['token_record_sha256'] for row in rows], 'smoke_generation': smoke,
+            'one_row_probe_memory': memory, 'longest_planned_row_tokens': len(longest['ids'])}
+
+
+def worker_check(args, out):
+    """GPU gate before any training, on the real model: a fresh adapter of F2, F3 and F4
+    leaves the logits bitwise unchanged; the full-prefix generation path of every arm family
+    runs; one optimizer update on the longest planned row fits in memory. The cached decoder
+    is not validated here: the A03 check did not admit it for these panels, and validating
+    the composite cached decoder ran out of memory (check-v1)."""
     import baseline_worker
     import dataset_factory
     import b02_driver as driver
     import panels
-    model, decode, kv, hidden, composite = parts(args)
+    model, _, _, hidden, _ = parts(args)
+    # the same two full-prefix paths that training and generation use
+    paths = {'F2': model['hidden'], 'F3': hidden, 'F4': hidden}
     check = guard(args)
     selection = load_selection(args.profile_version)
-    zeros = {'F3': driver.build('F3', selection, 'cuda'), 'F4': driver.build('F4', selection, 'cuda')}
-    if not all(driver.zero_output(adapter) for adapter in zeros.values()):
-        raise RuntimeError('a fresh adapter does not start at zero output')
+    zeros = {arm: driver.build(arm, selection, 'cuda') for arm in TRAIN_ARMS}
     panel, preflight = panels.load_panels(args.panel_version)
-    rows = baseline_worker.check_rows(panel['rows'])
-    equal = {arm: [] for arm in zeros}
-    for row in rows:
-        ids = torch.tensor(row['ids'][:row['start']], device='cuda')
-        with torch.no_grad():
-            base = model['logits'](hidden((None, None), ids, False)[:, -1:])
-            for arm, adapter in zeros.items():
-                equal[arm].append(bool(torch.equal(
-                    base, model['logits'](hidden((None, adapter), ids, False)[:, -1:]))))
-    if not all(all(v) for v in equal.values()):
-        raise RuntimeError('a zero adapter changes the logits: %s' % equal)
-
-    def full_logits(adapter, ids):
-        with torch.no_grad():
-            return model['logits'](hidden(adapter, torch.tensor(ids, device='cuda'), False)[:, -1:])
-
-    adapters = {'F0': (None, None), 'Z3': (None, zeros['F3']), 'Z4': (None, zeros['F4'])}
-    reference = {arm: {} for arm in adapters}
-    for arm, adapter in adapters.items():
-        for row in rows:
-            reference[arm][row['token_record_sha256']] = kv.digest_ids(
-                greedy_full(hidden, model['logits'], row, adapter, common.mw.b01_worker.EOS, check))
-    report = kv.validate_decoder(composite, rows, reference, adapters=adapters, full_logits=full_logits,
-                                 eos=common.mw.b01_worker.EOS, check=check,
-                                 probe={arm: [0, 2] for arm in adapters}, probe_steps=8)
-    report.update(batch=args.batch, source_commit=args.source_commit,
-                  panel_sha256=preflight['panel_sha256'], model_sha256=common.mw.l02_worker.MODEL_SHA256,
-                  kv_generate_sha256=common.mw.l02_worker.sha256_file(common.mw.R5 / 'kv_generate.py'))
-    common.mw.write_new(out / 'kvcheck.json', report)
-    # Memory of one training update on the longest planned row.
     dataset, _ = dataset_factory.load_dataset(args.dataset_version)
     longest = max(schedule.plan(dataset), key=lambda r: len(r['ids']))
-    memory = {}
-    for arm, adapter in zeros.items():
-        torch.cuda.reset_peak_memory_stats()
-        record = driver.update(adapter, [longest], hidden, model['logits'], driver.optimizer(adapter), 1, check)
-        memory[arm] = {'tokens': len(longest['ids']), 'loss': record['loss'],
-                       'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
-                       'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20}
+    measured = measure_check(paths, model['logits'], baseline_worker.check_rows(panel['rows']), zeros,
+                             common.mw.b01_worker.EOS, check, longest)
+    report = dict(measured, batch=args.batch, source_commit=args.source_commit, status=ZERO_STATUS,
+                  panel_sha256=preflight['panel_sha256'], model_sha256=common.mw.l02_worker.MODEL_SHA256,
+                  kv_generate_sha256=common.mw.l02_worker.sha256_file(common.mw.R5 / 'kv_generate.py'),
+                  selection=selection, cached_decoder=CACHED_DECODER, promotion_eligible=False)
+    common.mw.write_new(out / 'check.json', report)
     return {'batch': args.batch, 'phase': 'check', 'source_commit': args.source_commit,
-            # the gate is the bitwise zero equality; the cached decoder is recorded, not required
-            'status': ZERO_STATUS, 'accepted': True, 'zero_adapter_equals_base': equal,
-            'cached_decoder_status': report['status'], 'arms': report['arms'],
-            'divergences': report['divergences'], 'kv_generate_sha256': report['kv_generate_sha256'],
-            'kvcheck_sha256': common.mw.l02_worker.sha256_file(out / 'kvcheck.json'),
-            'panel_sha256': preflight['panel_sha256'], 'selection': selection,
-            'one_row_probe_memory': memory, 'promotion_eligible': False}
+            # the gate is the bitwise zero equality; every arm is generated on the full-prefix path
+            'status': ZERO_STATUS, 'accepted': True, **measured,
+            'cached_decoder_status': CACHED_DECODER,
+            'check_sha256': common.mw.l02_worker.sha256_file(out / 'check.json'),
+            'panel_sha256': preflight['panel_sha256'], 'selection': selection, 'promotion_eligible': False}
 
 
 def worker_train(args, out):
