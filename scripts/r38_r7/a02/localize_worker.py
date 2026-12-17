@@ -399,7 +399,7 @@ def dive(block, index, first_op, cached, full, full_normed, cached_attention, fu
         cached_output, detail_cached = traced_grouped_moe(block.mlp, cached['normed'].unsqueeze(1), decode)
         shared = sorted(set(detail_full['order']) & set(detail_cached['order']))
         out.update(
-            batch_reproduces_full=difference(whole[:, -1:], full['moe']),
+            batch_reproduces_full=difference(whole[:, -1], full['moe']),
             normed_equal=difference(cached['normed'], full['normed']),
             router_single_row_vs_full=difference(detail_single['router_logits'],
                                                  detail_full['router_logits'][-1:]),
