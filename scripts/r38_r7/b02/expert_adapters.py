@@ -43,7 +43,7 @@ class ExpertAdapter(nn.Module):
     def __init__(self, width, layers, kind, rank, alpha, experts=None):
         super().__init__()
         layers = tuple(layers)
-        if kind not in ('shared', 'routed') or not layers or len(set(layers)) != layers:
+        if kind not in ('shared', 'routed') or not layers or len(set(layers)) != len(layers):
             raise ValueError('adapter kind or layers')
         if not 0 < rank <= width or alpha <= 0:
             raise ValueError('rank or alpha')
@@ -136,7 +136,6 @@ def composite(adapter):
 def run_blocks(blocks, x, attention, experts, *, training, decode, kv):
     """The 48 blocks in order; attention sites and expert sites visit their adapters and
     every routed block dequantizes its expert banks once per call. Checkpointed per block."""
-    import time
     from torch.utils.checkpoint import checkpoint
     import fast_moe
     if experts is not None and not hasattr(experts, 'kind'):
