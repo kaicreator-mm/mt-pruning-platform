@@ -86,16 +86,35 @@ class DatasetFactoryTests(unittest.TestCase):
         self.assertTrue(factory.near_evaluation('zzzzzzzzzzzzzzzz', 'x', hashes, index))
         self.assertFalse(factory.near_evaluation('hello there friend', 'nothing alike', hashes, index))
 
-    def test_used_ids_must_cover_the_fit_rows(self):
+    def test_used_ids_union_the_fit_rows_and_normalize_their_ids(self):
         contract = {'rows': [{'source_corpus': 'ALT', 'source_id': 'ALT:SNT.1.1'},
+                             {'source_corpus': 'ALT', 'source_id': 'ALT:t:SNT.2.3'},
+                             {'source_corpus': 'ALT', 'source_id': 'ALT:SNT.4.5-2'},
                              {'source_corpus': 'OmniL2L', 'source_id': 'OMNIL2L:4'}]}
+        self.assertEqual(factory.base_id('ALT:t:SNT.1022735.2026-6'), 'SNT.1022735.2026')
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'ids.txt'
-            path.write_text('SNT.1.1\nSNT.2.3\ndone\n', encoding='utf-8')
-            self.assertEqual(factory.used_alt_ids(path, contract), {'SNT.1.1', 'SNT.2.3'})
-            path.write_text('SNT.2.3\n', encoding='utf-8')
-            with self.assertRaises(RuntimeError):
-                factory.used_alt_ids(path, contract)
+            path.write_text('"alt_id":"SNT.1.1"' + chr(10) + 'SNT.9.9' + chr(10) + 'done' + chr(10),
+                             encoding='utf-8')
+            ids, report = factory.used_alt_ids(path, contract)
+            self.assertEqual(ids, {'SNT.1.1', 'SNT.9.9', 'SNT.2.3', 'SNT.4.5'})
+            self.assertEqual(report, {'scanned': 2, 'fit_rows': 3, 'fit_rows_named_in_scan': 1})
+            path.write_text('SNT.9.9' + chr(10), encoding='utf-8')
+            self.assertEqual(factory.used_alt_ids(path, contract)[0],
+                             {'SNT.1.1', 'SNT.9.9', 'SNT.2.3', 'SNT.4.5'})
+
+    def test_known_index_covers_evaluation_and_used_training_rows(self):
+        zh = {'SNT.1.1': 'abcdefghijklmnop', 'SNT.2.2': 'zzzzzzzzzzzzzzzz'}
+        my = {'SNT.1.1': 'qwertzuiopasdfgh', 'SNT.2.2': 'hello there friend'}
+        index = factory.known_index([('G', 'yyyxyxyxyxyxyxyx', 'pppppppppppppppp')], zh, my, {'SNT.1.1'})
+        self.assertEqual(len(index.sizes), 2)       # one evaluation group and one used sentence
+        self.assertEqual(len(index.exact), 4)       # two texts each
+        hashes = factory.contract_hashes({'rows': [{'source_normalized_sha256': 'a', 'target_normalized_sha256': 'b'}]})
+        self.assertEqual(hashes, {'a', 'b'})
+        self.assertTrue(factory.near_evaluation('abcdefghijklmnopx', 'x', hashes, index))
+        self.assertTrue(factory.near_evaluation('qwertzuiopasdfgh.', 'x', hashes, index))
+        self.assertFalse(factory.near_evaluation('zzzzzzzzzzzzzzzz', 'x', hashes, index))
+        self.assertFalse(factory.near_evaluation('hello there friend', 'x', hashes, index))
 
     def test_a_protected_contract_row_is_not_read(self):
         with self.assertRaises(RuntimeError):

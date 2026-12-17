@@ -180,14 +180,23 @@ def select(candidates, quota):
     return chosen
 
 
+def base_id(source_id):
+    """The ALT sentence of a contract id: `ALT:SNT.a.n`, `ALT:t:SNT.a.n` or a `-k` variant."""
+    sentence = source_id.split(':', 1)[1]
+    sentence = sentence[2:] if sentence.startswith('t:') else sentence
+    return re.sub(r'-\d+$', '', sentence)
+
+
 def used_alt_ids(path, contract):
-    """Sentence ids every earlier ALT-derived batch used: the cache scan (every SNT id in
-    any json or jsonl file outside the protected directories) plus the fit rows."""
-    ids = set(re.findall(r'SNT\.\d+\.\d+', Path(path).read_text()))
-    fit = {r['source_id'].split(':', 1)[1] for r in contract['rows'] if r['source_corpus'] == 'ALT'}
-    if not fit <= ids:
-        raise RuntimeError('the cache scan misses %d fit rows' % len(fit - ids))
-    return ids
+    """Sentence ids every earlier ALT-derived batch used: every SNT id in any json or jsonl
+    file of the cache outside the protected directories, plus the fit rows of the contract
+    (their ids are authority even where no scanned file names them)."""
+    scanned = set(re.findall(r'SNT\.\d+\.\d+', Path(path).read_text()))
+    fit = {base_id(r['source_id']) for r in contract['rows'] if r['source_corpus'] == 'ALT'}
+    if not fit:
+        raise RuntimeError('the contract has no ALT fit rows')
+    return scanned | fit, {'scanned': len(scanned), 'fit_rows': len(fit),
+                           'fit_rows_named_in_scan': len(fit & scanned)}
 
 
 def evaluation_index(contract, lines, projection, panel_rows):
@@ -222,13 +231,20 @@ def csv_texts(entry, lines):
         line['chinese' if second == 'zh' else 'burmese'].strip()
 
 
-def isolation(evaluation, contract):
-    """The exclusion structures: normalized-hash set and the near-duplicate index."""
-    hashes = {r[k] for r in contract['rows'] for k in ('source_normalized_sha256', 'target_normalized_sha256')}
-    index = textutil.NearDuplicates(
-        [(group, textutil.normalize(text)) for group, source, reference in evaluation
-         for text in (source, reference)])
-    return hashes, index
+def known_index(evaluation, zh, my, used):
+    """The near-duplicate index of everything a new training sentence must stay away from:
+    every research evaluation text and every earlier ALT training sentence."""
+    entries = [(group, textutil.normalize(text)) for group, source, reference in evaluation
+               for text in (source, reference)]
+    entries += [('ALT:' + key, textutil.normalize(text)) for key in sorted(used & set(zh))
+                for text in (zh[key], my[key])]
+    return textutil.NearDuplicates(entries)
+
+
+def contract_hashes(contract):
+    """Normalized text hashes bound by the research contract, every role."""
+    return {r[k] for r in contract['rows']
+            for k in ('source_normalized_sha256', 'target_normalized_sha256')}
 
 
 def near_evaluation(zh, my, hashes, index):
@@ -258,7 +274,7 @@ def build(args):
         raise RuntimeError('research contract drift')
     contract = json.loads(raw)
     zh, my, split_of = textutil.load_alt()
-    used = used_alt_ids(args.used_ids, contract)
+    used, used_report = used_alt_ids(args.used_ids, contract)
     evaluation_articles = {key.split('.')[1] for key in zh
                            if split_of[key] == 'dev' and key in used}
     csv_raw = (textutil.ROOT / 'r38-r1-a01-data-v1/burmese-chinese.csv').read_bytes()
@@ -268,8 +284,8 @@ def build(args):
     import panels
     a03, a03_preflight = panels.load_panels(args.panel_version)
     panel_rows = json.loads(R61_PANEL.read_bytes())['rows'] + a03['rows']
-    hashes, index = isolation(evaluation_index(contract, lines, json.loads(PROJECTION.read_bytes()),
-                                              panel_rows), contract)
+    evaluation = evaluation_index(contract, lines, json.loads(PROJECTION.read_bytes()), panel_rows)
+    hashes, index = contract_hashes(contract), known_index(evaluation, zh, my, used)
     _, r5_preflight = b01_worker.load_panel()
     tokenizer = transformers.AutoTokenizer.from_pretrained(
         r5_preflight['evidence']['tokenizer_host_path'], local_files_only=True, trust_remote_code=False)
@@ -285,7 +301,7 @@ def build(args):
             excluded['earlier_alt_batch'] += 1
         elif key.split('.')[1] in evaluation_articles:
             excluded['earlier_evaluation_article'] += 1
-        elif near_evaluation(zh[key], my[key], hashes, index):
+        elif near_evaluation(zh[key], my[key], hashes, index):   # evaluation rows and earlier training rows
             excluded['near_duplicate_of_evaluation'] += 1
         elif reasons:
             excluded['quality:' + reasons[0]] += 1
@@ -351,7 +367,7 @@ def build(args):
         'source_hashes': {name: textutil.sha256_file(HERE.parent / name)
                           for name in ('a01/dataset_factory.py', 'textutil.py')},
         'candidate_sentences': len(candidates), 'fit_sentences': len(fit),
-        'excluded': dict(sorted(excluded.items())), 'used_alt_sentences': len(used),
+        'excluded': dict(sorted(excluded.items())), 'used_alt_sentences': len(used), 'used_ids_report': used_report,
         'evaluation_texts_indexed': len(index.sizes),
         'rules': {'pairs_per_pool': args.pairs_per_pool, 'per_article_cap': PER_ARTICLE,
                   'rare_token_df_max': RARE_DF, 'long_sentence_min_chars': LONG_CHARS,
