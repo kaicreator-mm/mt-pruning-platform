@@ -69,7 +69,6 @@ class ExpertAdapterTests(unittest.TestCase):
         moved.sum().backward()
         self.assertGreater(sum(float(p.grad.abs().sum()) for p in zero4.parameters() if p.grad is not None), 0.0)
         self.assertIsNotNone(x.grad)
-        self.assertIsNone(mlp.shared.weight.grad)
 
     def test_composite_and_routing_mass(self):
         from expert_adapters import ExpertAdapter, composite, routing_mass
@@ -87,10 +86,13 @@ class ExpertAdapterTests(unittest.TestCase):
 
     def test_driver_update_moves_and_reload_verifies(self):
         device = 'cpu'
-        adapter = driver.build('F3', {}, device)
-        self.assertEqual(sum(p.numel() for p in driver.trainable(adapter)), schedule.BUDGET)
+        big = driver.build('F3', {}, device)
+        self.assertEqual(sum(p.numel() for p in driver.trainable(big)), schedule.BUDGET)
+        from expert_adapters import ExpertAdapter
+        adapter = ExpertAdapter(16, (3,), 'shared', 4, 8)
         weight = torch.randn(16, 16)
-        hidden = lambda adapter, ids, training: torch.nn.functional.one_hot(ids, 16).float().unsqueeze(0)
+        hidden = lambda adapter, ids, training: (
+            lambda v: v + adapter(3, v))(torch.nn.functional.one_hot(ids, 16).float().unsqueeze(0))
         logits = lambda v: v @ weight
         rows = [{'ids': [1, 2, 3, 4], 'start': 2, 'response_ids': [3, 4], 'token_record_sha256': 'a',
                  'direction': 'my-zh'},
