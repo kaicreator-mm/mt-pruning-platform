@@ -65,7 +65,7 @@ def outputs(rows, arms, sources):
 
 
 def derive(version, panel_version, source_commit=None):
-    panel, panel_report = memory_worker.load_panel(panel_version)
+    panel, panel_report = mw.load_panel(panel_version)
     rows = screened_rows(panel)
     parts = {part: load_part(part, version, panel_report['panel_sha256'], source_commit)
              for part in sorted(PARTS)}
