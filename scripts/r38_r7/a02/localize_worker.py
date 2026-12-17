@@ -216,6 +216,14 @@ def traced_decode_block(block, x, keys, values, position, hook, experts, post, i
     return result, keys, values, parts, kr, vr
 
 
+def projection_weight(module, decode):
+    """The fp16 matrix of a Dense projection or of a packed expert bank."""
+    if hasattr(module, 'packed'):
+        import torch
+        return decode(module.packed, module.kind, torch.float16)
+    return module.weight
+
+
 def difference(cached, full):
     """None when bitwise equal, else [differing elements, largest absolute gap]."""
     import torch
@@ -368,8 +376,7 @@ def dive(block, index, first_op, cached, full, full_normed, cached_attention, fu
     import torch
     import torch.nn.functional as F
     out = {'block': index, 'first_op': first_op}
-    weight = lambda name: decode(getattr(block, name).packed, getattr(block, name).kind,
-                                 torch.float16)
+    weight = lambda name: projection_weight(getattr(block, name), decode)
     if first_op in ('q_raw', 'k_raw', 'v_raw', 'projected'):
         name = 'o' if first_op == 'projected' else first_op[:-4]
         source = full['z'] if first_op == 'projected' else full['y']
@@ -442,8 +449,7 @@ def shape_stage(model, decode, rows_count):
         generator = torch.Generator(device='cuda').manual_seed(7)
         entry = {}
         for name in ('q', 'k', 'v', 'o'):
-            packed = getattr(block, name)
-            weight = decode(packed.packed, packed.kind, torch.float16)
+            weight = projection_weight(getattr(block, name), decode)
             if weight.shape[1] == y.shape[1]:
                 source = y[:1]
             else:
@@ -550,10 +556,14 @@ def traced_stage(model, memory, rows, recovered, decode, experts, batch):
                                                  prefill_inputs, len(prompt)))
                     first = record['first_block']
                     if first is not None and len(dives) < 2 and (not dives or not record['argmax_equal']):
-                        dives.append(dict(dive(model.blocks[first], first, record['first_op'],
-                                               cached_last[first], full_last[first], full_normeds[first],
-                                               cached_attention[first], full_attention[first],
-                                               decode), step=step))
+                        try:
+                            detail = dive(model.blocks[first], first, record['first_op'],
+                                          cached_last[first], full_last[first], full_normeds[first],
+                                          cached_attention[first], full_attention[first], decode)
+                        except Exception as exc:  # a dive is evidence, not a precondition
+                            detail = {'block': first, 'first_op': record['first_op'],
+                                      'error': '%s: %s' % (type(exc).__name__, exc)}
+                        dives.append(dict(detail, step=step))
                 steps.append(record)
                 print(json.dumps({'a02_trace': name, 'row': index, 'step': step,
                                   'argmax_equal': record['argmax_equal'],
@@ -593,8 +603,12 @@ def worker_localize(args, out):
         previous = torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction
         torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = not flag and previous
         try:
-            shapes['no_reduced_precision_reduction' if flag else 'default'] = shape_stage(
-                model, decode, len(rows[1]['ids']))
+            try:
+                shapes['no_reduced_precision_reduction' if flag else 'default'] = shape_stage(
+                    model, decode, len(rows[1]['ids']))
+            except Exception as exc:
+                shapes['no_reduced_precision_reduction' if flag else 'default'] = {
+                    'error': '%s: %s' % (type(exc).__name__, exc)}
         finally:
             torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = previous
     candidates = []
@@ -603,8 +617,14 @@ def worker_localize(args, out):
             for index in (0, 1):
                 mw.stage2_worker.guard(args.batch)()
                 row = rows[index]
-                result = candidate_stage(model, memory, row, recovered if use_adapter else None,
-                                         arm, decode, flag, ordered, MAX_STEPS)
+                try:
+                    result = candidate_stage(model, memory, row, recovered if use_adapter else None,
+                                             arm, decode, flag, ordered, MAX_STEPS)
+                except Exception as exc:
+                    result = {'error': '%s: %s' % (type(exc).__name__, exc), 'steps': [],
+                              'steps_compared': 0, 'exact_all': False, 'argmax_equal_all': False,
+                              'max_abs_logit_diff': None, 'first_divergence': None}
+                    torch.cuda.empty_cache()
                 candidates.append(dict(result, candidate=name, configuration=configuration,
                                        row=index, direction=row['direction']))
                 print(json.dumps({'a02_candidate': name, 'configuration': configuration,
