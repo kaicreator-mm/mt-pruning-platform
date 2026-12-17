@@ -1,0 +1,267 @@
+experiment_id: r38-r7-b02-train-f2-f3-f4-v1
+series:
+  - experiment_id: r38-r7-b02-check-v2
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    status: ZERO_ADAPTER_EQUALS_BASE
+  - experiment_id: r38-r7-b02-check-v3
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    status: ZERO_ADAPTER_EQUALS_BASE
+    note: "The queue script took the first free version number instead of reusing the passed check v2; v3 is a second, identical check (zero equality of F2, F3 and F4 on all four check rows) two minutes before the training."
+  - experiment_id: r38-r7-b02-train-f2-v1
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 1962617 ms"
+    status: COMPLETE
+  - experiment_id: r38-r7-b02-train-f3-v1
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 1949483 ms"
+    status: COMPLETE
+  - experiment_id: r38-r7-b02-train-f4-v1
+    source_commit: e012174a4b819ee510e76183ccc0c0619a00a859
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 1914290 ms"
+    status: COMPLETE
+hypothesis: "A small residual adapter on the expert FFN of four blocks (F3 on the shared expert, F4 on two routed experts per block) recovers translation quality of un-tuned K64 towards K128 beyond what the attention adapter control (F2) reaches"
+starting_model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+dataset_sha256: 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878
+f4_experts: {3: [40, 31], 8: [19, 63], 15: [48, 10], 31: [24, 17]}
+f4_experts_rule: "two experts of each selected block by summed routing weight over the planned rows (profile r38-r7-b02-profile-v3)"
+training_rule: "AdamW, learning rate 1e-4, weight decay 0.01, cosine schedule with 6 warmup updates, gradient clip 1.0, seed 42; four rows per update, 64 updates, 256 rows; response-token cross entropy with every row weighted equally; checkpoints at 32 and 64, each verified by a fresh reload; every arm starts from a zero adapter that leaves the logits bitwise unchanged"
+trainable_parameters_per_arm: 131072
+supervised_tokens: {my-zh: 3864, zh-my: 34118}
+rows_per_direction: 128
+actual_training:
+    F2:
+      {
+        "alpha": 16,
+        "batch": "r38-r7-b02-train-f2-v1",
+        "checkpoints": [
+          {
+            "identity": "17034c4068fb995047f88545419599467d7e1935483879915120665b44f31d53",
+            "reload_verified": true,
+            "sha256": "aedb8150a7771fd615aedf3e963484ca466c57f524d26d25e30cfbda67937677",
+            "step": 32
+          },
+          {
+            "identity": "ad3c732ccf8da0b53470e433ce9bfdf5f6ade2b73f3558a6574ff54cc0b82efa",
+            "reload_verified": true,
+            "sha256": "0c28bfd71069e4d40d61ea351ea9d8e6591ed12da9c4e73d43aad2c2509413ce",
+            "step": 64
+          }
+        ],
+        "config_sha256": "05ba162cea9e2a57569b4e0b13d0597fd4e487d8e33c06c809dff54da6c232f1",
+        "gradient_norm_before_clip": {
+          "first": 0.2764405906200409,
+          "last": 0.713821530342102,
+          "max": 1.313591480255127,
+          "mean": 0.7042904768604785,
+          "updates_clipped": 14
+        },
+        "kind": "attention",
+        "layers": [
+          3,
+          8,
+          15,
+          31
+        ],
+        "lease": "wall 1962617 ms",
+        "loss": {
+          "first": 2.3018387258052826,
+          "last": 1.6194669902324677,
+          "max": 2.5055304914712906,
+          "mean": 1.9709418900310993,
+          "mean_first_8": 2.049327328801155,
+          "mean_last_8": 2.00092089176178,
+          "min": 0.9450647383928299
+        },
+        "memory": {
+          "allocated_peak_mib": 12685,
+          "reserved_peak_mib": 13568
+        },
+        "rank": 8,
+        "sites_received": {},
+        "source_commit": "e012174a4b819ee510e76183ccc0c0619a00a859",
+        "training_seconds": 1943.1001133340033,
+        "up_weight_abs_sum_after_64": 62.06173610687256
+      }
+    F3:
+      {
+        "alpha": 16,
+        "batch": "r38-r7-b02-train-f3-v1",
+        "checkpoints": [
+          {
+            "identity": "2915a41b19905872e901561bde923464ab27d8aa8fd90e724436286d18f85739",
+            "reload_verified": true,
+            "sha256": "2eca43a338c16aa0a591b628966bf941dc3c084f718af480e98a648c05bd9959",
+            "step": 32
+          },
+          {
+            "identity": "e5f1a0c47b85f1ee9d4201261ad313f31c41ba26a5e38d12af643127d790bfd5",
+            "reload_verified": true,
+            "sha256": "c65cfdf9aa7c39643aa0d27b31aea8a9a7b7b69508aad2e9d0ba7067fea40a08",
+            "step": 64
+          }
+        ],
+        "config_sha256": "c8a54f5adedfa5433ceed836716b4fff03f2388128c7200f426b4fff8817925d",
+        "gradient_norm_before_clip": {
+          "first": 0.1642000824213028,
+          "last": 0.5254538655281067,
+          "max": 3.7068090438842773,
+          "mean": 0.5945198428817093,
+          "updates_clipped": 2
+        },
+        "kind": "shared",
+        "layers": [
+          3,
+          8,
+          15,
+          31
+        ],
+        "lease": "wall 1949483 ms",
+        "loss": {
+          "first": 2.112450212240219,
+          "last": 1.520411655306816,
+          "max": 2.2557495683431625,
+          "mean": 1.8146123199258,
+          "mean_first_8": 1.892506219446659,
+          "mean_last_8": 1.8193874340504408,
+          "min": 1.0359402000904083
+        },
+        "memory": {
+          "allocated_peak_mib": 12685,
+          "reserved_peak_mib": 13946
+        },
+        "rank": 8,
+        "sites_received": {
+          "15": {
+            "gradient_norm_sum": 24.878821026058606,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "3": {
+            "gradient_norm_sum": 23.82728960971458,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "31": {
+            "gradient_norm_sum": 11.648960747760272,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "8": {
+            "gradient_norm_sum": 9.838894083980495,
+            "rows": 256,
+            "tokens": 37982
+          }
+        },
+        "source_commit": "e012174a4b819ee510e76183ccc0c0619a00a859",
+        "training_seconds": 1928.5288473850014,
+        "up_weight_abs_sum_after_64": 77.28841781616211
+      }
+    F4:
+      {
+        "alpha": 8,
+        "batch": "r38-r7-b02-train-f4-v1",
+        "checkpoints": [
+          {
+            "identity": "c0167a13dc138115dc9bad2c861582aff47e6811f8435d1bcdfb9c05f5d0a62f",
+            "reload_verified": true,
+            "sha256": "e1ae8aeb0bea1cf154ac685a865dc89f4307273a5a37ffaeadc3fd92405b5dd3",
+            "step": 32
+          },
+          {
+            "identity": "fd57b33b533d6912e6b928d1e9b0e8350317cf24049fa757a723ea27c45ad05e",
+            "reload_verified": true,
+            "sha256": "6818e60ae8b7f68c20a423e99c9178d38421ca578caeba05f563c3de35a82dd3",
+            "step": 64
+          }
+        ],
+        "config_sha256": "8c9bd4fa51678f04d2f31d20d7a8df7e827f298e553d9f9b8a6de5ac5aebdcb8",
+        "gradient_norm_before_clip": {
+          "first": 0.04621805250644684,
+          "last": 0.05692689120769501,
+          "max": 0.133276104927063,
+          "mean": 0.07328513090033084,
+          "updates_clipped": 0
+        },
+        "kind": "routed",
+        "layers": [
+          3,
+          8,
+          15,
+          31
+        ],
+        "lease": "wall 1914290 ms",
+        "loss": {
+          "first": 2.112450212240219,
+          "last": 1.5998128801584244,
+          "max": 2.2678748071193695,
+          "mean": 1.8721763542853296,
+          "mean_first_8": 1.894755706191063,
+          "mean_last_8": 1.920631267130375,
+          "min": 1.0915622115135193
+        },
+        "memory": {
+          "allocated_peak_mib": 12685,
+          "reserved_peak_mib": 13952
+        },
+        "rank": 4,
+        "sites_received": {
+          "15:10": {
+            "gradient_norm_sum": 1.1076090159608234,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "15:48": {
+            "gradient_norm_sum": 2.2482478871080667,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "31:17": {
+            "gradient_norm_sum": 0.8186699189144455,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "31:24": {
+            "gradient_norm_sum": 0.5404162238539962,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "3:31": {
+            "gradient_norm_sum": 2.5724042812972505,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "3:40": {
+            "gradient_norm_sum": 1.7619481368430472,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "8:19": {
+            "gradient_norm_sum": 1.7752812840606207,
+            "rows": 256,
+            "tokens": 37982
+          },
+          "8:63": {
+            "gradient_norm_sum": 0.7157148760393542,
+            "rows": 256,
+            "tokens": 37982
+          }
+        },
+        "source_commit": "e012174a4b819ee510e76183ccc0c0619a00a859",
+        "training_seconds": 1892.4619133320011,
+        "up_weight_abs_sum_after_64": 50.357229471206665
+      }
+reading_of_the_losses: "Training-row losses over 64 updates: the mean of the last eight updates differs from the mean of the first eight by -0.05 (F2), -0.07 (F3) and +0.03 (F4); the per-update loss follows the rows of the update. F4 receives gradient norms about ten times smaller than F2 and F3. A lower training loss is not a quality result."
+quality_results: "not measured here; the four arms are generated on SCREEN-64 with the full-prefix path in r38-r7-b02-generate-f0-v1, -f2-64-v1, -f3-64-v1 and -f4-64-v1 and screened under R7-GATE-v1"
+scope: R38_R7_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY
+promotion_eligible: false
+evidence:
+  receipts: [docs/research/r38-r7/b02/train-f2-v1.worker_receipt.json, docs/research/r38-r7/b02/train-f3-v1.worker_receipt.json, docs/research/r38-r7/b02/train-f4-v1.worker_receipt.json]
+  chain_receipts: docs/research/r38-r7/b02/
+  checks: [docs/research/r38-r7/b02/check-v2.json, docs/research/r38-r7/b02/check-v3.json]
+  code: [scripts/r38_r7/b02/b02_worker.py, scripts/r38_r7/b02/b02_driver.py, scripts/r38_r7/b02/b02_schedule.py, scripts/r38_r7/b02/expert_adapters.py]
+  v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-b02-train-f2-v1, -f3-v1, -f4-v1 (checkpoints under run/); archived on Google Drive"
