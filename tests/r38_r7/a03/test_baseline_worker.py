@@ -11,6 +11,7 @@ for _p in ('scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r6_1'):
         sys.path.insert(0, str(ROOT / _p))
 
 import analyze_baselines
+import analyze_run
 import baseline_worker
 import panels
 
@@ -104,6 +105,41 @@ class BaselineAnalysisTests(unittest.TestCase):
         self.assertGreaterEqual(high, -0.5 - 1e-9)
         self.assertEqual(analyze_baselines.PAIRS[0], ('S1', 'S0'))
         self.assertTrue(analyze_baselines.STATUS.endswith('SEE_SEMANTIC_REVIEW'))
+
+    def test_native_source_names_the_batch_that_exists(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            former, analyze_baselines.ROOT = analyze_baselines.ROOT, root
+
+            def terminal(name):
+                source = root / name
+                source.mkdir()
+                receipt = {'arm': name}
+                (source / 'worker_receipt.json').write_text(json.dumps(receipt), encoding='utf-8')
+                digest = analyze_run.sha(source / 'worker_receipt.json')
+                (root / (name + '.chain_receipt.json')).write_text(
+                    json.dumps({'status': 'CHAIN_TERMINAL', 'worker_receipt_sha256': digest}), encoding='utf-8')
+            try:
+                with self.assertRaises(SystemExit):
+                    analyze_baselines.native_source(1, 'T0')
+                terminal('r38-r7-a03-native-v1')
+                batch, (source, receipt) = analyze_baselines.native_source(1, 'T0')
+                self.assertEqual((batch, source.name, receipt['arm']), ('r38-r7-a03-native-v1',
+                                                                       'r38-r7-a03-native-v1',
+                                                                       'r38-r7-a03-native-v1'))
+                terminal('r38-r7-a03-native-t0-v1')
+                batch, (source, _) = analyze_baselines.native_source(1, 'T0')
+                self.assertEqual((batch, source.name), ('r38-r7-a03-native-t0-v1', 'r38-r7-a03-native-t0-v1'))
+                batch, _ = analyze_baselines.native_source(1, 'T1')
+                self.assertEqual(batch, 'r38-r7-a03-native-v1')
+                (root / 'r38-r7-a03-native-t0-v1.chain_receipt.json').write_text(
+                    json.dumps({'status': 'CHAIN_TERMINAL', 'worker_receipt_sha256': '0' * 64}), encoding='utf-8')
+                with self.assertRaises(SystemExit):
+                    analyze_baselines.native_source(1, 'T0')
+            finally:
+                analyze_baselines.ROOT = former
 
 
 if __name__ == '__main__':

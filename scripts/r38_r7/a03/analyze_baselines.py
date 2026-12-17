@@ -39,10 +39,10 @@ def load_chain(batch):
 
 
 def native_source(version, arm):
-    """The native batch of one arm: its own batch, or a batch that holds both arms."""
+    """The native batch of one arm and its name: its own batch, or a batch that holds both arms."""
     for batch in ('r38-r7-a03-native-%s-v%d' % (arm.lower(), version), BATCHES['native'] % version):
         if (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
-            return load_chain(batch)
+            return batch, load_chain(batch)
     raise SystemExit('the native baseline of %s is missing' % arm)
 
 
@@ -121,9 +121,10 @@ def derive(version, panel_version, source_commit=None):
     if (receipt['panel_sha256'] != preflight['panel_sha256']
             or (source_commit is not None and receipt['source_commit'] != source_commit)):
         raise SystemExit('the torch baseline batch belongs to another panel or commit')
+    batches = {arm: BATCHES['torch'] % version for arm in TORCH_ARMS}
     found = {arm: records(source, receipt, arm, rows) for arm in TORCH_ARMS}
     for arm in NATIVE_ARMS:
-        native, native_receipt = native_source(version, arm)
+        batches[arm], (native, native_receipt) = native_source(version, arm)
         if (native_receipt['panel_sha256'] != preflight['panel_sha256']
                 or (source_commit is not None and native_receipt['source_commit'] != source_commit)):
             raise SystemExit('a native baseline batch belongs to another panel or commit: ' + arm)
@@ -136,7 +137,7 @@ def derive(version, panel_version, source_commit=None):
         'panel_sha256': preflight['panel_sha256'], 'rows': len(rows),
         'screen_rows': sum(r['screen'] for r in rows),
         'arms': {arm: {'meaning': ARM_MEANING[arm], 'groups': system_summary(rows, found[arm]),
-                       'batch': (BATCHES['torch'] if arm in TORCH_ARMS else BATCHES['native']) % version}
+                       'batch': batches[arm]}
                  for arm in sorted(found)},
         'paired': {'%s_minus_%s' % (a, b): paired(rows, found[a], found[b]) for a, b in PAIRS},
         'bootstrap': {'resamples': RESAMPLES, 'seed': SEED, 'unit': 'semantic family'},
