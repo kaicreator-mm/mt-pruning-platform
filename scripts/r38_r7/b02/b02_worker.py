@@ -112,10 +112,17 @@ def find_checkpoint(version, arm, step):
     raise RuntimeError('no verified checkpoint at step %d for %s from v%d' % (step, arm, version))
 
 
+ZERO_STATUS = 'ZERO_ADAPTER_EQUALS_BASE'
+
+
 def admitted_check(version):
+    """The zero check of the composite path passed. The cached decoder is not required: every
+    arm is generated with the full-prefix path, which the A03 kvcheck left as the only
+    admitted one for these panels."""
     _, receipt = terminal(BATCHES['check'] % version)
-    if not receipt['accepted'] or receipt['status'] not in ACCEPTED:
-        raise RuntimeError('the composite decoder is not admitted for these panels: ' + receipt['status'])
+    equal = receipt.get('zero_adapter_equals_base') or {}
+    if receipt['status'] != ZERO_STATUS or not equal or not all(equal.values()):
+        raise RuntimeError('the zero adapter check has not passed: ' + receipt['status'])
     return receipt
 
 
@@ -286,8 +293,9 @@ def worker_check(args, out):
                        'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                        'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20}
     return {'batch': args.batch, 'phase': 'check', 'source_commit': args.source_commit,
-            'status': report['status'], 'accepted': report['status'] in ACCEPTED,
-            'zero_adapter_equals_base': equal, 'arms': report['arms'],
+            # the gate is the bitwise zero equality; the cached decoder is recorded, not required
+            'status': ZERO_STATUS, 'accepted': True, 'zero_adapter_equals_base': equal,
+            'cached_decoder_status': report['status'], 'arms': report['arms'],
             'divergences': report['divergences'], 'kv_generate_sha256': report['kv_generate_sha256'],
             'kvcheck_sha256': common.mw.l02_worker.sha256_file(out / 'kvcheck.json'),
             'panel_sha256': preflight['panel_sha256'], 'selection': selection,

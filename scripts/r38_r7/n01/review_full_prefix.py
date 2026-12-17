@@ -23,7 +23,7 @@ for _p in (HERE, HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r
 import analyze_run
 import bind_memory_review
 import memory_worker as mw
-from full_prefix_worker import ARMS, N02_NAMES
+from full_prefix_worker import ARMS, N02_NAMES, PARTS
 
 ROOT = mw.ROOT
 EXPERIMENTS = ('n01', 'n02')

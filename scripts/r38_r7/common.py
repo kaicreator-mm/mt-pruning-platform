@@ -99,5 +99,9 @@ def worker_shell(args, run, out_name):
         import traceback
         (out / 'worker_error.log').write_text(traceback.format_exc(), encoding='utf-8')
         raise
+    if not (out / 'worker_receipt.json').is_file():
+        # the controller reads the file, not the standard output: without it a finished batch
+        # counts as failed (r38-r7-a03-kvcheck-v2 did)
+        mw.write_new(out / 'worker_receipt.json', receipt)
     print(json.dumps(receipt, sort_keys=True), flush=True)
     return 0
