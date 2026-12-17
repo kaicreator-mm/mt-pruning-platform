@@ -45,7 +45,8 @@ if torch is not None:
             self.shared = nn.Linear(width, width, bias=False)
 
         def forward(self, x):
-            raise AssertionError('the toy MoE is only used through the grouped forward')
+            import fast_moe
+            return fast_moe.grouped_moe(self, x, toy_decode)
 
 
     class Block(nn.Module):
@@ -66,7 +67,7 @@ if torch is not None:
         def __init__(self, seed=3):
             super().__init__()
             generator = torch.Generator().manual_seed(seed)
-            self.blocks = nn.ModuleList([Block(16, 8, 4, 2, 6, 12, generator) for _ in range(3)])
+            self.blocks = nn.ModuleList([Block(16, 8, 4, 2, 10, 12, generator) for _ in range(3)])
             self.emb = nn.Parameter(torch.randn(40, 16, generator=generator))
             self.emb_kind = 'F16'
             self.norm = nn.RMSNorm(16)
