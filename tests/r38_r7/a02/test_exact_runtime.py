@@ -114,7 +114,7 @@ class ExactRuntimeTests(unittest.TestCase):
             self.assertEqual(padded_values.shape[2], 8)
             for row in range(1, copies):
                 self.assertTrue(torch.equal(out[:, row], out[:, 0]))
-        ordinary, ordinary_keys, _ = kv_generate.decode_block(block, token, keys, values, 7,
+        ordinary, ordinary_keys, _ = kv_generate.decode_block(block, token, keys, values, 7, None,
                                                               experts=grouped)
         self.assertTrue(torch.equal(padded_keys, ordinary_keys))
         # Repeating a row changes the reduction shape of a product, so only closeness holds.
