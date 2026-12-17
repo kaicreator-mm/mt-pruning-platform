@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r38_r5' / 'b01'):
+for _p in (HERE, HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r38_r5' / 'b01'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

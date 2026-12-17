@@ -19,7 +19,7 @@ import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r38_r6' / 'a02'):
+for _p in (HERE, HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r38_r6' / 'a02'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -339,9 +339,12 @@ def worker(args):
 
 
 def forward(args):
+    """The worker arguments after the source commit: phase and version first, so the worker
+    resolves the batch the controller reserved."""
     extra = (['--grouped'] if args.grouped else []) + ((['--arms'] + list(args.arms)) if args.arms else [])
-    return [item for name in FORWARDED
-            for item in ('--' + name.replace('_', '-'), str(getattr(args, name)))] + extra
+    return (['--phase', args.phase, '--version', str(args.version)]
+            + [item for name in FORWARDED
+               for item in ('--' + name.replace('_', '-'), str(getattr(args, name)))] + extra)
 
 
 def build_parser():

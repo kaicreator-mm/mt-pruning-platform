@@ -65,16 +65,22 @@ class BaselineWorkerTests(unittest.TestCase):
         self.assertEqual(baseline_worker.native_command('T0', 1)[command.index('--n-cpu-moe') + 1], '40')
 
     def test_forwarding_round_trip(self):
-        args = SimpleNamespace(panel_version=1, kvcheck_version=1, probe_steps=8, decoder='cached',
-                               request_timeout=900, startup_seconds=900, grouped=True, arms=['T0'])
+        """The worker receives what the controller resolved: phase, version and the batch."""
         parsed = baseline_worker.build_parser().parse_args(
-            ['worker', '--source-commit', 'x', '--phase', 'native'] + baseline_worker.forward(args))
-        self.assertEqual((parsed.phase, parsed.grouped, parsed.arms, parsed.decoder), ('native', True, ['T0'], 'cached'))
+            ['controller', '--source-commit', 'x', '--phase', 'native', '--version', '3', '--arms', 'T0',
+             '--panel-version', '1', '--kvcheck-version', '2', '--grouped'])
+        parsed.batch = baseline_worker.resolve_batch(parsed)
+        worker = baseline_worker.build_parser().parse_args(
+            ['worker', '--source-commit', 'x'] + baseline_worker.forward(parsed))
+        self.assertEqual((worker.phase, worker.version, worker.arms, worker.grouped, worker.kvcheck_version),
+                         ('native', 3, ['T0'], True, 2))
+        self.assertEqual(baseline_worker.resolve_batch(worker), parsed.batch)
+        self.assertEqual(parsed.batch, 'r38-r7-a03-native-t0-v3')
         plain = baseline_worker.build_parser().parse_args(
-            ['controller', '--source-commit', 'x', '--phase', 'torch']
-            + baseline_worker.forward(SimpleNamespace(**dict(
-                {k: v for k, v in vars(args).items() if k not in ('arms', 'grouped')},
-                grouped=False, arms=None))))
+            ['controller', '--source-commit', 'x'] + baseline_worker.forward(SimpleNamespace(**dict(
+                {k: v for k, v in vars(parsed).items() if k not in ('arms', 'grouped')},
+                phase='torch', version=1, grouped=False, arms=[]))))
+        self.assertEqual((plain.phase, plain.version), ('torch', 1))
         self.assertFalse(plain.grouped)
         self.assertEqual(plain.arms, [])
 

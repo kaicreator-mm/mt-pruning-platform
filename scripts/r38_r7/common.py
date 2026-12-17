@@ -5,6 +5,7 @@ is claimed once, the GPU work runs inside the shared V100 lease as its own trans
 and the chain receipt records exactly one acquire and one release.
 """
 import datetime
+import importlib.util
 import json
 import os
 import subprocess
@@ -18,6 +19,19 @@ if str(HERE.parent / 'r38_r6_1') not in sys.path:
 import memory_worker as mw
 
 
+def admitted_worker_command(worker_file, batch, source_commit, forwarded):
+    """The worker must accept exactly the arguments the controller forwards and must resolve
+    the batch the controller reserved. Checked before any lease or claim: an argument defect
+    must not consume a batch identity (r38-r7-b02-profile-v1 did)."""
+    spec = importlib.util.spec_from_file_location('_r7_forwarded_worker', worker_file)
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
+    parsed = worker.build_parser().parse_args(['worker', '--source-commit', source_commit] + forwarded)
+    resolved = worker.resolve_batch(parsed)
+    if resolved != batch:
+        raise SystemExit('the worker would write batch %s; the controller reserved %s' % (resolved, batch))
+
+
 def controller(args, worker_file, label, phase, worker_args):
     """Run one bounded GPU batch under the shared lease and write its chain receipt."""
     os.umask(0o077)
@@ -25,6 +39,8 @@ def controller(args, worker_file, label, phase, worker_args):
     out = mw.ROOT / batch
     receipt_path = out.with_name(out.name + '.chain_receipt.json')
     claim = out.with_name(out.name + '.controller_claim')
+    forwarded = [str(item) for item in worker_args(args)]
+    admitted_worker_command(worker_file, batch, args.source_commit, forwarded)
     if any(p.exists() or p.is_symlink() for p in (out, receipt_path, claim)):
         raise SystemExit('run or receipt identity exists; no replay')
     admitted, reasons = mw.b01_worker.lease_admits()
@@ -43,7 +59,7 @@ def controller(args, worker_file, label, phase, worker_args):
                '--max-minutes', str(args.max_minutes), '--unit', batch, '--hold-akg-lock', '--',
                '/usr/bin/timeout', '--signal=TERM', '--kill-after=10s', '%ds' % args.timeout_s,
                str(mw.l02_worker.WORKER_PY_GPU), '-B', str(Path(worker_file).resolve()), 'worker',
-               '--source-commit', args.source_commit] + [str(item) for item in worker_args(args)]
+               '--source-commit', args.source_commit] + forwarded
     rc = None
     try:
         rc = subprocess.run(command).returncode

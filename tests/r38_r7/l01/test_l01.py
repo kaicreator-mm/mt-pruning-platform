@@ -50,16 +50,21 @@ class LoopRegistrationTests(unittest.TestCase):
                 l01_worker.parse_arm(bad)
 
     def test_forwarding_round_trip(self):
-        args = SimpleNamespace(dataset_version=1, panel_version=1, resume_version=2, train_version=1,
-                               deadline_minutes=140, grouped=True, arms=['L0', 'L1@64'])
-        parsed = l01_worker.build_parser().parse_args(
-            ['worker', '--source-commit', 'x', '--phase', 'generate'] + l01_worker.forward(args))
-        self.assertEqual((parsed.phase, parsed.resume_version, parsed.deadline_minutes, parsed.arms, parsed.grouped),
-                         ('generate', 2, 140, ['L0', 'L1@64'], True))
-        args.arms, args.grouped = [], False
-        parsed = l01_worker.build_parser().parse_args(
-            ['controller', '--source-commit', 'x', '--phase', 'check'] + l01_worker.forward(args))
-        self.assertEqual((parsed.arms, parsed.grouped, parsed.train_version), ([], False, 1))
+        """The worker receives what the controller resolved: phase, version and the batch."""
+        control = l01_worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'x', '--phase', 'generate', '--version', '2',
+             '--resume-version', '2', '--deadline-minutes', '140', '--grouped', '--arms', 'L0', 'L1@64'])
+        control.batch = l01_worker.resolve_batch(control)
+        parsed = l01_worker.build_parser().parse_args(['worker', '--source-commit', 'x'] + l01_worker.forward(control))
+        self.assertEqual((parsed.phase, parsed.version, parsed.resume_version, parsed.deadline_minutes,
+                          parsed.arms, parsed.grouped), ('generate', 2, 2, 140, ['L0', 'L1@64'], True))
+        self.assertEqual(l01_worker.resolve_batch(parsed), control.batch)
+        plain = l01_worker.build_parser().parse_args(
+            ['worker', '--source-commit', 'x'] + l01_worker.forward(SimpleNamespace(**dict(
+                {k: v for k, v in vars(control).items() if k != 'batch'},
+                phase='check', version=1, arms=[], grouped=False))))
+        self.assertEqual((plain.phase, plain.version, plain.arms, plain.grouped, plain.train_version),
+                         ('check', 1, [], False, 1))
 
     def test_modules_import_without_torch(self):
         for module in ('l01_worker', 'l01_analyze'):

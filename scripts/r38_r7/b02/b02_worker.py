@@ -47,6 +47,8 @@ MAX_CHAIN = 5
 
 def resolve_batch(args):
     if args.phase == 'train':
+        if not args.arm:
+            raise SystemExit('--arm is required for the train phase')
         return BATCHES['train'] % (args.arm.lower(), args.version)
     return BATCHES[args.phase] % args.version
 
@@ -452,9 +454,12 @@ def worker(args):
 
 
 def forward(args):
+    """The worker arguments after the source commit: phase and version first, so the worker
+    resolves the batch the controller reserved."""
     extra = (['--grouped'] if args.grouped else []) + ((['--arms'] + list(args.arms)) if args.arms else [])
-    return ([item for name in FORWARDED
-             for item in ('--' + name.replace('_', '-'), str(getattr(args, name)))] + extra
+    return (['--phase', args.phase, '--version', str(args.version)]
+            + [item for name in FORWARDED
+               for item in ('--' + name.replace('_', '-'), str(getattr(args, name)))] + extra
             + (['--arm', args.arm] if getattr(args, 'arm', None) else []))
 
 

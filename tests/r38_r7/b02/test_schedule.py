@@ -72,17 +72,24 @@ class ScheduleTests(unittest.TestCase):
             worker.parse_arm('S0@8')
 
     def test_forwarding_round_trip(self):
-        args = SimpleNamespace(dataset_version=1, panel_version=1, profile_version=1, check_version=1,
-                               baseline_version=1, train_version=2, resume_version=0, deadline_minutes=145,
-                               grouped=True, arms=['F0', 'F3@64'], arm='F3')
-        parsed = worker.build_parser().parse_args(
-            ['worker', '--source-commit', 'x', '--phase', 'train'] + worker.forward(args))
-        self.assertEqual((parsed.arm, parsed.grouped, parsed.train_version), ('F3', True, 2))
-        self.assertEqual((parsed.resume_version, parsed.deadline_minutes), (0, 145))
-        args.arm, args.arms, args.grouped = None, [], False
-        parsed = worker.build_parser().parse_args(
-            ['controller', '--source-commit', 'x', '--phase', 'generate'] + worker.forward(args))
-        self.assertEqual((parsed.arm, parsed.arms, parsed.grouped), (None, [], False))
+        """The worker receives what the controller resolved: phase, version, arm and the batch."""
+        control = worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'x', '--phase', 'train', '--arm', 'F3', '--version', '2',
+             '--resume-version', '1', '--profile-version', '2', '--train-version', '2',
+             '--deadline-minutes', '145', '--grouped', '--arms', 'F0'])
+        control.batch = worker.resolve_batch(control)
+        parsed = worker.build_parser().parse_args(['worker', '--source-commit', 'x'] + worker.forward(control))
+        self.assertEqual((parsed.phase, parsed.version, parsed.arm, parsed.grouped, parsed.train_version),
+                         ('train', 2, 'F3', True, 2))
+        self.assertEqual((parsed.resume_version, parsed.deadline_minutes, parsed.profile_version), (1, 145, 2))
+        self.assertEqual(worker.resolve_batch(parsed), control.batch)
+        self.assertEqual(control.batch, 'r38-r7-b02-train-f3-v2')
+        plain = worker.build_parser().parse_args(
+            ['worker', '--source-commit', 'x'] + worker.forward(SimpleNamespace(**dict(
+                {k: v for k, v in vars(control).items() if k not in ('batch',)},
+                phase='generate', version=1, arm=None, arms=[], grouped=False))))
+        self.assertEqual((plain.phase, plain.version, plain.arm, plain.arms, plain.grouped),
+                         ('generate', 1, None, [], False))
 
     def test_modules_import_without_torch(self):
         for module in ('b02_worker', 'b02_analyze', 'b02_schedule', 'b02_driver'):
