@@ -169,6 +169,33 @@ schedule and runtime):
 No threshold is changed after a result is seen. A change requires a new dated rule version and
 applies only to experiments registered after it.
 
+**Same-state expert reading (B01, frozen on 2026-12-18 before batch
+`r38-r7-b01-same-state-v1` ran).** On the state X that K64 presents to its MoE at layers 3, 8, 15
+and 31, with the retained slots mapped to their K128 ids by the build mask: the teacher target T
+is the K128 router and the K128 experts applied to X (the same-student-state counterfactual);
+the teacher's own trajectory is not recorded. Rows are sorted by token-record hash inside each
+direction and alternate between a fit and a validation split. The error of a reconstruction R is
+the mean of `|T - R| / |T|` over the positions of one split and direction.
+
+1. Reported, per layer, split and direction: the deleted share of the teacher routing weight on
+   X; the overlap between the student selection and the teacher selection in K128 ids; the
+   error of the K64 layer (student routing, K64 experts); the same under the teacher routing
+   restricted to retained ids with K128 expert functions; and the restoration gain of every
+   deleted expert, the error fall when it is added to the retained ids under the teacher routing.
+2. A replacement candidate (B03) is a swap of one K64 slot for one deleted K128 expert,
+   simulated with the router row and the expert function the swapped model would hold. Swaps
+   are ranked on the fit split; at most one swap per layer and two per model are proposed, and
+   only if the validation error falls by at least 2 percent of the K64 error in each direction
+   and rises in neither. One whole-model candidate may be built from validated swaps; its real
+   test is paired native generation on SCREEN-64 against the native K64, under R7-GATE-v1.
+3. A router calibration (B04) is a shift of one routing bias by +0.02 or -0.02, chosen greedily
+   on the fit split in at most four steps per layer; it is proposed only if the validation error
+   falls by at least 1 percent in each direction and rises in neither. Its real test is the same
+   paired native generation.
+4. The same-state error is a local proxy, not translation quality (R33 C01: a fit gain did not
+   replicate). No candidate is adopted on it; a candidate that fails the paired screen is closed.
+
+
 **Training record.** Every training arm reports its actual trainable parameters, optimizer
 updates, supervised tokens per direction, and for routed-expert adapters the tokens and
 gradient norms each selected expert actually received.
@@ -195,7 +222,8 @@ gradient norms each selected expert actually received.
 | 2026-12-18 | B02 | full-prefix generation of F0, F2@64, F3@64 and F4@64 on SCREEN-64 running (one arm per lease, about 117 minutes each); the mechanical screen follows |
 | 2026-12-18 | B02 | correction of the training record: the per-site `tokens` of the training receipts (37,982 for every site) are the response tokens of the rows whose backward pass reached the site, not the tokens routed to the expert. The routed-token count of every adapted expert on the same 256 rows in the same order is queued as `r38-r7-b02-routed-tokens-v1` behind the post stage (`scripts/r38_r7/b02/routed_tokens.py` at `41164578`; it fails unless its routing selects again the experts F4 adapts) |
 | 2026-12-18 | L01 | re-registered at `425cb7c1` before anything ran. The first registration compared one arm against a base path that skipped block 16 (its zero check compared two paths that both skipped it, so it would have passed); the specification asks for the matched direct adapter and the bare loop beside the loop. Now: L0 is the full base forward; the window W15_16 is the ordinary pass through blocks 15 and 16 (h1), visited once more for h2 |
-| 2026-12-17 | queue | stage units on the V100 under the shared lease (`scripts/r38_r7/queue/`): pre (A03 kvcheck v3, S0 on SCREEN-64, native T0 on all 192 rows) finished; b02 (`fullprefix-b02b`: check v3, training, generation, B02 analysis) running; then base (`fullprefix-base3`, `fullprefix_queue_v4_base.sh`: native T1 on all 192 rows, S1 on SCREEN-64, baseline analysis), then L01 (`fullprefix-l01b`, `fullprefix_queue_v4_l01.sh`, at `425cb7c1`) and the routed-token count (`routed_tokens_queue.sh`). The first post stage (`fullprefix-post2`) was stopped on 2026-12-18 while it was only waiting: it would have run the first L01 registration, which compared one arm against a base path that skipped block 16 |
+| 2026-12-18 | B01 | the same-state capture is registered and queued (`scripts/r38_r7/b01/same_state_worker.py` at `3f5029ba`, batch `r38-r7-b01-same-state-v1`): on the state K64 presents to its MoE at layers 3, 8, 15 and 31, for 256 planned training rows and eight positions per row, the student and the K128 counterfactual routings and the output of every expert of both models; the reading that may propose a replacement or a router calibration is frozen in section 5. The routing-mass map above is a description of routing, not a causal measurement |
+| 2026-12-17 | queue | stage units on the V100 under the shared lease (`scripts/r38_r7/queue/`): pre (A03 kvcheck v3, S0 on SCREEN-64, native T0 on all 192 rows) finished; b02 (`fullprefix-b02b`: check v3, training, generation, B02 analysis) running; then base (`fullprefix-base3`, `fullprefix_queue_v4_base.sh`: native T1 on all 192 rows, S1 on SCREEN-64, baseline analysis), then L01 (`fullprefix-l01b`, `fullprefix_queue_v4_l01.sh`, at `425cb7c1`), the same-state expert capture (`same-state-queue`, `single_batch_queue.sh`, at `3f5029ba`) and the routed-token count (`routed-tokens-queue`, `single_batch_queue.sh`). The first post stage (`fullprefix-post2`) was stopped on 2026-12-18 while it was only waiting: it would have run the first L01 registration, which compared one arm against a base path that skipped block 16 |
 | 2026-12-17 | ops | 29 model files of closed experiments (R20 to R37) removed from the V100 at the user's instruction after a sha256 check of every file: 329.4 GiB, 40 GB free before and 369 GB after. Kept: S0, T0, T1, the K96 in Q4MP and the three inputs of the Fusion anchor (`ops/model-cleanup-20261217.md`, `ops/model-inventory-20261217.tsv`) |
 
 Evidence and experience files are added under this directory as each node completes.
