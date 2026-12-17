@@ -79,6 +79,7 @@ class GatedLoopTests(unittest.TestCase):
         h1, h2 = torch.randn(1, 5, 16), torch.randn(1, 5, 16)
         self.assertTrue(torch.equal(loop(h1, h2), h1))                 # zero adapter output
         self.assertAlmostEqual(float(torch.sigmoid(loop.gate_up.bias).mean()), 0.0179862, places=5)
+        self.assertLess(float(loop.gate_down.weight.abs().max()), 0.1)
         torch.nn.init.normal_(loop.up.weight, std=0.5)
         moved = loop(h1, h2)
         self.assertFalse(torch.equal(moved, h1))

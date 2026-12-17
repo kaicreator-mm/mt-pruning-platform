@@ -32,9 +32,11 @@ class GatedLoop(nn.Module):
         self.up = nn.Linear(rank, width, bias=False)
         nn.init.zeros_(self.up.weight)
         self.gate_down = nn.Linear(width, gate_rank, bias=False)
-        nn.init.zeros_(self.gate_down.weight)
         self.gate_up = nn.Linear(gate_rank, width, bias=True)
-        nn.init.zeros_(self.gate_up.weight)
+        # Small random gate weights: the gate still opens at sigmoid(bias) but receives
+        # gradients as soon as the adapter output leaves zero.
+        nn.init.normal_(self.gate_down.weight, std=0.02)
+        nn.init.normal_(self.gate_up.weight, std=0.02)
         nn.init.constant_(self.gate_up.bias, gate_bias)
 
     def forward(self, h1, h2):

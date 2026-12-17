@@ -48,7 +48,7 @@ def config():
     return {'loop': 'h_out = h1 + Gate(h1) * Adapter(Norm(h2 - h1))', 'window': 'W15_16',
             'adapter_rank': 32, 'gate_rank': 8, 'gate_bias': -4.0,
             'trainable_parameters': 2 * schedule.WIDTH * 32 + 2 * schedule.WIDTH * 8 + schedule.WIDTH,
-            'direction': DIRECTION, 'initialization': 'down_random_up_zero_gate_zero',
+            'direction': DIRECTION, 'initialization': 'down_random_up_zero_gate_small_random',
             'optimizer': {'name': 'AdamW', 'learning_rate': schedule.LR, 'weight_decay': schedule.WEIGHT_DECAY,
                           'gradient_clip': schedule.CLIP, 'rows_per_update': ROWS_PER_UPDATE,
                           'warmup_updates': schedule.WARMUP, 'scheduler': 'cosine', 'updates': schedule.UPDATES,
@@ -152,7 +152,7 @@ def worker_check(args, out):
         equal.append(bool(torch.equal(base, zero)))
     if not all(equal):
         raise RuntimeError('a zero loop changes the logits: %s' % equal)
-    # With zero gate weights the gate is sigmoid(bias) for every state and dimension.
+    # With small random gate weights the gate at start is sigmoid(bias) up to a small term.
     gates = [float(torch.sigmoid(loop.gate_up.bias).mean())]
     batches, _ = loop_rows(args.dataset_version)
     longest = max((row for batch in batches for row in batch), key=lambda r: len(r['ids']))
