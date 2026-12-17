@@ -23,7 +23,7 @@ for _p in (HERE, HERE.parents[1] / 'r38_r6_1'):
         sys.path.insert(0, str(_p))
 
 import memory_worker as mw
-from localize_worker import CANDIDATE_CONFIGURATIONS, logits_record
+from localize_worker import CANDIDATE_CONFIGURATIONS, logits_record, shape_stage
 
 EXACT_BATCH = 'r38-r7-a02-exact-check-v%d'
 LABEL = 'MT_PRUNING_R38_R7_A02_EXACT_CHECK'
@@ -163,6 +163,19 @@ def exact(args, out):
                     print(json.dumps({'a02_qualify': name, 'row': index, 'status': report['status'],
                                       'max_abs_logit_diff': stage_two[-1]['max_abs_logit_diff']}),
                           flush=True)
+        # Whether real fp16 products depend on the number of rows in a call.
+        shapes = {}
+        for flag in (False, True):
+            previous = torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction
+            torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = not flag and previous
+            try:
+                shapes['no_reduced_precision_reduction' if flag else 'default'] = shape_stage(
+                    model, decode, len(rows[1]['ids']))
+            except Exception as exc:
+                shapes['no_reduced_precision_reduction' if flag else 'default'] = {
+                    'error': '%s: %s' % (type(exc).__name__, exc)}
+            finally:
+                torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = previous
     finally:
         exact_runtime.Runtime.restore()
 
@@ -180,6 +193,7 @@ def exact(args, out):
               'qualify_mode': QUALIFY_MODE, 'max_steps': MAX_STEPS, 'check_steps': CHECK_STEPS,
               'tie_epsilon': kv_generate.TIE_EPSILON, 'accepted': list(ACCEPTED),
               'stage_one': stage_one, 'stage_two': stage_two, 'qualification_run': run_qualification,
+              'shape_dependence': shapes,
               'promotion_eligible': False, 'scope': SCOPE,
               'seconds': time.monotonic() - started,
               'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,

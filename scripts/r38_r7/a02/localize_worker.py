@@ -443,7 +443,7 @@ def shape_stage(model, decode, rows_count):
     import fast_moe
     report = {}
     x = embed(model, list(range(min(rows_count, 256))), decode)[0]
-    for index in (0, 3, 15, 31, 47):
+    for index in (1, 3, 15, 31, 47):  # block 0 is dense and has no router
         block = model.blocks[index]
         y = block.n1(x)
         generator = torch.Generator(device='cuda').manual_seed(7)
