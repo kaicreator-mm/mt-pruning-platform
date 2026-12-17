@@ -1,0 +1,106 @@
+"""The R7 baseline worker and its analysis: torch-free identities, rows and pairing."""
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[3]
+for _p in ('scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r6_1'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+import analyze_baselines
+import baseline_worker
+import panels
+
+
+def row(index, direction='my-zh', start=20, panel='DEV_KNOWLEDGE'):
+    return {'group': 'G%d' % index, 'direction': direction, 'start': start, 'panel': panel,
+            'token_record_sha256': 't%d' % index, 'semantic_family': 'f%d' % index,
+            'generation_cap': 100, 'ids': [1] * start}
+
+
+class BaselineWorkerTests(unittest.TestCase):
+    def test_controller_imports_without_torch(self):
+        for module in ('baseline_worker', 'analyze_baselines'):
+            code = ('import sys; sys.path[:0] = sys.argv[1:3]; import %s;'
+                    ' print("torch" in sys.modules)' % module)
+            done = subprocess.run([sys.executable, '-I', '-B', '-c', code, str(ROOT / 'scripts/r38_r7'),
+                                   str(ROOT / 'scripts/r38_r7/a03')], capture_output=True, text=True)
+            self.assertEqual((done.returncode, done.stdout.strip()), (0, 'False'), done.stderr)
+
+    def test_batch_identities_and_arms(self):
+        for phase, name in baseline_worker.BATCHES.items():
+            self.assertEqual(baseline_worker.resolve_batch(SimpleNamespace(phase=phase, version=2)),
+                             name % 2)
+        self.assertEqual(baseline_worker.TORCH_ARMS, ('S0', 'S1'))
+        self.assertEqual(baseline_worker.NATIVE_ARMS, ('T0', 'T1'))
+        self.assertEqual(baseline_worker.ARM_MEANING['S1'], 'K64_PLUS_B01_AT_128')
+        self.assertEqual(baseline_worker.START, ('r38-r5-b01-train-v8', 128))
+        self.assertEqual(baseline_worker.NATIVE['T1']['cpu_moe'], 0)
+        self.assertEqual(baseline_worker.NATIVE['T0']['cpu_moe'], 40)
+
+    def test_check_rows(self):
+        rows = [row(0, 'my-zh', 30), row(1, 'my-zh', 10), row(2, 'zh-my', 50), row(3, 'zh-my', 5)]
+        chosen = baseline_worker.check_rows(rows)
+        self.assertEqual([r['group'] for r in chosen], ['G1', 'G0', 'G3', 'G2'])
+        self.assertTrue(all(r['generation_cap'] == baseline_worker.CHECK_STEPS for r in chosen))
+        self.assertEqual(rows[0]['generation_cap'], 100)       # the panel rows are not modified
+
+    def test_native_command_keeps_the_frozen_profile(self):
+        command = baseline_worker.native_command('T1', 1234)
+        reference = baseline_worker.teacher_panel.server_command(1234)
+        self.assertEqual(command[0], str(baseline_worker.NATIVE['T1']['binary']))
+        self.assertEqual(command[command.index('--model') + 1], str(baseline_worker.NATIVE['T1']['model']))
+        self.assertEqual(command[command.index('--n-cpu-moe') + 1], '0')
+        for flag in ('--temp', '--top-k', '--top-p', '--seed', '--ctx-size', '--n-predict', '--no-warmup'):
+            self.assertEqual(command[command.index(flag) + 1] if flag != '--no-warmup' else None,
+                             reference[reference.index(flag) + 1] if flag != '--no-warmup' else None)
+        self.assertEqual(baseline_worker.native_command('T0', 1)[command.index('--n-cpu-moe') + 1], '40')
+
+    def test_forwarding_round_trip(self):
+        args = SimpleNamespace(panel_version=1, kvcheck_version=1, probe_steps=8, decoder='cached',
+                               request_timeout=900, startup_seconds=900, grouped=True, arms=['T0'])
+        parsed = baseline_worker.build_parser().parse_args(
+            ['worker', '--source-commit', 'x', '--phase', 'native'] + baseline_worker.forward(args))
+        self.assertEqual((parsed.phase, parsed.grouped, parsed.arms, parsed.decoder), ('native', True, ['T0'], 'cached'))
+        plain = baseline_worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'x', '--phase', 'torch']
+            + baseline_worker.forward(SimpleNamespace(**dict(
+                {k: v for k, v in vars(args).items() if k not in ('arms', 'grouped')},
+                grouped=False, arms=None))))
+        self.assertFalse(plain.grouped)
+        self.assertEqual(plain.arms, [])
+
+    def test_cached_decoder_needs_this_panels_check(self):
+        with self.assertRaises(FileNotFoundError):
+            baseline_worker.validated_decoder(SimpleNamespace(kvcheck_version=1), {'panel_sha256': 'p'}, None)
+
+
+class BaselineAnalysisTests(unittest.TestCase):
+    def test_paired_deltas_and_identity(self):
+        rows = [row(0), row(1), row(2, 'zh-my'), row(3, 'zh-my')]
+        first = [{'chrfpp': 30.0, 'capped': False, 'generated_ids_sha256': 'a', 'generated_tokens': 5},
+                 {'chrfpp': 20.0, 'capped': True, 'generated_ids_sha256': 'b', 'generated_tokens': 9},
+                 {'chrfpp': 10.0, 'capped': False, 'generated_ids_sha256': 'c', 'generated_tokens': 4},
+                 {'chrfpp': 10.0, 'capped': False, 'generated_ids_sha256': 'd', 'generated_tokens': 4}]
+        second = [{'chrfpp': 29.0, 'capped': False, 'generated_ids_sha256': 'a', 'generated_tokens': 5},
+                  {'chrfpp': 22.0, 'capped': False, 'generated_ids_sha256': 'e', 'generated_tokens': 6},
+                  {'chrfpp': 10.0, 'capped': False, 'generated_ids_sha256': 'c', 'generated_tokens': 4},
+                  {'chrfpp': 12.0, 'capped': False, 'generated_ids_sha256': 'f', 'generated_tokens': 4}]
+        groups = analyze_baselines.paired(rows, first, second)
+        self.assertEqual(groups['all:my-zh']['pairs'], 2)
+        self.assertAlmostEqual(groups['all:my-zh']['mean_paired_delta'], -0.5)
+        self.assertEqual((groups['all:my-zh']['improved'], groups['all:my-zh']['worsened']), (1, 1))
+        self.assertEqual((groups['all:my-zh']['identical_outputs'], groups['all:my-zh']['families']), (1, 2))
+        self.assertEqual((groups['all:my-zh']['first_capped'], groups['all:my-zh']['second_capped']), (1, 0))
+        low, high = groups['all:my-zh']['bootstrap_95']
+        self.assertLessEqual(low, -0.5 + 1e-9)
+        self.assertGreaterEqual(high, -0.5 - 1e-9)
+        self.assertEqual(analyze_baselines.PAIRS[0], ('S1', 'S0'))
+        self.assertTrue(analyze_baselines.STATUS.endswith('SEE_SEMANTIC_REVIEW'))
+
+
+if __name__ == '__main__':
+    unittest.main()
