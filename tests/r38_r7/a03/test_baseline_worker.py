@@ -6,13 +6,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
-for _p in ('scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r6_1'):
+for _p in ("scripts/r38_r7", "scripts/r38_r7/a03", "scripts/r38_r6_1", "scripts/r38_r5/b01"):
     if str(ROOT / _p) not in sys.path:
         sys.path.insert(0, str(ROOT / _p))
 
 import analyze_baselines
 import analyze_run
 import baseline_worker
+import common
 import panels
 
 
@@ -83,10 +84,32 @@ class BaselineWorkerTests(unittest.TestCase):
         self.assertEqual((plain.phase, plain.version), ('torch', 1))
         self.assertFalse(plain.grouped)
         self.assertEqual(plain.arms, [])
+        # the torch phase: one arm and one row set per full-prefix batch
+        for arm, part, name in (('S0', 'screen', 'r38-r7-a03-torch-s0-screen-v3'),
+                                ('S1', 'rest-a', 'r38-r7-a03-torch-s1-rest-a-v3'),
+                                ('S1', 'rest-b', 'r38-r7-a03-torch-s1-rest-b-v3')):
+            control = baseline_worker.build_parser().parse_args(
+                ['controller', '--source-commit', 'x', '--phase', 'torch', '--version', '3',
+                 '--arms', arm, '--rows', part, '--grouped'])
+            control.batch = baseline_worker.resolve_batch(control)
+            self.assertEqual(control.batch, name)
+            self.assertEqual(baseline_worker.torch_batch(arm, part, 3), name)
+            both = baseline_worker.build_parser().parse_args(
+                ['controller', '--source-commit', 'x', '--phase', 'torch', '--version', '3'])
+            # both arms in one batch keep the generic name; the worker refuses more rows than a lease holds
+            self.assertEqual(baseline_worker.resolve_batch(both), 'r38-r7-a03-torch-v3')
+            self.assertEqual(common.admitted_worker_command(
+                str(ROOT / 'scripts/r38_r7/a03/baseline_worker.py'), control.batch, 'x',
+                baseline_worker.forward(control)), None)
 
-    def test_cached_decoder_needs_this_panels_check(self):
-        with self.assertRaises(FileNotFoundError):
-            baseline_worker.validated_decoder(SimpleNamespace(kvcheck_version=1), {'panel_sha256': 'p'}, None)
+    def test_full_prefix_row_sets(self):
+        rows = [dict(row(index), screen=index % 3 == 0) for index in range(192)]
+        screen, rest_a, rest_b = (baseline_worker.row_set(rows, name) for name in ('screen', 'rest-a', 'rest-b'))
+        self.assertEqual((len(screen), len(rest_a), len(rest_b)), (64, 64, 64))
+        self.assertTrue(all(r['screen'] for r in screen) and not any(r['screen'] for r in rest_a + rest_b))
+        self.assertEqual(sorted(r['group'] for r in screen + rest_a + rest_b),
+                         sorted(r['group'] for r in baseline_worker.row_set(rows, 'all')))
+        self.assertEqual(baseline_worker.MAX_FULL_PREFIX_ROWS, 96)
 
 
 class BaselineAnalysisTests(unittest.TestCase):
@@ -122,28 +145,30 @@ class BaselineAnalysisTests(unittest.TestCase):
             def terminal(name):
                 source = root / name
                 source.mkdir()
-                receipt = {'arm': name}
+                receipt = {'arm': name, 'panel_sha256': 'p', 'source_commit': 'c'}
                 (source / 'worker_receipt.json').write_text(json.dumps(receipt), encoding='utf-8')
                 digest = analyze_run.sha(source / 'worker_receipt.json')
                 (root / (name + '.chain_receipt.json')).write_text(
                     json.dumps({'status': 'CHAIN_TERMINAL', 'worker_receipt_sha256': digest}), encoding='utf-8')
             try:
                 with self.assertRaises(SystemExit):
-                    analyze_baselines.native_source(1, 'T0')
+                    analyze_baselines.native_source(1, 'T0', 'p', 'c')
                 terminal('r38-r7-a03-native-v1')
-                batch, (source, receipt) = analyze_baselines.native_source(1, 'T0')
+                batch, source, receipt = analyze_baselines.native_source(1, 'T0', 'p', 'c')
                 self.assertEqual((batch, source.name, receipt['arm']), ('r38-r7-a03-native-v1',
                                                                        'r38-r7-a03-native-v1',
                                                                        'r38-r7-a03-native-v1'))
+                with self.assertRaises(SystemExit):        # a batch of another panel or commit
+                    analyze_baselines.native_source(1, 'T0', 'other', 'c')
                 terminal('r38-r7-a03-native-t0-v1')
-                batch, (source, _) = analyze_baselines.native_source(1, 'T0')
+                batch, source, _ = analyze_baselines.native_source(1, 'T0', 'p', 'c')
                 self.assertEqual((batch, source.name), ('r38-r7-a03-native-t0-v1', 'r38-r7-a03-native-t0-v1'))
-                batch, _ = analyze_baselines.native_source(1, 'T1')
+                batch, _, _ = analyze_baselines.native_source(1, 'T1', 'p', 'c')
                 self.assertEqual(batch, 'r38-r7-a03-native-v1')
                 (root / 'r38-r7-a03-native-t0-v1.chain_receipt.json').write_text(
                     json.dumps({'status': 'CHAIN_TERMINAL', 'worker_receipt_sha256': '0' * 64}), encoding='utf-8')
-                with self.assertRaises(SystemExit):
-                    analyze_baselines.native_source(1, 'T0')
+                with self.assertRaises(SystemExit):        # the receipt no longer matches the chain
+                    analyze_baselines.native_source(1, 'T0', 'p', 'c')
             finally:
                 analyze_baselines.ROOT = former
 

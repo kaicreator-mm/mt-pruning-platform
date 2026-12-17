@@ -20,8 +20,9 @@ def token(i):
 def toy():
     rows = [{'token_record_sha256': token(i), 'group': 'G%d' % i, 'panel': 'DEV_KNOWLEDGE',
              'direction': 'my-zh', 'family': 'f%d' % i} for i in range(2)]
-    texts = [{'systems': {'T0': 'a', 'T1': 'a', 'S0': 'b', 'S1': 'a'}},
-             {'systems': {'T0': 'c', 'T1': 'd', 'S0': 'd', 'S1': 'e'}}]
+    # result rows name their panel row; they may be a subset in another order than the panel
+    texts = [{'index': 1, 'systems': {'T0': 'c', 'T1': 'd', 'S0': 'd', 'S1': 'e'}},
+             {'index': 0, 'systems': {'T0': 'a', 'T1': 'a', 'S0': 'b', 'S1': 'a'}}]
     judgments = {'reviewer': 'toy', 'limitations': 'none', 'rows': [
         {'key': token(i)[:12], 'systems': marks} for i, marks in enumerate([
             {'T0': {'class': 'correct', 'facts': 'kept', 'note': 'n'},

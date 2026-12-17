@@ -29,11 +29,13 @@ PAIRS = (('S1', 'S0'), ('S0', 'T1'), ('S1', 'T1'), ('S0', 'T0'), ('S1', 'T0'), (
 
 
 def sheet(out, panel_version, first, last):
+    """Rows `first` to `last` of the result; each result row names its panel row by index."""
     panel, _ = panels.load_panels(panel_version)
     texts = analyze_run.load(out / 'texts-v100-only.json')['rows']
     lines = []
-    for index in range(first, min(last, len(panel['rows']))):
-        row, record = panel['rows'][index], texts[index]
+    for record in texts[first:min(last, len(texts))]:
+        index = record['index']
+        row = panel['rows'][index]
         if row['group'] != record['group']:
             raise SystemExit('review sheet/result row mismatch')
         lines.append('=' * 100)
@@ -54,12 +56,13 @@ def sheet(out, panel_version, first, last):
 
 def bind(judgments, result, texts, rows):
     """Bind the judgments and compare every ordered pair on the same rows."""
-    shaped = {'rows': [dict(texts[i], token_record_sha256=rows[i]['token_record_sha256'],
-                            group=rows[i]['group'], panel=rows[i]['panel'], direction=rows[i]['direction'],
-                            family=rows[i]['family'], systems={
+    shaped = {'rows': [dict(record, token_record_sha256=rows[record['index']]['token_record_sha256'],
+                            group=rows[record['index']]['group'], panel=rows[record['index']]['panel'],
+                            direction=rows[record['index']]['direction'],
+                            family=rows[record['index']]['family'], systems={
                                 arm: {'hypothesis_sha256': textutil.sha(text)}
-                                for arm, text in texts[i]['systems'].items()})
-                      for i in range(len(rows))],
+                                for arm, text in record['systems'].items()})
+                      for record in texts],
               'scores': {arm: {} for arm in texts[0]['systems']}}
     bound, systems = bind_memory_review.bind(shaped, judgments)
     summary = bind_memory_review.summarize(bound, systems)

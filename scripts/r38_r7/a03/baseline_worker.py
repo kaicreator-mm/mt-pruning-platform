@@ -36,6 +36,7 @@ BATCHES = {'kvcheck': 'r38-r7-a03-kvcheck-v%d', 'torch': 'r38-r7-a03-torch-v%d',
 LEASES = {'kvcheck': (60, 3300), 'torch': (175, 10200), 'native': (170, 9900)}
 ACCEPTED = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES')
 CHECK_STEPS = 64
+MAX_FULL_PREFIX_ROWS = 96          # about 75 minutes of full-prefix generation on one lease
 START = ('r38-r5-b01-train-v8', 128)          # B01@128, the frozen R5 candidate
 TORCH_ARMS = ('S0', 'S1')
 NATIVE_ARMS = ('T0', 'T1')
@@ -62,17 +63,37 @@ NATIVE = {
                'libggml.so.1.1.0': '04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072'},
            'libraries': ROOT / 'r28-flex/build/bin', 'cpu_moe': 0}}
 FORWARDED = ('panel_version', 'kvcheck_version', 'probe_steps', 'decoder', 'request_timeout',
-             'startup_seconds')
+             'startup_seconds', 'rows')
 DEFAULTS = {'panel_version': 1, 'kvcheck_version': 1, 'probe_steps': 8, 'decoder': 'cached',
-            'request_timeout': 900, 'startup_seconds': 900}
+            'request_timeout': 900, 'startup_seconds': 900, 'rows': 'all'}
+ROW_SETS = ('all', 'screen', 'rest-a', 'rest-b')
+
+
+def torch_batch(arm, rows, version):
+    """One torch arm on one row set: a full-prefix batch of its own."""
+    return 'r38-r7-a03-torch-%s-%s-v%d' % (arm.lower(), rows, version)
 
 
 def resolve_batch(args):
     arms = getattr(args, 'arms', None) or []
-    if args.phase == 'native' and len(arms) == 1:
+    single = len(arms) == 1
+    if args.phase == 'native' and single:
         # One native arm per batch: a server failure of one model loses nothing of the other.
         return 'r38-r7-a03-native-%s-v%d' % (arms[0].lower(), args.version)
+    if args.phase == 'torch' and single:
+        return torch_batch(arms[0], args.rows, args.version)
     return BATCHES[args.phase] % args.version
+
+
+def row_set(rows, name):
+    """The rows of one named set: all, SCREEN-64, or one of the two halves of the other rows."""
+    if name == 'all':
+        return list(rows)
+    rest = [row for row in rows if not row['screen']]
+    if name == 'screen':
+        return [row for row in rows if row['screen']]
+    half = (len(rest) + 1) // 2
+    return rest[:half] if name == 'rest-a' else rest[half:]
 
 
 def check_rows(rows):
@@ -199,53 +220,46 @@ def worker_kvcheck(args, out):
             'promotion_eligible': False}
 
 
-def validated_decoder(args, preflight, model):
-    """The cached decoder, usable only after this panel's own check passed with this module
-    and this model; the check result is read, never assumed."""
-    source = ROOT / (BATCHES['kvcheck'] % args.kvcheck_version)
-    chain = json.loads(source.with_name(source.name + '.chain_receipt.json').read_bytes())
-    receipt = json.loads((source / 'worker_receipt.json').read_bytes())
-    report = json.loads((source / 'kvcheck.json').read_bytes())
-    module = mw.l02_worker.sha256_file(mw.R5 / 'kv_generate.py')
-    if (chain.get('status') != 'CHAIN_TERMINAL' or report['status'] not in ACCEPTED
-            or receipt.get('kvcheck_sha256') != mw.l02_worker.sha256_file(source / 'kvcheck.json')
-            or report['kv_generate_sha256'] != module or report['model_sha256'] != mw.l02_worker.MODEL_SHA256
-            or report['panel_sha256'] != preflight['panel_sha256']):
-        raise RuntimeError('the cached decoder has not been validated on this panel, module and model')
-    import kv_generate
-    return kv_generate.KVDecoder(model['model'], mw.b01_worker.LAYERS)
-
-
 def worker_torch(args, out):
-    """GPU: S0 and S1 on every row with the admitted cached decoder."""
+    """GPU: one arm on one row set with the full-prefix path. The cached decoder is not used:
+    the kvcheck of these panels ended KV_CACHE_DIVERGENCE_DO_NOT_USE (not a tie)."""
     import torch
     import b01_driver
     panel, preflight = panels.load_panels(args.panel_version)
     state, start = mw.eval_worker.load_checkpoint(*START)
     model = mw.stage2_worker.build_model(args.grouped)
-    cache = validated_decoder(args, preflight, model['model'])
+    rows = row_set(panel['rows'], args.rows)
+    arms = args.arms or list(TORCH_ARMS)
+    if not rows or len(rows) * len(arms) > MAX_FULL_PREFIX_ROWS:
+        raise RuntimeError('one lease holds at most %d full-prefix rows, not %d' % (
+            MAX_FULL_PREFIX_ROWS, len(rows) * len(arms)))
 
     def check():
         mw.stage2_worker.guard(args.batch)()
 
     summaries, seconds = {}, {}
-    for arm in TORCH_ARMS:
+    for arm in arms:
         adapter = mw.eval_worker.loaded_adapter(state) if arm == 'S1' else None
         started = time.monotonic()
         records = b01_driver.generate_panel(
-            panel['rows'], adapter, model['hidden'], model['logits'], score_factory(), check=check,
+            rows, adapter, model['hidden'], model['logits'], score_factory(), check=check,
             frozen_identity=model['frozen_identity'], eos=mw.b01_worker.EOS, device='cuda',
-            target=out / arm, name=arm, cache=cache)
-        summaries[arm] = dict(summarize(records, panel['rows']),
+            target=out / arm, name=arm, cache=None)
+        mw.write_new(out / arm / 'rows.json', [
+            {key: row[key] for key in ('panel', 'group', 'direction', 'start', 'token_record_sha256')}
+            for row in rows])
+        summaries[arm] = dict(summarize(records, rows),
                               seconds=time.monotonic() - started, arm_meaning=ARM_MEANING[arm],
                               generated_ids_sha256={r['group']: r['generated_ids_sha256'] for r in records})
         seconds[arm] = time.monotonic() - started
     return {'batch': args.batch, 'phase': 'torch', 'source_commit': args.source_commit,
             'model_sha256': mw.l02_worker.MODEL_SHA256, 'panel_sha256': preflight['panel_sha256'],
-            'decoder': 'kv_cache', 'kvcheck_version': args.kvcheck_version,
+            'decoder': 'full_prefix', 'row_set': args.rows,
+            'kvcheck_version': args.kvcheck_version,
             'kv_generate_sha256': mw.l02_worker.sha256_file(mw.R5 / 'kv_generate.py'),
             'checkpoint_batch': start['batch'], 'checkpoint_step': start['step'],
-            'checkpoint_sha256': start['sha256'], 'rows': len(panel['rows']), 'arms': summaries,
+            'checkpoint_sha256': start['sha256'], 'rows': len(rows), 'arms': summaries,
+            'row_keys': [row['token_record_sha256'] for row in rows],
             'grouped_experts': args.grouped,
             'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20,
                        'reserved_peak_mib': torch.cuda.max_memory_reserved() >> 20},
@@ -357,10 +371,13 @@ def build_parser():
         p.add_argument('--phase', choices=sorted(BATCHES), required=True)
         p.add_argument('--version', type=int, default=1)
         for field in FORWARDED:
-            kind = str if field == 'decoder' else int
-            p.add_argument('--' + field.replace('_', '-'), type=kind, default=DEFAULTS[field])
+            kind = str if field in ('decoder', 'rows') else int
+            if field == 'rows':
+                p.add_argument('--rows', choices=ROW_SETS, default=DEFAULTS[field])
+            else:
+                p.add_argument('--' + field.replace('_', '-'), type=kind, default=DEFAULTS[field])
         p.add_argument('--grouped', action='store_true')
-        p.add_argument('--arms', nargs='*', choices=list(NATIVE_ARMS), default=[])
+        p.add_argument('--arms', nargs='*', choices=list(NATIVE_ARMS) + list(TORCH_ARMS), default=[])
         if name == 'controller':
             p.add_argument('--max-minutes', type=int)
             p.add_argument('--timeout-s', type=int)

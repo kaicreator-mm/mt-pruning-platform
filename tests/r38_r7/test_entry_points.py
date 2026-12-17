@@ -40,31 +40,37 @@ ENTRIES = (
 )
 
 # The controller command of every queue step, copied from the queue scripts, and the batch it
-# reserves. (worker, controller arguments after the source commit, batch). The baseline chain
-# and the B02 profile run as version 2: their version-1 identities failed technically.
+# reserves. The A03 chain and the B02 profile run as version 3: earlier identities failed
+# technically (argument forwarding, missing import paths, a missing receipt file).
 QUEUE_COMMANDS = (
     ('a03/baseline_worker.py',
-     '--phase kvcheck --version 2 --panel-version 1 --grouped', 'r38-r7-a03-kvcheck-v2'),
+     '--phase kvcheck --version 3 --panel-version 1 --grouped', 'r38-r7-a03-kvcheck-v3'),
     ('a03/baseline_worker.py',
-     '--phase torch --version 2 --panel-version 1 --kvcheck-version 2 --grouped', 'r38-r7-a03-torch-v2'),
+     '--phase torch --version 3 --panel-version 1 --arms S0 --rows screen --grouped',
+     'r38-r7-a03-torch-s0-screen-v3'),
     ('a03/baseline_worker.py',
-     '--phase native --version 2 --panel-version 1 --arms T0', 'r38-r7-a03-native-t0-v2'),
+     '--phase torch --version 3 --panel-version 1 --arms S1 --rows rest-a --grouped',
+     'r38-r7-a03-torch-s1-rest-a-v3'),
     ('a03/baseline_worker.py',
-     '--phase native --version 2 --panel-version 1 --arms T1', 'r38-r7-a03-native-t1-v2'),
-    ('b02/b02_worker.py', '--phase profile --version 2 --grouped', 'r38-r7-b02-profile-v2'),
-    ('b02/b02_worker.py', '--phase check --version 1 --profile-version 2 --grouped', 'r38-r7-b02-check-v1'),
+     '--phase native --version 3 --panel-version 1 --arms T0', 'r38-r7-a03-native-t0-v3'),
+    ('a03/baseline_worker.py',
+     '--phase native --version 3 --panel-version 1 --arms T1', 'r38-r7-a03-native-t1-v3'),
+    ('b02/b02_worker.py', '--phase profile --version 3 --grouped', 'r38-r7-b02-profile-v3'),
+    ('b02/b02_worker.py', '--phase check --version 1 --profile-version 3 --grouped', 'r38-r7-b02-check-v1'),
     ('b02/b02_worker.py',
-     '--phase train --arm F2 --version 2 --resume-version 1 --profile-version 2 --grouped',
+     '--phase train --arm F2 --version 2 --resume-version 1 --profile-version 3 --grouped',
      'r38-r7-b02-train-f2-v2'),
     ('b02/b02_worker.py',
-     '--phase train --arm F3 --version 1 --resume-version 0 --profile-version 2 --grouped',
+     '--phase train --arm F3 --version 1 --resume-version 0 --profile-version 3 --grouped',
      'r38-r7-b02-train-f3-v1'),
     ('b02/b02_worker.py',
-     '--phase train --arm F4 --version 1 --resume-version 0 --profile-version 2 --grouped',
+     '--phase train --arm F4 --version 1 --resume-version 0 --profile-version 3 --grouped',
      'r38-r7-b02-train-f4-v1'),
     ('b02/b02_worker.py',
-     '--phase generate --version 1 --profile-version 2 --baseline-version 2 --grouped'
-     ' --arms F0 F2@64 F3@64 F4@64 F2@32 F3@32 F4@32', 'r38-r7-b02-generate-v1'),
+     '--phase generate --version 1 --profile-version 3 --grouped --arms F0', 'r38-r7-b02-generate-f0-v1'),
+    ('b02/b02_worker.py',
+     '--phase generate --version 1 --profile-version 3 --grouped --arms F3@64',
+     'r38-r7-b02-generate-f3-64-v1'),
     ('l01/l01_worker.py', '--phase check --version 1 --grouped', 'r38-r7-l01-check-v1'),
     ('l01/l01_worker.py', '--phase train --version 2 --resume-version 1 --grouped', 'r38-r7-l01-train-v2'),
     ('l01/l01_worker.py',
@@ -129,6 +135,10 @@ class QueueCommandTests(unittest.TestCase):
         self.assertIn('reserved r38-r7-b02-profile-v1', str(stopped.exception.code))
         with self.assertRaises(SystemExit):
             common.admitted_worker_command(path, args.batch, 'c', ['--phase', 'train', '--version', '2'])
+        # two arms in one generation batch: a full-prefix pass of SCREEN-64 takes more than one lease
+        with self.assertRaises(SystemExit):
+            common.admitted_worker_command(path, 'r38-r7-b02-generate-f0-v1', 'c',
+                                           ['--phase', 'generate', '--version', '1', '--arms', 'F0', 'F2@64'])
 
 
 WORKERS = ('a03/baseline_worker.py', 'b02/b02_worker.py', 'l01/l01_worker.py', 'n01/full_prefix_worker.py',

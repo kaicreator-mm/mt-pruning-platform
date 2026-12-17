@@ -65,9 +65,10 @@ def bind(judgments, result):
     bound, systems = bind_memory_review.bind(result, judgments)
     summary = bind_memory_review.summarize(bound, systems)
     screens = {}
-    for name, arm in ((name, parse_arm(name)[0]) for name in systems):
-        if arm == 'F0':
+    for name in systems:
+        if name in ('F0', 'S0'):            # the controls carry no screen of their own
             continue
+        arm = parse_arm(name)[0]
         control = PAIRS[arm]
         comparison = bind_memory_review.compare(bound, name, control)
         whole = [row for row in bound]

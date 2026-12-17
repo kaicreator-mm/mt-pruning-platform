@@ -6,6 +6,10 @@ Paired chrF++ of every ordered pair of systems on the same rows, by panel and di
 with a 1,000-resample bootstrap over semantic families; exact-output identity between
 systems; caps and truncations. No semantic class is assigned here: that needs the authored
 review. Raw text is written only to texts-v100-only.json; the result holds numbers.
+
+Every arm is read from its own batches: the native arms from one batch each, the torch arms
+from their full-prefix row-set batches (SCREEN-64 first, then the two halves of the other
+rows). A row is compared when every arm holds it; rows still missing are listed.
 """
 import json
 import random
@@ -19,12 +23,14 @@ for _p in (HERE, HERE.parent, HERE.parents[1] / 'r38_r6_1', HERE.parents[1] / 'r
 
 import analyze_run
 import panels
-from baseline_worker import ARM_MEANING, BATCHES, NATIVE_ARMS, TORCH_ARMS
+from baseline_worker import (ARM_MEANING, BATCHES, NATIVE_ARMS, ROW_SETS, TORCH_ARMS, row_set,
+                             torch_batch)
 
 ROOT = panels.ROOT
 STATUS = 'R38_R7_A03_BASELINES_MECHANICAL_RESULT_SEE_SEMANTIC_REVIEW'
 RESAMPLES, SEED = 1000, 20261217
 PAIRS = (('S1', 'S0'), ('S0', 'T1'), ('S1', 'T1'), ('S0', 'T0'), ('S1', 'T0'), ('T1', 'T0'))
+TORCH_PARTS = tuple(part for part in ROW_SETS if part != 'all')
 
 
 def load_chain(batch):
@@ -38,34 +44,77 @@ def load_chain(batch):
     return source, receipt
 
 
-def native_source(version, arm):
+def belongs(receipt, batch, panel_sha256, source_commit):
+    if receipt['panel_sha256'] != panel_sha256 or (
+            source_commit is not None and receipt['source_commit'] != source_commit):
+        raise SystemExit('a baseline batch belongs to another panel or commit: ' + batch)
+
+
+def native_source(version, arm, panel_sha256, source_commit):
     """The native batch of one arm and its name: its own batch, or a batch that holds both arms."""
     for batch in ('r38-r7-a03-native-%s-v%d' % (arm.lower(), version), BATCHES['native'] % version):
         if (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
-            return batch, load_chain(batch)
+            source, receipt = load_chain(batch)
+            belongs(receipt, batch, panel_sha256, source_commit)
+            return batch, source, receipt
     raise SystemExit('the native baseline of %s is missing' % arm)
 
 
-def records(source, receipt, arm, rows):
-    """Per-row records of one arm in panel order, each checked against its row identity."""
-    if arm in TORCH_ARMS:
-        found = [analyze_run.load(source / arm / ('gen-%02d.result.json' % index))
-                 for index in range(len(rows))]
-        text = [record.get('hypothesis') for record in found]
-    else:
-        found = analyze_run.load(source / arm / 'records.json')
+def mark(record):
+    return {'chrfpp': record['chrfpp'], 'capped': bool(record['capped']),
+            'generated_ids_sha256': record['generated_ids_sha256'],
+            'generated_tokens': record['generated_tokens'], 'hypothesis': record.get('hypothesis')}
+
+
+def arm_records(version, arm, panel_sha256, source_commit):
+    """Row key -> record of one arm from its batches, and the batches read."""
+    found, batches = {}, []
+    if arm in NATIVE_ARMS:
+        batch, source, receipt = native_source(version, arm, panel_sha256, source_commit)
+        records = analyze_run.load(source / arm / 'records.json')
         text = [item['text'] for item in analyze_run.load(source / arm / 'raw-v100-only.json')]
-    result = []
-    for index, (row, record, hypothesis) in enumerate(zip(rows, found, text)):
-        if (record['token_record_sha256'] != row['token_record_sha256']
-                or record['group'] != row['group'] or record['direction'] != row['direction']
-                or (record.get('index', index) != index)):
-            raise SystemExit('baseline row identity mismatch: %s %d' % (arm, index))
-        capped = (record['finish'] == 'length') if arm in NATIVE_ARMS else record['capped']
-        result.append({'chrfpp': record['chrfpp'], 'capped': bool(capped),
-                       'generated_ids_sha256': record['generated_ids_sha256'],
-                       'generated_tokens': record['generated_tokens'], 'hypothesis': hypothesis})
-    return result
+        for record, hypothesis in zip(records, text):
+            capped = record['finish'] == 'length'
+            found[record['token_record_sha256']] = {
+                'chrfpp': record['chrfpp'], 'capped': bool(capped),
+                'generated_ids_sha256': record['generated_ids_sha256'],
+                'generated_tokens': record['generated_tokens'], 'hypothesis': hypothesis}
+        batches.append(batch)
+        return found, batches
+    for part in TORCH_PARTS:
+        batch = torch_batch(version, arm, part)
+        if not (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
+            continue
+        source, receipt = load_chain(batch)
+        belongs(receipt, batch, panel_sha256, source_commit)
+        rows = analyze_run.load(source / arm / 'rows.json')
+        keys = [row['token_record_sha256'] for row in rows]
+        if receipt['decoder'] != 'full_prefix' or receipt['row_keys'] != keys:
+            raise SystemExit('a torch batch is not a full-prefix batch of its row list: ' + batch)
+        for index, key in enumerate(keys):
+            record = analyze_run.load(source / arm / ('gen-%02d.result.json' % index))
+            if record['token_record_sha256'] != key:
+                raise SystemExit('baseline row identity mismatch: %s %d' % (arm, index))
+            found[key] = mark(record)
+        batches.append(batch)
+    return found, batches
+
+
+def kvcheck_report(version, panel_sha256):
+    """The decoder check of these panels: its status decides which path the arms may use."""
+    batch = BATCHES['kvcheck'] % version
+    if not (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
+        return {'batch': batch, 'status': 'NOT_AVAILABLE'}
+    source, receipt = load_chain(batch)
+    belongs(receipt, batch, panel_sha256, None)
+    report = analyze_run.load(source / 'kvcheck.json')
+    if receipt['kvcheck_sha256'] != analyze_run.sha(source / 'kvcheck.json'):
+        raise SystemExit('the kvcheck report does not match its receipt')
+    return {'batch': batch, 'status': report['status'],
+            'identical_rows': {arm: item['identical_rows'] for arm, item in report['arms'].items()},
+            'check_rows': next(iter(report['arms'].values()))['rows'],
+            'divergences': len(report['divergences']),
+            'kvcheck_sha256': receipt['kvcheck_sha256']}
 
 
 def paired(rows, first, second):
@@ -117,34 +166,36 @@ def system_summary(rows, found):
 def derive(version, panel_version, source_commit=None):
     panel, preflight = panels.load_panels(panel_version)
     rows = panel['rows']
-    source, receipt = load_chain(BATCHES['torch'] % version)
-    if (receipt['panel_sha256'] != preflight['panel_sha256']
-            or (source_commit is not None and receipt['source_commit'] != source_commit)):
-        raise SystemExit('the torch baseline batch belongs to another panel or commit')
-    batches = {arm: BATCHES['torch'] % version for arm in TORCH_ARMS}
-    found = {arm: records(source, receipt, arm, rows) for arm in TORCH_ARMS}
-    for arm in NATIVE_ARMS:
-        batches[arm], (native, native_receipt) = native_source(version, arm)
-        if (native_receipt['panel_sha256'] != preflight['panel_sha256']
-                or (source_commit is not None and native_receipt['source_commit'] != source_commit)):
-            raise SystemExit('a native baseline batch belongs to another panel or commit: ' + arm)
-        if (native / arm / 'records.json').is_file():
-            found[arm] = records(native, native_receipt, arm, rows)
-    if set(found) != set(TORCH_ARMS) | set(NATIVE_ARMS):
-        raise SystemExit('a baseline arm is missing: %s' % sorted(set(TORCH_ARMS + NATIVE_ARMS) - set(found)))
+    by_key, batches = {}, {}
+    for arm in TORCH_ARMS + NATIVE_ARMS:
+        by_key[arm], batches[arm] = arm_records(version, arm, preflight['panel_sha256'], source_commit)
+        if not by_key[arm]:
+            raise SystemExit('no batch of %s was generated' % arm)
+    complete = [i for i, row in enumerate(rows)
+                if all(row['token_record_sha256'] in by_key[arm] for arm in by_key)]
+    if not complete:
+        raise SystemExit('no row holds every baseline arm')
+    compared = [rows[i] for i in complete]
+    found = {arm: [by_key[arm][row['token_record_sha256']] for row in compared] for arm in by_key}
     result = {
         'status': STATUS, 'scope': preflight.get('scope', panels.SCOPE),
-        'panel_sha256': preflight['panel_sha256'], 'rows': len(rows),
-        'screen_rows': sum(r['screen'] for r in rows),
-        'arms': {arm: {'meaning': ARM_MEANING[arm], 'groups': system_summary(rows, found[arm]),
-                       'batch': batches[arm]}
+        'panel_sha256': preflight['panel_sha256'], 'rows': len(rows), 'rows_compared': len(compared),
+        'complete_panel': len(compared) == len(rows),
+        'screen_rows_compared': sum(row['screen'] for row in compared),
+        'missing_row_indices': [] if len(compared) == len(rows) else [
+            i for i in range(len(rows)) if i not in set(complete)],
+        'arms': {arm: {'meaning': ARM_MEANING[arm], 'groups': system_summary(compared, found[arm]),
+                       'batches': batches[arm],
+                       'runtime': 'native' if arm in NATIVE_ARMS else 'torch_full_prefix'}
                  for arm in sorted(found)},
-        'paired': {'%s_minus_%s' % (a, b): paired(rows, found[a], found[b]) for a, b in PAIRS},
+        'kvcheck': kvcheck_report(version, preflight['panel_sha256']),
+        'paired': {'%s_minus_%s' % (a, b): paired(compared, found[a], found[b]) for a, b in PAIRS},
         'bootstrap': {'resamples': RESAMPLES, 'seed': SEED, 'unit': 'semantic family'},
         'optimizer_updates': 0, 'promotion_eligible': False,
-        'note': 'T0 and T1 are native-runtime outputs; S0 and S1 are torch outputs of the cached '
-                'decoder. Speed is never compared across the two runtimes.'}
-    return rows, found, result
+        'note': 'T0 and T1 are native-runtime outputs; S0 and S1 are torch outputs of the full-prefix '
+                'path, the cached decoder having failed its check on these panels. Speed is never '
+                'compared across the two runtimes.'}
+    return complete, compared, found, result
 
 
 def main():
@@ -154,16 +205,19 @@ def main():
     out = ROOT / out_name
     if out.exists():
         raise SystemExit('output exists; no replay')
-    rows, found, result = derive(int(version), int(panel_version), sys.argv[4] if len(sys.argv) == 5 else None)
+    indices, rows, found, result = derive(int(version), int(panel_version),
+                                          sys.argv[4] if len(sys.argv) == 5 else None)
     out.mkdir(mode=0o700)
     analyze_run.dump(out, 'actual-results.json', result)
     analyze_run.dump(out, 'texts-v100-only.json', {
-        'rows': [{'index': i, 'group': row['group'], 'panel': row['panel'], 'direction': row['direction'],
+        'rows': [{'index': index, 'group': row['group'], 'panel': row['panel'], 'direction': row['direction'],
                   'reference': row['reference'],
                   'systems': {arm: found[arm][i]['hypothesis'] for arm in sorted(found)}}
-                 for i, row in enumerate(rows)]})
-    print(json.dumps({name: {k: v for k, v in groups.items() if k.startswith('all:')}
-                      for name, groups in result['paired'].items()}, sort_keys=True, indent=1))
+                 for i, (index, row) in enumerate(zip(indices, rows))]})
+    print(json.dumps({'rows_compared': result['rows_compared'], 'complete_panel': result['complete_panel'],
+                      'kvcheck': result['kvcheck']['status'],
+                      'paired': {name: {k: v for k, v in groups.items() if k.startswith('all:')}
+                                 for name, groups in result['paired'].items()}}, sort_keys=True, indent=1))
 
 
 if __name__ == '__main__':

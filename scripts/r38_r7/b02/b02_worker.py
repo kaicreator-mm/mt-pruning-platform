@@ -50,6 +50,12 @@ def resolve_batch(args):
         if not args.arm:
             raise SystemExit('--arm is required for the train phase')
         return BATCHES['train'] % (args.arm.lower(), args.version)
+    if args.phase == 'generate':
+        arms = args.arms or []
+        if len(arms) != 1:
+            raise SystemExit('one arm per generation batch: --arms NAME')
+        # One arm per lease: a full-prefix pass over SCREEN-64 takes more than an hour.
+        return 'r38-r7-b02-generate-%s-v%d' % (arms[0].lower().replace('@', '-'), args.version)
     return BATCHES[args.phase] % args.version
 
 
@@ -155,18 +161,6 @@ def greedy_full(hidden, logits, row, adapter, eos, check):
             new.append(token)
             if token == eos:
                 break
-    return new
-
-
-def cached_greedy(decoder, row, adapter, eos):
-    new = []
-    z = decoder.prefill(row['ids'][:row['start']], adapter)
-    for _ in range(row['generation_cap']):
-        token = int(z.argmax(-1).item())
-        new.append(token)
-        if token == eos:
-            break
-        z = decoder.step(token)
     return new
 
 
@@ -388,71 +382,65 @@ def worker_train(args, out):
 
 
 def worker_generate(args, out):
-    """GPU: the requested arms on SCREEN-64, each with a decoder its own check admitted."""
+    """GPU: one arm on SCREEN-64 with the full-prefix path. The cached decoders are not used:
+    the A03 kvcheck of these panels ended KV_CACHE_DIVERGENCE_DO_NOT_USE and the composite
+    cached decoder is recorded in the check batch for information only."""
     import torch
     import baseline_worker
     import b02_driver as driver
     import panels
-    model, decode, kv, hidden, composite = parts(args)
+    model, decode, kv, composite, _ = parts(args)
     check = guard(args)
     panel, preflight = panels.load_panels(args.panel_version)
     rows = [row for row in panel['rows'] if row['screen']]
     if len(rows) != 64:
         raise RuntimeError('SCREEN-64 is not 64 rows')
     score = baseline_worker.score_factory()
-    standard = baseline_worker.validated_decoder(
-        SimpleNamespace(kvcheck_version=args.baseline_version), preflight, model['model'])
     admitted_check(args.check_version)
     selection = load_selection(args.profile_version)
-    summaries, admissions = {}, {}
-    for name in args.arms:
-        arm, step = parse_arm(name)
-        target = out / name
-        target.mkdir(mode=0o700)
-        if arm == 'F0':
-            adapter, decoder, identity, checkpoint = (None, None), composite, 'zero_adapter', None
-        elif arm == 'F2':
-            path, receipt = find_checkpoint(args.train_version, arm, step)
-            adapter, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
-            adapter, decoder, identity = adapter.requires_grad_(False).eval(), standard, info['identity']
-            checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)
-        else:
-            path, receipt = find_checkpoint(args.train_version, arm, step)
-            adapter, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
-            adapter, decoder, identity = adapter.requires_grad_(False).eval(), composite, info['identity']
-            checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)
-            # A trained adapter is admitted on its own: cached against full prefix.
-            probe = baseline_worker.check_rows(panel['rows'])[:2]
-            reference = {name: {row['token_record_sha256']: kv.digest_ids(greedy_full(
-                hidden, model['logits'], row, adapter, common.mw.b01_worker.EOS, check)) for row in probe}}
-            report = kv.validate_decoder(
-                composite, probe, reference, adapters={name: adapter},
-                full_logits=lambda a, ids: model['logits'](hidden(a, torch.tensor(ids, device='cuda'), False)[:, -1:]),
-                eos=common.mw.b01_worker.EOS, check=check, probe={name: [0]}, probe_steps=8)
-            report.update(kv_generate_sha256=common.mw.l02_worker.sha256_file(common.mw.R5 / 'kv_generate.py'))
-            common.mw.write_new(target / 'kvcheck.json', report)
-            admissions[name] = report['status']
-            if report['status'] not in ACCEPTED:
-                raise RuntimeError('the cached decoder is not admitted for %s: %s' % (name, report['status']))
-        records = []
-        for index, row in enumerate(rows):
-            check()
-            new = cached_greedy(decoder, row, adapter, common.mw.b01_worker.EOS)
-            record = score(row, new)
-            record.update({'arm': name, 'index': index, 'panel': row['panel'], 'direction': row['direction'],
-                           'group': row['group'], 'token_record_sha256': row['token_record_sha256'],
-                           'generated_ids': new, 'generated_tokens': len(new),
-                           'generated_ids_sha256': kv.digest_ids(new),
-                           'eos': new[-1] == common.mw.b01_worker.EOS,
-                           'capped': len(new) == row['generation_cap'] and new[-1] != common.mw.b01_worker.EOS,
-                           'decoder': decoder.stats()['decoder'], 'decoder_stats': decoder.stats()})
-            records.append(record)
-            common.mw.write_new(target / ('gen-%02d.result.json' % index), record)
-        summaries[name] = dict(baseline_worker.summarize(records, rows), identity=identity,
-                               checkpoint_sha256=checkpoint)
+    name, = args.arms
+    arm, step = parse_arm(name)
+    target = out / name
+    target.mkdir(mode=0o700)
+    eos = common.mw.b01_worker.EOS
+    if arm == 'F0':
+        adapter, hidden, identity, checkpoint = (None, None), composite, 'zero_adapter', None
+    elif arm == 'F2':
+        path, receipt = find_checkpoint(args.train_version, arm, step)
+        adapter, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
+        adapter, hidden, identity = adapter.requires_grad_(False).eval(), model['hidden'], info['identity']
+        checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)
+    else:
+        path, receipt = find_checkpoint(args.train_version, arm, step)
+        expert, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
+        expert = expert.requires_grad_(False).eval()
+        adapter, hidden, identity = (None, expert), composite, info['identity']
+        checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)
+    mw = common.mw
+    mw.write_new(target / 'rows.json', [
+        {key: row[key] for key in ('panel', 'group', 'direction', 'start', 'token_record_sha256')}
+        for row in rows])
+    records, started = [], time.monotonic()
+    for index, row in enumerate(rows):
+        check()
+        new = greedy_full(hidden, model['logits'], row, adapter, eos, check)
+        record = score(row, new)
+        record.update({'arm': name, 'index': index, 'panel': row['panel'], 'direction': row['direction'],
+                       'group': row['group'], 'token_record_sha256': row['token_record_sha256'],
+                       'generated_ids': new, 'generated_tokens': len(new),
+                       'generated_ids_sha256': kv.digest_ids(new),
+                       'eos': new[-1] == eos, 'capped': len(new) == row['generation_cap'] and new[-1] != eos,
+                       'decoder': 'full_prefix'})
+        records.append(record)
+        mw.write_new(target / ('gen-%02d.result.json' % index), record)
     return {'batch': args.batch, 'phase': 'generate', 'source_commit': args.source_commit,
-            'panel_sha256': preflight['panel_sha256'], 'rows': len(rows), 'arms': summaries,
-            'admissions': admissions, 'selection': selection, 'promotion_eligible': False}
+            'panel_sha256': preflight['panel_sha256'], 'rows': len(rows), 'row_set': 'screen',
+            'decoder': 'full_prefix',
+            'arms': {name: dict(baseline_worker.summarize(records, rows), identity=identity,
+                                checkpoint_sha256=checkpoint, seconds=time.monotonic() - started)},
+            'row_keys': [row['token_record_sha256'] for row in rows],
+            'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20},
+            'selection': selection, 'promotion_eligible': False}
 
 
 def worker(args):
