@@ -107,9 +107,9 @@ def check_rows(rows):
     return chosen
 
 
-def native_command(arm, port):
+def native_command(arm, port, spec=None):
     """The frozen native greedy profile with the model and expert placement of one arm."""
-    spec = NATIVE[arm]
+    spec = (NATIVE if spec is None else spec)[arm]
     command = teacher_panel.server_command(port)
     command[0] = str(spec['binary'])
     command[command.index('--model') + 1] = str(spec['model'])
@@ -117,16 +117,16 @@ def native_command(arm, port):
     return command
 
 
-def native_environment(arm):
-    spec = NATIVE[arm]
+def native_environment(arm, spec=None):
+    spec = (NATIVE if spec is None else spec)[arm]
     return dict(HOME='/home/cc', PATH=str(spec['binary'].parent) + ':/usr/bin:/bin', LANG='C.UTF-8',
                 CUDA_VISIBLE_DEVICES='0', LD_LIBRARY_PATH=str(spec['libraries']),
                 NO_PROXY='127.0.0.1,localhost')
 
 
-def verify_native(arm):
+def verify_native(arm, spec=None):
     """Model, server binary and runtime libraries match their pins."""
-    spec = NATIVE[arm]
+    spec = (NATIVE if spec is None else spec)[arm]
     if mw.l02_worker.sha256_file(spec['binary']) != spec['binary_sha256']:
         raise RuntimeError('native server binary drift: ' + arm)
     for name, expected in spec.get('runtime', {}).items():
@@ -266,22 +266,26 @@ def worker_torch(args, out):
             'seconds': seconds, 'scope': SCOPE, 'promotion_eligible': False}
 
 
-def worker_native(args, out):
-    """GPU: T0 and T1 through the pinned native server on every row."""
+def worker_native(args, out, spec=None, meaning=None, rows=None):
+    """GPU: the native arms through the pinned server. By default T0 and T1 on every row;
+    `spec`, `meaning` and `rows` replace the model set and the rows for another stage."""
     import l02_eval
     import kv_generate
     from urllib.request import urlopen
+    spec = NATIVE if spec is None else spec
+    meaning = ARM_MEANING if meaning is None else meaning
     panel, preflight = panels.load_panels(args.panel_version)
     protocol = teacher_panel.load_protocol()
-    if any(len(row['ids']) + row['generation_cap'] > teacher_panel.CONTEXT for row in panel['rows']):
+    rows = panel['rows'] if rows is None else rows
+    if any(len(row['ids']) + row['generation_cap'] > teacher_panel.CONTEXT for row in rows):
         raise RuntimeError('a row exceeds the native context')
 
     def check():
         mw.stage2_worker.guard(args.batch)()
 
     summaries, identities = {}, {}
-    for arm in [a for a in NATIVE_ARMS if a in (args.arms or NATIVE_ARMS)]:
-        identities[arm] = verify_native(arm)
+    for arm in [a for a in spec if a in (args.arms or list(spec))]:
+        identities[arm] = verify_native(arm, spec)
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', 0))
             port = probe.getsockname()[1]
@@ -289,13 +293,13 @@ def worker_native(args, out):
         log = out / arm / 'server.log'
         raw, started = [], time.monotonic()
         with log.open('xb') as handle:
-            child = subprocess.Popen(native_command(arm, port), env=native_environment(arm),
+            child = subprocess.Popen(native_command(arm, port, spec), env=native_environment(arm, spec),
                                      stdout=handle, stderr=subprocess.STDOUT, start_new_session=True)
             try:
                 teacher_panel.wait_for_health(child, port, log, args.startup_seconds)
                 with urlopen('http://127.0.0.1:%d/props' % port, timeout=10) as response:
                     props = json.load(response)
-                if props.get('model_path') != str(NATIVE[arm]['model']):
+                if props.get('model_path') != str(spec[arm]['model']):
                     raise RuntimeError('the native server loaded another model')
                 mw.write_new(out / arm / 'props.json', props)
                 records = []
@@ -333,12 +337,13 @@ def worker_native(args, out):
                     child.wait(timeout=5)
         mw.write_new(out / arm / 'raw-v100-only.json', raw)
         mw.write_new(out / arm / 'records.json', records)
-        summaries[arm] = dict(summarize(records, panel['rows'], native=True),
+        summaries[arm] = dict(summarize(records, rows, native=True),
                               seconds=time.monotonic() - started, identity=identities[arm],
-                              arm_meaning=ARM_MEANING[arm],
-                              server_command=native_command(arm, port))
+                              arm_meaning=meaning[arm],
+                              server_command=native_command(arm, port, spec))
     return {'batch': args.batch, 'phase': 'native', 'source_commit': args.source_commit,
-            'panel_sha256': preflight['panel_sha256'], 'rows': len(panel['rows']),
+            'panel_sha256': preflight['panel_sha256'], 'rows': len(rows),
+            'row_keys': [row['token_record_sha256'] for row in rows],
             'arms': summaries, 'protocol_sha256': teacher_panel.PROTOCOL_SHA256,
             'scope': SCOPE, 'promotion_eligible': False}
 

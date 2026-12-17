@@ -9,9 +9,9 @@
       fluency natural/awkward/broken for zh-my, same_as for identical text) and applies the
       screen rule: paired chrF++ not negative in either direction and at most one new major
       class against the matched control that the analysis names for the arm (S0 for F2, F0
-      for F3 and F4; L0 for the L01 arms). DIRECTION restricts the rows to one direction, as
-      the L01 analysis holds the my-zh screen rows only. Writes semantic-review.json; nothing
-      is adopted here.
+      for F3 and F4; L0 for the L01 arms; N0 for the B03 candidates). DIRECTION restricts the
+      rows to one direction, as the L01 analysis holds the my-zh screen rows only. Writes
+      semantic-review.json; nothing is adopted here.
 """
 import json
 import sys
@@ -86,7 +86,8 @@ def bind(judgments, result):
                          'chrf_not_negative_both_directions': mechanical,
                          'screen_pass': bool(mechanical and new_major <= MAX_NEW_MAJOR),
                          'by_group': comparison}
-    return {'status': 'R38_R7_B02_BOUND_SEMANTIC_SCREEN', 'rule': 'R7-GATE-v1 screen step',
+    return {'status': 'R38_R7_%s_BOUND_SEMANTIC_SCREEN' % result.get('stage', 'B02'),
+            'rule': 'R7-GATE-v1 screen step',
             'max_new_major': MAX_NEW_MAJOR, 'reviewer': judgments['reviewer'],
             'limitations': judgments['limitations'], 'summary': summary, 'screens': screens,
             'rows': bound, 'promotion_eligible': False}

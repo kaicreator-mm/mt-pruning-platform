@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 for _p in ('scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r7/a01', 'scripts/r38_r7/b02',
-           'scripts/r38_r7/l01', 'scripts/r38_r7/n01', 'scripts/r38_r7/a02', 'scripts/r38_r6_1',
+           'scripts/r38_r7/b03', 'scripts/r38_r7/b01', 'scripts/r38_r7/l01', 'scripts/r38_r7/n01',
+           'scripts/r38_r7/a02', 'scripts/r38_r6_1',
            'scripts/r38_r6/f01', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01', 'scripts/r38_r4/l02'):
     if str(ROOT / _p) not in sys.path:
         sys.path.insert(0, str(ROOT / _p))
@@ -38,6 +39,9 @@ ENTRIES = (
     'scripts/r38_r7/b02/review_screen.py',
     'scripts/r38_r7/b02/b02_worker.py',
     'scripts/r38_r7/b02/routed_tokens.py',
+    'scripts/r38_r7/b03/candidate_build.py',
+    'scripts/r38_r7/b03/candidate_worker.py',
+    'scripts/r38_r7/b03/candidate_analyze.py',
     'scripts/r38_r7/l01/l01_analyze.py',
     'scripts/r38_r7/l01/l01_worker.py',
 )
@@ -89,6 +93,7 @@ QUEUE_COMMANDS = (
     ('l01/l01_worker.py',
      '--phase generate --version 1 --check-version 1 --grouped --arms L0 L1 L3@32 L3@64 L4@32 L4@64',
      'r38-r7-l01-generate-v1'),
+    ('b03/candidate_worker.py', '--phase native --version 1', 'r38-r7-b03-native-v1'),
     ('n01/full_prefix_worker.py',
      '--part c --version 3 --panel-version 1 --start-batch r38-r5-b01-train-v8 --start-step 128'
      ' --reuse-batch r38-r7-n01n02-fullprefix-a-v3 --grouped', 'r38-r7-n01n02-fullprefix-c-v3'),
@@ -156,7 +161,8 @@ class QueueCommandTests(unittest.TestCase):
 
 
 WORKERS = ('a03/baseline_worker.py', 'b01/same_state_worker.py', 'b02/b02_worker.py', 'b02/routed_tokens.py',
-           'l01/l01_worker.py',
+           'l01/l01_worker.py', 'b03/candidate_worker.py', 'b03/candidate_build.py',
+           'b03/candidate_analyze.py',
            'n01/full_prefix_worker.py', 'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py',
            'b02/b02_analyze.py', 'l01/l01_analyze.py')
 # generic module names that earlier rounds use as well: unaliased, they resolve to another
