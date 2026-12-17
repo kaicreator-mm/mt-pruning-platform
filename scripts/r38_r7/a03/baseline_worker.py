@@ -68,6 +68,10 @@ DEFAULTS = {'panel_version': 1, 'kvcheck_version': 1, 'probe_steps': 8, 'decoder
 
 
 def resolve_batch(args):
+    arms = getattr(args, 'arms', None) or []
+    if args.phase == 'native' and len(arms) == 1:
+        # One native arm per batch: a server failure of one model loses nothing of the other.
+        return 'r38-r7-a03-native-%s-v%d' % (arms[0].lower(), args.version)
     return BATCHES[args.phase] % args.version
 
 

@@ -38,6 +38,14 @@ def load_chain(batch):
     return source, receipt
 
 
+def native_source(version, arm):
+    """The native batch of one arm: its own batch, or a batch that holds both arms."""
+    for batch in ('r38-r7-a03-native-%s-v%d' % (arm.lower(), version), BATCHES['native'] % version):
+        if (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
+            return load_chain(batch)
+    raise SystemExit('the native baseline of %s is missing' % arm)
+
+
 def records(source, receipt, arm, rows):
     """Per-row records of one arm in panel order, each checked against its row identity."""
     if arm in TORCH_ARMS:
@@ -109,19 +117,18 @@ def system_summary(rows, found):
 def derive(version, panel_version, source_commit=None):
     panel, preflight = panels.load_panels(panel_version)
     rows = panel['rows']
-    sources = {}
-    for phase in ('torch', 'native'):
-        source, receipt = load_chain(BATCHES[phase] % version)
-        if (receipt['panel_sha256'] != preflight['panel_sha256']
-                or (source_commit is not None and receipt['source_commit'] != source_commit)):
-            raise SystemExit('a baseline batch belongs to another panel or commit: ' + source.name)
-        sources[phase] = (source, receipt)
-    found = {}
-    for arm in TORCH_ARMS:
-        found[arm] = records(sources['torch'][0], sources['torch'][1], arm, rows)
+    source, receipt = load_chain(BATCHES['torch'] % version)
+    if (receipt['panel_sha256'] != preflight['panel_sha256']
+            or (source_commit is not None and receipt['source_commit'] != source_commit)):
+        raise SystemExit('the torch baseline batch belongs to another panel or commit')
+    found = {arm: records(source, receipt, arm, rows) for arm in TORCH_ARMS}
     for arm in NATIVE_ARMS:
-        if (sources['native'][0] / arm / 'records.json').is_file():
-            found[arm] = records(sources['native'][0], sources['native'][1], arm, rows)
+        native, native_receipt = native_source(version, arm)
+        if (native_receipt['panel_sha256'] != preflight['panel_sha256']
+                or (source_commit is not None and native_receipt['source_commit'] != source_commit)):
+            raise SystemExit('a native baseline batch belongs to another panel or commit: ' + arm)
+        if (native / arm / 'records.json').is_file():
+            found[arm] = records(native, native_receipt, arm, rows)
     if set(found) != set(TORCH_ARMS) | set(NATIVE_ARMS):
         raise SystemExit('a baseline arm is missing: %s' % sorted(set(TORCH_ARMS + NATIVE_ARMS) - set(found)))
     result = {

@@ -34,6 +34,10 @@ class BaselineWorkerTests(unittest.TestCase):
         for phase, name in baseline_worker.BATCHES.items():
             self.assertEqual(baseline_worker.resolve_batch(SimpleNamespace(phase=phase, version=2)),
                              name % 2)
+        self.assertEqual(baseline_worker.resolve_batch(
+            SimpleNamespace(phase='native', version=3, arms=['T1'])), 'r38-r7-a03-native-t1-v3')
+        self.assertEqual(baseline_worker.resolve_batch(
+            SimpleNamespace(phase='native', version=3, arms=['T0', 'T1'])), 'r38-r7-a03-native-v3')
         self.assertEqual(baseline_worker.TORCH_ARMS, ('S0', 'S1'))
         self.assertEqual(baseline_worker.NATIVE_ARMS, ('T0', 'T1'))
         self.assertEqual(baseline_worker.ARM_MEANING['S1'], 'K64_PLUS_B01_AT_128')
