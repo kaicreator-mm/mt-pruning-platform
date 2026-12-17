@@ -71,11 +71,14 @@ def sheet(out, first, last):
 
 def bind(judgments_path, out):
     """Bind the N01 and the N02 judgments to the derived result of the same rows."""
-    result = analyze_run.load(out / 'actual-results.json')
+    results = analyze_run.load(out / 'actual-results.json')
     reviews = {}
     for experiment in EXPERIMENTS:
         path = Path(judgments_path[experiment])
-        reviews[experiment] = bind_memory_review.derive(result[experiment], analyze_run.load(path))
+        # the R6.1 binder names the generating batch; here it is the three lease parts
+        result = dict(results[experiment], generation_batch='+'.join(
+            results[experiment]['runtime']['lease_parts'][part] for part in sorted(PARTS)))
+        reviews[experiment] = bind_memory_review.derive(result, analyze_run.load(path))
         reviews[experiment]['result_sha256'] = None
     return reviews
 
