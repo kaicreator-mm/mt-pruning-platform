@@ -7,7 +7,9 @@ the worker's arguments itself: a forwarding defect shows only after the lease is
 consumes the batch identity (r38-r7-b02-profile-v1). The unit tests of the workers had added
 `--phase` by hand and hid both. Nothing is imported from torch here.
 """
+import ast
 import importlib.util
+import json
 import subprocess
 import sys
 import tempfile
@@ -38,16 +40,17 @@ ENTRIES = (
 )
 
 # The controller command of every queue step, copied from the queue scripts, and the batch it
-# reserves. (worker, controller arguments after the source commit, batch)
+# reserves. (worker, controller arguments after the source commit, batch). The baseline chain
+# and the B02 profile run as version 2: their version-1 identities failed technically.
 QUEUE_COMMANDS = (
     ('a03/baseline_worker.py',
-     '--phase kvcheck --version 1 --panel-version 1 --grouped', 'r38-r7-a03-kvcheck-v1'),
+     '--phase kvcheck --version 2 --panel-version 1 --grouped', 'r38-r7-a03-kvcheck-v2'),
     ('a03/baseline_worker.py',
-     '--phase torch --version 1 --panel-version 1 --kvcheck-version 1 --grouped', 'r38-r7-a03-torch-v1'),
+     '--phase torch --version 2 --panel-version 1 --kvcheck-version 2 --grouped', 'r38-r7-a03-torch-v2'),
     ('a03/baseline_worker.py',
-     '--phase native --version 1 --panel-version 1 --arms T0', 'r38-r7-a03-native-t0-v1'),
+     '--phase native --version 2 --panel-version 1 --arms T0', 'r38-r7-a03-native-t0-v2'),
     ('a03/baseline_worker.py',
-     '--phase native --version 1 --panel-version 1 --arms T1', 'r38-r7-a03-native-t1-v1'),
+     '--phase native --version 2 --panel-version 1 --arms T1', 'r38-r7-a03-native-t1-v2'),
     ('b02/b02_worker.py', '--phase profile --version 2 --grouped', 'r38-r7-b02-profile-v2'),
     ('b02/b02_worker.py', '--phase check --version 1 --profile-version 2 --grouped', 'r38-r7-b02-check-v1'),
     ('b02/b02_worker.py',
@@ -60,7 +63,7 @@ QUEUE_COMMANDS = (
      '--phase train --arm F4 --version 1 --resume-version 0 --profile-version 2 --grouped',
      'r38-r7-b02-train-f4-v1'),
     ('b02/b02_worker.py',
-     '--phase generate --version 1 --profile-version 2 --grouped'
+     '--phase generate --version 1 --profile-version 2 --baseline-version 2 --grouped'
      ' --arms F0 F2@64 F3@64 F4@64 F2@32 F3@32 F4@32', 'r38-r7-b02-generate-v1'),
     ('l01/l01_worker.py', '--phase check --version 1 --grouped', 'r38-r7-l01-check-v1'),
     ('l01/l01_worker.py', '--phase train --version 2 --resume-version 1 --grouped', 'r38-r7-l01-train-v2'),
@@ -126,6 +129,74 @@ class QueueCommandTests(unittest.TestCase):
         self.assertIn('reserved r38-r7-b02-profile-v1', str(stopped.exception.code))
         with self.assertRaises(SystemExit):
             common.admitted_worker_command(path, args.batch, 'c', ['--phase', 'train', '--version', '2'])
+
+
+WORKERS = ('a03/baseline_worker.py', 'b02/b02_worker.py', 'l01/l01_worker.py', 'n01/full_prefix_worker.py',
+           'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py', 'b02/b02_analyze.py', 'l01/l01_analyze.py')
+# generic module names that earlier rounds use as well: unaliased, they resolve to another
+# round's module (b02_worker once imported scripts/r38_r4/l02/driver.py as `driver`)
+BARE_FORBIDDEN = {'driver', 'worker', 'schedule', 'analyze'}
+LAZY_PROBE = r'''
+import ast, importlib, importlib.util, json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+sys.path.insert(0, str(path.parent))          # what the interpreter adds for a script
+spec = importlib.util.spec_from_file_location("_lazy_probe", path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+tree = ast.parse(path.read_text(encoding="utf-8"))
+names = set()
+for node in ast.walk(tree):
+    if isinstance(node, ast.FunctionDef):
+        for inner in ast.walk(node):
+            if isinstance(inner, ast.Import):
+                names |= {alias.name for alias in inner.names}
+            elif isinstance(inner, ast.ImportFrom) and inner.module:
+                names.add(inner.module)
+result = {}
+for name in sorted(names):
+    try:
+        importlib.import_module(name)
+        result[name] = "ok"
+    except ModuleNotFoundError as error:
+        result[name] = "missing:" + str(error.name)
+    except Exception as error:
+        result[name] = "error:" + type(error).__name__
+print(json.dumps(result))
+'''
+
+
+def lazy_imports(path):
+    tree = ast.parse(path.read_text(encoding='utf-8'))
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef):
+            for inner in ast.walk(node):
+                if isinstance(inner, ast.Import):
+                    names |= {alias.name.split('.')[0] for alias in inner.names}
+                elif isinstance(inner, ast.ImportFrom) and inner.module:
+                    names.add(inner.module.split('.')[0])
+    return names
+
+
+class LazyImportTests(unittest.TestCase):
+    """The worker process imports modules inside its phase functions, after the model is on
+    the GPU. Each must resolve with the worker's own import path, alone in a fresh process."""
+
+    def test_every_lazy_import_resolves_in_a_fresh_worker_process(self):
+        for relative in WORKERS:
+            path = ROOT / 'scripts/r38_r7' / relative
+            done = subprocess.run([sys.executable, '-I', '-B', '-c', LAZY_PROBE, str(path)],
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr[-800:])
+            for name, outcome in json.loads(done.stdout).items():
+                with self.subTest(worker=relative, module=name):
+                    # torch itself may be absent on a host without the research environment
+                    self.assertTrue(outcome == 'ok' or outcome.startswith('missing:torch'), outcome)
+
+    def test_no_bare_generic_module_names(self):
+        for relative in WORKERS:
+            self.assertFalse(lazy_imports(ROOT / 'scripts/r38_r7' / relative) & BARE_FORBIDDEN, relative)
 
 
 if __name__ == '__main__':

@@ -158,6 +158,7 @@ def worker_kvcheck(args, out):
 
     adapters = {'S0': None, 'S1': mw.eval_worker.loaded_adapter(state)}
     reference = {arm: {} for arm in adapters}
+    (out / 'full').mkdir(mode=0o700)        # generate_panel creates its target, not the parent
     for arm, adapter in adapters.items():
         records = b01_driver.generate_panel(
             rows, adapter, model['hidden'], model['logits'], score_factory(), check=check,

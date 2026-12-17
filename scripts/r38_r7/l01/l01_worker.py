@@ -19,7 +19,8 @@ import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE, HERE.parent, HERE.parent / 'b02', HERE.parents[1] / 'r38_r6_1'):
+for _p in (HERE, HERE.parent, HERE.parent / 'a01', HERE.parent / 'a03', HERE.parent / 'b02',
+           HERE.parents[1] / 'r38_r6_1'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
