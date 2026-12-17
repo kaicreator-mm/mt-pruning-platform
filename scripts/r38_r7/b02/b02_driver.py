@@ -105,14 +105,14 @@ def save(path, adapter, opt, step, meta):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verified_reload(path, arm, selection, device, expected_step):
+def verified_reload(path, arm, selection, device, expected_step, builder=build):
     """Load a checkpoint into fresh storage and compare every tensor; any difference is an
     error. Returns the fresh adapter, its optimizer and the checkpoint metadata."""
     import torch
     state = torch.load(path, map_location='cpu', weights_only=True)
     if state['step'] != expected_step:
         raise RuntimeError('checkpoint step mismatch')
-    adapter = build(arm, selection, device)
+    adapter = builder(arm, selection, device)
     adapter.load_state_dict(state['adapter'], strict=True)
     opt = optimizer(adapter)
     opt.load_state_dict(state['optimizer'])

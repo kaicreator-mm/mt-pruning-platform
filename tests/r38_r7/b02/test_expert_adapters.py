@@ -106,13 +106,14 @@ class ExpertAdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / '001.pt'
             sha = driver.save(path, adapter, opt, 1, {'arm': 'F3'})
-            fresh, fresh_opt, info, state = driver.verified_reload(path, 'F3', {}, device, 1)
+            toy = lambda arm, selection, device: ExpertAdapter(16, (3,), 'shared', 4, 8)
+            fresh, fresh_opt, info, state = driver.verified_reload(path, 'F3', {}, device, 1, builder=toy)
             self.assertEqual(info['identity'], driver.identity(adapter))
             self.assertEqual(state['step'], 1)
             self.assertTrue(all(torch.equal(a, b) for a, b in zip(
                 driver.trainable(adapter), driver.trainable(fresh))))
             with self.assertRaises(RuntimeError):
-                driver.verified_reload(path, 'F3', {}, device, 2)
+                driver.verified_reload(path, 'F3', {}, device, 2, builder=toy)
             self.assertEqual(len(sha), 64)
 
 
