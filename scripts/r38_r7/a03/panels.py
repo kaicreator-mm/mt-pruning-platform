@@ -54,7 +54,7 @@ LABEL_KEYS = ('row', 'group', 'direction', 'source_sha256', 'reference_sha256', 
 BUILT_KEYS = ('ids', 'start', 'source_span', 'source', 'reference', 'response_ids', 'reference_tokens',
               'generation_cap', 'token_record_sha256', 'prompt_token_sha256')
 ROW_KEYS = LABEL_KEYS + BUILT_KEYS + ('panel', 'index', 'screen', 'semantic_family', 'train_allowed')
-SOURCES = ('panels.py', 'textutil.py', 'build_panels.py')
+SOURCES = ('a03/panels.py', 'textutil.py', 'a03/build_panels.py')   # relative to scripts/r38_r7
 
 
 def apportion(available, total):
