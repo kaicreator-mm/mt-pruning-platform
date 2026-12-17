@@ -1,0 +1,122 @@
+{
+ "a03_panels_sha256": "9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a",
+ "alt": {
+  "ALT-Parallel-Corpus-20191206.zip": "05f7b31b517d4c4e074bb7fb57277758c0e3e15d1ad9cfc5727e9bce79b07bbd",
+  "URL-dev.txt": "e3d35c2f54e204216011a2509925b359c5712c768c2b17bc74e19b8d4ec7e50d",
+  "URL-test.txt": "6d67d6bf5c4e7574116355d71ef927c66aca2f7ab7267b14591ea250f24ec722",
+  "URL-train.txt": "d57d680eebc9823b65c74c5de95320f17c3a5ead94bfa66a6849f3ed0cdd411a"
+ },
+ "articles": 224,
+ "authority": "ALT train split under the R38-R7 task and the Owner decision of 2026-12-15",
+ "batch": "r38-r7-a01-dataset-v1",
+ "candidate_sentences": 10336,
+ "contract_sha256": "d21df01a7c2e625d0c6d2706ac6c14230819ce6ebf0ac264e19bbab78051ecc0",
+ "evaluation_texts_indexed": 4271,
+ "excluded": {
+  "earlier_alt_batch": 3355,
+  "near_duplicate_of_evaluation": 33,
+  "not_train_split": 2018,
+  "quality:digits_differ": 4194,
+  "quality:empty": 6,
+  "quality:junk": 49,
+  "quality:length": 109,
+  "quality:length_ratio": 6,
+  "sequence_too_long": 289
+ },
+ "fit_sentences": 10047,
+ "max_sequence": 512,
+ "not_read": [
+  "Native200",
+  "FINAL_NEW",
+  "ISSUE_13",
+  "protected rows"
+ ],
+ "omnil2l_csv_sha256": "4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82",
+ "pairs": 300,
+ "pools": {
+  "entity_poi": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 1486,
+    "zh-my": 11992
+   }
+  },
+  "general_retention": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 961,
+    "zh-my": 8838
+   }
+  },
+  "long_sentence": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 1710,
+    "zh-my": 15110
+   }
+  },
+  "negation_roles": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 1508,
+    "zh-my": 13786
+   }
+  },
+  "number_time_unit": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 1480,
+    "zh-my": 11857
+   }
+  },
+  "rare_word_loanword": {
+   "pairs": 50,
+   "rows": 100,
+   "supervised_tokens": {
+    "my-zh": 1692,
+    "zh-my": 15202
+   }
+  }
+ },
+ "promotion_eligible": false,
+ "r61_panel_sha256": "2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05",
+ "rows": 600,
+ "rows_per_direction": {
+  "my-zh": 300,
+  "zh-my": 300
+ },
+ "rules": {
+  "long_sentence_min_chars": 120,
+  "max_sequence_tokens": 512,
+  "pairs_per_pool": 50,
+  "per_article_cap": 2,
+  "rare_token_df_max": 3,
+  "seed": 20261217
+ },
+ "scope": "R38_R7_TRAINING_DATA_NOT_AN_EVALUATION_ASSET",
+ "source_commit": "56c0855ac671726fd9429cfe6acfa1786617f738",
+ "source_hashes": {
+  "a01/dataset_factory.py": "0763019b09fb9cf127a1f5630bb14f649d457e135fe3320c0640846c18f4f58c",
+  "textutil.py": "4b41d5f045aa6a740a7ddc077aa14673e64168ba0a82927be3fd1fba14aa5de8"
+ },
+ "status": "R38_R7_A01_DATASET_BUILT",
+ "supervised_tokens": {
+  "my-zh": 8837,
+  "zh-my": 76785
+ },
+ "tokenizer_sha256": "ad96ef9f641b79bb63807bea87cecf1dd0534325b463dad44cccbb3d0c571db7",
+ "train_bytes": 2789997,
+ "train_sha256": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+ "used_alt_sentences": 3903,
+ "used_ids_file_sha256": "56cff5416edadd1d8d5ef2cae48d4e4ad5f84a829991f498a384b2f1e3fb1ab2",
+ "used_ids_report": {
+  "fit_rows": 110,
+  "fit_rows_named_in_scan": 110,
+  "scanned": 3903
+ }
+}
