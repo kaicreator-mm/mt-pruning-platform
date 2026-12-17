@@ -29,6 +29,8 @@ starting_model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1
 dataset_sha256: 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878
 f4_experts: {3: [40, 31], 8: [19, 63], 15: [48, 10], 31: [24, 17]}
 f4_experts_rule: "two experts of each selected block by summed routing weight over the planned rows (profile r38-r7-b02-profile-v3)"
+sites_received_rule: "rows = training rows whose backward pass changed the squared gradient norm of that site (the expert was routed in that row); tokens = response tokens of those rows, not the number of tokens routed to the expert"
+routed_tokens_per_expert: "NOT_RECORDED_BY_THE_TRAINING_RUN. What is measured: the summed routing weight of every expert on the same rows in the same order (profile r38-r7-b02-profile-v3; mass share 5.65 to 10.90 percent of its layer for the eight selected experts). The exact number of tokens routed to each selected expert is to be measured on the same rows and added here"
 training_rule: "AdamW, learning rate 1e-4, weight decay 0.01, cosine schedule with 6 warmup updates, gradient clip 1.0, seed 42; four rows per update, 64 updates, 256 rows; response-token cross entropy with every row weighted equally; checkpoints at 32 and 64, each verified by a fresh reload; every arm starts from a zero adapter that leaves the logits bitwise unchanged"
 trainable_parameters_per_arm: 131072
 supervised_tokens: {my-zh: 3864, zh-my: 34118}

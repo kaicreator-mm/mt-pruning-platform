@@ -35,6 +35,7 @@ ENTRIES = (
     'scripts/r38_r7/b02/b02_analyze.py',
     'scripts/r38_r7/b02/review_screen.py',
     'scripts/r38_r7/b02/b02_worker.py',
+    'scripts/r38_r7/b02/routed_tokens.py',
     'scripts/r38_r7/l01/l01_analyze.py',
     'scripts/r38_r7/l01/l01_worker.py',
 )
@@ -73,6 +74,8 @@ QUEUE_COMMANDS = (
     ('b02/b02_worker.py',
      '--phase generate --version 1 --profile-version 3 --check-version 2 --grouped --arms F3@64',
      'r38-r7-b02-generate-f3-64-v1'),
+    ('b02/routed_tokens.py', '--phase routed-tokens --version 1 --profile-version 3 --grouped',
+     'r38-r7-b02-routed-tokens-v1'),
     ('l01/l01_worker.py', '--phase check --version 1 --grouped', 'r38-r7-l01-check-v1'),
     ('l01/l01_worker.py', '--phase train --version 2 --resume-version 1 --grouped', 'r38-r7-l01-train-v2'),
     ('l01/l01_worker.py',
@@ -143,8 +146,9 @@ class QueueCommandTests(unittest.TestCase):
                                            ['--phase', 'generate', '--version', '1', '--arms', 'F0', 'F2@64'])
 
 
-WORKERS = ('a03/baseline_worker.py', 'b02/b02_worker.py', 'l01/l01_worker.py', 'n01/full_prefix_worker.py',
-           'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py', 'b02/b02_analyze.py', 'l01/l01_analyze.py')
+WORKERS = ('a03/baseline_worker.py', 'b02/b02_worker.py', 'b02/routed_tokens.py', 'l01/l01_worker.py',
+           'n01/full_prefix_worker.py', 'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py',
+           'b02/b02_analyze.py', 'l01/l01_analyze.py')
 # generic module names that earlier rounds use as well: unaliased, they resolve to another
 # round's module (b02_worker once imported scripts/r38_r4/l02/driver.py as `driver`)
 BARE_FORBIDDEN = {'driver', 'worker', 'schedule', 'analyze'}
