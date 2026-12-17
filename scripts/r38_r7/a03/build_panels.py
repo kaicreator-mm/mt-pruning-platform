@@ -141,7 +141,8 @@ def prove_tokenizer(prompt_row):
         for direction in panels.DIRECTIONS:
             row = next(r for r in reference if r['panel'] == panel and r['direction'] == direction)
             built = prompt_row(direction, row['source'], row['reference'])
-            if built['ids'] != row['ids'][:row['start']] or built['source_span'] != list(row['source_span']):
+            if (built['ids'] != row['ids'][:row['start']]
+                    or list(built['source_span']) != list(row['source_span'])):
                 raise RuntimeError('the tokenizer path does not reproduce the R6.1 panel: %s %s'
                                    % (panel, direction))
             checked += 1
