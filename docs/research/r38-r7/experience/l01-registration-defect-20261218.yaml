@@ -1,0 +1,21 @@
+experiment_id: r38-r7-l01-registration-defect-20261218
+hypothesis: "The first L01 registration compared one gated residual loop with the base of its own runtime"
+historical_basis: "R38-R6.1 L01/L02: the window W15_16 showed a limited positive diagnostic signal in my-zh only; the R7 specification (section 16) asks for the matched direct adapter and the bare loop beside the loop, with a fixed probe, the residual size and the parameter change"
+code_commit: "first registration 455f9627 (scripts/r38_r7/l01); re-registration 425cb7c1"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0); nothing was loaded for L01"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; no row was consumed"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "Caught by a CPU toy test of the runtime on the V100 before any GPU batch identity was used: the base forward did not equal the ordinary block order"
+negative_findings:
+  - "Defect in the first registration: the base path of the loop runtime applied blocks 0 to 15 and 17 to 47 and skipped block 16. Its zero check compared that base with a zero module on the same runtime, so the check would have passed while L0 was not the model"
+  - "Gap against the specification: no matched direct adapter (L3), no bare loop (L1), no fixed probe, no size of the added residual and no parameter change; one arm of rank 32 instead of the suggested range"
+root_cause: "The window was written as a second visit of blocks 15 and 16 after block 15, and every mode continued after block 16; the base mode inherited the skip. The registration had been reduced to one arm against the base to save GPU time"
+remaining_uncertainty: "The re-registered runtime has passed CPU toy tests only; its zero check on the real model is the first GPU step of the L01 stage"
+resource_usage: "no GPU time; the first post stage was stopped while it was only waiting, so no lease or batch identity was affected"
+reuse_value: "tests/r38_r7/l01/test_l01.py holds the toy every mode must pass: the base forward equals the ordinary block order, and the states h0, h1, h2 follow from it"
+next_action: "L01 stage (fullprefix-l01b at 425cb7c1): zero check and residual bound, training of L4 and L3, generation of six arms, analysis"
+scope: R38_R7_TECHNICAL_DEFECT_CAUGHT_BEFORE_EXECUTION
