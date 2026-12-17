@@ -39,9 +39,10 @@ LEASES = {'profile': (90, 5100), 'check': (90, 5100), 'train': (175, 10200), 'ge
 ACCEPTED = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES')
 TRAIN_ARMS = ('F2', 'F3', 'F4')
 FORWARDED = ('dataset_version', 'panel_version', 'profile_version', 'check_version',
-             'baseline_version', 'train_version')
+             'baseline_version', 'train_version', 'resume_version', 'deadline_minutes')
 DEFAULTS = {'dataset_version': 1, 'panel_version': 1, 'profile_version': 1, 'check_version': 1,
-            'baseline_version': 1, 'train_version': 1}
+            'baseline_version': 1, 'train_version': 1, 'resume_version': 0, 'deadline_minutes': 145}
+MAX_CHAIN = 5
 
 
 def resolve_batch(args):
@@ -80,14 +81,33 @@ def load_selection(version):
     return profile['selection']
 
 
-def load_training(version, arm, step):
-    """A verified checkpoint of a terminal training batch."""
-    source, receipt = terminal(BATCHES['train'] % (arm.lower(), version), arm)
-    record = next(c for c in receipt['checkpoints'] if c['step'] == step)
-    path = source / 'run' / record['path']
-    if common.mw.l02_worker.sha256_file(path) != record['sha256']:
-        raise RuntimeError('checkpoint drift: %s %d' % (arm, step))
-    return path, receipt
+def training_chain(version, arm):
+    """The terminal training batches of one arm from `version` on, following PARTIAL
+    batches to their resume; stops at the first COMPLETE batch or missing member."""
+    members = []
+    for candidate in range(version, version + MAX_CHAIN):
+        batch = BATCHES['train'] % (arm.lower(), candidate)
+        if not (common.mw.ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
+            break
+        source, receipt = terminal(batch)
+        if receipt.get('phase') != 'train' or receipt.get('arm') != arm:
+            raise RuntimeError('not a training batch of this arm: ' + batch)
+        members.append((source, receipt))
+        if receipt['status'] == 'COMPLETE':
+            break
+    return members
+
+
+def find_checkpoint(version, arm, step):
+    """The verified checkpoint of `step` in the training chain of one arm."""
+    for source, receipt in training_chain(version, arm):
+        record = next((c for c in receipt['checkpoints'] if c['step'] == step), None)
+        if record is not None:
+            path = source / 'run' / record['path']
+            if common.mw.l02_worker.sha256_file(path) != record['sha256']:
+                raise RuntimeError('checkpoint drift: %s %d' % (arm, step))
+            return path, receipt
+    raise RuntimeError('no verified checkpoint at step %d for %s from v%d' % (step, arm, version))
 
 
 def admitted_check(version):
@@ -273,10 +293,12 @@ def worker_check(args, out):
 
 
 def worker_train(args, out):
-    """GPU: one arm, 64 updates, verified checkpoints at 32 and 64."""
+    """GPU: one arm from its last verified checkpoint to update 64. Checkpoints at 32 and 64
+    are verified by a fresh reload; when the lease deadline approaches, the batch stops at a
+    multiple of eight updates with a verified checkpoint and a later batch resumes there."""
     import torch
     import dataset_factory
-    import b02_driver as driver
+    import driver
     arm = args.arm
     spec = schedule.config(arm)
     selection = load_selection(args.profile_version) if arm == 'F4' else {}
@@ -285,19 +307,34 @@ def worker_train(args, out):
     admitted_check(args.check_version)
     model, decode, kv, hidden_composite, _ = parts(args)
     hidden = model['hidden'] if arm == 'F2' else hidden_composite
-    adapter = driver.build(arm, selection, 'cuda')
-    if sum(p.numel() for p in driver.trainable(adapter)) != schedule.BUDGET:
-        raise RuntimeError('trainable parameters leave the budget')
-    if not driver.zero_output(adapter):
-        raise RuntimeError('a fresh adapter does not start at zero output')
-    opt = driver.optimizer(adapter)
-    (out / 'run').mkdir(mode=0o700)
     config_sha = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
     meta = {'arm': arm, 'config_sha256': config_sha, 'dataset_sha256': manifest['train_sha256'],
             'source_commit': args.source_commit}
     started, history, checkpoints, received = time.monotonic(), [], [], {}
-    for step, batch in enumerate(schedule.updates(schedule.plan(rows)), 1):
-        record = driver.update(adapter, batch, hidden, model['logits'], opt, step, check)
+    if args.resume_version:
+        chain = training_chain(args.resume_version, arm)
+        previous = chain[-1][1]
+        if previous['status'] != 'PARTIAL_RESUMABLE':
+            raise RuntimeError('the training chain is not waiting for a resume')
+        last = previous['last_step']
+        path, _ = find_checkpoint(args.resume_version, arm, last)
+        adapter, opt, info, _ = driver.verified_reload(path, arm, selection, 'cuda', last)
+        if previous['config_sha256'] != config_sha or previous['dataset_sha256'] != manifest['train_sha256']:
+            raise RuntimeError('the resumed run has another configuration or dataset')
+        first, resumed = last, {'batch': previous['batch'], 'step': last, 'identity': info['identity']}
+    else:
+        adapter = driver.build(arm, selection, 'cuda')
+        if not driver.zero_output(adapter):
+            raise RuntimeError('a fresh adapter does not start at zero output')
+        opt, first, resumed = driver.optimizer(adapter), 0, None
+    if sum(p.numel() for p in driver.trainable(adapter)) != schedule.BUDGET:
+        raise RuntimeError('trainable parameters leave the budget')
+    (out / 'run').mkdir(mode=0o700)
+    batches = schedule.updates(schedule.plan(rows))
+    deadline = args.deadline_minutes * 60
+    step = first
+    for step in range(first + 1, schedule.UPDATES + 1):
+        record = driver.update(adapter, batches[step - 1], hidden, model['logits'], opt, step, check)
         for key, norm in record.pop('site_gradient_norms').items():
             received.setdefault(key, {'gradient_norm_sum': 0.0, 'rows': 0, 'tokens': 0})
             received[key]['gradient_norm_sum'] += norm
@@ -307,22 +344,27 @@ def worker_train(args, out):
         history.append(record)
         print(json.dumps({'arm': arm, 'step': step, 'loss': record['loss'],
                           'grad_norm': record['gradient_norm_before_clip']}), flush=True)
-        if step in schedule.CHECKPOINTS:
+        partial = (time.monotonic() - started > deadline and step % 8 == 0
+                   and step < schedule.UPDATES)
+        if step in schedule.CHECKPOINTS or partial:
             path = out / 'run' / ('%03d.pt' % step)
             sha = driver.save(path, adapter, opt, step, meta)
             _, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
             checkpoints.append({'step': step, 'path': path.name, 'sha256': sha, 'identity': info['identity'],
-                                'reload_verified': True})
+                                'reload_verified': True, 'partial': partial})
+        if partial:
+            break
     if not all(math.isfinite(r['loss']) for r in history):
         raise RuntimeError('a nonfinite loss')
     moved = sum(float(p.detach().abs().sum()) for name, p in adapter.named_parameters() if '.up.' in name)
     if moved == 0.0:
         raise RuntimeError('the adapter never left zero output')
     return {'batch': args.batch, 'phase': 'train', 'arm': arm, 'source_commit': args.source_commit,
-            'config': spec, 'config_sha256': config_sha, 'dataset_sha256': manifest['train_sha256'],
-            'model_sha256': common.mw.l02_worker.MODEL_SHA256,
+            'status': 'COMPLETE' if step == schedule.UPDATES else 'PARTIAL_RESUMABLE', 'last_step': step,
+            'resumed_from': resumed, 'config': spec, 'config_sha256': config_sha,
+            'dataset_sha256': manifest['train_sha256'], 'model_sha256': common.mw.l02_worker.MODEL_SHA256,
             'trainable_parameters': sum(p.numel() for p in driver.trainable(adapter)),
-            'optimizer_updates': len(history), 'rows_consumed': schedule.UPDATES * schedule.ACCUM,
+            'optimizer_updates': len(history), 'rows_consumed': len(history) * schedule.ACCUM,
             'supervised_tokens': {d: sum(r['supervised_tokens'].get(d, 0) for r in history)
                                   for d in schedule.DIRECTIONS},
             'first_loss': history[0]['loss'], 'last_loss': history[-1]['loss'],
@@ -360,12 +402,12 @@ def worker_generate(args, out):
         if arm == 'F0':
             adapter, decoder, identity, checkpoint = (None, None), composite, 'zero_adapter', None
         elif arm == 'F2':
-            path, receipt = load_training(args.train_version, arm, step)
+            path, receipt = find_checkpoint(args.train_version, arm, step)
             adapter, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
             adapter, decoder, identity = adapter.requires_grad_(False).eval(), standard, info['identity']
             checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)
         else:
-            path, receipt = load_training(args.train_version, arm, step)
+            path, receipt = find_checkpoint(args.train_version, arm, step)
             adapter, _, info, _ = driver.verified_reload(path, arm, selection, 'cuda', step)
             adapter, decoder, identity = adapter.requires_grad_(False).eval(), composite, info['identity']
             checkpoint = next(c['sha256'] for c in receipt['checkpoints'] if c['step'] == step)

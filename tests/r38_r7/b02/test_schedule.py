@@ -73,10 +73,12 @@ class ScheduleTests(unittest.TestCase):
 
     def test_forwarding_round_trip(self):
         args = SimpleNamespace(dataset_version=1, panel_version=1, profile_version=1, check_version=1,
-                               baseline_version=1, train_version=2, grouped=True, arms=['F0', 'F3@64'], arm='F3')
+                               baseline_version=1, train_version=2, resume_version=0, deadline_minutes=145,
+                               grouped=True, arms=['F0', 'F3@64'], arm='F3')
         parsed = worker.build_parser().parse_args(
             ['worker', '--source-commit', 'x', '--phase', 'train'] + worker.forward(args))
         self.assertEqual((parsed.arm, parsed.grouped, parsed.train_version), ('F3', True, 2))
+        self.assertEqual((parsed.resume_version, parsed.deadline_minutes), (0, 145))
         args.arm, args.arms, args.grouped = None, [], False
         parsed = worker.build_parser().parse_args(
             ['controller', '--source-commit', 'x', '--phase', 'generate'] + worker.forward(args))
