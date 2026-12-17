@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r7/common.py", line 97, in worker_shell
+    receipt = run(args, out)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r7/b02/b02_worker.py", line 278, in worker_check
+    report = kv.validate_decoder(composite, rows, reference, adapters=adapters, full_logits=full_logits,
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r5/b01/kv_generate.py", line 295, in validate_decoder
+    new, comparisons = cached_greedy(decoder, row, adapter, eos,
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r5/b01/kv_generate.py", line 220, in cached_greedy
+    z = decoder.prefill(prefix, adapter)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r7/b02/expert_adapters.py", line 205, in prefill
+    x, keys, values = kv.prefill_block(block, x, self._hook(index), self.theta,
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r5/b01/kv_generate.py", line 91, in prefill_block
+    x = x + (experts(block.mlp, normed) if routed else block.mlp(normed))
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r7/b02/expert_adapters.py", line 194, in <lambda>
+    return lambda mlp, value: fast_moe.grouped_moe(mlp, value, self._decode)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r38_r5/b01/fast_moe.py", line 32, in grouped_moe
+    banks.append(decode(rows.reshape(-1, rows.shape[-1]), bank.kind, v.dtype).reshape(
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-b02-v10/scripts/r32-recovery/i60_gguf_linear.py", line 19, in decode
+    w=(d*sc).unsqueeze(-1)*q-(dm*mn).unsqueeze(-1)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 318.00 MiB. GPU 0 has a total capacity of 15.77 GiB of which 247.50 MiB is free. Including non-PyTorch memory, this process has 15.52 GiB memory in use. Of the allocated memory 14.73 GiB is allocated by PyTorch, and 435.06 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

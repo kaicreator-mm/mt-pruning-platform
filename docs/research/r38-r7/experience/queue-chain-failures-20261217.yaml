@@ -1,0 +1,113 @@
+experiment_id: r38-r7-queue-chain-failures-20261217
+scope: R38_R7_TECHNICAL_FAILURES_NO_QUALITY_RESULT
+note: "Every identity below is a real attempt. Four batch identities ended CHAIN_FAILED_NO_REPLAY; none is deleted or reused. None of these attempts produced a quality result."
+attempts:
+  - experiment_id: r38-r7-b02-profile-v1
+    source_commit: 3448e4dee1b6ca6c78c58d63a4f9db8509dd128b
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    return_code: 2
+    lease: "acquired 13:03:07Z, released 13:03:08Z after the argument error; wall 1,049 ms"
+    outcome: TECHNICAL_FAILURE
+    lease_note: "the worker exited before any model was loaded"
+    reason: "The controller forwarded the worker arguments without the phase and version, so the worker's argument parser rejected them after the lease was granted."
+    fix: "forward() of every worker carries phase and version; common.admitted_worker_command parses the forwarded arguments before the lease and refuses when the worker would write another batch than the controller reserved (tests/r38_r7/test_entry_points.py)."
+  - experiment_id: r38-r7-b02-profile-v2
+    source_commit: 972fe22e7b48ed2efb1ab13dd370ebed4ee3e0d7
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    return_code: 4
+    outcome: TECHNICAL_FAILURE
+    lease: "acquired 13:20:47Z, released 13:20:49Z; wall 2,057 ms; no model loaded"
+    reason: "ModuleNotFoundError: dataset_factory. Under isolated mode the script directory is not on the import path, and the worker imported a sibling module lazily inside the phase function."
+    fix: "Every R7 entry script inserts its own import path; LazyImportTests resolves each lazy import of all eight workers in a fresh isolated process; the B02 worker imports its driver under an alias because a bare name once resolved to scripts/r38_r4/l02/driver.py."
+  - experiment_id: r38-r7-a03-kvcheck-v1
+    source_commit: 972fe22e7b48ed2efb1ab13dd370ebed4ee3e0d7
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    return_code: 4
+    outcome: TECHNICAL_FAILURE
+    lease: "acquired 13:18:43Z, released 13:19:05Z; wall 22,310 ms"
+    reason: "FileNotFoundError on r38-r7-a03-kvcheck-v1/full/S0: generate_panel creates its target directory but not the parent."
+    fix: "The kvcheck creates the parent before the first arm."
+  - experiment_id: r38-r7-a03-kvcheck-v2
+    source_commit: a4c0aaf37f3ef8e5b9c467eaf056d3a7c56cb72a
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    return_code: 0
+    lease: "acquired 13:28:46Z, released 13:42:23Z, result success; wall 817,343 ms"
+    worker_exit_code: 0
+    worker_receipt: none
+    outcome: TECHNICAL_FAILURE_OF_THE_CHAIN_WITH_A_COMPLETE_MEASUREMENT
+    reason: "The worker finished with exit code 0 and wrote kvcheck.json, but common.worker_shell did not write worker_receipt.json; the controller therefore recorded no receipt hash and marked the chain failed."
+    fix: "common.worker_shell writes the worker receipt when the phase function did not (commit b1a34275)."
+    measurement_kept_as_evidence:
+      status: KV_CACHE_DIVERGENCE_DO_NOT_USE
+      report: docs/research/r38-r7/a03/kvcheck-v2.json
+      panel_sha256: 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a
+      check_steps: 64
+      rows: 4
+      arms:
+        S0: {rows: 4, identical_rows: 3, generated_tokens: 177, mean_decode_seconds_per_token: 0.3204, min_top2_margin: 0.046875}
+        S1: {rows: 4, identical_rows: 4, generated_tokens: 176, mean_decode_seconds_per_token: 0.3370, min_top2_margin: 0.03125}
+      divergence:
+        arm: S0
+        row_index: 1
+        direction: my-zh
+        step: 35
+        kind: NOT_A_TIE
+        cached_margin: 0.234375
+        full_prefix_margin: 0.6875
+        cached_token: 237
+        full_prefix_token: 111
+        prefix_tokens: 315
+      tie_epsilon: 0.25
+      tie_epsilon_changed: false
+      meaning: "On the new A03 panels the cached decoder changes the generated token of un-tuned K64 where the full-prefix margin is 0.6875; this is not a tie and the tie rule of 0.25 cannot cover it."
+  - experiment_id: r38-r7-b02-check-v1
+    source_commit: b1a342750a704660e6962b878258219809d2e515
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    return_code: 4
+    lease: "acquired 14:00:23Z, released 14:15:54Z; wall 930,960 ms"
+    outcome: TECHNICAL_FAILURE
+    reason: "torch.OutOfMemoryError in the validation of the composite cached decoder (kv.validate_decoder, cached prefill): 14.73 GiB allocated, 435 MiB reserved and unused, 318 MiB requested. The validation came after the bitwise zero equality had passed and before the memory probe of one training update; no arm trained."
+    fix: "The check no longer validates the cached decoder, which the A03 kvcheck had already left not admitted. It proves the bitwise zero equality of F2, F3 and F4, runs a short full-prefix generation on every arm's path, and measures one optimizer update on the longest planned row (commit e012174a4b819ee510e76183ccc0c0619a00a859). The gate now reads every row of every arm; before, it only required each arm's list to be non-empty."
+    retry_identity: r38-r7-b02-check-v2
+later_batches_at_the_fixed_code:
+  - experiment_id: r38-r7-b02-profile-v3
+    source_commit: b1a342750a704660e6962b878258219809d2e515
+    chain_status: CHAIN_TERMINAL
+    lease: "acquired 13:50:59Z, released 13:59:23Z, result success; wall 503,803 ms"
+    report: docs/research/r38-r7/b02/profile-v3.worker_receipt.json
+  - experiment_id: r38-r7-a03-kvcheck-v3
+    source_commit: 455f96271a37524b417698b843e40af7f2d401dd
+    chain_status: CHAIN_TERMINAL
+    lease: "acquired 14:23:14Z, released 14:36:34Z, result success; wall 800,443 ms"
+    status: KV_CACHE_DIVERGENCE_DO_NOT_USE
+    report: docs/research/r38-r7/a03/kvcheck-v3.json
+decisions:
+  cached_decoder_for_r7_torch_arms: NOT_ADMITTED
+  r7_torch_generation_path: "full-prefix for S0, S1, F0, F2, F3, F4, L0 and L1: one arm and one row set per lease (commit 455f96271a37524b417698b843e40af7f2d401dd)"
+  tie_tolerance_changed: false
+  failed_identities_replayed: false
+gpu_cost_of_the_failures:
+  lease_minutes_total: 17.6
+  breakdown: "profile-v1 0.02, kvcheck-v1 0.4, profile-v2 0.03, check-v1 15.5; kvcheck-v2 was a complete measurement of 13.6 minutes"
+  lease_ledger: "every failed batch released its lease; read with v100_lease.sh history on 2026-12-17"
+queue_naming_incident:
+  - unit: r7-fullprefix-queue
+    time: 2026-12-17T14:08:33Z
+    outcome: "refused by the script's own guard before any work"
+    reason: "The unit name matched the lease pattern ^r[0-9]+-, which the shared lease uses for r38-r7-<batch> units; a waiter with such a name would be counted as a running lease."
+    effect: "No lease requested, no batch identity consumed, no GPU time."
+    fix: "Queue and waiter units are named outside that pattern (fullprefix-queue1); the guard stays in every queue script."
+lessons:
+  - "Parse the worker's command line with the worker's own parser before asking for the lease; an argument error after the lease burns an identity."
+  - "Under python -I a script must add its own directory and the directories of its siblings to the import path; test every entry point with -I from a neutral directory."
+  - "A controller must require the worker receipt it reads, and the shell must write it when the phase function returns without writing; an exit code of 0 is not a receipt."
+  - "The measurement of a failed chain is kept as evidence but never promoted: kvcheck-v2 is a technical failure of the chain and a valid runtime observation at the same time."
+  - "Queue unit names must not match ^r[0-9]+-; check the name before starting a unit."
+  - "Do not validate a runtime that the experiment has already decided not to use: the cached-decoder validation cost 15.5 minutes of lease and a batch identity without informing any decision."
+  - "A gate that receives lists must check every element; a non-empty list of booleans is truthy whatever it holds."
+evidence:
+  chain_receipts: "one chain receipt per attempt under docs/research/r38-r7/b02/ and docs/research/r38-r7/a03/"
+  worker_error_logs: [docs/research/r38-r7/b02/profile-v2.worker_error.log, docs/research/r38-r7/a03/kvcheck-v1.worker_error.log, docs/research/r38-r7/b02/check-v1.worker_error.log]
+  b02_check_receipts: [docs/research/r38-r7/b02/check-v1.chain_receipt.json, docs/research/r38-r7/b02/profile-v3.chain_receipt.json]
+  kvcheck_report: docs/research/r38-r7/a03/kvcheck-v2.json
+  tests: tests/r38_r7/test_entry_points.py

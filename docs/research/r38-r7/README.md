@@ -44,23 +44,23 @@ R00  Historical Evidence Reconciliation                      done
  |                                           |
  +--> A02  Memory and Teacher Runtime Recovery               closed: not repairable
  |                                           |
- +--> B01  Expert Function and Capacity Diagnosis           pending panels
+ +--> B01  Expert Function and Capacity Diagnosis           map v1 measured
  |                                           |
 A01 + A03 + B01                             |
  |                                          |
- +--> B02  Expert-level FFN Adaptation      |               queued
+ +--> B02  Expert-level FFN Adaptation      |               profile v3; check v2, training, generation queued
  |     +--> B03  Fixed-capacity Expert Substitution
  |     +--> B04  Router Calibration
  |
 A02 + A03                                   |
- +--> N01  Existing N-gram Transfer         |
- |     +--> N02  Directional Source-aware Memory
+ +--> N01  Existing N-gram Transfer         |               closed negative (full-prefix path)
+ |     +--> N02  Directional Source-aware Memory            closed negative (full-prefix path)
  |
 A01 + A03 + N01 + N02                       |
- +--> N03  Semantic Memory and Trainable Engram
+ +--> N03  Semantic Memory and Trainable Engram            not started: its precondition is not met
  |
 A02 + A03 + B01                             |
- +--> L01  Baseline-preserving Residual Loop          |               queued
+ +--> L01  Baseline-preserving Residual Loop          |     queued
        +--> L02  Teacher-guided State Distillation
        +--> L03  Adaptive Computation Controller
 
@@ -114,6 +114,18 @@ never paired with a full-prefix output. The cached decoder remains the research 
 non-memory arms under its existing rule. Measured figures, the failed attempts and the lessons:
 `experience/a02-cached-full-prefix-rounding-20261217.yaml`.
 
+**The same check on the R7 panels (2026-12-17).** On four rows of the new A03 panels the
+check ended `KV_CACHE_DIVERGENCE_DO_NOT_USE` (`a03/kvcheck-v2.json`, batch
+`r38-r7-a03-kvcheck-v2`): for un-tuned K64 (S0) the cached decoder and the full-prefix path
+choose different tokens at step 35 of a my-zh row where the full-prefix margin is 0.6875 (cached
+0.234375). That is not a tie. S0 is token-identical on 3 of 4 rows, S1 on 4 of 4. The tie rule
+was not widened. **The cached decoder is therefore not admitted for any torch-side output of
+R7, with or without memory.** S0, S1, F0, F2, F3, F4, L0 and L1 are generated with the
+full-prefix path, one arm and at most one row set per lease (about 0.66 tokens per second,
+about 72 minutes for SCREEN-64). The native baselines T0 and T1 are not affected. The chain of
+that batch ended `CHAIN_FAILED_NO_REPLAY` only because its receipt file was not written; the
+measurement stands (`experience/queue-chain-failures-20261217.yaml`).
+
 ## 5. Evaluation rules frozen on 2026-12-17, before any R7 quality measurement
 
 **Panels (A03).** 192 development rows, 96 per direction, built only from evaluation-only
@@ -123,9 +135,11 @@ questionable or wrong is not admitted. Groups are distinct inside a panel, and n
 shares a semantic family or near-duplicate group with any R7 training row. SCREEN-64 is the
 first eight rows of each panel and direction in `source_sha256` order.
 
-**Baselines.** T0 (native), T1 (native), S0 and S1 are generated once on all 192 rows. A
-candidate is compared with baselines produced by the same runtime as the candidate; native and
-torch runtimes are never mixed in one paired comparison of speed.
+**Baselines.** T0 (native) and T1 (native) are generated once on all 192 rows. S0 and S1 are
+generated with the full-prefix path, first on SCREEN-64; their remaining rows are generated
+only when a comparison needs them. A candidate is compared with baselines produced by the same
+runtime as the candidate; native and torch runtimes are never mixed in one paired comparison
+of speed, and a cached-decoder output is never paired with a full-prefix output.
 
 **Measures per arm and direction.** Paired chrF++ against the reference; an authored semantic
 class per row (`correct`, `minor`, `major`; `major` means wrong meaning, a changed key fact
@@ -165,12 +179,15 @@ gradient norms each selected expert actually received.
 |---|---|---|
 | 2026-12-17 | R00 | `r00/history-index.yaml`: 71 indexed experiments, 15 reusable assets, 10 open hypotheses |
 | 2026-12-17 | A02 | closed: cached and full-prefix are different fp16 realizations; no memory arm qualified on the cached KV path; N01/N02 moved to the full-prefix research path (`a02/`, `experience/a02-cached-full-prefix-rounding-20261217.yaml`) |
-| 2026-12-17 | N01/N02 | full-prefix generation running on the V100 (32 screening rows, seven arms) |
+| 2026-12-17 | N01/N02 | closed negative on the full-prefix research path (batches `r38-r7-n01n02-fullprefix-a/b/c-v3`, the 32 R6.1 screening rows, seven arms, 206.5 lease minutes): the existing N-gram memory gains paired chrF++ on un-tuned K64 (my-zh +3.8587, zh-my +0.7741) but not on K64 with B01@128 (my-zh +1.0367, zh-my −0.7755; interaction −2.82 / −1.55); every memory-against-control difference is tie-level; the source-span memory and the direction gate lose 1.1026 on zh-my and the confidence gate never fires; semantic review (73 marks): no recovery without a new error; `research_candidate: false` for every arm, nothing adopted (`n01n02/`, `experience/n01-n02-full-prefix-20261217.yaml`) |
+| 2026-12-17 | B01 | Expert Capability Map v1 measured on the 256 planned training rows (`b01/capability-map-v1.md`, profile `r38-r7-b02-profile-v3`): the heavy experts of the selected layers are flat across capability pools (spread at most 1.5 points); direction structure appears only at layer 31 (zh-my 2.2 to 3.0 times my-zh); F4 adapts experts 40/31, 19/63, 48/10 and 24/17 |
+| 2026-12-17 | A03 | kvcheck on the new panels: `KV_CACHE_DIVERGENCE_DO_NOT_USE` (`a03/kvcheck-v2.json`); the cached decoder is not admitted for any R7 torch output and every torch-side arm moves to the full-prefix path, one arm and one row set per lease |
+| 2026-12-17 | failures | technical failures, none replayed (`experience/queue-chain-failures-20261217.yaml`): `b02-profile-v1` (arguments forwarded without the phase), `b02-profile-v2` (import path under isolated mode), `a03-kvcheck-v1` (missing parent directory), `a03-kvcheck-v2` (receipt not written), `b02-check-v1` (CUDA out of memory in the cached-decoder validation, which is no longer run); a regression test covers each cause |
 | 2026-12-17 | A03 | 384 OmniL2L evaluation-only candidates labelled (349 adequate, 33 questionable, 2 wrong references); panels v1 built, sha256 `9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a`: 192 rows, SCREEN-64, 192 distinct families; no candidate is a near-duplicate of an ALT train sentence; a cache-wide scan found no earlier use (`a03/`) |
 | 2026-12-17 | A01 | dataset v1 built, train sha256 `50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878`: 600 rows (300 ALT pairs, six pools of 50), 300 rows per direction, supervised tokens my-zh 8,837 / zh-my 76,785, 224 articles; 3,355 earlier ALT sentences and 33 near-duplicates of evaluation or earlier training rows excluded (`a01/manifest-v1.json`) |
-
 | 2026-12-17 | L01 | registered and queued (`scripts/r38_r7/l01/`): `h_out = h1 + Gate(h1) * Adapter(Norm(h2 - h1))` after one extra visit of blocks 15 and 16, W15_16, my-zh only; 165,888 parameters; zero output keeps h1 and is checked bitwise; 64 updates of two my-zh rows of the B02 plan; full-prefix generation of L0 and L1 on the 32 my-zh screen rows |
 | 2026-12-17 | Drive | `gdrive:MT-Pruning/R38-R7/A01-A03-A02-v1/r38-r7-a01-a03-a02-v1-raw.tar.gz` (768,335 bytes; sha256 `0d92571e2a7acde0bdf32a4d9156e9af38848e1990a3b25fc29a5da8fe3e2449`; md5 `23ab4c8e17aa359d2fd58d6f3ad1d92e` verified): the A02 batches, the panels with text and ids, the training dataset, the labels and annotations |
-| 2026-12-17 | B02 | registered and queued (`scripts/r38_r7/b02/`): F2 attention adapter control, F3 shared-expert residual, F4 residual on two routed experts per selected block; each 131,072 parameters, same 256 A01 rows, same order, AdamW 1e-4, 64 updates, checkpoints 32/64; controls F0 (zero adapter on the B02 runtime) and S0 |
+| 2026-12-17 | B02 | registered (`scripts/r38_r7/b02/`): F2 attention adapter control, F3 shared-expert residual, F4 residual on two routed experts per selected block; each 131,072 parameters, same 256 A01 rows, same order, AdamW 1e-4, 64 updates, checkpoints 32/64; controls F0 (zero adapter on the B02 runtime) and S0. Profile v3 complete. Check v1 failed (out of memory in a validation that is no longer run); the check was reworked at `e012174a` (bitwise zero equality of F2, F3 and F4, one training-update memory probe per arm, a short generation on every arm's path) and is queued as check v2, then training of F2, F3 and F4, then full-prefix generation of F0, F2@64, F3@64 and F4@64 on SCREEN-64, then the mechanical screen |
+| 2026-12-17 | queue | three stage units on the V100 under the shared lease: pre (A03 kvcheck v3, S0 on SCREEN-64), b02 (check v2, training, generation, B02 analysis), post (native T0 and T1 on all 192 rows, S1 on SCREEN-64, baseline analysis, L01 check, training, generation, analysis) |
 
 Evidence and experience files are added under this directory as each node completes.

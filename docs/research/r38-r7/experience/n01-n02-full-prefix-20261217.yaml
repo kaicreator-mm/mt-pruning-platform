@@ -1,0 +1,191 @@
+experiment_id: r38-r7-n01n02-fullprefix-derived-v3
+series:
+  - experiment_id: r38-r7-n01n02-fullprefix-a-v3
+    source_commit: 841ff103fa15ceb6c5996dd1121484b496046b9d
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 4,210,131 ms; released normally"
+  - experiment_id: r38-r7-n01n02-fullprefix-b-v3
+    source_commit: 841ff103fa15ceb6c5996dd1121484b496046b9d
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 4,250,968 ms; released normally"
+  - experiment_id: r38-r7-n01n02-fullprefix-c-v3
+    source_commit: 841ff103fa15ceb6c5996dd1121484b496046b9d
+    chain_status: CHAIN_TERMINAL
+    lease: "wall 3,932,075 ms; released normally"
+  - experiment_id: r38-r7-n01n02-fullprefix-derived-v3
+    source_commit: a4c0aaf37f3ef8e5b9c467eaf056d3a7c56cb72a
+    kind: mechanical analysis, CPU only, no lease
+    status: R38_R7_N01_N02_FULL_PREFIX_MECHANICAL_RESULT_SEE_SEMANTIC_REVIEW
+    analysis_defects_before_this_run:
+      - "ModuleNotFoundError: full_prefix_worker (isolated mode did not put the script directory on the path)"
+      - "NameError: memory_worker"
+      - "TypeError: a dictionary was passed as keyword arguments"
+      - "KeyError: generation_batch in the review binder"
+      - "NameError: PARTS"
+      - "each defect was CPU-side, burned no GPU identity and changed no generated output; every fix has a regression test"
+  - experiment_id: r38-r7-n01n02-fullprefix-derived-v3
+    source_commit: b1a342750a704660e6962b878258219809d2e515
+    kind: semantic review binding, CPU only, no lease
+    status: R38_R6_1_BOUND_SEMANTIC_REVIEW
+hypotheses:
+  - "N01: the existing N-gram prompt memory raises the paired chrF++ of un-tuned K64 (N2 against N0) and of K64 with B01@128 (N3 against N1)"
+  - "N02: a source-span memory, a direction gate or a confidence gate on K64 with B01@128 is mechanically eligible for a larger development under the R6.1 rule"
+starting_model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+adapter_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+start_checkpoint: "r38-r5-b01-train-v8 step 128, 1,632,560 bytes, adapter identity 4542212a34c3690aee2f18a88d926972d1ac33266c89c360330932146f2a4ba0"
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+panel: "the 32 screening rows of the R6.1 registration (16 my-zh, 16 zh-my); not the R7 A03 panels"
+runtime:
+  device: Tesla V100-SXM2-16GB
+  decoder: full_prefix_memory_research_path
+  runtime_check: FULL_PREFIX_RESEARCH_PATH_NO_KV_QUALIFICATION
+  tie_epsilon: 0.25
+  tie_epsilon_changed: false
+  a02_localize_batch: r38-r7-a02-localize-v2
+  a02_exact_check_batch: r38-r7-a02-exact-check-v2
+  arms:
+    N0: {uses_b01_adapter: false, memory: none, meaning: K64_BASE}
+    N1: {uses_b01_adapter: true, memory: none, meaning: K64_PLUS_B01_AT_128}
+    N2: {uses_b01_adapter: false, memory: prompt, meaning: K64_BASE_PLUS_EXISTING_NGRAM}
+    N3: {uses_b01_adapter: true, memory: prompt, meaning: K64_PLUS_B01_AT_128_PLUS_EXISTING_NGRAM}
+    S2: {uses_b01_adapter: true, memory: source, meaning: K64_PLUS_B01_AT_128_PLUS_SOURCE_MEMORY}
+    S3: {uses_b01_adapter: true, memory: direction, meaning: K64_PLUS_B01_AT_128_PLUS_DIRECTION_GATE}
+    S4: {uses_b01_adapter: true, memory: confidence, meaning: K64_PLUS_B01_AT_128_PLUS_CONFIDENCE_GATE}
+  n02_notation: "the R6.1 N02 names over these records: N0 = N1, N1 = N3, N2 = S2, N3 = S3, N4 = S4"
+memory_identity:
+  ngram_sha256: baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313
+actual_optimizer_updates: 0
+gpu_lease_minutes_total: 206.5
+scope: R38_R6_1_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY
+actual_result:
+  n01_transfer_and_interaction:
+    rows: 32
+    N1-vs-N0:
+      my-zh: {mean_paired_delta: 2.3246, improved: 5, worsened: 4, same_output: 7, decisive: "1 improvement, 0 losses"}
+      zh-my: {mean_paired_delta: 2.5849, improved: 8, worsened: 5, same_output: 3, decisive: "2 improvements, 2 losses"}
+    N2-vs-N0:
+      my-zh: {mean_paired_delta: 3.8587, improved: 2, worsened: 2, same_output: 12, decisive: "0, 0"}
+      zh-my: {mean_paired_delta: 0.7741, improved: 4, worsened: 1, same_output: 11, decisive: "0, 0"}
+    N3-vs-N1:
+      my-zh: {mean_paired_delta: 1.0367, improved: 2, worsened: 1, same_output: 13, decisive: "0, 0"}
+      zh-my: {mean_paired_delta: -0.7755, improved: 2, worsened: 4, same_output: 9, decisive: "0, 0"}
+    N3-vs-N2:
+      my-zh: {mean_paired_delta: -0.4975, improved: 5, worsened: 2, same_output: 9, decisive: "1 improvement, 0 losses"}
+      zh-my: {mean_paired_delta: 1.0352, improved: 5, worsened: 6, same_output: 4, decisive: "1 improvement, 2 losses"}
+    interaction_(N3-N1)_minus_(N2-N0): {my-zh: -2.8220, zh-my: -1.5496}
+  n02_mechanical_eligibility:
+    rule: "general arms: paired chrF++ delta not negative in both directions, positive mean, at least one decisive improvement and no decisive loss; direction-limited arms (N3, N4): exact OFF in my-zh and a positive zh-my delta with at least one decisive improvement and no decisive loss"
+    rows: 32
+    N1_prompt_ngram:
+      my-zh: {mean_paired_delta: 1.0367, improved: 2, worsened: 1, same_output: 13}
+      zh-my: {mean_paired_delta: -0.7755, improved: 2, worsened: 4, same_output: 9}
+      mechanically_eligible: false
+      failed_item: "zh-my delta is negative"
+    N2_source_memory:
+      my-zh: {mean_paired_delta: 0.4570, improved: 3, worsened: 0, same_output: 13}
+      zh-my: {mean_paired_delta: -1.1026, improved: 2, worsened: 4, same_output: 10}
+      mechanically_eligible: false
+      failed_item: "zh-my delta is negative"
+    N3_direction_gate:
+      my-zh: {mean_paired_delta: 0.0, same_output: "16 of 16 (gate off)"}
+      zh-my: {mean_paired_delta: -1.1026, improved: 2, worsened: 4, same_output: 10, decisive: "0, 0"}
+      mechanically_eligible: false
+      failed_item: "zh-my delta is not positive"
+    N4_confidence_gate:
+      my-zh: {mean_paired_delta: 0.0, same_output: "16 of 16"}
+      zh-my: {mean_paired_delta: 0.0, same_output: "16 of 16"}
+      mechanically_eligible: false
+      failed_item: "no improvement: the gate never enabled the memory"
+  gate_counts:
+    N0_N1: "memory off on all 32 rows"
+    N2_N3_S2: "memory enabled on all 32 rows"
+    S3_direction_gate: "off on my-zh (16 fallback), enabled on zh-my (16)"
+    S4_confidence_gate: "enabled on 0 rows; direction gate off on my-zh (16), confidence fallback on zh-my (16); output identical to N1 on all 32 rows"
+  row_level_identities:
+    - "S3 differs from N1 on 6 zh-my rows and on no my-zh row"
+    - "S2 and S3 have the same output on every zh-my row and differ on 3 my-zh rows"
+semantic_review:
+  reviewer: "ZCode authored review of the full-prefix outputs, 2026-12-17"
+  limitations: "One author on the 32 screening rows of the R6.1 registration; Burmese fluency is a non-native judgement; a text judged in an earlier R6.1 review keeps its class"
+  marks: 73
+  prefilled_from_earlier_r6_1_reviews_by_text_hash: 39
+  authored_in_this_round: 34
+  classes_per_16_rows: "correct / minor / major"
+  n01:
+    N0: {my-zh: "13 / 1 / 2", zh-my: "12 / 1 / 3"}
+    N1: {my-zh: "12 / 2 / 2", zh-my: "11 / 1 / 4"}
+    N2: {my-zh: "13 / 1 / 2", zh-my: "11 / 2 / 3"}
+    N3: {my-zh: "13 / 1 / 2", zh-my: "10 / 2 / 4"}
+    comparisons_recovered_minus_new:
+      N2-vs-N0: {my-zh: "0 / 0", zh-my: "0 / 1"}
+      N3-vs-N1: {my-zh: "1 / 0", zh-my: "0 / 1"}
+    zh-my_fluency_natural_awkward_broken:
+      N0: "16 / 0 / 0"
+      N1: "15 / 1 / 0"
+      N2: "16 / 0 / 0"
+      N3: "14 / 1 / 1"
+  n02:
+    N0: {my-zh: "12 / 2 / 2", zh-my: "11 / 1 / 4"}
+    N1: {my-zh: "13 / 1 / 2", zh-my: "10 / 2 / 4"}
+    N2: {my-zh: "13 / 1 / 2", zh-my: "10 / 2 / 4"}
+    N3: {my-zh: "12 / 2 / 2", zh-my: "10 / 2 / 4"}
+    N4: {my-zh: "12 / 2 / 2", zh-my: "11 / 1 / 4"}
+    selection_recovered_new_new_major:
+      N1: "1 / 1 / 0"
+      N2: "1 / 1 / 0"
+      N3: "0 / 1 / 0"
+      N4: "0 / 0 / 0"
+    zh_my_fluency_natural_awkward_broken:
+      N0: "15 / 1 / 0"
+      N1: "14 / 1 / 1"
+      N2: "14 / 2 / 0"
+      N3: "14 / 2 / 0"
+      N4: "15 / 1 / 0"
+hypothesis_outcomes:
+  n01_ngram_gain_on_un-tuned_k64: "chrF++ positive in both directions on 4 and 5 changed rows of 16 (2 improved, 2 worsened; 4 improved, 1 worsened); no robust difference, no class recovered, one new zh-my minor error; not a semantic gain"
+  n01_gain_transfers_to_b01_at_128: REFUTED
+  n01_interaction: "negative in both directions (-2.82 my-zh, -1.55 zh-my): the same memory adds less on K64 with B01@128 than on un-tuned K64"
+  n02_any_gate_eligible: REFUTED
+quality_delta:
+  N01_N2_minus_N0: "my-zh +3.8587, zh-my +0.7741 paired chrF++ on the 32 screening rows; tie-level differences only"
+  N01_N3_minus_N1: "my-zh +1.0367, zh-my -0.7755"
+  N02_all_arms: "no arm eligible; the direction gate loses 1.1026 chrF++ on zh-my"
+  severe_error_rate: "the major share never falls for a memory arm in either direction; it rises from 3 to 4 of 16 for the N-gram arm with B01@128 on zh-my (un-tuned K64: 2 and 3 of 16; with B01@128 and the N-gram: 2 and 4 of 16)"
+  gap_to_k128: "not measured here; this is the R6.1 development screen, not the R7 panel"
+positive_findings:
+  - "The full-prefix research path generated seven arms over three leases with every chain terminal and no runtime failure; it is a usable control path for memory research."
+  - "Memory gating behaves as registered: the direction gate is exactly off on my-zh, the confidence gate never fired on these 32 rows."
+  - "The existing N-gram memory changes 4 of 16 and 5 of 16 rows of un-tuned K64 and 3 of 16 and 7 of 16 rows of K64 with B01@128; every memory-against-control difference in N01 and N02 is tie-level (robust differences: 0 in all such pairs)."
+negative_findings:
+  - "No N01/N02 arm is a research candidate or adopted under the R6.1 rule; all four N02 arms fail the mechanical screen and the semantic review adds no recovery without a new error."
+  - "The N-gram gain on un-tuned K64 does not transfer to K64 with B01@128; the interaction is negative in both directions."
+  - "The direction gate and the source-span memory lower zh-my chrF++ by 1.1026 with four worsened rows against two improved."
+decision:
+  N01: COMPLETE_NEGATIVE
+  N02: COMPLETE_NEGATIVE
+  research_candidate: false
+  adopted: false
+  promotion_eligible: false
+  frozen_best_model: unchanged (B01@128)
+  original_kv_path: NOT_QUALIFIED_FOR_MEMORY_ARMS
+  tie_tolerance_changed: false
+  n03_precondition: "not met: N03 requires positive N01/N02 evidence under the R6.1 rule"
+  n04_trainable_engram: "stays closed; requires positive N02/N03 or L01 evidence"
+applicability_boundary:
+  - "Development screen on 32 rows only; nothing here is an independent quality result."
+  - "The outputs come from one full-prefix realization; they are not comparable row by row with outputs of the cached decoder."
+  - "The N-gram index is the existing R6.1 asset; no new memory was trained."
+lessons:
+  - "An analysis step under isolated mode must add its own directory to the import path; the failure came after three complete leases and cost no GPU time, but each retry was a separate queue run."
+  - "A gate that never fires is an exact copy of its control; report the enabled-row count next to the paired delta so a zero delta is read as absence of the mechanism and not as equivalence of two active arms."
+  - "A positive mean paired chrF++ with 12 or 13 unchanged rows of 16 rests on two to four rows; read robust differences and class transitions before calling it a gain."
+next_action:
+  - "N03 is not started; the R7 N line ends here unless a new memory mechanism carries a different falsifiable hypothesis."
+  - "Continue with B02 (expert-level adapters), L01 (residual loop) and the R7 baselines on the full-prefix path."
+evidence:
+  mechanical_result: docs/research/r38-r7/n01n02/actual-results-v3.json
+  semantic_review: docs/research/r38-r7/n01n02/semantic-review-v3.json
+  chain_receipts: docs/research/r38-r7/n01n02/
+  readme: docs/research/r38-r7/README.md
+  code: [scripts/r38_r7/n01/full_prefix_worker.py, scripts/r38_r7/n01/analyze_full_prefix.py, scripts/r38_r7/n01/review_full_prefix.py, scripts/r38_r6_1/analyze_memory.py]
+  v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-n01n02-fullprefix-{a,b,c}-v3 and r38-r7-n01n02-fullprefix-derived-v3 (texts and token ids stay on the V100 and Google Drive)"
