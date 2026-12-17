@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_worker.py", line 215, in worker
+    receipt = exact(args, out)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_worker.py", line 125, in exact
+    stage_one.append(dict(compare(runtime, name, adapter_kind, arm, index, MAX_STEPS),
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_worker.py", line 114, in compare
+    z = decoder.step(token)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_runtime.py", line 156, in step
+    return super().step(token)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_runtime.py", line 124, in step
+    x, keys, values = padded_decode_block(
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r7/a02/exact_runtime.py", line 81, in padded_decode_block
+    return kv_generate.post_block(post, index, x), keys, values
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-exact-v1/scripts/r38_r5/b01/kv_generate.py", line 57, in post_block
+    y = post(index, x)
+TypeError: memory_post_rows() missing 1 required positional argument: 'x'

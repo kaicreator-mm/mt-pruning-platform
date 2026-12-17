@@ -42,7 +42,7 @@ R00  Historical Evidence Reconciliation                      done
  |     |                                     |
  |     +--> A03  New Development Panels     -+               in progress
  |                                           |
- +--> A02  Memory and Teacher Runtime Recovery               localization done
+ +--> A02  Memory and Teacher Runtime Recovery               closed: not repairable
  |                                           |
  +--> B01  Expert Function and Capacity Diagnosis           pending panels
  |                                           |
@@ -97,8 +97,22 @@ prompt rows from the first MoE block onward as the batch grows. Memory addresses
 reduced-precision reductions or ordering expert accumulation changes nothing (maximum logit
 difference stays 0.2–1.1). The cached decoder therefore stays a validated research runtime only
 under the existing rule (divergence at top-2 ties of at most 0.25 in both paths), and the
-memory arms are not granted that qualification by a wider tolerance. The measurement of a
-padded decode step and the decision for N01/N02 are recorded in `a02/`.
+memory arms are not granted that qualification by a wider tolerance. Every product of the model
+also depends on the number of rows in its call (`a02/exact-check-v2.json`, blocks 1/3/15/31/47,
+2 to 256 rows against one row): with the default flags q differs from the one-row result in up
+to 1,919 elements, o by up to 3.9e-03 and the routed experts by up to 2.0e-03; without fp16
+reduced-precision reductions q becomes invariant for two or more rows but every product still
+differs from the one-row result and the routed experts stay shape dependent.
+
+**Decision.** A padded decode step does not close the gap: in 24 comparisons on the same rows
+no comparison is exact and the logit difference stays 0.27–1.05; with padding the ordinary
+`off_base` configuration itself diverges. The tie rule was not widened, no padded runtime was
+adopted, and the original cached KV path is **not qualified for any memory arm**. N01/N02 run on
+a separate full-prefix research path where every arm, controls included, is produced by one
+arithmetic realization (`scripts/r38_r7/n01/full_prefix_worker.py`); a cached-decoder output is
+never paired with a full-prefix output. The cached decoder remains the research runtime for the
+non-memory arms under its existing rule. Measured figures, the failed attempts and the lessons:
+`experience/a02-cached-full-prefix-rounding-20261217.yaml`.
 
 ## 5. Evaluation rules frozen on 2026-12-17, before any R7 quality measurement
 
@@ -150,7 +164,8 @@ gradient norms each selected expert actually received.
 | date | node | state |
 |---|---|---|
 | 2026-12-17 | R00 | `r00/history-index.yaml`: 71 indexed experiments, 15 reusable assets, 10 open hypotheses |
-| 2026-12-17 | A02 | localization complete on the real model; see `a02/` |
-| 2026-12-17 | A01/A03 | asset inventory and candidate labelling in progress |
+| 2026-12-17 | A02 | closed: cached and full-prefix are different fp16 realizations; no memory arm qualified on the cached KV path; N01/N02 moved to the full-prefix research path (`a02/`, `experience/a02-cached-full-prefix-rounding-20261217.yaml`) |
+| 2026-12-17 | N01/N02 | full-prefix generation running on the V100 (32 screening rows, seven arms) |
+| 2026-12-17 | A01/A03 | 384 OmniL2L evaluation-only candidates labelled (349 adequate, 33 questionable, 2 wrong references); panel builder next |
 
 Evidence and experience files are added under this directory as each node completes.

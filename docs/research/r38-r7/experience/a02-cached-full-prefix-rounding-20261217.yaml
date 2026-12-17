@@ -1,0 +1,150 @@
+experiment_id: r38-r7-a02-exact-check-v2
+series:
+  - experiment_id: r38-r7-a02-localize-v1
+    source_commit: dae08fb408acc8e11d9fe284baa920e326ccd165
+    chain_status: CONTROLLER_RESERVED
+    chain_note: "the receipt was never written to a terminal state because the queue unit was stopped under it"
+    outcome: TECHNICAL_FAILURE
+    reason: "The queue unit was stopped by the operator while its lease was held (acquired 08:13:16Z, no release); the worker had already crashed on a Dense projection that has no packed weights"
+    stale_lease_recovery: "recovered by the lease wrapper at 08:18:32Z (stale_lease_recovered) through the no-op batch r38-r7-a02-stale-recovery-v1"
+  - experiment_id: r38-r7-a02-localize-v2
+    source_commit: fd2116c45cef3faaa699645ff71a89b86000b132
+    chain_status: CHAIN_TERMINAL
+    lease: "acquired 08:22:00Z, released 08:43:24Z, wall 1283999 ms"
+    status: A02_LOCALIZATION_COMPLETE
+  - experiment_id: r38-r7-a02-exact-check-v1
+    source_commit: 4cd640c3f397c41e2a6268e7367c589a8b345f12
+    chain_status: CHAIN_FAILED_NO_REPLAY
+    outcome: TECHNICAL_FAILURE
+    reason: "memory_post_rows was passed without its row argument to kv_generate.post_block; the lease was released normally (acquired 08:48:59Z, released 08:50:18Z)"
+  - experiment_id: r38-r7-a02-exact-check-v2
+    source_commit: 8c01942f8ede90f399dee26597b0cd7ac5074c42
+    chain_status: CHAIN_TERMINAL
+    lease: "acquired 08:53:04Z, released 09:01:48Z, wall 524230 ms"
+    status: EXACT_RUNTIME_NOT_CLOSE_ENOUGH
+hypotheses:
+  - "The R6.1 source_base NOT_A_TIE failure is an addressing bug in the memory index (wrong suffix or wrong positions)"
+  - "It is caused by fp16 reduced-precision reductions or by expert accumulation order"
+  - "A decode step padded to the prefill row count reproduces the full-prefix logits closely enough to qualify the cached memory decoder under the unchanged tie rule"
+starting_model_sha256: a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170
+adapter_sha256: 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603
+panel_sha256: 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05
+runtime:
+  device: Tesla V100-SXM2-16GB
+  torch: 2.5.1+cu121
+  cuda: "12.1"
+  flags_at_measurement:
+    allow_fp16_reduced_precision_reduction: true
+    allow_tf32: false
+    deterministic_algorithms: false
+  tie_epsilon: 0.25
+  tie_epsilon_changed: false
+memory_identity:
+  ngram_sha256: baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313
+  kv_generate_sha256: 66ae3082283c30ed66911f20f83db1df5812cf1e6ca0f9adac68dc8d2ddb3669
+  fast_moe_sha256: 8e310167c59f8fcdc8c74d3ed692b4d8aebaa47bb63098ab57289aa8c02b1f0a
+  memory_runtime_sha256: ecedc0b44f13555cf1183d92d273ae9131d4b02b681fb02d380476991b97c54b
+  exact_runtime_sha256: 94c40adfc6d8cc3ca8dc7d66dc4a40d0273cae86943829039bd18ca1880c0321
+actual_optimizer_updates: 0
+quality_generation_requests: 0
+scope: R38_R7_DEVELOPMENT_ONLY_RUNTIME_DIAGNOSIS
+actual_check:
+  address_audit:
+    rows: 82
+    continuation_tokens: 1425
+    memory_positions_per_prompt: "4 to 175"
+    address_mismatches: {prompt: 0, source: 0}
+  reproducibility_self_check:
+    prefill_bitwise_equal_run_to_run: true
+    decode_bitwise_equal_run_to_run: true
+  traced:
+    records: 20
+    configurations: [off_base, off_recovered, prompt_base, source_base, source_recovered]
+    rows: 4
+    step_0_bitwise_equal: "20 of 20 (the prefill row agrees in both paths)"
+    first_difference: "block 0, operation q_raw, step 1, in all 20 records"
+    single_row_product_vs_cached: "bitwise equal in all 21 dives"
+    single_row_product_vs_batched_full_prefix: "10 to 16 of 2048 elements differ, largest absolute gap 1.5e-05 to 3.05e-05"
+    last_step_max_abs_logit_diff: "0.031 to 1.123"
+    argmax_unequal_steps: "1 of all compared steps"
+  candidate_runtimes:
+    reports: 32
+    exact_reports: 0
+    default: {argmax_equal_all: "7 of 8", max_abs_logit_diff: "0.250 to 1.048"}
+    no_reduced_precision_reduction: {argmax_equal_all: "8 of 8", max_abs_logit_diff: "0.172 to 1.123"}
+    ordered_expert_accumulation: {argmax_equal_all: "7 of 8", max_abs_logit_diff: "0.250 to 1.048"}
+    flag_and_ordered: {argmax_equal_all: "8 of 8", max_abs_logit_diff: "0.172 to 1.123"}
+  batch_shape_dependence:
+    blocks: [1, 3, 15, 31, 47]
+    row_counts: [2, 3, 4, 5, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256]
+    compared_against: "the 1-row product and the 256-row product"
+    default_flags:
+      elements_differing_from_1_row: {q: "13 to 1919", k: "2 to 231", v: "0 to 228", o: "8 to 904", shared: "7 to 1385", moe: "43 to 1526", router_fp32: "34 to 59"}
+      largest_gap: {q: 0.000488, k: 0.000244, v: 0.000488, o: 0.00391, shared: 0.000488, moe: 0.00195, router_fp32: 7.2e-07}
+      elements_differing_from_256_rows_at_most: {q: 2116, k: 270, v: 269, o: 1061, shared: 1485, moe: 1520, router_fp32: 62}
+    without_reduced_precision_reduction:
+      q: "identical for every row count of 2 and more"
+      elements_differing_from_256_rows_at_most: {k: 5, v: 2, o: 13, shared: 228, moe: 167, router_fp32: 62}
+      largest_gap: {o: 0.00391, moe: 0.000977, k: 0.000122, v: 6.1e-05, shared: 6.1e-05}
+      against_1_row: "every product still differs (q in 13 to 26 elements)"
+  padded_runtime:
+    modes:
+      padded_decode: {min_rows: 2, padded_experts: false}
+      padded_all_2: {min_rows: 2, padded_experts: true}
+      padded_all_8: {min_rows: 8, padded_experts: true}
+    comparisons: 24
+    steps_compared: 232
+    exact_comparisons: 0
+    max_abs_logit_diff: "0.266 to 1.050"
+    argmax_equal_all: {padded_decode: "7 of 8", padded_all_2: "6 of 8", padded_all_8: "6 of 8"}
+    first_divergences:
+      - {mode: padded_decode, configuration: source_base, row: 1, step: 15, cached_margin: 0.2421875, full_prefix_margin: 0.4140625}
+      - {mode: padded_all_2, configuration: off_base, row: 1, step: 5, cached_margin: 0.0625, full_prefix_margin: 0.203125}
+      - {mode: padded_all_2, configuration: source_base, row: 1, step: 15, cached_margin: 0.125, full_prefix_margin: 0.2109375}
+      - {mode: padded_all_8, configuration: off_base, row: 1, step: 5, cached_margin: 0.03125, full_prefix_margin: 0.203125}
+      - {mode: padded_all_8, configuration: source_base, row: 1, step: 15, cached_margin: 0.1328125, full_prefix_margin: 0.2109375}
+    qualification_run: false
+  peak_memory_mib: {localize_v2: {allocated: 14775, reserved: 15668}, exact_check_v2: {allocated: 12657, reserved: 14368}}
+root_cause: "Every fp16 product of this model rounds a row differently depending on how many rows share the call, from the first projection of block 0. A cached step (one new row plus stored keys and values) and a full-prefix pass are therefore two realizations of one model; the difference grows through the MoE blocks to logit gaps of 0.03 to 1.1 and changes the argmax only where the top-2 margin is small."
+hypothesis_outcomes:
+  addressing_bug: REFUTED
+  reduction_flag_or_accumulation_order: REFUTED
+  padded_decode_qualifies: REFUTED
+quality_results:
+  N01: "not measured here; moved to the full-prefix research path (r38-r7-n01n02-fullprefix-a/b/c-v3)"
+  N02: "not measured here; moved to the full-prefix research path"
+  quality_delta: "none; a runtime diagnosis is not a semantic result"
+positive_findings:
+  - "Memory addressing is exact on the whole development panel in both modes; the index is not the cause."
+  - "Both paths are bitwise reproducible from run to run; the discrepancy is deterministic, not noise."
+  - "The prefill row is bitwise identical in both paths; divergence begins with the first generated token."
+  - "The R6.1 failure is reproduced by the ordinary cached decoder in the same run (source_base, row 1, step 15), so the diagnosis refers to that failure and not to a new code path."
+negative_findings:
+  - "No candidate runtime makes the cached and full-prefix paths exact; the smallest logit gap is 0.266 and the tie rule of 0.25 was not widened."
+  - "The padded decode runtime is not adopted: with it the ordinary off_base configuration itself diverges (row 1, step 5), and re-running the unchanged qualification under it would be a re-roll rather than a fix."
+  - "The original cached KV path is not qualified for any memory arm."
+decision:
+  original_kv_path: NOT_QUALIFIED_FOR_MEMORY_ARMS
+  cached_decoder_for_non_memory_arms: "unchanged; still the R6.1 research runtime under its own acceptance rule"
+  n01_n02_runtime: "full-prefix research path: every arm, controls included, generated by one full-prefix realization (scripts/r38_r7/n01/full_prefix_worker.py, new batch identities, source commit 841ff103fa15ceb6c5996dd1121484b496046b9d)"
+  n01_n02_rule: "the R6.1 rule unchanged, on the 32 screening rows first"
+applicability_boundary:
+  - "Development runtime diagnosis only; no quality, memory or product claim follows from it."
+  - "Full-prefix results are not comparable with outputs of the cached decoder row by row; a paired comparison must come from one runtime."
+  - "The full-prefix path costs one forward pass per generated token and is a research path, not a delivery runtime."
+lessons:
+  - "A queue unit must not be stopped while a controller holds the lease: the wrapper is its child and the lease is left without a release record."
+  - "Bitwise run-to-run reproducibility does not imply invariance to batch shape; an equivalence check must compare the one-row path with the batched path directly."
+  - "On this model the attention projections and shared MLP are fp16 Dense modules and the routed experts are packed Banks; a tracer must read both kinds of weight."
+next_action:
+  - "Run N01/N02 on the full-prefix path and decide under the R6.1 rule."
+  - "Build every R7 generation and training path on one arithmetic per paired comparison; record the runtime in each receipt."
+evidence:
+  localize_v2_report: docs/research/r38-r7/a02/localize-v2.json
+  exact_check_v2_report: docs/research/r38-r7/a02/exact-check-v2.json
+  chain_receipts: docs/research/r38-r7/a02/
+  failed_attempt_logs: [docs/research/r38-r7/a02/localize-v1.worker_error.log, docs/research/r38-r7/a02/exact-check-v1.worker_error.log]
+  cpu_preflight: docs/research/r38-r7/a02/preflight.json
+  lease_history: docs/research/r38-r7/a02/lease-history-r7-a02.ndjson
+  readme: docs/research/r38-r7/README.md
+  v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-a02-localize-v2, r38-r7-a02-exact-check-v2 (report files byte-identical to the copies above)"

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-a02-v2/scripts/r38_r7/a02/localize_worker.py", line 648, in worker
+    receipt = worker_localize(args, out)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-a02-v2/scripts/r38_r7/a02/localize_worker.py", line 590, in worker_localize
+    traced = traced_stage(model, memory, rows, recovered, decode, experts, args.batch)
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-a02-v2/scripts/r38_r7/a02/localize_worker.py", line 553, in traced_stage
+    dives.append(dict(dive(model.blocks[first], first, record['first_op'],
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-a02-v2/scripts/r38_r7/a02/localize_worker.py", line 376, in dive
+    single = F.linear(source, weight(name))
+  File "/home/cc/.cache/mt-pruning/r38-r7-source-a02-v2/scripts/r38_r7/a02/localize_worker.py", line 371, in <lambda>
+    weight = lambda name: decode(getattr(block, name).packed, getattr(block, name).kind,
+  File "/home/cc/miniconda3/envs/voxcpm/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1931, in __getattr__
+    raise AttributeError(
+AttributeError: 'Dense' object has no attribute 'packed'
