@@ -848,6 +848,7 @@ int main(int argc, char ** argv) {
                     all.differing += row_diff.differing;
                     all.max_abs = std::max(row_diff.max_abs, all.max_abs);
                     norms.bitwise = norms.bitwise && row_norm.bitwise;
+                    norms.differing += row_norm.differing;
                     norms.max_abs = std::max(norms.max_abs, row_norm.max_abs);
                 }
                 against["_all"] = {{"logits", diff_json(all)}, {"norm", with_norms ? json(diff_json(norms)) : json()}};

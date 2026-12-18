@@ -79,7 +79,8 @@ MODULES = (
     # a low-rank gate whose weights are zero (its bias decides) and the bound L01 registered
     {'name': 'window', 'layer': 16, 'source': 14, 'rank': RANK, 'gate_rank': GATE_RANK, 'gate_bias': -2.0,
      'bound_from': ('r38-r8-l01-check-v2', 'residual_bound')})
-PROBE = {'seed': 20261219, 'down_std': WIDTH ** -0.5, 'up_std': 0.3}
+# down keeps the unit-RMS input at unit RMS; up makes the correction about a tenth of the state at most
+PROBE = {'seed': 20261219, 'down_std': WIDTH ** -0.5, 'up_std': 0.05}
 PASSES = ('off', 'zero', 'probe:15', 'probe:16', 'probe:15+16')
 ORDER = (0, 1, 0, 2, 3)                  # the first row returns after another request
 CAP = b7.CHECK_STEPS                     # 64: the step cap of the R7 decoder check
