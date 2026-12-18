@@ -85,16 +85,37 @@ def compact(checks):
     return out
 
 
+TOKEN_IDENTICAL = 'KV_CACHE_TOKEN_IDENTICAL_ON_PANEL'
+
+
+def fresh(source, receipt):
+    """The fresh passes of every pass, from the receipt of the sidecar itself: the worker receipt
+    keeps their status per pass but not the entries. A status that does not follow from the
+    entries is a reading error, not a finding."""
+    path = source / 'sidecar' / 'receipt.json'
+    if r8_common.sha256_file(path) != receipt['sidecar']['receipt_sha256']:
+        raise RuntimeError('the sidecar receipt of the batch does not match the worker receipt')
+    entries = {item['name']: [entry for row in item['rows'] for entry in row.get('recompute', [])]
+               for item in json.loads(path.read_bytes())['passes']}
+    for item in receipt['analysis']['passes']:
+        identical = bool(entries[item['name']]) and all(entry['argmax_equal'] for entry in entries[item['name']])
+        if identical != (item['cache'] == TOKEN_IDENTICAL):
+            raise RuntimeError('the cache status of %s does not follow from its fresh passes' % item['name'])
+    return entries
+
+
 def read(source, receipt):
     """The record of one terminal batch: identities, checks and the passes, without raw ids."""
     analysis = receipt['analysis']
+    entries = fresh(source, receipt)
     rows = {row['name']: row for row in receipt['rows']}
     passes = []
     for item in analysis['passes']:
         passes.append({
             'name': item['name'], 'hooked': item['hooked'], 'zero': item['zero'], 'layers': item['layers'],
             'cache': item['cache'], 'seconds': item['seconds'], 'against_off': item['against_off'],
-            'fresh_passes': sum(len(row['recompute']) for row in item['rows'] if 'recompute' in row),
+            'fresh_passes': len(entries[item['name']]),
+            'fresh_argmax_equal': sum(entry['argmax_equal'] for entry in entries[item['name']]),
             'hook': {key: item['hook'][key] for key in ('calls', 'prefill_calls', 'decode_calls', 'prefill_tokens',
                                                         'decode_tokens', 'applied', 'applied_calls',
                                                         'readback_failures', 'guarded', 'rel_min', 'rel_max')},

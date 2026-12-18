@@ -1,6 +1,7 @@
 """R38-R8 P02: the native path per module on the toy receipt of P01. Standard library only."""
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,7 +21,9 @@ SPEED = {'off': (100.0, 40.0), 'zero': (110.0, 44.0), 'probe:15': (120.0, 48.0),
 
 
 def record(failed=()):
-    item = p02.runtime.read(Path('/batch'), test_report.receipt(failed))
+    with tempfile.TemporaryDirectory() as folder:
+        worker, sidecar = test_report.toy(failed)
+        item = p02.runtime.read(test_report.batch(folder, worker, sidecar), worker)
     item['speed'] = {name: {'prefill_ms_mean': prefill, 'prefill_ms_max': prefill + 10,
                             'decode_ms_per_step_mean': decode, 'decode_ms_per_step_max': decode + 1}
                      for name, (prefill, decode) in SPEED.items()}
