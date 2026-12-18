@@ -172,6 +172,70 @@ class BaselineAnalysisTests(unittest.TestCase):
             finally:
                 analyze_baselines.ROOT = former
 
+    def test_every_arm_and_the_whole_analysis_on_toy_batches(self):
+        """The analysis of the base stage stopped on 2026-12-18 before any result existed: the
+        name of a torch row-set batch was built from its arguments in the wrong order."""
+        import json
+        import tempfile
+        from unittest import mock
+        keys = ['t%d' % index for index in range(2)]
+        rows = [dict(row(index), screen=True, panel='DEV_LONG_CONTEXT') for index in range(2)]
+        panel, preflight = {'rows': rows}, {'panel_sha256': 'p', 'scope': panels.SCOPE}
+
+        def write(path, value):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(value), encoding='utf-8')
+
+        def record(key, score):
+            return {'token_record_sha256': key, 'chrfpp': score, 'capped': False,
+                    'generated_ids_sha256': 'ids-%s-%s' % (key, score), 'generated_tokens': 5 + score,
+                    'hypothesis': 'text %s %s' % (key, score)}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            former, analyze_baselines.ROOT = analyze_baselines.ROOT, root
+
+            def terminal(name, receipt):
+                write(root / name / 'worker_receipt.json', receipt)
+                write(root / (name + '.chain_receipt.json'), {
+                    'status': 'CHAIN_TERMINAL',
+                    'worker_receipt_sha256': analyze_run.sha(root / name / 'worker_receipt.json')})
+            try:
+                for arm, base in (('T0', 10.0), ('T1', 11.0)):          # one native batch each
+                    name = 'r38-r7-a03-native-%s-v3' % arm.lower()
+                    terminal(name, {'panel_sha256': 'p', 'source_commit': 'c'})
+                    write(root / name / arm / 'records.json', [
+                        dict(record(key, base + index), finish='eos') for index, key in enumerate(keys)])
+                    write(root / name / arm / 'raw-v100-only.json',
+                          [{'text': '%s %d' % (arm, index)} for index in range(2)])
+                for arm, base in (('S0', 12.0), ('S1', 13.0)):          # the screening rows only
+                    name = 'r38-r7-a03-torch-%s-screen-v3' % arm.lower()
+                    terminal(name, {'panel_sha256': 'p', 'source_commit': 'c', 'decoder': 'full_prefix',
+                                    'row_keys': keys})
+                    write(root / name / arm / 'rows.json', [{'token_record_sha256': key} for key in keys])
+                    for index, key in enumerate(keys):
+                        write(root / name / arm / ('gen-%02d.result.json' % index), record(key, base + index))
+                found, batches = analyze_baselines.arm_records(3, 'S0', 'p', 'c')
+                self.assertEqual((sorted(found), batches), (keys, ['r38-r7-a03-torch-s0-screen-v3']))
+                self.assertEqual(found['t1']['chrfpp'], 13.0)
+                found, batches = analyze_baselines.arm_records(3, 'T1', 'p', 'c')
+                self.assertEqual((sorted(found), batches), (keys, ['r38-r7-a03-native-t1-v3']))
+                with mock.patch.object(panels, 'load_panels', return_value=(panel, preflight)):
+                    indices, compared, found, result = analyze_baselines.derive(3, 1, 'c')
+                self.assertEqual((len(indices), result['rows_compared'], result['screen_rows_compared']),
+                                 (2, 2, 2))
+                self.assertEqual(result['kvcheck']['status'], 'NOT_AVAILABLE')
+                self.assertEqual(result['paired']['S1_minus_S0']['all:my-zh']['mean_paired_delta'], 1.0)
+                self.assertEqual(result['paired']['S0_minus_T1']['all:my-zh']['mean_paired_delta'], 1.0)
+                self.assertEqual(result['paired']['S1_minus_T0']['all:my-zh']['improved'], 2)
+                self.assertEqual({arm: item['runtime'] for arm, item in result['arms'].items()},
+                                 {'S0': 'torch_full_prefix', 'S1': 'torch_full_prefix',
+                                  'T0': 'native', 'T1': 'native'})
+                self.assertEqual(found['S1'][1]['hypothesis'], 'text t1 14.0')
+                self.assertEqual(sorted(result['arms']['S0']['groups']), ['DEV_LONG_CONTEXT:my-zh'])
+            finally:
+                analyze_baselines.ROOT = former
+
 
 if __name__ == '__main__':
     unittest.main()

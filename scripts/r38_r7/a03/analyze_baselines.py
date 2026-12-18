@@ -82,7 +82,7 @@ def arm_records(version, arm, panel_sha256, source_commit):
         batches.append(batch)
         return found, batches
     for part in TORCH_PARTS:
-        batch = torch_batch(version, arm, part)
+        batch = torch_batch(arm, part, version)
         if not (ROOT / batch).with_name(batch + '.chain_receipt.json').is_file():
             continue
         source, receipt = load_chain(batch)
@@ -156,6 +156,8 @@ def system_summary(rows, found):
         for direction in panels.DIRECTIONS:
             subset = [found[i] for i, row in enumerate(rows)
                       if row['panel'] == panel and row['direction'] == direction]
+            if not subset:            # a panel and direction without a compared row has no group
+                continue
             groups['%s:%s' % (panel, direction)] = {
                 'rows': len(subset), 'chrfpp_mean': sum(r['chrfpp'] for r in subset) / len(subset),
                 'capped': sum(r['capped'] for r in subset),
