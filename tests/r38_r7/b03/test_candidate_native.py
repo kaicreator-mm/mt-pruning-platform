@@ -85,7 +85,7 @@ class CandidateWorkerTests(unittest.TestCase):
 
     def test_registration(self):
         self.assertEqual((candidate_worker.BATCHES, candidate_worker.LEASES, candidate_worker.ARMS),
-                         ({'native': 'r38-r7-b03-native-v%d'}, {'native': (170, 9900)}, ('N0', 'E1', 'B4')))
+                         ({'native': 'r38-r7-b03-native-v%d'}, {'native': (170, 9900)}, ('N0', 'E1', 'B4', 'E2')))
         self.assertLessEqual(candidate_worker.LEASES['native'][0], 180)
 
     def test_the_build_receipt_must_match_its_files(self):

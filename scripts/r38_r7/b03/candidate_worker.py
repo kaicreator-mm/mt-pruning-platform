@@ -2,9 +2,9 @@
 
 Usage:
   candidate_worker.py controller --source-commit SHA --version 1 [--max-minutes M --timeout-s S]
-  candidate_worker.py worker --source-commit SHA --version 1 [--panel-version 1] [--arms N0 E1 B4]
+  candidate_worker.py worker --source-commit SHA --version 1 [--panel-version 1] [--arms N0 E1 B4 E2]
 
-N0 is the S0 file unchanged and E1/B4 the built candidates. Each runs through the pinned
+N0 is the S0 file unchanged and E1, B4 or E2 the built candidates. Each runs through the pinned
 flex runtime of the A03 arm T1 with every expert layer on the GPU, on the SCREEN-64 rows,
 with the frozen greedy protocol: the candidate and its control share one runtime, so their
 difference is the weights alone. One no-replay batch r38-r7-b03-native-vN under the shared
@@ -35,7 +35,7 @@ PHASE = 'native'
 BATCHES = {PHASE: 'r38-r7-b03-native-v%d'}
 LEASES = {PHASE: (170, 9900)}
 CONTROL = 'N0'
-ARMS = (CONTROL, 'E1', 'B4')
+ARMS = (CONTROL, 'E1', 'B4', 'E2')
 FORWARDED = ('panel_version', 'request_timeout', 'startup_seconds')
 DEFAULTS = {'panel_version': 1, 'request_timeout': 900, 'startup_seconds': 900}
 RECORDED = ('file', 'sha256', 'bytes_compared', 'bytes_changed', 'checks', 'meaning')

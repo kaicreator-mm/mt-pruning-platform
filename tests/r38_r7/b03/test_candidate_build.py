@@ -122,7 +122,7 @@ class SwapTests(unittest.TestCase):
                 build.swap_plan(3, slot, expert, self.student, self.teacher)
 
     def test_a_bias_step_moves_one_float32(self):
-        plan = build.bias_plan(3, {'slot': 7, 'delta': 0.02}, self.student)
+        plan = build.bias_plan(3, 7, [0.02], self.student)
         bias = self.student['tensors'][LAYER + 'exp_probs_b']
         self.assertEqual(plan[0]['target'], [bias['offset'] + 28, 4])
         output, facts = self.build(plan)
@@ -132,9 +132,34 @@ class SwapTests(unittest.TestCase):
         self.assertEqual(after, struct.pack('<f', old + 0.02))
         self.assertEqual(plan[0]['bias'], [old, struct.unpack('<f', after)[0]])
         self.assertLessEqual(facts['bytes_changed'], 4)
-        for shift in ({'slot': 64, 'delta': 0.02}, {'slot': 7, 'delta': 0.0}, {'slot': -1, 'delta': 0.02}):
+        for slot, deltas in ((64, [0.02]), (7, [0.0]), (7, []), (-1, [0.02])):
             with self.assertRaises(RuntimeError):
-                build.bias_plan(3, shift, self.student)
+                build.bias_plan(3, slot, deltas, self.student)
+
+    def test_repeated_bias_steps_on_one_slot_share_one_row(self):
+        """The reading of 2026-12-18 moved one bias twice. The first build planned two rows
+        over the same four bytes, its read-back refused them and the B03 stage stopped."""
+        bias = self.student['tensors'][LAYER + 'exp_probs_b']
+        data = bytearray(self.student_path.read_bytes())
+        for slot, value in ((7, 0.5), (9, -1.25)):
+            data[bias['offset'] + 4 * slot:bias['offset'] + 4 * slot + 4] = struct.pack('<f', value)
+        self.student_path.write_bytes(data)
+        shifts = [{'slot': 7, 'expert': 7, 'delta': 0.02}, {'slot': 9, 'expert': 9, 'delta': -0.02},
+                  {'slot': 7, 'expert': 7, 'delta': 0.02}]
+        plan = build.plan_arm('B4', {}, {'layers': [{'layer': '3', 'shifts': shifts}]},
+                              self.student, self.teacher, MASK)
+        self.assertEqual(sorted((item['slot'], item['deltas']) for item in plan), [(7, [0.02, 0.02]), (9, [-0.02])])
+        output, facts = self.build(plan)
+        self.assertTrue(all(build.checks_of(plan, facts, self.student_path.stat().st_size).values()))
+        self.assertLessEqual(facts['bytes_changed'], 8)
+        after = output.read_bytes()
+        self.assertEqual(struct.unpack('<f', after[bias['offset'] + 28:bias['offset'] + 32])[0],
+                         build.moved_bias(build.moved_bias(0.5, 0.02), 0.02))
+        # two float32 steps are one ulp below the float32 nearest to 0.54: the reading added twice
+        self.assertNotEqual(struct.unpack('<f', after[bias['offset'] + 28:bias['offset'] + 32])[0],
+                            struct.unpack('<f', struct.pack('<f', 0.54))[0])
+        self.assertEqual(struct.unpack('<f', after[bias['offset'] + 36:bias['offset'] + 40])[0],
+                         struct.unpack('<f', struct.pack('<f', -1.27))[0])
 
 
 class PlanTests(unittest.TestCase):
@@ -237,6 +262,32 @@ class BuildTests(unittest.TestCase):
         self.write(self.swaps, self.bias, commit='other')
         with self.assertRaisesRegex(SystemExit, 'another commit'):
             self.run_main('another-candidate')
+
+    def test_the_directional_reading_builds_e2_from_its_swaps(self):
+        """E2 is built from the direction-specific reading exactly as E1 from the frozen one."""
+        self.write(self.swaps, dict(self.bias, proposed=False))
+        self.assertEqual(self.run_main(), 0)
+        e1 = json.loads((self.out / 'candidate.json').read_bytes())['arms']['E1']
+        folder = self.folder / (build.READINGS['zh-my'][0] % 1)
+        folder.mkdir()
+        (folder / 'actual-results.json').write_text(json.dumps({
+            'source_commit': 'abc', 'replacement_candidate': self.swaps,
+            'router_calibration': {'proposed': False, 'layers': []}}), encoding='utf-8')
+        out = 'r38-r7-b03-candidate-v2'
+        with mock.patch.object(sys, 'argv', ['candidate_build.py', out, '1', 'abc', 'zh-my']):
+            self.assertEqual(build.main(), 0)
+        facts = json.loads((self.folder / out / 'candidate.json').read_bytes())
+        self.assertEqual((sorted(facts['arms']), facts['not_proposed'], facts['reading']['target']),
+                         (['E2'], ['B4'], 'zh-my'))
+        e2 = facts['arms']['E2']
+        self.assertEqual((e2['file'], e2['sha256'], e2['bytes_changed']),
+                         (e2 and 'e2.gguf', e1['sha256'], e1['bytes_changed']))
+        self.assertTrue(all(e2['checks'].values()))
+        self.assertEqual(build.plan_arm('E2', self.swaps, {}, self.student, self.teacher, MASK),
+                         build.plan_arm('E1', self.swaps, {}, self.student, self.teacher, MASK))
+        with mock.patch.object(sys, 'argv', ['candidate_build.py', 'another', '1', 'abc', 'my-zh']):
+            with self.assertRaisesRegex(SystemExit, 'TARGET'):
+                build.main()
 
 
 if __name__ == '__main__':

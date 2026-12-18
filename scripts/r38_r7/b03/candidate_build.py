@@ -1,6 +1,10 @@
 """R38-R7 B03/B04: build the fixed-64-expert candidates of the same-state reading.
 
-Usage: candidate_build.py OUT_NAME READING_VERSION SOURCE_COMMIT
+Usage: candidate_build.py OUT_NAME READING_VERSION SOURCE_COMMIT [TARGET]
+
+TARGET names the reading: both (default), the frozen reading r38-r7-b01-same-state-derived-vN,
+or zh-my, the direction-specific reading r38-r7-b01-same-state-directional-vN of the same
+capture, whose swap candidate is E2.
 
 The reading of the B01 capture (r38-r7-b01-same-state-derived-vN) may propose, under its
 frozen rule, at most one validated swap per layer and two per model, and a router bias
@@ -10,8 +14,10 @@ calibration. This CPU step builds each proposed candidate as a GGUF:
       the router row, the routing bias and the whole expert (gate, up and down) of the deleted
       teacher expert the reading names. The model keeps its 64 physical experts and its size;
       only those rows differ (the same-state reading simulated exactly this swap);
-  B4  a byte copy of S0 in which the named routing biases move by +0.02 or -0.02.
+  B4  a byte copy of S0 in which the named routing biases move by +0.02 or -0.02 per named
+      step; the steps on one slot add and share one row of the file.
 
+  E2  the same, for the swaps the direction-specific reading of zh-my proposes.
 Nothing else is written. The build reads its output back against S0: every byte outside the
 planned rows must be the student's and every planned row must be the bytes the plan wrote.
 The native load is the first check of the native worker. Weights never leave the V100; the
@@ -40,7 +46,10 @@ ROOT = panels.ROOT
 LABEL = 'MT_PRUNING_R38_R7_B03_CANDIDATE_BUILD'
 STATUS = 'BUILT_AND_VERIFIED_ON_CPU_NATIVE_LOAD_PENDING'
 NO_CANDIDATE = 'NO_CANDIDATE_PROPOSED'
-READING = 'r38-r7-b01-same-state-derived-v%d'
+READINGS = {'both': ('r38-r7-b01-same-state-derived-v%d', 'E1'),
+            'zh-my': ('r38-r7-b01-same-state-directional-v%d', 'E2')}
+READING = READINGS['both'][0]
+SWAP_ARMS = ('E1', 'E2')
 CHUNK = 1 << 26                 # 64 MiB
 EXPERTS, TEACHER_EXPERTS = 64, 128
 SWAPS_PER_MODEL = 2
@@ -48,6 +57,7 @@ SWAP_TENSORS = ('ffn_gate_exps.weight', 'ffn_up_exps.weight', 'ffn_down_exps.wei
                 'ffn_gate_inp.weight', 'exp_probs_b')
 BIAS_TENSOR = 'exp_probs_b'
 ARMS = {'E1': 'K64_FIXED_64_WITH_VALIDATED_EXPERT_REPLACEMENT',
+        'E2': 'K64_FIXED_64_WITH_VALIDATED_DIRECTIONAL_EXPERT_REPLACEMENT',
         'B4': 'K64_FIXED_64_WITH_CALIBRATED_ROUTER_BIAS'}
 
 
@@ -125,16 +135,17 @@ def swap_plan(layer, slot, expert, student, teacher):
     return plan
 
 
-def bias_plan(layer, shift, student):
-    """The four bytes one bias step writes; its value is filled in when the old bias is read."""
+def bias_plan(layer, slot, deltas, student):
+    """The four bytes the bias steps on one slot write; the value is filled in when the old
+    bias is read. Every step of the reading on one slot shares this one row."""
     name = 'blk.%d.%s' % (int(layer), BIAS_TENSOR)
     tensor = student['tensors'].get(name)
     if tensor is None or tensor['kind'] != 'F32' or tensor['shape'] != [EXPERTS]:
         raise RuntimeError('not an F32 bias of 64 experts: %s' % name)
-    if not 0 <= shift['slot'] < EXPERTS or not shift['delta']:
+    if not 0 <= slot < EXPERTS or not deltas or any(not delta for delta in deltas):
         raise RuntimeError('bias step outside the model')
-    return [{'tensor': name, 'slot': shift['slot'], 'delta': float(shift['delta']),
-             'target': row_range(student, name, shift['slot'], EXPERTS)}]
+    return [{'tensor': name, 'slot': slot, 'deltas': [float(delta) for delta in deltas],
+             'target': row_range(student, name, slot, EXPERTS)}]
 
 
 def read_at(handle, span):
@@ -145,18 +156,27 @@ def read_at(handle, span):
     return data
 
 
+def float32(value):
+    """The float32 nearest to `value`."""
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
 def moved_bias(old, delta):
-    """The float32 nearest to the float32 bias `old` plus `delta`."""
-    return struct.unpack('<f', struct.pack('<f', old + delta))[0]
+    """The float32 nearest to the float32 bias `old` plus one step, both taken in float32 as
+    the reading added them."""
+    return float32(old + float32(delta))
 
 
 def expected(item, student, teacher):
-    """The bytes one planned row must hold: the teacher's row, or the moved bias."""
+    """The bytes one planned row must hold: the teacher's row, or the bias after its steps."""
     if 'source' in item:
         return read_at(teacher, item['source'])
-    old = struct.unpack('<f', read_at(student, item['target']))[0]
-    item['bias'] = [old, moved_bias(old, item['delta'])]
-    return struct.pack('<f', item['bias'][1])
+    moved = struct.unpack('<f', read_at(student, item['target']))[0]
+    item['bias'] = [moved]
+    for delta in item['deltas']:
+        moved = moved_bias(moved, delta)
+        item['bias'].append(moved)
+    return struct.pack('<f', moved)
 
 
 def apply(student_path, teacher_path, output_path, plan):
@@ -207,7 +227,7 @@ def verify(student_path, teacher_path, output_path, plan):
 def plan_arm(arm, swaps, bias, student, teacher, mask):
     """The rows one candidate writes, checked against the retained-expert mask."""
     plan, layers = [], []
-    if arm == 'E1':
+    if arm in SWAP_ARMS:
         if len(swaps['layers']) > SWAPS_PER_MODEL:
             raise RuntimeError('the reading names more than two swaps')
         for item in swaps['layers']:
@@ -222,13 +242,16 @@ def plan_arm(arm, swaps, bias, student, teacher, mask):
                 raise RuntimeError('the swapped-in expert is retained, not deleted')
             plan += swap_plan(item['layer'], item['slot'], item['expert'], student, teacher)
     else:
+        steps = {}                                      # every step on one slot shares one row
         for layer in bias['layers']:
             for shift in layer['shifts']:
                 if not 0 <= shift['slot'] < EXPERTS:
                     raise RuntimeError('bias step outside the model')
                 if mask[int(layer['layer'])][shift['slot']] != shift['expert']:
                     raise RuntimeError('the bias step names another retained expert')
-                plan += bias_plan(layer['layer'], shift, student)
+                steps.setdefault((int(layer['layer']), shift['slot']), []).append(shift['delta'])
+        for (layer, slot), deltas in steps.items():
+            plan += bias_plan(layer, slot, deltas, student)
     return plan
 
 
@@ -246,20 +269,22 @@ def checks_of(plan, facts, student_bytes):
         'gguf_bytes_changed': facts['bytes_changed'] > 0}
 
 
-def build(out_name, reading_version, source_commit):
+def build(out_name, reading_version, source_commit, target='both'):
     """Build every proposed candidate of one reading into a new directory."""
-    reading_dir = READING % reading_version
+    template, swap_arm = READINGS[target]
+    reading_dir = template % reading_version
     reading_path = ROOT / reading_dir / 'actual-results.json'
     reading = json.loads(reading_path.read_bytes())
     if reading['source_commit'] != source_commit:
         raise SystemExit('the reading belongs to another commit')
     swaps, bias = reading['replacement_candidate'], reading['router_calibration']
-    proposed = [arm for arm, flag in (('E1', swaps['proposed']), ('B4', bias['proposed'])) if flag]
+    proposed = [arm for arm, flag in ((swap_arm, swaps['proposed']), ('B4', bias['proposed'])) if flag]
     summary = {'label': LABEL, 'reading': {'directory': reading_dir, 'version': reading_version,
+                                           'target': target,
                                            'sha256': common.mw.l02_worker.sha256_file(reading_path),
                                            'source_commit': source_commit},
                'replacement_candidate': swaps, 'router_calibration': bias,
-               'not_proposed': [arm for arm in ARMS if arm not in proposed]}
+               'not_proposed': [arm for arm in (swap_arm, 'B4') if arm not in proposed]}
     if not proposed:
         return dict(summary, status=NO_CANDIDATE)
     out = ROOT / out_name
@@ -299,11 +324,11 @@ def build(out_name, reading_version, source_commit):
 
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5) or (len(sys.argv) == 5 and sys.argv[4] not in READINGS):
         raise SystemExit(__doc__)
     if (ROOT / sys.argv[1]).exists():
         raise SystemExit('output exists; no replay')
-    result = build(sys.argv[1], int(sys.argv[2]), sys.argv[3])
+    result = build(sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) == 5 else 'both')
     if result['status'] == STATUS:
         common.mw.write_new(ROOT / sys.argv[1] / 'candidate.json', result)
     print(json.dumps({k: v for k, v in result.items() if k != 'arms'}, sort_keys=True, indent=1))

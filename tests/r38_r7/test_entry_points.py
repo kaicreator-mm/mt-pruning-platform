@@ -34,6 +34,7 @@ ENTRIES = (
     'scripts/r38_r7/a03/review_panel.py',
     'scripts/r38_r7/a03/baseline_worker.py',
     'scripts/r38_r7/b01/same_state_analyze.py',
+    'scripts/r38_r7/b01/same_state_direction.py',
     'scripts/r38_r7/b01/same_state_worker.py',
     'scripts/r38_r7/b02/b02_analyze.py',
     'scripts/r38_r7/b02/review_screen.py',
@@ -96,6 +97,8 @@ QUEUE_COMMANDS = (
      '--phase generate --version 2 --train-version 4 --check-version 2 --grouped'
      ' --arms L0 L1 L3@32 L3@64 L4@32 L4@64', 'r38-r7-l01-generate-v2'),
     ('b03/candidate_worker.py', '--phase native --version 1', 'r38-r7-b03-native-v1'),
+    ('b03/candidate_worker.py', '--phase native --version 2', 'r38-r7-b03-native-v2'),
+    ('b03/candidate_worker.py', '--phase native --version 3', 'r38-r7-b03-native-v3'),
     ('n01/full_prefix_worker.py',
      '--part c --version 3 --panel-version 1 --start-batch r38-r5-b01-train-v8 --start-step 128'
      ' --reuse-batch r38-r7-n01n02-fullprefix-a-v3 --grouped', 'r38-r7-n01n02-fullprefix-c-v3'),
@@ -162,7 +165,7 @@ class QueueCommandTests(unittest.TestCase):
                                            ['--phase', 'generate', '--version', '1', '--arms', 'F0', 'F2@64'])
 
 
-WORKERS = ('a03/baseline_worker.py', 'b01/same_state_worker.py', 'b02/b02_worker.py', 'b02/routed_tokens.py',
+WORKERS = ('a03/baseline_worker.py', 'b01/same_state_worker.py', 'b01/same_state_direction.py', 'b02/b02_worker.py', 'b02/routed_tokens.py',
            'l01/l01_worker.py', 'b03/candidate_worker.py', 'b03/candidate_build.py',
            'b03/candidate_analyze.py',
            'n01/full_prefix_worker.py', 'n01/analyze_full_prefix.py', 'a03/analyze_baselines.py',

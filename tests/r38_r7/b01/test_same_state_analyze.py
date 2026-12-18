@@ -14,6 +14,7 @@ except ImportError:
     np = None
 
 import same_state_analyze as analysis
+import same_state_direction as direction
 
 POSITIONS, WIDTH = 24, 8
 
@@ -44,6 +45,27 @@ def synthetic(kind):
     meta = [{'row': '%064d' % (index * 3 + (0 if index % 2 else 1)), 'direction': 'my-zh' if index % 2 else 'zh-my',
              'pool': 'p%d' % (index % 3), 'positions': list(range(4)),
              'predicts_response': [False, False, True, True]} for index in range(6)]
+    return floats, mask, meta
+
+
+def directional():
+    """A toy capture in which one deleted expert matters in zh-my positions only: every expert
+    output is a common vector plus small noise; the teacher selects experts 1 to 8 in my-zh and
+    expert 64 with experts 1 to 7 in zh-my; K64 selects slots 1 to 8 and never slot 0."""
+    mask = list(range(64))
+    Ps = np.full((POSITIONS, 64), 0.20, np.float32)
+    Ps[:, 0], Ps[:, 1:9] = 0.01, 0.21
+    Pt = np.full((POSITIONS, 128), 0.05, np.float32)
+    meta = [{'row': '%064d' % (index * 3 + (0 if index % 2 else 1)), 'direction': 'my-zh' if index % 2 else 'zh-my',
+             'pool': 'p%d' % (index % 3), 'positions': list(range(4)),
+             'predicts_response': [False, False, True, True]} for index in range(6)]
+    zh = np.repeat([m['direction'] == 'zh-my' for m in meta], 4)
+    Pt[zh, 1:8], Pt[zh, 64], Pt[~zh, 1:9] = 0.10, 0.90, 0.10
+    noise = np.random.default_rng(1).normal(size=(128, POSITIONS, WIDTH)).astype(np.float32) * 0.1
+    Yt = noise + np.ones(WIDTH, np.float32)
+    zeros = lambda n: np.zeros(n, np.float32)
+    floats = {'Ps': Ps, 'Pt': Pt, 'Ys': Yt[:64].copy(), 'Yt': Yt, 'Ws': zeros((64, WIDTH)), 'bs': zeros(64),
+              'Wt': zeros((128, WIDTH)), 'bt': zeros(128)}
     return floats, mask, meta
 
 
@@ -138,11 +160,33 @@ class SameStateReadingTests(unittest.TestCase):
 
 
 @unittest.skipUnless(np is not None, 'numpy not installed')
+class DirectionalReadingTests(unittest.TestCase):
+    """The reading registered for zh-my on a capture where one deleted expert matters in
+    zh-my only: the rule for both directions proposes nothing, this one a swap."""
+
+    def test_the_both_direction_rule_proposes_nothing_and_the_directional_rule_a_swap(self):
+        floats, mask, meta = directional()
+        layer, select = read(floats, mask, meta)
+        self.assertLess(layer.error(layer.arms['student'], select['validation']['my-zh']), 0.01)
+        self.assertGreater(layer.error(layer.arms['student'], select['validation']['zh-my']), 0.03)
+        self.assertIsNone(analysis.swap_search(layer, select)['proposal'])
+        swaps = direction.swap_search(layer, select)
+        self.assertEqual((swaps['evaluated'], swaps['target']), (64 * 64, 'zh-my'))
+        proposal = swaps['proposal']
+        self.assertEqual(proposal['expert'], 64)
+        self.assertEqual(proposal['retained_expert'], proposal['slot'])        # the mask is the identity
+        self.assertGreaterEqual(proposal['validation_gain']['zh-my'], direction.MIN_GAIN)
+        self.assertLessEqual(proposal['validation_error']['my-zh'], 0.0)      # a zero error may not rise
+        self.assertIn(proposal['slot'], [0] + list(range(9, 64)))   # a slot K64 never selects
+        self.assertTrue(all(item['expert'] == 64 for item in swaps['best_fit']))
+
+
+@unittest.skipUnless(np is not None, 'numpy not installed')
 class SameStateDeriveTests(unittest.TestCase):
     """The whole reading on a toy capture batch laid out as the worker writes it: the analysis
     steps of 2026-12-18 that stopped had never read a batch through their own file paths."""
 
-    def capture(self, root):
+    def capture(self, root, toy=None):
         import contextlib
         import io
         import json
@@ -150,7 +194,7 @@ class SameStateDeriveTests(unittest.TestCase):
         import common
         source = root / 'r38-r7-b01-same-state-v1'
         source.mkdir()
-        floats, mask, meta = synthetic('swap')
+        floats, mask, meta = toy() if toy else synthetic('swap')
         (source / 'positions.json').write_text(json.dumps({'per_row': [4, 4], 'rows': meta}), encoding='utf-8')
         sha = common.mw.l02_worker.sha256_file
         layers = {}
@@ -171,9 +215,9 @@ class SameStateDeriveTests(unittest.TestCase):
             'status': 'CHAIN_TERMINAL', 'batch': 'r38-r7-b01-same-state-v1', 'source_commit': 'c',
             'worker_receipt_sha256': sha(source / 'worker_receipt.json')}), encoding='utf-8')
 
-        def run(*args):
+        def run(function, *args):
             with contextlib.redirect_stdout(io.StringIO()):       # the reading prints one line per layer
-                return analysis.derive(*args)
+                return function(*args)
         return source, floats, run
 
     def test_the_whole_reading_runs_on_a_toy_capture(self):
@@ -184,7 +228,7 @@ class SameStateDeriveTests(unittest.TestCase):
             root = Path(folder)
             with mock.patch.object(common.mw, 'ROOT', root):
                 source, floats, run = self.capture(root)
-                result, layers = run(1, 'c')
+                result, layers = run(analysis.derive, 1, 'c')
                 self.assertEqual((result['status'], result['batch'], result['rows'], result['positions']), (
                     analysis.STATUS, 'r38-r7-b01-same-state-v1', 6, 24))
                 self.assertEqual(sorted(result['layers']), ['15', '3', '31', '8'])
@@ -194,10 +238,33 @@ class SameStateDeriveTests(unittest.TestCase):
                                     for item in result['replacement_candidate']['layers']))
                 self.assertFalse(result['router_calibration']['proposed'])
                 with self.assertRaisesRegex(SystemExit, 'another commit'):
-                    run(1, 'other')
+                    run(analysis.derive, 1, 'other')
                 np.save(source / 'layer-03-Pt.npy', floats['Pt'] * 0.5)
                 with self.assertRaisesRegex(SystemExit, 'array drift'):
-                    run(1, 'c')
+                    run(analysis.derive, 1, 'c')
+
+    def test_the_directional_reading_runs_on_a_toy_capture(self):
+        import tempfile
+        from unittest import mock
+        import common
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with mock.patch.object(common.mw, 'ROOT', root):
+                source, floats, run = self.capture(root, directional)
+                result, layers = run(direction.derive, 1, 'c')
+                self.assertEqual((result['status'], result['target'], result['batch'], result['rows']),
+                                 (direction.STATUS, 'zh-my', 'r38-r7-b01-same-state-v1', 6))
+                self.assertEqual(result['thresholds']['per_model'], 2)
+                self.assertTrue(result['replacement_candidate']['proposed'])
+                self.assertTrue(all(item['expert'] == 64 and item['slot'] in [0] + list(range(9, 64))
+                                    for item in result['replacement_candidate']['layers']), result['replacement_candidate'])
+                self.assertEqual(len(result['replacement_candidate']['layers']), 2)    # four toy layers pass, two are kept
+                self.assertFalse(result['router_calibration']['proposed'])
+                with self.assertRaisesRegex(SystemExit, 'another commit'):
+                    run(direction.derive, 1, 'other')
+                np.save(source / 'layer-03-Pt.npy', floats['Pt'] * 0.5)
+                with self.assertRaisesRegex(SystemExit, 'array drift'):
+                    run(direction.derive, 1, 'c')
 
 
 if __name__ == '__main__':
