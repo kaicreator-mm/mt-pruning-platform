@@ -1,0 +1,54 @@
+{
+ "arms": [
+  "S0",
+  "static memory",
+  "equal-parameter adapter without memory",
+  "new trainable memory"
+ ],
+ "checks": [
+  {
+   "detail": "N01 N01_NO_RETRIEVAL_GAIN; N02 releases no direction",
+   "name": "n01_status_agrees",
+   "ok": true
+  },
+  {
+   "detail": "the N01 reading passed its identity checks",
+   "name": "n01_checks_passed",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "closed": {
+  "my-zh": {
+   "grapheme": "N01_NO_GAIN_ON_DEV_PROBE",
+   "phrase": "N01_CLOSED_ON_CAL",
+   "token": "N01_NO_GAIN_ON_DEV_PROBE"
+  },
+  "zh-my": {
+   "grapheme": "N01_NO_GAIN_ON_DEV_PROBE",
+   "phrase": "N01_CLOSED_ON_CAL",
+   "token": "N01_CLOSED_ON_CAL"
+  }
+ },
+ "code_commit": "dd35fb73bf223d2008df3f21d6f3b6b8840484bb",
+ "coverage_sha256": "390787f3bb8759967dc1ac28422ae7462cc702f751e9cd048603454d8a9029cd",
+ "directions": [],
+ "n01_status": "N01_NO_RETRIEVAL_GAIN",
+ "negative_findings": [
+  "N01 my-zh: grapheme N01_NO_GAIN_ON_DEV_PROBE, phrase N01_CLOSED_ON_CAL, token N01_NO_GAIN_ON_DEV_PROBE",
+  "N01 zh-my: grapheme N01_NO_GAIN_ON_DEV_PROBE, phrase N01_CLOSED_ON_CAL, token N01_CLOSED_ON_CAL"
+ ],
+ "next_action": "no new Engram is trained in this round; the comparison of S0, static memory, the equal-parameter adapter and the new memory is not run",
+ "node": "N02",
+ "positive_findings": [
+  "the release rule was applied to a complete N01 reading; no direction is released"
+ ],
+ "promotion_eligible": false,
+ "reason": "no direction has a key family that passes the registered rule of N01 on dev_probe; the memory branch of this round ends without a trainable signal",
+ "root_cause": "N01 measured no retrieval gain on dev_probe: the index is right when it fires but covers 3.6 to 4.8 percent of the source units of an unseen family, below the gate of five percent",
+ "rule": "N02 runs after N01: the new Engram is trained only for a direction whose retrieval gain is verified on dev_probe (README N01 -> N02)",
+ "schema": "R38-R8-N02-RELEASE-v1",
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "status": "N02_NOT_RELEASED_NO_RETRIEVAL_GAIN",
+ "written_at_utc": "2026-12-18T18:51:02Z"
+}

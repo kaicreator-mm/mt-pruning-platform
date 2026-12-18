@@ -1,0 +1,21 @@
+experiment_id: "r38-r8-n02-release-20261219"
+hypothesis: "A direction with a verified retrieval gain can carry a new trainable memory"
+historical_basis: "N02 runs after N01: the new Engram is trained only for a direction whose retrieval gain is verified on dev_probe (README N01 -> N02); N01 closed every direction by the coverage of its index"
+code_commit: "dd35fb73bf223d2008df3f21d6f3b6b8840484bb"
+model_identity: "none loaded; no memory is built or trained in this round"
+data_identity: "the N01 record 390787f3bb8759967dc1ac28422ae7462cc702f751e9cd048603454d8a9029cd over the A02 assignment db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the release rule was applied to a complete N01 reading; no direction is released"
+negative_findings:
+  - "N01 my-zh: grapheme N01_NO_GAIN_ON_DEV_PROBE, phrase N01_CLOSED_ON_CAL, token N01_NO_GAIN_ON_DEV_PROBE"
+  - "N01 zh-my: grapheme N01_NO_GAIN_ON_DEV_PROBE, phrase N01_CLOSED_ON_CAL, token N01_CLOSED_ON_CAL"
+root_cause: "N01 measured no retrieval gain on dev_probe: the index is right when it fires but covers 3.6 to 4.8 percent of the source units of an unseen family, below the gate of five percent"
+remaining_uncertainty: "a memory keyed otherwise than by literal source tokens, clusters or phrases is not measured by N01 and is not excluded by this record; it would need its own registration and a reading of its own"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the record names the N01 verdict of every cell; a later round with a larger fit corpus starts from the N01 registration and its raw tables"
+next_action: "no new Engram is trained in this round; the comparison of S0, static memory, the equal-parameter adapter and the new memory is not run"
+scope: "R38_R8_RELEASE_RECORD_NOT_A_QUALITY_RESULT"
