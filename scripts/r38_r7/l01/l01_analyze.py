@@ -61,7 +61,7 @@ def derive(version, panel_version, source_commit=None):
         results[name] = {'control': 'L0', 'controls': list(paired), 'paired': paired['L0'], 'against': paired,
                          'mean_paired_delta': deltas['L0'], 'mean_paired_delta_by_control': deltas,
                          'screen_chrf_not_negative': all(v >= 0 for v in deltas.values())}
-    return {'status': STATUS, 'scope': panels.SCOPE, 'panel_sha256': preflight['panel_sha256'],
+    return {'status': STATUS, 'stage': 'L01', 'scope': panels.SCOPE, 'panel_sha256': preflight['panel_sha256'],
             'rows': len(rows), 'direction': DIRECTION, 'arms': list(GENERATED), 'results': results,
             'bootstrap': {'resamples': analyze_baselines.RESAMPLES, 'seed': analyze_baselines.SEED,
                           'unit': 'semantic family'},

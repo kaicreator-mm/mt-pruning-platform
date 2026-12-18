@@ -1,0 +1,27 @@
+experiment_id: r38-r7-l01-loop-screen-20261218
+hypothesis: "A gated residual loop after one extra visit of blocks 15 and 16, trained on 128 my-zh rows, improves my-zh translation against the un-tuned base and against its matched direct adapter"
+historical_basis: "R6.1 L01 admitted one window, W15_16 for my-zh; the R7 registration of 2026-12-17 added the bare loop L1 and the matched direct adapter L3 as controls; the first registration and two runtime defects were corrected before any training update (experience/l01-registration-defect-20261218.yaml, l01-output-norm-defect-20261218.yaml, l01-training-device-mismatch-20261218.yaml)"
+code_commit: "training and generation ed73536ba4843ac1d13ee5c2ebcc867be810a2b9 (r38-r7-source-fix-v9); analysis by the same queue, review bound from f5177c4cba0ae6f54387c184919c8a0c104d310b"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64); loop module of 67,584 parameters (adapter rank 8, gate rank 8) at W15_16; L4 identities 1739134af46d (32) and 971794339f73 (64), L3 c21de064fa22 (32) and a037568cde81 (64)"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878, the 128 my-zh rows of the B02 plan in the same order (64 updates of two rows); generation on the 32 my-zh rows of SCREEN-64"
+actual_training_updates: "64 per arm (L4 and L3), 128 in total"
+actual_training_tokens: "3,864 supervised my-zh tokens per arm"
+checkpoint_identity: "L4 032.pt sha256 8595f1c2fe71847820480961b5f52f4cd4ba5fcc061df2b7d66093d3f3700dd4 and 064.pt bc9344a610e57145162e41ac4f2426a027c1bde2c9d65f299868711b7562fbd6; L3 032.pt 7424331ffd32 and 064.pt 7af9548758f5; every checkpoint verified by a fresh reload"
+actual_generation: "r38-r7-l01-generate-v2: L0, L1, L3@32, L3@64, L4@32 and L4@64 on the 32 my-zh screen rows, full prefix, 5,533 lease seconds"
+positive_findings:
+  - "The zero module keeps the base bitwise and the base of the loop runtime is the plain path (check v2); L0 reproduces the 32 my-zh outputs of the A03 S0 batch by hash"
+  - "The loop trains without harm: at 32 updates L4 leaves 27 of 32 outputs identical to the base and meets the screen criterion formally (paired chrF++ +0.0103, family bootstrap -0.11 to +0.15; no new error, no new major error)"
+  - "The controls behave as designed: the bare loop L1, the extra visit without a learned correction, changes 18 of 32 outputs, lowers my-zh by 2.2652 chrF++ against the base and turns three correct rows into minor errors (22 / 7 / 3 against 25 / 4 / 3); the gated loop stays at the base"
+  - "The training is cheap: 64 updates of two rows in 779 s (L4) and 795 s (L3), peak 12,680 MiB"
+negative_findings:
+  - "The loop is almost inert: the gate stays at its initial value (mean 0.018 on response positions) and the added residual is 0.16 percent of the RMS of h1 at 32 updates and 0.28 percent at 64, under a bound of 14.6 percent; the fit probe loss falls from 3.1374 to 3.1239 (L4) and 3.1189 (L3)"
+  - "No arm recovers an error of the base: L4@32, L4@64, L3@32 and L3@64 change 5 to 8 outputs of 32 each and recover none of the seven errors of the base; no arm adds an error"
+  - "L4 at 64 updates is below the base (paired chrF++ -0.3071, -0.96 to +0.03) and below its direct twin (-0.2414); L3 at 64 turns one major error into a minor one but is below the base in chrF++ (-0.0657)"
+  - "Against the direct twin at the same checkpoint the loop is tie-level (+0.0426 at 32 updates on one changed pair, -0.2414 at 64): the extra visit adds nothing measurable at this budget"
+  - "The screen covers my-zh only; zh-my is not admitted for this window, so step 2 of the gate, which needs both directions, was never reachable for this registration without new generation"
+root_cause: "A gate that starts closed (bias -4) under a bound residual, trained for 64 updates on two rows per update, stays too small to change the output; nothing in the data or the schedule opens it"
+remaining_uncertainty: "Whether a larger initial gate, a longer schedule or a zh-my window would move the output is not measured; none is run, by the rule against blind extension"
+resource_usage: "check v2 162 s, training 798 s (L4) and 816 s (L3), generation 5,533 s; about 122 lease minutes; peak 12,680 MiB in training; review of 26 new outputs, 40 marks inherited by text hash"
+reuse_value: "The loop runtime, the matched controls and the end-to-end analysis are reusable for a loop with a different gate or budget; the bare loop shows that a second visit without a learned correction costs 2.27 chrF++ on these rows"
+next_action: "L4@32 met the screen criterion as a near-identical copy of its control with zero recoveries. The full panel is not run for it: step 2 needs a net recovery, the full panel would cost about 11 GPU hours and a review of about 150 outputs for a candidate that differs from its control on 5 rows, and the L5 rule forbids adoption before a compute-matched control is registered. L01 is closed for this round with its numbers; nothing is adopted"
+scope: R38_R7_SCREEN_MET_WITHOUT_EFFECT_NOT_ADVANCED

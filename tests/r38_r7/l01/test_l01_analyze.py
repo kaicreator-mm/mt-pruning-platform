@@ -75,6 +75,7 @@ class L01AnalysisTests(unittest.TestCase):
         self.assertEqual((result['rows'], result['direction'], list(arms)), (
             32, 'my-zh', list(l01_worker.GENERATED)))
         self.assertEqual([row['direction'] for row in rows], ['my-zh'] * 32)
+        self.assertEqual(result['stage'], 'L01')
         read = result['results']
         self.assertEqual(sorted(read), ['L3@32', 'L3@64', 'L4@32', 'L4@64'])
         self.assertEqual([read[name]['screen_chrf_not_negative'] for name in (
@@ -93,6 +94,31 @@ class L01AnalysisTests(unittest.TestCase):
                          l01_worker.GENERATED[:2], self.rows, 'commit')
         with self.assertRaisesRegex(SystemExit, 'exactly the registered arms'):
             l01_analyze.derive(3, 1, 'commit')
+
+    def test_the_bound_review_is_labelled_for_its_stage(self):
+        """The review of the real v2 result was bound before the result named its stage, and
+        the binder labelled it B02."""
+        import review_screen
+        result, rows, _ = l01_analyze.derive(2, 1, 'commit')
+        judgments, bound_rows = [], []
+        for index, row in enumerate(rows):
+            systems, marks = {}, {}
+            for arm in l01_analyze.GENERATED:
+                changed = arm == 'L4@32' and index == 0
+                text = 'the output of L4@32 on %s' % row['group'] if changed else 'base %d' % index
+                systems[arm] = {'hypothesis_sha256': review_screen.textutil.sha(text)}
+                marks[arm] = ({'class': 'major', 'facts': 'lost', 'note': 'toy', 'fluency': None} if changed
+                               else {'same_as': 'L0'} if arm != 'L0'
+                               else {'class': 'correct', 'facts': 'kept', 'note': 'toy', 'fluency': None})
+            key = '%012d' % index + row['token_record_sha256'][12:]     # a distinct twelve-character key
+            bound_rows.append(dict(row, token_record_sha256=key, index=index,
+                                   family=row['semantic_family'], systems=systems))
+            judgments.append({'key': key[:12], 'systems': marks})
+        review = review_screen.bind({'rows': judgments, 'reviewer': 'toy', 'limitations': 'toy'},
+                                    dict(result, rows=bound_rows, scores={arm: {} for arm in l01_analyze.GENERATED}))
+        self.assertEqual(review['status'], 'R38_R7_L01_BOUND_SEMANTIC_SCREEN')
+        self.assertEqual((review['screens']['L4@32']['new_major_errors'],
+                          review['screens']['L4@32']['recovered_errors']), (1, 0))
 
 
 if __name__ == '__main__':
