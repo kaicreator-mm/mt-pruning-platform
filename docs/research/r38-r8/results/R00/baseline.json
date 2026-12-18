@@ -1,0 +1,1774 @@
+{
+ "branch_assets": {
+  "A": [
+   {
+    "asset": "same-state capture of layers 3, 8, 15, 31 (2048 positions)",
+    "basis": "every array equals the capture receipt",
+    "state": "PRESENT"
+   },
+   {
+    "asset": "Drive archive of the capture",
+    "basis": "the remote object has the md5 R7 recorded beside the plan sha256",
+    "state": "BOUND_BY_MD5"
+   }
+  ],
+  "B": [
+   {
+    "asset": "four-layer statistics of R7",
+    "basis": "the same capture",
+    "state": "PRESENT"
+   },
+   {
+    "asset": "the other 43 MoE layers",
+    "node": "B01",
+    "state": "TO_CAPTURE"
+   },
+   {
+    "asset": "per-layer teacher tensors streamed to the GPU beside K64",
+    "basis": "scripts/r38_r7/b01/same_state_worker.py loads one teacher layer at a time",
+    "state": "REUSABLE"
+   }
+  ],
+  "D": [
+   {
+    "asset": "fit, cal and dev_probe lists",
+    "node": "A02",
+    "state": "TO_MAKE"
+   },
+   {
+    "asset": "CPU numpy for the offline fits",
+    "basis": {
+     "numpy": "2.5.5",
+     "path": "/home/cc/venvs/mt-pruning-cuda/bin/python",
+     "torch": "2.10.0+cpu",
+     "version": "3.13.18"
+    },
+    "state": "PRESENT"
+   },
+   {
+    "asset": "R32-style linear compensation anchor",
+    "basis": "history-index.yaml; read by D01 before it registers its anchors",
+    "state": "HISTORY"
+   }
+  ],
+  "L": [
+   {
+    "asset": "W15_16 loop runtime and its controls",
+    "basis": "scripts/r38_r7/l01/",
+    "state": "REUSABLE"
+   },
+   {
+    "asset": "L5, the compute-matched non-recurrent control",
+    "node": "L01",
+    "state": "TO_REGISTER"
+   },
+   {
+    "asset": "a verified teacher-state cache",
+    "basis": "no R7 batch produced one; L02 needs its own teacher-state identity and alignment check",
+    "state": "ABSENT"
+   }
+  ],
+  "N": [
+   {
+    "asset": "R6.1 grapheme and memory modules",
+    "basis": "scripts/r38_r6_1/grapheme_memory.py, memory_runtime.py, memory_policy.py",
+    "state": "REUSABLE"
+   },
+   {
+    "asset": "a new index from fit rows only",
+    "node": "N01",
+    "state": "TO_MAKE"
+   },
+   {
+    "asset": "the old M02 index (fitted on 12 rows)",
+    "basis": "R7 N01/N02 negative",
+    "state": "HISTORY_NOT_REUSED"
+   }
+  ],
+  "P": [
+   {
+    "asset": "native K64 under the flex runtime",
+    "basis": {
+     "bytes": 16656,
+     "exists": true,
+     "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+     "sha256": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf"
+    },
+    "state": "PRESENT"
+   },
+   {
+    "asset": "a switchable post-MoE compensation interface in the native runtime",
+    "basis": "no R7 record qualifies a native hook; P01 reuses the native K64 and decides whether a patch is needed",
+    "state": "UNKNOWN_UNTIL_P01"
+   },
+   {
+    "asset": "native teacher runtime (T0)",
+    "state": "PRESENT"
+   }
+  ],
+  "Q": [
+   {
+    "asset": "an independent research set for Q01",
+    "basis": "affects only the independent verdict of Q01; nothing else waits for it",
+    "state": "NOT_SEALED_AT_R00"
+   },
+   {
+    "asset": "native runtimes and the frozen protocol for Q02",
+    "state": "PRESENT"
+   }
+  ],
+  "runtime": [
+   {
+    "asset": "GPU worker python",
+    "basis": {
+     "numpy": "2.2.6",
+     "path": "/home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
+     "torch": "2.5.1+cu121",
+     "version": "3.10.20"
+    },
+    "state": "PRESENT"
+   },
+   {
+    "asset": "shared V100 lease tool",
+    "state": "PRESENT"
+   }
+  ]
+ },
+ "budget": {
+  "cpu": "analyses and fits on the V100 CPU under the system or the CPU-torch interpreter; no heavy job on aliyun-sg",
+  "gpu": "one bounded batch per shared lease, at most 175 lease minutes each; SCREEN-64 costs about 110 lease minutes per torch arm and the 192-row panel about 5.5 GPU hours per arm"
+ },
+ "capture": {
+  "archive": {
+   "binding": "the remote object has the md5 R7 recorded beside the plan sha256",
+   "drive_listing": {
+    "bytes": 6045514304,
+    "hashes": {
+     "md5": "0333bec168bcd799cc721a7603d70479"
+    },
+    "mod_time": "2026-12-18T09:36:12.428Z",
+    "path": "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst",
+    "status": "ARCHIVE_LISTED"
+   },
+   "note": "the plan sha256 is that of the Drive archive; the shards on the host are verified against the capture receipt. The archive itself is not downloaded or re-hashed by R00",
+   "registered": {
+    "bytes": 6045514304,
+    "md5": "0333bec168bcd799cc721a7603d70479",
+    "path": "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst",
+    "sha256": "4905cec659516611d000b922630cf7659a981f38289763adb2356301f8433ac0"
+   },
+   "verified_here": false
+  },
+  "batch": "r38-r7-b01-same-state-v1",
+  "chain_status": "CHAIN_TERMINAL",
+  "dataset_sha256": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+  "directory": "/home/cc/.cache/mt-pruning/r38-r7-b01-same-state-v1",
+  "layers": {
+   "15": {
+    "all_files_match_receipt": true,
+    "files": {
+     "layer-15-Ps.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        64
+       ]
+      },
+      "sha256": "4c0d4bc494e747462374b94234fc0c9a3fcbf95ac6c88002209c080693a3a7d7"
+     },
+     "layer-15-Pt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        128
+       ]
+      },
+      "sha256": "034e4c6a67913c90aff068988de21aac05ac8ec87f17845d505248256df2cf75"
+     },
+     "layer-15-Ws.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048
+       ]
+      },
+      "sha256": "388bcb5b9eba114a726ae332d92403c54e6b9b63c376d0afdd835b84c9fbbe76"
+     },
+     "layer-15-Wt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048
+       ]
+      },
+      "sha256": "f6c9413f839512062b1244dc6ad9723b82f7bf41d0d488df2ce2dde4fd5eb556"
+     },
+     "layer-15-X.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "cc1d2fc2597a990d12fe4fb54d7858547a15f4d455291823764aa1e72cb3e4d7"
+     },
+     "layer-15-Ys.npy": {
+      "bytes": 536871040,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "5c9f5f972c26ba961219ade0ad6f4927d38bccd7c53015ef8de383018a858459"
+     },
+     "layer-15-Yt.npy": {
+      "bytes": 1073741952,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "a5e1648ca9504cac7d5190c107961faaeb2586ac13b6ca57b8eb2eae51da263c"
+     },
+     "layer-15-bs.npy": {
+      "bytes": 384,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64
+       ]
+      },
+      "sha256": "ced161ce37ec4b6038f485fc60db1fc928686e02f06c02cf694287440b64096c"
+     },
+     "layer-15-bt.npy": {
+      "bytes": 640,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128
+       ]
+      },
+      "sha256": "76527212cee116cdff3939fdf74f116f125654b89447fe5962e4e8f4d8c9d38b"
+     },
+     "layer-15-shared_student.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "7c81df78be92fb7c1c915740ef526fdecf5a87f17e9123423477d3f20e330327"
+     },
+     "layer-15-shared_teacher.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "311d650b575583d9c808511ff39d6649736e084fcc0f86fdc4fcb578fbc476c3"
+     }
+    },
+    "positions": 2048,
+    "rebuilt_relative_gap": 0.0004675592645071447,
+    "retained_expert_ids_sha256": "c37bf2359139e9c23f72aa8cc726e391f434ac2e163c993e058f8b89ecee8a88",
+    "shared_experts_identical": false,
+    "student_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_shared_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    }
+   },
+   "3": {
+    "all_files_match_receipt": true,
+    "files": {
+     "layer-03-Ps.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        64
+       ]
+      },
+      "sha256": "d380e6c98fb1068cf26f2466dde058d22cd12476f5921b7fddf480eb0c3959ea"
+     },
+     "layer-03-Pt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        128
+       ]
+      },
+      "sha256": "cff6caf1c3235bd12c655ae3245a74b9556d1045a65ac299d5e6eabdf65e126c"
+     },
+     "layer-03-Ws.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048
+       ]
+      },
+      "sha256": "c171ec3442792bb0594a070052b9962b1044a36a4261313219ff1a6128aa2419"
+     },
+     "layer-03-Wt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048
+       ]
+      },
+      "sha256": "279eb78df02b256434a8e0921c99b228af3ee15b27beb71045e83dc49082656f"
+     },
+     "layer-03-X.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "b377ac977be9acd6ce46df4786b143a702a6fca887b3d8d1b1c58bef3045a477"
+     },
+     "layer-03-Ys.npy": {
+      "bytes": 536871040,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "a11f446da8c72ceb6b7e605ee2d5e1221dda86b308c50ced343d013a6f663344"
+     },
+     "layer-03-Yt.npy": {
+      "bytes": 1073741952,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "c4d8cd70961cb0a1e3033c581f8a20c6d6be9b3b415119bb0cb171f8659e8475"
+     },
+     "layer-03-bs.npy": {
+      "bytes": 384,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64
+       ]
+      },
+      "sha256": "810aef068d49a80a3d535add1e262f228de00d75463d572509ca52983c41e174"
+     },
+     "layer-03-bt.npy": {
+      "bytes": 640,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128
+       ]
+      },
+      "sha256": "389cc40f693358e2d2e56ae4f1bd3e9617d20cd01a37018391bac44132f14d54"
+     },
+     "layer-03-shared_student.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "d05841d82f6cc1094393f1e1812fffd7bcfbe26d4dd8c24a327c601ac13fdda3"
+     },
+     "layer-03-shared_teacher.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "cd9e7024d0cdce15dcd1cf986faf5d161d6dddd0b1a63e5b4a433afd9aa104e6"
+     }
+    },
+    "positions": 2048,
+    "rebuilt_relative_gap": 0.0006767201703041792,
+    "retained_expert_ids_sha256": "55010675d63fc7cb75232993791441501205eb69ecdfdc95138523a0fadb8898",
+    "shared_experts_identical": false,
+    "student_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_shared_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    }
+   },
+   "31": {
+    "all_files_match_receipt": true,
+    "files": {
+     "layer-31-Ps.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        64
+       ]
+      },
+      "sha256": "2bc7170000760b21410c3ef4d3e69fa52c5fa9206eb3653f88ff662e9fa7db03"
+     },
+     "layer-31-Pt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        128
+       ]
+      },
+      "sha256": "7ff9fc876e082de27139993ca40cf29750d85dedcf49f1153bdab105b044951b"
+     },
+     "layer-31-Ws.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048
+       ]
+      },
+      "sha256": "d95d320d5487c7bcdd863fb109fe4aacd3f4541d04c51da045f35d2bf71db66c"
+     },
+     "layer-31-Wt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048
+       ]
+      },
+      "sha256": "23836314b31615655a6ebfa55aa996b765b7443ae090478b3c54a185bbe823bc"
+     },
+     "layer-31-X.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "8a7de48711d512d6849a82b878df845941bf50d3a04abe7fd48099c09280424e"
+     },
+     "layer-31-Ys.npy": {
+      "bytes": 536871040,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "9cc86041715d1e90bc0ca926b1dacd1d995ee3f7ec12ec5cfb3d695d8b9deb0f"
+     },
+     "layer-31-Yt.npy": {
+      "bytes": 1073741952,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "e96b1b4e813bf5b5e92c8a85614638b76d8127931215b682409149fc95fdbd23"
+     },
+     "layer-31-bs.npy": {
+      "bytes": 384,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64
+       ]
+      },
+      "sha256": "745049be038fa08c38f926e71fc2d4a67ecd2846f4006f1c75721ddec1692f57"
+     },
+     "layer-31-bt.npy": {
+      "bytes": 640,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128
+       ]
+      },
+      "sha256": "f4d0c66842f2c4ced012b570bf02ef569e2bfcc6fc81a26754f8a51eb4dec8bc"
+     },
+     "layer-31-shared_student.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "6c94a2b4f66a502b1487523e09452ec8da53130a9cbcb155969553c7e9dbbc78"
+     },
+     "layer-31-shared_teacher.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "a7610781df5e888c97c3df6b3e289335e94e634cce9d594364a1f84b26dc90bd"
+     }
+    },
+    "positions": 2048,
+    "rebuilt_relative_gap": 0.0006268146680667996,
+    "retained_expert_ids_sha256": "4105b5c6ffd780aedf2f4d133c1bcae80a63dcf74f0202fe50684b52b4a3529f",
+    "shared_experts_identical": false,
+    "student_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_shared_kinds": {
+     "down": "Q4_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    }
+   },
+   "8": {
+    "all_files_match_receipt": true,
+    "files": {
+     "layer-08-Ps.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        64
+       ]
+      },
+      "sha256": "48f3eb1e59c7ce96e17fdf986f5af1066d381d4133366c83e2b44b10dd6cd0ed"
+     },
+     "layer-08-Pt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        128
+       ]
+      },
+      "sha256": "1dfa06336373f5fc76aac99cadd4937f93409e5cd03251e458a1c57dd494339d"
+     },
+     "layer-08-Ws.npy": {
+      "bytes": 524416,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048
+       ]
+      },
+      "sha256": "871ee391876d75697fe2a6162a5b438fda2388da389e78af641b922d1430351e"
+     },
+     "layer-08-Wt.npy": {
+      "bytes": 1048704,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048
+       ]
+      },
+      "sha256": "da4f184fcd6efc33e231ee4e5859456dfc1a873dfcc110405604f01b0e2ce421"
+     },
+     "layer-08-X.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "397b9943ecc26be7152cc3ccbb7867359e960f1d884c07391e57db045ac9c672"
+     },
+     "layer-08-Ys.npy": {
+      "bytes": 536871040,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        64,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "b316a86b79024e89852f5db21af83e14fb4c963185ce4f69e0df4ee7c8886733"
+     },
+     "layer-08-Yt.npy": {
+      "bytes": 1073741952,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        128,
+        2048,
+        2048
+       ]
+      },
+      "sha256": "ca1a1dc2bd023b7544097c2b013c3d1f124a8f425ae26802ba571cb396c1f0d8"
+     },
+     "layer-08-bs.npy": {
+      "bytes": 384,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        64
+       ]
+      },
+      "sha256": "765f1be52f26226477f88510cbde2b4b3649548b10cec41d971aaa91d919b5e7"
+     },
+     "layer-08-bt.npy": {
+      "bytes": 640,
+      "header": {
+       "dtype": "<f4",
+       "fortran_order": false,
+       "shape": [
+        128
+       ]
+      },
+      "sha256": "214024114e0b31209f196f2088cd08d92a2b469206f031240676fa831ee5319f"
+     },
+     "layer-08-shared_student.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "bd653502456bb203982c2756cea3b6b11f6e9939b4c4e7d6fa6970e6afaebd4b"
+     },
+     "layer-08-shared_teacher.npy": {
+      "bytes": 8388736,
+      "header": {
+       "dtype": "<f2",
+       "fortran_order": false,
+       "shape": [
+        2048,
+        2048
+       ]
+      },
+      "sha256": "2ef5588140a1d7d653d23b486bf2001d4fa7dfdf0744fa09481d33be05abe2f3"
+     }
+    },
+    "positions": 2048,
+    "rebuilt_relative_gap": 0.0006660529179498553,
+    "retained_expert_ids_sha256": "c26b22a881baef170a6228755f0478a97cd058555a8feb8d625769f90fd2619c",
+    "shared_experts_identical": false,
+    "student_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    },
+    "teacher_shared_kinds": {
+     "down": "Q6_K",
+     "gate": "Q4_K",
+     "up": "Q4_K"
+    }
+   }
+  },
+  "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "per_row": [
+   4,
+   4
+  ],
+  "position_rows_by_direction": {
+   "my-zh": 128,
+   "zh-my": 128
+  },
+  "position_rows_by_pool": {
+   "entity_poi": 44,
+   "general_retention": 42,
+   "long_sentence": 42,
+   "negation_roles": 42,
+   "number_time_unit": 42,
+   "rare_word_loanword": 44
+  },
+  "positions": 2048,
+  "positions_per_row": [
+   8
+  ],
+  "rows": 256,
+  "source_commit": "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5",
+  "teacher_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+  "worker_receipt_sha256": "f8d916c1f0ef44ebcdca4b8a8d5aafadf23f3745b1451f6f4e6a482297033417"
+ },
+ "checks": [
+  {
+   "core": true,
+   "detail": "check_dag.validate: 20 nodes, 34 edges, one root R00, one sink Z01",
+   "name": "dag_static_check",
+   "ok": true
+  },
+  {
+   "core": true,
+   "detail": "the planning commit 56d48a37467a405aa2543e1db38b4056b8503914 has the R7 baseline 0dd22dd7c6bf6f5815224780e75daa1c13c15124 as its parent and is an ancestor of HEAD 2f7e3b701d13d6243b1f1d0969149c7bb1e470cb",
+   "name": "plan_commit",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "kaicreator-mm/ai-development-standard 4.19.0 at 933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c, read from .dev-standard/VERSION of the tree",
+   "name": "standard_pin",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "paths outside the R8 scope: []",
+   "name": "worktree_changes_are_r8_only",
+   "ok": true
+  },
+  {
+   "core": true,
+   "detail": "S0_K64: sha256 and bytes equal the plan",
+   "name": "model_S0_K64",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "T0_native_K128: sha256 and bytes equal the plan",
+   "name": "model_T0_native_K128",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "T1_native_K96_swap8: sha256 and bytes equal the plan",
+   "name": "model_T1_native_K96_swap8",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "B01@128: sha256 and bytes equal the plan",
+   "name": "checkpoint_S1",
+   "ok": true
+  },
+  {
+   "core": true,
+   "detail": "every array of layers ['15', '3', '31', '8'] equals its worker receipt",
+   "name": "capture_files",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "r38-r7-b01-same-state-v1: CHAIN_TERMINAL, worker receipt matches the chain receipt: True",
+   "name": "capture_chain",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "positions.json equals its receipt hash; 256 rows, 2048 positions, [4, 4] per row",
+   "name": "capture_positions",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "the capture names the A01 v1 training hash 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+   "name": "capture_dataset_binding",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "mask-robust64.json b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3 equals the mask the capture recorded",
+   "name": "capture_mask",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "the remote object has the md5 R7 recorded beside the plan sha256",
+   "name": "capture_archive_md5",
+   "ok": true
+  },
+  {
+   "core": true,
+   "detail": "A01 v1: train.json equals its manifest and the in-tree manifest; 600 rows, 300 pairs, supervised tokens {'my-zh': 8837, 'zh-my': 76785}",
+   "name": "dataset",
+   "ok": true
+  },
+  {
+   "core": true,
+   "detail": "A03 v1: panels.json equals its preflight and the in-tree preflight; 192 rows, SCREEN-64 identical to the in-tree manifest, 0 rows train-allowed",
+   "name": "panels",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "r38-r7/a01/manifest-v1.json: train_sha256 equals the host value 50144c07c7bb0253",
+   "name": "in_tree_manifest-v1",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "r38-r7/a03/preflight-v1.json: panel_sha256 equals the host value 9fe3ca0e0f3f4ea8",
+   "name": "in_tree_preflight-v1",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": "at 2026-12-18T16:06:15Z: lease None, locks free 1, GPU MiB 0, apps 0, mt processes 0",
+   "name": "lease_free_at_readback",
+   "ok": true
+  },
+  {
+   "core": false,
+   "detail": {
+    "r38-r5-b01-train-v8": "CHAIN_TERMINAL",
+    "r38-r7-a03-native-t0-v3": "CHAIN_TERMINAL",
+    "r38-r7-a03-native-t1-v3": "CHAIN_TERMINAL",
+    "r38-r7-a03-torch-s0-screen-v3": "CHAIN_TERMINAL",
+    "r38-r7-a03-torch-s1-screen-v3": "CHAIN_TERMINAL",
+    "r38-r7-b01-same-state-v1": "CHAIN_TERMINAL",
+    "r38-r7-b02-profile-v3": "CHAIN_TERMINAL",
+    "r38-r7-b03-native-v3": "CHAIN_TERMINAL",
+    "r38-r7-l01-generate-v2": "CHAIN_TERMINAL"
+   },
+   "name": "r7_batches_terminal",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code": {
+  "commits_since_the_plan": 1,
+  "head_commit": "2f7e3b701d13d6243b1f1d0969149c7bb1e470cb",
+  "head_tree": "8635eac64e92f31c40cb0269c46c20f6e4481c89",
+  "overrides_describe": "R38-R3 active research (the R8 README names this: R00 binds the R7 assets per node instead of deriving authority from the R3 text)",
+  "overrides_sha256": "3f5f12465468b1068bc9aa4df10bd3a4e76fbc5c9446dcf9ba93afadb5e63ec9",
+  "planning_commit": "56d48a37467a405aa2543e1db38b4056b8503914",
+  "quoted_r7_records": {
+   "r38-r7/MT_PRUNING_R38_R7_ACTUAL_RESEARCH_RESULT.yaml": "50095aeac7f4480d5a768e249288c9bd7c5438e9705d1a0bc4c46272ef5a0bf2",
+   "r38-r7/README.md": "5f1e90265f45854024cb8e99e8bbc78a452fc418885640fd8583d4b023a3d10e",
+   "r38-r7/a01/manifest-v1.json": "662870c11479c9e248392cdfcb5382c69f2a10a75c3c557ae5b38b168cf828c7",
+   "r38-r7/a03/baselines-v3-20261218.json": "b1a875330ca75b7abaf5e152a4bccfbe64f23b0ef8fb415212901f68ffb62e55",
+   "r38-r7/a03/kvcheck-v2.json": "3fff8e406d9a2ceed3e62a9b1c37960d019bf07764abe6c6c982fb581decc03c",
+   "r38-r7/a03/manifest-v1.json": "4d23d3b8f67ccedfc41c120bbfdcb03ceb6c6c62c7b221e1fa81a18971235585",
+   "r38-r7/a03/preflight-v1.json": "49535407d76c096d0cdb2dd2a3dc091b9748eb5efe53890944fe902d45fbac0f",
+   "r38-r7/b01/same-state-directional-v1-20261218.json": "b3ce8220cc7dfbfd763c96c96282cd4a190184bd50e4df164c2cffba10af6ada",
+   "r38-r7/b01/same-state-v1-20261218.json": "3588bfac5d52e289437800fe7f57eaa70f7d5a1dbe3dbe056cdc776ba034f70a",
+   "r38-r7/r00/history-index.yaml": "625c950360135a9c566fbacd155d790b6d4d4d169ff242c21297226686936cd0"
+  },
+  "readback_script_matches_tree": true,
+  "readback_script_sha256": "c68f5f582860018639caa11daa7e6e68fdf5bf4d8e6af6f3eec78f2022f56ec3",
+  "remote_plan_branch": "research/r38-r8-plan at the planning commit when the worktree was cut (Issue #150)",
+  "retained_holds": [
+   "#95 live HOLD: zero expansion of data authority",
+   "#27 shared V100 lease protocol",
+   "no merge, no release, no replay, no relaxed gate"
+  ],
+  "standard": {
+   "read_from": ".dev-standard/VERSION of the tree",
+   "repository": "kaicreator-mm/ai-development-standard",
+   "revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+   "version": "4.19.0"
+  }
+ },
+ "code_commit": "2f7e3b701d13d6243b1f1d0969149c7bb1e470cb",
+ "data": {
+  "development_panels": {
+   "families": 192,
+   "labels_sha256": "ab978fb0bcb8616ec74fb1dad50ebc64bc439bd84cdd72dc968f415ab52364dd",
+   "max_prompt_plus_cap": 395,
+   "panel_sha256_in_preflight": "9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a",
+   "rows": 192,
+   "rows_by_panel_direction": {
+    "DEV_COMPUTATION:my-zh": 32,
+    "DEV_COMPUTATION:zh-my": 32,
+    "DEV_KNOWLEDGE:my-zh": 32,
+    "DEV_KNOWLEDGE:zh-my": 32,
+    "DEV_LONG_CONTEXT:my-zh": 16,
+    "DEV_LONG_CONTEXT:zh-my": 16,
+    "DEV_RETENTION:my-zh": 16,
+    "DEV_RETENTION:zh-my": 16
+   },
+   "screen_by_direction": {
+    "my-zh": 32,
+    "zh-my": 32
+   },
+   "screen_rows": 64,
+   "status": "R38_R7_A03_PANEL_PASS"
+  },
+  "training_dataset": {
+   "distinct_token_records": 600,
+   "max_sequence": 512,
+   "not_read": [
+    "Native200",
+    "FINAL_NEW",
+    "ISSUE_13",
+    "protected rows"
+   ],
+   "pairs": 300,
+   "pools": [
+    "entity_poi",
+    "general_retention",
+    "long_sentence",
+    "negation_roles",
+    "number_time_unit",
+    "rare_word_loanword"
+   ],
+   "rows": 600,
+   "rows_by_direction": {
+    "my-zh": 300,
+    "zh-my": 300
+   },
+   "semantic_families": 224,
+   "status": "R38_R7_A01_DATASET_BUILT",
+   "supervised_tokens": {
+    "my-zh": 8837,
+    "zh-my": 76785
+   },
+   "train_sha256_in_manifest": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878"
+  }
+ },
+ "data_roles": {
+  "cal": "rows that A02 assigns to cal; loss normalisation, direction weights, hyper-parameters, thresholds and checkpoint choice are fixed on fit and cal only",
+  "dev_probe": "rows that A02 assigns to dev_probe, in semantic families none of fit or cal holds; read only by a registered candidate and never used to choose anything",
+  "development": "A03 v1 panels: SCREEN-64 and the 192 rows that contain it; never trained, indexed or selected on",
+  "diagnostic": "an isolated training-domain group of fit rows for the free generation of B02",
+  "fit": "rows of the A01 v1 dataset that A02 assigns to fit; the only rows a model, a map or an index is fitted on",
+  "independent": "for Q01 only: a new sealed research set, qualified for the purpose and without overlap; invisible before Q01; no qualified set leaves Q01 BLOCKED and nothing flows back into tuning",
+  "prohibited": [
+   "holdout rows",
+   "F01 samples, answers and feedback",
+   "Native200",
+   "#13 FINAL_NEW",
+   "#95 HOLD data",
+   "paid APIs",
+   "development text for training, index building or memory selection"
+  ],
+  "teacher": "T0, the frozen native K128: a quality reference and the source of same-state counterfactual targets; its own trajectory is a diagnostic, never a deployable asset"
+ },
+ "decoding": {
+  "native": "the frozen greedy protocol of the A03 arm under the native runtime of each arm; S0 natively is the S0 file under the flex runtime of T1 (N0 of R7 B03)",
+  "pairing": "a candidate is compared with controls produced by the runtime of the candidate; a native output is never paired with a torch output and a cached output never with a full-prefix output; speed is compared on one machine under one load",
+  "research_runtime_of_S0": "torch full-prefix path",
+  "torch": "full-prefix greedy generation, one arm and at most one row set per lease (about 0.66 tokens per second); the cached decoder is not admitted for R7 torch outputs (A03 kvcheck v2: KV_CACHE_DIVERGENCE_DO_NOT_USE)"
+ },
+ "evaluation_gates": {
+  "Q01": "one frozen candidate and its hash on a new independent set against S0 and T0; the full gate against S0, the gap to T0 and the retention groups reported; beating S0 and reaching K128 are separate verdicts; no data is BLOCKED",
+  "Q02": {
+   "delivery_bytes_max": 11294002976,
+   "physical_experts_per_layer_max": 64,
+   "prompt_processing_ratio_to_fusion_max": 1.1,
+   "rule": "same machine and load, PP unit stated, throughput converted first; the stricter existing project gate applies; a changed export is a new candidate",
+   "throughput_ratio_to_fusion_min": 0.95,
+   "vram_max_gib": 16
+  },
+  "X01": "a candidate must pass the full gate against S0 and carry a matched ablation of its mechanism; one candidate passes through; several: one complementary combination at most, the best single kept when it fails; choice by net recoveries, the gain of the weaker direction, total bytes",
+  "full_192": {
+   "capped_or_truncated": "not more in either direction",
+   "correct_share_delta": ">= 0 in both directions",
+   "identity_rule": "when the 64 screened rows are identical, only the remaining 128 rows are generated",
+   "net_recoveries_min": 1,
+   "new_major_total": 0,
+   "paired_chrfpp": ">= 0 in both directions"
+  },
+  "reporting": "per direction chrF++, correct/minor/major transitions, net recoveries, naturalness, numbers and entities, negation and roles, omissions, truncation; 1,000-resample paired bootstrap over semantic families with 95 percent intervals; the gap to T0 for every candidate",
+  "rule": "R7-GATE-v1 for the screen and the full panel, unchanged; the R8 README adds selection, independent and deployment steps. No threshold changes after a result is seen",
+  "screen_64": {
+   "new_major_total_max": 1,
+   "on_failure": "closed as negative at screen",
+   "paired_chrfpp": ">= 0 in both directions against the matched control",
+   "strategy_rule": "two consecutive valid screen failures of one strategy close the strategy"
+  }
+ },
+ "history": {
+  "closed_in_r7": [
+   "B02: expert-level adapters F2, F3 and F4 fail the screen against F0; strategy closed by rule 5",
+   "B03: E1 and E2 fail the screen in zh-my",
+   "B04: the router bias B4 fails in both directions",
+   "N01, N02: negative on the full-prefix research path under the R6.1 rule",
+   "L01: closed for the round; no arm moves the output; L4@32 is a near-identical copy of its control",
+   "A02 runtime: the cached KV path is not qualified for memory arms or for R7 torch outputs"
+  ],
+  "do_not_repeat": [
+   "longer ALT110 attention-adapter training",
+   "uniform sampling and curriculum schedules on the same rows",
+   "distillation from incomplete teacher probabilities",
+   "the existing margin and DPO recipes",
+   "the R37.1 donor-withdrawal configuration",
+   "the fixed single-layer rank-4/layer-23 loop",
+   "the R6.1 h2-based recurrent correction",
+   "unconditional N-gram/HIER strength sweeps",
+   "the twelve ALT-derived lexical hints",
+   "expert replacement by activation correlation alone",
+   "a closed recipe rerun or retried with another seed"
+  ],
+  "history_index": "docs/research/r38-r7/r00/history-index.yaml",
+  "promotion": "none: an R7 result is history and an asset; it promotes no model, no gate and no authority",
+  "r7_measurements_r8_starts_from": {
+   "S0_minus_T0_paired_chrfpp": {
+    "my-zh": 1.2353,
+    "zh-my": -2.2187
+   },
+   "correct_rows_of_32": {
+    "S0": {
+     "my-zh": 25,
+     "zh-my": 21
+    },
+    "T0": {
+     "my-zh": 32,
+     "zh-my": 26
+    }
+   },
+   "same_state_routed_error": {
+    "15": 0.4188,
+    "3": 0.4212,
+    "31": 0.3793,
+    "8": 0.3876
+   }
+  },
+  "retained_model": "K64 with the R5 attention adapter B01@128 stays the frozen best model; on the R7 screening rows it shows no advantage over the un-tuned K64 and R8 does not re-decide that adoption"
+ },
+ "host_state": {
+  "gpu": "Tesla V100-SXM2-16GB, 0 MiB, 16384 MiB, 0 %, 580.196.07",
+  "gpu_compute_apps": "",
+  "host": {
+   "cpus": 16,
+   "hostname": "cc",
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+   "user": "cc"
+  },
+  "lease": {
+   "free_bytes": 336224919552,
+   "gpu_compute_apps": 0,
+   "gpu_used_mib": 0,
+   "lease": null,
+   "load1": 0.85,
+   "locks_all_free": 1,
+   "mt_active_units": "",
+   "mt_procs": 0
+  },
+  "native": {
+   "T0_native_K128": {
+    "binary": {
+     "bytes": 16656,
+     "exists": true,
+     "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/llama-server",
+     "sha256": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f"
+    },
+    "ldd_returncode": 0,
+    "libraries": {
+     "libggml-base.so.1.1.0": {
+      "bytes": 955920,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-base.so.1.1.0",
+      "sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd"
+     },
+     "libggml-cpu.so.1.1.0": {
+      "bytes": 1454688,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-cpu.so.1.1.0",
+      "sha256": "4a84bac13b73ac69b2d3bc3bfb503fc0000e8a513edb6614e0d3728ae9083bd8"
+     },
+     "libggml-cuda.so.1.1.0": {
+      "bytes": 240742416,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml-cuda.so.1.1.0",
+      "sha256": "6917f4f7c97db04bb7096a77abe9835aeb4ae85b392e8bc75cf72bf99e9a7a6b"
+     },
+     "libggml.so.1.1.0": {
+      "bytes": 55736,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libggml.so.1.1.0",
+      "sha256": "2f6ed0e405ab2482ec99d6a4d72fb239d77a969f9b8604a5ec2c1cd6858f304c"
+     },
+     "libllama-common.so.1.1.0": {
+      "bytes": 6753864,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libllama-common.so.1.1.0",
+      "sha256": "fac5ee8d5dd6e3ead2fa3b6926bb61a1ae97ce453c94e4ef44657c01a422148a"
+     },
+     "libllama.so.1.1.0": {
+      "bytes": 5861944,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r20-r1/build/bin/libllama.so.1.1.0",
+      "sha256": "56539d76d4ac449177efb10eb548be6dc3bb9a7b9218c22de413b7be9728fe04"
+     }
+    },
+    "runtime_path": {
+     "entries": 199,
+     "exists": true,
+     "path": "/home/cc/.cache/mt-pruning/r20-r1/conda/lib"
+    }
+   },
+   "T1_native_K96_swap8__flex_runtime_of_the_A03_arm": {
+    "binary": {
+     "bytes": 16656,
+     "exists": true,
+     "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-server",
+     "sha256": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf"
+    },
+    "ldd_returncode": 0,
+    "libraries": {
+     "libggml-base.so.1.1.0": {
+      "bytes": 955920,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libggml-base.so.1.1.0",
+      "sha256": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd"
+     },
+     "libggml-cpu.so.1.1.0": {
+      "bytes": 1454688,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libggml-cpu.so.1.1.0",
+      "sha256": "cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f"
+     },
+     "libggml-cuda.so.1.1.0": {
+      "bytes": 240869512,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libggml-cuda.so.1.1.0",
+      "sha256": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e"
+     },
+     "libggml.so.1.1.0": {
+      "bytes": 55736,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libggml.so.1.1.0",
+      "sha256": "04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072"
+     },
+     "libllama-common.so.1.1.0": {
+      "bytes": 6753864,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libllama-common.so.1.1.0",
+      "sha256": "577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706"
+     },
+     "libllama.so.1.1.0": {
+      "bytes": 5866272,
+      "exists": true,
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/libllama.so.1.1.0",
+      "sha256": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110"
+     }
+    }
+   },
+   "protocol": {
+    "bytes": 8801,
+    "exists": true,
+    "path": "/opt/mt-pruning/r27-direct-dev156-v1/r21-native-greedy-completion.py",
+    "sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4"
+   }
+  },
+  "no_model_loaded": true,
+  "observed_at_utc": "2026-12-18T16:06:15Z",
+  "processes": [
+   "214809 bash -c n=0; until [ $n -ge 9.5 ]; do sleep 60; n=$((n+1)); done; date -u +%FT%TZ; tail -n 1 /home/cc/mt-ops/r7-n01n02-queue.log | cut -c1-200; for p in b c; do for a in N2 N3 S2 S3 S4; do d=/h"
+  ],
+  "pythons": {
+   "cpu_torch": {
+    "numpy": "2.5.5",
+    "path": "/home/cc/venvs/mt-pruning-cuda/bin/python",
+    "torch": "2.10.0+cpu",
+    "version": "3.13.18"
+   },
+   "gpu_worker": {
+    "numpy": "2.2.6",
+    "path": "/home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
+    "torch": "2.5.1+cu121",
+    "version": "3.10.20"
+   },
+   "system": {
+    "path": "/usr/bin/python3",
+    "version": "3.14.4"
+   }
+  },
+  "r7_batches": {
+   "r38-r5-b01-train-v8": {
+    "chain_receipt": true,
+    "phase": "train",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "f9ae3ac4db5b14695625b7952bb0fa128ee55653",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "2aceed0ca4505229824972d8ec129f3cbe3457d170f2bac11dece33bad9991c4"
+   },
+   "r38-r7-a03-native-t0-v3": {
+    "chain_receipt": true,
+    "phase": "native",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "82aab5bd6fc3b45b4451badbd98a8ac474b2a16ed48d80b6e0fb276af7ddec3b"
+   },
+   "r38-r7-a03-native-t1-v3": {
+    "chain_receipt": true,
+    "phase": "native",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "7649fc247b29998d8880bb1ac97e1caff7c336118d48f3a28667bcc9e9a5116c"
+   },
+   "r38-r7-a03-torch-s0-screen-v3": {
+    "chain_receipt": true,
+    "phase": "torch",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "b9f4fc48715bcdea3f1ad61a616ab36c942bf334afc8c8f60d9e670bb0437da8"
+   },
+   "r38-r7-a03-torch-s1-screen-v3": {
+    "chain_receipt": true,
+    "phase": "torch",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "0c8dd5c50fa8e89621c08e0b3646141f8389099eb1e2592bfab7296e9f339198"
+   },
+   "r38-r7-b01-same-state-v1": {
+    "chain_receipt": true,
+    "phase": "same-state",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "f8d916c1f0ef44ebcdca4b8a8d5aafadf23f3745b1451f6f4e6a482297033417"
+   },
+   "r38-r7-b02-profile-v3": {
+    "chain_receipt": true,
+    "phase": "profile",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "b1a342750a704660e6962b878258219809d2e515",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "b06ee51b35c3f4f2b3da1a5b72078bf67a918bdbd047c8863a92a83f1c928550"
+   },
+   "r38-r7-b03-native-v3": {
+    "chain_receipt": true,
+    "phase": "native",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "f5177c4cba0ae6f54387c184919c8a0c104d310b",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "93c467e2fd0bd66c953aa11b1dc1302a96412dc4604871a3d9e3dd1c1fba51a1"
+   },
+   "r38-r7-l01-generate-v2": {
+    "chain_receipt": true,
+    "phase": "generate",
+    "release_result": "success",
+    "release_tree_terminated": true,
+    "return_code": 0,
+    "source_commit": "ed73536ba4843ac1d13ee5c2ebcc867be810a2b9",
+    "status": "CHAIN_TERMINAL",
+    "worker_receipt_exists": true,
+    "worker_receipt_matches_chain": true,
+    "worker_receipt_sha256_in_chain": "afde4cc24593ebd0e2019f1fc49bab25c1488f5d0313523756ea736c1fcf6de6"
+   }
+  },
+  "readback_seconds": 72.1,
+  "storage": {
+   "available_bytes": 336224919552,
+   "bytes": 1508372086784,
+   "target": "/"
+  },
+  "units": []
+ },
+ "inputs": {
+  "S0_K64": {
+   "basis": "SHA-256 and size recomputed on the host by host_readback.py",
+   "expected": {
+    "bytes": 11294002976,
+    "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "native_runtime": "native runtime of the A03 arm",
+    "physical_experts_per_layer": 64,
+    "research_runtime": "torch full-prefix path"
+   },
+   "observed": {
+    "bytes": 11294002976,
+    "exists": true,
+    "path": "/home/cc/.cache/mt-pruning/r32-capability-recovery-v2/anchor-fusion-v1/k64-q4mp.gguf",
+    "sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170"
+   },
+   "verified": true
+  },
+  "S1_K64_with_B01_at_128": {
+   "basis": "SHA-256 recomputed on the host; 1,632,560 bytes",
+   "expected": {
+    "checkpoint": "r38-r5-b01-train-v8 step 128, 1,632,560 bytes",
+    "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "module": "four-layer rank-8 attention-output adapter, 131,072 parameters, layers 3, 8, 15 and 31"
+   },
+   "observed": {
+    "bytes": 1632560,
+    "exists": true,
+    "path": "/home/cc/.cache/mt-pruning/r38-r5-b01-train-v8/run/B01/128.pt",
+    "sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603"
+   },
+   "verified": true
+  },
+  "T0_native_K128": {
+   "basis": "SHA-256 and size recomputed on the host by host_readback.py",
+   "expected": {
+    "bytes": 18236702240,
+    "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+    "note": "the file does not fit the card: 40 expert layers run on the CPU"
+   },
+   "observed": {
+    "bytes": 18236702240,
+    "exists": true,
+    "path": "/home/cc/.cache/mt-pruning/r30-fast-teacher-v1/k128-q4_k_m.gguf",
+    "sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619"
+   },
+   "verified": true
+  },
+  "T1_native_K96_swap8": {
+   "basis": "SHA-256 and size recomputed on the host by host_readback.py",
+   "expected": {
+    "bytes": 13933995680,
+    "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "note": "diagnostic reference only"
+   },
+   "observed": {
+    "bytes": 13933995680,
+    "exists": true,
+    "path": "/home/cc/.cache/mt-pruning/r28-candidates/swap8-96-q4_k_m.gguf",
+    "sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d"
+   },
+   "verified": true
+  },
+  "capture_sha256": {
+   "basis": "the archive is a Drive object; see archive_binding",
+   "binding": "the remote object has the md5 R7 recorded beside the plan sha256",
+   "expected": {
+    "archive": {
+     "bytes": 6045514304,
+     "md5": "0333bec168bcd799cc721a7603d70479",
+     "path": "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst",
+     "sha256": "4905cec659516611d000b922630cf7659a981f38289763adb2356301f8433ac0"
+    }
+   },
+   "observed": {
+    "bytes": 6045514304,
+    "hashes": {
+     "md5": "0333bec168bcd799cc721a7603d70479"
+    },
+    "mod_time": "2026-12-18T09:36:12.428Z",
+    "path": "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst",
+    "status": "ARCHIVE_LISTED"
+   },
+   "verified": false
+  }
+ },
+ "isolated": [],
+ "node": "R00",
+ "not_proven": [
+  "the plan sha256 of the capture archive: only its md5 was compared with the R7 record; the shards on the host were verified against the capture receipt",
+  "that any branch asset marked UNKNOWN, TO_MAKE, TO_CAPTURE or TO_REGISTER exists in a usable form; the node that needs it establishes that",
+  "any translation quality: R00 reads identities and records, it runs no model"
+ ],
+ "plan": {
+  "check_dag_sha256": "7b606f0785135e099c7d93a8d3ead47f44246d3c59751b93508a1f5a4673069c",
+  "edges": 34,
+  "id": "R38-R8",
+  "kind": "research_plan",
+  "nodes": [
+   {
+    "after_terminal": [],
+    "artifact": "docs/research/r38-r8/results/R00/baseline.json",
+    "id": "R00",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "always"
+   },
+   {
+    "after_terminal": [
+     "R00"
+    ],
+    "artifact": "docs/research/r38-r8/results/A01/capture.json",
+    "id": "A01",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "R00"
+    ],
+    "artifact": "docs/research/r38-r8/results/A02/splits.json",
+    "id": "A02",
+    "resource": "CPU+GPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "R00"
+    ],
+    "artifact": "docs/research/r38-r8/results/A03/evaluation.json",
+    "id": "A03",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "R00"
+    ],
+    "artifact": "docs/research/r38-r8/results/P01/runtime.json",
+    "id": "P01",
+    "resource": "CPU+GPU",
+    "review": "required",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A02"
+    ],
+    "artifact": "docs/research/r38-r8/results/B01/layer-map.json",
+    "id": "B01",
+    "resource": "GPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A01",
+     "A02"
+    ],
+    "artifact": "docs/research/r38-r8/results/D01/proxy.json",
+    "id": "D01",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A01",
+     "A02"
+    ],
+    "artifact": "docs/research/r38-r8/results/D02/proxy.json",
+    "id": "D02",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A01",
+     "A02"
+    ],
+    "artifact": "docs/research/r38-r8/results/D03/proxy.json",
+    "id": "D03",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A02"
+    ],
+    "artifact": "docs/research/r38-r8/results/N01/coverage.json",
+    "id": "N01",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "A02",
+     "A03"
+    ],
+    "artifact": "docs/research/r38-r8/results/L01/candidate.json",
+    "id": "L01",
+    "resource": "GPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "P01",
+     "A03"
+    ],
+    "artifact": "docs/research/r38-r8/results/P02/compatibility.json",
+    "id": "P02",
+    "resource": "GPU",
+    "review": "required",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "B01"
+    ],
+    "artifact": "docs/research/r38-r8/results/B02/interventions.json",
+    "id": "B02",
+    "resource": "GPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "N01",
+     "A03"
+    ],
+    "artifact": "docs/research/r38-r8/results/N02/candidate.json",
+    "id": "N02",
+    "resource": "GPU",
+    "review": "recommended",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "B02",
+     "D01",
+     "D02",
+     "D03",
+     "A03"
+    ],
+    "artifact": "docs/research/r38-r8/results/D04/candidate.json",
+    "id": "D04",
+    "resource": "GPU",
+    "review": "required",
+    "run_if": "expert"
+   },
+   {
+    "after_terminal": [
+     "L01",
+     "B02"
+    ],
+    "artifact": "docs/research/r38-r8/results/L02/candidate.json",
+    "id": "L02",
+    "resource": "GPU",
+    "review": "recommended",
+    "run_if": "loop"
+   },
+   {
+    "after_terminal": [
+     "D04",
+     "N02",
+     "L01",
+     "L02"
+    ],
+    "artifact": "docs/research/r38-r8/results/X01/selection.json",
+    "id": "X01",
+    "resource": "GPU_IF_NEEDED",
+    "review": "recommended",
+    "run_if": "any_pass"
+   },
+   {
+    "after_terminal": [
+     "X01"
+    ],
+    "artifact": "docs/research/r38-r8/results/Q01/independent.json",
+    "id": "Q01",
+    "resource": "GPU",
+    "review": "required",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "Q01",
+     "P02"
+    ],
+    "artifact": "docs/research/r38-r8/results/Q02/native.json",
+    "id": "Q02",
+    "resource": "GPU",
+    "review": "required",
+    "run_if": "all_pass"
+   },
+   {
+    "after_terminal": [
+     "Q02"
+    ],
+    "artifact": "docs/research/r38-r8/results/Z01/final.json",
+    "id": "Z01",
+    "resource": "CPU",
+    "review": "recommended",
+    "run_if": "always"
+   }
+  ],
+  "parent_issue": 30,
+  "planning_commit": "56d48a37467a405aa2543e1db38b4056b8503914",
+  "r7_baseline_commit": "0dd22dd7c6bf6f5815224780e75daa1c13c15124",
+  "readme_sha256": "83c4844d987f30afc40796f8c6a69eba8b1060ebaa9b01f3eab041ae0a9d6f3e",
+  "resource_issue": 27,
+  "sha256": "b8f4dd3e8e6db300622d6a7eb4973ed5b2577a363d5a5ae759af5187af8cd1e8",
+  "source_branch": "task/mt-pruning-platform-i30-r5-k3",
+  "source_sha": "0dd22dd7c6bf6f5815224780e75daa1c13c15124",
+  "standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "topological_order": [
+   "R00",
+   "A01",
+   "A02",
+   "A03",
+   "P01",
+   "B01",
+   "D01",
+   "D02",
+   "D03",
+   "N01",
+   "L01",
+   "P02",
+   "B02",
+   "N02",
+   "D04",
+   "L02",
+   "X01",
+   "Q01",
+   "Q02",
+   "Z01"
+  ],
+  "uncommitted_paths_at_r00": [],
+  "version": "1.0",
+  "worktree_branch": "task/mt-pruning-platform-i150-zcode"
+ },
+ "promotion_eligible": false,
+ "schema": "R38-R8-R00-BASELINE-v1",
+ "status": "R00_BASELINE_LOCKED",
+ "stop_rules": [
+  "after_terminal: a node starts only when every upstream node of the round is terminal (PASS, COMPLETE_NEGATIVE, SKIPPED_CONDITION, BLOCKED, FAILED_TECHNICAL); otherwise it waits",
+  "run_if: all_pass needs every upstream PASS; any_pass one; expert needs A03 and B02 PASS and one of D01-D03 PASS with matching intervention evidence; loop needs B02 PASS, L01 measured and loop_signal_and_alignment",
+  "a condition not met is SKIPPED_CONDITION with the direct cause, the blocked upstream and the recovery condition; a technical failure is FAILED_TECHNICAL; missing evidence is BLOCKED; only a valid experiment that negates the hypothesis is COMPLETE_NEGATIVE",
+  "a failed identity CHAIN_FAILED_NO_REPLAY is never reused; after a fix only the affected node reopens and its old downstream conclusions are void",
+  "two consecutive screen failures close one strategy; the best checkpoint is never overwritten",
+  "the GPU is taken only under the #27 shared lease, one bounded batch per lease, released after every batch; no preemption of other tasks; aliyun-sg is a jump host or a temporary build only",
+  "forbidden: protected data, paid APIs, replay of closed experiments, relaxed gates, direct merge, release, replacement of the retained model",
+  "stop only when no advanceable work is left or outside help is needed; blocked work is never counted as completed"
+ ],
+ "title": "lock the R7 baseline and the R8 rules",
+ "written_at_utc": "2026-12-18T16:13:34Z"
+}
