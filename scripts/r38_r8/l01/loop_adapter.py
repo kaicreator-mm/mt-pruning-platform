@@ -33,8 +33,8 @@ GATES = ('fixed', 'trainable')
 BASE, STATES = None, 'states'
 RULES = {
     'direct': 'h1 - h0: the change of the ordinary pass through blocks 15 and 16; no extra computation',
-    'shared': 's(h1) - h1 with s(x) = x + shared16(x + shared15(x)): one extra visit to the shared expert '
-              'of each block of the window, a loop through the shared path only',
+    'shared': 's(h1) - h1 with s(x) = x + shared16(n2(x + shared15(n2(x)))): one extra visit to the shared '
+              'expert of each block of the window on the residual state, a loop through the shared path only',
     'L5': 's(h0) - h0: the same two shared visits reading the input of the window; the control of equal '
           'computation that is not a loop'}
 
@@ -77,7 +77,7 @@ class Correction(nn.Module):
 
     def forward(self, h1, h0, s0=None, s1=None):
         delta = self.delta_of(h0, h1, s0, s1).float()
-        delta = delta / rms(delta)
+        delta = torch.nan_to_num(delta / rms(delta), nan=0.0, posinf=0.0, neginf=0.0)
         correction = self.up(self.down(delta))
         if self.bound is not None:
             correction = self.bound * torch.tanh(correction / self.bound)
@@ -111,8 +111,11 @@ def make_hidden(model, *, decode, kv, width=WIDTH, window=WINDOW):
         return run(end, run(start, value, training), training)
 
     def shared_pass(value):
+        """One visit to the shared expert of each block of the window, on the residual state: the
+        expert reads the state through the norm the block gives its MoE, as in the block itself."""
         for index in window:
-            value = value + model.blocks[index].mlp.shared(value).to(value.dtype)
+            block = model.blocks[index]
+            value = value + block.mlp.shared(block.n2(value)).to(value.dtype)
         return value
 
     def hidden(mode, ids, training):

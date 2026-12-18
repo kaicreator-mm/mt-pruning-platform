@@ -40,6 +40,7 @@ class Block:
         self.scale = scale
         self.mlp = type('Mlp', (), {})()
         self.mlp.shared = Shared(0.5)
+        self.n2 = torch.nn.LayerNorm(4)            # the norm the block gives its MoE
 
     def __call__(self, x):
         return x * self.scale + 1.0
@@ -95,6 +96,11 @@ class AdapterTests(unittest.TestCase):
         with torch.no_grad():
             for module in (fixed, trainable):
                 module.up.weight.normal_()
+        broken = loop.Correction('direct', 'fixed', width=4, rank=2, gate_rank=2)
+        nan = self.h1.clone()
+        nan[0, 1, 2] = float('nan')
+        torch.testing.assert_close(broken(nan, self.h0), nan, rtol=0, atol=0, equal_nan=True,
+                                   msg='a non-finite change reads as no change')
         for module, top in ((fixed, 0.5 * 0.1), (trainable, 0.5)):
             added = (module(self.h1, self.h0) - self.h1).float()
             self.assertLessEqual(float(added.abs().max()), top + 1e-6, 'the correction is bounded by b times the gate')
@@ -121,6 +127,11 @@ class AdapterTests(unittest.TestCase):
                 manual = block(manual)
             torch.testing.assert_close(base, model.norm(manual), rtol=0, atol=0)
             self.assertEqual(sorted(states), ['h0', 'h1', 's0', 's1'])
+            # two visits in sequence, each adding its shared expert to the state it reads
+            first = states['h1'] + model.blocks[1].mlp.shared(model.blocks[1].n2(states['h1']))
+            expected = first + model.blocks[2].mlp.shared(model.blocks[2].n2(first))
+            torch.testing.assert_close(states['s1'], expected, rtol=0, atol=0)
+            torch.testing.assert_close(states['h1'], states['s1'] - (expected - states['h1']), rtol=0, atol=0)
             for arm in loop.ARMS:
                 module = loop.Correction(arm, width=4, rank=2, gate_rank=2)
                 torch.testing.assert_close(hidden(module, ids, False), base, rtol=0, atol=0)
@@ -174,7 +185,8 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.worker.forward(trained)[4:6], ['--module', 'shared-trainable'])
         self.assertEqual(self.worker.LEASES['train'], (60, 3600))
         self.assertEqual(self.worker.resolve_batch(args), 'r38-r8-l01-check-v1')
-        self.assertEqual(self.worker.forward(args), ['--phase', 'check', '--version', '1', '--dataset-version', '1'])
+        self.assertEqual(self.worker.forward(args), ['--phase', 'check', '--version', '1', '--dataset-version', '1',
+                                                    '--check-version', '1'])
         self.assertEqual(self.worker.LEASES['check'], (45, 2700))
         self.assertEqual(len(self.worker.MODULES), 6)
         self.assertEqual(self.worker.REGISTRATION['checkpoints'], [8, 16, 32])

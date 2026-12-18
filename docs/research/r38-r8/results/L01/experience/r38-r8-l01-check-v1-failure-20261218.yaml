@@ -1,0 +1,23 @@
+experiment_id: "r38-r8-l01-check-v1-failure-20261218"
+hypothesis: "A fresh correction of every arm and gate equals the base bitwise, and the base of the window runtime is the plain path"
+historical_basis: "the check phase of the R7 loop worker; the first GPU step of the L01 of this round"
+code_commit: "e0fff2d7167a1942c490b846880a80c1c711b626"
+model_identity: "K64 a196d5a4aa26 read on the V100 inside the lease"
+data_identity: "the shortest cal row of the capture; no training row and no dev_probe row was read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the failure came 28.8 seconds after the start, before any training: the controller wrote CHAIN_FAILED_NO_REPLAY with return code 4 and released the lease"
+  - "the correction and its forward pass their toy tests on the V100 CPU under the worker's torch (8 tests) before a lease is taken"
+negative_findings:
+  - "the first identity check failed: a fresh module, or the base of the new runtime, did not equal the plain path"
+  - "the error named neither value, so which of the two equalities failed is not on record"
+  - "a technical failure, not a measurement"
+root_cause: "not observed. The likely cause is the shared visit of that commit: it read the raw residual state without the norm a block gives its MoE, can overflow in float16 there, and a non-finite change passes a zero output projection as non-finite"
+remaining_uncertainty: "which equality failed is unknown; the corrected worker reports both values"
+resource_usage: "31 s CPU over 28.8 s wall clock, 0.8 GB host memory at the peak; the lease was released"
+reuse_value: "the shared visit now reads the state through the norm of its block, a non-finite change reads as no change, the check reports its values, and the module tests run on the V100 CPU before a lease is taken; the identity r38-r8-l01-check-v1 is closed and is not reused"
+next_action: "run the check as r38-r8-l01-check-v2 from the corrected commit"
+scope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"

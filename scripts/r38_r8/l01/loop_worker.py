@@ -62,8 +62,9 @@ CHECK_STATUS = 'L01_CHECK_COMPLETE'
 REGISTRATION = {
     'window': 'W15_16: the blocks 15 and 16; h0 is the input of block 15, h1 the output of block 16',
     'arms': {'direct': 'delta = h1 - h0: the change of the ordinary pass; no extra computation',
-             'shared': 'delta = s(h1) - h1 with s(x) = x + shared16(x + shared15(x)): one extra visit to the '
-                       'shared expert of each block of the window, a loop through the shared path only',
+             'shared': 'delta = s(h1) - h1 with s(x) = x + shared16(n2(x + shared15(n2(x)))): one extra visit '
+                       'to the shared expert of each block of the window on the residual state, a loop through '
+                       'the shared path only',
              'L5': 'delta = s(h0) - h0: the same two shared visits reading the input of the window; the control '
                    'of equal computation that is not a loop'},
     'form': 'h_out = h1 + gate * b * tanh(Adapter(Norm(delta)) / b); adapter rank 8, output projection zero',
@@ -253,7 +254,8 @@ def worker_check(args, out):
                  for name, module in fresh.items()}
     plain = b02_worker.same_path(model['hidden'], None, hidden, None, logits, ids)
     if not all(equal.values()) or not plain:
-        raise RuntimeError('a fresh module changes the logits, or the base is not the plain path')
+        raise RuntimeError('a fresh module changes the logits, or the base is not the plain path: '
+                           'equal %s, plain %s' % (equal, plain))
     del fresh
     torch.cuda.empty_cache()
     started = time.monotonic()
