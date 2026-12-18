@@ -1,0 +1,114 @@
+"""R38-R8 Z01: the closing record on a toy results tree. Standard library only."""
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+for _p in ('scripts/r38_r8', 'scripts/r38_r7', 'scripts/r38_r6_1', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01',
+           'scripts/r38_r4/l02'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+spec = importlib.util.spec_from_file_location('_r8_z01', str(ROOT / 'scripts/r38_r8/z01/final.py'))
+z01 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(z01)
+
+LAST = {'R00': 'R00_BASELINE_LOCKED', 'A01': 'R38_R8_A01_CAPTURE_AUDIT_PASS',
+        'A02': 'R38_R8_A02_SPLIT_AND_DIRECTION_WEIGHTS_FIXED', 'A03': 'R38_R8_A03_EVALUATION_PROTOCOL_FROZEN',
+        'P01': 'P01_INTERFACE_VERIFIED', 'B01': 'B01_LAYER_MAP_COMPLETE', 'B02': 'B02_NO_DOWNSTREAM_GAIN',
+        'D01': 'R38_R8_D01_SHARED_LOW_RANK_MAP_READ', 'D02': 'R38_R8_D02_ROUTING_CONDITIONED_MAP_READ',
+        'D03': 'R38_R8_D03_EXPERT_COEFFICIENT_MAP_READ', 'D04': 'D04_NOT_ADMITTED_NO_PASSING_D_SCHEME',
+        'N01': 'N01_NO_RETRIEVAL_GAIN', 'N02': 'N02_NOT_RELEASED_NO_RETRIEVAL_GAIN', 'L01': 'L01_MODULES_CARRY_ON',
+        'L02': 'L02_SKIPPED_NO_LAYER_SIGNAL', 'P02': 'P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED',
+        'X01': 'X01_SKIPPED_NO_QUALIFIED_CANDIDATE', 'Q01': 'Q01_BLOCKED', 'Q02': 'Q02_SKIPPED_NO_CANDIDATE'}
+YAML = 'experiment_id: "toy-failure"\nhypothesis: "x"\nscope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"\n'
+
+
+def tree(folder, l01='L01_MODULES_CARRY_ON'):
+    results = Path(folder) / 'results'
+    for node, names in z01.ARTIFACTS.items():
+        (results / node).mkdir(parents=True)
+        for name in names:
+            status = LAST[node] if name == names[-1] else None
+            if node == 'L01' and name == names[-1]:
+                status = l01
+            (results / node / name).write_text(json.dumps({'status': status, 'code_commit': 'c' * 40,
+                                                           'next_action': 'later'}), encoding='utf-8')
+    (results / 'B01' / 'experience').mkdir()
+    (results / 'B01' / 'experience' / 'x.yaml').write_text(YAML, encoding='utf-8')
+    return results
+
+
+class ClosingTests(unittest.TestCase):
+    def test_every_registered_status_has_a_disposition_and_nothing_else_passes(self):
+        for status, group in z01.KINDS.items():
+            self.assertIn(group, z01.GROUPS)
+        self.assertEqual(z01.kind(None, 'fit.json', False), 'COMPLETE')
+        self.assertEqual(z01.kind(None, 'selection.json', False), 'COMPLETE')
+        with self.assertRaises(ValueError):
+            z01.kind(None, 'candidate.json', True)
+        self.assertEqual(z01.kind('L01_MODULES_CARRY_ON', 'candidate.json', True), 'MISSING_EVIDENCE')
+        with self.assertRaises(ValueError):
+            z01.kind('SOMETHING_NEW', 'candidate.json', True)
+
+    def test_the_nodes_are_read_with_hash_status_and_disposition(self):
+        with tempfile.TemporaryDirectory() as folder:
+            results = tree(folder)
+            nodes = z01.read_nodes(results)
+            self.assertEqual(sorted(nodes), sorted(z01.ARTIFACTS))
+            self.assertEqual(nodes['L01']['kind'], 'MISSING_EVIDENCE')
+            self.assertEqual(nodes['Q01']['kind'], 'BLOCKED')
+            self.assertEqual(nodes['D01']['artifacts'][0]['kind'], 'COMPLETE')
+            self.assertEqual(len(nodes['D01']['artifacts'][0]['sha256']), 64)
+            experiences = z01.read_experiences(results)
+            self.assertEqual((experiences[0]['node'], experiences[0]['experiment_id']), ('B01', 'toy-failure'))
+            self.assertIn('TECHNICAL_FAILURE', experiences[0]['scope'])
+            (results / 'B02' / 'interventions.json').unlink()
+            with self.assertRaises(RuntimeError):
+                z01.read_nodes(results)
+
+    def test_the_attempts_and_the_record(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, status in (('r38-r8-b01-x-v1', 'CHAIN_FAILED_NO_REPLAY'), ('r38-r8-b01-x-v2', 'CHAIN_TERMINAL')):
+                (root / (name + '.chain_receipt.json')).write_text(json.dumps({
+                    'batch': name, 'status': status, 'source_commit': 'c' * 40, 'return_code': 4,
+                    'release': {'wall_ms': 60000}}), encoding='utf-8')
+            attempts = z01.read_attempts(root)
+            self.assertEqual([a['status'] for a in attempts], ['CHAIN_FAILED_NO_REPLAY', 'CHAIN_TERMINAL'])
+            self.assertEqual(attempts[0]['seconds'], 60.0)
+            results = tree(folder)
+            nodes = z01.read_nodes(results)
+            experiences = z01.read_experiences(results)
+            lease = {'lease': None, 'locks_all_free': 1, 'gpu_used_mib': 0}
+            retained = {'S0_K64': {'unchanged': True}, 'S1': {'unchanged': True}}
+            result = z01.close(nodes, attempts, experiences, lease, {'r38-r8-a': 1024}, retained)
+            self.assertIsNone(result['best_candidate'])
+            self.assertEqual(result['missing_evidence'], ['L01'])
+            self.assertEqual(result['technical_failures'], ['toy-failure', 'r38-r8-b01-x-v1'])
+            self.assertEqual(result['technical_blocks'], ['Q01'])
+            self.assertEqual(sorted(result['conditional_skips']), ['L02', 'N02', 'Q02', 'X01'])
+            self.assertIn('B02', result['negative_results'])
+            self.assertTrue(result['lease_released'])
+            self.assertTrue(result['retained_unchanged'])
+            experience = z01.experience_record(result, 'a' * 40)
+            z01.r8_common.experience(experience)
+            self.assertIn('technical failures: toy-failure, r38-r8-b01-x-v1', experience['negative_findings'])
+            held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'x'}, locks_all_free=0), {}, {})
+            self.assertFalse(held['lease_released'])
+            self.assertIsNone(held['retained_unchanged'])
+            negative = z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_NO_MODULE_IMPROVES_CAL'))
+            self.assertEqual(negative['L01']['kind'], 'COMPLETE_NEGATIVE')
+
+    def test_every_attribute_of_the_module_resolves(self):
+        sys.path.insert(0, str(ROOT / 'tests/r38_r8'))
+        import test_static_names
+        known = {'r8_common': z01.r8_common}
+        self.assertEqual(test_static_names.attribute_errors(Path(z01.__file__).read_text(encoding='utf-8'), known), [])
+
+
+if __name__ == '__main__':
+    unittest.main()
