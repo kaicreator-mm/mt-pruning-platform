@@ -47,6 +47,9 @@ ENTRIES = (
     'scripts/r38_r8/p01/runtime_worker.py',
     'scripts/r38_r8/p01/runtime_report.py',
     'scripts/r38_r8/p02/compatibility.py',
+    'scripts/r38_r8/x01/selection.py',
+    'scripts/r38_r8/q01/independent.py',
+    'scripts/r38_r8/q02/native.py',
 )
 NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py',
                'scripts/r38_r8/b02/analyze.py')
