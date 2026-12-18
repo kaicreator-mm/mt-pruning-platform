@@ -35,8 +35,10 @@ ARTIFACTS = {
     'P01': ('runtime.json',), 'B01': ('layer-map.json',), 'B02': ('selection.json', 'interventions.json'),
     'D01': ('fit.json', 'proxy.json'), 'D02': ('fit.json', 'proxy.json'), 'D03': ('fit.json', 'proxy.json'),
     'D04': ('candidate.json',), 'N01': ('fit.json', 'coverage.json'), 'N02': ('candidate.json',),
-    'L01': ('candidate.json',), 'L02': ('candidate.json',), 'P02': ('compatibility.json',),
+    'L01': ('candidate.json', 'screen.json'), 'L02': ('candidate.json',), 'P02': ('compatibility.json',),
     'X01': ('selection.json',), 'Q01': ('independent.json',), 'Q02': ('native.json',)}
+# a node that stops before a later artifact of its list writes no such record
+OPTIONAL = {'L01': ('screen.json',)}
 KINDS = {
     'R00_BASELINE_LOCKED': 'COMPLETE',
     'R38_R8_A01_CAPTURE_AUDIT_PASS': 'PASS',
@@ -51,6 +53,11 @@ KINDS = {
     'N01_NO_RETRIEVAL_GAIN': 'COMPLETE_NEGATIVE', 'N02_NOT_RELEASED_NO_RETRIEVAL_GAIN': 'SKIPPED_CONDITION',
     # L01 trained and measured its modules; its development gate (the OFF paired generation) did not run
     'L01_MODULES_CARRY_ON': 'MISSING_EVIDENCE', 'L01_NO_MODULE_IMPROVES_CAL': 'COMPLETE_NEGATIVE',
+    # L01 screened its modules on SCREEN-64
+    'L01_NO_MODULE_CHANGES_GENERATION': 'COMPLETE_NEGATIVE',
+    'L01_NO_MODULE_PASSES_SCREEN_MECHANICAL': 'COMPLETE_NEGATIVE',
+    'L01_SCREEN_OFF_PAIRING_FAILED': 'FAILED_TECHNICAL',
+    'L01_MODULES_TO_SEMANTIC_REVIEW': 'MISSING_EVIDENCE',
     'L02_SKIPPED_NO_LAYER_SIGNAL': 'SKIPPED_CONDITION',
     'P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED': 'COMPLETE', 'P02_BLOCKED_BY_P01': 'BLOCKED',
     'X01_SKIPPED_NO_QUALIFIED_CANDIDATE': 'SKIPPED_CONDITION',
@@ -73,19 +80,26 @@ def kind(status, artifact, concluding):
 
 
 def read_nodes(results):
-    """Every node with its artifacts: hash, status and disposition."""
+    """Every node with its artifacts: hash, status and disposition. The last artifact present is
+    the concluding one."""
     nodes = {}
     for node, names in ARTIFACTS.items():
-        items = []
+        present = []
         for name in names:
             path = results / node / name
+            if not path.is_file() and name in OPTIONAL.get(node, ()):
+                continue
             if not path.is_file():
                 raise RuntimeError('%s is not terminal: %s is missing' % (node, name))
+            present.append(name)
+        items = []
+        for name in present:
+            path = results / node / name
             record = json.loads(path.read_bytes())
             items.append({'artifact': name, 'sha256': r8_common.sha256_file(path), 'status': record.get('status'),
-                          'kind': kind(record.get('status'), name, name == names[-1]),
+                          'kind': kind(record.get('status'), name, name == present[-1]),
                           'code_commit': record.get('code_commit')})
-        last = json.loads((results / node / names[-1]).read_bytes())
+        last = json.loads((results / node / present[-1]).read_bytes())
         nodes[node] = {'artifacts': items, 'kind': items[-1]['kind'],
                        'next_action': last.get('next_action'),
                        'not_proven': last.get('remaining_uncertainty', last.get('not_proven'))}

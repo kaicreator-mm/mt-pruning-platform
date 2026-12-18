@@ -21,20 +21,22 @@ LAST = {'R00': 'R00_BASELINE_LOCKED', 'A01': 'R38_R8_A01_CAPTURE_AUDIT_PASS',
         'P01': 'P01_INTERFACE_VERIFIED', 'B01': 'B01_LAYER_MAP_COMPLETE', 'B02': 'B02_NO_DOWNSTREAM_GAIN',
         'D01': 'R38_R8_D01_SHARED_LOW_RANK_MAP_READ', 'D02': 'R38_R8_D02_ROUTING_CONDITIONED_MAP_READ',
         'D03': 'R38_R8_D03_EXPERT_COEFFICIENT_MAP_READ', 'D04': 'D04_NOT_ADMITTED_NO_PASSING_D_SCHEME',
-        'N01': 'N01_NO_RETRIEVAL_GAIN', 'N02': 'N02_NOT_RELEASED_NO_RETRIEVAL_GAIN', 'L01': 'L01_MODULES_CARRY_ON',
+        'N01': 'N01_NO_RETRIEVAL_GAIN', 'N02': 'N02_NOT_RELEASED_NO_RETRIEVAL_GAIN',
+        'L01': 'L01_NO_MODULE_CHANGES_GENERATION',
         'L02': 'L02_SKIPPED_NO_LAYER_SIGNAL', 'P02': 'P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED',
         'X01': 'X01_SKIPPED_NO_QUALIFIED_CANDIDATE', 'Q01': 'Q01_BLOCKED', 'Q02': 'Q02_SKIPPED_NO_CANDIDATE'}
 YAML = 'experiment_id: "toy-failure"\nhypothesis: "x"\nscope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"\n'
 
 
-def tree(folder, l01='L01_MODULES_CARRY_ON'):
+def tree(folder, l01=None, screen=True):
+    """A results tree; `l01` replaces the status of L01, `screen` leaves its screen record out."""
     results = Path(folder) / 'results'
     for node, names in z01.ARTIFACTS.items():
         (results / node).mkdir(parents=True)
-        for name in names:
-            status = LAST[node] if name == names[-1] else None
-            if node == 'L01' and name == names[-1]:
-                status = l01
+        written = [name for name in names if not (node == 'L01' and name == 'screen.json' and not screen)]
+        for name in written:
+            status = (l01 or LAST[node]) if node == 'L01' else LAST[node]
+            status = status if name == written[-1] else None
             (results / node / name).write_text(json.dumps({'status': status, 'code_commit': 'c' * 40,
                                                            'next_action': 'later'}), encoding='utf-8')
     (results / 'B01' / 'experience').mkdir()
@@ -51,6 +53,8 @@ class ClosingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             z01.kind(None, 'candidate.json', True)
         self.assertEqual(z01.kind('L01_MODULES_CARRY_ON', 'candidate.json', True), 'MISSING_EVIDENCE')
+        self.assertEqual(z01.kind('L01_SCREEN_OFF_PAIRING_FAILED', 'screen.json', True), 'FAILED_TECHNICAL')
+        self.assertEqual(z01.kind('L01_MODULES_TO_SEMANTIC_REVIEW', 'screen.json', True), 'MISSING_EVIDENCE')
         with self.assertRaises(ValueError):
             z01.kind('SOMETHING_NEW', 'candidate.json', True)
 
@@ -59,7 +63,11 @@ class ClosingTests(unittest.TestCase):
             results = tree(folder)
             nodes = z01.read_nodes(results)
             self.assertEqual(sorted(nodes), sorted(z01.ARTIFACTS))
-            self.assertEqual(nodes['L01']['kind'], 'MISSING_EVIDENCE')
+            self.assertEqual([item['artifact'] for item in nodes['L01']['artifacts']], ['candidate.json', 'screen.json'])
+            self.assertEqual(nodes['L01']['kind'], 'COMPLETE_NEGATIVE')
+            without = z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_MODULES_CARRY_ON', screen=False))
+            self.assertEqual(([item['artifact'] for item in without['L01']['artifacts']], without['L01']['kind']),
+                             (['candidate.json'], 'MISSING_EVIDENCE'))
             self.assertEqual(nodes['Q01']['kind'], 'BLOCKED')
             self.assertEqual(nodes['D01']['artifacts'][0]['kind'], 'COMPLETE')
             self.assertEqual(len(nodes['D01']['artifacts'][0]['sha256']), 64)
@@ -87,7 +95,8 @@ class ClosingTests(unittest.TestCase):
             retained = {'S0_K64': {'unchanged': True}, 'S1': {'unchanged': True}}
             result = z01.close(nodes, attempts, experiences, lease, {'r38-r8-a': 1024}, retained)
             self.assertIsNone(result['best_candidate'])
-            self.assertEqual(result['missing_evidence'], ['L01'])
+            self.assertEqual(result['missing_evidence'], [])
+            self.assertIn('L01', result['negative_results'])
             self.assertEqual(result['technical_failures'], ['toy-failure', 'r38-r8-b01-x-v1'])
             self.assertEqual(result['technical_blocks'], ['Q01'])
             self.assertEqual(sorted(result['conditional_skips']), ['L02', 'N02', 'Q02', 'X01'])
@@ -100,8 +109,12 @@ class ClosingTests(unittest.TestCase):
             held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'x'}, locks_all_free=0), {}, {})
             self.assertFalse(held['lease_released'])
             self.assertIsNone(held['retained_unchanged'])
-            negative = z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_NO_MODULE_IMPROVES_CAL'))
+            negative = z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_NO_MODULE_IMPROVES_CAL', screen=False))
             self.assertEqual(negative['L01']['kind'], 'COMPLETE_NEGATIVE')
+            self.assertEqual(z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_MODULES_TO_SEMANTIC_REVIEW'))['L01']['kind'],
+                             'MISSING_EVIDENCE')
+            self.assertEqual(z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_SCREEN_OFF_PAIRING_FAILED'))['L01']['kind'],
+                             'FAILED_TECHNICAL')
 
     def test_every_attribute_of_the_module_resolves(self):
         sys.path.insert(0, str(ROOT / 'tests/r38_r8'))

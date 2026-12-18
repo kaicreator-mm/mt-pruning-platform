@@ -42,9 +42,27 @@ DISPOSITION = {
     'N02_NOT_RELEASED_NO_RETRIEVAL_GAIN': ('SKIPPED_CONDITION', 'N01 verified no retrieval gain, so no new memory '
                                                'was trained'),
     'L02_SKIPPED_NO_LAYER_SIGNAL': ('SKIPPED_CONDITION', 'B02 passed no cell, so the window has no layer signal'),
-    'L01_MODULES_CARRY_ON': ('MEASURED_NOT_GATED', 'modules lower the cal loss, but no development gate was run: '
-                             'the paired generation of L01 is not implemented in this round'),
+    'L01_MODULES_CARRY_ON': ('MEASURED_NOT_GATED', 'modules lower the cal loss, but the development gate was not run'),
+    'L01_MODULES_TO_SEMANTIC_REVIEW': ('MEASURED_NOT_GATED', 'modules change tokens and pass the mechanical step '
+                                       'of SCREEN-64, but the authored semantic review is not bound'),
+    'L01_SCREEN_OFF_PAIRING_FAILED': ('TECHNICAL_FAILURE', 'the OFF pairing of an arm did not reproduce the base '
+                                      'generation: the screens are not read'),
+    'L01_NO_MODULE_CHANGES_GENERATION': ('COMPLETE_NEGATIVE', 'every module generates the tokens of the base on '
+                                         'SCREEN-64: the gain of the cal loss does not reach the generation'),
+    'L01_NO_MODULE_PASSES_SCREEN_MECHANICAL': ('COMPLETE_NEGATIVE', 'every module that changes tokens loses chrF++ '
+                                                'in a direction of SCREEN-64'),
     'L01_NO_MODULE_IMPROVES_CAL': ('COMPLETE_NEGATIVE', 'no module lowers the cal loss with an interval below zero')}
+# the record of a node is its concluding artifact: the last one present of its list
+CONCLUDING = {'D04': ('candidate.json',), 'N02': ('candidate.json',), 'L01': ('candidate.json', 'screen.json'),
+              'L02': ('candidate.json',)}
+
+
+def concluding(results, node):
+    """The record of a node: its concluding artifact, the last one present of its list."""
+    present = [name for name in CONCLUDING[node] if (results / node / name).is_file()]
+    if not present:
+        raise SystemExit('%s is not terminal: %s is missing' % (node, results / node / CONCLUDING[node][0]))
+    return results / node / present[-1]
 
 
 def handoff(record):
@@ -81,6 +99,7 @@ def select(records):
                     reason='no upstream node hands over a candidate that passed the development gate: there is '
                            'nothing to pass on or to combine',
                     negative=[],
+                    technical_failures=[node for node, item in nodes.items() if item['kind'] == 'TECHNICAL_FAILURE'],
                     missing_evidence=[{'node': node, 'what': item['reason']} for node, item in nodes.items()
                                       if item['kind'] == 'MEASURED_NOT_GATED'],
                     not_negative=[node for node, item in nodes.items() if item['kind'] != 'COMPLETE_NEGATIVE'])
@@ -111,7 +130,9 @@ def experience_record(result, code_commit):
         'negative_findings': [
             'no candidate to pass on or to combine: the selection is skipped by condition, not negated']
             + (['measured but not gated: %s' % ', '.join(item['node'] for item in result['missing_evidence'])]
-               if result.get('missing_evidence') else []),
+               if result.get('missing_evidence') else [])
+            + (['upstream technical failure, not a negative result: %s' % ', '.join(result['technical_failures'])]
+               if result.get('technical_failures') else []),
         'root_cause': result['reason'] if skipped else 'not a failure',
         'remaining_uncertainty': 'a node that stopped before the gate (%s) may still hold a candidate: its record '
                                  'names the next action; a skip here says nothing about its quality'
@@ -131,16 +152,11 @@ def main():
     parser.add_argument('--code-commit', required=True)
     args = parser.parse_args()
     results = Path(args.results)
-    records = {}
-    for node in UPSTREAM:
-        path = results / node / 'candidate.json'
-        if not path.is_file():
-            raise SystemExit('%s is not terminal: %s is missing' % (node, path))
-        records[node] = json.loads(path.read_bytes())
+    records = {node: json.loads(concluding(results, node).read_bytes()) for node in UPSTREAM}
     result = select(records)
     result.update(written_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                   code_commit=args.code_commit,
-                  records_sha256={node: r8_common.sha256_file(results / node / 'candidate.json') for node in UPSTREAM})
+                  records_sha256={node: r8_common.sha256_file(concluding(results, node)) for node in UPSTREAM})
     out = Path(args.output or results / NODE)
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'selection.json').open('x', encoding='utf-8', newline='\n') as handle:

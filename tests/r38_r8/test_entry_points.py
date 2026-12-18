@@ -44,6 +44,7 @@ ENTRIES = (
     'scripts/r38_r8/l01/loop_gate_worker.py',
     'scripts/r38_r8/l01/loop_reading.py',
     'scripts/r38_r8/l01/screen_worker.py',
+    'scripts/r38_r8/l01/screen_reading.py',
     'scripts/r38_r8/l02/not_opened.py',
     'scripts/r38_r8/p01/runtime_worker.py',
     'scripts/r38_r8/p01/runtime_report.py',

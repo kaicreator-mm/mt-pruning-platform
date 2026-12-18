@@ -1,6 +1,8 @@
 """R38-R8 X01: the closing record on toy inputs. Standard library only."""
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,6 +57,33 @@ class SelectionTests(unittest.TestCase):
             x01.select({'D04': records()['D04']})
         with self.assertRaises(ValueError):
             x01.select(dict(records(), L01={'status': 'L01_SOMETHING_NEW'}))
+
+    def test_the_record_of_a_node_is_its_concluding_artifact_and_the_screen_statuses_are_registered(self):
+        with tempfile.TemporaryDirectory() as folder:
+            results = Path(folder)
+            (results / 'L01').mkdir()
+            with self.assertRaises(SystemExit):
+                x01.concluding(results, 'L01')
+            (results / 'L01' / 'candidate.json').write_text(json.dumps(records()['L01']), encoding='utf-8')
+            self.assertEqual(x01.concluding(results, 'L01').name, 'candidate.json')
+            (results / 'L01' / 'screen.json').write_text(json.dumps(records('L01_NO_MODULE_CHANGES_GENERATION')['L01']),
+                                                         encoding='utf-8')
+            self.assertEqual(x01.concluding(results, 'L01').name, 'screen.json')
+        closed = x01.select(records('L01_NO_MODULE_CHANGES_GENERATION'))
+        self.assertEqual((closed['status'], closed['upstream']['L01']['kind'], closed['missing_evidence'],
+                          closed['technical_failures']), (x01.SKIPPED, 'COMPLETE_NEGATIVE', [], []))
+        lost = x01.select(records('L01_NO_MODULE_PASSES_SCREEN_MECHANICAL'))
+        self.assertEqual((lost['upstream']['L01']['kind'], 'L01' in lost['not_negative']),
+                         ('COMPLETE_NEGATIVE', False))
+        pending = x01.select(records('L01_MODULES_TO_SEMANTIC_REVIEW'))
+        self.assertEqual([item['node'] for item in pending['missing_evidence']], ['L01'])
+        failed = x01.select(records('L01_SCREEN_OFF_PAIRING_FAILED'))
+        self.assertEqual((failed['status'], failed['technical_failures'], failed['negative']),
+                         (x01.SKIPPED, ['L01'], []))
+        self.assertIn('L01', failed['not_negative'])
+        experience = x01.experience_record(failed, 'a' * 40)
+        x01.r8_common.experience(experience)
+        self.assertTrue(any('upstream technical failure' in text for text in experience['negative_findings']))
 
     def test_every_attribute_of_the_module_resolves(self):
         sys.path.insert(0, str(ROOT / 'tests/r38_r8'))
