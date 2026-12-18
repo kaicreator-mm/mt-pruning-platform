@@ -204,7 +204,13 @@ class WorkerPlumbingTests(unittest.TestCase):
                                                 '--grouped'])
         self.assertEqual(worker.LEASE, (120, 7000))
         self.assertEqual(worker.STATES, ('zero_up', 'seeded'))
-        self.assertTrue(all(ord(c) < 128 for c in worker.PROBE_RULE))
+        self.assertEqual(worker.GROUPS, {'gradient': 'fit', 'cal_gradient': 'cal'})
+        for phase, group in worker.GROUPS.items():
+            self.assertIn(group, worker.PROBE_RULES[phase])
+            self.assertTrue(all(ord(c) < 128 for c in worker.PROBE_RULES[phase]))
+        self.assertEqual(worker.resolve_batch(worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'c', '--phase', 'cal_gradient', '--version', '1',
+             '--splits-sha256', 'a' * 64])), 'r38-r8-a02-calgradient-v1')
 
 
 if __name__ == '__main__':

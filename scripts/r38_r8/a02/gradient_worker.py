@@ -1,21 +1,24 @@
-"""R38-R8 A02: the direction-gradient probe on the real K64. One no-replay GPU batch.
+"""R38-R8 A02: the direction-gradient probe on the real K64. No-replay GPU batches.
 
-On the fit rows that the capture holds (the rows on which D01 to D03 fit their maps), for each
+On the captured rows of a fit group (the rows on which D01 to D03 fit their maps), for each
 row the gradient of the response-token cross entropy with respect to one fixed set of trainable
 parameters: a rank-8 post-MoE compensation at layers 3, 8, 15 and 31 (4 x 2 x 2048 x 8 =
 131,072 parameters). It is measured twice: at its zero start, where `up` is zero and the model
 is S0 exactly, and at a seeded non-zero state. Per direction the token-summed and the row-
 summed gradient are the gradients of the token-mean and the sentence-mean loss; their norms and
-the angle between the two directions decide the loss normalisation of the round, on fit rows
-only. The split is rebuilt on the host and must equal the published one.
+the angle between the two directions are recorded, and the direction weights of the round are
+fixed from them. The split is rebuilt on the host and must equal the published one.
+
+Two batches: `--phase gradient` probes the fit rows; `--phase cal_gradient` probes the cal rows
+of the capture as the second reading (the weights are fixed on fit and cal, never on dev_probe).
 
 The controller stays torch-free (the R7 lease controller, imported unchanged); the worker runs
 inside the shared lease. Raw gradients stay on the V100; the receipt holds losses, norms and
 cosines. Before the first backward pass the worker checks on the real model that the path
 without a compensation is the pinned forward and that a zero compensation changes no logit.
 
-  gradient_worker.py controller|worker --source-commit SHA --phase gradient --version N
-                               --splits-sha256 SHA [--grouped] [--max-minutes M --timeout-s S]
+  gradient_worker.py controller|worker --source-commit SHA --phase gradient|cal_gradient
+                               --version N --splits-sha256 SHA [--grouped] [--max-minutes M --timeout-s S]
 """
 import argparse
 import json
@@ -36,8 +39,11 @@ import r8_common  # noqa: E402
 common = r8_common.r7
 LABEL = 'MT_PRUNING_R38_R8_A02_DIRECTION_GRADIENT'
 SCOPE = 'R38_R8_TRAINING_DIAGNOSIS_NOT_A_QUALITY_RESULT'
-PHASE = 'gradient'
-BATCHES = {PHASE: 'r38-r8-a02-gradient-v%d'}
+BATCHES = {'gradient': 'r38-r8-a02-gradient-v%d', 'cal_gradient': 'r38-r8-a02-calgradient-v%d'}
+GROUPS = {'gradient': 'fit', 'cal_gradient': 'cal'}
+PROBE_RULES = {
+    'gradient': 'the fit rows that the capture holds, both directions, in token-record order',
+    'cal_gradient': 'the cal rows that the capture holds, both directions, in token-record order'}
 LEASE = (120, 7000)
 FORWARDED = ('splits_sha256',)
 STATES = ('zero_up', 'seeded')
@@ -45,7 +51,6 @@ RANK, SEED = 8, 42
 LAYERS = r8_common.LAYERS
 WIDTH = r8_common.WIDTH
 DIRECTIONS = r8_common.DIRECTIONS
-PROBE_RULE = 'the fit rows that the capture holds, both directions, in token-record order'
 
 
 def resolve_batch(args):
@@ -149,8 +154,9 @@ def worker_gradient(args, out):
     if split_module.digest(split) != args.splits_sha256:
         raise RuntimeError('the split built on this host is not the published one')
     by_hash = {row['token_record_sha256']: row for row in rows}
+    group = GROUPS[args.phase]
     probe_rows = sorted((by_hash[key] for key, facts in split['rows'].items()
-                         if facts['group'] == 'fit' and facts['captured']),
+                         if facts['group'] == group and facts['captured']),
                         key=lambda row: row['token_record_sha256'])
     if not probe_rows:
         raise RuntimeError('no captured fit row to probe')
@@ -190,12 +196,12 @@ def worker_gradient(args, out):
                           'between': states[state]['between_directions']}), flush=True)
         del adapter, G
         torch.cuda.empty_cache()
-    return {'batch': args.batch, 'phase': PHASE, 'source_commit': args.source_commit,
+    return {'batch': args.batch, 'phase': args.phase, 'source_commit': args.source_commit,
             'status': 'GRADIENT_PROBE_COMPLETE', 'splits_sha256': args.splits_sha256,
             'dataset_sha256': manifest['train_sha256'], 'model_sha256': r8_common.MODEL_SHA256,
             'path_without_compensation_equals_pinned': path_equals_pinned,
             'zero_compensation_equals_base': zero_equals_base,
-            'probe': {'rule': PROBE_RULE, 'rows': len(probe_rows),
+            'probe': {'rule': PROBE_RULES[args.phase], 'group': group, 'rows': len(probe_rows),
                       'rows_by_direction': {d: directions.count(d) for d in DIRECTIONS},
                       'pairs': len(set(samples)),
                       'supervised_tokens': {d: int(sum(len(r['response_ids']) for r in probe_rows if r['direction'] == d))

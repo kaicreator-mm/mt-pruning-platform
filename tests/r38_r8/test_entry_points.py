@@ -36,6 +36,8 @@ ENTRIES = (
 QUEUE_COMMANDS = (
     ('scripts/r38_r8/a02/gradient_worker.py',
      '--phase gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-gradient-v1'),
+    ('scripts/r38_r8/a02/gradient_worker.py',
+     '--phase cal_gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-calgradient-v1'),
 )
 
 
