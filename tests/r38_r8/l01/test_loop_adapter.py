@@ -52,7 +52,7 @@ class KV:
 
 class Model:
     def __init__(self):
-        self.emb = torch.nn.Embedding(11, 4)
+        self.emb = torch.nn.Parameter(torch.randn(11, 4))      # the real model indexes a weight matrix
         self.emb_kind = None
         self.norm = torch.nn.LayerNorm(4)
         self.blocks = [Block(1.0 + 0.1 * n) for n in range(5)]
@@ -89,7 +89,7 @@ class AdapterTests(unittest.TestCase):
     def test_the_two_gates_and_the_bound(self):
         fixed = loop.Correction('direct', 'fixed', bound=0.5, width=4, rank=2, gate_rank=2)
         trainable = loop.Correction('direct', 'trainable', bound=0.5, width=4, rank=2, gate_rank=2)
-        self.assertEqual(float(fixed.gate_value(self.h1).mean()), 0.1)
+        self.assertAlmostEqual(float(fixed.gate_value(self.h1).mean()), 0.1, places=6)
         self.assertAlmostEqual(float(trainable.gate_value(self.h1).mean()), torch.sigmoid(torch.tensor(-2.0)).item(),
                                places=6)
         with torch.no_grad():
@@ -116,7 +116,7 @@ class AdapterTests(unittest.TestCase):
         with torch.no_grad():
             base = hidden(None, ids, False)
             states = hidden(loop.STATES, ids, False)
-            manual = model.emb(ids).reshape(1, -1, 4)
+            manual = model.emb[ids].reshape(1, -1, 4)
             for block in model.blocks:
                 manual = block(manual)
             torch.testing.assert_close(base, model.norm(manual), rtol=0, atol=0)
@@ -129,7 +129,7 @@ class AdapterTests(unittest.TestCase):
             out = hidden(module, ids, True)
             out.pow(2).sum().backward()
             self.assertGreater(float(module.down.weight.grad.abs().sum()), 0.0)
-            self.assertGreater(float(model.emb.weight.grad.abs().sum()), 0.0, 'the base receives gradient: '
+            self.assertGreater(float(model.emb.grad.abs().sum()), 0.0, 'the base receives gradient: '
                             'the caller freezes it')
             with self.assertRaises(ValueError):
                 hidden('bare', ids, False)
@@ -148,7 +148,7 @@ class WorkerTests(unittest.TestCase):
 
     def test_the_row_plan_keeps_the_directions_apart(self):
         captured = [{'row': '%s-%02d' % (d, n), 'direction': d} for n in range(50) for d in ('my-zh', 'zh-my')]
-        for meta in captured[64:80] + captured[164:180]:
+        for meta in captured[64:80] + captured[84:100]:
             meta['group'] = 'cal'
         by_key = {meta['row']: {'token_record_sha256': meta['row'], 'direction': meta['direction']}
                   for meta in captured}
