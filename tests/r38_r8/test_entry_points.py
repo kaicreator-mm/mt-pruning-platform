@@ -45,6 +45,7 @@ ENTRIES = (
     'scripts/r38_r8/l01/loop_reading.py',
     'scripts/r38_r8/l02/not_opened.py',
     'scripts/r38_r8/p01/runtime_worker.py',
+    'scripts/r38_r8/p01/runtime_report.py',
 )
 NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py',
                'scripts/r38_r8/b02/analyze.py')
