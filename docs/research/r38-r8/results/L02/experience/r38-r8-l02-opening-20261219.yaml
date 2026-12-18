@@ -1,0 +1,20 @@
+experiment_id: "r38-r8-l02-opening-20261219"
+hypothesis: "B02 gives the window W15_16 a layer signal, so that the supervision of L02 can be compared"
+historical_basis: "L02 runs only when L01 confirms effective gradients and a measurable increment and B02 has a layer signal for the window (task-dag run_if loop)"
+code_commit: "c197fc0bcb14427c0c5fc7fee8582cfa7e60a7e0"
+model_identity: "none loaded; no model is trained in L02 in this round"
+data_identity: "the B02 reading 76952c10bb748dc5 over the cal rows of the A02 assignment db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the opening rule was applied to a complete B02 reading"
+negative_findings:
+  - "B02 B02_NO_DOWNSTREAM_GAIN: B02 passed no cell of the fixed prefix: no layer has a repeatable downstream signal, at the window or elsewhere"
+root_cause: "B02 is an empty set: the oracle of no single layer gives a repeatable downstream gain, so the "
+remaining_uncertainty: "a skip by rule is not a test of the supervision of L02: whether state supervision helps at W15_16 is not measured in this round"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the record names the B02 reading by sha256; a later round with a layer signal starts there"
+next_action: "L02 does not run in this round whatever L01 finds; the comparison of the direct and the recurrent supervision waits for a round with a layer signal"
+scope: "R38_R8_CONDITIONAL_SKIP_NOT_A_NEGATIVE_RESULT"
