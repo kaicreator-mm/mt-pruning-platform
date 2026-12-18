@@ -1,0 +1,23 @@
+experiment_id: r38-r7-b02-f2-attention-control-screen-20261218
+hypothesis: "F2, a rank-8 attention-output adapter on four blocks trained for 64 updates on the specialty data, is the control of B02: a small generic adapter that must be read against the un-tuned base before any expert adapter is"
+historical_basis: "R38-R5 B01 adopted an attention adapter on the ALT data (B01@128); the longer ALT110 attention-adapter training of a later round did not help and is on the do-not-repeat list; R38-R7 section 9 registers F2 as a control beside F3 and F4"
+code_commit: "training and generation e012174a4b819ee510e76183ccc0c0619a00a859 (the plain path, not touched by the output-norm defect of the composite path, corrected at 894abcf8); review tool 6fbf4f78"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) with the F2 adapter"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; A03 panel v1 9fe3ca0e0f3f4ea8"
+actual_training_updates: 64
+actual_training_tokens: 37982
+checkpoint_identity: "F2 v1: step 32 aedb8150a777, step 64 0c28bfd71069 (first twelve signs); 131072 trainable parameters"
+actual_generation: "r38-r7-b02-generate-f2-64-v1 on SCREEN-64 at step 64: 64 rows, 6726 seconds, peak 12513 MiB; paired chrF++ F2 minus S0: my-zh -0.6571 (7 improved, 9 worsened, 16 same; family bootstrap 95 percent -1.3755 to -0.0244), zh-my -1.9006 (6, 15, 11; -3.2129 to -0.6832); 26 of the 64 outputs are the text of S0"
+positive_findings:
+  - "On my-zh the semantic classes do not get worse: 25 of 32 correct for both systems, one class better (the lipstick row), none worse"
+  - "The screen ran as registered: full-prefix generation on both paths, paired scores, authored classes, the control fixed before the data"
+negative_findings:
+  - "The mechanical screen fails: paired chrF++ is negative in both directions and both family intervals exclude zero"
+  - "The semantic screen fails: in zh-my three new major errors (a white hoodie becomes a yellow garment; sweaters become socks; one clause repeats a phrase until the cap and the last clause is lost), two new errors in all, none recovered; classes correct 44, minor 14, major 6 against 46, 14, 4 for S0"
+  - "The gap to the native K128 teacher widens in zh-my: F2 minus T0 -4.1193 where S0 minus T0 is -2.2187"
+root_cause: "Interpretation: 64 updates of a small attention adapter on 37982 specialty tokens move the base more than they help; in zh-my 21 of 32 outputs change and 15 of them score lower, while in my-zh 16 of 32 outputs change with no class loss. The control was not designed to find out why"
+remaining_uncertainty: "Only the step-64 checkpoint was generated; the classes are one author's judgement on a non-native reading of Burmese"
+resource_usage: "Training 1963 seconds and generation 6726 seconds under the shared lease; the paired scores and the bound review ran on the CPU"
+reuse_value: "The marks of S0, T0 and F2 are kept by row key and text hash on the V100 (marks-db.json), so a later analysis resolves them for identical outputs; review_screen.py takes its derived directory from its own argument"
+next_action: "F2 is closed as a negative control of B02; no further attention-adapter arm is registered in R7. F3 and F4 are read against F0 and S0 in the redo"
+scope: R38_R7_NEGATIVE_RESULT_SCREEN_FAILURE

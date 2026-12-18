@@ -1,0 +1,164 @@
+{
+ "batches": {
+  "F2@64": "r38-r7-b02-generate-f2-64-v1 (commit e012174a4b819ee510e76183ccc0c0619a00a859, checkpoint 0c28bfd71069 F2 v1 step 64)",
+  "S0": "r38-r7-a03-torch-s0-screen-v3 (commit 455f96271a37524b417698b843e40af7f2d401dd)",
+  "T0": "r38-r7-a03-native-t0-v3"
+ },
+ "by_direction": {
+  "F2@64": {
+   "all:my-zh": {
+    "better_class": 1,
+    "new_errors": 0,
+    "new_major_errors": 0,
+    "recovered_errors": 0,
+    "rows": 32,
+    "worse_class": 0
+   },
+   "all:zh-my": {
+    "better_class": 0,
+    "new_errors": 2,
+    "new_major_errors": 3,
+    "recovered_errors": 0,
+    "rows": 32,
+    "worse_class": 4
+   }
+  }
+ },
+ "class_counts": {
+  "F2@64": {
+   "correct": 44,
+   "major": 6,
+   "minor": 14
+  },
+  "S0": {
+   "correct": 46,
+   "major": 4,
+   "minor": 14
+  }
+ },
+ "identity_note": "F2 is a control of B02 on the plain path; it is not touched by the output-norm defect of the composite path. The review was bound on a two-arm directory built from the two batches; the B02 analysis will bind the same marks again with every arm present.",
+ "limitations": "One author on the 64 screening rows; S0 marks of 2026-12-17 are reused where the text is identical; Burmese fluency is a non-native judgement",
+ "max_new_major": 1,
+ "paired_chrf": {
+  "F2_at_64_minus_S0": {
+   "my-zh": {
+    "bootstrap_95": [
+     -1.3755,
+     -0.0244
+    ],
+    "capped": [
+     0,
+     0
+    ],
+    "improved": 7,
+    "mean": [
+     21.5275,
+     22.1845
+    ],
+    "paired_delta": -0.6571,
+    "rows": 32,
+    "same": 16,
+    "worsened": 9
+   },
+   "zh-my": {
+    "bootstrap_95": [
+     -3.2129,
+     -0.6832
+    ],
+    "capped": [
+     5,
+     4
+    ],
+    "improved": 6,
+    "mean": [
+     29.7602,
+     31.6608
+    ],
+    "paired_delta": -1.9006,
+    "rows": 32,
+    "same": 11,
+    "worsened": 15
+   }
+  },
+  "gap_to_T0_native": {
+   "F2_at_64_minus_T0": {
+    "my-zh": 0.5782,
+    "zh-my": -4.1193
+   },
+   "S0_minus_T0": {
+    "my-zh": 1.2353,
+    "zh-my": -2.2187
+   }
+  },
+  "source": "screen_pairs.py on the V100 from the two batches"
+ },
+ "promotion_eligible": false,
+ "reviewer": "ZCode authored review of the full-prefix outputs on the V100 sheet, 2026-12-18",
+ "rows_where_S0_holds_the_text_of_F2_at_64": 26,
+ "rule": "R7-GATE-v1 screen step",
+ "screens": {
+  "F2@64": {
+   "chrf_not_negative_both_directions": false,
+   "control": "S0",
+   "new_errors": 2,
+   "new_major_errors": 3,
+   "recovered_errors": 0,
+   "screen_pass": false
+  }
+ },
+ "status": "R38_R7_B02_BOUND_SEMANTIC_SCREEN",
+ "summary": {
+  "F2@64": {
+   "all:my-zh": {
+    "awkward": 0,
+    "broken": 0,
+    "correct": 25,
+    "facts_kept": 30,
+    "major": 2,
+    "minor": 5,
+    "natural": 0,
+    "rows": 32,
+    "semantic_accuracy": 0.78125,
+    "severe_error_rate": 0.0625
+   },
+   "all:zh-my": {
+    "awkward": 5,
+    "broken": 1,
+    "correct": 19,
+    "facts_kept": 28,
+    "major": 4,
+    "minor": 9,
+    "natural": 26,
+    "rows": 32,
+    "semantic_accuracy": 0.59375,
+    "severe_error_rate": 0.125
+   }
+  },
+  "S0": {
+   "all:my-zh": {
+    "awkward": 0,
+    "broken": 0,
+    "correct": 25,
+    "facts_kept": 29,
+    "major": 3,
+    "minor": 4,
+    "natural": 0,
+    "rows": 32,
+    "semantic_accuracy": 0.78125,
+    "severe_error_rate": 0.09375
+   },
+   "all:zh-my": {
+    "awkward": 5,
+    "broken": 0,
+    "correct": 21,
+    "facts_kept": 31,
+    "major": 1,
+    "minor": 10,
+    "natural": 27,
+    "rows": 32,
+    "semantic_accuracy": 0.65625,
+    "severe_error_rate": 0.03125
+   }
+  }
+ }
+}
