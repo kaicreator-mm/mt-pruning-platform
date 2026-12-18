@@ -138,7 +138,6 @@ def checks(receipt, batch_dir):
 def experience_record(record, code_commit):
     failed = record['checks_failed']
     overview, short = record['summary']['by_direction'], record['summary']['shortlist']
-    later = lambda d: overview[d]['E_student_later_response']  # noqa: E731
     return {
         'experiment_id': EXPERIMENT,
         'hypothesis': 'The routed difference between K128 and K64 is not spread evenly over the MoE layers: some '
@@ -162,7 +161,7 @@ def experience_record(record, code_commit):
                                  'aggregate by semantic family and reads no dev_probe position; the shortlist is a '
                                  'ranking of relative error, not of downstream effect',
         'resource_usage': 'CPU only, standard library; the GPU time is that of the %s batch (%d s)' % (
-            record['batch'], record['seconds']),
+            record['batch'], record['worker']['seconds']),
         'reuse_value': 'docs/research/r38-r8/results/B01/layer-map.json ranks every MoE layer for B02 and names the '
                        'layers B02 must not select for want of a mask',
         'next_action': record['next_action'],

@@ -88,10 +88,13 @@ class ReportTests(unittest.TestCase):
         self.assertIn('runs from 0.300 to 0.600', record['positive_findings'][1])
         self.assertIn('[3]', record['negative_findings'][-1])
         self.assertIn('[2, 1]', record['next_action'])
-        self.assertEqual(len(report.experience_record(dict(record, checks_failed=[], batch='b', seconds=9,
-                                                            model_sha256='m' * 64, mask_sha256='k' * 64,
-                                                            teacher_sha256='t' * 64, positions_sha256='p' * 64),
-                                                       'c' * 7)), 18)
+        text = report.experience_record(dict(record, checks_failed=[], batch='b', worker={'seconds': 9},
+                                             model_sha256='m' * 64, mask_sha256='k' * 64, teacher_sha256='t' * 64,
+                                             positions_sha256='p' * 64), 'c' * 7)
+        self.assertEqual(len(text), 18)
+        document = report.r8_common.experience(text)
+        self.assertEqual([line.split(':')[0] for line in document.splitlines() if not line.startswith('  ')],
+                         list(report.r8_common.EXPERIENCE_FIELDS), 'every field passes the 17-field check')
 
 
 if __name__ == '__main__':
