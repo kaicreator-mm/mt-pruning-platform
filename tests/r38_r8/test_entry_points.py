@@ -38,7 +38,7 @@ ENTRIES = (
     'scripts/r38_r8/b01/report.py',
     'scripts/r38_r8/n01/coverage.py',
     'scripts/r38_r8/n02/not_released.py',
-    'scripts/r38_r8/b02/select.py',
+    'scripts/r38_r8/b02/choose_layers.py',
     'scripts/r38_r8/b02/prefix_worker.py',
     'scripts/r38_r8/b02/analyze.py',
 )

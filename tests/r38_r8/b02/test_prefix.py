@@ -21,7 +21,7 @@ def load(name, path):
     return module
 
 
-select = load('select', 'scripts/r38_r8/b02/select.py')
+select = load('select', 'scripts/r38_r8/b02/choose_layers.py')
 worker = load('prefix', 'scripts/r38_r8/b02/prefix_worker.py')
 analyze = load('analyze', 'scripts/r38_r8/b02/analyze.py')
 

@@ -18,7 +18,7 @@ Registered before any forward:
   report    the fixed prefix first; free generation only for a cell that passes. An empty set of
             passing cells is the negative result of B02.
 
-  python -I -B scripts/r38_r8/b02/select.py [--output DIR] [--code-commit SHA]
+  python -I -B scripts/r38_r8/b02/choose_layers.py [--output DIR] [--code-commit SHA]
 """
 import argparse
 import datetime
