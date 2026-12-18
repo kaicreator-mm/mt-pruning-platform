@@ -177,37 +177,42 @@ def main():
 def findings(record):
     """The findings of the fixed prefix from its numbers."""
     cells = record['fixed_prefix']
-    line = lambda layer, d, arm: ('layer %s, %s, %s: later response positions %d, mean change %+.4f, family '
-                                  'bootstrap [%+.4f, %+.4f], halves %+.4f and %+.4f, repairs %d, regressions %d, '
-                                  'logit change %.3f, %s' % (
-                                      layer, d, arm, cells[layer][d][arm]['later_response']['positions'],
-                                      cells[layer][d][arm]['later_response']['mean_change'],
-                                      cells[layer][d][arm]['later_response']['interval']['lower'],
-                                      cells[layer][d][arm]['later_response']['interval']['upper'],
-                                      cells[layer][d][arm]['later_response']['halves']['0'],
-                                      cells[layer][d][arm]['later_response']['halves']['1'],
-                                      cells[layer][d][arm]['later_response']['repairs'],
-                                      cells[layer][d][arm]['later_response']['regressions'],
-                                      cells[layer][d][arm]['later_response']['logit_change'],
-                                      'passes' if cells[layer][d][arm]['later_response']['pass'] else 'no gain'))  # noqa: E731
-    passing = [(layer, d, arm) for layer, by_layer in cells.items() for d in DIRECTIONS
-               for arm in by_layer[d] if by_layer[d][arm]['later_response']['pass']]
-    positive = [line(*c) for c in passing]
-    positive.append('the interventions reach the logits: the mean logit change over the later response positions '
-                    'is %.3f at the smallest cell and %.3f at the largest' % (
-                        min(by[arm]['later_response']['logit_change'] for by_layer in cells.values()
-                            for by in by_layer.values() for arm in by),
-                        max(by[arm]['later_response']['logit_change'] for by_layer in cells.values()
-                            for by in by_layer.values() for arm in by)))
-    negative = [line(layer, d, arm) for layer, by_layer in cells.items() for d in DIRECTIONS
-                for arm in by_layer[d] if (layer, d, arm) not in passing]
+    order = [(layer, d, arm) for layer, by_layer in cells.items() for d in DIRECTIONS for arm in by_layer[d]]
+    later = lambda c: cells[c[0]][c[1]][c[2]]['later_response']  # noqa: E731
+    line = lambda c: ('layer %s, %s, %s: %d later response positions, mean change %+.4f, family bootstrap '
+                      '[%+.4f, %+.4f], halves %+.4f and %+.4f, repairs %d, regressions %d, logit change %.3f, %s'
+                      % (c[0], c[1], c[2], later(c)['positions'], later(c)['mean_change'], later(c)['interval']['lower'],
+                         later(c)['interval']['upper'], later(c)['halves']['0'], later(c)['halves']['1'],
+                         later(c)['repairs'], later(c)['regressions'], later(c)['logit_change'],
+                         'passes' if later(c)['pass'] else 'no gain'))  # noqa: E731
+    passing = [c for c in order if later(c)['pass']]
+    worse = [c for c in order if later(c)['interval']['lower'] > 0]
+    repairs, regressions = sum(later(c)['repairs'] for c in order), sum(later(c)['regressions'] for c in order)
+    changes = [later(c)['logit_change'] for c in order]
+    positive = ['a zero pad through the hook gives the plain forward: relative logit change %g over %d rows' % (
+        record['hook_check']['relative'], record['hook_check']['rows'])]
+    positive += ['layer %s, %s, %s passes: mean change %+.4f' % (c[0], c[1], c[2], later(c)['mean_change'])
+                 for c in passing]
+    positive.append('the interventions reach the logits: the mean relative logit change at the later response '
+                    'positions is %.3f at the smallest cell and %.3f at the largest' % (min(changes), max(changes)))
+    negative = [line(c) for c in order if c not in passing]
+    negative.append('across the %d cells the argmax repairs %d positions and regresses %d' % (
+        len(order), repairs, regressions))
+    if worse:
+        negative.append('%d cells raise the cross entropy with a family bootstrap above zero: %s' % (
+            len(worse), ', '.join('layer %s %s %s' % c for c in worse)))
     if passing:
-        root = 'at %s the oracle of one layer lowers the cross entropy of the later response positions' % (
-            ', '.join('layer %s (%s, %s)' % c for c in passing))
-        action = 'free generation runs for %s' % passing
+        root = ('at %s the oracle of one layer lowers the cross entropy of the later response positions' % (
+            ', '.join('layer %s (%s, %s)' % c for c in passing)))
+        action = 'free generation runs for %s' % ['layer %s, %s, %s' % c for c in passing]
     else:
-        root = ('the oracle of a single layer does not lower the cross entropy of the later response positions '
-                'of the cal rows in every test of the rule')
+        best = min(order, key=lambda c: later(c)['mean_change'])
+        root = ('the true routed or shared difference of one layer, placed on the response positions, does not '
+                'lower the cross entropy of the later response positions in a repeatable way: the best cell '
+                '(layer %s, %s, %s: %+.4f) fails on %s, %d cells are worse with an interval above zero, and the '
+                'argmax regresses %d positions against %d repairs' % (
+                    best[0], best[1], best[2], later(best)['mean_change'], ', '.join(later(best)['failed']),
+                    len(worse), regressions, repairs))
         action = ('the fixed prefix selects no cell: the set of layers and positions with a repeatable downstream '
                   'gain is empty, and free generation does not run')
     return {'positive_findings': positive, 'negative_findings': negative, 'root_cause': root,
