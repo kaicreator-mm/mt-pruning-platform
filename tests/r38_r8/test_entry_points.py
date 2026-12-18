@@ -37,6 +37,7 @@ ENTRIES = (
     'scripts/r38_r8/b01/layer_map.py',
     'scripts/r38_r8/b01/report.py',
     'scripts/r38_r8/n01/coverage.py',
+    'scripts/r38_r8/n02/not_released.py',
 )
 NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py')
 
