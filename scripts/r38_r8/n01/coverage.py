@@ -519,7 +519,7 @@ def probe_phase(args, groups, manifest, digest, segment):
                                            'occurrence': chosen['occurrence'],
                                            'entries': len(table), 'sha256': chosen['sha256'],
                                            'frozen_table_reproduced': reproduced, 'closed_on_cal': closed,
-                                           'cal': chosen, 'verdict': verdict}, **summary)
+                                           'cal': chosen, 'verdict': verdict, 'failed': miss}, **summary)
     verified = [(d, k) for d in DIRECTIONS for k in KEY_TYPES if probe[d][k]['verdict'] == VERIFIED]
     open_directions = sorted({d for d, _ in verified})
     fit_families = {row['semantic_family_id'] for row in groups['fit']}
@@ -554,38 +554,111 @@ def cells_order():
 
 
 def findings(record):
-    """The findings of the reading, one line per cell, and what follows for N02."""
+    """The findings of the reading from its numbers, and what follows for N02. A closed cell is
+    never named as a gain: its few candidates say nothing about an unseen family."""
     cells = record['cells']
-    line = lambda d, k: ('%s %s (support %d, dominance %.2f, occurrence %.2f, %d entries): sense accuracy '
-                         '%.3f against %.3f for the unrelated source, %d of %d rows trigger, source coverage '
-                         '%.3f, family bootstrap [%.3f, %.3f], %s' % (
-                             d, k, cells[d][k]['support'], cells[d][k]['dominance'], cells[d][k]['occurrence'],
-                             cells[d][k]['entries'],
-                             cells[d][k]['matched']['occurrence_rate'],
-                             cells[d][k]['unrelated']['occurrence_rate'],
-                             cells[d][k]['matched']['sentences_with_candidates'], cells[d][k]['sentences'],
-                             cells[d][k]['matched']['source_coverage'], cells[d][k]['interval']['lower'],
-                             cells[d][k]['interval']['upper'], cells[d][k]['verdict']))  # noqa: E731
-    lines = [line(d, k) for d, k in cells_order()]
-    verified = [(d, k) for d, k in cells_order() if cells[d][k]['verdict'] == VERIFIED]
+    order = cells_order()
+    opened = [cell for cell in order if not cells[cell[0]][cell[1]]['closed_on_cal']]
+    closed = [cell for cell in order if cells[cell[0]][cell[1]]['closed_on_cal']]
+    above = [cell for cell in opened if cells[cell[0]][cell[1]]['interval']['lower'] > 0]
+    reproduced = all(cells[d][k]['frozen_table_reproduced'] for d, k in order)
+    templates = [cells[d][k]['template_control']['candidates_after_removal'] for d, k in order]
+
+    def line(d, k):
+        cell = cells[d][k]
+        return ('%s %s (support %d, dominance %.2f, occurrence %.2f, %d entries): sense accuracy %.3f '
+                '(%d of %d candidates) against %.3f (%d of %d) for the unrelated source, advantage %+.3f, '
+                'family bootstrap [%.3f, %.3f], %d of %d rows trigger, source coverage %.4f against the gate '
+                '%.2f, %d rows below the gate, %d without a trigger, %s' % (
+                    d, k, cell['support'], cell['dominance'], cell['occurrence'], cell['entries'],
+                    cell['matched']['occurrence_rate'], cell['matched']['target_occurrences'],
+                    cell['matched']['candidates'], cell['unrelated']['occurrence_rate'],
+                    cell['unrelated']['target_occurrences'], cell['unrelated']['candidates'], cell['advantage'],
+                    cell['interval']['lower'], cell['interval']['upper'],
+                    cell['matched']['sentences_with_candidates'], cell['sentences'],
+                    cell['matched']['source_coverage'], GATE['coverage'], cell['insufficient_coverage']['rows'],
+                    cell['zero_trigger']['rows'], cell['verdict']))
+
+    def gain(d, k):
+        cell = cells[d][k]
+        return ('%s %s: the stored sense occurs in %d of %d candidates against %d of %d for the unrelated '
+                'source, advantage %+.3f, family bootstrap [%.3f, %.3f]' % (
+                    d, k, cell['matched']['target_occurrences'], cell['matched']['candidates'],
+                    cell['unrelated']['target_occurrences'], cell['unrelated']['candidates'], cell['advantage'],
+                    cell['interval']['lower'], cell['interval']['upper']))
+
+    verified = [cell for cell in order if cells[cell[0]][cell[1]]['verdict'] == VERIFIED]
+    positive = (['every frozen table was rebuilt from the fit rows and matched its committed hash'] if reproduced
+                else ['a frozen table was not reproduced from the fit rows'])
+    positive += ['%s %s: %s' % (d, k, 'passes the registered rule' if (d, k) in verified else 'does not pass')
+                 for d, k in opened]
+    positive += [gain(d, k) for d, k in above]
+    if not any(templates):
+        positive.append('the template selects no candidate from any frozen table after removal')
+    negative = [line(d, k) for d, k in opened if (d, k) not in verified]
+    negative += ['%s %s is closed on cal: %d entries, %d candidates on dev_probe' % (
+        d, k, cells[d][k]['entries'], cells[d][k]['matched']['candidates']) for d, k in closed]
+    negative += ['%s %s: the family bootstrap of the advantage reaches zero' % (d, k)
+                 for d, k in opened if (d, k) not in above]
+    negative += ['the template selects %d candidate from the %s %s table after removal' % (
+        cells[d][k]['template_control']['candidates_after_removal'], d, k) for d, k in order if cells[d][k][
+        'template_control']['candidates_after_removal']]
+    shrink = ['%s %s: sense accuracy %.3f on cal and %.3f on dev_probe' % (
+        d, k, cells[d][k]['cal']['occurrence_rate'], cells[d][k]['matched']['occurrence_rate'])
+        for d, k in opened if cells[d][k]['matched']['occurrence_rate'] < cells[d][k]['cal']['occurrence_rate']]
     if verified:
-        positive = [line(d, k) for d, k in verified]
-        negative = [text for text, cell in zip(lines, cells_order()) if cell not in verified]
+        negative += shrink
         root = 'the fit index holds source keys whose dominant sense is the sense of the unseen family'
         action = ('N02 trains the new Engram on %s against static memory, the equal-parameter adapter and S0; '
                   'every other cell stays closed' % ', '.join(sorted({d for d, _ in verified})))
+    elif opened:
+        negative += shrink
+        reach = [cells[d][k]['matched']['source_coverage'] for d, k in opened]
+        margins = ['%s %s by %.4f' % (d, k, GATE['coverage'] - cells[d][k]['matched']['source_coverage'])
+                   for d, k in opened if cells[d][k]['matched']['source_coverage'] < GATE['coverage']]
+        root = ('the index is right when it fires and fires too seldom: 150 fit rows give %d to %d entries per '
+                'open cell, which cover %.1f to %.1f percent of the source units of an unseen family, below the '
+                'gate of %d percent (%s); coverage, not sense accuracy, is what fails' % (
+                    min(cells[d][k]['entries'] for d, k in opened), max(cells[d][k]['entries'] for d, k in opened),
+                    100 * min(reach), 100 * max(reach), round(100 * GATE['coverage']), ', '.join(margins)))
+        action = ('N02 is not released: every open cell misses the coverage gate. The memory branch of this round '
+                  'ends here; a later round needs a larger fit corpus for its index, not a lower gate')
     else:
-        best = max(cells_order(), key=lambda c: (cells[c[0]][c[1]]['advantage'],
-                                                cells[c[0]][c[1]]['matched']['source_coverage']))
-        positive = ['the index was built and read without technical failure; the best cell is ' + line(*best)]
-        negative = lines
-        root = ('no key family of the fit rows covers enough of an unseen source with the right sense: the '
-                'largest advantage over the unrelated source is %.3f (%s %s) and the gate asks %.2f with a '
-                'family bootstrap above zero' % (cells[best[0]][best[1]]['advantage'], *best, GATE['advantage']))
-        action = ('N02 is not released: no direction has a retrieval signal to train on, and the memory branch '
-                  'of this round is closed')
+        root = 'no key family passes the gate on cal: the fit rows give too few entries with a stable sense'
+        action = 'N02 is not released: no key family is open after cal'
     return {'positive_findings': positive, 'negative_findings': negative, 'root_cause': root,
             'next_action': action}
+
+
+def margins(record):
+    """How far each open cell is from the coverage gate; the gate itself is never moved."""
+    cells = record['cells']
+    parts = ['%s %s reaches %.4f of the source units against the gate %.2f' % (
+        d, k, cells[d][k]['matched']['source_coverage'], GATE['coverage'])
+        for d, k in cells_order() if not cells[d][k]['closed_on_cal']]
+    return ('the coverage gate is not lowered: ' + '; '.join(parts)) if parts else 'no cell is open after cal'
+
+
+def reword_phase(args):
+    """Rewrite the interpretive fields of a written reading with the corrected findings function. The
+    numbers are not touched; the record keeps the hash of the text it replaces."""
+    out = Path(args.output)
+    target = out / 'coverage.json'
+    data = target.read_bytes()
+    record = json.loads(data)
+    before = hashlib.sha256(data).hexdigest()
+    record.update(findings(record))
+    record['reworded'] = {'from_sha256': before, 'written_at_utc': stamp(), 'code_commit': args.code_commit,
+                          'reason': 'the findings of the first reading named its best cell among closed cells; '
+                                    'the interpretive fields are generated again from the same numbers'}
+    with target.open('w', encoding='utf-8', newline='\n') as handle:
+        json.dump(record, handle, sort_keys=True, indent=1, allow_nan=False)
+        handle.write('\n')
+    path = out / 'experience' / (EXPERIMENT + '.yaml')
+    text = r8_common.experience(experience_record(record, record['code_commit']))
+    with path.open('w', encoding='utf-8', newline='\n') as handle:
+        handle.write(text)
+    return record
 
 
 def experience_record(record, code_commit):
@@ -607,10 +680,10 @@ def experience_record(record, code_commit):
         'positive_findings': record['positive_findings'] if not failed else ['checks not passed: %s' % failed],
         'negative_findings': record['negative_findings'] + (['checks not passed: %s' % failed] if failed else []),
         'root_cause': record['root_cause'],
-        'remaining_uncertainty': ('a retriever bounded to the source span could keep the keys and senses that '
-                                  'coincide with template pieces, which this reading removes; keys longer than '
-                                  'three tokens or four units, and any trainable key, are not measured here; '
-                                  'an occurrence in the reference is not a translation improvement'),
+        'remaining_uncertainty': margins(record) + '; a retriever bounded to the source span could keep the keys '
+                                  'and senses that coincide with template pieces, which this reading removes; keys '
+                                  'longer than three tokens or four units, and any trainable key, are not measured '
+                                  'here; an occurrence in the reference is not a translation improvement',
         'resource_usage': 'CPU only, standard library, numpy and the pinned tokenizer; no GPU, no lease',
         'reuse_value': 'the raw tables and their hashes are on the V100; fit.json is the registration any '
                        'later reading must cite; the toy segmenter tests cover selection, controls and verdicts',
@@ -634,7 +707,7 @@ def load_groups():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('phase', choices=('fit', 'probe'))
+    parser.add_argument('phase', choices=('fit', 'probe', 'reword'))
     parser.add_argument('--output', default=str(r8_common.RESULTS / 'N01'))
     parser.add_argument('--raw', required=True, help='a new directory on the V100 for the raw tables')
     parser.add_argument('--fit', help='probe: the sha256 of the committed fit.json')
@@ -642,6 +715,9 @@ def main():
     args = parser.parse_args()
     if args.phase == 'probe' and not args.fit:
         parser.error('probe needs --fit')
+    if args.phase == 'reword':
+        reword_phase(args)
+        return 0
     rows, manifest, digest, groups = load_groups()
     segment = Pinned()
     if args.phase == 'fit':

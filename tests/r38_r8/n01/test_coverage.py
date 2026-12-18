@@ -262,6 +262,13 @@ class IndexTests(unittest.TestCase):
                 n01.probe_phase(argparse.Namespace(**common, fit=digest), groups, {}, 'd' * 64, Toy())
             with self.assertRaises(FileExistsError):
                 n01.fit_phase(argparse.Namespace(**common), groups, {}, 'd' * 64, Toy())
+            reworded = n01.reword_phase(argparse.Namespace(output=str(base), code_commit='r' * 7))
+            self.assertEqual(reworded['status'], 'N01_RETRIEVAL_GAIN_VERIFIED')
+            self.assertEqual(len(reworded['reworded']['from_sha256']), 64, 'the replaced text keeps its hash')
+            self.assertEqual(reworded['positive_findings'][0], 'every frozen table was rebuilt from the fit rows '
+                             'and matched its committed hash')
+            self.assertTrue(all('closed on cal' in text for text in reworded['negative_findings']
+                                if ' phrase ' in text), 'a closed cell is never named as a gain')
 
     def test_a_weak_family_is_closed_on_cal(self):
         world = [('red car', 'X1 X2')] * 3
@@ -280,6 +287,9 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(cell['verdict'], n01.CLOSED, 'a closed family stays closed on dev_probe')
             self.assertEqual(result['status'], 'N01_NO_RETRIEVAL_GAIN')
             self.assertEqual(result['open_directions'], [])
+            self.assertTrue(all(v['failed'] for v in result['cells']['my-zh'].values()))
+            self.assertIn('no key family is open after cal', result['next_action'])
+            self.assertNotIn('1.000', ' '.join(result['positive_findings']))
 
 
 if __name__ == '__main__':
