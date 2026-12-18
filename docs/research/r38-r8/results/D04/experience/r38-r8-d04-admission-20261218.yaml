@@ -1,0 +1,24 @@
+experiment_id: "r38-r8-d04-admission-20261218"
+hypothesis: "An offline scheme of D01 to D03 generalizes to unseen semantic families, so that D04 has a compensation to train"
+historical_basis: "D04 trains the simplest compensation that passed its offline reading and shares an effective layer with B02; an empty intersection skips D04 (README D01-D04, rule 2)"
+code_commit: "1fb24ff9e33860527c2b99115ba36459c791c1c6"
+model_identity: "none loaded; the record reads the three offline results of the round"
+data_identity: "the A02 assignment db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "D01: R38_R8_D01_SHARED_LOW_RANK_MAP_READ"
+  - "D02: R38_R8_D02_ROUTING_CONDITIONED_MAP_READ"
+  - "D03: R38_R8_D03_EXPERT_COEFFICIENT_MAP_READ"
+negative_findings:
+  - "D01: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)"
+  - "D02: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)"
+  - "D03: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)"
+root_cause: "the routed difference is not predictable from the S0 state across semantic families: a linear, low-rank, routing-conditioned or per-expert map of the fit rows is worse than no compensation on the unseen families"
+remaining_uncertainty: "a scheme outside the three registered ones is not excluded by this record; it would need its own registration and offline reading"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the record names the three results by sha256; a later reader can re-derive the decision"
+next_action: "D04 is skipped by rule; no expert compensation is trained in this round. N01, L01 and P01 continue on their own branches"
+scope: "R38_R8_ADMISSION_RECORD_NOT_A_QUALITY_RESULT"
