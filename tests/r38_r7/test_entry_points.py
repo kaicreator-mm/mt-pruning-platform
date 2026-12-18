@@ -87,13 +87,13 @@ QUEUE_COMMANDS = (
     ('b01/same_state_worker.py', '--phase same-state --version 1 --grouped', 'r38-r7-b01-same-state-v1'),
     ('l01/l01_worker.py', '--phase check --version 2 --grouped', 'r38-r7-l01-check-v2'),
     ('l01/l01_worker.py',
-     '--phase train --arm L4 --version 3 --resume-version 0 --check-version 2 --grouped',
-     'r38-r7-l01-train-l4-v3'),
+     '--phase train --arm L4 --version 4 --resume-version 0 --check-version 2 --grouped',
+     'r38-r7-l01-train-l4-v4'),
     ('l01/l01_worker.py',
-     '--phase train --arm L3 --version 3 --resume-version 0 --check-version 2 --grouped',
-     'r38-r7-l01-train-l3-v3'),
+     '--phase train --arm L3 --version 4 --resume-version 0 --check-version 2 --grouped',
+     'r38-r7-l01-train-l3-v4'),
     ('l01/l01_worker.py',
-     '--phase generate --version 2 --train-version 3 --check-version 2 --grouped'
+     '--phase generate --version 2 --train-version 4 --check-version 2 --grouped'
      ' --arms L0 L1 L3@32 L3@64 L4@32 L4@64', 'r38-r7-l01-generate-v2'),
     ('b03/candidate_worker.py', '--phase native --version 1', 'r38-r7-b03-native-v1'),
     ('n01/full_prefix_worker.py',

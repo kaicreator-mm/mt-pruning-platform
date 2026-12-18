@@ -1,0 +1,23 @@
+experiment_id: r38-r7-l01-training-device-mismatch-20261218
+hypothesis: "The L01 stage as re-registered would train L4 and L3 after its check passed"
+historical_basis: "The loop runtime was corrected at 894abcf8 and re-registered as check v2, training v3 (experience/l01-output-norm-defect-20261218.yaml); the training worker had only CPU toy tests"
+code_commit: "failed at 0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5; corrected 8d125642a4af8a07eb1b9837675a66d4f2b52270"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64); the L4 module was built and never updated"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; no row was consumed by the training"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none (only the initial state run/initial.pt of the batch)
+actual_generation: "none for the training; the check generated eight tokens on its check row"
+positive_findings:
+  - "Check v2 passed on the real model: the base of the loop runtime is the plain path on every position of two check rows and in a short generation; a zero module of L3 and L4 leaves the logits unchanged; residual bound 0.1459, RMS of h2 minus h1 0.0648 over 128 planned rows"
+  - "The failure came before the first update, cost about one lease minute, and touched no other batch; the queue moved on to the same-state capture"
+negative_findings:
+  - "Defect: parameter_change moved the parameters to the CPU and subtracted the stored initial state on the device; on a real GPU the first probe of a fresh run raises a device mismatch"
+  - "The toy tests of the worker run on one CPU device and cannot show a mismatch of devices; the resume path loads the initial state to the CPU and the fresh path keeps it on the device, and only the first was in the author's mind"
+  - "The batch identity r38-r7-l01-train-l4-v3 is burned"
+root_cause: "A device-dependent expression written for the resume path and tested only where every tensor shares one device"
+remaining_uncertainty: "Whether the loop trains and generates as registered on the real model is measured by training v4 and generation v2"
+resource_usage: "Check v2 about 2.7 lease minutes; the failed training about 0.8 lease minutes"
+reuse_value: "test_parameter_change_moves_the_stored_state_too holds every tensor that the probe moves; queue/fullprefix_queue_v6_l01.sh names training v4 for both arms and generation v2"
+next_action: "fullprefix-l01d behind the B03 candidate stage: training v4 for L4 and L3, generation v2 of six arms on the 32 my-zh screen rows, analysis r38-r7-l01-derived-v2"
+scope: R38_R7_TECHNICAL_FAILURE_NO_REPLAY

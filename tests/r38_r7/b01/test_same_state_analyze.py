@@ -137,5 +137,68 @@ class SameStateReadingTests(unittest.TestCase):
         self.assertEqual((biased['shifts'], biased['proposed']), ([], False))
 
 
+@unittest.skipUnless(np is not None, 'numpy not installed')
+class SameStateDeriveTests(unittest.TestCase):
+    """The whole reading on a toy capture batch laid out as the worker writes it: the analysis
+    steps of 2026-12-18 that stopped had never read a batch through their own file paths."""
+
+    def capture(self, root):
+        import contextlib
+        import io
+        import json
+        from unittest import mock
+        import common
+        source = root / 'r38-r7-b01-same-state-v1'
+        source.mkdir()
+        floats, mask, meta = synthetic('swap')
+        (source / 'positions.json').write_text(json.dumps({'per_row': [4, 4], 'rows': meta}), encoding='utf-8')
+        sha = common.mw.l02_worker.sha256_file
+        layers = {}
+        for layer in (3, 8, 15, 31):
+            files = {}
+            for name, tensor in floats.items():
+                path = source / ('layer-%02d-%s.npy' % (layer, name))
+                np.save(path, tensor)
+                files[path.name] = {'sha256': sha(path), 'shape': list(tensor.shape), 'dtype': 'float32'}
+            layers[str(layer)] = {'positions': POSITIONS, 'mask': mask, 'files': files,
+                                  'rebuilt_relative_gap': 0.1}
+        # terminal() hands the worker receipt to the reading, so it carries the batch identity
+        (source / 'worker_receipt.json').write_text(json.dumps({
+            'status': 'COMPLETE', 'batch': source.name, 'source_commit': 'c', 'rows': len(meta),
+            'positions': sum(len(row['positions']) for row in meta), 'layers': layers,
+            'positions_sha256': sha(source / 'positions.json')}), encoding='utf-8')
+        (root / 'r38-r7-b01-same-state-v1.chain_receipt.json').write_text(json.dumps({
+            'status': 'CHAIN_TERMINAL', 'batch': 'r38-r7-b01-same-state-v1', 'source_commit': 'c',
+            'worker_receipt_sha256': sha(source / 'worker_receipt.json')}), encoding='utf-8')
+
+        def run(*args):
+            with contextlib.redirect_stdout(io.StringIO()):       # the reading prints one line per layer
+                return analysis.derive(*args)
+        return source, floats, run
+
+    def test_the_whole_reading_runs_on_a_toy_capture(self):
+        import tempfile
+        from unittest import mock
+        import common
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with mock.patch.object(common.mw, 'ROOT', root):
+                source, floats, run = self.capture(root)
+                result, layers = run(1, 'c')
+                self.assertEqual((result['status'], result['batch'], result['rows'], result['positions']), (
+                    analysis.STATUS, 'r38-r7-b01-same-state-v1', 6, 24))
+                self.assertEqual(sorted(result['layers']), ['15', '3', '31', '8'])
+                self.assertTrue(result['replacement_candidate']['proposed'])
+                self.assertEqual(len(result['replacement_candidate']['layers']), analysis.SWAPS_PER_MODEL)
+                self.assertTrue(all(set(item) == {'layer', 'slot', 'retained_expert', 'expert'}
+                                    for item in result['replacement_candidate']['layers']))
+                self.assertFalse(result['router_calibration']['proposed'])
+                with self.assertRaisesRegex(SystemExit, 'another commit'):
+                    run(1, 'other')
+                np.save(source / 'layer-03-Pt.npy', floats['Pt'] * 0.5)
+                with self.assertRaisesRegex(SystemExit, 'array drift'):
+                    run(1, 'c')
+
+
 if __name__ == '__main__':
     unittest.main()

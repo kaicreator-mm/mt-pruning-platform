@@ -1,0 +1,25 @@
+experiment_id: r38-r7-b02-f4-routed-expert-screen-20261218
+hypothesis: "F4, rank-4 residual adapters on two routed experts of each of blocks 3, 8, 15 and 31 (131,072 parameters) selected by routing mass, trained for 64 updates on the 256 specialty rows, moves the un-tuned K64 towards K128 on the R7 screening rows"
+historical_basis: "R38-R7 section 9 registers F4 beside F3 with F0 as the matched control on the composite path; the first training of F4 was measured under a forward without the output norm and is not evidence (experience/b02-composite-path-norm-20261218.yaml); F3 failed its screen in the same bound review"
+code_commit: "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5 (check v4, training v2, generation v2); analysis and bound review 71cca238c953cb97a1a842006a3a823890db263d"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) with the F4 adapter on experts 40/31, 19/63, 48/10 and 24/17"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; A03 panel v1 9fe3ca0e0f3f4ea8"
+actual_training_updates: 64
+actual_training_tokens: 37982
+checkpoint_identity: "F4 v2: step 32 1da3d0b7f6a0, step 64 bf39598b3fca (first twelve signs); 131,072 trainable parameters"
+actual_generation: "r38-r7-b02-generate-f4-64-v2 on SCREEN-64 at step 64: 64 rows, 6503 seconds, peak 12513 MiB; paired chrF++ F4@64 minus F0: my-zh -0.2063 (4 improved, 2 worsened, 26 same; family bootstrap 95 percent -0.92 to +0.22), zh-my -0.5278 (3, 7, 22; -1.26 to +0.16); 25 and 22 outputs identical with F0; capped 5 against 4 in zh-my"
+positive_findings:
+  - "The arm ran as registered on the corrected path and changes only 17 of the 64 outputs"
+  - "In my-zh the classes equal the control (25 correct, 4 minor, 3 major)"
+  - "One new major error only, so the semantic item of the screen is met; the mechanical item decides the arm"
+negative_findings:
+  - "Fails the mechanical screen: paired chrF++ is negative in both directions, with 2 worsened rows against 4 improved in my-zh and 7 against 3 in zh-my"
+  - "No error recovered; in zh-my two new minor errors and one new major error (the output of the attention-adapter control in which a white hoodie becomes a yellow garment); classes correct 19, minor 11, major 2 against 21, 10, 1 for the control"
+  - "The gradient that reaches the eight adapted experts is about eight times smaller than for F3 (mean norm 0.098 against 0.785) and the training loss does not fall: first eight batches 2.0475, last eight 2.1098"
+  - "Gap to the native K128: my-zh +1.0290 where the control is +1.2353, zh-my -2.7465 where the control is -2.2187"
+root_cause: "Interpretation: the adapted experts receive little gradient because each is routed on a small share of the tokens, so 64 updates move the model too little to repair an error and enough to add three. The routed-token count of every adapted expert is registered as its own batch and was not part of this screen"
+remaining_uncertainty: "Only the step-64 checkpoint was generated; 64 rows of a development panel and one author; Burmese fluency is a non-native judgement"
+resource_usage: "Training 1862 seconds and generation 6521 seconds under the shared lease; peak 12685 MiB training and 12513 MiB generation"
+reuse_value: "The outputs are marked by row key and text hash on the V100; b02/screen-20261218.json holds the paired numbers of F0, F2@64, F3@64, F4@64 and S0 on the same rows; the per-site gradient sums of the receipt are the reference for the routed-token count"
+next_action: "F4 is closed as negative at screen; with F3 it is the second consecutive screen failure of expert-level adapter training, which closes that strategy under rule 5 of R7-GATE-v1; the arm is not trained longer and not continued"
+scope: R38_R7_NEGATIVE_RESULT_SCREEN_FAILURE

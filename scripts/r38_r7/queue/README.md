@@ -16,6 +16,11 @@ version.
 | `fullprefix_queue_v1_ran_pre_stage.sh` | the pre stage: A03 kvcheck v3, S0 on SCREEN-64 |
 | `fullprefix_queue_v2_ran_post_stage.sh` | the first B02 stage attempt (stopped after a passed check by a gate line that named the receipt without its version letter) and the post stage up to the native T0 batch |
 | `fullprefix_queue_v3.sh` | the B02 stage (training, generation, analysis) and the post stage behind it |
+| `fullprefix_queue_v4_base.sh`, `fullprefix_queue_v4_b01.sh` | the base stage (native T1, S1 on SCREEN-64, baseline analysis; its analysis step stopped on a code defect and the result was produced by hand) and the same-state capture with its frozen reading |
+| `b02_redo_queue.sh` | the B02 redo: check v4, training v2 of F3 and F4, generation v2 of F0, F3@64 and F4@64; its analysis step stopped on the deployed code and the result was produced by hand at `71cca238` |
+| `fullprefix_queue_v5_l01.sh` | the L01 stage after the output-norm correction: check v2 passed; the L4 training v3 failed before its first update on a device mismatch |
+| `routed_tokens_queue.sh`, `single_batch_queue.sh`, `b03_queue.sh` | the routed-token count and the B03/B04 candidate build with its native screen and analysis |
+| `fullprefix_queue_v6_l01.sh` | the L01 stage again: training v4 for L4 and L3, generation v2, analysis v2 |
 | `post_handoff.sh` | stops the post queue between two phases, after the T0 chain receipt is terminal, and hands the GPU to the B02 stage |
 | `restart_queues*.sh` | the unit start commands of the earlier queue restarts |
 

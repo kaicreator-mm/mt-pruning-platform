@@ -1,0 +1,24 @@
+experiment_id: r38-r7-b02-redo-training-20261218
+hypothesis: "F3 and F4 trained from scratch on the corrected composite path give a training record that describes the adapters and not a forward without the output norm"
+historical_basis: "The first training of F3 and F4 (experience/b02-training-20261217.yaml) ran under the defective forward; the path was corrected at 894abcf8 and the arms were re-registered as training v2 (experience/b02-composite-path-norm-20261218.yaml)"
+code_commit: "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) as the start of both arms"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; the same 256 rows in the same order for both arms and for F2"
+actual_training_updates: 128
+actual_training_tokens: 75964
+checkpoint_identity: "F3 v2: step 32 d82eb1e89ecb, step 64 e949b3e53442; F4 v2: step 32 1da3d0b7f6a0, step 64 bf39598b3fca (first twelve signs); 131,072 trainable parameters each; never continued"
+actual_generation: "none in this record; the screens are experience/b02-f3-shared-expert-screen-20261218.yaml and experience/b02-f4-routed-expert-screen-20261218.yaml"
+positive_findings:
+  - "The forward is the plain path: the first batch loss of both arms is 2.3018387, the first batch loss of the plain-path control F2, where the first registration started at 2.1125 under the defective forward"
+  - "Check v4 passed before training: the composite path equals the plain path on every position of the four check rows and F0 generates the same eight token ids on both paths"
+  - "Both arms completed 64 updates over the same 256 rows (supervised tokens my-zh 3864, zh-my 34118) with every checkpoint verified by a fresh reload"
+negative_findings:
+  - "Training losses do not fall as a quality signal: F3 first eight batches 2.0483, last eight 1.9451; F4 first eight 2.0475, last eight 2.1098"
+  - "F4 receives gradient norms about eight times smaller than F3 (mean 0.098 against 0.785; first update 0.071 against 0.251); its per-site gradient sums over 256 rows are 0.77 to 3.27"
+  - "The loss of the first registration read lower (1.82 and 1.92) because the un-normalized logits are sharper; those numbers described the defect"
+root_cause: "Not a quality result: the loss on 256 rows with four rows per update is noisy and the two arms differ in how much gradient reaches their sites"
+remaining_uncertainty: "Whether more updates or a higher learning rate would help is not tested; the screen closes both arms and rule 5 closes the strategy"
+resource_usage: "Lease minutes 31.3 (F3) and 31.0 (F4); peak 12685 MiB each; check v4 2.3 lease minutes"
+reuse_value: "The gradient sums per site are the reference for the routed-token count r38-r7-b02-routed-tokens-v1; the training receipts hold the full loss and gradient histories"
+next_action: "No further training of F3 or F4; the B02 record is complete with the bound screen"
+scope: R38_R7_TRAINING_RECORD_NO_QUALITY_CLAIM

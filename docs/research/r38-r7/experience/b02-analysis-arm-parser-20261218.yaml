@@ -1,0 +1,24 @@
+experiment_id: r38-r7-b02-analysis-arm-parser-20261218
+hypothesis: "The analysis step at the end of the B02 redo stage would produce the mechanical screen from the terminal generation batches"
+historical_basis: "b02_redo_queue.sh runs b02_analyze.py from its own deployed source (0ca4d7b1); the queue was started before the defect was found; the analysis had never run on the real set of arms, which includes the A03 baseline S0"
+code_commit: "failed at 0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5; corrected 71cca238c953cb97a1a842006a3a823890db263d"
+model_identity: "none loaded; the step is CPU only"
+data_identity: "the terminal generation batches r38-r7-b02-generate-f0-v2, -f3-64-v2, -f4-64-v2, -f2-64-v1 and r38-r7-a03-torch-s0-screen-v3"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "No batch identity was touched: the failure was a CPU step after every generation batch had ended CHAIN_TERMINAL; no GPU time was lost and nothing was replayed"
+  - "The defect was found and corrected with an end-to-end test before the step ran, so the result existed minutes after the stage stopped"
+  - "The queue moved on to the L01 stage on its own"
+negative_findings:
+  - "Defect: the analysis handed the baseline S0 to the arm parser of the worker, which accepts F0 and the trained arms only, so the step stopped with ValueError before any output directory was created and the stage logged that the analysis failed and the queue stops"
+  - "The L01 analysis had no end-to-end test either; both analyses now run on toy batches of every arm"
+  - "This is the second analysis step of 2026-12-18 that stopped on a call no test had exercised (the first: experience/a03-analysis-argument-order-20261218.yaml)"
+root_cause: "The same omission as in the morning: analysis steps were tested through their pure functions and never against the set of arms and batch layouts they read"
+remaining_uncertainty: "none for this step"
+resource_usage: "No GPU time; the corrected analysis ran in seconds on the CPU"
+reuse_value: "tests/r38_r7/b02/test_b02_analyze.py and tests/r38_r7/l01/test_l01_analyze.py run the two analyses end to end on toy batches; the derived result r38-r7-b02-derived-v1 was created by hand at 71cca238"
+next_action: "Every analysis step still queued (L01, same-state, B03) now has an end-to-end test on toy batches: tests/r38_r7/l01/test_l01_analyze.py, the derive test of tests/r38_r7/b01/test_same_state_analyze.py and tests/r38_r7/b03/test_candidate_native.py"
+scope: R38_R7_TECHNICAL_FAILURE_NO_REPLAY
