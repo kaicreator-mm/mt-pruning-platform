@@ -1,0 +1,994 @@
+{
+ "check": {
+  "base_equals_plain_path": true,
+  "parameters": {
+   "fixed": 32768,
+   "trainable": 67584
+  },
+  "residual_bound": 0.1512779839045275,
+  "seconds": 245.43324780001421,
+  "seconds_per_row": {
+   "L5": 1.618374288751511,
+   "base": 1.6427095972467214,
+   "direct": 1.642217776250618,
+   "shared": 1.6404555012486526
+  },
+  "smoke_generation": {
+   "digests": {
+    "L5": "2abb9a291cd84c89383b3a574b1026a2fdab333450b7c084bd49331f965b3464",
+    "base": "2abb9a291cd84c89383b3a574b1026a2fdab333450b7c084bd49331f965b3464",
+    "direct": "2abb9a291cd84c89383b3a574b1026a2fdab333450b7c084bd49331f965b3464",
+    "shared": "2abb9a291cd84c89383b3a574b1026a2fdab333450b7c084bd49331f965b3464"
+   },
+   "rule": "the base and a fresh module of every arm generate the same tokens",
+   "tokens": [
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "state_statistics": {
+   "change_over_h1": {
+    "L5": 0.10072424700673431,
+    "direct": 0.13758685489079892,
+    "shared": 0.07488644680883655
+   },
+   "rms": {
+    "L5": 0.06094944406992162,
+    "direct": 0.08325544807857936,
+    "h1": 0.60511193561811,
+    "shared": 0.04531468278005773
+   },
+   "rows": 64
+  },
+  "two_updates": {
+   "L5-fixed": {
+    "allocated_peak_mib": 12546,
+    "mean_gate_on_response": 0.10000001266598701,
+    "residual_rms_over_h1_rms": 8.614739272161387e-05,
+    "seconds": 22.857174494012725,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.26228228211402893,
+      "group_gradients": {
+       "adapter": 0.26228228211402893
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.2630159258842468,
+      "group_gradients": {
+       "adapter": 0.2630159258842468
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.2286341786384583,
+      "row_losses": [
+       1.421350359916687,
+       1.0359179973602295
+      ],
+      "step": 2
+     }
+    ]
+   },
+   "L5-trainable": {
+    "allocated_peak_mib": 12550,
+    "mean_gate_on_response": 0.11918726190924644,
+    "residual_rms_over_h1_rms": 0.00010833545093191788,
+    "seconds": 22.731000996020157,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.3126011788845062,
+      "group_gradients": {
+       "adapter": 0.3126011788845062,
+       "gate": 0.0
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.3110790550708771,
+      "group_gradients": {
+       "adapter": 0.3110790550708771,
+       "gate": 1.17548615889973e-05
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.2228339314460754,
+      "row_losses": [
+       1.4090280532836914,
+       1.0366398096084595
+      ],
+      "step": 2
+     }
+    ]
+   },
+   "direct-fixed": {
+    "allocated_peak_mib": 12545,
+    "mean_gate_on_response": 0.10000001266598701,
+    "residual_rms_over_h1_rms": 9.400302587891929e-05,
+    "seconds": 23.0495915870124,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.3141137659549713,
+      "group_gradients": {
+       "adapter": 0.3141137659549713
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.3123231530189514,
+      "group_gradients": {
+       "adapter": 0.3123231828212738
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.228012502193451,
+      "row_losses": [
+       1.417535662651062,
+       1.0384893417358398
+      ],
+      "step": 2
+     }
+    ]
+   },
+   "direct-trainable": {
+    "allocated_peak_mib": 12550,
+    "mean_gate_on_response": 0.11918740719556808,
+    "residual_rms_over_h1_rms": 0.000119598724268144,
+    "seconds": 23.368442822014913,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.3743790090084076,
+      "group_gradients": {
+       "adapter": 0.3743789792060852,
+       "gate": 0.0
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.3745388090610504,
+      "group_gradients": {
+       "adapter": 0.374538779258728,
+       "gate": 1.3769119505013805e-05
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.2257187962532043,
+      "row_losses": [
+       1.413249135017395,
+       1.0381884574890137
+      ],
+      "step": 2
+     }
+    ]
+   },
+   "shared-fixed": {
+    "allocated_peak_mib": 12546,
+    "mean_gate_on_response": 0.10000001266598701,
+    "residual_rms_over_h1_rms": 5.076527304481715e-05,
+    "seconds": 22.813550119986758,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.2284819781780243,
+      "group_gradients": {
+       "adapter": 0.2284819781780243
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.22854167222976685,
+      "group_gradients": {
+       "adapter": 0.22854167222976685
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.2190824747085571,
+      "row_losses": [
+       1.398284912109375,
+       1.0398800373077393
+      ],
+      "step": 2
+     }
+    ]
+   },
+   "shared-trainable": {
+    "allocated_peak_mib": 12550,
+    "mean_gate_on_response": 0.11918716505169868,
+    "residual_rms_over_h1_rms": 6.459985524998046e-05,
+    "seconds": 23.147019299009116,
+    "steps": [
+     {
+      "gradient_norm_before_clip": 0.2723248600959778,
+      "group_gradients": {
+       "adapter": 0.2723248600959778,
+       "gate": 0.0
+      },
+      "learning_rate": 1.6666666666666667e-05,
+      "loss": 1.2170637845993042,
+      "row_losses": [
+       1.397592306137085,
+       1.0365352630615234
+      ],
+      "step": 1
+     },
+     {
+      "gradient_norm_before_clip": 0.27221375703811646,
+      "group_gradients": {
+       "adapter": 0.27221375703811646,
+       "gate": 1.095992138289148e-05
+      },
+      "learning_rate": 3.3333333333333335e-05,
+      "loss": 1.227811336517334,
+      "row_losses": [
+       1.4173572063446045,
+       1.0382654666900635
+      ],
+      "step": 2
+     }
+    ]
+   }
+  },
+  "zero_module_equals_base": {
+   "L5-fixed": true,
+   "L5-trainable": true,
+   "direct-fixed": true,
+   "direct-trainable": true,
+   "shared-fixed": true,
+   "shared-trainable": true
+  }
+ },
+ "check_batch": "r38-r8-l01-check-v2",
+ "checks": [
+  {
+   "detail": "the check batch and the six training batches are terminal on the registered plan",
+   "name": "six_terminal_batches",
+   "ok": true
+  },
+  {
+   "detail": "every fresh module equals the base bitwise",
+   "name": "fresh_module_equals_base",
+   "ok": true
+  },
+  {
+   "detail": "every module trained with the bound of its check batch 0.151278",
+   "name": "bound_shared",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code_commit": "701ecb386b6f3b224abbca43e2a57c2c23f4ba40",
+ "dataset_sha256": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+ "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+ "modules": {
+  "L5-fixed": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.011186173733542948,
+     "upper": -0.005354005179993094
+    },
+    "mean": -0.00819720062491012,
+    "my-zh": -0.012020491891437106,
+    "zh-my": -0.004477241554775754
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.0129332028023184,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0829734769132404,
+      "zh-my": 0.9718129360997999
+     },
+     "fit_probe_loss": 2.046857764944434,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.04294153050361575
+     },
+     "residual_rms_over_h1_rms": 0.0007130110934667755,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.0088557682625234,
+     "cal_loss_by_direction": {
+      "my-zh": 3.076363739040163,
+      "zh-my": 0.9701993642626582
+     },
+     "fit_probe_loss": 2.045712837949395,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.09258082749047851
+     },
+     "residual_rms_over_h1_rms": 0.002164633566280827,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.0056534589153445,
+     "cal_loss_by_direction": {
+      "my-zh": 3.07196506857872,
+      "zh-my": 0.9681610819455739
+     },
+     "fit_probe_loss": 2.0399179235100746,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.13306417531369422
+     },
+     "residual_rms_over_h1_rms": 0.0036885692679788917,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": null,
+    "gate_at_step_2": null,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "5bbf3599c8b2f755ae859e60fafba4e39854117d6be1a86a106b7e10b28d3730",
+   "mean_gate_on_response": 0.09999998612329364,
+   "module": "L5-fixed",
+   "residual_rms_over_h1_rms": 0.0036885692679788917,
+   "seconds": 1236.7278013360046,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.8397849798202515
+   }
+  },
+  "L5-trainable": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.01351440039233885,
+     "upper": -0.007590485083592402
+    },
+    "mean": -0.010437283613910414,
+    "my-zh": -0.01585626271035936,
+    "zh-my": -0.005164763411960086
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.11918984772637486,
+     "parameter_change": {
+      "adapter": 0.0,
+      "gate": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.0120188291758705,
+     "cal_loss_by_direction": {
+      "my-zh": 3.081227014462153,
+      "zh-my": 0.9717081624108392
+     },
+     "fit_probe_loss": 2.0462212581187487,
+     "mean_gate_on_response": 0.11919090151786804,
+     "parameter_change": {
+      "adapter": 0.04300208180669013,
+      "gate": 0.03089319468031925
+     },
+     "residual_rms_over_h1_rms": 0.000846867715154076,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.0083138942718506,
+     "cal_loss_by_direction": {
+      "my-zh": 3.075899236732059,
+      "zh-my": 0.9695822097159721
+     },
+     "fit_probe_loss": 2.043600384145975,
+     "mean_gate_on_response": 0.11919716978445649,
+     "parameter_change": {
+      "adapter": 0.0934848350912552,
+      "gate": 0.06474155201344849
+     },
+     "residual_rms_over_h1_rms": 0.0026077384827658534,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.0034133759263444,
+     "cal_loss_by_direction": {
+      "my-zh": 3.068129297759798,
+      "zh-my": 0.9674735600883896
+     },
+     "fit_probe_loss": 2.037037245929241,
+     "mean_gate_on_response": 0.11920601734891534,
+     "parameter_change": {
+      "adapter": 0.13448667335452094,
+      "gate": 0.08371833140861559
+     },
+     "residual_rms_over_h1_rms": 0.004452592635061592,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": 0.0,
+    "gate_at_step_2": 3.97754592995625e-06,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "464bfc697467e58952ce44fe7f5c0be588a470e7644ab58fe273fc7717cb9e02",
+   "mean_gate_on_response": 0.11920601734891534,
+   "module": "L5-trainable",
+   "residual_rms_over_h1_rms": 0.004452592635061592,
+   "seconds": 1247.733233951003,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.8414827585220337
+   }
+  },
+  "direct-fixed": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.00701278533254351,
+     "upper": -0.0032737211904663973
+    },
+    "mean": -0.005077646203237037,
+    "my-zh": -0.007718824677997165,
+    "zh-my": -0.0025078509304974532
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.012208242122441,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0812031593587665,
+      "zh-my": 0.9721050794060165
+     },
+     "fit_probe_loss": 2.04756186529994,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.04029866774252601
+     },
+     "residual_rms_over_h1_rms": 0.0006385815795511007,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.010277058163734,
+     "cal_loss_by_direction": {
+      "my-zh": 3.078392485777537,
+      "zh-my": 0.9710296150800344
+     },
+     "fit_probe_loss": 2.0470356941223145,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.0792057005303025
+     },
+     "residual_rms_over_h1_rms": 0.0015407318496727385,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.008773013337018,
+     "cal_loss_by_direction": {
+      "my-zh": 3.07626673579216,
+      "zh-my": 0.9701304725698523
+     },
+     "fit_probe_loss": 2.0441845674067736,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.11031268287297726
+     },
+     "residual_rms_over_h1_rms": 0.00240519481303636,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": null,
+    "gate_at_step_2": null,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "34ec25d20d9b241e20e565a97017a397b5c5a9b1b11151c1244a5bcab2bd01a2",
+   "mean_gate_on_response": 0.09999998612329364,
+   "module": "direct-fixed",
+   "residual_rms_over_h1_rms": 0.00240519481303636,
+   "seconds": 1237.6238363980083,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.84155011177063
+   }
+  },
+  "direct-trainable": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.00960341753897729,
+     "upper": -0.00481547739194787
+    },
+    "mean": -0.007152972972556336,
+    "my-zh": -0.011184844705793593,
+    "zh-my": -0.0032300707456227895
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.11918984772637486,
+     "parameter_change": {
+      "adapter": 0.0,
+      "gate": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.01293205888304,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0826674103736877,
+      "zh-my": 0.9721084736488961
+     },
+     "fit_probe_loss": 2.048543183133006,
+     "mean_gate_on_response": 0.11918953713029623,
+     "parameter_change": {
+      "adapter": 0.040385430122288714,
+      "gate": 0.03145893179425258
+     },
+     "residual_rms_over_h1_rms": 0.0007608363594044931,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.0091700398758667,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0768481294314065,
+      "zh-my": 0.9703481149029087
+     },
+     "fit_probe_loss": 2.0451980140060186,
+     "mean_gate_on_response": 0.11919398559257388,
+     "parameter_change": {
+      "adapter": 0.07911151658522975,
+      "gate": 0.0641607061798734
+     },
+     "residual_rms_over_h1_rms": 0.0018305200501345098,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.0066976865676986,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0728007157643638,
+      "zh-my": 0.969408252754727
+     },
+     "fit_probe_loss": 2.043460924178362,
+     "mean_gate_on_response": 0.11920231208205223,
+     "parameter_change": {
+      "adapter": 0.10989372785206299,
+      "gate": 0.08287820848517208
+     },
+     "residual_rms_over_h1_rms": 0.002853319776477292,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": 0.0,
+    "gate_at_step_2": 4.7405287659785245e-06,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "66ef4929e97f4ccf6094a4fbbbd863310c1f7a0faaeb3ac938fa2e9169e6e0ff",
+   "mean_gate_on_response": 0.11920231208205223,
+   "module": "direct-trainable",
+   "residual_rms_over_h1_rms": 0.002853319776477292,
+   "seconds": 1244.967929128994,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.840140700340271
+   }
+  },
+  "shared-fixed": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.007653745321127085,
+     "upper": -0.003426561321037403
+    },
+    "mean": -0.005569902184891374,
+    "my-zh": -0.008170982201894125,
+    "zh-my": -0.003039121627807617
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.01267371438954,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0818090240160623,
+      "zh-my": 0.972433953671842
+     },
+     "fit_probe_loss": 2.0457833632826805,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.039223273792188484
+     },
+     "residual_rms_over_h1_rms": 0.0004683847237174632,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.0090390639762354,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0762666993670993,
+      "zh-my": 0.9706554187310709
+     },
+     "fit_probe_loss": 2.0464708656072617,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.08379388152894135
+     },
+     "residual_rms_over_h1_rms": 0.0013942936566309072,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.0082807573553634,
+     "cal_loss_by_direction": {
+      "my-zh": 3.075814578268263,
+      "zh-my": 0.9695992018725421
+     },
+     "fit_probe_loss": 2.0412973053753376,
+     "mean_gate_on_response": 0.09999998612329364,
+     "parameter_change": {
+      "adapter": 0.11975690552852503
+     },
+     "residual_rms_over_h1_rms": 0.002390190420555882,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": null,
+    "gate_at_step_2": null,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "bef0acb5bb7d60c1abf27d4d8315dcae210426d9933f5cf77921b66cf0f605b5",
+   "mean_gate_on_response": 0.09999998612329364,
+   "module": "shared-fixed",
+   "residual_rms_over_h1_rms": 0.002390190420555882,
+   "seconds": 1372.4902580060007,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.845395088195801
+   }
+  },
+  "shared-trainable": {
+   "bound": 0.1512779839045275,
+   "cal_change": {
+    "interval": {
+     "lower": -0.008723259726657143,
+     "upper": -0.004196765668251935
+    },
+    "mean": -0.006508094807193704,
+    "my-zh": -0.009898599651124742,
+    "zh-my": -0.0032092252293148557
+   },
+   "carried_on": true,
+   "checkpoints": [
+    {
+     "cal_loss": 2.013850659540255,
+     "cal_loss_by_direction": {
+      "my-zh": 3.083985560470157,
+      "zh-my": 0.9726383235003497
+     },
+     "fit_probe_loss": 2.049617826938629,
+     "mean_gate_on_response": 0.11918984772637486,
+     "parameter_change": {
+      "adapter": 0.0,
+      "gate": 0.0
+     },
+     "residual_rms_over_h1_rms": 0.0,
+     "step": 0
+    },
+    {
+     "cal_loss": 2.0130734721275223,
+     "cal_loss_by_direction": {
+      "my-zh": 3.082767834266027,
+      "zh-my": 0.972289768425194
+     },
+     "fit_probe_loss": 2.045629568397999,
+     "mean_gate_on_response": 0.11919186636805534,
+     "parameter_change": {
+      "adapter": 0.039154833208304915,
+      "gate": 0.030451624053581046
+     },
+     "residual_rms_over_h1_rms": 0.0005517124918696936,
+     "step": 8
+    },
+    {
+     "cal_loss": 2.010498148937748,
+     "cal_loss_by_direction": {
+      "my-zh": 3.079373750421736,
+      "zh-my": 0.9705110772235973
+     },
+     "fit_probe_loss": 2.0454859733581543,
+     "mean_gate_on_response": 0.11919949343428016,
+     "parameter_change": {
+      "adapter": 0.08377512936020753,
+      "gate": 0.06762863989389331
+     },
+     "residual_rms_over_h1_rms": 0.0016496750686201267,
+     "step": 16
+    },
+    {
+     "cal_loss": 2.007342564733061,
+     "cal_loss_by_direction": {
+      "my-zh": 3.0740869608190327,
+      "zh-my": 0.9694290982710349
+     },
+     "fit_probe_loss": 2.0410811603069305,
+     "mean_gate_on_response": 0.1192087852396071,
+     "parameter_change": {
+      "adapter": 0.11982733462851851,
+      "gate": 0.09016400768283982
+     },
+     "residual_rms_over_h1_rms": 0.0028373376990202814,
+     "step": 32
+    }
+   ],
+   "chosen_step": 32,
+   "gradient_rule": {
+    "adapter_at_step_1": true,
+    "gate_at_step_1": 0.0,
+    "gate_at_step_2": 3.8454759305750486e-06,
+    "gate_moves_from_step_2": true
+   },
+   "identity": "973d317ef183805e2a466b5885b15918afb3186e1a0d40052b2800eea23c7651",
+   "mean_gate_on_response": 0.1192087852396071,
+   "module": "shared-trainable",
+   "residual_rms_over_h1_rms": 0.0028373376990202814,
+   "seconds": 1238.2641515000141,
+   "status": "L01_TRAIN_COMPLETE",
+   "training_loss": {
+    "first": 1.2170637845993042,
+    "last": 2.842145264148712
+   }
+  }
+ },
+ "negative_findings": [
+  "L5-fixed: chosen step 32, cal loss -0.0082 against the start, family bootstrap [-0.0112, -0.0054], my-zh -0.0120, zh-my -0.0045, residual 0.0037 of h1, gate 0.100, carried on",
+  "L5-trainable: chosen step 32, cal loss -0.0104 against the start, family bootstrap [-0.0135, -0.0076], my-zh -0.0159, zh-my -0.0052, residual 0.0045 of h1, gate 0.119, carried on",
+  "direct-fixed: chosen step 32, cal loss -0.0051 against the start, family bootstrap [-0.0070, -0.0033], my-zh -0.0077, zh-my -0.0025, residual 0.0024 of h1, gate 0.100, carried on",
+  "direct-trainable: chosen step 32, cal loss -0.0072 against the start, family bootstrap [-0.0096, -0.0048], my-zh -0.0112, zh-my -0.0032, residual 0.0029 of h1, gate 0.119, carried on",
+  "shared-fixed: chosen step 32, cal loss -0.0056 against the start, family bootstrap [-0.0077, -0.0034], my-zh -0.0082, zh-my -0.0030, residual 0.0024 of h1, gate 0.100, carried on",
+  "shared-trainable: chosen step 32, cal loss -0.0065 against the start, family bootstrap [-0.0087, -0.0042], my-zh -0.0099, zh-my -0.0032, residual 0.0028 of h1, gate 0.119, carried on",
+  "L5_minus_direct_fixed: -0.0031, family bootstrap [-0.0055, -0.0008]",
+  "L5_minus_direct_trainable: -0.0033, family bootstrap [-0.0055, -0.0009]",
+  "shared_minus_L5_fixed: +0.0026, family bootstrap [+0.0007, +0.0047]",
+  "shared_minus_L5_trainable: +0.0039, family bootstrap [+0.0015, +0.0063]",
+  "shared_minus_direct_fixed: -0.0005, family bootstrap [-0.0023, +0.0014]",
+  "shared_minus_direct_trainable: +0.0006, family bootstrap [-0.0010, +0.0023]",
+  "seconds per row: {\"L5\": 1.618, \"base\": 1.643, \"direct\": 1.642, \"shared\": 1.64}"
+ ],
+ "next_action": "the generation step runs for L5-fixed, L5-trainable, direct-fixed, direct-trainable, shared-fixed, shared-trainable under the development gate of A03 with the OFF pairing; nothing is kept before it",
+ "node": "L01",
+ "positive_findings": [
+  "a fresh module of every arm and gate equals the base bitwise, and the base of the runtime is the plain path",
+  "the gradient behaved as registered in 6 of 6 modules"
+ ],
+ "promotion_eligible": false,
+ "registration": {
+  "arms": {
+   "L5": "delta = s(h0) - h0: the same two shared visits reading the input of the window; the control of equal computation that is not a loop",
+   "direct": "delta = h1 - h0: the change of the ordinary pass; no extra computation",
+   "shared": "delta = s(h1) - h1 with s(x) = x + shared16(n2(x + shared15(n2(x)))): one extra visit to the shared expert of each block of the window on the residual state, a loop through the shared path only"
+  },
+  "bound": "one quarter of the RMS of h1 over every position of the training rows (the R7 rule)",
+  "checkpoints": [
+   8,
+   16,
+   32
+  ],
+  "development_gate": "SCREEN-64 of A03 under R7-GATE-v1, both directions; a module is kept only when it passes that gate",
+  "falsifier": "no module lowers the cal loss below its start, or L5 does as well as the shared loop: the loop adds nothing over extra computation",
+  "form": "h_out = h1 + gate * b * tanh(Adapter(Norm(delta)) / b); adapter rank 8, output projection zero",
+  "gates": {
+   "fixed": "0.1",
+   "trainable": "rank 8, bias -2 (0.119 at the start), trained"
+  },
+  "gradient_check": "after the first update the adapter has a gradient and the gate none; after the second update a trainable gate has a gradient too",
+  "historical_difference": "R7 L4@32 used the full block as its loop, a gate of bias -4 and my-zh only, and repaired nothing; here the loop is the shared path only, the gates are 0.1 fixed against a trainable bias of -2, the control L5 is registered, and both directions are trained",
+  "hypothesis": "At W15_16 a gated correction lowers the cross entropy of the response tokens on unseen rows of both directions, and the loop through the shared path adds something over the direct correction and over the equal-computation control L5",
+  "loss": "the direction-balanced token-mean cross entropy of the response tokens: one row of each direction per update, weighted one half each",
+  "off_pairing": "every generation of a module is paired with the same path and the module output set to zero; the paired OFF generations run in the reverse row order and must equal the base generation of the row token for token",
+  "optimizer": {
+   "gradient_clip": 1.0,
+   "learning_rate": 0.0001,
+   "name": "AdamW",
+   "scheduler": "cosine to zero at update 32",
+   "seed": 20261218,
+   "updates": 32,
+   "warmup_updates": 6,
+   "weight_decay": 0.01
+  },
+  "rows": "the captured fit rows of A02 per direction in token-record order: 32 to train, the next 16 as the fit probe; the captured cal rows are the diagnostic group; no dev_probe row",
+  "selection": "per module, the checkpoint with the lowest mean cross entropy of the cal rows; a module whose cal loss does not fall below its start is not carried on",
+  "window": "W15_16: the blocks 15 and 16; h0 is the input of block 15, h1 the output of block 16"
+ },
+ "root_cause": "a gated correction at W15_16 lowers the cal loss of rows it was not trained on: L5-fixed, L5-trainable, direct-fixed, direct-trainable, shared-fixed, shared-trainable",
+ "rows": {
+  "cal": 73,
+  "cal_families": 32
+ },
+ "schema": "R38-R8-L01-CANDIDATE-v1",
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "status": "L01_MODULES_CARRY_ON",
+ "summary": {
+  "cal_loss_second_minus_first": {
+   "L5_minus_direct_fixed": {
+    "cal_loss": {
+     "L5-fixed": 2.0056534589153445,
+     "direct-fixed": 2.008773013337018
+    },
+    "interval": {
+     "lower": -0.005489387629944601,
+     "upper": -0.0008271320225441293
+    },
+    "mean": -0.0031195544216730824,
+    "my-zh": -0.004301667213439941,
+    "zh-my": -0.0019693906242783006
+   },
+   "L5_minus_direct_trainable": {
+    "cal_loss": {
+     "L5-trainable": 2.0034133759263444,
+     "direct-trainable": 2.0066976865676986
+    },
+    "interval": {
+     "lower": -0.005526882229429303,
+     "upper": -0.0009019699166802799
+    },
+    "mean": -0.0032843106413540774,
+    "my-zh": -0.004671418004565769,
+    "zh-my": -0.0019346926663372968
+   },
+   "shared_minus_L5_fixed": {
+    "cal_loss": {
+     "L5-fixed": 2.0056534589153445,
+     "shared-fixed": 2.0082807573553634
+    },
+    "interval": {
+     "lower": 0.0006565572558969691,
+     "upper": 0.0046873269257722075
+    },
+    "mean": 0.0026272984400187455,
+    "my-zh": 0.0038495096895429823,
+    "zh-my": 0.0014381199269681364
+   },
+   "shared_minus_L5_trainable": {
+    "cal_loss": {
+     "L5-trainable": 2.0034133759263444,
+     "shared-trainable": 2.007342564733061
+    },
+    "interval": {
+     "lower": 0.001533077723944365,
+     "upper": 0.0063267154029653045
+    },
+    "mean": 0.00392918880671671,
+    "my-zh": 0.005957663059234619,
+    "zh-my": 0.0019555381826452307
+   },
+   "shared_minus_direct_fixed": {
+    "cal_loss": {
+     "direct-fixed": 2.008773013337018,
+     "shared-fixed": 2.0082807573553634
+    },
+    "interval": {
+     "lower": -0.00227513667699453,
+     "upper": 0.0014212719492010168
+    },
+    "mean": -0.000492255981654337,
+    "my-zh": -0.0004521575238969591,
+    "zh-my": -0.0005312706973101642
+   },
+   "shared_minus_direct_trainable": {
+    "cal_loss": {
+     "direct-trainable": 2.0066976865676986,
+     "shared-trainable": 2.007342564733061
+    },
+    "interval": {
+     "lower": -0.0009791571882706654,
+     "upper": 0.0023475910226504007
+    },
+    "mean": 0.0006448781653626324,
+    "my-zh": 0.0012862450546688503,
+    "zh-my": 2.084551630793391e-05
+   }
+  },
+  "carried_on": [
+   "L5-fixed",
+   "L5-trainable",
+   "direct-fixed",
+   "direct-trainable",
+   "shared-fixed",
+   "shared-trainable"
+  ],
+  "loop_adds_over_L5": {
+   "fixed": false,
+   "trainable": false
+  }
+ },
+ "training_tokens": 8732,
+ "written_at_utc": "2026-12-18T22:22:21Z"
+}

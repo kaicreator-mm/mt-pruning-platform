@@ -1,0 +1,33 @@
+experiment_id: "r38-r8-l01-loop-20261219"
+hypothesis: "At W15_16 a gated correction lowers the cross entropy of the response tokens on unseen rows of both directions, and the loop through the shared path adds something over the direct correction and over the equal-computation control L5"
+historical_basis: "R7 L4@32 used the full block as its loop, a gate of bias -4 and my-zh only, and repaired nothing; here the loop is the shared path only, the gates are 0.1 fixed against a trainable bias of -2, the control L5 is registered, and both directions are trained. Rule: per module, the checkpoint with the lowest mean cross entropy of the cal rows; a module whose cal loss does not fall below its start is not carried on"
+code_commit: "701ecb386b6f3b224abbca43e2a57c2c23f4ba40"
+model_identity: "K64 a196d5a4aa26d31c with a correction of at most 67584 trainable parameters at the blocks 15 and 16"
+data_identity: "the A02 assignment db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5: 32 captured fit rows per direction to train, 16 as the fit probe, 73 cal rows as the diagnostic group; no dev_probe row"
+actual_training_updates: 192
+actual_training_tokens: 52392
+checkpoint_identity: {"direct-fixed": "34ec25d20d9b241e20e565a97017a397b5c5a9b1b11151c1244a5bcab2bd01a2", "direct-trainable": "66ef4929e97f4ccf6094a4fbbbd863310c1f7a0faaeb3ac938fa2e9169e6e0ff", "shared-fixed": "bef0acb5bb7d60c1abf27d4d8315dcae210426d9933f5cf77921b66cf0f605b5", "shared-trainable": "973d317ef183805e2a466b5885b15918afb3186e1a0d40052b2800eea23c7651", "L5-fixed": "5bbf3599c8b2f755ae859e60fafba4e39854117d6be1a86a106b7e10b28d3730", "L5-trainable": "464bfc697467e58952ce44fe7f5c0be588a470e7644ab58fe273fc7717cb9e02"}
+actual_generation: "the smoke generation of the check batch only (8 tokens on one row)"
+positive_findings:
+  - "a fresh module of every arm and gate equals the base bitwise, and the base of the runtime is the plain path"
+  - "the gradient behaved as registered in 6 of 6 modules"
+negative_findings:
+  - "L5-fixed: chosen step 32, cal loss -0.0082 against the start, family bootstrap [-0.0112, -0.0054], my-zh -0.0120, zh-my -0.0045, residual 0.0037 of h1, gate 0.100, carried on"
+  - "L5-trainable: chosen step 32, cal loss -0.0104 against the start, family bootstrap [-0.0135, -0.0076], my-zh -0.0159, zh-my -0.0052, residual 0.0045 of h1, gate 0.119, carried on"
+  - "direct-fixed: chosen step 32, cal loss -0.0051 against the start, family bootstrap [-0.0070, -0.0033], my-zh -0.0077, zh-my -0.0025, residual 0.0024 of h1, gate 0.100, carried on"
+  - "direct-trainable: chosen step 32, cal loss -0.0072 against the start, family bootstrap [-0.0096, -0.0048], my-zh -0.0112, zh-my -0.0032, residual 0.0029 of h1, gate 0.119, carried on"
+  - "shared-fixed: chosen step 32, cal loss -0.0056 against the start, family bootstrap [-0.0077, -0.0034], my-zh -0.0082, zh-my -0.0030, residual 0.0024 of h1, gate 0.100, carried on"
+  - "shared-trainable: chosen step 32, cal loss -0.0065 against the start, family bootstrap [-0.0087, -0.0042], my-zh -0.0099, zh-my -0.0032, residual 0.0028 of h1, gate 0.119, carried on"
+  - "L5_minus_direct_fixed: -0.0031, family bootstrap [-0.0055, -0.0008]"
+  - "L5_minus_direct_trainable: -0.0033, family bootstrap [-0.0055, -0.0009]"
+  - "shared_minus_L5_fixed: +0.0026, family bootstrap [+0.0007, +0.0047]"
+  - "shared_minus_L5_trainable: +0.0039, family bootstrap [+0.0015, +0.0063]"
+  - "shared_minus_direct_fixed: -0.0005, family bootstrap [-0.0023, +0.0014]"
+  - "shared_minus_direct_trainable: +0.0006, family bootstrap [-0.0010, +0.0023]"
+  - "seconds per row: {\"L5\": 1.618, \"base\": 1.643, \"direct\": 1.642, \"shared\": 1.64}"
+root_cause: "a gated correction at W15_16 lowers the cal loss of rows it was not trained on: L5-fixed, L5-trainable, direct-fixed, direct-trainable, shared-fixed, shared-trainable"
+remaining_uncertainty: "the window W15_16 and 32 updates only; the development gate of A03 and the OFF pairing are not run, so no module is kept or rejected on generation"
+resource_usage: "the check batch 245 s and 6 training batches (7577 s in all) on the shared lease"
+reuse_value: "docs/research/r38-r8/results/L01/candidate.json holds every module with its checkpoints, its paired change and the comparisons of the loop against L5"
+next_action: "the generation step runs for L5-fixed, L5-trainable, direct-fixed, direct-trainable, shared-fixed, shared-trainable under the development gate of A03 with the OFF pairing; nothing is kept before it"
+scope: "R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY"
