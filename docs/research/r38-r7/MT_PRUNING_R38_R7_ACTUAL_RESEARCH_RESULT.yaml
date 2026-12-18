@@ -136,7 +136,7 @@ experience_backfill:
          b03-e1-expert-substitution-screen-20261218, b03-e2-directional-swap-screen-20261218, b04-router-bias-screen-20261218,
          l01-registration-defect-20261218, l01-output-norm-defect-20261218, l01-training-device-mismatch-20261218,
          l01-loop-screen-20261218, n01-n02-full-prefix-20261217, queue-chain-failures-20261217]
-  issue_30_batches: "batch 4 issuecomment-7827623063, batch 5 issuecomment-7835443893, batch 6 issuecomment-7836432672, batch 7 issuecomment-7839495680, and the final result comment"
+  issue_30_batches: "batch 4 issuecomment-7827623063, batch 5 issuecomment-7835443893, batch 6 issuecomment-7836432672, batch 7 issuecomment-7839495680, final result issuecomment-7839975406 (file commit ad6479b353583f9fe2b14ec033d9f6da5e8cb20a)"
   correction_of_record: "Issue #30 batch 3 carried training numbers of the first F3 and F4 round; that round ran on a forward without the output norm and is not evidence (see ffn_adapter_results.invalid_first_round)"
 remaining_blockers:
   - "The deficit of K64 is the contribution of the deleted experts, spread over many of them; no compact substitute was found: single-expert swaps recover 2 to 11 percent of a layer's same-state error and do not reach the outputs"
