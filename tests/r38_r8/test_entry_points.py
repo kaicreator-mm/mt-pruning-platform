@@ -38,8 +38,12 @@ ENTRIES = (
     'scripts/r38_r8/b01/report.py',
     'scripts/r38_r8/n01/coverage.py',
     'scripts/r38_r8/n02/not_released.py',
+    'scripts/r38_r8/b02/select.py',
+    'scripts/r38_r8/b02/prefix_worker.py',
+    'scripts/r38_r8/b02/analyze.py',
 )
-NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py')
+NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py',
+               'scripts/r38_r8/b02/analyze.py')
 
 # (worker, controller arguments after the source commit, batch the controller reserves)
 QUEUE_COMMANDS = (
@@ -49,6 +53,8 @@ QUEUE_COMMANDS = (
      '--phase cal_gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-calgradient-v1'),
     ('scripts/r38_r8/b01/layer_map.py', '--phase layer-map --version 1 --dataset-version 1 --grouped',
      'r38-r8-b01-layermap-v1'),
+    ('scripts/r38_r8/b02/prefix_worker.py',
+     '--phase prefix --version 1 --dataset-version 1 --selection-version 1 --grouped', 'r38-r8-b02-prefix-v1'),
 )
 
 
