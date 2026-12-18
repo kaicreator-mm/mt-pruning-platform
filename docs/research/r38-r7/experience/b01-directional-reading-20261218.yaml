@@ -1,0 +1,25 @@
+experiment_id: r38-r7-b01-directional-reading-20261218
+hypothesis: "Under the registered rule for zh-my, the same-state capture holds a swap whose benefit is specific to zh-my"
+historical_basis: "The frozen reading (experience/b01-same-state-20261218.yaml) needs a gain in both directions and cannot propose a zh-my-specific swap; it showed in layer 31 two deleted experts whose restoration is specific to zh-my; the rule of this reading was registered in README section 5 at f52b7e38, before any swap was evaluated for it"
+code_commit: "reading run from r38-r7-source-fix-v10 at c571698f02981db35bf3c6f6c2a966f00c8164ae, on the capture of 0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5"
+model_identity: "no weight changed; the student is a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) and the teacher 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (native K128)"
+data_identity: "capture r38-r7-b01-same-state-v1: A01 dataset v1, the 256 planned training rows, 2,048 positions; fit and validation split as in the frozen reading"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "One swap passes, in layer 31: slot 21 (retained expert 46) for deleted expert 48; fit gain zh-my 0.0832 and my-zh 0.0099; validation gain zh-my 0.1051 and my-zh 0.0083 (validation error my-zh 0.3946, zh-my 0.3228)"
+  - "The slot is the one the frozen reading also chose to give up in layer 31 (there for expert 65): two readings agree that expert 46 of layer 31 is the cheapest retained expert to replace"
+  - "The reading ran on the CPU in 27 minutes without a lease and proposed a candidate, E2, for the registered screen"
+negative_findings:
+  - "Layers 3, 8 and 15 propose nothing: their best zh-my fit gain is below five percent (0.0370, 0.0387, 0.0471)"
+  - "Of the two zh-my-specific restorers of layer 31 only expert 48 passes; expert 40 is not among the six best swaps of the layer"
+  - "The slot matters: the same expert on slot 54 lowers the my-zh fit error by nothing and raises it by 0.0452, so a zh-my swap is safe only on the slot the search names"
+  - "The candidate changes one expert of one layer of 48 and lowers that layer's zh-my error by 10.5 percent of an error near 33 to 36 percent; the model keeps 64 experts, so the retained expert 46 of layer 31 is lost"
+root_cause: "not a failure"
+remaining_uncertainty: "Same-state errors are local proxies on the state of K64 and the trajectory of the teacher was not recorded; whether the swap moves zh-my translation is measured only by the native screen of B03 (candidate v3)"
+resource_usage: "27 single-thread CPU minutes, about 4 GB, no lease"
+reuse_value: "docs/research/r38-r7/b01/same-state-directional-v1-20261218.json (sha256 b3ce8220cc7dfbfd763c96c96282cd4a190184bd50e4df164c2cffba10af6ada) is the reading; b03/candidate_build.py builds E2 from it"
+next_action: "b03-directional-queue builds r38-r7-b03-candidate-v3 and screens N0 and E2 as r38-r7-b03-native-v3 after the v2 screen"
+scope: R38_R7_DIAGNOSIS_NOT_A_QUALITY_RESULT
