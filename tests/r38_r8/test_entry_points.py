@@ -28,10 +28,14 @@ import r8_common  # noqa: E402
 ENTRIES = (
     'scripts/r38_r8/r00/baseline.py',
     'scripts/r38_r8/a01/capture_audit.py',
+    'scripts/r38_r8/a02/gradient_worker.py',
 )
 
 # (worker, controller arguments after the source commit, batch the controller reserves)
-QUEUE_COMMANDS = ()
+QUEUE_COMMANDS = (
+    ('scripts/r38_r8/a02/gradient_worker.py',
+     '--phase gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-gradient-v1'),
+)
 
 
 class IsolatedEntryTests(unittest.TestCase):
@@ -57,7 +61,7 @@ class QueueCommandTests(unittest.TestCase):
                     ['controller', '--source-commit', 'c'] + command.split())
                 args.batch = worker.resolve_batch(args)
                 self.assertEqual(args.batch, batch)
-                self.assertEqual(r8_common.controller.__globals__['admitted_worker_command'](
+                self.assertEqual(r8_common.r7.admitted_worker_command(
                     str(ROOT / relative), args.batch, 'c', worker.forward(args)), None)
 
 
