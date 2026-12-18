@@ -10,17 +10,26 @@ The marks are the input of the bound review (`scripts/r38_r7/a03/review_panel.py
 checks every `same_as` against the output hashes and applies the frozen rules. Until the bound
 review exists, the counts below are authored classes, not a result of the analysis script.
 
-## S0 and T0, authored 2026-12-17 and 2026-12-18
+## S0, T0 and T1, authored 2026-12-17 and 2026-12-18
 
 `screen-s0-marks.txt`: S0 (un-tuned K64 Fusion, full-prefix batch `r38-r7-a03-torch-s0-screen-v3`).
 `screen-t0-marks.txt`: T0 (original K128, native batch `r38-r7-a03-native-t0-v3`).
+`screen-t1-marks.txt`: T1 (existing K96 swap8, native batch `r38-r7-a03-native-t1-v3`),
+authored 2026-12-18 beside the S0 and T0 marks; twelve T1 outputs are the text of T0 and keep
+its mark without a line.
 
 | direction | arm | correct | minor | major | Burmese fluency natural / awkward / broken |
 |---|---|---:|---:|---:|---|
 | my-zh | S0 | 25 | 4 | 3 | — |
 | my-zh | T0 | 32 | 0 | 0 | — |
+| my-zh | T1 | 29 | 3 | 0 | — |
 | zh-my | S0 | 21 | 10 | 1 | 27 / 5 / 0 |
 | zh-my | T0 | 26 | 6 | 0 | 28 / 4 / 0 |
+| zh-my | T1 | 20 | 12 | 0 | 26 / 6 / 0 |
+
+Most minor rows of T1 in zh-my are verbose sentences stopped by the length cap near their end;
+its two rows with a lost fact are a tomato in place of the onion and colourful flowers in place
+of yellow ones.
 
 Class transitions T0 against S0: my-zh 7 rows better, 25 same, 0 worse; zh-my 6 better, 25
 same, 1 worse (one row where S0 is complete and T0 is stopped by the length cap).
