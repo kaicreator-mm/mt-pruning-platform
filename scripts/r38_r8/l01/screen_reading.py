@@ -248,6 +248,10 @@ def findings(record):
             ', '.join(passed))
         action = ('the authored semantic review of %s against the base on SCREEN-64 decides the gate; nothing is '
                   'kept before it' % ', '.join(passed))
+    if status in (NO_CHANGE, NO_PASS):
+        negative.append('with R7 L01 (the full block as its loop: a valid screen on my-zh with zero repairs) this '
+                        'is the second consecutive valid screen failure of the loop strategy; the README of the '
+                        'round stops the strategy here')
     if status != FAILED:
         negative.append('the screen is a development reading on 64 rows with greedy decoding: it is not an '
                         'independent evaluation and says nothing about translation quality')
