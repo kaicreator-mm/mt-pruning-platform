@@ -1,0 +1,26 @@
+experiment_id: "r38-r8-b01-layermap-v3-failure-20261218"
+hypothesis: "The same-state layer map over every MoE layer completes in one GPU batch from the worker whose layer body releases its tensors"
+historical_basis: "the second attempt r38-r8-b01-layermap-v2 stopped after its first layer on an unbound name in a cleanup statement"
+code_commit: "053ec2ef07381576b4705ce014ee7f0217e36476"
+model_identity: "K64 a196d5a4aa26 and the K128 teacher 5c19d11ce191, both read on the V100 inside the lease"
+data_identity: "the R7 capture positions over the A01 v1 dataset; no dev_probe content is read by this worker"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "every MoE layer of K64 was measured: 47 layers over the 2,048 captured positions, 0.7 to 0.9 seconds per layer, 38 seconds in all"
+  - "the student parts rebuilt the pinned MoE of every layer to a relative gap of at most 0.000714"
+  - "the whole run took 8 min 20 s inside the 45 minute lease: 18 seconds to load the model, about 7 min 30 s to prefill the 256 rows, 38 s for the layers"
+  - "the failure was caught by the no-replay controller: chain receipt CHAIN_FAILED_NO_REPLAY, return code 4, no worker receipt; the lease was released"
+negative_findings:
+  - "the worker stopped while it assembled its receipt, on a module attribute that does not exist (AttributeError: module 'capture' has no attribute 'terminal'; the helper is r8_common.terminal)"
+  - "the per-layer readings lived only in that receipt: the 47 pair files are on the host, 4.2 GB, but no reading of this identity enters a result"
+  - "a technical failure, not a measurement; the third of this batch in a row, each in a line that no test can reach on this host"
+  - "the scope checker of R7 reads undefined names, not undefined attributes"
+root_cause: "the last statement of the worker named capture.terminal for the hash of the position table; the terminal helper of the round is r8_common.terminal"
+remaining_uncertainty: "the readings of the 47 layers and the comparison with the R7 reading of the four captured layers have not been written by any terminal chain"
+resource_usage: "8 min 20 s wall clock and 8 min 19 s CPU inside the lease, 8.1 GB host memory peak, up to 13.5 GB GPU memory; 47 pair files of 4.2 GB left in the batch directory of the failed chain; the lease was released"
+reuse_value: "a static attribute test now resolves every attribute chain of the B01 and N01 workers that starts with a known module, and would have named capture.terminal; the identity r38-r8-b01-layermap-v3 is closed and is not reused"
+next_action: "run the layer map as r38-r8-b01-layermap-v4 from the corrected commit, then write the layer map report"
+scope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"

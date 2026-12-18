@@ -187,6 +187,21 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(n01.table_name('my-zh', 'token', 5, 0.8, 0.1), 'my-zh-token-5-80-010.json')
 
 
+class AttributeTests(unittest.TestCase):
+    def test_every_attribute_of_a_known_module_resolves(self):
+        """The V100 path needs the tokenizer and numpy; a module attribute that does not exist is
+        still caught here."""
+        import capture
+        import dataset_factory
+        sys.path.insert(0, str(ROOT / 'tests/r38_r8'))
+        import splits as split_module
+        import test_static_names
+        known = {'r8_common': n01.r8_common, 'gm': n01.gm, 'capture': capture, 'dataset_factory': dataset_factory,
+                 'split_module': split_module}
+        source = Path(n01.__file__).read_text(encoding='utf-8')
+        self.assertEqual(test_static_names.attribute_errors(source, known), [])
+
+
 class IndexTests(unittest.TestCase):
     """The extraction and the two phases with the toy segmenter."""
 

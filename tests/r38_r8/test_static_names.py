@@ -19,6 +19,27 @@ import undefined_names
 SCRIPTS = sorted((ROOT / 'scripts/r38_r8').rglob('*.py'))
 
 
+def attribute_errors(source, known):
+    """Every attribute chain of the source that starts with a module of `known` and does not
+    resolve. The third B01 batch measured every layer and then stopped on capture.terminal, a
+    name no module defines; the scope checker cannot see an attribute."""
+    import ast
+    missing = []
+    for node in ast.walk(ast.parse(source)):
+        parts = []
+        while isinstance(node, ast.Attribute):
+            parts.append(node.attr)
+            node = node.value
+        if isinstance(node, ast.Name) and node.id in known and parts:
+            target = known[node.id]
+            for part in reversed(parts):
+                if not hasattr(target, part):
+                    missing.append('%s.%s' % (node.id, '.'.join(reversed(parts))))
+                    break
+                target = getattr(target, part)
+    return missing
+
+
 class UndefinedNamesTests(unittest.TestCase):
     def test_no_script_reads_an_undefined_name(self):
         self.assertTrue(SCRIPTS)

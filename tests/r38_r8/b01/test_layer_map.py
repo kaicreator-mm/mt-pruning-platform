@@ -62,6 +62,16 @@ class HelperTests(unittest.TestCase):
         self.assertAlmostEqual(worker.compare_with_capture(mine, capture), 0.0005)
         self.assertGreater(worker.compare_with_capture(mine, capture), worker.REUSE_TOLERANCE)
 
+    def test_every_attribute_of_a_known_module_resolves(self):
+        """The GPU path cannot run here; a module attribute that does not exist is still caught
+        before a lease is taken."""
+        import capture
+        sys.path.insert(0, str(ROOT / 'tests/r38_r8'))
+        import test_static_names
+        known = {'r7': worker.r7, 'r8_common': worker.r8_common, 'common': worker.common, 'np': np,
+                 'r8_capture': capture, 'b02_schedule': worker.b02_schedule, 'b02_worker': worker.b02_worker}
+        self.assertEqual(test_static_names.attribute_errors(Path(worker.__file__).read_text(encoding='utf-8'), known), [])
+
     def test_the_batch_the_lease_and_the_forwarded_arguments(self):
         args = worker.build_parser().parse_args(['controller', '--source-commit', 'c', '--phase', 'layer-map'])
         self.assertEqual(worker.resolve_batch(args), 'r38-r8-b01-layermap-v1')

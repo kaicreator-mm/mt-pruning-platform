@@ -277,7 +277,7 @@ def worker_map(args, out):
             'dataset_sha256': manifest['train_sha256'], 'mask_sha256': r7.MASK_SHA256,
             'teacher_sha256': r7.TEACHER_SHA256, 'model_sha256': r8_common.MODEL_SHA256,
             'positions_sha256': common.mw.l02_worker.sha256_file(
-                r8_capture.terminal(r8_capture.BATCH)[0] / 'positions.json'),
+                r8_common.terminal(r8_capture.BATCH)[0] / 'positions.json'),
             'forward_seconds': forward_seconds, 'seconds': time.monotonic() - started,
             'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20},
             'scope': SCOPE, 'promotion_eligible': False}
