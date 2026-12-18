@@ -269,6 +269,7 @@ class GatedLoopTests(unittest.TestCase):
         loop = l01_adapter.GatedLoop(width=8, rank=2, gate_rank=2, bound=0.5, arm='L4')
         initial = {name: tensor.detach().clone() for name, tensor in loop.state_dict().items()}
         torch.nn.init.normal_(loop.up.weight, std=0.5)
+        torch.nn.init.normal_(loop.gate_up.bias, std=0.5)
         squares = {name: float((p.detach().float() - initial[name].float()).pow(2).sum())
                    for name, p in loop.named_parameters()}
         moved, native = [], torch.Tensor.cpu
@@ -276,7 +277,8 @@ class GatedLoopTests(unittest.TestCase):
             change = l01_worker.parameter_change(loop, initial)
         self.assertEqual(len(moved), 2 * len(squares))     # every parameter and every stored state
         self.assertAlmostEqual(change['up'], squares['up.weight'] ** 0.5, places=6)
-        self.assertAlmostEqual(change['gate'], squares['gate_up.bias'] ** 0.5, places=6)
+        self.assertAlmostEqual(change['gate_up'], squares['gate_up.bias'] ** 0.5, places=6)
+        self.assertEqual(change['gate_down'], 0.0)
 
 
 if __name__ == '__main__':
