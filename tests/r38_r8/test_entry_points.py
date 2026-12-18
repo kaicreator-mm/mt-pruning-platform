@@ -31,7 +31,9 @@ ENTRIES = (
     'scripts/r38_r8/a02/gradient_worker.py',
     'scripts/r38_r8/a02/gradient_analyze.py',
     'scripts/r38_r8/a03/evaluation_freeze.py',
+    'scripts/r38_r8/d01/proxy.py',
 )
+NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py',)
 
 # (worker, controller arguments after the source commit, batch the controller reserves)
 QUEUE_COMMANDS = (
@@ -44,8 +46,13 @@ QUEUE_COMMANDS = (
 
 class IsolatedEntryTests(unittest.TestCase):
     def test_every_entry_starts_without_a_traceback(self):
+        # the isolated interpreter may lack a library a script needs at import (numpy lives in the
+        # user site on a Windows host); such an entry is covered where the library is installed
+        has_numpy = subprocess.run([sys.executable, '-I', '-c', 'import numpy'], capture_output=True).returncode == 0
         with tempfile.TemporaryDirectory() as folder:
             for entry in ENTRIES:
+                if not has_numpy and entry in NEEDS_NUMPY:
+                    continue
                 with self.subTest(entry=entry):
                     done = subprocess.run([sys.executable, '-I', '-B', str(ROOT / entry)],
                                           capture_output=True, text=True, cwd=folder)
