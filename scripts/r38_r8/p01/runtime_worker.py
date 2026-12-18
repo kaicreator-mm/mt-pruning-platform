@@ -25,8 +25,10 @@ import os
 import random
 import socket
 import struct
+import re
 import subprocess
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -87,6 +89,45 @@ CAP = b7.CHECK_STEPS                     # 64: the step cap of the R7 decoder ch
 DUMP = 6                                 # logit rows kept per row and pass (first three, middle, last two)
 TIE = 0.25                               # kv_generate.TIE_EPSILON: about eight float16 steps near 40
 TOLERANCE = 2e-4                         # float32 sums in another order
+BUFFER = re.compile(r'(\w+) +(model|KV|compute) +buffer size = +([\d.]+) MiB')
+
+
+def buffers(log_path):
+    """The buffers a program reports per backend and kind (MiB); the last value of a line wins."""
+    text = Path(log_path).read_text(errors='replace')
+    return {'%s %s' % (match.group(1), match.group(2)): float(match.group(3)) for match in BUFFER.finditer(text)}
+
+
+class MemorySampler:
+    """The used memory of the GPU read from nvidia-smi twice a second while a program runs."""
+
+    def __init__(self, gpu):
+        self.gpu, self.samples, self.stop_event, self.thread = gpu, [], threading.Event(), None
+
+    def loop(self):
+        while not self.stop_event.wait(0.5):
+            try:
+                done = subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'],
+                                      capture_output=True, text=True, timeout=20)
+                self.samples.append(int(done.stdout.split()[0]))
+            except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+                pass
+
+    def __enter__(self):
+        if self.gpu:
+            self.thread = threading.Thread(target=self.loop, daemon=True)
+            self.thread.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.stop_event.set()
+        if self.thread:
+            self.thread.join()
+
+    def peak(self):
+        return max(self.samples) if self.samples else None
+
+
 TOKEN_IDENTICAL, TOP2_TIES, DIVERGENCE = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES',
                                           'KV_CACHE_DIVERGENCE_DO_NOT_USE')
 CACHE_RANK = {TOKEN_IDENTICAL: 0, TOP2_TIES: 1, DIVERGENCE: 2}
@@ -282,6 +323,7 @@ def run_server(command, env, rows, out, startup_seconds, request_timeout, check=
                                                  out / ('request-%03d' % index))
                 verified = captured['verified']
                 result[row['name']] = {'finish': verified['finish'], 'tokens': verified['tokens'],
+                                       'generated': len(verified['tokens']),
                                        'ids_sha256': digest_ids(verified['tokens']),
                                        'request_sha256': captured['request_sha256'],
                                        'response_sha256': captured['response_sha256'],
@@ -416,6 +458,26 @@ def module_trace(module, prefix):
             'nonfinite_inputs': int(sum(int(np.count_nonzero(~np.isfinite(v))) for v in (y, delta, n, a, c, g, out)))}
 
 
+def speed(passes, server=None):
+    """The time of the first request of every row in every pass; the fresh passes are not in it.
+    The server, when given, is read the same way from its own timings."""
+    out = {}
+    for item in passes:
+        rows = [row for row in item['rows'] if 'repeat_of' not in row]
+        steps = [row['decode_ms_per_step'] for row in rows if row['decode_ms_per_step'] is not None]
+        out[item['name']] = {'prefill_ms_mean': sum(row['prompt_ms'] for row in rows) / len(rows),
+                             'prefill_ms_max': max(row['prompt_ms'] for row in rows),
+                             'decode_ms_per_step_mean': sum(steps) / len(steps) if steps else None,
+                             'decode_ms_per_step_max': max(steps) if steps else None}
+    if server is not None:
+        rows = [row for row in server.values() if row.get('predicted_ms') is not None]
+        out['server'] = {'prefill_ms_mean': sum(row['prompt_ms'] for row in rows) / len(rows),
+                         'prefill_ms_max': max(row['prompt_ms'] for row in rows),
+                         'decode_ms_per_step_mean': sum(row['predicted_ms'] / row['generated'] for row in rows) / len(rows),
+                         'decode_ms_per_step_max': max(row['predicted_ms'] / row['generated'] for row in rows)}
+    return out
+
+
 def analyze(server, sidecar, raw, weights_path):
     """Every check of the batch from the two programs' output. No text, no score."""
     passes = sidecar['passes']
@@ -480,6 +542,9 @@ def analyze(server, sidecar, raw, weights_path):
             else:
                 row.update(prompt_tokens=record['prompt_tokens'], ids_sha256=digest_ids(record['ids']),
                            first_divergence=record['first_divergence'])
+            fed = record['steps'] - (1 if record['finish'] == 'eog' else 0)
+            row.update(prompt_ms=record['prompt_ms'], decode_ms=record['decode_ms'],
+                       decode_ms_per_step=record['decode_ms'] / fed if fed else None)
             rows.append(row)
         summary.append({'name': item['name'], 'hooked': item['hooked'], 'zero': item['zero'],
                         'layers': item['layers'], 'rows': rows, 'against_off': item['against_off'],
@@ -548,12 +613,20 @@ def run(args, out, rows, gpu, bound, check=None):
     threads = getattr(args, 'threads', None)
     command = b7.native_command('T1', 0, spec) if gpu else with_option(
         with_option(b7.native_command('T1', 0, spec), '--n-gpu-layers', 0), '--threads', threads)
-    server = run_server(command, env, ordered, out / 'server', args.startup_seconds, args.request_timeout, check)
+    with MemorySampler(gpu) as sampler:
+        server = run_server(command, env, ordered, out / 'server', args.startup_seconds, args.request_timeout, check)
+    server_memory = {'peak_mib': sampler.peak(), 'samples': len(sampler.samples),
+                     'buffers_mib': buffers(out / 'server' / 'server.log')}
     started = time.monotonic()
-    sidecar, sidecar_command = run_sidecar(program, sidecar_arguments(command), spec_path, weights, out / 'sidecar',
-                                           PASSES, SIDECAR_TIMEOUT if gpu else 3600, env, check)
+    with MemorySampler(gpu) as sampler:
+        sidecar, sidecar_command = run_sidecar(program, sidecar_arguments(command), spec_path, weights, out / 'sidecar',
+                                               PASSES, SIDECAR_TIMEOUT if gpu else 3600, env, check)
+    sidecar_memory = {'peak_mib': sampler.peak(), 'samples': len(sampler.samples),
+                      'buffers_mib': buffers(str(out / 'sidecar') + '.log')}
     analysis = analyze(server['rows'], sidecar, out / 'sidecar' / 'raw', weights)
-    return {'identity': identity, 'build': built, 'server': server, 'sidecar_command': sidecar_command,
+    analysis['speed'] = speed(analysis['passes'], server['rows'])
+    return {
+            'memory': {'server': server_memory, 'sidecar': sidecar_memory},'identity': identity, 'build': built, 'server': server, 'sidecar_command': sidecar_command,
             'weights_sha256': weights_sha256, 'modules': items,
             'sidecar': {'receipt_sha256': r8_common.sha256_file(out / 'sidecar' / 'receipt.json'),
                         'arguments': sidecar['arguments'], 'context': sidecar['context'], 'model': sidecar['model'],
@@ -600,6 +673,7 @@ def smoke(args):
     common.mw.write_new(out / 'smoke.json', result)
     view = {'status': result['analysis']['status'], 'checks_failed': result['analysis']['checks_failed'],
             'off_equals_server': result['analysis']['checks']['off_equals_server']['rows'],
+            'speed': result['analysis']['speed'], 'memory': result['memory'],
             'cache': result['analysis']['checks']['cache_statuses_accepted']['statuses'],
             'hook': {name: {'mismatches': value['mismatches']} for name, value in
                      result['analysis']['checks']['hook_calls']['passes'].items()},

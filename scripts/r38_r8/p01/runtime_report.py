@@ -121,6 +121,7 @@ def read(source, receipt):
         'server': {'rows': server_rows, 'seconds': receipt['server']['seconds']},
         'passes': passes, 'logits_sha256': analysis['logits_sha256'], 'checks': compact(analysis['checks']),
         'registration': receipt['registration'], 'preparation': list(PREPARATION),
+        'speed': analysis.get('speed'), 'memory': receipt.get('memory'),
         'support': {name: {'basis': basis, 'status': status} for name, (basis, status) in SUPPORT.items()},
         'seconds': {'batch': receipt['seconds'], 'sidecar': receipt['seconds_sidecar']}}
 

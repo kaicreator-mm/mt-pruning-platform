@@ -31,6 +31,7 @@ def layer_names(name):
 
 def first_row(name, steps, dumps, eog=False):
     return {'name': name, 'prompt_tokens': 10, 'finish': 'eog' if eog else 'length', 'steps': steps,
+            'prompt_ms': 20.0 + steps, 'decode_ms': 5.0 * (steps - (1 if eog else 0)),
             'ids': list(range(steps)), 'first_divergence': None if name in ('off', 'zero') else 0,
             'recompute': [{'position': p, 'tokens': 10 + p, 'argmax_equal': True, 'cached_margin': 1.0,
                            'fresh_margin': 1.0} for p in range(steps)], 'dumps': dumps}
@@ -56,6 +57,7 @@ def toy(raw, change=None):
                 dumps[str(position)] = str(path)
             rows.append(first_row(row_name, steps, dumps, eog))
         again = {'name': 'r0', 'repeat_of': 'r0', 'finish': 'length', 'steps': 3, 'ids_equal': True,
+                 'prompt_ms': 23.0, 'decode_ms': 15.0,
                  'step_count_equal': True, 'first_divergence': None,
                  'logits': {'bitwise': change != 'repeat', 'differing': 1 if change == 'repeat' else 0,
                             'max_abs': 3.0 if change == 'repeat' else 0.0},
@@ -172,6 +174,13 @@ class RuntimeTests(unittest.TestCase):
         result = worker.analyze(server, toy(raw), raw, self.weights_path)
         self.assertEqual(result['checks_failed'], [])
         self.assertEqual(result['status'], worker.STATUS)
+        server['r0'].update(prompt_ms=100.0, predicted_ms=60.0, generated=6)
+        server['r1'].update(prompt_ms=50.0, predicted_ms=30.0, generated=6)
+        fast = worker.speed(result['passes'], server)
+        self.assertEqual((fast['off']['prefill_ms_mean'], fast['off']['decode_ms_per_step_mean']), (22.5, 5.0))
+        self.assertEqual((fast['server']['prefill_ms_mean'], fast['server']['decode_ms_per_step_mean']), (75.0, 7.5))
+        self.assertEqual(worker.speed(result['passes'])['zero']['decode_ms_per_step_max'], 5.0)
+        del server['r0']['generated'], server['r1']['generated']
         cache = result['checks']['cache_statuses_accepted']
         self.assertEqual((cache['ok'], cache['statuses']['probe:15'], cache['worse_than_off']),
                          (True, worker.TOKEN_IDENTICAL, []))
