@@ -1,0 +1,23 @@
+experiment_id: r38-r7-a03-analysis-argument-order-20261218
+hypothesis: "The analysis step of the base stage would produce the mechanical baseline result from the four terminal batches"
+historical_basis: "fullprefix_queue_v4_base.sh runs analyze_baselines.py from the source of the batches (455f9627) after S1; the script had tests for its pairing and its native-source lookup but none that read a torch batch"
+code_commit: "failed at 455f96271a37524b417698b843e40af7f2d401dd; corrected 06436af576ca5e7b72d91574d59d55ca80e013a5"
+model_identity: "none loaded; the step is CPU only"
+data_identity: "the four terminal generation batches of A03 v3"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "No batch identity was touched: the failure was in a CPU step after every generation batch had ended CHAIN_TERMINAL; no GPU time was lost and nothing was replayed"
+  - "The result existed four minutes later from the same four batches, and the queue had already moved on to the B02 redo"
+negative_findings:
+  - "Defect: arm_records called torch_batch(version, arm, part) where the helper takes (arm, rows, version), so the first torch arm raised AttributeError before any output directory was created and the stage logged that the analysis failed and the queue stops"
+  - "A second defect beside it: system_summary divided by zero for a panel and direction without a compared row"
+  - "No test read a torch row-set batch through the analysis; the existing test asserted the batch name in the worker only"
+root_cause: "The analysis script was written against an earlier argument order of the worker's helper and was never run against real batches; its tests covered the pure functions only"
+remaining_uncertainty: "none for this step"
+resource_usage: "No GPU time; the corrected analysis ran in under a second on the CPU"
+reuse_value: "test_every_arm_and_the_whole_analysis_on_toy_batches runs the analysis end to end on toy batches of all four arms; the derived result r38-r7-a03-baselines-derived-v3 was created by hand at 06436af5 and says so in its analysis field"
+next_action: "A queue step that produces a derived result is exercised on toy batches before it is queued"
+scope: R38_R7_TECHNICAL_FAILURE_NO_REPLAY

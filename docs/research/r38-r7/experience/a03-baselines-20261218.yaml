@@ -1,0 +1,24 @@
+experiment_id: r38-r7-a03-baselines-20261218
+hypothesis: "The four baselines of R7 separate on the new screening rows, so that every later candidate has a real comparison on rows that no earlier round used: the un-tuned K64 (S0), K64 with the R5 attention adapter B01@128 (S1), the native K128 (T0) and the native K96 (T1)"
+historical_basis: "R38-R7 registers the four baselines in its evaluation rules; R38-R5 adopted B01@128 on the R5 screening rows; R7 does not presume that success and generates S1 beside S0"
+code_commit: "generation 455f96271a37524b417698b843e40af7f2d401dd (all four batches); analysis and bound review 06436af576ca5e7b72d91574d59d55ca80e013a5"
+model_identity: "S0 and S1 a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (K64 Fusion); T0 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (K128); T1 adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d (K96 swap8)"
+data_identity: "A03 panel v1 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a, SCREEN-64, 32 rows per direction; no training data"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "S1 carries B01@128 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603 at step 128"
+actual_generation: "r38-r7-a03-torch-s0-screen-v3, r38-r7-a03-torch-s1-screen-v3 (full-prefix), r38-r7-a03-native-t0-v3 and r38-r7-a03-native-t1-v3, 64 rows each. Paired chrF++: S1 minus S0 my-zh +0.0197 (12 improved, 9 worsened, 11 same; family bootstrap 95 percent -0.98 to +1.14), zh-my -0.2167 (15, 14, 3; -2.43 to +1.91); S0 minus T0 my-zh +1.2353 (-3.24 to +6.22), zh-my -2.2187 (-4.61 to +0.13); S1 minus T0 my-zh +1.2550, zh-my -2.4354 (-4.63 to -0.01); S0 minus T1 my-zh +3.0812, zh-my -0.0852; T1 minus T0 my-zh -1.8459, zh-my -2.1335. Bound classes correct, minor, major: my-zh S0 25, 4, 3; S1 25, 4, 3; T0 32, 0, 0; T1 29, 3, 0; zh-my S0 21, 10, 1; S1 18, 10, 4; T0 26, 6, 0; T1 20, 12, 0"
+positive_findings:
+  - "Every baseline stands on the same 64 rows under one protocol and one review: 232 distinct outputs marked, an output that repeats an earlier marked text keeps that mark"
+  - "The gap to K128 is measured on the R7 rows: in zh-my K128 is ahead of the un-tuned K64 by both measures (paired chrF++ -2.2187 for S0, 26 against 21 correct rows)"
+  - "The native K96 reference runs with every expert layer on the GPU in 125 seconds for 192 rows"
+negative_findings:
+  - "B01@128, the frozen R5 candidate, shows no advantage over the un-tuned K64 on these rows: paired chrF++ is tie-level in both directions; in my-zh the classes are the same on all 32 rows; in zh-my no row improves and five rows have a worse class, three new errors and three new major errors, none recovered"
+  - "In my-zh chrF++ and the authored classes disagree in sign between K64 and both larger models: K64 has the higher chrF++ (S0 minus T0 +1.2353, S0 minus T1 +3.0812) and the lower class (25 correct against 32 and 29)"
+  - "The other 128 rows of the panel are generated for the native arms only; the torch arms stop at the 64 screening rows, so the comparison covers a quarter of the panel"
+root_cause: "Interpretation: the attention adapter adopted in R5 changes 20 of the 32 zh-my outputs of K64 and none of them for the better, and leaves 12 my-zh outputs unchanged with the rest in the same class; the baseline was not designed to find out why. The disagreement in my-zh is a property of character overlap on short rows, where a longer literal output of K64 scores against the reference without being right"
+remaining_uncertainty: "One author, 32 rows per direction, development panel; Burmese fluency is a non-native judgement; T0 and T1 ran under two native builds and two expert placements, so their times are not compared"
+resource_usage: "Lease minutes 111.0 (S0), 108.5 (S1), 110.2 (T0, 40 expert layers on the CPU) and 2.5 (T1); the analysis and the bound review ran on the CPU"
+reuse_value: "The marks of the four baselines and of F2@64 are kept by row key and text hash on the V100, so a later arm on SCREEN-64 that repeats an output needs no new judgement; a03/baselines-v3-20261218.json is the reference table of R7"
+next_action: "Every R7 candidate is read against S0 and S1 with the gap to T0 reported; B01@128 stays the frozen R5 candidate and is not presented as better than the un-tuned K64 on the R7 rows"
+scope: R38_R7_BASELINE_MEASUREMENT
