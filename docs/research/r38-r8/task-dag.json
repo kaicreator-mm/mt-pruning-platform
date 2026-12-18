@@ -1,0 +1,432 @@
+{
+  "id": "R38-R8",
+  "version": "1.0",
+  "kind": "research_plan",
+  "repository": "kaicreator-mm/mt-pruning-platform",
+  "parent_issue": 30,
+  "resource_issue": 27,
+  "source_branch": "task/mt-pruning-platform-i30-r5-k3",
+  "source_sha": "0dd22dd7c6bf6f5815224780e75daa1c13c15124",
+  "standard_revision": "933c4fd3e0e1b9f1a73ed6a9b552077baaf5376c",
+  "inputs": {
+    "S0_K64": {
+      "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+      "bytes": 11294002976,
+      "physical_experts_per_layer": 64,
+      "research_runtime": "torch full-prefix path",
+      "native_runtime": "native runtime of the A03 arm"
+    },
+    "S1_K64_with_B01_at_128": {
+      "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+      "checkpoint": "r38-r5-b01-train-v8 step 128, 1,632,560 bytes",
+      "module": "four-layer rank-8 attention-output adapter, 131,072 parameters, layers 3, 8, 15 and 31"
+    },
+    "T0_native_K128": {
+      "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+      "bytes": 18236702240,
+      "note": "the file does not fit the card: 40 expert layers run on the CPU"
+    },
+    "T1_native_K96_swap8": {
+      "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+      "bytes": 13933995680,
+      "note": "diagnostic reference only"
+    }
+  },
+  "capture_sha256": "4905cec659516611d000b922630cf7659a981f38289763adb2356301f8433ac0",
+  "rules": "README.md",
+  "nodes": [
+    {
+      "id": "R00",
+      "title": "锁定 R7 基线和 R8 规则",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [],
+      "run_if": "always",
+      "work": "核对 #30、#27、ADS、远端 HEAD、本地工作树和已有执行记录。登记 R8 的数据角色、模型、解码与停止规则。",
+      "acceptance": "核验 S0/T0、代码和前置范围。各分支可缺的资产分别标记。历史结果不晋级。",
+      "artifact": "docs/research/r38-r8/results/R00/baseline.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/R00/",
+        "scripts/r38_r8/r00/",
+        "tests/r38_r8/r00/"
+      ]
+    },
+    {
+      "id": "A01",
+      "title": "复用同状态缓存",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "核对捕获包与分片散列、位置和原专家 ID。分别重建 routed sum、shared 输出及两者差值。",
+      "acceptance": "四层均复现 R7 口径。记录每层误差、容差依据、异常与可用样本，缺片只修复缺片。",
+      "artifact": "docs/research/r38-r8/results/A01/capture.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/A01/",
+        "scripts/r38_r8/a01/",
+        "tests/r38_r8/a01/"
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "训练分组与方向梯度",
+      "priority": "P0",
+      "resource": "CPU+GPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "核对 A01 v1 的 300 对和实际 256 行计划。按双向对、语义家族、重复前缀分组。比较句均与 token 均的真实梯度贡献。",
+      "acceptance": "输出互斥 fit/cal/dev_probe 清单及去重审计。方向权重依据 fit/cal 固定，记录两向梯度范数与夹角。",
+      "artifact": "docs/research/r38-r8/results/A02/splits.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/A02/",
+        "scripts/r38_r8/a02/",
+        "tests/r38_r8/a02/"
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "冻结生成评价协议",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "绑定 R7 SCREEN-64、完整 192 开发面板、历史基线和新增独立评价的隔离方案。冻结各策略对照、选择规则和主指标。",
+      "acceptance": "开发集与训练、记忆库无交叉。记录独立评价可用性，缺少独立集只影响 Q01 的独立判定。",
+      "artifact": "docs/research/r38-r8/results/A03/evaluation.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/A03/",
+        "scripts/r38_r8/a03/",
+        "tests/r38_r8/a03/"
+      ]
+    },
+    {
+      "id": "P01",
+      "title": "原生推理最小路径",
+      "priority": "P0",
+      "resource": "CPU+GPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "先复用原生 K64，接入一个可关闭的 post-MoE 补偿接口。实现模型、层、路由、精度、缓存和请求边界检查。",
+      "acceptance": "原生关闭和零权重对当前原生基线等价。正向注入位置和输出范数验证齐全。按机制单列支持状态，失败回退 full-prefix。",
+      "artifact": "docs/research/r38-r8/results/P01/runtime.json",
+      "review": "required",
+      "write_scope": [
+        "docs/research/r38-r8/results/P01/",
+        "scripts/r38_r8/p01/",
+        "tests/r38_r8/p01/"
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "全层流式诊断",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "A02"
+      ],
+      "run_if": "all_pass",
+      "work": "以 S0 同一状态逐层计算教师和学生路由及共享分量。按批覆盖 47 个 MoE 层，优先复用四层已有统计。",
+      "acceptance": "逐层列出覆盖率、两向误差、路由缺失、共享差异、首 token 和后续位置。未测层显式列出。",
+      "artifact": "docs/research/r38-r8/results/B01/layer-map.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/B01/",
+        "scripts/r38_r8/b01/",
+        "tests/r38_r8/b01/"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "验证误差是否影响下游",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "B01"
+      ],
+      "run_if": "all_pass",
+      "work": "按 fit 证据选择少量层，分别干预 routed、shared、组合及零干预。只用训练域独立诊断组验证后续 logits 和生成事实变化。",
+      "acceptance": "固定前缀与自由生成分开报告。输出具有可重复下游收益且无新增严重错误的层及位置，空集为负结果。",
+      "artifact": "docs/research/r38-r8/results/B02/interventions.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/B02/",
+        "scripts/r38_r8/b02/",
+        "tests/r38_r8/b02/"
+      ]
+    },
+    {
+      "id": "D01",
+      "title": "共享低秩补偿",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "A01",
+        "A02"
+      ],
+      "run_if": "all_pass",
+      "work": "以 X 预测同层 routed 差值。加入零补偿、常量、R32 式线性补偿作为锚点，检验跨语义家族泛化。",
+      "acceptance": "以未见家族和后续响应位置验证，按方向报告绝对与相对误差、有效秩、存储和保护样本扰动。仅泛化成立者进入 D04。",
+      "artifact": "docs/research/r38-r8/results/D01/proxy.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/D01/",
+        "scripts/r38_r8/d01/",
+        "tests/r38_r8/d01/"
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "路由条件低秩补偿",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "A01",
+        "A02"
+      ],
+      "run_if": "all_pass",
+      "work": "由 S0 路由权重调制低秩基底。加入打乱路由及等参数非条件对照，验证真实路由信息的增益。",
+      "acceptance": "以未见家族和后续响应位置验证，按方向报告绝对与相对误差、有效秩、存储和保护样本扰动。仅泛化成立者进入 D04。",
+      "artifact": "docs/research/r38-r8/results/D02/proxy.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/D02/",
+        "scripts/r38_r8/d02/",
+        "tests/r38_r8/d02/"
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "保留专家协同补偿",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "A01",
+        "A02"
+      ],
+      "run_if": "all_pass",
+      "work": "覆盖所有可观测的保留专家，按实际 Top8 加权组合共享基底与每专家系数。报告各专家有效样本、冷门专家与未见路由。",
+      "acceptance": "以未见家族和后续响应位置验证，按方向报告绝对与相对误差、有效秩、存储和保护样本扰动。仅泛化成立者进入 D04。",
+      "artifact": "docs/research/r38-r8/results/D03/proxy.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/D03/",
+        "scripts/r38_r8/d03/",
+        "tests/r38_r8/d03/"
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "端到端专家功能蒸馏",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "B02",
+        "D01",
+        "D02",
+        "D03",
+        "A03"
+      ],
+      "run_if": "expert",
+      "work": "选择通过离线验证且与 B02 有共同有效层的最简补偿。从 S0 对比同构 CE、CE 加同状态蒸馏。",
+      "acceptance": "实测训练、重载、双向自由生成，分别对比 S0 与同构对照。只有完整开发门通过才输出候选。",
+      "artifact": "docs/research/r38-r8/results/D04/candidate.json",
+      "review": "required",
+      "write_scope": [
+        "docs/research/r38-r8/results/D04/",
+        "scripts/r38_r8/d04/",
+        "tests/r38_r8/d04/"
+      ]
+    },
+    {
+      "id": "N01",
+      "title": "新记忆的覆盖和消歧",
+      "priority": "P1",
+      "resource": "CPU",
+      "after_terminal": [
+        "A02"
+      ],
+      "run_if": "all_pass",
+      "work": "仅用 fit 数据建新 Token、字素及短语索引。对照无关源文和模板，分开统计命中、歧义、碰撞和目标义项正确率。",
+      "acceptance": "冻结可用方向及阈值，在分离的 dev_probe 上证实检索有增益。零触发和覆盖不足单列。",
+      "artifact": "docs/research/r38-r8/results/N01/coverage.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/N01/",
+        "scripts/r38_r8/n01/",
+        "tests/r38_r8/n01/"
+      ]
+    },
+    {
+      "id": "N02",
+      "title": "训练新 Engram",
+      "priority": "P1",
+      "resource": "GPU",
+      "after_terminal": [
+        "N01",
+        "A03"
+      ],
+      "run_if": "all_pass",
+      "work": "比较 S0、静态记忆、等参数无记忆 Adapter 与新可训练记忆。按方向回退，验证请求重置、因果边界和未命中等价。",
+      "acceptance": "新权重真实训练。报告双向触发、错误注入、真实修复及额外资产。采用完整开发门。",
+      "artifact": "docs/research/r38-r8/results/N02/candidate.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/N02/",
+        "scripts/r38_r8/n02/",
+        "tests/r38_r8/n02/"
+      ]
+    },
+    {
+      "id": "L01",
+      "title": "验证 Loop 门控与有效修正",
+      "priority": "P1",
+      "resource": "GPU",
+      "after_terminal": [
+        "A02",
+        "A03"
+      ],
+      "run_if": "all_pass",
+      "work": "W15_16 上比较直接修正、一次额外共享访问和预注册的等计算非循环对照。先验证固定门控和可训练门控的梯度及零输出等价。",
+      "acceptance": "实际比较额外访问、残差、梯度、计算和生成。预先登记反向 OFF 配对测试，保留满足完整开发门的单项。",
+      "artifact": "docs/research/r38-r8/results/L01/candidate.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/L01/",
+        "scripts/r38_r8/l01/",
+        "tests/r38_r8/l01/"
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "Loop 局部状态蒸馏",
+      "priority": "P1",
+      "resource": "GPU",
+      "after_terminal": [
+        "L01",
+        "B02"
+      ],
+      "run_if": "loop",
+      "work": "仅在 L01 证实有效梯度和可测增量、B02 有对应层信号时，对比直接与循环各自 CE 和 CE 加状态监督。",
+      "acceptance": "重新验证教师状态身份及对齐。对照证明额外循环贡献且通过完整开发门，才保留候选。",
+      "artifact": "docs/research/r38-r8/results/L02/candidate.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/L02/",
+        "scripts/r38_r8/l02/",
+        "tests/r38_r8/l02/"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "按模块验证原生路径",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "P01",
+        "A03"
+      ],
+      "run_if": "all_pass",
+      "work": "利用小型真实探针和非零权重验证预填充、增量解码、逻辑 KV 槽和请求隔离。逐一注明已覆盖与未实现的模块。",
+      "acceptance": "每个模块各有对应原生控制、同前缀差异和速度显存实测。未覆盖真实候选时不得授予该候选资格。",
+      "artifact": "docs/research/r38-r8/results/P02/compatibility.json",
+      "review": "required",
+      "write_scope": [
+        "docs/research/r38-r8/results/P02/",
+        "scripts/r38_r8/p02/",
+        "tests/r38_r8/p02/"
+      ]
+    },
+    {
+      "id": "X01",
+      "title": "单项选择与组合消融",
+      "priority": "P1",
+      "resource": "GPU_IF_NEEDED",
+      "after_terminal": [
+        "D04",
+        "N02",
+        "L01",
+        "L02"
+      ],
+      "run_if": "any_pass",
+      "work": "一个有效候选直接传递。多个有效候选先对比最佳单项与一个互补组合，分方向计算交互；L01/L02 同源择一。",
+      "acceptance": "按预定规则保留最简合格模型。组合失败保留合格单项。无合格项自动跳过。",
+      "artifact": "docs/research/r38-r8/results/X01/selection.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/X01/",
+        "scripts/r38_r8/x01/",
+        "tests/r38_r8/x01/"
+      ]
+    },
+    {
+      "id": "Q01",
+      "title": "独立研究评价",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "X01"
+      ],
+      "run_if": "all_pass",
+      "work": "先锁定一个候选及其散列，再用未曝光、允许该用途的新独立研究集，与 S0 和 T0 配对评价。",
+      "acceptance": "输出双向区间、事实、严重错误及保留表现。区分胜过 S0 与达到 K128。无合格独立数据记录 BLOCKED。",
+      "artifact": "docs/research/r38-r8/results/Q01/independent.json",
+      "review": "required",
+      "write_scope": [
+        "docs/research/r38-r8/results/Q01/",
+        "scripts/r38_r8/q01/",
+        "tests/r38_r8/q01/"
+      ]
+    },
+    {
+      "id": "Q02",
+      "title": "部署形态实测",
+      "priority": "P0",
+      "resource": "GPU",
+      "after_terminal": [
+        "Q01",
+        "P02"
+      ],
+      "run_if": "all_pass",
+      "work": "核验通过 Q01 的确切候选的原生模型、量化合并、缓存与资源。导出改变行为时重新完成相应资格验证。",
+      "acceptance": "核对原生双向质量、完整字节、物理专家、显存、TG、PP 和可重载性，标明仍缺的产品条件。",
+      "artifact": "docs/research/r38-r8/results/Q02/native.json",
+      "review": "required",
+      "write_scope": [
+        "docs/research/r38-r8/results/Q02/",
+        "scripts/r38_r8/q02/",
+        "tests/r38_r8/q02/"
+      ]
+    },
+    {
+      "id": "Z01",
+      "title": "研究收尾与经验归档",
+      "priority": "P0",
+      "resource": "CPU",
+      "after_terminal": [
+        "Q02"
+      ],
+      "run_if": "always",
+      "work": "全部路径终态后汇总每个节点与每次尝试，包括负结果、条件跳过和技术失败。核对 #27 租约、存储清单和模型保留状态。",
+      "acceptance": "所有节点有可追溯处置。允许无候选结题。技术阻塞与缺证据单列，禁止将其写成阴性或通过。",
+      "artifact": "docs/research/r38-r8/results/Z01/final.json",
+      "review": "recommended",
+      "write_scope": [
+        "docs/research/r38-r8/results/Z01/",
+        "scripts/r38_r8/z01/",
+        "tests/r38_r8/z01/"
+      ]
+    }
+  ]
+}
