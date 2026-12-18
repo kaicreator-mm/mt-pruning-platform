@@ -185,6 +185,8 @@ def scores(y_true, predictions, idx, facts, references=('zero', 'constant')):
     target = y_true[idx]
     total = float((target ** 2).sum())
     families = facts['family'][idx]
+    if not len(idx):
+        return {'positions': 0, 'families': 0, 'families_averaged': 0, 'target_norm2_mean': 0.0, 'predictors': {}}
     out = {'positions': int(len(idx)), 'families': int(len(set(families.tolist()))),
            'target_norm2_mean': total / max(len(idx), 1), 'predictors': {}}
     table = {}
