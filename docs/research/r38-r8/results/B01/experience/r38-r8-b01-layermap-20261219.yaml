@@ -1,0 +1,24 @@
+experiment_id: "r38-r8-b01-layermap-20261219"
+hypothesis: "The routed difference between K128 and K64 is not spread evenly over the MoE layers: some layers carry much more of it than others, at the later response positions and in both directions"
+historical_basis: "B01: on the S0 state of every captured position, the routing and the shared component of teacher and student at every MoE layer; coverage, two-direction errors, routing misses, shared difference, first and later positions; unmeasured layers listed (README); the R7 same-state capture measured four layers (3, 8, 15, 31) and its window list (L3, L15-18, L30-33) came from the R6 map of pruning loss"
+code_commit: "22ac37917e7766f576986c9985de6cf607231f3f"
+model_identity: "K64 a196d5a4aa26d31c with the retained-expert mask b215a0d2c00c7541; teacher K128 5c19d11ce1914843"
+data_identity: "the 2,048 positions of the R7 capture c08b30bc057bf7c9 over 256 rows of the A01 v1 dataset; a diagnosis on development data"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none; the pair files of every layer stay on the V100 in the batch directory"
+actual_generation: "none"
+positive_findings:
+  - "every MoE layer of K64 is measured over 2048 positions; the four captured layers reproduce the R7 reading"
+  - "my-zh: E_student at later response positions runs from 0.256 to 0.512 over the layers (median 0.404); the eight largest are [18, 9, 20, 35, 34, 24, 19, 8]"
+  - "zh-my: E_student at later response positions runs from 0.090 to 0.532 over the layers (median 0.352); the eight largest are [10, 18, 9, 19, 4, 3, 17, 14]"
+negative_findings:
+  - "my-zh: at 37 of 47 layers the later response positions carry a larger E_student than the first response position; 1686 of 18048 later positions have no routed difference"
+  - "zh-my: at 27 of 47 layers the later response positions carry a larger E_student than the first response position; 1362 of 18048 later positions have no routed difference"
+  - "0 MoE layers have no retained-expert mask and are not measured: []"
+root_cause: "the routed difference is spread unevenly over the layers: the shortlist of the five largest layers of each direction is [18, 9, 10, 19, 20, 35, 34, 4], and the two directions do not rank the layers alike"
+remaining_uncertainty: "the classes are pooled over the R7 fit and validation roles; the map does not aggregate by semantic family and reads no dev_probe position; the shortlist is a ranking of relative error, not of downstream effect"
+resource_usage: "CPU only, standard library; the GPU time is that of the r38-r8-b01-layermap-v4 batch (451 s)"
+reuse_value: "docs/research/r38-r8/results/B01/layer-map.json ranks every MoE layer for B02 and names the layers B02 must not select for want of a mask"
+next_action: "B02 selects a few layers from the fit evidence, with [18, 9, 10, 19, 20, 35, 34, 4] as the candidates of this map, and measures the effect of interventions at the later response positions"
+scope: "R38_R8_DEVELOPMENT_DIAGNOSIS_NOT_A_QUALITY_RESULT"
