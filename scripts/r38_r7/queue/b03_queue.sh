@@ -96,7 +96,7 @@ fi
 import sys; sys.path[:0] = sys.argv[1:4]
 import panels, common, b03.candidate_worker as candidate
 panel, preflight = panels.load_panels(int(sys.argv[4]))
-common.admitted_worker_command(sys.argv[5], sys.argv[6], sys.argv[7], ["--phase", "native", "--version", "1"])
+common.admitted_worker_command(sys.argv[5], sys.argv[6], sys.argv[7], ["--phase", "native", "--version", sys.argv[8]])
 print("panel", preflight["panel_sha256"][:16], "screen rows", sum(r["screen"] for r in panel["rows"]),
       "batch", candidate.BATCHES["native"] % int(sys.argv[8]))
 ' "$SRC/scripts/r38_r7" "$SRC/scripts/r38_r7/a03" "$SRC/scripts/r38_r7/a01" "$PANEL" \
