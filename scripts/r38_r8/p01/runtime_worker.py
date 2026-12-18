@@ -452,8 +452,9 @@ def analyze(server, sidecar, raw, weights_path):
         'ok': bool(probes) and all(value['logits']['max_abs'] > 0 and value['norm']['max_abs'] > 0
                                    for rows in probes.values() for value in rows.values())}
     weights = {module['layer']: module for module in read_weights(weights_path)}
-    # the sidecar keeps the dumped positions of a pass and a row under raw/<pass>/<row>/
-    traces = [module_trace(weights[layer], str(raw / tag(item['name']) / record['name'] / ('%s-L%d' % (moment, layer))))
+    # the sidecar keeps the dumped positions of a pass and a row under raw/<pass>-<row>/
+    traces = [module_trace(weights[layer], str(raw / ('%s-%s' % (tag(item['name']), record['name']))
+                                         / ('%s-L%d' % (moment, layer))))
               for item in passes if item['hooked'] and not item['zero'] for record in item['rows'] if 'recompute' in record
               for moment in ('prefill', 'decode0') for layer in item['layers']]
     checks['module_arithmetic'] = {'ok': bool(traces) and all(trace['passed'] for trace in traces), 'traces': traces}

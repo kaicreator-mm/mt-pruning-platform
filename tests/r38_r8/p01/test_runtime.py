@@ -119,7 +119,7 @@ def trace_files(raw, weights, perturb=False):
                 if item['layer'] not in layer_names(name):
                     continue
                 for row_name in ('r0', 'r1'):
-                    prefix = raw / name.replace(':', '-') / row_name / ('%s-L%d' % (moment, item['layer']))
+                    prefix = raw / (name.replace(':', '-') + '-' + row_name) / ('%s-L%d' % (moment, item['layer']))
                     prefix.parent.mkdir(parents=True, exist_ok=True)
                     arrays = {'y': y, 'delta': delta, 'n': n, 'a': a, 'c': c, 'g': g, 'out': out}
                     if source is not None:
@@ -174,7 +174,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result['status'], worker.STATUS)
         self.assertEqual(result['checks']['cache_not_worse_than_off']['statuses']['probe:15'], worker.TOKEN_IDENTICAL)
         self.assertEqual(result['passes'][2]['rows'][0]['first_divergence'], 0)
-        self.assertFalse(list(raw.glob('*/*.f32')), 'the kept logit rows are removed after hashing')
+        self.assertFalse(list(raw.glob('*/r[0-9]-*.f32')), 'the kept logit rows are removed after hashing')
+        self.assertEqual(len(list((raw / 'probe-15-r0').glob('*.f32'))), 14, 'the traces of a dumped position stay')
 
     def test_one_broken_piece_fails_its_check(self):
         for change, check in (('zero dump', 'zero_equals_off'), ('server', 'off_equals_server'),
