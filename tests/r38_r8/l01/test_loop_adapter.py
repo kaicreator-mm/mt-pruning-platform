@@ -128,7 +128,8 @@ class AdapterTests(unittest.TestCase):
         module = loop.Correction('shared', 'fixed', width=4, rank=2, gate_rank=2)
         out = hidden(module, ids, True)
         out.pow(2).sum().backward()
-        self.assertGreater(float(module.down.weight.grad.abs().sum()), 0.0)
+        self.assertGreater(float(module.up.weight.grad.abs().sum()), 0.0, 'the output projection moves first')
+        self.assertEqual(float(module.down.weight.grad.abs().sum()), 0.0, 'down waits for up')
         self.assertGreater(float(model.emb.grad.abs().sum()), 0.0, 'the base receives gradient: the caller freezes it')
         with self.assertRaises(ValueError):
             hidden('bare', ids, False)
