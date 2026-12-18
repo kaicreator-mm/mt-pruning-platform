@@ -626,8 +626,8 @@ def build_parser():
     p.add_argument('--source-commit', required=True)
     p.add_argument('--version', type=int, default=1)
     p.add_argument('--build-version', type=int, default=1)
-    p.add_argument('--threads', type=int, default=6)
-    p.add_argument('--steps', type=int, default=6)
+    for field in ('startup_seconds', 'request_timeout', 'threads', 'steps'):
+        p.add_argument('--' + field.replace('_', '-'), type=int, default=DEFAULTS.get(field, 6))
     return parser
 
 
