@@ -590,8 +590,7 @@ def findings(record):
     verified = [cell for cell in order if cells[cell[0]][cell[1]]['verdict'] == VERIFIED]
     positive = (['every frozen table was rebuilt from the fit rows and matched its committed hash'] if reproduced
                 else ['a frozen table was not reproduced from the fit rows'])
-    positive += ['%s %s: %s' % (d, k, 'passes the registered rule' if (d, k) in verified else 'does not pass')
-                 for d, k in opened]
+    positive += ['%s %s passes the registered rule' % (d, k) for d, k in verified]
     positive += [gain(d, k) for d, k in above]
     if not any(templates):
         positive.append('the template selects no candidate from any frozen table after removal')
@@ -648,7 +647,8 @@ def reword_phase(args):
     record = json.loads(data)
     before = hashlib.sha256(data).hexdigest()
     record.update(findings(record))
-    record['reworded'] = {'from_sha256': before, 'written_at_utc': stamp(), 'code_commit': args.code_commit,
+    record['reworded'] = {'from_sha256': record.get('reworded', {}).get('from_sha256', before),
+                          'written_at_utc': stamp(), 'code_commit': args.code_commit,
                           'reason': 'the findings of the first reading named its best cell among closed cells; '
                                     'the interpretive fields are generated again from the same numbers'}
     with target.open('w', encoding='utf-8', newline='\n') as handle:
