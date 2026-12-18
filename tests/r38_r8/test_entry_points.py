@@ -43,6 +43,7 @@ ENTRIES = (
     'scripts/r38_r8/b02/analyze.py',
     'scripts/r38_r8/l01/loop_gate_worker.py',
     'scripts/r38_r8/l01/loop_reading.py',
+    'scripts/r38_r8/l01/screen_worker.py',
     'scripts/r38_r8/l02/not_opened.py',
     'scripts/r38_r8/p01/runtime_worker.py',
     'scripts/r38_r8/p01/runtime_report.py',
@@ -71,6 +72,11 @@ QUEUE_COMMANDS = (
      '--phase train --version 1 --module shared-trainable --dataset-version 1 --check-version 1 --grouped',
      'r38-r8-l01-train-shared-trainable-v1'),
     ('scripts/r38_r8/p01/runtime_worker.py', '--phase runtime --version 1 --build-version 1', 'r38-r8-p01-runtime-v1'),
+    ('scripts/r38_r8/l01/screen_worker.py', '--phase smoke --version 1 --grouped', 'r38-r8-l01-screen-smoke-v1'),
+    ('scripts/r38_r8/l01/screen_worker.py', '--phase screen --version 1 --module L5-trainable --shard 1 --grouped',
+     'r38-r8-l01-screen-L5-trainable-s1-v1'),
+    ('scripts/r38_r8/l01/screen_worker.py', '--phase off --version 1 --module direct-trainable --shard 0 --grouped',
+     'r38-r8-l01-screen-off-direct-s0-v1'),
 )
 
 
