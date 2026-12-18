@@ -58,6 +58,9 @@ QUEUE_COMMANDS = (
      '--phase prefix --version 1 --dataset-version 1 --selection-version 1 --grouped', 'r38-r8-b02-prefix-v1'),
     ('scripts/r38_r8/l01/loop_worker.py', '--phase check --version 1 --dataset-version 1 --grouped',
      'r38-r8-l01-check-v1'),
+    ('scripts/r38_r8/l01/loop_worker.py',
+     '--phase train --version 1 --module shared-trainable --dataset-version 1 --check-version 1 --grouped',
+     'r38-r8-l01-train-shared-trainable-v1'),
 )
 
 

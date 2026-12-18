@@ -167,6 +167,12 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.worker.parse('L4-fixed')
         args = self.worker.build_parser().parse_args(['controller', '--source-commit', 'c', '--phase', 'check'])
+        trained = self.worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'c', '--phase', 'train', '--module', 'shared-trainable'])
+        self.assertEqual(self.worker.resolve_batch(trained), 'r38-r8-l01-train-shared-trainable-v1')
+        self.assertEqual(self.worker.forward(trained)[:4], ['--phase', 'train', '--version', '1'])
+        self.assertEqual(self.worker.forward(trained)[4:6], ['--module', 'shared-trainable'])
+        self.assertEqual(self.worker.LEASES['train'], (60, 3600))
         self.assertEqual(self.worker.resolve_batch(args), 'r38-r8-l01-check-v1')
         self.assertEqual(self.worker.forward(args), ['--phase', 'check', '--version', '1', '--dataset-version', '1'])
         self.assertEqual(self.worker.LEASES['check'], (45, 2700))

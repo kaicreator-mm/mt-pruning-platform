@@ -23,6 +23,7 @@ Phases, each one batch under the shared lease:
 import argparse
 import hashlib
 import json
+import math
 import sys
 import time
 import traceback
@@ -44,10 +45,12 @@ import b02_worker  # noqa: E402
 common = r8_common.r7
 LABEL = 'MT_PRUNING_R38_R8_L01_LOOP_GATE'
 SCOPE = 'R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY'
-BATCHES = {'check': 'r38-r8-l01-check-v%d'}
-LEASES = {'check': (45, 2700)}
-FORWARDED = ('dataset_version',)
-DEFAULTS = {'dataset_version': 1}
+BATCHES = {'check': 'r38-r8-l01-check-v%d', 'train': 'r38-r8-l01-train-%s-v%d'}
+LEASES = {'check': (45, 2700), 'train': (60, 3600)}
+FORWARDED = ('dataset_version', 'check_version')
+DEFAULTS = {'dataset_version': 1, 'check_version': 1}
+TRAIN_STATUS = 'L01_TRAIN_COMPLETE'
+RESIDUAL_ROWS = 16                     # the cal rows the residual is read on: eight per direction
 DIRECTIONS = r8_common.DIRECTIONS
 ARMS, GATES = ('direct', 'shared', 'L5'), ('fixed', 'trainable')
 MODULES = [(arm, gate) for arm in ARMS for gate in GATES]
@@ -96,6 +99,8 @@ REGISTRATION = {
 
 
 def resolve_batch(args):
+    if args.phase == 'train':
+        return BATCHES['train'] % (args.module, args.version)
     return BATCHES[args.phase] % args.version
 
 
@@ -309,14 +314,122 @@ def worker_check(args, out):
             'scope': SCOPE, 'promotion_eligible': False}
 
 
+def read_losses(module, hidden, logits, rows, check):
+    """The teacher-forced cross entropy of every row under the module, in the order of the rows."""
+    import torch
+    from response_ce import response_ce
+    losses = []
+    for row in rows:
+        check()
+        ids = torch.tensor(row['ids'], device='cuda')
+        with torch.no_grad():
+            losses.append(float(response_ce(hidden(module, ids, False), ids, row['start'], logits, chunk=8)))
+    return losses
+
+
+def by_direction(losses, rows):
+    return {d: sum(v for v, row in zip(losses, rows) if row['direction'] == d)
+            / max(1, sum(row['direction'] == d for row in rows)) for d in DIRECTIONS}
+
+
+def parameter_change(module, initial):
+    """The L2 change of every parameter group since the start."""
+    import torch
+    groups = {}
+    for name, parameter in module.named_parameters():
+        delta = parameter.detach().float().cpu() - initial[name].detach().float().cpu()
+        key = 'gate' if name.startswith('gate') else 'adapter'
+        groups[key] = groups.get(key, 0.0) + float(delta.pow(2).sum())
+    return {key: value ** 0.5 for key, value in groups.items()}
+
+
+def worker_train(args, out):
+    """GPU: 32 updates of one module, checkpoints at 8, 16 and 32, the fit probe and the cal rows at every checkpoint."""
+    import torch
+    import b02_driver as driver
+    arm, gate = parse(args.module)
+    model, hidden = parts(args)
+    check = b02_worker.guard(args)
+    logits = model['logits']
+    training, probed, cal, manifest = rows_of(args.dataset_version)
+    source, checked = r8_common.terminal(BATCHES['check'] % args.check_version)
+    if checked['status'] != CHECK_STATUS or checked['rows']['training'] != [r['token_record_sha256'] for r in training] \
+            or checked['rows']['cal'] != [r['token_record_sha256'] for r in cal]:
+        raise RuntimeError('the check batch is not the one of this plan')
+    bound = checked['residual_bound']
+    del source
+    module = build(arm, gate, bound)
+    if int(torch.count_nonzero(module.up.weight)) != 0:
+        raise RuntimeError('a fresh module does not start at zero output')
+    opt = torch.optim.AdamW(driver.trainable(module), lr=LR, weight_decay=WEIGHT_DECAY)
+    initial = {name: tensor.detach().clone() for name, tensor in module.state_dict().items()}
+    residual_rows = [row for d in DIRECTIONS for row in [r for r in cal if r['direction'] == d][:RESIDUAL_ROWS // 2]]
+    meta = {'module': args.module, 'bound': bound, 'dataset_sha256': manifest['train_sha256'],
+            'source_commit': args.source_commit}
+    started, history, checkpoints, probes = time.monotonic(), [], [], []
+    (out / 'run').mkdir(mode=0o700)
+
+    def probe(step):
+        fit, seen = read_losses(module, hidden, logits, probed, check), read_losses(module, hidden, logits, cal, check)
+        return dict({'step': step, 'fit_probe_loss': sum(fit) / len(fit), 'cal_loss': sum(seen) / len(seen),
+                     'cal_loss_by_direction': by_direction(seen, cal),
+                     'parameter_change': parameter_change(module, initial)},
+                    **residual_of(module, hidden, residual_rows, check))
+
+    def keep(step):
+        path = out / 'run' / ('%03d.pt' % step)
+        sha = driver.save(path, module, opt, step, meta)
+        reloaded = build(arm, gate, bound)
+        reloaded.load_state_dict(torch.load(path, map_location='cuda', weights_only=True)['adapter'])
+        if driver.identity(reloaded) != driver.identity(module):
+            raise RuntimeError('the checkpoint of step %d does not reload to the same module' % step)
+        del reloaded
+        return {'step': step, 'path': path.name, 'sha256': sha, 'identity': driver.identity(module)}
+
+    probes.append(probe(0))
+    print(json.dumps({'module': args.module, 'step': 0, 'cal_loss': probes[-1]['cal_loss']}), flush=True)
+    for step in range(1, UPDATES + 1):
+        record = update(module, training[2 * (step - 1):2 * step], hidden, logits, opt, step, check)
+        history.append(record)
+        print(json.dumps({'module': args.module, 'step': step, 'loss': round(record['loss'], 5),
+                          'gradients': record['group_gradients']}), flush=True)
+        if step in CHECKPOINTS:
+            checkpoints.append(keep(step))
+            probes.append(probe(step))
+    if not all(math.isfinite(r['loss']) for r in history):
+        raise RuntimeError('a nonfinite loss')
+    return {'batch': args.batch, 'phase': 'train', 'module': args.module, 'arm': arm, 'gate': gate,
+            'source_commit': args.source_commit, 'status': TRAIN_STATUS, 'check_batch': BATCHES['check'] % args.check_version,
+            'bound': bound, 'history': history, 'checkpoints': checkpoints, 'probes': probes,
+            'gradient_rule': gradient_rule(history),
+            'rows': {'training': [row['token_record_sha256'] for row in training],
+                     'fit_probe': [row['token_record_sha256'] for row in probed],
+                     'cal': [row['token_record_sha256'] for row in cal],
+                     'residual': [row['token_record_sha256'] for row in residual_rows]},
+            'registration': REGISTRATION, 'model_sha256': r8_common.MODEL_SHA256,
+            'dataset_sha256': manifest['train_sha256'], 'seconds': time.monotonic() - started,
+            'memory': {'allocated_peak_mib': torch.cuda.max_memory_allocated() >> 20},
+            'scope': SCOPE, 'promotion_eligible': False}
+
+
+def gradient_rule(history):
+    """Whether the gradients behaved as registered: the adapter from the first update, a trainable
+    gate only from the second."""
+    first, second = history[0]['group_gradients'], history[1]['group_gradients']
+    return {'adapter_at_step_1': first.get('adapter', 0.0) > 0,
+            'gate_at_step_1': first.get('gate'), 'gate_at_step_2': second.get('gate'),
+            'gate_moves_from_step_2': ('gate' not in first) or (first['gate'] == 0 and second['gate'] > 0)}
+
+
 def worker(args):
-    return common.worker_shell(args, {'check': worker_check}[args.phase], resolve_batch(args))
+    return common.worker_shell(args, {'check': worker_check, 'train': worker_train}[args.phase], resolve_batch(args))
 
 
 def forward(args):
     """The worker arguments after the source commit: phase and version first, so the worker
     resolves the batch the controller reserved."""
     return (['--phase', args.phase, '--version', str(args.version)]
+            + (['--module', args.module] if getattr(args, 'module', None) else [])
             + [item for field in FORWARDED for item in ('--' + field.replace('_', '-'), str(getattr(args, field)))]
             + (['--grouped'] if args.grouped else []))
 
@@ -331,6 +444,7 @@ def build_parser():
         p.add_argument('--version', type=int, default=1)
         for field in FORWARDED:
             p.add_argument('--' + field.replace('_', '-'), type=int, default=DEFAULTS[field])
+        p.add_argument('--module', default=None, help='train: the arm and the gate, as direct-fixed')
         p.add_argument('--grouped', action='store_true')
         if mode == 'controller':
             p.add_argument('--max-minutes', type=int)
