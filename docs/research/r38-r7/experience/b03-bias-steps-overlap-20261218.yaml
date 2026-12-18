@@ -1,0 +1,25 @@
+experiment_id: r38-r7-b03-bias-steps-overlap-20261218
+hypothesis: "The candidate build of the B03 stage would build E1 and B4 from the frozen reading and hand them to the native screen"
+historical_basis: "The same-state reading (experience/b01-same-state-20261218.yaml) proposed two swaps and one bias calibration; the bias search of layer 31 moved the bias of slot 14 twice; the build tests covered one bias step per slot only"
+code_commit: "failed at 0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5; corrected f52b7e38843774a6925607b405ad63d407cf318d"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) and 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (K128 teacher) as the sources of the build"
+data_identity: "the frozen reading r38-r7-b01-same-state-derived-v1 (sha256 3588bfac5d52e289437800fe7f57eaa70f7d5a1dbe3dbe056cdc776ba034f70a)"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "r38-r7-b03-candidate-v1/e1.gguf was written and verified (sha256 40213e05ae709dbd863ff3154ad5f849a7833ec158447d7e7bbf627eab165196, 5,252,067 bytes changed from S0) and left without candidate.json; it is not used"
+actual_generation: none (the native batch r38-r7-b03-native-v1 was never started)
+positive_findings:
+  - "The read-back of the build refused the file before any candidate reached the GPU: the planned rows of two bias steps on slot 14 of layer 31 overlap, and a file with overlapping planned rows is not verified"
+  - "A CPU step after the routed-token count had ended: no batch identity was touched and no GPU time was lost; the queue moved on to the L01 stage on its own"
+  - "The swap candidate E1 built and verified on the real files (11,294,002,976 bytes compared with S0, 5,252,067 changed)"
+negative_findings:
+  - "Defect: bias_plan wrote one planned row per step of the reading, so a second step on the same slot produced two rows over the same four bytes and verify stopped with 'planned rows overlap'"
+  - "The test of the build used one bias step per slot and could not show it"
+  - "The rounding of one step was float64: the reading added each step in float32 to a float32 bias; two steps of 0.02 on 0.5 end one ulp below the float32 nearest to 0.54"
+  - "The directory r38-r7-b03-candidate-v1 is burned for the stage; the screen is re-registered as candidate, native and derived v2"
+root_cause: "A build plan built per step where the data had repeated steps on one slot, tested with a toy that never repeated one"
+remaining_uncertainty: "Whether E1 and B4 pass the native screen is measured by v2"
+resource_usage: "About one CPU minute; no lease"
+reuse_value: "test_repeated_bias_steps_on_one_slot_share_one_row covers the repeated step and the float32 order; queue/b03_queue.sh takes VERSION, TARGET and READING_VERSION"
+next_action: "b03-candidate-queue2 builds r38-r7-b03-candidate-v2 from the same reading behind the L01 stage and screens N0, E1 and B4 as r38-r7-b03-native-v2"
+scope: R38_R7_TECHNICAL_FAILURE_NO_REPLAY
