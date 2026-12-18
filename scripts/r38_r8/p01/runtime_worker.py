@@ -543,8 +543,9 @@ def analyze(server, sidecar, raw, weights_path):
                 row.update(prompt_tokens=record['prompt_tokens'], ids_sha256=digest_ids(record['ids']),
                            first_divergence=record['first_divergence'])
             fed = record['steps'] - (1 if record['finish'] == 'eog' else 0)
-            row.update(prompt_ms=record['prompt_ms'], decode_ms=record['decode_ms'],
-                       decode_ms_per_step=record['decode_ms'] / fed if fed else None)
+            # a repeated request is timed by the sidecar only as a whole
+            row.update(prompt_ms=record.get('prompt_ms'), decode_ms=record.get('decode_ms'),
+                       decode_ms_per_step=record['decode_ms'] / fed if fed and 'decode_ms' in record else None)
             rows.append(row)
         summary.append({'name': item['name'], 'hooked': item['hooked'], 'zero': item['zero'],
                         'layers': item['layers'], 'rows': rows, 'against_off': item['against_off'],

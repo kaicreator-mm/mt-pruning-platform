@@ -57,7 +57,6 @@ def toy(raw, change=None):
                 dumps[str(position)] = str(path)
             rows.append(first_row(row_name, steps, dumps, eog))
         again = {'name': 'r0', 'repeat_of': 'r0', 'finish': 'length', 'steps': 3, 'ids_equal': True,
-                 'prompt_ms': 23.0, 'decode_ms': 15.0,
                  'step_count_equal': True, 'first_divergence': None,
                  'logits': {'bitwise': change != 'repeat', 'differing': 1 if change == 'repeat' else 0,
                             'max_abs': 3.0 if change == 'repeat' else 0.0},
