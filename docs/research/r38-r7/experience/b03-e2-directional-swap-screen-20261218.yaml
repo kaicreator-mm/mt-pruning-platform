@@ -1,0 +1,25 @@
+experiment_id: r38-r7-b03-e2-directional-swap-screen-20261218
+hypothesis: "Replacing retained expert 46 of layer 31 by the deleted expert 48, the zh-my-specific restorer of the direction-specific reading, moves K64 towards K128 in zh-my on SCREEN-64"
+historical_basis: "The direction-specific reading (experience/b01-directional-reading-20261218.yaml), registered at f52b7e38 before it ran, proposed this one swap with a validation gain of 10.5 percent of the zh-my error of layer 31; E1 (experience/b03-e1-expert-substitution-screen-20261218.yaml) had already replaced the same slot by expert 65"
+code_commit: "build, native screen, analysis and bound review f5177c4cba0ae6f54387c184919c8a0c104d310b (r38-r7-source-fix-v12)"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0) as N0 and as the source of E2; e2.gguf sha256 4a138d3c1b32b471044fef6d83a983d9c2c2ae9cbd61e285235be3af5c21bd02, 11,294,002,976 bytes, 2,626,629 bytes changed in five tensors, 64 physical experts per layer"
+data_identity: "SCREEN-64 of A03 panels v1 (panel sha256 9fe3ca0e0f3f4ea8); native flex runtime of the A03 arm T1 with every expert layer on the GPU"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "r38-r7-b03-candidate-v3/e2.gguf; the read-back found every other byte equal to S0 and the native load accepted the file"
+actual_generation: "r38-r7-b03-native-v3: N0 and E2 on the 64 screening rows, 291 lease seconds"
+positive_findings:
+  - "The registered rule produced a candidate from a CPU reading in 27 minutes and the queue built and screened it without a manual step"
+  - "E2 leaves 29 of 32 my-zh outputs and 23 of 32 zh-my outputs identical to its control; in my-zh it is slightly above it (paired chrF++ +0.3125 on three changed rows; -0.02 to +0.95)"
+  - "No new output needed an authored mark: every changed output is a text judged in an earlier R7 review"
+negative_findings:
+  - "E2 fails the screen in its own target direction: paired chrF++ in zh-my -0.1210 against N0 (4 improved, 5 worsened, 23 identical; -0.96 to +0.72), with one new major error (on the word processor row a phrase repeats until the length cap, the text the F3 arm produced in B02) and no recovery; classes zh-my 18 / 12 / 2 against 19 / 12 / 1"
+  - "The same-state gain of 10.5 percent of the zh-my error of layer 31 did not reach the outputs"
+  - "E1 and E2 replace the same slot of layer 31 by different deleted experts and show the same pattern: a my-zh chrF++ gain without a class change and a tie-level zh-my loss with one new major error; the effect follows the slot, not the incoming expert"
+  - "The gap to K128 is unchanged in substance: E2 against native T0 +1.357 in my-zh and -2.612 in zh-my"
+root_cause: "A same-state restoration gain on the training rows is a local proxy: one expert of one layer moves a few outputs in both directions and does not change what the model gets wrong"
+remaining_uncertainty: "One author on 64 development rows; whether the my-zh chrF++ gain of the two swap candidates holds on more rows is not measured, because both fail the screen in zh-my"
+resource_usage: "reading 27 CPU minutes; build seconds; native screen of two arms 291 lease seconds; no new mark"
+reuse_value: "The same-state readings, the build and the native screen are a closed path from a diagnosis to a paired screen in under one GPU hour; two readings agree that expert 46 of layer 31 is the cheapest retained expert to replace"
+next_action: "E2 is closed as negative at the screen; with E1 and B4 the B03 and B04 lines of this round are closed; no further single-expert substitution is registered"
+scope: R38_R7_NEGATIVE_RESULT_SCREEN_FAILURE
