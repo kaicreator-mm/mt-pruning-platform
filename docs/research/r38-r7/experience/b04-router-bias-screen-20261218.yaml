@@ -1,0 +1,24 @@
+experiment_id: r38-r7-b04-router-bias-screen-20261218
+hypothesis: "Moving three routing biases of layer 31 by the validated steps of the same-state reading (slots 3 and 56 down by 0.02, slot 14 up by 0.04) moves K64 towards K128 on SCREEN-64"
+historical_basis: "The same-state reading (experience/b01-same-state-20261218.yaml) proposed the bias with a validation gain of 1.1 percent in my-zh and 6.6 percent in zh-my; the build of candidate v1 stopped on the two steps over one row (experience/b03-bias-steps-overlap-20261218.yaml) and the screen was re-registered as v2"
+code_commit: "build, native screen, analysis and bound review f5177c4cba0ae6f54387c184919c8a0c104d310b (r38-r7-source-fix-v12)"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0) as N0 and as the source of B4; b4.gguf sha256 826853d914c0e4daa825b95e29e51c52917c72542ac0795eba2a2a2098f55d5a, 11 bytes changed in one tensor, 64 physical experts per layer"
+data_identity: "SCREEN-64 of A03 panels v1 (panel sha256 9fe3ca0e0f3f4ea8); native flex runtime of the A03 arm T1 with every expert layer on the GPU"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "r38-r7-b03-candidate-v2/b4.gguf; the read-back found every byte outside the three planned rows equal to S0 and the native load accepted the file"
+actual_generation: "r38-r7-b03-native-v2: N0, E1 and B4 on the 64 screening rows, 439 lease seconds for the three arms"
+positive_findings:
+  - "The build is exact and minimal: three float32 rows, 11 bytes changed in the 11.29 GB file"
+  - "One row improves in zh-my (the Panera row, minor to correct)"
+negative_findings:
+  - "B4 fails the screen: paired chrF++ -0.0012 in my-zh (2 improved, 1 worsened, 29 identical) and -0.4428 in zh-my (6 improved, 9 worsened, 17 identical; -1.42 to +0.63)"
+  - "Four new errors in zh-my, two of them major: the soaked idiom becomes a phrase about being in training in the rain, and one phrase repeats until the length cap so that the clause about Word is lost; two rows become minor (stumbling becomes hunching over a stone; yellow flowers become teal flowers); classes zh-my 16 / 13 / 3 against 19 / 12 / 1"
+  - "The gap to K128: B4 against native T0 +1.043 in my-zh and -2.934 in zh-my"
+  - "The same-state gain of the bias in zh-my (6.6 percent) did not translate: the outputs moved mostly for the worse"
+root_cause: "A bias search fitted on the training rows of one layer moved tokens between experts of a model whose deficit lies in the deleted experts, which the bias cannot reach"
+remaining_uncertainty: "One author on 64 development rows"
+resource_usage: "build about 70 CPU seconds shared with E1; native screen of three arms 439 lease seconds; review of 12 new outputs"
+reuse_value: "The bias arm closes the router calibration line of this round with numbers"
+next_action: "B04 is closed as negative at the screen; no further bias calibration is registered in R7"
+scope: R38_R7_NEGATIVE_RESULT_SCREEN_FAILURE

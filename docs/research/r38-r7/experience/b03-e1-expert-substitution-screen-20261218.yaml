@@ -1,0 +1,25 @@
+experiment_id: r38-r7-b03-e1-expert-substitution-screen-20261218
+hypothesis: "Replacing two retained experts by deleted K128 experts named by the same-state reading (layer 31 slot 21: expert 46 for expert 65; layer 15 slot 40: expert 83 for expert 28) moves K64 towards K128 on SCREEN-64"
+historical_basis: "The same-state reading (experience/b01-same-state-20261218.yaml) proposed the swaps with a validation gain of 4.3 and 3.8 percent of the layer error; the build of candidate v1 stopped on two bias steps over one row and the screen was re-registered as v2 (experience/b03-bias-steps-overlap-20261218.yaml, b03-queue-preflight-version-20261218.yaml)"
+code_commit: "build, native screen, analysis and bound review f5177c4cba0ae6f54387c184919c8a0c104d310b (r38-r7-source-fix-v12)"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0) as N0 and as the source of E1; e1.gguf sha256 40213e05ae709dbd863ff3154ad5f849a7833ec158447d7e7bbf627eab165196, 11,294,002,976 bytes, 5,252,067 bytes changed in ten tensors, 64 physical experts per layer; the same bytes as the v1 build that was kept unused"
+data_identity: "SCREEN-64 of A03 panels v1 (panel sha256 9fe3ca0e0f3f4ea8); native flex runtime of the A03 arm T1 with every expert layer on the GPU"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "r38-r7-b03-candidate-v2/e1.gguf; the read-back found every byte outside the planned rows equal to S0 and the native load accepted the file"
+actual_generation: "r38-r7-b03-native-v2: N0, E1 and B4 on the 64 screening rows, 439 lease seconds for the three arms"
+positive_findings:
+  - "The build is exact: ten tensors changed, every other byte of the 11.29 GB file equal to S0"
+  - "In my-zh E1 is above its control: paired chrF++ +0.6922 on 7 changed rows of 32 (6 improved, 1 worsened; family bootstrap +0.06 to +1.60)"
+  - "Against the un-tuned K64 of the research path (S0) E1 is +0.501 in my-zh and -0.417 in zh-my"
+negative_findings:
+  - "E1 fails the screen: in zh-my the paired chrF++ is -0.1448 (9 improved, 8 worsened, 15 identical; -0.85 to +0.72) with one new major error (the white hoodie becomes a yellow garment, the text the F4 arm produced in B02), one new minor error (an odd imperial modifier for a huge inheritance) and no recovery; classes zh-my 18 / 12 / 2 against 19 / 12 / 1"
+  - "The my-zh gain recovers no error of the control: the classes stay 24 / 5 / 3, and five of the eight changed my-zh outputs carry a text marked in an earlier review"
+  - "The gap to K128 is unchanged in substance: E1 against native T0 +1.736 in my-zh and -2.636 in zh-my (24 and 18 correct rows against 32 and 26)"
+  - "The control sits slightly below the research path: N0 against S0 -0.191 in my-zh and -0.273 in zh-my, classes 24 / 5 / 3 and 19 / 12 / 1 against 25 / 4 / 3 and 21 / 10 / 1"
+root_cause: "Two swapped experts in two layers of 48 move a few outputs; the deficit of K64 is spread over the deleted experts and two of them do not close it"
+remaining_uncertainty: "One author on 64 development rows; whether the my-zh chrF++ gain holds on the full panel is not measured, because the screen fails in zh-my"
+resource_usage: "build about 70 CPU seconds; native screen of three arms 439 lease seconds; review of 43 new outputs, 20 of them of the control"
+reuse_value: "The build, the native screen and the analysis run from the queue for any later candidate of a reading; N0 is now marked on all 64 rows"
+next_action: "E1 is closed as negative at the screen; E2, the zh-my-specific swap of the direction-specific reading, is screened as v3"
+scope: R38_R7_NEGATIVE_RESULT_SCREEN_FAILURE

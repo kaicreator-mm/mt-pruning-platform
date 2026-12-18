@@ -1,0 +1,22 @@
+experiment_id: r38-r7-b03-queue-preflight-version-20261218
+hypothesis: "The B03 queue re-registered at version 2 would pass its admission preflight and build the candidate"
+historical_basis: "The stage was re-registered as v2 after the bias-step overlap (experience/b03-bias-steps-overlap-20261218.yaml); queue/b03_queue.sh was parametrized by VERSION at f52b7e38 and took the capture commit at 36ad8b35"
+code_commit: "stopped at 36ad8b35ba325dfd2a801ee9803be8980f30ace0 (r38-r7-source-fix-v11); corrected f5177c4cba0ae6f54387c184919c8a0c104d310b"
+model_identity: none loaded
+data_identity: none read
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none
+actual_generation: none
+positive_findings:
+  - "The admission check did its work: it refused a worker command that would have written v1 while the queue reserved v2, before any build or lease"
+  - "No batch identity, no GPU time and no file was touched; the L01 stage had just finished, so the GPU was free for the restart minutes later"
+negative_findings:
+  - "Defect: the preflight of the parametrized queue still named version 1 in the worker command it admits while the batch argument carried the new version; both re-registered units, v2 and v3, stopped at it"
+  - "The queue script has no test; its change was checked by reading and bash -n only, the third stop of this stage on the CPU in one day"
+root_cause: "A shell script changed in three places and in none of the fourth, and nothing runs a queue script end to end before the unit starts"
+remaining_uncertainty: none
+resource_usage: "seconds; no lease"
+reuse_value: "queue/b03_queue.sh hands the version it runs to the preflight; v2 built and loaded on the first run after the fix"
+next_action: "A queue script that takes a new version is started once against the admission check by hand before its unit is armed"
+scope: R38_R7_TECHNICAL_FAILURE_NO_REPLAY

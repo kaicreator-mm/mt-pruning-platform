@@ -1,7 +1,7 @@
 experiment_id: r38-r7-l01-loop-screen-20261218
 hypothesis: "A gated residual loop after one extra visit of blocks 15 and 16, trained on 128 my-zh rows, improves my-zh translation against the un-tuned base and against its matched direct adapter"
 historical_basis: "R6.1 L01 admitted one window, W15_16 for my-zh; the R7 registration of 2026-12-17 added the bare loop L1 and the matched direct adapter L3 as controls; the first registration and two runtime defects were corrected before any training update (experience/l01-registration-defect-20261218.yaml, l01-output-norm-defect-20261218.yaml, l01-training-device-mismatch-20261218.yaml)"
-code_commit: "training and generation ed73536ba4843ac1d13ee5c2ebcc867be810a2b9 (r38-r7-source-fix-v9); analysis by the same queue, review bound from f5177c4cba0ae6f54387c184919c8a0c104d310b"
+code_commit: "training and generation ed73536ba4843ac1d13ee5c2ebcc867be810a2b9 (r38-r7-source-fix-v9); analysis by the same queue, review bound from 36ad8b35ba325dfd2a801ee9803be8980f30ace0"
 model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64); loop module of 67,584 parameters (adapter rank 8, gate rank 8) at W15_16; L4 identities 1739134af46d (32) and 971794339f73 (64), L3 c21de064fa22 (32) and a037568cde81 (64)"
 data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878, the 128 my-zh rows of the B02 plan in the same order (64 updates of two rows); generation on the 32 my-zh rows of SCREEN-64"
 actual_training_updates: "64 per arm (L4 and L3), 128 in total"
