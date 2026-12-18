@@ -967,19 +967,26 @@
  "fit_sha256": "a467c0b753b8501b950b7d8caf2958073e86869db6175baa48dd4c6db0daef79",
  "n02_released": false,
  "negative_findings": [
-  "my-zh token (support 5, dominance 0.60, occurrence 0.10, 31 entries): sense accuracy 0.351 against 0.119 for the unrelated source, 88 of 90 rows trigger, source coverage 0.045, family bootstrap [0.163, 0.301], N01_NO_GAIN_ON_DEV_PROBE",
-  "my-zh grapheme (support 5, dominance 0.60, occurrence 0.03, 13 entries): sense accuracy 0.391 against 0.196 for the unrelated source, 88 of 90 rows trigger, source coverage 0.048, family bootstrap [0.139, 0.257], N01_NO_GAIN_ON_DEV_PROBE",
-  "my-zh phrase (support 5, dominance 0.95, occurrence 0.25, 1 entries): sense accuracy 1.000 against 0.000 for the unrelated source, 4 of 90 rows trigger, source coverage 0.001, family bootstrap [0.000, 1.000], N01_CLOSED_ON_CAL",
-  "zh-my token (support 8, dominance 0.95, occurrence 0.25, 1 entries): sense accuracy 1.000 against 0.000 for the unrelated source, 3 of 90 rows trigger, source coverage 0.001, family bootstrap [0.000, 1.000], N01_CLOSED_ON_CAL",
-  "zh-my grapheme (support 5, dominance 0.60, occurrence 0.10, 14 entries): sense accuracy 0.792 against 0.365 for the unrelated source, 68 of 90 rows trigger, source coverage 0.036, family bootstrap [0.312, 0.530], N01_NO_GAIN_ON_DEV_PROBE",
-  "zh-my phrase (support 8, dominance 0.95, occurrence 0.25, 1 entries): sense accuracy 1.000 against 0.000 for the unrelated source, 3 of 90 rows trigger, source coverage 0.001, family bootstrap [0.000, 1.000], N01_CLOSED_ON_CAL"
+  "my-zh token (support 5, dominance 0.60, occurrence 0.10, 31 entries): sense accuracy 0.351 (132 of 376 candidates) against 0.119 (45 of 378) for the unrelated source, advantage +0.232, family bootstrap [0.163, 0.301], 88 of 90 rows trigger, source coverage 0.0454 against the gate 0.05, 54 rows below the gate, 2 without a trigger, N01_NO_GAIN_ON_DEV_PROBE",
+  "my-zh grapheme (support 5, dominance 0.60, occurrence 0.03, 13 entries): sense accuracy 0.391 (199 of 509 candidates) against 0.196 (100 of 511) for the unrelated source, advantage +0.195, family bootstrap [0.139, 0.257], 88 of 90 rows trigger, source coverage 0.0484 against the gate 0.05, 46 rows below the gate, 2 without a trigger, N01_NO_GAIN_ON_DEV_PROBE",
+  "zh-my grapheme (support 5, dominance 0.60, occurrence 0.10, 14 entries): sense accuracy 0.792 (126 of 159 candidates) against 0.365 (58 of 159) for the unrelated source, advantage +0.428, family bootstrap [0.312, 0.530], 68 of 90 rows trigger, source coverage 0.0361 against the gate 0.05, 41 rows below the gate, 22 without a trigger, N01_NO_GAIN_ON_DEV_PROBE",
+  "my-zh phrase is closed on cal: 1 entries, 4 candidates on dev_probe",
+  "zh-my token is closed on cal: 1 entries, 3 candidates on dev_probe",
+  "zh-my phrase is closed on cal: 1 entries, 3 candidates on dev_probe",
+  "my-zh token: sense accuracy 0.538 on cal and 0.351 on dev_probe",
+  "my-zh grapheme: sense accuracy 0.562 on cal and 0.391 on dev_probe",
+  "zh-my grapheme: sense accuracy 0.831 on cal and 0.792 on dev_probe"
  ],
- "next_action": "N02 is not released: no direction has a retrieval signal to train on, and the memory branch of this round is closed",
+ "next_action": "N02 is not released: every open cell misses the coverage gate. The memory branch of this round ends here; a later round needs a larger fit corpus for its index, not a lower gate",
  "node": "N01",
  "one_reading": "coverage.json was claimed before the first dev_probe row was read; the reading needs the committed fit.json a467c0b753b8501b",
  "open_directions": [],
  "positive_findings": [
-  "the index was built and read without technical failure; the best cell is zh-my phrase (support 8, dominance 0.95, occurrence 0.25, 1 entries): sense accuracy 1.000 against 0.000 for the unrelated source, 3 of 90 rows trigger, source coverage 0.001, family bootstrap [0.000, 1.000], N01_CLOSED_ON_CAL"
+  "every frozen table was rebuilt from the fit rows and matched its committed hash",
+  "my-zh token: the stored sense occurs in 132 of 376 candidates against 45 of 378 for the unrelated source, advantage +0.232, family bootstrap [0.163, 0.301]",
+  "my-zh grapheme: the stored sense occurs in 199 of 509 candidates against 100 of 511 for the unrelated source, advantage +0.195, family bootstrap [0.139, 0.257]",
+  "zh-my grapheme: the stored sense occurs in 126 of 159 candidates against 58 of 159 for the unrelated source, advantage +0.428, family bootstrap [0.312, 0.530]",
+  "the template selects no candidate from any frozen table after removal"
  ],
  "promotion_eligible": false,
  "registration": {
@@ -1028,7 +1035,13 @@
   "sense": "one target phrase of one to four units; a key holds its dominant sense",
   "template": "a key that occurs in the rendered chat template of its direction is removed, and so is a sense that occurs in that template"
  },
- "root_cause": "no key family of the fit rows covers enough of an unseen source with the right sense: the largest advantage over the unrelated source is 1.000 (zh-my phrase) and the gate asks 0.10 with a family bootstrap above zero",
+ "reworded": {
+  "code_commit": "9df92ffaef8ec846f77d6299fd5db39fac28e2cd",
+  "from_sha256": "a91f16516950acb65e4ee69ff7116a37ef6524200557ca000838c40b8b10e541",
+  "reason": "the findings of the first reading named its best cell among closed cells; the interpretive fields are generated again from the same numbers",
+  "written_at_utc": "2026-12-18T18:40:33Z"
+ },
+ "root_cause": "the index is right when it fires and fires too seldom: 150 fit rows give 13 to 31 entries per open cell, which cover 3.6 to 4.8 percent of the source units of an unseen family, below the gate of 5 percent (my-zh token by 0.0046, my-zh grapheme by 0.0016, zh-my grapheme by 0.0139); coverage, not sense accuracy, is what fails",
  "rule": "N01 -> N02: the new index is built from fit only, compares source token, grapheme and phrase, removes template false hits, freezes thresholds per direction on cal and verifies coverage and sense accuracy against an unrelated source on dev_probe; weak directions are closed (README)",
  "schema": "R38-R8-N01-COVERAGE-v1",
  "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
