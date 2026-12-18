@@ -175,5 +175,20 @@ class FlowTests(unittest.TestCase):
         self.assertFalse(clear['by_direction']['zh-my']['falsifying_signal'])
 
 
+class CompactTests(unittest.TestCase):
+    def test_the_committed_form_keeps_the_probe_tables_and_the_later_cells(self):
+        loader = importlib.util.spec_from_file_location('_r8_d02_compact', str(ROOT / 'scripts/r38_r8/d02/compact.py'))
+        compact = importlib.util.module_from_spec(loader)
+        loader.loader.exec_module(compact)
+        layer = {'layer': 3, 'fit': {'all:both': 1, 'later_response:my-zh': 2},
+                 'cal': {'all:both': 1, 'later_response:zh-my': 3}, 'dev_probe': {'all:both': 1}}
+        out = compact.compact({'layers': [layer], 'status': 'x'}, 'f' * 64, 10)
+        self.assertEqual(out['layers'][0]['fit'], {'later_response:my-zh': 2})
+        self.assertEqual(out['layers'][0]['cal'], {'later_response:zh-my': 3})
+        self.assertEqual(out['layers'][0]['dev_probe'], {'all:both': 1})
+        self.assertEqual(layer['fit'], {'all:both': 1, 'later_response:my-zh': 2})
+        self.assertEqual(out['committed_form']['full_output_sha256'], 'f' * 64)
+
+
 if __name__ == '__main__':
     unittest.main()
