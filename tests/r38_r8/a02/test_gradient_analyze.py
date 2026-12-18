@@ -9,6 +9,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[3]
 for _p in ('scripts/r38_r8', 'scripts/r38_r8/a02', 'scripts/r38_r7', 'scripts/r38_r6_1', 'scripts/r38_r6/b01',
            'scripts/r38_r5/b01', 'scripts/r38_r4/l02'):
@@ -24,7 +26,8 @@ spec.loader.exec_module(analyze)
 
 def direction(tokens, rows):
     return {'rows': rows, 'supervised_tokens': tokens, 'token_sum_norm': float(tokens), 'row_sum_norm': float(rows),
-            'mean_pairwise_row_cosine': 0.2, 'per_layer_gradient_norm': {'3': float(tokens)}}
+            'mean_pairwise_row_cosine': 0.2,
+            'per_layer_gradient_norm': {'3': tokens / 8.0, '8': tokens / 4.0, '15': tokens / 2.0, '31': float(tokens)}}
 
 
 def state(my_tokens, my_rows, zh_tokens, zh_rows, cosine=0.1):
@@ -43,6 +46,7 @@ def states():
 
 def receipt(group, keys, **override):
     base = {'batch': analyze.BATCHES[group], 'source_commit': 'c' * 40, 'status': 'GRADIENT_PROBE_COMPLETE',
+            'phase': {'fit': 'gradient', 'cal': 'cal_gradient'}[group],
             'splits_sha256': 'd' * 64, 'model_sha256': 'm' * 64,
             'path_without_compensation_equals_pinned': True, 'zero_compensation_equals_base': True,
             'probe': {'rule': 'r', 'group': group, 'rows': len(keys), 'row_keys': list(keys)},
@@ -90,7 +94,11 @@ class ReadingTests(unittest.TestCase):
         self.assertTrue(decision['token_mean_arm'].startswith('ADMISSIBLE'))
         self.assertEqual(decision['conflict_between_directions'], {'fit': 'no (cosine >= 0)', 'cal': 'no (cosine >= 0)'})
         self.assertEqual(decision['band_changes_between_states'], [])
-        self.assertEqual(decision['per_layer_gradient_norm']['fit']['my-zh'], {'3': 70.0})
+        blocks = decision['gradient_blocks']
+        self.assertEqual(blocks['zero_up']['fit']['my-zh']['up_at_3_and_8'], 35.0)
+        self.assertEqual(blocks['zero_up']['fit']['my-zh']['up_at_15_and_31'], 70.0)
+        self.assertEqual(blocks['seeded']['cal']['zh-my']['down_at_15_and_31'], 11.25)
+        self.assertIn('verified on the raw files', blocks['note'])
         reading = decision['reading']['zero_up']['fit']['forms']
         self.assertEqual((reading['token_mean']['share_my_zh'], reading['sentence_mean']['share_my_zh']), (0.7, 0.3))
 
@@ -145,11 +153,60 @@ class IdentityTests(unittest.TestCase):
         del receipts['cal']['states']['seeded']
         self.assertIn('lacks a state', ' '.join(self.problems(receipts)))
 
+    def test_the_first_worker_named_its_group_by_its_phase(self):
+        receipts = self.receipts()
+        del receipts['fit']['probe']['group']                     # the receipt of the fit batch at db2f5d46
+        self.assertEqual(self.problems(receipts), [])
+        receipts['fit']['phase'] = 'cal_gradient'
+        self.assertIn('probed another group', ' '.join(self.problems(receipts)))
+
+
+class LayoutTests(unittest.TestCase):
+    def toy(self, folder):
+        rng, sources, receipts = np.random.default_rng(3), {}, {}
+        for group in analyze.BATCHES:
+            own = Path(folder) / group
+            own.mkdir()
+            directions = ['my-zh', 'zh-my', 'my-zh', 'zh-my']
+            receipt = {'probe': {'row_keys': ['%02d' % i for i in range(4)]}, 'states': {}}
+            for state in analyze.STATES:
+                G = (rng.standard_normal((4, 131072)) * 0.01).astype(np.float32)
+                if state == 'zero_up':
+                    G[:, :65536] = 0.0                           # no down gradient while the up projections are zero
+                np.save(own / ('%s.npy' % state), G)
+                per = {}
+                for d in analyze.DIRECTIONS:
+                    summed = G[[i for i, x in enumerate(directions) if x == d]].sum(0)
+                    per[d] = {'per_layer_gradient_norm': {str(layer): float(np.linalg.norm(summed[a:a + 32768]))
+                                                          for a, layer in zip((0, 32768, 65536, 98304), (3, 8, 15, 31))}}
+                receipt['states'][state] = {'gradients_file': '%s.npy' % state,
+                                            'losses': [{'direction': x} for x in directions], 'by_direction': per}
+            sources[group], receipts[group] = own, receipt
+        return rng, sources, receipts
+
+    def test_the_parameter_order_is_read_from_the_raw_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            rng, sources, receipts = self.toy(folder)
+            facts, ok = analyze.layout(sources, receipts)
+            self.assertTrue(ok)
+            self.assertEqual((facts['fit']['zero_up']['down_moves'], facts['fit']['zero_up']['up_moves']),
+                             (False, True))
+            self.assertTrue(facts['cal']['seeded']['down_moves'] and facts['cal']['seeded']['up_moves'])
+            self.assertTrue(facts['fit']['zero_up']['receipt_blocks_reproduced']['zh-my'])
+            G = rng.standard_normal((4, 131072)).astype(np.float32)
+            G[:, 65536:] = 0.0                                    # the other half at rest: not the zero start
+            np.save(sources['fit'] / 'zero_up.npy', G)
+            facts, ok = analyze.layout(sources, receipts)
+            self.assertFalse(ok)
+            self.assertEqual((facts['fit']['zero_up']['down_moves'], facts['fit']['zero_up']['up_moves']), (True, False))
+
 
 class RecordTests(unittest.TestCase):
     def test_the_experience_record_is_complete_and_reads_the_zero_up_state(self):
         decision = analyze.decide(states())
         batches = {group: {'states': {name: {'seconds': 10.0} for name in analyze.STATES}} for group in analyze.BATCHES}
+        batches['fit']['probe'] = {'supervised_tokens': {'my-zh': 1000, 'zh-my': 3000}}
         result = {'direction_gradient': {'decision': decision, 'batches': batches},
                   'groups': {g: {'rows': n} for g, n in (('fit', 300), ('cal', 120), ('dev_probe', 180))},
                   'components': {'count': 195}, 'dedup_audit': {'cross_group_links_total': 0},
@@ -157,7 +214,8 @@ class RecordTests(unittest.TestCase):
         record = analyze.experience_record(result, 'c' * 40)
         self.assertEqual(tuple(record), r8_common.EXPERIENCE_FIELDS)
         text = r8_common.experience(record)
-        self.assertIn('fit 0.700, cal 0.600', text)
+        self.assertIn('fit 0.7000, cal 0.6000', text)
+        self.assertIn('zh-my rows carry 3.0 times the supervised tokens', text)
         self.assertIn('cosine between the two direction gradients on the zero_up state: fit 0.1000, cal 0.1000', text)
         self.assertIn('sentence-mean reading: my-zh share fit 0.300, cal 0.400', text)
         failed = dict(result, checks_failed=['probe_identity'])

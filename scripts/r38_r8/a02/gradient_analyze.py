@@ -1,12 +1,12 @@
-"""R38-R8 A02: read the direction-gradient probe and close the split of the round. CPU, standard
-library only.
+"""R38-R8 A02: read the direction-gradient probe and close the split of the round. CPU.
 
-  /usr/bin/python3 -I -B scripts/r38_r8/a02/gradient_analyze.py --output DIR --code-commit SHA
+  /home/cc/venvs/mt-pruning-cuda/bin/python -I -B scripts/r38_r8/a02/gradient_analyze.py --output DIR --code-commit SHA
 
 Reads the two terminal probe batches on the V100 (the fit rows and the cal rows of the capture),
 verifies their identities against the published split and the pinned model, applies the rule of
 the direction weights, and writes the split document of A02: the lists of the three groups, the
-de-duplication audit and the gradient record. Raw gradients stay on the V100.
+de-duplication audit and the gradient record. The standard library suffices except for one
+check that reads the raw gradient files with numpy; they stay on the V100.
 
 Rule of the direction weights, written into this file before any direction norm was read (the
 between-direction cosines of the finished fit state had been printed by the worker):
@@ -44,6 +44,7 @@ import r8_common  # noqa: E402
 STATUS = 'R38_R8_A02_SPLIT_AND_DIRECTION_WEIGHTS_FIXED'
 EXPERIMENT = 'r38-r8-a02-split-gradient-20261218'
 BATCHES = {'fit': 'r38-r8-a02-gradient-v1', 'cal': 'r38-r8-a02-calgradient-v1'}
+GROUP_OF_PHASE = {'gradient': 'fit', 'cal_gradient': 'cal'}
 STATES = ('zero_up', 'seeded')
 FORMS = (('token_mean', 'token_sum_norm'), ('sentence_mean', 'row_sum_norm'))
 DIRECTIONS = r8_common.DIRECTIONS
@@ -113,9 +114,48 @@ def decide(states):
         'sentence_mean': 'reported, not chosen',
         'reading_state': 'zero_up (the model is S0 exactly); seeded is the robustness read',
         'band_changes_between_states': changes,
-        'per_layer_gradient_norm': {group: {d: states['zero_up'][group]['by_direction'][d]['per_layer_gradient_norm']
-                                            for d in DIRECTIONS} for group in BATCHES},
+        'gradient_blocks': {
+            'note': 'the worker receipt slices the summed gradient by parameter order; the order is the down '
+                    'projections of layers 3, 8, 15, 31 and then the up projections of 3, 8, 15, 31, so its '
+                    'per-layer names 3, 8, 15, 31 are the blocks named here; verified on the raw files',
+            'zero_up': {group: {d: {'down_at_3_and_8': states['zero_up'][group]['by_direction'][d]['per_layer_gradient_norm']['3'],
+                                    'down_at_15_and_31': states['zero_up'][group]['by_direction'][d]['per_layer_gradient_norm']['8'],
+                                    'up_at_3_and_8': states['zero_up'][group]['by_direction'][d]['per_layer_gradient_norm']['15'],
+                                    'up_at_15_and_31': states['zero_up'][group]['by_direction'][d]['per_layer_gradient_norm']['31']}
+                                for d in DIRECTIONS} for group in BATCHES},
+            'seeded': {group: {d: {'down_at_3_and_8': states['seeded'][group]['by_direction'][d]['per_layer_gradient_norm']['3'],
+                                   'down_at_15_and_31': states['seeded'][group]['by_direction'][d]['per_layer_gradient_norm']['8'],
+                                   'up_at_3_and_8': states['seeded'][group]['by_direction'][d]['per_layer_gradient_norm']['15'],
+                                   'up_at_15_and_31': states['seeded'][group]['by_direction'][d]['per_layer_gradient_norm']['31']}
+                               for d in DIRECTIONS} for group in BATCHES}},
         'reading': reading}
+
+
+def layout(sources, receipts):
+    """The parameter order of the raw gradient files, read with numpy: at zero_up every down
+    projection has no gradient (the up projections are zero there) and every up projection has
+    one; at seeded both halves move. Returns the facts and whether they hold."""
+    import numpy as np
+    facts, ok = {}, True
+    for group, receipt in receipts.items():
+        facts[group] = {}
+        for state in STATES:
+            G = np.load(sources[group] / receipt['states'][state]['gradients_file'], mmap_mode='r')
+            down, up = np.asarray(G[:, :65536]), np.asarray(G[:, 65536:])
+            moved = [bool(np.abs(down).max() > 0), bool(np.abs(up).max() > 0)]
+            blocks = {}
+            for d in DIRECTIONS:
+                rows = [i for i, key in enumerate(receipt['probe']['row_keys']) if receipt['states'][state]['losses'][i]['direction'] == d]
+                summed = np.asarray(G[rows]).sum(0).astype(np.float64)
+                norms = [float(np.linalg.norm(summed[a:a + 32768])) for a in (0, 32768, 65536, 98304)]
+                recorded = receipt['states'][state]['by_direction'][d]['per_layer_gradient_norm']
+                blocks[d] = all(abs(norms[i] - recorded[str(layer)]) <= 1e-3 * max(1.0, norms[i])
+                                for i, layer in enumerate((3, 8, 15, 31)))
+            expected = [False, True] if state == 'zero_up' else [True, True]
+            facts[group][state] = {'down_moves': moved[0], 'up_moves': moved[1], 'receipt_blocks_reproduced': blocks,
+                                   'as_expected': moved == expected and all(blocks.values())}
+            ok = ok and facts[group][state]['as_expected']
+    return facts, ok
 
 
 def identity_problems(receipts, split, digest, model_sha256):
@@ -125,7 +165,8 @@ def identity_problems(receipts, split, digest, model_sha256):
         where = '%s (%s rows)' % (receipt.get('batch'), group)
         if receipt.get('status') != 'GRADIENT_PROBE_COMPLETE':
             problems.append(where + ' is not a complete probe')
-        if receipt.get('probe', {}).get('group') != group:
+        # the fit batch ran the first worker, which named its group by its phase alone
+        if (receipt.get('probe', {}).get('group') or GROUP_OF_PHASE.get(receipt.get('phase'))) != group:
             problems.append(where + ' probed another group')
         if receipt.get('splits_sha256') != digest:
             problems.append(where + ' ran on another split')
@@ -175,6 +216,9 @@ def experience_record(result, code_commit):
     base = result['direction_gradient']['decision']['reading']['zero_up']
     fit, cal = base['fit']['forms']['token_mean'], base['cal']['forms']['token_mean']
     conflict = result['direction_gradient']['decision']['conflict_between_directions']
+    decision = result['direction_gradient']['decision']
+    blocks = decision['gradient_blocks']['zero_up']['fit']
+    probe = result['direction_gradient']['batches']['fit']['probe']
     return {
         'experiment_id': EXPERIMENT,
         'hypothesis': 'The rows of the three groups can be kept apart by family, near duplicate and shared '
@@ -196,16 +240,28 @@ def experience_record(result, code_commit):
                 result['groups']['fit']['rows'], result['groups']['cal']['rows'], result['groups']['dev_probe']['rows'],
                 result['components']['count']),
             'no R7 fit row is in dev_probe and cross-group links total %d' % result['dedup_audit']['cross_group_links_total'],
-            'my-zh share of the token-mean gradient norm on the zero_up state: fit %.3f, cal %.3f' % (
-                fit['share_my_zh'], cal['share_my_zh']),
-            'cosine between the two direction gradients on the zero_up state: fit %.4f, cal %.4f' % (
-                base['fit']['conflict_cosine']['token_mean'], base['cal']['conflict_cosine']['token_mean'])],
+            'my-zh share of the token-mean gradient norm on the zero_up state: fit %.4f, cal %.4f'
+            % (fit['share_my_zh'], cal['share_my_zh']),
+            'cosine between the two direction gradients on the zero_up state: fit %.4f, cal %.4f'
+            % (base['fit']['conflict_cosine']['token_mean'], base['cal']['conflict_cosine']['token_mean']),
+            'at the zero start every probed site receives a gradient on its up projection (norm of the summed '
+            'blocks on fit: my-zh %.2f at layers 3 and 8 and %.2f at 15 and 31, zh-my %.2f and %.2f); the down '
+            'projections have none there, as a zero up projection implies'
+            % (blocks['my-zh']['up_at_3_and_8'], blocks['my-zh']['up_at_15_and_31'],
+               blocks['zh-my']['up_at_3_and_8'], blocks['zh-my']['up_at_15_and_31'])],
         'negative_findings': [
             'sentence-mean reading: my-zh share fit %.3f, cal %.3f (reported, not chosen)' % (
                 base['fit']['forms']['sentence_mean']['share_my_zh'], base['cal']['forms']['sentence_mean']['share_my_zh']),
             'conflict between the directions: fit %s, cal %s' % (conflict['fit'], conflict['cal']),
             'band changes between the zero_up and the seeded state: %s' % (
-                ', '.join(result['direction_gradient']['decision']['band_changes_between_states']) or 'none'),
+                ', '.join(decision['band_changes_between_states']) or 'none'),
+            'plain token-mean arm: %s' % decision['token_mean_arm'],
+            'zh-my rows carry %.1f times the supervised tokens of my-zh rows on the fit probe (%d against %d): '
+            'a token mean leans towards zh-my and a sentence mean towards my-zh'
+            % (probe['supervised_tokens']['zh-my'] / probe['supervised_tokens']['my-zh'],
+               probe['supervised_tokens']['zh-my'], probe['supervised_tokens']['my-zh']),
+            'the receipt of the first worker names its gradient blocks by layer under an order of the parameters '
+            'that does not hold; the blocks are re-read here and verified on the raw files',
             'the dev_probe rows were not probed (they are held out from every training decision)'] + (
             ['checks not passed: %s' % result['checks_failed']] if result['checks_failed'] else []),
         'root_cause': 'not a failure' if not result['checks_failed'] else 'see checks_failed',
@@ -250,6 +306,11 @@ def main():
                                    for state in STATES})
     raw_present = all(v['present'] for g in gradient['batches'].values() for v in g['raw_gradients_on_the_host'].values())
     checks.add('raw_gradients_on_the_host', raw_present, 'the eight gradient files equal the hashes of their receipts')
+    layout_facts, layout_ok = layout(sources, receipts)
+    gradient['layout'] = layout_facts
+    checks.add('gradient_layout', layout_ok, 'on the raw files the first half of the parameters (the down '
+               'projections) has no gradient at zero_up and the second half (the up projections) has one, both '
+               'move at the seeded state, and the four blocks of the receipts are reproduced')
     failed = checks.failed()
     result = dict(document, status=STATUS if not failed else 'R38_R8_A02_REFUSED', node='A02',
                   schema='R38-R8-A02-SPLITS-v1', code_commit=args.code_commit,
