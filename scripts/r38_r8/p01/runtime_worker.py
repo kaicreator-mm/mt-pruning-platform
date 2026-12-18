@@ -495,8 +495,11 @@ def build(args):
     program = out / PROGRAM
     command = compile_command(source, program)
     started = time.monotonic()
+    # the compiler writes its intermediate files under the build directory: the shared /tmp of the
+    # host has a quota per user (r38-r8-p01-build-v1 stopped on it)
     with (out / 'compile.log').open('xb') as handle:
-        done = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT, timeout=900)
+        done = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT, timeout=900,
+                              env=dict(os.environ, TMPDIR=str(out)))
     if done.returncode != 0 or not program.is_file():
         raise RuntimeError('the sidecar did not compile: %s' % (out / 'compile.log').read_text(errors='replace')[-2000:])
     receipt = {'schema': 'R38-R8-P01-BUILD-v1', 'status': 'P01_SIDECAR_COMPILED', 'batch': out.name,
