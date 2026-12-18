@@ -96,15 +96,16 @@ def bind(judgments, result):
 def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    mode, out = sys.argv[1], ROOT / sys.argv[-1]
+    mode = sys.argv[1]
     if mode == 'sheet':
         if len(sys.argv) != 6:
             raise SystemExit(__doc__)
-        print(sheet(out, int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])))
+        print(sheet(ROOT / sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])))
         return 0
     if mode == 'bind':
         if len(sys.argv) not in (4, 5):
             raise SystemExit('bind JUDGMENTS DERIVED_DIR [DIRECTION]')
+        out, judgments = ROOT / sys.argv[3], sys.argv[2]
         result = analyze_run.load(out / 'actual-results.json')
         texts = analyze_run.load(out / 'texts-v100-only.json')['rows']
         rows = screen_rows(1)
@@ -118,7 +119,7 @@ def main():
                                     arm: {'hypothesis_sha256': textutil.sha(text)}
                                     for arm, text in texts[i]['systems'].items()})
                           for i in range(len(rows))], 'scores': {arm: {} for arm in texts[0]['systems']}}
-        review = bind(analyze_run.load(sys.argv[2]), dict(result, **shaped))
+        review = bind(analyze_run.load(judgments), dict(result, **shaped))
         if (out / 'semantic-review.json').exists():
             raise SystemExit('semantic-review.json exists; no replay')
         analyze_run.dump(out, 'semantic-review.json', review)
