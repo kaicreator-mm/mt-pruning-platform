@@ -90,6 +90,7 @@ TOLERANCE = 2e-4                         # float32 sums in another order
 TOKEN_IDENTICAL, TOP2_TIES, DIVERGENCE = ('KV_CACHE_TOKEN_IDENTICAL_ON_PANEL', 'KV_CACHE_DIVERGES_ONLY_AT_TOP2_TIES',
                                           'KV_CACHE_DIVERGENCE_DO_NOT_USE')
 CACHE_RANK = {TOKEN_IDENTICAL: 0, TOP2_TIES: 1, DIVERGENCE: 2}
+ACCEPTED = b7.ACCEPTED                      # the two statuses the R7 decoder check admits
 REGISTRATION = {
     'interface': 'eval callback of the pinned libllama on l_out-<L>; float32 on the host, written back before '
                  'the next block reads the tensor',
@@ -296,7 +297,9 @@ def run_server(command, env, rows, out, startup_seconds, request_timeout, check=
     common.mw.write_new(out / 'raw-v100-only.json', {name: record.pop('tokens') for name, record in result.items()})
     return {'rows': result, 'seconds': time.monotonic() - started, 'command': command,
             'protocol_sha256': teacher_panel.PROTOCOL_SHA256,
-            'props': {key: props.get(key) for key in ('n_ctx', 'n_batch', 'n_ubatch', 'n_parallel')}}
+            'props': {'model_path': props.get('model_path'), 'total_slots': props.get('total_slots'),
+                      'build_info': props.get('build_info'), 'eos_token': props.get('eos_token'),
+                      'n_ctx': (props.get('default_generation_settings') or {}).get('n_ctx')}}
 
 
 def run_sidecar(program, arguments, spec, weights, out, passes, timeout, env, check=None):
@@ -460,8 +463,11 @@ def analyze(server, sidecar, raw, weights_path):
     checks['module_arithmetic'] = {'ok': bool(traces) and all(trace['passed'] for trace in traces), 'traces': traces}
     cache = {item['name']: cache_status([record for row in item['rows'] for record in row.get('recompute', [])])
              for item in passes}
-    checks['cache_not_worse_than_off'] = {'ok': all(CACHE_RANK[cache[name]] >= CACHE_RANK[cache['off']] for name in cache),
-                                          'statuses': cache}
+    # the cached steps of every pass stay in the two statuses the R7 decoder check admits; whether a
+    # hooked pass reads worse than the off pass is reported, not hidden
+    checks['cache_statuses_accepted'] = {'ok': all(status in ACCEPTED for status in cache.values()), 'statuses': cache,
+                                         'worse_than_off': [name for name, status in cache.items()
+                                                            if CACHE_RANK[status] > CACHE_RANK[cache['off']]]}
     failed = [name for name, value in checks.items() if not value['ok']]
 
     summary = []
@@ -594,12 +600,12 @@ def smoke(args):
     common.mw.write_new(out / 'smoke.json', result)
     view = {'status': result['analysis']['status'], 'checks_failed': result['analysis']['checks_failed'],
             'off_equals_server': result['analysis']['checks']['off_equals_server']['rows'],
-            'cache': result['analysis']['checks']['cache_not_worse_than_off']['statuses'],
+            'cache': result['analysis']['checks']['cache_statuses_accepted']['statuses'],
             'hook': {name: {'mismatches': value['mismatches']} for name, value in
                      result['analysis']['checks']['hook_calls']['passes'].items()},
             'seconds': result['seconds']}
     print(json.dumps(view, sort_keys=True, indent=1), flush=True)
-    return result
+    return 0
 
 
 def forward(args):

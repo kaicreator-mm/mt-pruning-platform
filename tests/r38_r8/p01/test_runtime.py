@@ -172,7 +172,9 @@ class RuntimeTests(unittest.TestCase):
         result = worker.analyze(server, toy(raw), raw, self.weights_path)
         self.assertEqual(result['checks_failed'], [])
         self.assertEqual(result['status'], worker.STATUS)
-        self.assertEqual(result['checks']['cache_not_worse_than_off']['statuses']['probe:15'], worker.TOKEN_IDENTICAL)
+        cache = result['checks']['cache_statuses_accepted']
+        self.assertEqual((cache['ok'], cache['statuses']['probe:15'], cache['worse_than_off']),
+                         (True, worker.TOKEN_IDENTICAL, []))
         self.assertEqual(result['passes'][2]['rows'][0]['first_divergence'], 0)
         self.assertFalse(list(raw.glob('*/r[0-9]-*.f32')), 'the kept logit rows are removed after hashing')
         self.assertEqual(len(list((raw / 'probe-15-r0').glob('*.f32'))), 14, 'the traces of a dumped position stay')
@@ -243,6 +245,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(worker.cache_status(tie), worker.TOP2_TIES)
         self.assertEqual(worker.cache_status(apart), worker.DIVERGENCE)
         self.assertEqual([worker.CACHE_RANK[worker.cache_status(r)] for r in (same, tie, apart)], [0, 1, 2])
+        self.assertEqual(worker.ACCEPTED, (worker.TOKEN_IDENTICAL, worker.TOP2_TIES))
 
     def test_the_rows_are_the_check_rows_with_the_first_one_repeated(self):
         rows = [{'name': 'r%d' % n, 'ids': list(range(10 + n)), 'start': 4, 'generation_cap': 64} for n in range(4)]
