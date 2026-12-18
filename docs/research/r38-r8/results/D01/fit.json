@@ -1,0 +1,4531 @@
+{
+ "checks": [
+  {
+   "detail": "no semantic family and no row in two fit groups (0 problems)",
+   "name": "groups_disjoint",
+   "ok": true
+  }
+ ],
+ "chosen": {
+  "15": 0.01,
+  "3": 0.01,
+  "31": 0.01,
+  "8": 0.01
+ },
+ "code_commit": "0ac79b962b8efa085ddb260d8848b547173eb867",
+ "layers": [
+  {
+   "cal": {
+    "by_class": {
+     "first_response": 73,
+     "later_response": 219,
+     "prompt": 292
+    },
+    "by_direction": {
+     "my-zh": 288,
+     "zh-my": 296
+    },
+    "families": 32,
+    "families_by_direction": {
+     "my-zh": 26,
+     "zh-my": 31
+    },
+    "positions": 584,
+    "rows": 73
+   },
+   "chosen_ratio": 0.01,
+   "fit": {
+    "by_class": {
+     "first_response": 120,
+     "later_response": 360,
+     "prompt": 480
+    },
+    "by_direction": {
+     "my-zh": 464,
+     "zh-my": 496
+    },
+    "families": 84,
+    "families_by_direction": {
+     "my-zh": 56,
+     "zh-my": 56
+    },
+    "positions": 960,
+    "rows": 120
+   },
+   "layer": 3,
+   "ratios": {
+    "0.0001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0148762246891005,
+         "minus_zero": {
+          "family_mean": 0.01487622468910044,
+          "interval": [
+           0.008864011397248957,
+           0.022000426203149945
+          ]
+         },
+         "ratio": 1.0022268295288086,
+         "residual_norm2_mean": 0.13922745651668972
+        },
+        "linear": {
+         "family_mean_ratio": 12.638191091254743,
+         "minus_constant": {
+          "family_mean": 11.623314866565638,
+          "interval": [
+           7.506983453554499,
+           16.51758575713835
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 11.638191091254743,
+          "interval": [
+           7.516157578262297,
+           16.54055201418618
+          ]
+         },
+         "ratio": 3.9157190322875977,
+         "residual_norm2_mean": 0.5439642800225152
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.841988391897154,
+         "minus_constant": {
+          "family_mean": 0.8271121672080539,
+          "interval": [
+           0.5422211998523963,
+           1.1780037894547224
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.8419883918971542,
+          "interval": [
+           0.5514361018083825,
+           1.2004593194892028
+          ]
+         },
+         "ratio": 1.2204924821853638,
+         "residual_norm2_mean": 0.16954851150512695
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.2180370803855307,
+         "minus_constant": {
+          "family_mean": 0.2031608556964302,
+          "interval": [
+           0.11679842649554184,
+           0.3145553944025204
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.21803708038553063,
+          "interval": [
+           0.12709827588695657,
+           0.33529663305401
+          ]
+         },
+         "ratio": 1.0525922775268555,
+         "residual_norm2_mean": 0.14622412787543404
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.4213408185089993,
+         "minus_constant": {
+          "family_mean": 0.4064645938198985,
+          "interval": [
+           0.26059596073315516,
+           0.5827789823717149
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.421340818508999,
+          "interval": [
+           0.2702831772212501,
+           0.6037327522739837
+          ]
+         },
+         "ratio": 1.10744309425354,
+         "residual_norm2_mean": 0.15384389294518364
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.01487622468910044,
+          "interval": [
+           -0.022000426203149945,
+           -0.008864011397248957
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.13891810841030544
+        }
+       },
+       "target_norm2_mean": 0.13891810841030544
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9974944223778215,
+         "minus_zero": {
+          "family_mean": -0.0025055776221786013,
+          "interval": [
+           -0.004657336204146252,
+           -2.9045251044774643e-05
+          ]
+         },
+         "ratio": 0.9966095685958862,
+         "residual_norm2_mean": 0.16104530643772436
+        },
+        "linear": {
+         "family_mean_ratio": 2.028000462261391,
+         "minus_constant": {
+          "family_mean": 1.0305060398835697,
+          "interval": [
+           0.6007465357329062,
+           1.5203698255092646
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.0280004622613912,
+          "interval": [
+           0.5970836721662435,
+           1.5191793256761783
+          ]
+         },
+         "ratio": 1.49103844165802,
+         "residual_norm2_mean": 0.2409416404930321
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.0152069587135115,
+         "minus_constant": {
+          "family_mean": 0.017712536335690195,
+          "interval": [
+           -0.05959134076051787,
+           0.08823391651589481
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.015206958713511595,
+          "interval": [
+           -0.06324889592200497,
+           0.08585724128921161
+          ]
+         },
+         "ratio": 0.9289622902870178,
+         "residual_norm2_mean": 0.15011396923580686
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0082755258072287,
+         "minus_constant": {
+          "family_mean": 0.010781103429407262,
+          "interval": [
+           -0.012438486114228842,
+           0.02570802904648222
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.008275525807228661,
+          "interval": [
+           -0.01684343811365162,
+           0.025142043114542375
+          ]
+         },
+         "ratio": 0.9883673787117004,
+         "residual_norm2_mean": 0.15971342292991844
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0320926756003699,
+         "minus_constant": {
+          "family_mean": 0.034598253222548454,
+          "interval": [
+           0.004176724484553802,
+           0.06265229766704128
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.03209267560036985,
+          "interval": [
+           0.0004037571563773632,
+           0.0613594310017285
+          ]
+         },
+         "ratio": 1.0011911392211914,
+         "residual_norm2_mean": 0.1617856670070339
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0025055776221786013,
+          "interval": [
+           2.9045251044774643e-05,
+           0.004657336204146252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.16159317944500898
+        }
+       },
+       "target_norm2_mean": 0.16159317944500898
+      }
+     },
+     "choice_value": 1.2267167470546845,
+     "constant_share_of_target_energy": 0.00388856349579105,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9966580085033867,
+        "minus_zero": {
+         "family_mean": -0.0033419914966134677,
+         "interval": [
+          -0.004187585664760836,
+          -0.0025143957019800245
+         ]
+        },
+        "ratio": 0.9961114525794983,
+        "residual_norm2_mean": 0.16584316889444986
+       },
+       "linear": {
+        "family_mean_ratio": 0.0006158787362978981,
+        "minus_constant": {
+         "family_mean": -0.9960421297670886,
+         "interval": [
+          -0.9970478310909637,
+          -0.9949912722040721
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.999384121263702,
+         "interval": [
+          -0.9998614594292885,
+          -0.9987134024819548
+         ]
+        },
+        "ratio": 0.00034461860195733607,
+        "residual_norm2_mean": 5.737574926267068e-05
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8244085256295621,
+        "minus_constant": {
+         "family_mean": -0.1722494828738244,
+         "interval": [
+          -0.2143159852468233,
+          -0.13222218401076902
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1755914743704379,
+         "interval": [
+          -0.2182503068223025,
+          -0.13488267568343068
+         ]
+        },
+        "ratio": 0.7481779456138611,
+        "residual_norm2_mean": 0.12456456820170085
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9447328896049441,
+        "minus_constant": {
+         "family_mean": -0.0519251188984423,
+         "interval": [
+          -0.07416348733901347,
+          -0.03142152878014056
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.05526711039505578,
+         "interval": [
+          -0.07805775765048606,
+          -0.034398009280340286
+         ]
+        },
+        "ratio": 0.9155404567718506,
+        "residual_norm2_mean": 0.15242884953816732
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8914539156703165,
+        "minus_constant": {
+         "family_mean": -0.1052040928330699,
+         "interval": [
+          -0.1373145832993472,
+          -0.0761964748750962
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.10854608432968338,
+         "interval": [
+          -0.14102151895903692,
+          -0.07957037034688365
+         ]
+        },
+        "ratio": 0.8507140874862671,
+        "residual_norm2_mean": 0.1416358788808187
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0033419914966134677,
+         "interval": [
+          0.0025143957019800245,
+          0.004187585664760836
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.16649057070414225
+       }
+      },
+      "target_norm2_mean": 0.16649057070414225
+     },
+     "lambda": 0.0016750785610527993,
+     "map_effective_rank": {
+      "linear": 220.37015241521289,
+      "low_rank_16": 13.383944080405008,
+      "low_rank_4": 3.524962894837659,
+      "low_rank_8": 6.64888881085164
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "c85a9549cae3502164d0a9b5484fcf23e371f2d8b5b1c9f9f0424ef25e401b00",
+       "up": "254ea9ad9a11d0544ea691db824525bdf812a786ef3f88043e897af5e7b86f25"
+      },
+      "low_rank_4": {
+       "down": "4efc59f844458e0bfaa59610a200b789db1e97f7918db1f25ea507d44d9692f7",
+       "up": "33c6a2c3a8ed32bf701c546379edad6cb4d1b0250d3c59d881839009a6c7b477"
+      },
+      "low_rank_8": {
+       "down": "9804af5f171a31e21b42d16a3f4ca0e419c0800c6cabed46470de3ed3496fdf9",
+       "up": "93ee4d50dd2d2204f892dc3d464d0b2b35da8677b19887904a506a0c0a1608e5"
+      }
+     }
+    },
+    "0.001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0148762246891005,
+         "minus_zero": {
+          "family_mean": 0.01487622468910044,
+          "interval": [
+           0.008864011397248957,
+           0.022000426203149945
+          ]
+         },
+         "ratio": 1.0022268295288086,
+         "residual_norm2_mean": 0.13922745651668972
+        },
+        "linear": {
+         "family_mean_ratio": 11.161476213248505,
+         "minus_constant": {
+          "family_mean": 10.146599988559407,
+          "interval": [
+           6.581072192402314,
+           14.432276267648742
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 10.161476213248505,
+          "interval": [
+           6.590375145567641,
+           14.4540975687348
+          ]
+         },
+         "ratio": 3.5468978881835938,
+         "residual_norm2_mean": 0.4927283393012153
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.8003082094240703,
+         "minus_constant": {
+          "family_mean": 0.78543198473497,
+          "interval": [
+           0.5127605302520438,
+           1.1180425922945885
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.8003082094240704,
+          "interval": [
+           0.5220558353904163,
+           1.1402091586171608
+          ]
+         },
+         "ratio": 1.209657073020935,
+         "residual_norm2_mean": 0.16804326905144584
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.2048810398815037,
+         "minus_constant": {
+          "family_mean": 0.19000481519240328,
+          "interval": [
+           0.10852118470465787,
+           0.29753742310267645
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.20488103988150375,
+          "interval": [
+           0.11942967225224584,
+           0.3179289371731411
+          ]
+         },
+         "ratio": 1.0496129989624023,
+         "residual_norm2_mean": 0.14581024646759033
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.397472969821379,
+         "minus_constant": {
+          "family_mean": 0.38259674513227865,
+          "interval": [
+           0.24641428761424472,
+           0.5501678552323918
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.39747296982137903,
+          "interval": [
+           0.2556349779552016,
+           0.5707533216656582
+          ]
+         },
+         "ratio": 1.1015496253967285,
+         "residual_norm2_mean": 0.1530251900355021
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.01487622468910044,
+          "interval": [
+           -0.022000426203149945,
+           -0.008864011397248957
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.13891810841030544
+        }
+       },
+       "target_norm2_mean": 0.13891810841030544
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9974944223778215,
+         "minus_zero": {
+          "family_mean": -0.0025055776221786013,
+          "interval": [
+           -0.004657336204146252,
+           -2.9045251044774643e-05
+          ]
+         },
+         "ratio": 0.9966095685958862,
+         "residual_norm2_mean": 0.16104530643772436
+        },
+        "linear": {
+         "family_mean_ratio": 1.9079610612810318,
+         "minus_constant": {
+          "family_mean": 0.9104666389032103,
+          "interval": [
+           0.5149819570675772,
+           1.3664555229285733
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.9079610612810317,
+          "interval": [
+           0.5113859705608593,
+           1.365629421263773
+          ]
+         },
+         "ratio": 1.4174158573150635,
+         "residual_norm2_mean": 0.22904473382073479
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.0121722860903097,
+         "minus_constant": {
+          "family_mean": 0.014677863712488184,
+          "interval": [
+           -0.06234851409970309,
+           0.08434565053423372
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.012172286090309582,
+          "interval": [
+           -0.06602217057531537,
+           0.08266646787229769
+          ]
+         },
+         "ratio": 0.9264188408851624,
+         "residual_norm2_mean": 0.14970296138041728
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.00743214625499,
+         "minus_constant": {
+          "family_mean": 0.009937723877168589,
+          "interval": [
+           -0.013126160909071243,
+           0.024651186810896283
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.007432146254989987,
+          "interval": [
+           -0.017223762869650543,
+           0.02395339943920133
+          ]
+         },
+         "ratio": 0.9877452850341797,
+         "residual_norm2_mean": 0.1596129005019729
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0306548853761726,
+         "minus_constant": {
+          "family_mean": 0.03316046299835111,
+          "interval": [
+           0.0030524458969860505,
+           0.06064963308866544
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.030654885376172506,
+          "interval": [
+           -0.0007779229067241295,
+           0.05957443917963954
+          ]
+         },
+         "ratio": 0.9999704957008362,
+         "residual_norm2_mean": 0.16158841107342695
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0025055776221786013,
+          "interval": [
+           2.9045251044774643e-05,
+           0.004657336204146252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.16159317944500898
+        }
+       },
+       "target_norm2_mean": 0.16159317944500898
+      }
+     },
+     "choice_value": 1.214063927598776,
+     "constant_share_of_target_energy": 0.00388856349579105,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9966580085033867,
+        "minus_zero": {
+         "family_mean": -0.0033419914966134677,
+         "interval": [
+          -0.004187585664760836,
+          -0.0025143957019800245
+         ]
+        },
+        "ratio": 0.9961114525794983,
+        "residual_norm2_mean": 0.16584316889444986
+       },
+       "linear": {
+        "family_mean_ratio": 0.0009877532526668775,
+        "minus_constant": {
+         "family_mean": -0.9956702552507197,
+         "interval": [
+          -0.9966683602988146,
+          -0.9946100995539576
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9990122467473332,
+         "interval": [
+          -0.9995465353122344,
+          -0.9982881173452837
+         ]
+        },
+        "ratio": 0.0005671103717759252,
+        "residual_norm2_mean": 9.441853035241365e-05
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8244416597078419,
+        "minus_constant": {
+         "family_mean": -0.17221634879554457,
+         "interval": [
+          -0.2142041297957298,
+          -0.1321832149156915
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.17555834029215805,
+         "interval": [
+          -0.21801289740382837,
+          -0.13484370658835315
+         ]
+        },
+        "ratio": 0.7481848001480103,
+        "residual_norm2_mean": 0.12456571261088054
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9447316553661347,
+        "minus_constant": {
+         "family_mean": -0.05192635313725201,
+         "interval": [
+          -0.07414697230998503,
+          -0.0314622219876441
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.055268344633865485,
+         "interval": [
+          -0.0780929845155748,
+          -0.0344326524092196
+         ]
+        },
+        "ratio": 0.9155422449111938,
+        "residual_norm2_mean": 0.15242915153503417
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8914428743691538,
+        "minus_constant": {
+         "family_mean": -0.10521513413423282,
+         "interval": [
+          -0.13732185886373635,
+          -0.07626054749001777
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.10855712563084628,
+         "interval": [
+          -0.1410753531111401,
+          -0.07958285412169017
+         ]
+        },
+        "ratio": 0.8507176637649536,
+        "residual_norm2_mean": 0.14163646697998047
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0033419914966134677,
+         "interval": [
+          0.0025143957019800245,
+          0.004187585664760836
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.16649057070414225
+       }
+      },
+      "target_norm2_mean": 0.16649057070414225
+     },
+     "lambda": 0.01675078561052799,
+     "map_effective_rank": {
+      "linear": 240.06409498057687,
+      "low_rank_16": 13.384571019981234,
+      "low_rank_4": 3.50530463386639,
+      "low_rank_8": 6.624336543625797
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "e0a55b1bee99b59d7a3ab1bea158f022aabec3dce116036963478d590d334b03",
+       "up": "eb68017a1dfb7ce4493d0a8efd07eb8424d550d08c5a97d1218656c57b98d2b1"
+      },
+      "low_rank_4": {
+       "down": "8b60292a2d04326f5afa171220d331246d617ae7ad606be739d75408fcaaf24b",
+       "up": "88f694a6840d3a7efcf9836bb0edb53bdb2e9da09cf95c5ef72058366666e609"
+      },
+      "low_rank_8": {
+       "down": "0c5bde5506d54917d547c9992f9876a5fa33ceef144c9a5bce0a6c866e3baefd",
+       "up": "d24ba916a3d372ba64de3767a54886d22c5ae1d19751333295e8751ca69db780"
+      }
+     }
+    },
+    "0.01": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0148762246891005,
+         "minus_zero": {
+          "family_mean": 0.01487622468910044,
+          "interval": [
+           0.008864011397248957,
+           0.022000426203149945
+          ]
+         },
+         "ratio": 1.0022268295288086,
+         "residual_norm2_mean": 0.13922745651668972
+        },
+        "linear": {
+         "family_mean_ratio": 7.49457236026437,
+         "minus_constant": {
+          "family_mean": 6.479696135575269,
+          "interval": [
+           4.204248236331422,
+           9.260906170329568
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 6.494572360264371,
+          "interval": [
+           4.213459726099444,
+           9.282690218337954
+          ]
+         },
+         "ratio": 2.621479034423828,
+         "residual_norm2_mean": 0.3641709221733941
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.6233538113832222,
+         "minus_constant": {
+          "family_mean": 0.6084775866941218,
+          "interval": [
+           0.4003569203079394,
+           0.8679573136526815
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.6233538113832223,
+          "interval": [
+           0.4101899109930557,
+           0.889131133139357
+          ]
+         },
+         "ratio": 1.1669691801071167,
+         "residual_norm2_mean": 0.16211314996083578
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.1561980514179149,
+         "minus_constant": {
+          "family_mean": 0.1413218267288143,
+          "interval": [
+           0.08247986209985748,
+           0.22016057830433097
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.15619805141791476,
+          "interval": [
+           0.09176425758249998,
+           0.2403442415237044
+          ]
+         },
+         "ratio": 1.0386935472488403,
+         "residual_norm2_mean": 0.14429333474900988
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.3073286491537894,
+         "minus_constant": {
+          "family_mean": 0.2924524244646887,
+          "interval": [
+           0.18675364254513588,
+           0.4215036155415659
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.3073286491537891,
+          "interval": [
+           0.19611207036551725,
+           0.4419552493719534
+          ]
+         },
+         "ratio": 1.0806770324707031,
+         "residual_norm2_mean": 0.150125609503852
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.01487622468910044,
+          "interval": [
+           -0.022000426203149945,
+           -0.008864011397248957
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.13891810841030544
+        }
+       },
+       "target_norm2_mean": 0.13891810841030544
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9974944223778215,
+         "minus_zero": {
+          "family_mean": -0.0025055776221786013,
+          "interval": [
+           -0.004657336204146252,
+           -2.9045251044774643e-05
+          ]
+         },
+         "ratio": 0.9966095685958862,
+         "residual_norm2_mean": 0.16104530643772436
+        },
+        "linear": {
+         "family_mean_ratio": 1.5700668612151263,
+         "minus_constant": {
+          "family_mean": 0.5725724388373047,
+          "interval": [
+           0.25727442368446257,
+           0.9282342902954467
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.5700668612151258,
+          "interval": [
+           0.2542768793276998,
+           0.9283117141634891
+          ]
+         },
+         "ratio": 1.2048075199127197,
+         "residual_norm2_mean": 0.19468868100965345
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 0.9977144218917643,
+         "minus_constant": {
+          "family_mean": 0.00021999951394311505,
+          "interval": [
+           -0.0747004793588794,
+           0.06539838938379691
+          ]
+         },
+         "minus_zero": {
+          "family_mean": -0.0022855781082354865,
+          "interval": [
+           -0.07864368603368203,
+           0.0638970820783129
+          ]
+         },
+         "ratio": 0.9167137742042542,
+         "residual_norm2_mean": 0.14813469551705025
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0036300421727777,
+         "minus_constant": {
+          "family_mean": 0.006135619794956181,
+          "interval": [
+           -0.015296045914021726,
+           0.019859153350003024
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.003630042172777579,
+          "interval": [
+           -0.019624007271205023,
+           0.01887104471673948
+          ]
+         },
+         "ratio": 0.9857609272003174,
+         "residual_norm2_mean": 0.15929224684431748
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.024246586436834,
+         "minus_constant": {
+          "family_mean": 0.026752164059012682,
+          "interval": [
+           -0.001988071726900709,
+           0.05256261064712181
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.02424658643683408,
+          "interval": [
+           -0.00511699748233389,
+           0.05157480307695375
+          ]
+         },
+         "ratio": 0.9955960512161255,
+         "residual_norm2_mean": 0.16088153220511772
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0025055776221786013,
+          "interval": [
+           2.9045251044774643e-05,
+           0.004657336204146252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.16159317944500898
+        }
+       },
+       "target_norm2_mean": 0.16159317944500898
+      }
+     },
+     "choice_value": 1.1657876177953117,
+     "constant_share_of_target_energy": 0.00388856349579105,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9966580085033867,
+        "minus_zero": {
+         "family_mean": -0.0033419914966134677,
+         "interval": [
+          -0.004187585664760836,
+          -0.0025143957019800245
+         ]
+        },
+        "ratio": 0.9961114525794983,
+        "residual_norm2_mean": 0.16584316889444986
+       },
+       "linear": {
+        "family_mean_ratio": 0.009120451568584906,
+        "minus_constant": {
+         "family_mean": -0.9875375569348015,
+         "interval": [
+          -0.9890467207403086,
+          -0.9859454067907932
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9908795484314151,
+         "interval": [
+          -0.9922946556368282,
+          -0.9892399566507838
+         ]
+        },
+        "ratio": 0.00616884883493185,
+        "residual_norm2_mean": 0.0010270551467935244
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8249463340100016,
+        "minus_constant": {
+         "family_mean": -0.17171167449338495,
+         "interval": [
+          -0.21243603134520733,
+          -0.13148933700158547
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.17505366598999847,
+         "interval": [
+          -0.21633083053198057,
+          -0.13457373572986636
+         ]
+        },
+        "ratio": 0.7484633326530457,
+        "residual_norm2_mean": 0.12461208502451579
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9447100767876464,
+        "minus_constant": {
+         "family_mean": -0.0519479317157402,
+         "interval": [
+          -0.07415784389590395,
+          -0.03181174459326829
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.055289923212353674,
+         "interval": [
+          -0.0780778917843625,
+          -0.0348300111395397
+         ]
+        },
+        "ratio": 0.9156087040901184,
+        "residual_norm2_mean": 0.1524402141571045
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8914487733278778,
+        "minus_constant": {
+         "family_mean": -0.10520923517550893,
+         "interval": [
+          -0.13726982297875498,
+          -0.0761984936023487
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1085512266721224,
+         "interval": [
+          -0.14098451540057635,
+          -0.07960478066070036
+         ]
+        },
+        "ratio": 0.8508531451225281,
+        "residual_norm2_mean": 0.14165902137756348
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0033419914966134677,
+         "interval": [
+          0.0025143957019800245,
+          0.004187585664760836
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.16649057070414225
+       }
+      },
+      "target_norm2_mean": 0.16649057070414225
+     },
+     "lambda": 0.1675078561052799,
+     "map_effective_rank": {
+      "linear": 259.09956905616923,
+      "low_rank_16": 13.692495059007122,
+      "low_rank_4": 3.4973174964786264,
+      "low_rank_8": 6.679300764014918
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "77c6439a72e55a240950fb9769626a8eb366a6175140b01ef6b1ef423873b6f0",
+       "up": "1298949d956241900816a1534d959105df8310532961936a3f8c9e6cb7677c21"
+      },
+      "low_rank_4": {
+       "down": "2fd00f69643e5f232bb065d3504f19d77b2d0cadf9c476884369857cdb9c7384",
+       "up": "9d13ba3e26e7072d2c1dbc5ae758aa745ca6a60adc1f57e0deb9930d2a184438"
+      },
+      "low_rank_8": {
+       "down": "d27ae1de04df12543b8c70680daae6ea2f5608d27e43878b13f6751644c83fa9",
+       "up": "47de2c16abcc2075acf4b7b748027f5b1fdace3c3e369ccf12228f960a307780"
+      }
+     }
+    }
+   },
+   "target_on_fit": {
+    "effective_rank": 233.76974349467443,
+    "energy_of_the_top_r_singular_directions": {
+     "1": 0.02762360069272833,
+     "16": 0.25182644633531903,
+     "2": 0.048244375717611754,
+     "32": 0.4027069766883371,
+     "4": 0.08446103397491922,
+     "64": 0.5916320949271981,
+     "8": 0.1492888881429944
+    },
+    "norm2_mean": 0.16649057566378253,
+    "positions": 960
+   }
+  },
+  {
+   "cal": {
+    "by_class": {
+     "first_response": 73,
+     "later_response": 219,
+     "prompt": 292
+    },
+    "by_direction": {
+     "my-zh": 288,
+     "zh-my": 296
+    },
+    "families": 32,
+    "families_by_direction": {
+     "my-zh": 26,
+     "zh-my": 31
+    },
+    "positions": 584,
+    "rows": 73
+   },
+   "chosen_ratio": 0.01,
+   "fit": {
+    "by_class": {
+     "first_response": 120,
+     "later_response": 360,
+     "prompt": 480
+    },
+    "by_direction": {
+     "my-zh": 464,
+     "zh-my": 496
+    },
+    "families": 84,
+    "families_by_direction": {
+     "my-zh": 56,
+     "zh-my": 56
+    },
+    "positions": 960,
+    "rows": 120
+   },
+   "layer": 8,
+   "ratios": {
+    "0.0001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016168322278856,
+         "minus_zero": {
+          "family_mean": 0.001616832227885505,
+          "interval": [
+           -0.001292007674806252,
+           0.005905949744476384
+          ]
+         },
+         "ratio": 0.9985390305519104,
+         "residual_norm2_mean": 0.2685800658331977
+        },
+        "linear": {
+         "family_mean_ratio": 2.858918596369129,
+         "minus_constant": {
+          "family_mean": 1.8573017641412433,
+          "interval": [
+           1.0244175571466023,
+           3.08802517610478
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.8589185963691284,
+          "interval": [
+           1.022734673768458,
+           3.093662703854483
+          ]
+         },
+         "ratio": 1.8095498085021973,
+         "residual_norm2_mean": 0.48672008514404297
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.19132245008213,
+         "minus_constant": {
+          "family_mean": 0.1897056178542445,
+          "interval": [
+           0.1109401021231396,
+           0.3128703670157062
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.19132245008213003,
+          "interval": [
+           0.1098629232362961,
+           0.3192473290815543
+          ]
+         },
+         "ratio": 1.0887603759765625,
+         "residual_norm2_mean": 0.2928471830156114
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0515586441917693,
+         "minus_constant": {
+          "family_mean": 0.049941811963883795,
+          "interval": [
+           0.0312760704334241,
+           0.0732613907037975
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.051558644191769296,
+          "interval": [
+           0.030959235311037534,
+           0.07896486552588619
+          ]
+         },
+         "ratio": 1.0302115678787231,
+         "residual_norm2_mean": 0.2770991325378418
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.1229106325116498,
+         "minus_constant": {
+          "family_mean": 0.12129380028376417,
+          "interval": [
+           0.062146929017011715,
+           0.21689381720735712
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.12291063251164965,
+          "interval": [
+           0.061360560087493014,
+           0.2231964670925474
+          ]
+         },
+         "ratio": 1.0538541078567505,
+         "residual_norm2_mean": 0.2834583388434516
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.001616832227885505,
+          "interval": [
+           -0.005905949744476384,
+           0.001292007674806252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.26897303263346356
+        }
+       },
+       "target_norm2_mean": 0.26897303263346356
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9999055008334615,
+         "minus_zero": {
+          "family_mean": -9.449916653853264e-05,
+          "interval": [
+           -0.0013063009213956135,
+           0.0012377509599065801
+          ]
+         },
+         "ratio": 0.9984111189842224,
+         "residual_norm2_mean": 0.2371292372007628
+        },
+        "linear": {
+         "family_mean_ratio": 2.094752806876802,
+         "minus_constant": {
+          "family_mean": 1.0948473060433406,
+          "interval": [
+           0.7004065394717625,
+           1.5138996891117291
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.0947528068768022,
+          "interval": [
+           0.6991916258684215,
+           1.5148201815820368
+          ]
+         },
+         "ratio": 1.5583653450012207,
+         "residual_norm2_mean": 0.3701220589715081
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1112084491830847,
+         "minus_constant": {
+          "family_mean": 0.11130294834962343,
+          "interval": [
+           0.047342213021624564,
+           0.16648414197975037
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1112084491830849,
+          "interval": [
+           0.046734158251011106,
+           0.16690065781448596
+          ]
+         },
+         "ratio": 1.0226110219955444,
+         "residual_norm2_mean": 0.24287687765585408
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0487097176933817,
+         "minus_constant": {
+          "family_mean": 0.048804216859920015,
+          "interval": [
+           0.02421930004916109,
+           0.07389382777239623
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.0487097176933815,
+          "interval": [
+           0.022888446293854243,
+           0.07497352920476358
+          ]
+         },
+         "ratio": 1.0146268606185913,
+         "residual_norm2_mean": 0.2409805864901156
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0698356282640136,
+         "minus_constant": {
+          "family_mean": 0.06993012743055198,
+          "interval": [
+           0.01900491719818282,
+           0.11131046279519703
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.06983562826401343,
+          "interval": [
+           0.017994987737918706,
+           0.1116489051494991
+          ]
+         },
+         "ratio": 1.0058377981185913,
+         "residual_norm2_mean": 0.23889312228640994
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 9.449916653853264e-05,
+          "interval": [
+           -0.0012377509599065801,
+           0.0013063009213956135
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.23750660870526288
+        }
+       },
+       "target_norm2_mean": 0.23750660870526288
+      }
+     },
+     "choice_value": 1.0963731303878317,
+     "constant_share_of_target_energy": 0.003394063550429559,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9970124879284119,
+        "minus_zero": {
+         "family_mean": -0.002987512071588237,
+         "interval": [
+          -0.00345467997440845,
+          -0.0024585417823240682
+         ]
+        },
+        "ratio": 0.9966059327125549,
+        "residual_norm2_mean": 0.2331992467244466
+       },
+       "linear": {
+        "family_mean_ratio": 1.5644409924735459e-06,
+        "minus_constant": {
+         "family_mean": -0.9970109234874192,
+         "interval": [
+          -0.9975396935434653,
+          -0.9965440607138613
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9999984355590076,
+         "interval": [
+          -0.9999988672153804,
+          -0.9999978708476254
+         ]
+        },
+        "ratio": 1.089147872335161e-06,
+        "residual_norm2_mean": 2.548534515274999e-07
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8595165684062354,
+        "minus_constant": {
+         "family_mean": -0.13749591952217644,
+         "interval": [
+          -0.18577886552598927,
+          -0.09657477755795826
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1404834315937647,
+         "interval": [
+          -0.1888771710744493,
+          -0.09930797546869742
+         ]
+        },
+        "ratio": 0.8000791072845459,
+        "residual_norm2_mean": 0.18721326192220053
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9546609529506789,
+        "minus_constant": {
+         "family_mean": -0.042351534977732995,
+         "interval": [
+          -0.07590251186988614,
+          -0.016611633247735364
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.04533904704932124,
+         "interval": [
+          -0.07883988141271693,
+          -0.019454786297241067
+         ]
+        },
+        "ratio": 0.9303447604179382,
+        "residual_norm2_mean": 0.2176945686340332
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.9179315776090617,
+        "minus_constant": {
+         "family_mean": -0.07908091031935001,
+         "interval": [
+          -0.12199907360624353,
+          -0.045790846994839436
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08206842239093823,
+         "interval": [
+          -0.12506463945758955,
+          -0.04872546442335572
+         ]
+        },
+        "ratio": 0.8820542097091675,
+        "residual_norm2_mean": 0.206394894917806
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.002987512071588237,
+         "interval": [
+          0.0024585417823240682,
+          0.00345467997440845
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.23399343490600585
+       }
+      },
+      "target_norm2_mean": 0.23399343490600585
+     },
+     "lambda": 0.0023442461654445096,
+     "map_effective_rank": {
+      "linear": 300.407490205438,
+      "low_rank_16": 14.988651892970555,
+      "low_rank_4": 3.928883681406945,
+      "low_rank_8": 7.6773538463368975
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "4dc1d68d182ce665487d6435333372ff912d23fc00749665c07b3a22921452a6",
+       "up": "c419d083256ed02cc37ca59dea27ec45345c4e47e4a9cfbe4755c45b79f6a60c"
+      },
+      "low_rank_4": {
+       "down": "e153e656b425cbb4bb2b11c3b49d2848c43e1e8e07464388e1bb051b036bc388",
+       "up": "dd2c16ec0ee3b0be87cfc560c8bf077f9bbb3eab03e64154be26240cbbc98e16"
+      },
+      "low_rank_8": {
+       "down": "087a3dbc7008511e54b488806c24ef754034561205ab5b59322f9d9a8bd13b0a",
+       "up": "b907289b7af2bae57ec63ae235df9baf4703f30447e22d7b79d8f31ff4aedade"
+      }
+     }
+    },
+    "0.001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016168322278856,
+         "minus_zero": {
+          "family_mean": 0.001616832227885505,
+          "interval": [
+           -0.001292007674806252,
+           0.005905949744476384
+          ]
+         },
+         "ratio": 0.9985390305519104,
+         "residual_norm2_mean": 0.2685800658331977
+        },
+        "linear": {
+         "family_mean_ratio": 2.811328479755137,
+         "minus_constant": {
+          "family_mean": 1.8097116475272506,
+          "interval": [
+           0.9981113390172847,
+           3.005475809100606
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.8113284797551363,
+          "interval": [
+           0.9967253422247009,
+           3.0111133368503085
+          ]
+         },
+         "ratio": 1.7893579006195068,
+         "residual_norm2_mean": 0.4812890158759223
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1887449957813883,
+         "minus_constant": {
+          "family_mean": 0.18712816355350256,
+          "interval": [
+           0.10955144249576812,
+           0.30809845063785857
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1887449957813881,
+          "interval": [
+           0.10860006540496035,
+           0.3144754127037067
+          ]
+         },
+         "ratio": 1.087568998336792,
+         "residual_norm2_mean": 0.2925267219543457
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0510843444694637,
+         "minus_constant": {
+          "family_mean": 0.049467512241578256,
+          "interval": [
+           0.03086596945725205,
+           0.07273319337192839
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.051084344469463756,
+          "interval": [
+           0.03042591538488828,
+           0.07845050981342896
+          ]
+         },
+         "ratio": 1.0298113822937012,
+         "residual_norm2_mean": 0.27699149979485405
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.1215494397517107,
+         "minus_constant": {
+          "family_mean": 0.11993260752382533,
+          "interval": [
+           0.06151656310243194,
+           0.21389737289388436
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1215494397517108,
+          "interval": [
+           0.060617723228843734,
+           0.22020364792832917
+          ]
+         },
+         "ratio": 1.0531823635101318,
+         "residual_norm2_mean": 0.28327764405144584
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.001616832227885505,
+          "interval": [
+           -0.005905949744476384,
+           0.001292007674806252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.26897303263346356
+        }
+       },
+       "target_norm2_mean": 0.26897303263346356
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9999055008334615,
+         "minus_zero": {
+          "family_mean": -9.449916653853264e-05,
+          "interval": [
+           -0.0013063009213956135,
+           0.0012377509599065801
+          ]
+         },
+         "ratio": 0.9984111189842224,
+         "residual_norm2_mean": 0.2371292372007628
+        },
+        "linear": {
+         "family_mean_ratio": 2.0679556507866805,
+         "minus_constant": {
+          "family_mean": 1.0680501499532193,
+          "interval": [
+           0.6802550453252617,
+           1.4783491823299966
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.0679556507866803,
+          "interval": [
+           0.6790618568946029,
+           1.4792696748003038
+          ]
+         },
+         "ratio": 1.5421613454818726,
+         "residual_norm2_mean": 0.36627351915514145
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1102776885475,
+         "minus_constant": {
+          "family_mean": 0.11037218771403869,
+          "interval": [
+           0.046470801481868336,
+           0.16573595386101492
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.11027768854750013,
+          "interval": [
+           0.04585083177200375,
+           0.16596418894350184
+          ]
+         },
+         "ratio": 1.0218572616577148,
+         "residual_norm2_mean": 0.24269784463418498
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0483493861419129,
+         "minus_constant": {
+          "family_mean": 0.0484438853084513,
+          "interval": [
+           0.023923347745940873,
+           0.07355083812591316
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.04834938614191277,
+          "interval": [
+           0.022612164884984142,
+           0.07456453349486106
+          ]
+         },
+         "ratio": 1.0143736600875854,
+         "residual_norm2_mean": 0.24092045345821897
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0692565694956924,
+         "minus_constant": {
+          "family_mean": 0.06935106866223086,
+          "interval": [
+           0.01840757736648362,
+           0.11072521863183707
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.06925656949569232,
+          "interval": [
+           0.017397647906219504,
+           0.1112214904432794
+          ]
+         },
+         "ratio": 1.0053738355636597,
+         "residual_norm2_mean": 0.23878293424039274
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 9.449916653853264e-05,
+          "interval": [
+           -0.0012377509599065801,
+           0.0013063009213956135
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.23750660870526288
+        }
+       },
+       "target_norm2_mean": 0.23750660870526288
+      }
+     },
+     "choice_value": 1.0954030046237015,
+     "constant_share_of_target_energy": 0.003394063550429559,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9970124879284119,
+        "minus_zero": {
+         "family_mean": -0.002987512071588237,
+         "interval": [
+          -0.00345467997440845,
+          -0.0024585417823240682
+         ]
+        },
+        "ratio": 0.9966059327125549,
+        "residual_norm2_mean": 0.2331992467244466
+       },
+       "linear": {
+        "family_mean_ratio": 3.3019129945691364e-05,
+        "minus_constant": {
+         "family_mean": -0.9969794687984661,
+         "interval": [
+          -0.9975092990199761,
+          -0.9965153481416288
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9999669808700544,
+         "interval": [
+          -0.9999737290803391,
+          -0.9999590421974867
+         ]
+        },
+        "ratio": 2.5314358936157078e-05,
+        "residual_norm2_mean": 5.923393958558639e-06
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8595161262270862,
+        "minus_constant": {
+         "family_mean": -0.13749636170132562,
+         "interval": [
+          -0.1857960065810065,
+          -0.09657664128373965
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.14048387377291383,
+         "interval": [
+          -0.1888797434133773,
+          -0.09931063191269567
+         ]
+        },
+        "ratio": 0.8000803589820862,
+        "residual_norm2_mean": 0.18721354802449544
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9546651902150989,
+        "minus_constant": {
+         "family_mean": -0.04234729771331272,
+         "interval": [
+          -0.07588499417556945,
+          -0.016609771396935934
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.04533480978490096,
+         "interval": [
+          -0.07883394811292126,
+          -0.019463661789940346
+         ]
+        },
+        "ratio": 0.9303451180458069,
+        "residual_norm2_mean": 0.2176946481068929
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.917926201927805,
+        "minus_constant": {
+         "family_mean": -0.0790862860006065,
+         "interval": [
+          -0.12198448043654721,
+          -0.045787522253015765
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08207379807219475,
+         "interval": [
+          -0.12506799911695116,
+          -0.04872308963022497
+         ]
+        },
+        "ratio": 0.88205486536026,
+        "residual_norm2_mean": 0.20639505386352539
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.002987512071588237,
+         "interval": [
+          0.0024585417823240682,
+          0.00345467997440845
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.23399343490600585
+       }
+      },
+      "target_norm2_mean": 0.23399343490600585
+     },
+     "lambda": 0.023442461654445093,
+     "map_effective_rank": {
+      "linear": 304.1265280813059,
+      "low_rank_16": 14.984288222652415,
+      "low_rank_4": 3.927680125726519,
+      "low_rank_8": 7.675876886998489
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "9f6625ec1383d7a4e8983484dd168ee4adb1e09dd8c77aada7a6dad423c6dd15",
+       "up": "3707b09d01af21f1eb76d56863f80c3aeb158ea6bd4b76db844deca4f0a74b59"
+      },
+      "low_rank_4": {
+       "down": "c34c260dd3f1769a6bf639d6f8910846c77dbe08d9c5895e200b397549c15b09",
+       "up": "321a00f78baf60a8a109489e64f00edacd0fef25331fbc3d172c522ed659a1ef"
+      },
+      "low_rank_8": {
+       "down": "a6c3b5af65357d98bd238443a7f5b6869d5f0b6b8711988a465d6d031ac98e2b",
+       "up": "bac22f77e14d3b0ee0d8435d0c4f82ea216ca7db3ac763c16b05e624efc1f204"
+      }
+     }
+    },
+    "0.01": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016168322278856,
+         "minus_zero": {
+          "family_mean": 0.001616832227885505,
+          "interval": [
+           -0.001292007674806252,
+           0.005905949744476384
+          ]
+         },
+         "ratio": 0.9985390305519104,
+         "residual_norm2_mean": 0.2685800658331977
+        },
+        "linear": {
+         "family_mean_ratio": 2.535289379705988,
+         "minus_constant": {
+          "family_mean": 1.533672547478102,
+          "interval": [
+           0.844682509226,
+           2.5427825238935005
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.5352893797059877,
+          "interval": [
+           0.8437880224208197,
+           2.5484200516432027
+          ]
+         },
+         "ratio": 1.6699100732803345,
+         "residual_norm2_mean": 0.4491607877943251
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1721646987091126,
+         "minus_constant": {
+          "family_mean": 0.17054786648122697,
+          "interval": [
+           0.10117986949575006,
+           0.2778253568185064
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1721646987091125,
+          "interval": [
+           0.10040754192015346,
+           0.2842023188843545
+          ]
+         },
+         "ratio": 1.0804617404937744,
+         "residual_norm2_mean": 0.29061505529615617
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0471824345817464,
+         "minus_constant": {
+          "family_mean": 0.04556560235386082,
+          "interval": [
+           0.028351581249333693,
+           0.06713185041029773
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.04718243458174632,
+          "interval": [
+           0.027739573792283145,
+           0.0717620515519042
+          ]
+         },
+         "ratio": 1.027546763420105,
+         "residual_norm2_mean": 0.2763823668162028
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.1116520079418426,
+         "minus_constant": {
+          "family_mean": 0.11003517571395717,
+          "interval": [
+           0.05696726268515089,
+           0.1944997918851765
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.11165200794184267,
+          "interval": [
+           0.05603718189223743,
+           0.20080606691962122
+          ]
+         },
+         "ratio": 1.0490360260009766,
+         "residual_norm2_mean": 0.28216240141126847
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.001616832227885505,
+          "interval": [
+           -0.005905949744476384,
+           0.001292007674806252
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.26897303263346356
+        }
+       },
+       "target_norm2_mean": 0.26897303263346356
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.9999055008334615,
+         "minus_zero": {
+          "family_mean": -9.449916653853264e-05,
+          "interval": [
+           -0.0013063009213956135,
+           0.0012377509599065801
+          ]
+         },
+         "ratio": 0.9984111189842224,
+         "residual_norm2_mean": 0.2371292372007628
+        },
+        "linear": {
+         "family_mean_ratio": 1.901041044915862,
+         "minus_constant": {
+          "family_mean": 0.9011355440824005,
+          "interval": [
+           0.5585347897147708,
+           1.2652262510820835
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.9010410449158616,
+          "interval": [
+           0.5573094048139274,
+           1.2662528769821495
+          ]
+         },
+         "ratio": 1.442963719367981,
+         "residual_norm2_mean": 0.34271343334301096
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1012972074236431,
+         "minus_constant": {
+          "family_mean": 0.1013917065901816,
+          "interval": [
+           0.039570388833886826,
+           0.15432859610924518
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1012972074236431,
+          "interval": [
+           0.03911009238107297,
+           0.15487016211267937
+          ]
+         },
+         "ratio": 1.0164529085159302,
+         "residual_norm2_mean": 0.24141427632924672
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0446987493324158,
+         "minus_constant": {
+          "family_mean": 0.04479324849895422,
+          "interval": [
+           0.021534942247110788,
+           0.06830013939123497
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.04469874933241568,
+          "interval": [
+           0.02038325949927049,
+           0.0694837901720546
+          ]
+         },
+         "ratio": 1.012484073638916,
+         "residual_norm2_mean": 0.24047165947991447
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0630576666420086,
+         "minus_constant": {
+          "family_mean": 0.06315216580854714,
+          "interval": [
+           0.013361564575183806,
+           0.10262725173516733
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.06305766664200863,
+          "interval": [
+           0.01218977477191134,
+           0.1032707525798874
+          ]
+         },
+         "ratio": 1.0015567541122437,
+         "residual_norm2_mean": 0.23787635081523173
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 9.449916653853264e-05,
+          "interval": [
+           -0.0012377509599065801,
+           0.0013063009213956135
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.23750660870526288
+        }
+       },
+       "target_norm2_mean": 0.23750660870526288
+      }
+     },
+     "choice_value": 1.0873548372919255,
+     "constant_share_of_target_energy": 0.003394063550429559,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9970124879284119,
+        "minus_zero": {
+         "family_mean": -0.002987512071588237,
+         "interval": [
+          -0.00345467997440845,
+          -0.0024585417823240682
+         ]
+        },
+        "ratio": 0.9966059327125549,
+        "residual_norm2_mean": 0.2331992467244466
+       },
+       "linear": {
+        "family_mean_ratio": 0.0017495005720487252,
+        "minus_constant": {
+         "family_mean": -0.9952629873563632,
+         "interval": [
+          -0.9958141206948391,
+          -0.9947498398153811
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9982504994279512,
+         "interval": [
+          -0.9985498929285422,
+          -0.9979205019246249
+         ]
+        },
+        "ratio": 0.001378171844407916,
+        "residual_norm2_mean": 0.00032248316953579587
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8595816135606592,
+        "minus_constant": {
+         "family_mean": -0.13743087436775264,
+         "interval": [
+          -0.18580942498242942,
+          -0.09652141179029335
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.14041838643934088,
+         "interval": [
+          -0.1888299841033762,
+          -0.09926620129793817
+         ]
+        },
+        "ratio": 0.8001591563224792,
+        "residual_norm2_mean": 0.18723198572794597
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9547276361085211,
+        "minus_constant": {
+         "family_mean": -0.04228485181989059,
+         "interval": [
+          -0.07555368054624946,
+          -0.016580698178204387
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.04527236389147883,
+         "interval": [
+          -0.07875270727272994,
+          -0.01952943346605119
+         ]
+        },
+        "ratio": 0.930370032787323,
+        "residual_norm2_mean": 0.21770048141479492
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.9179191981065141,
+        "minus_constant": {
+         "family_mean": -0.0790932898218976,
+         "interval": [
+          -0.12199732073406284,
+          -0.04574861399046458
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08208080189348584,
+         "interval": [
+          -0.12503339012725012,
+          -0.04869905747689858
+         ]
+        },
+        "ratio": 0.88210129737854,
+        "residual_norm2_mean": 0.20640590985616047
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.002987512071588237,
+         "interval": [
+          0.0024585417823240682,
+          0.00345467997440845
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.23399343490600585
+       }
+      },
+      "target_norm2_mean": 0.23399343490600585
+     },
+     "lambda": 0.23442461654445093,
+     "map_effective_rank": {
+      "linear": 326.0522419440344,
+      "low_rank_16": 14.963129484880078,
+      "low_rank_4": 3.917894952575496,
+      "low_rank_8": 7.664925057268842
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "ae1379590cd1cd1410911fff03fa7929ddd2da834effd7adb33e919aea05f131",
+       "up": "b11e7035f033a605f1cb9aab11afd17013a21a054123fb24273d93adf0dd3311"
+      },
+      "low_rank_4": {
+       "down": "90b72534b56a0d90395af669f6752ffcfac9e58dc5d874376c85e54f19d6e236",
+       "up": "ff5d93334240265d294b6001d386b0d17cc487713de1dfe63fc376ddda7e7bd5"
+      },
+      "low_rank_8": {
+       "down": "7b4637dacd36411531932844e7a022326cd155a7b5e0b8f04476911510b1d1dd",
+       "up": "d39032e232c06488eecd83cfb8a0a273371a7822a604a261a73bc51cd4fa81d1"
+      }
+     }
+    }
+   },
+   "target_on_fit": {
+    "effective_rank": 309.1352300670143,
+    "energy_of_the_top_r_singular_directions": {
+     "1": 0.025706354574299393,
+     "16": 0.19992096878858684,
+     "2": 0.04106939656581713,
+     "32": 0.32128299990003456,
+     "4": 0.06965527233811229,
+     "64": 0.4886590853376449,
+     "8": 0.11794586426205501
+    },
+    "norm2_mean": 0.23399343055328903,
+    "positions": 960
+   }
+  },
+  {
+   "cal": {
+    "by_class": {
+     "first_response": 73,
+     "later_response": 219,
+     "prompt": 292
+    },
+    "by_direction": {
+     "my-zh": 288,
+     "zh-my": 296
+    },
+    "families": 32,
+    "families_by_direction": {
+     "my-zh": 26,
+     "zh-my": 31
+    },
+    "positions": 584,
+    "rows": 73
+   },
+   "chosen_ratio": 0.01,
+   "fit": {
+    "by_class": {
+     "first_response": 120,
+     "later_response": 360,
+     "prompt": 480
+    },
+    "by_direction": {
+     "my-zh": 464,
+     "zh-my": 496
+    },
+    "families": 84,
+    "families_by_direction": {
+     "my-zh": 56,
+     "zh-my": 56
+    },
+    "positions": 960,
+    "rows": 120
+   },
+   "layer": 15,
+   "ratios": {
+    "0.0001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016909567326335,
+         "minus_zero": {
+          "family_mean": 0.0016909567326334623,
+          "interval": [
+           -0.00031860840296503104,
+           0.0037435847851654148
+          ]
+         },
+         "ratio": 0.9995290637016296,
+         "residual_norm2_mean": 0.37264617284138996
+        },
+        "linear": {
+         "family_mean_ratio": 2.1605463255986788,
+         "minus_constant": {
+          "family_mean": 1.1588553688660452,
+          "interval": [
+           0.9366662999004259,
+           1.4038612390878555
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.1605463255986788,
+          "interval": [
+           0.9359804121013545,
+           1.4078021005218357
+          ]
+         },
+         "ratio": 1.8854506015777588,
+         "residual_norm2_mean": 0.702937020195855
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1062107025731645,
+         "minus_constant": {
+          "family_mean": 0.10451974584053095,
+          "interval": [
+           0.08364057485702159,
+           0.12575273375330737
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.10621070257316444,
+          "interval": [
+           0.08379474303156696,
+           0.1293451378114333
+          ]
+         },
+         "ratio": 1.075644612312317,
+         "residual_norm2_mean": 0.40102370580037433
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.024561029076539,
+         "minus_constant": {
+          "family_mean": 0.022870072343905555,
+          "interval": [
+           0.018093693807115875,
+           0.028120026775052997
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.024561029076539016,
+          "interval": [
+           0.018768421249590158,
+           0.03073143638063775
+          ]
+         },
+         "ratio": 1.0175470113754272,
+         "residual_norm2_mean": 0.37936364279852974
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0554595294369944,
+         "minus_constant": {
+          "family_mean": 0.05376857270436109,
+          "interval": [
+           0.04368531808738031,
+           0.06371239292234526
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.05545952943699455,
+          "interval": [
+           0.04376331382530146,
+           0.06700524052840355
+          ]
+         },
+         "ratio": 1.040413498878479,
+         "residual_norm2_mean": 0.3878887759314643
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0016909567326334623,
+          "interval": [
+           -0.0037435847851654148,
+           0.00031860840296503104
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.37282175487942165
+        }
+       },
+       "target_norm2_mean": 0.37282175487942165
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.005100190232598,
+         "minus_zero": {
+          "family_mean": 0.0051001902325979506,
+          "interval": [
+           0.0026553000735315964,
+           0.007624007246038249
+          ]
+         },
+         "ratio": 1.0029175281524658,
+         "residual_norm2_mean": 0.24535947232633024
+        },
+        "linear": {
+         "family_mean_ratio": 2.4813557222964895,
+         "minus_constant": {
+          "family_mean": 1.4762555320638926,
+          "interval": [
+           1.2817548166856003,
+           1.6593868655777115
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.48135572229649,
+          "interval": [
+           1.2835587102217851,
+           1.6667209948776223
+          ]
+         },
+         "ratio": 2.310955286026001,
+         "residual_norm2_mean": 0.5653653015961518
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1407545603480913,
+         "minus_constant": {
+          "family_mean": 0.13565437011549314,
+          "interval": [
+           0.11822067129445855,
+           0.15422143716828124
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.14075456034809108,
+          "interval": [
+           0.12176984577327889,
+           0.1608991323415524
+          ]
+         },
+         "ratio": 1.1324325799942017,
+         "residual_norm2_mean": 0.2770447602143159
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0347436382172597,
+         "minus_constant": {
+          "family_mean": 0.029643447984661783,
+          "interval": [
+           0.023239267280670852,
+           0.03558573854516976
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.03474363821725973,
+          "interval": [
+           0.02697421630793941,
+           0.04202835154273449
+          ]
+         },
+         "ratio": 1.0296293497085571,
+         "residual_norm2_mean": 0.2518944095920872
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.08051289420632,
+         "minus_constant": {
+          "family_mean": 0.07541270397372184,
+          "interval": [
+           0.06365614001951848,
+           0.0880268619695798
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.08051289420631975,
+          "interval": [
+           0.06739988759973198,
+           0.09414502547166893
+          ]
+         },
+         "ratio": 1.0759278535842896,
+         "residual_norm2_mean": 0.26322112212309967
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0051001902325979506,
+          "interval": [
+           -0.007624007246038249,
+           -0.0026553000735315964
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.24464571153795397
+        }
+       },
+       "target_norm2_mean": 0.24464571153795397
+      }
+     },
+     "choice_value": 1.0679862118216572,
+     "constant_share_of_target_energy": 0.006429831856961693,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9942195334085061,
+        "minus_zero": {
+         "family_mean": -0.00578046659149374,
+         "interval": [
+          -0.0066349893218953055,
+          -0.0048126455076446
+         ]
+        },
+        "ratio": 0.9935701489448547,
+        "residual_norm2_mean": 0.4464536348978678
+       },
+       "linear": {
+        "family_mean_ratio": 2.595199323094358e-06,
+        "minus_constant": {
+         "family_mean": -0.9942169382091832,
+         "interval": [
+          -0.9951844576827571,
+          -0.9933622661329161
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.999997404800677,
+         "interval": [
+          -0.9999980702614327,
+          -0.999996651781101
+         ]
+        },
+        "ratio": 2.042708274530014e-06,
+        "residual_norm2_mean": 9.17876362412547e-07
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8039324179097035,
+        "minus_constant": {
+         "family_mean": -0.190287115498803,
+         "interval": [
+          -0.22524027829336407,
+          -0.15789603188500287
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.19606758209029676,
+         "interval": [
+          -0.23117204040950887,
+          -0.1629358895907556
+         ]
+        },
+        "ratio": 0.7594515085220337,
+        "residual_norm2_mean": 0.3412541071573893
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9059356528586152,
+        "minus_constant": {
+         "family_mean": -0.08828388054989118,
+         "interval": [
+          -0.119415324467448,
+          -0.060528021269579776
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.09406434714138492,
+         "interval": [
+          -0.12562431263979343,
+          -0.06653964367148693
+         ]
+        },
+        "ratio": 0.8882412314414978,
+        "residual_norm2_mean": 0.39912484486897787
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8652708125343125,
+        "minus_constant": {
+         "family_mean": -0.1289487208741935,
+         "interval": [
+          -0.15977499555032657,
+          -0.1002005750474797
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.13472918746568724,
+         "interval": [
+          -0.16563421474726372,
+          -0.1054624052698079
+         ]
+        },
+        "ratio": 0.8368378281593323,
+        "residual_norm2_mean": 0.37602710723876953
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.00578046659149374,
+         "interval": [
+          0.0048126455076446,
+          0.0066349893218953055
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.44934285481770836
+       }
+      },
+      "target_norm2_mean": 0.44934285481770836
+     },
+     "lambda": 0.003480878257765918,
+     "map_effective_rank": {
+      "linear": 334.1116959785952,
+      "low_rank_16": 13.55246721363711,
+      "low_rank_4": 3.4394809226906315,
+      "low_rank_8": 6.635016652179486
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "b62ec4533d863444aa2110cc64785a5b0118c6c9cae41aa05c8df9d815a4c231",
+       "up": "e8a71479d2a64f080f93f36ec4bce462035a576b5390b3e5e43a3af7e86d18f7"
+      },
+      "low_rank_4": {
+       "down": "9a5a77f36d8baf36c87af14287bab4c69e4a7f8326e84375e67d984aff52d41c",
+       "up": "394a6e26d0f80b67861276f01fd0ee2408d0102b8f897d451e07efb5cbb8e779"
+      },
+      "low_rank_8": {
+       "down": "043dfdfb602a5973192a663716973bff30344fde20e40acc486e5e455f7ebe95",
+       "up": "838f96fa190134d8cf4b53e50b636da8f3f9a374f08bb6741d210b0341741284"
+      }
+     }
+    },
+    "0.001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016909567326335,
+         "minus_zero": {
+          "family_mean": 0.0016909567326334623,
+          "interval": [
+           -0.00031860840296503104,
+           0.0037435847851654148
+          ]
+         },
+         "ratio": 0.9995290637016296,
+         "residual_norm2_mean": 0.37264617284138996
+        },
+        "linear": {
+         "family_mean_ratio": 2.135290272256542,
+         "minus_constant": {
+          "family_mean": 1.1335993155239084,
+          "interval": [
+           0.9170694213020645,
+           1.3735688160796695
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.1352902722565419,
+          "interval": [
+           0.91639711991697,
+           1.3775096775136495
+          ]
+         },
+         "ratio": 1.8656553030014038,
+         "residual_norm2_mean": 0.6955569055345323
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.103849408038199,
+         "minus_constant": {
+          "family_mean": 0.10215845130556565,
+          "interval": [
+           0.08177417095662332,
+           0.12246330045498825
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1038494080381991,
+          "interval": [
+           0.08192276688775772,
+           0.12666669159855665
+          ]
+         },
+         "ratio": 1.0740344524383545,
+         "residual_norm2_mean": 0.40042342080010307
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0238719332210555,
+         "minus_constant": {
+          "family_mean": 0.022180976488422027,
+          "interval": [
+           0.017496847388644612,
+           0.02738911612572402
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.023871933221055488,
+          "interval": [
+           0.018283450146999468,
+           0.029735233823950064
+          ]
+         },
+         "ratio": 1.016951322555542,
+         "residual_norm2_mean": 0.37914156913757324
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0540707318319644,
+         "minus_constant": {
+          "family_mean": 0.0523797750993308,
+          "interval": [
+           0.04278842090549645,
+           0.06195551763887108
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.054070731831964265,
+          "interval": [
+           0.04273608248738856,
+           0.0651570347860388
+          ]
+         },
+         "ratio": 1.0394426584243774,
+         "residual_norm2_mean": 0.38752685652838814
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0016909567326334623,
+          "interval": [
+           -0.0037435847851654148,
+           0.00031860840296503104
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.37282175487942165
+        }
+       },
+       "target_norm2_mean": 0.37282175487942165
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.005100190232598,
+         "minus_zero": {
+          "family_mean": 0.0051001902325979506,
+          "interval": [
+           0.0026553000735315964,
+           0.007624007246038249
+          ]
+         },
+         "ratio": 1.0029175281524658,
+         "residual_norm2_mean": 0.24535947232633024
+        },
+        "linear": {
+         "family_mean_ratio": 2.4514536330964516,
+         "minus_constant": {
+          "family_mean": 1.4463534428638545,
+          "interval": [
+           1.255501707706417,
+           1.6257796187293807
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.4514536330964523,
+          "interval": [
+           1.2572884449210546,
+           1.6328555411420465
+          ]
+         },
+         "ratio": 2.2850871086120605,
+         "residual_norm2_mean": 0.559036770382443
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1391518465126687,
+         "minus_constant": {
+          "family_mean": 0.13405165628007107,
+          "interval": [
+           0.1168515886020385,
+           0.15246675878198102
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.13915184651266901,
+          "interval": [
+           0.1206489867235322,
+           0.1590507622520801
+          ]
+         },
+         "ratio": 1.1312729120254517,
+         "residual_norm2_mean": 0.2767610807676573
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0341633956459702,
+         "minus_constant": {
+          "family_mean": 0.02906320541337208,
+          "interval": [
+           0.02286226699010671,
+           0.034873570549680155
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.034163395645970034,
+          "interval": [
+           0.026547992664335215,
+           0.04127035205055708
+          ]
+         },
+         "ratio": 1.0292766094207764,
+         "residual_norm2_mean": 0.2518081149539432
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0793761884238404,
+         "minus_constant": {
+          "family_mean": 0.0742759981912425,
+          "interval": [
+           0.06279232185430975,
+           0.08658983976078193
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.07937618842384046,
+          "interval": [
+           0.06673474350586098,
+           0.09292106318590146
+          ]
+         },
+         "ratio": 1.0752449035644531,
+         "residual_norm2_mean": 0.2630540486928579
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0051001902325979506,
+          "interval": [
+           -0.007624007246038249,
+           -0.0026553000735315964
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.24464571153795397
+        }
+       },
+       "target_norm2_mean": 0.24464571153795397
+      }
+     },
+     "choice_value": 1.0667234601279025,
+     "constant_share_of_target_energy": 0.006429831856961693,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9942195334085061,
+        "minus_zero": {
+         "family_mean": -0.00578046659149374,
+         "interval": [
+          -0.0066349893218953055,
+          -0.0048126455076446
+         ]
+        },
+        "ratio": 0.9935701489448547,
+        "residual_norm2_mean": 0.4464536348978678
+       },
+       "linear": {
+        "family_mean_ratio": 2.45767926638439e-05,
+        "minus_constant": {
+         "family_mean": -0.9941949566158426,
+         "interval": [
+          -0.995162584336956,
+          -0.993340057216911
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9999754232073362,
+         "interval": [
+          -0.99998447838568,
+          -0.9999619215644296
+         ]
+        },
+        "ratio": 1.8958260625367984e-05,
+        "residual_norm2_mean": 8.518759083623687e-06
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8039230144512489,
+        "minus_constant": {
+         "family_mean": -0.19029651895725735,
+         "interval": [
+          -0.22525936903586016,
+          -0.15792785924098918
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.19607698554875108,
+         "interval": [
+          -0.23119685683824892,
+          -0.16290839466897072
+         ]
+        },
+        "ratio": 0.7594527006149292,
+        "residual_norm2_mean": 0.3412546475728353
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9059325376714158,
+        "minus_constant": {
+         "family_mean": -0.08828699573709076,
+         "interval": [
+          -0.1194176551315153,
+          -0.06053344321645254
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.09406746232858451,
+         "interval": [
+          -0.12562566812411322,
+          -0.06654655092774475
+         ]
+        },
+        "ratio": 0.8882416486740112,
+        "residual_norm2_mean": 0.39912503560384116
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8652626227624589,
+        "minus_constant": {
+         "family_mean": -0.1289569106460474,
+         "interval": [
+          -0.1597907839482865,
+          -0.10020976496320429
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.13473737723754114,
+         "interval": [
+          -0.16567961061668476,
+          -0.10542052008980925
+         ]
+        },
+        "ratio": 0.8368386030197144,
+        "residual_norm2_mean": 0.3760274569193522
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.00578046659149374,
+         "interval": [
+          0.0048126455076446,
+          0.0066349893218953055
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.44934285481770836
+       }
+      },
+      "target_norm2_mean": 0.44934285481770836
+     },
+     "lambda": 0.03480878257765918,
+     "map_effective_rank": {
+      "linear": 335.31762637808714,
+      "low_rank_16": 13.535764858403459,
+      "low_rank_4": 3.4203030403930215,
+      "low_rank_8": 6.615938107902379
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "c50306f1166f2a394ffca715552082e7fba7e4383a2d87f8bf1935883919a2c4",
+       "up": "b927ed4a6ed0809834e8d9f34e840851992a8592516a786ee428ee4616df7e61"
+      },
+      "low_rank_4": {
+       "down": "33a9b6fea7288c28a81179d663d9c3ace1d2a4f1844db48d9d7d879c1945d22d",
+       "up": "2318f7969dbf4b5126530a483a03af594ccb0178a87a64bc6ee034fbeb66bceb"
+      },
+      "low_rank_8": {
+       "down": "4d321dfd611eab91b14a1c60b49076bdd2eafd73095c895da96ae4d056f8b302",
+       "up": "c0614949d81e44b28cd261a4d448b62795900cfd12ad2e28021df7ed9971bbe6"
+      }
+     }
+    },
+    "0.01": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0016909567326335,
+         "minus_zero": {
+          "family_mean": 0.0016909567326334623,
+          "interval": [
+           -0.00031860840296503104,
+           0.0037435847851654148
+          ]
+         },
+         "ratio": 0.9995290637016296,
+         "residual_norm2_mean": 0.37264617284138996
+        },
+        "linear": {
+         "family_mean_ratio": 2.037757519834668,
+         "minus_constant": {
+          "family_mean": 1.0360665631020345,
+          "interval": [
+           0.8375951917245679,
+           1.257582511758786
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.037757519834668,
+          "interval": [
+           0.8369038488860138,
+           1.2615233731927662
+          ]
+         },
+         "ratio": 1.7898144721984863,
+         "residual_norm2_mean": 0.6672817866007487
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.0961925319992751,
+         "minus_constant": {
+          "family_mean": 0.09450157526664163,
+          "interval": [
+           0.07563936898347157,
+           0.1137323004073069
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.09619253199927512,
+          "interval": [
+           0.07579832241807158,
+           0.11765536802484623
+          ]
+         },
+         "ratio": 1.0685222148895264,
+         "residual_norm2_mean": 0.3983683056301541
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0215771164355327,
+         "minus_constant": {
+          "family_mean": 0.019886159702899277,
+          "interval": [
+           0.015557620598472805,
+           0.024771095200496356
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.021577116435532742,
+          "interval": [
+           0.016360597085903823,
+           0.02707480636691931
+          ]
+         },
+         "ratio": 1.0151865482330322,
+         "residual_norm2_mean": 0.3784836398230659
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0492475343749879,
+         "minus_constant": {
+          "family_mean": 0.04755657764235451,
+          "interval": [
+           0.03870831835196861,
+           0.056522603946540684
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.04924753437498798,
+          "interval": [
+           0.038775727762912104,
+           0.059557992310711905
+          ]
+         },
+         "ratio": 1.0359501838684082,
+         "residual_norm2_mean": 0.38622474670410156
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0016909567326334623,
+          "interval": [
+           -0.0037435847851654148,
+           0.00031860840296503104
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.37282175487942165
+        }
+       },
+       "target_norm2_mean": 0.37282175487942165
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.005100190232598,
+         "minus_zero": {
+          "family_mean": 0.0051001902325979506,
+          "interval": [
+           0.0026553000735315964,
+           0.007624007246038249
+          ]
+         },
+         "ratio": 1.0029175281524658,
+         "residual_norm2_mean": 0.24535947232633024
+        },
+        "linear": {
+         "family_mean_ratio": 2.335096030177656,
+         "minus_constant": {
+          "family_mean": 1.3299958399450584,
+          "interval": [
+           1.1548148157973441,
+           1.4964191860447598
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.3350960301776564,
+          "interval": [
+           1.156601553011982,
+           1.5036457113580897
+          ]
+         },
+         "ratio": 2.182432174682617,
+         "residual_norm2_mean": 0.5339226593842378
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1308239730487364,
+         "minus_constant": {
+          "family_mean": 0.12572378281613847,
+          "interval": [
+           0.1091683846905709,
+           0.14287064589988038
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.13082397304873639,
+          "interval": [
+           0.11284942318279886,
+           0.1495115036036104
+          ]
+         },
+         "ratio": 1.1235359907150269,
+         "residual_norm2_mean": 0.27486826922442464
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0316581161975793,
+         "minus_constant": {
+          "family_mean": 0.026557925964981376,
+          "interval": [
+           0.0206394394133789,
+           0.032053675923593115
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.03165811619757933,
+          "interval": [
+           0.02452621123454414,
+           0.03819642841915453
+          ]
+         },
+         "ratio": 1.027051568031311,
+         "residual_norm2_mean": 0.2512637473441459
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0740543757524446,
+         "minus_constant": {
+          "family_mean": 0.06895418551984682,
+          "interval": [
+           0.05814341188159631,
+           0.0806507990027222
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.07405437575244475,
+          "interval": [
+           0.06192415441966596,
+           0.08724946666604537
+          ]
+         },
+         "ratio": 1.0705323219299316,
+         "residual_norm2_mean": 0.2619011337692673
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0051001902325979506,
+          "interval": [
+           -0.007624007246038249,
+           -0.0026553000735315964
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 0.24464571153795397
+        }
+       },
+       "target_norm2_mean": 0.24464571153795397
+      }
+     },
+     "choice_value": 1.0616509550637163,
+     "constant_share_of_target_energy": 0.006429831856961693,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9942195334085061,
+        "minus_zero": {
+         "family_mean": -0.00578046659149374,
+         "interval": [
+          -0.0066349893218953055,
+          -0.0048126455076446
+         ]
+        },
+        "ratio": 0.9935701489448547,
+        "residual_norm2_mean": 0.4464536348978678
+       },
+       "linear": {
+        "family_mean_ratio": 0.0008619508663222245,
+        "minus_constant": {
+         "family_mean": -0.9933575825421839,
+         "interval": [
+          -0.9943375210043459,
+          -0.9925276826548688
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.999138049133678,
+         "interval": [
+          -0.999278764403986,
+          -0.9989174250998463
+         ]
+        },
+        "ratio": 0.0007364794728346169,
+        "residual_norm2_mean": 0.00033093178644776343
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8038684391417774,
+        "minus_constant": {
+         "family_mean": -0.19035109426672875,
+         "interval": [
+          -0.22541613045660014,
+          -0.15786377317571632
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1961315608582225,
+         "interval": [
+          -0.23140780694861926,
+          -0.16258439169545508
+         ]
+        },
+        "ratio": 0.7595112323760986,
+        "residual_norm2_mean": 0.3412809371948242
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9059151352473371,
+        "minus_constant": {
+         "family_mean": -0.08830439816116915,
+         "interval": [
+          -0.11942844429446065,
+          -0.06057624295885193
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.09408486475266291,
+         "interval": [
+          -0.12562215671781984,
+          -0.0666020440713602
+         ]
+        },
+        "ratio": 0.888261079788208,
+        "residual_norm2_mean": 0.3991337776184082
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.8652074112737962,
+        "minus_constant": {
+         "family_mean": -0.12901212213470992,
+         "interval": [
+          -0.1598333413235178,
+          -0.10026315439586357
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.13479258872620367,
+         "interval": [
+          -0.1658378813736863,
+          -0.105071679594047
+         ]
+        },
+        "ratio": 0.836876630783081,
+        "residual_norm2_mean": 0.3760445276896159
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.00578046659149374,
+         "interval": [
+          0.0048126455076446,
+          0.0066349893218953055
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 0.44934285481770836
+       }
+      },
+      "target_norm2_mean": 0.44934285481770836
+     },
+     "lambda": 0.3480878257765918,
+     "map_effective_rank": {
+      "linear": 343.6465253581103,
+      "low_rank_16": 13.587944132716895,
+      "low_rank_4": 3.427107363609573,
+      "low_rank_8": 6.613678612142439
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "34034cc8b3fe3241082342e301b788c902de3739e0440a9ecb342fda51a696a0",
+       "up": "9cf00ad3b7409a683411a42a011edf36e3f69862ed254ad8c0bc2a4892641db6"
+      },
+      "low_rank_4": {
+       "down": "3351f955f851d2b5334157c3b505e91d744a92a82dfc00979512c4a7c97366d0",
+       "up": "b6c5bf81be33df5332db7746b260852f0822618a668339ab5cb476bd73545cfd"
+      },
+      "low_rank_8": {
+       "down": "64f011ed28cbdf02be06df311ed9deab09d142f256389d3241fd1ef37af38ef5",
+       "up": "94c61eb8632a5c0bfba85219829827cd670639da6d54829ddf33c72c000369ca"
+      }
+     }
+    }
+   },
+   "target_on_fit": {
+    "effective_rank": 308.9362989836713,
+    "energy_of_the_top_r_singular_directions": {
+     "1": 0.039536507065154824,
+     "16": 0.24054861499511537,
+     "2": 0.06863106278835962,
+     "32": 0.34842988728046853,
+     "4": 0.11175879351232297,
+     "64": 0.48701300867497554,
+     "8": 0.16316224332353144
+    },
+    "norm2_mean": 0.4493428499307958,
+    "positions": 960
+   }
+  },
+  {
+   "cal": {
+    "by_class": {
+     "first_response": 73,
+     "later_response": 219,
+     "prompt": 292
+    },
+    "by_direction": {
+     "my-zh": 288,
+     "zh-my": 296
+    },
+    "families": 32,
+    "families_by_direction": {
+     "my-zh": 26,
+     "zh-my": 31
+    },
+    "positions": 584,
+    "rows": 73
+   },
+   "chosen_ratio": 0.01,
+   "fit": {
+    "by_class": {
+     "first_response": 120,
+     "later_response": 360,
+     "prompt": 480
+    },
+    "by_direction": {
+     "my-zh": 464,
+     "zh-my": 496
+    },
+    "families": 84,
+    "families_by_direction": {
+     "my-zh": 56,
+     "zh-my": 56
+    },
+    "positions": 960,
+    "rows": 120
+   },
+   "layer": 31,
+   "ratios": {
+    "0.0001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.999058995817006,
+         "minus_zero": {
+          "family_mean": -0.0009410041829940233,
+          "interval": [
+           -0.002305796413599004,
+           0.000842159249967834
+          ]
+         },
+         "ratio": 0.9973753094673157,
+         "residual_norm2_mean": 3.2726061079237194
+        },
+        "linear": {
+         "family_mean_ratio": 2.157621668829404,
+         "minus_constant": {
+          "family_mean": 1.1585626730123983,
+          "interval": [
+           0.7769915137608239,
+           1.6998815513444667
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.157621668829404,
+          "interval": [
+           0.7747011075141321,
+           1.7007332550056922
+          ]
+         },
+         "ratio": 1.5717607736587524,
+         "residual_norm2_mean": 5.157290140787761
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1494405164002217,
+         "minus_constant": {
+          "family_mean": 0.1503815205832158,
+          "interval": [
+           0.06238000168127859,
+           0.24937211751778324
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1494405164002218,
+          "interval": [
+           0.060739636463619524,
+           0.25020288252891787
+          ]
+         },
+         "ratio": 0.9907487034797668,
+         "residual_norm2_mean": 3.2508627573649087
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.013234867449425,
+         "minus_constant": {
+          "family_mean": 0.014175871632418898,
+          "interval": [
+           -0.02613740088484087,
+           0.04939237874639416
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.013234867449424873,
+          "interval": [
+           -0.027996270991651882,
+           0.04972809430639207
+          ]
+         },
+         "ratio": 0.9374359846115112,
+         "residual_norm2_mean": 3.0759319729275174
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0659029085398837,
+         "minus_constant": {
+          "family_mean": 0.06684391272287767,
+          "interval": [
+           0.015819116089793646,
+           0.1185281829786596
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.06590290853988363,
+          "interval": [
+           0.013657519985400827,
+           0.1189278786465108
+          ]
+         },
+         "ratio": 0.9631518721580505,
+         "residual_norm2_mean": 3.1603113810221353
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0009410041829940233,
+          "interval": [
+           -0.000842159249967834,
+           0.002305796413599004
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 3.2812182108561196
+        }
+       },
+       "target_norm2_mean": 3.2812182108561196
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0015540854966647,
+         "minus_zero": {
+          "family_mean": 0.0015540854966647423,
+          "interval": [
+           0.000238259746887588,
+           0.002800827354552792
+          ]
+         },
+         "ratio": 1.0000895261764526,
+         "residual_norm2_mean": 1.4252643069705448
+        },
+        "linear": {
+         "family_mean_ratio": 2.716010406890177,
+         "minus_constant": {
+          "family_mean": 1.7144563213935122,
+          "interval": [
+           1.3625058376285226,
+           2.056210139410205
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.716010406890177,
+          "interval": [
+           1.362738135376949,
+           2.0584535378284667
+          ]
+         },
+         "ratio": 2.0649030208587646,
+         "residual_norm2_mean": 2.942769231023015
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.2143960199628412,
+         "minus_constant": {
+          "family_mean": 0.21284193446617652,
+          "interval": [
+           0.15076724180502818,
+           0.2693702091118681
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.21439601996284124,
+          "interval": [
+           0.15151239893679083,
+           0.2716788956500859
+          ]
+         },
+         "ratio": 1.1120866537094116,
+         "residual_norm2_mean": 1.5848755707611908
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0427839104739194,
+         "minus_constant": {
+          "family_mean": 0.04122982497725448,
+          "interval": [
+           0.033511886850209574,
+           0.04948516606452957
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.042783910473919225,
+          "interval": [
+           0.03443435104498727,
+           0.051695776136495175
+          ]
+         },
+         "ratio": 1.0294729471206665,
+         "residual_norm2_mean": 1.4671396822542757
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.1091053001124014,
+         "minus_constant": {
+          "family_mean": 0.10755121461573637,
+          "interval": [
+           0.08538218597428181,
+           0.13323003842361883
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.10910530011240113,
+          "interval": [
+           0.08588338976230797,
+           0.13572916007010105
+          ]
+         },
+         "ratio": 1.0733768939971924,
+         "residual_norm2_mean": 1.5297089654046137
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0015540854966647423,
+          "interval": [
+           -0.002800827354552792,
+           -0.000238259746887588
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 1.4251367723619617
+        }
+       },
+       "target_norm2_mean": 1.4251367723619617
+      }
+     },
+     "choice_value": 1.0875041043261424,
+     "constant_share_of_target_energy": 0.003991297940467907,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9973581411804175,
+        "minus_zero": {
+         "family_mean": -0.0026418588195828165,
+         "interval": [
+          -0.0033333276018302186,
+          -0.0019410762585584049
+         ]
+        },
+        "ratio": 0.9960087537765503,
+        "residual_norm2_mean": 1.7771695454915364
+       },
+       "linear": {
+        "family_mean_ratio": 2.661119320476087e-05,
+        "minus_constant": {
+         "family_mean": -0.9973315299872125,
+         "interval": [
+          -0.9980239343989973,
+          -0.996635168690063
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9999733888067952,
+         "interval": [
+          -0.9999893195071934,
+          -0.9999469927032655
+         ]
+        },
+        "ratio": 1.2221695214975625e-05,
+        "residual_norm2_mean": 2.180706166351835e-05
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8619972573047507,
+        "minus_constant": {
+         "family_mean": -0.1353608838756665,
+         "interval": [
+          -0.1828976873835084,
+          -0.0917347238313341
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1380027426952493,
+         "interval": [
+          -0.18596414263848793,
+          -0.0939412530508741
+         ]
+        },
+        "ratio": 0.7488958239555359,
+        "residual_norm2_mean": 1.3362481435139975
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9517637748113491,
+        "minus_constant": {
+         "family_mean": -0.04559436636906805,
+         "interval": [
+          -0.06841829541936294,
+          -0.027204531538504342
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.04823622518865088,
+         "interval": [
+          -0.07161144937365739,
+          -0.0294948260492001
+         ]
+        },
+        "ratio": 0.9045720100402832,
+        "residual_norm2_mean": 1.614019775390625
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.9194023507455453,
+        "minus_constant": {
+         "family_mean": -0.0779557904348717,
+         "interval": [
+          -0.1103504324445344,
+          -0.05213101669294809
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08059764925445455,
+         "interval": [
+          -0.11327612477116664,
+          -0.05454134644747211
+         ]
+        },
+        "ratio": 0.844289243221283,
+        "residual_norm2_mean": 1.506457773844401
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0026418588195828165,
+         "interval": [
+          0.0019410762585584049,
+          0.0033333276018302186
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 1.7842910766601563
+       }
+      },
+      "target_norm2_mean": 1.7842910766601563
+     },
+     "lambda": 0.00743781265843931,
+     "map_effective_rank": {
+      "linear": 222.46312105262763,
+      "low_rank_16": 14.748753968453705,
+      "low_rank_4": 3.617833017268155,
+      "low_rank_8": 7.499601862294218
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "51ae75fc07061292dd6b2a28aacaa4720473035f8d2b994465ff510d2618a274",
+       "up": "f35f689e87a843b18f0787e41623ac532c617b82f16c98408cf2a5708b512965"
+      },
+      "low_rank_4": {
+       "down": "9ea62d421ce9bd053af33d7c12aecf4a7eacea7ef30f1ed124acb74d1c70a2c9",
+       "up": "87dd26d9d20c69c89b2a8c1a6051ff9789e615bef45fce669e9280df0eca42b1"
+      },
+      "low_rank_8": {
+       "down": "c489954737fb9001b47d3389c2fd79e4432499b9ae20279ee3bdf51ff0971d7d",
+       "up": "3e179f5a909361e5ebf1cb12c199f1529663705f67b54da0e93b3d2496d61135"
+      }
+     }
+    },
+    "0.001": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.999058995817006,
+         "minus_zero": {
+          "family_mean": -0.0009410041829940233,
+          "interval": [
+           -0.002305796413599004,
+           0.000842159249967834
+          ]
+         },
+         "ratio": 0.9973753094673157,
+         "residual_norm2_mean": 3.2726061079237194
+        },
+        "linear": {
+         "family_mean_ratio": 2.0214329083910823,
+         "minus_constant": {
+          "family_mean": 1.0223739125740763,
+          "interval": [
+           0.6722575227635148,
+           1.5233583595260285
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.021432908391082,
+          "interval": [
+           0.6699936207993331,
+           1.5243720988396507
+          ]
+         },
+         "ratio": 1.486674427986145,
+         "residual_norm2_mean": 4.87810304429796
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.14442228762365,
+         "minus_constant": {
+          "family_mean": 0.14536329180664403,
+          "interval": [
+           0.059391642232233366,
+           0.24145389920583948
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.14442228762365003,
+          "interval": [
+           0.05665030766797579,
+           0.24227883287921545
+          ]
+         },
+         "ratio": 0.9879752397537231,
+         "residual_norm2_mean": 3.2417623731825085
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.012634597634607,
+         "minus_constant": {
+          "family_mean": 0.013575601817600915,
+          "interval": [
+           -0.026761248084800692,
+           0.049212799002751245
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.012634597634606892,
+          "interval": [
+           -0.0287735455106589,
+           0.04931989035276372
+          ]
+         },
+         "ratio": 0.9369176626205444,
+         "residual_norm2_mean": 3.074231253729926
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0633094832132306,
+         "minus_constant": {
+          "family_mean": 0.06425048739622459,
+          "interval": [
+           0.013703306949015491,
+           0.11541898149889311
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.06330948321323057,
+          "interval": [
+           0.011185843373375493,
+           0.11607270825355603
+          ]
+         },
+         "ratio": 0.9615924954414368,
+         "residual_norm2_mean": 3.155194812350803
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0009410041829940233,
+          "interval": [
+           -0.000842159249967834,
+           0.002305796413599004
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 3.2812182108561196
+        }
+       },
+       "target_norm2_mean": 3.2812182108561196
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0015540854966647,
+         "minus_zero": {
+          "family_mean": 0.0015540854966647423,
+          "interval": [
+           0.000238259746887588,
+           0.002800827354552792
+          ]
+         },
+         "ratio": 1.0000895261764526,
+         "residual_norm2_mean": 1.4252643069705448
+        },
+        "linear": {
+         "family_mean_ratio": 2.514894706201472,
+         "minus_constant": {
+          "family_mean": 1.5133406207048077,
+          "interval": [
+           1.2029939041729116,
+           1.8220829150708657
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.5148947062014722,
+          "interval": [
+           1.2032131373070114,
+           1.824776249204679
+          ]
+         },
+         "ratio": 1.932784914970398,
+         "residual_norm2_mean": 2.75448278478674
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.2100878080905066,
+         "minus_constant": {
+          "family_mean": 0.2085337225938422,
+          "interval": [
+           0.1464026925364809,
+           0.2659400871795922
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.21008780809050692,
+          "interval": [
+           0.1470785880855547,
+           0.2682487737178101
+          ]
+         },
+         "ratio": 1.1086279153823853,
+         "residual_norm2_mean": 1.579946466394373
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0417864644396115,
+         "minus_constant": {
+          "family_mean": 0.040232378942946866,
+          "interval": [
+           0.03221000951571284,
+           0.04902164541696051
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.0417864644396116,
+          "interval": [
+           0.03321291245265093,
+           0.05140364413276119
+          ]
+         },
+         "ratio": 1.0286083221435547,
+         "residual_norm2_mean": 1.4659075350374788
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.1062242128059818,
+         "minus_constant": {
+          "family_mean": 0.10467012730931675,
+          "interval": [
+           0.08221845419004774,
+           0.13085233232717666
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.1062242128059815,
+          "interval": [
+           0.08296330658894202,
+           0.13319730444586933
+          ]
+         },
+         "ratio": 1.0709048509597778,
+         "residual_norm2_mean": 1.5261859378299198
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0015540854966647423,
+          "interval": [
+           -0.002800827354552792,
+           -0.000238259746887588
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 1.4251367723619617
+        }
+       },
+       "target_norm2_mean": 1.4251367723619617
+      }
+     },
+     "choice_value": 1.0847668480096062,
+     "constant_share_of_target_energy": 0.003991297940467907,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9973581411804175,
+        "minus_zero": {
+         "family_mean": -0.0026418588195828165,
+         "interval": [
+          -0.0033333276018302186,
+          -0.0019410762585584049
+         ]
+        },
+        "ratio": 0.9960087537765503,
+        "residual_norm2_mean": 1.7771695454915364
+       },
+       "linear": {
+        "family_mean_ratio": 0.0002614724959373806,
+        "minus_constant": {
+         "family_mean": -0.9970966686844795,
+         "interval": [
+          -0.9977791759889869,
+          -0.9963905968363184
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9997385275040627,
+         "interval": [
+          -0.9998805140682077,
+          -0.9995654380478346
+         ]
+        },
+        "ratio": 0.00012612353020813316,
+        "residual_norm2_mean": 0.00022504109268387158
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8620112661055782,
+        "minus_constant": {
+         "family_mean": -0.13534687507483878,
+         "interval": [
+          -0.18291091805163312,
+          -0.09174877308019817
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.1379887338944216,
+         "interval": [
+          -0.18595359090595637,
+          -0.09395530229973816
+         ]
+        },
+        "ratio": 0.7488999366760254,
+        "residual_norm2_mean": 1.3362555185953775
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9517677256125726,
+        "minus_constant": {
+         "family_mean": -0.04559041556784452,
+         "interval": [
+          -0.06843227947057572,
+          -0.027199631572763575
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.04823227438742733,
+         "interval": [
+          -0.07160592206111493,
+          -0.02949037216940371
+         ]
+        },
+        "ratio": 0.9045733213424683,
+        "residual_norm2_mean": 1.6140220642089844
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.9193907236191399,
+        "minus_constant": {
+         "family_mean": -0.0779674175612772,
+         "interval": [
+          -0.11031088582654085,
+          -0.05216575927350533
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08060927638086006,
+         "interval": [
+          -0.11341449206309967,
+          -0.05453749987975002
+         ]
+        },
+        "ratio": 0.8442915081977844,
+        "residual_norm2_mean": 1.5064618428548178
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0026418588195828165,
+         "interval": [
+          0.0019410762585584049,
+          0.0033333276018302186
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 1.7842910766601563
+       }
+      },
+      "target_norm2_mean": 1.7842910766601563
+     },
+     "lambda": 0.0743781265843931,
+     "map_effective_rank": {
+      "linear": 288.38764772365,
+      "low_rank_16": 14.656355959102433,
+      "low_rank_4": 3.5509364063066657,
+      "low_rank_8": 7.431402830443701
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "28f9e9fc1766f48898ff7b6d6a533379d46f695b7f4ac68063ee716bb01b1d20",
+       "up": "5f235131ff34250d9163a7802fcf0e93e2b71560d5b2ac695970c6a08eea152a"
+      },
+      "low_rank_4": {
+       "down": "46b7dbe0d702c7e1deb7251f01b9d06874ff8f7a5eb70710df7bbd1200d77bd4",
+       "up": "47e5be6229bcaca678c9727af4984f6e81321a54557d75859b22240aca40a576"
+      },
+      "low_rank_8": {
+       "down": "37abfe18f6aebc998ef7dbb0d502dd086906b3a37d9af136246d2be16f57f52c",
+       "up": "a2a5084de515efa204c3be96b8d30aa77d235f30d81cb7dd294521a1c6ecd3f6"
+      }
+     }
+    },
+    "0.01": {
+     "cal_response": {
+      "my-zh": {
+       "families": 26,
+       "positions": 144,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 0.999058995817006,
+         "minus_zero": {
+          "family_mean": -0.0009410041829940233,
+          "interval": [
+           -0.002305796413599004,
+           0.000842159249967834
+          ]
+         },
+         "ratio": 0.9973753094673157,
+         "residual_norm2_mean": 3.2726061079237194
+        },
+        "linear": {
+         "family_mean_ratio": 1.9169501571397243,
+         "minus_constant": {
+          "family_mean": 0.9178911613227181,
+          "interval": [
+           0.5922379934715938,
+           1.384260595207835
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.9169501571397242,
+          "interval": [
+           0.5899088530604101,
+           1.3852922864315007
+          ]
+         },
+         "ratio": 1.4227498769760132,
+         "residual_norm2_mean": 4.668352762858073
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1308079187137556,
+         "minus_constant": {
+          "family_mean": 0.13174892289674955,
+          "interval": [
+           0.048828814386092295,
+           0.22057480875430147
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.13080791871375552,
+          "interval": [
+           0.046805184865258684,
+           0.2214105329331617
+          ]
+         },
+         "ratio": 0.9803217053413391,
+         "residual_norm2_mean": 3.216649373372396
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0101592048988586,
+         "minus_constant": {
+          "family_mean": 0.011100209081852544,
+          "interval": [
+           -0.028914265845395994,
+           0.0457432585729665
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.01015920489885852,
+          "interval": [
+           -0.030640924214360973,
+           0.04660242429974082
+          ]
+         },
+         "ratio": 0.935519278049469,
+         "residual_norm2_mean": 3.069642808702257
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0568762405022945,
+         "minus_constant": {
+          "family_mean": 0.057817244685288635,
+          "interval": [
+           0.008237738326400462,
+           0.10765618327685296
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.056876240502294624,
+          "interval": [
+           0.0059487024836818786,
+           0.10805102745917615
+          ]
+         },
+         "ratio": 0.9577443599700928,
+         "residual_norm2_mean": 3.142568164401584
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": 0.0009410041829940233,
+          "interval": [
+           -0.000842159249967834,
+           0.002305796413599004
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 3.2812182108561196
+        }
+       },
+       "target_norm2_mean": 3.2812182108561196
+      },
+      "zh-my": {
+       "families": 31,
+       "positions": 148,
+       "predictors": {
+        "constant": {
+         "family_mean_ratio": 1.0015540854966647,
+         "minus_zero": {
+          "family_mean": 0.0015540854966647423,
+          "interval": [
+           0.000238259746887588,
+           0.002800827354552792
+          ]
+         },
+         "ratio": 1.0000895261764526,
+         "residual_norm2_mean": 1.4252643069705448
+        },
+        "linear": {
+         "family_mean_ratio": 2.3604220184416467,
+         "minus_constant": {
+          "family_mean": 1.358867932944982,
+          "interval": [
+           1.077900683979076,
+           1.6397771000493124
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 1.3604220184416467,
+          "interval": [
+           1.0782005383244222,
+           1.6420516847309512
+          ]
+         },
+         "ratio": 1.832100749015808,
+         "residual_norm2_mean": 2.6109940812394425
+        },
+        "low_rank_16": {
+         "family_mean_ratio": 1.1961180785961936,
+         "minus_constant": {
+          "family_mean": 0.19456399309952868,
+          "interval": [
+           0.13615228022391632,
+           0.24916107735064294
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.19611807859619343,
+          "interval": [
+           0.13710154088085638,
+           0.25146494404560266
+          ]
+         },
+         "ratio": 1.1004736423492432,
+         "residual_norm2_mean": 1.5683254551243138
+        },
+        "low_rank_4": {
+         "family_mean_ratio": 1.0396568884115394,
+         "minus_constant": {
+          "family_mean": 0.038102802914874494,
+          "interval": [
+           0.030277094272918314,
+           0.04674961487930013
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.03965688841153924,
+          "interval": [
+           0.031268204920734156,
+           0.048990956013834686
+          ]
+         },
+         "ratio": 1.0270291566848755,
+         "residual_norm2_mean": 1.4636570698506124
+        },
+        "low_rank_8": {
+         "family_mean_ratio": 1.0981299941890708,
+         "minus_constant": {
+          "family_mean": 0.09657590869240602,
+          "interval": [
+           0.0761762370060003,
+           0.12065613267404328
+          ]
+         },
+         "minus_zero": {
+          "family_mean": 0.09812999418907078,
+          "interval": [
+           0.07681698504582515,
+           0.12283280164659952
+          ]
+         },
+         "ratio": 1.0649968385696411,
+         "residual_norm2_mean": 1.5177660761652767
+        },
+        "zero": {
+         "family_mean_ratio": 1.0,
+         "minus_constant": {
+          "family_mean": -0.0015540854966647423,
+          "interval": [
+           -0.002800827354552792,
+           -0.000238259746887588
+          ]
+         },
+         "ratio": 1.0,
+         "residual_norm2_mean": 1.4251367723619617
+        }
+       },
+       "target_norm2_mean": 1.4251367723619617
+      }
+     },
+     "choice_value": 1.0775031173456826,
+     "constant_share_of_target_energy": 0.003991297940467907,
+     "fit_all": {
+      "families": 84,
+      "positions": 960,
+      "predictors": {
+       "constant": {
+        "family_mean_ratio": 0.9973581411804175,
+        "minus_zero": {
+         "family_mean": -0.0026418588195828165,
+         "interval": [
+          -0.0033333276018302186,
+          -0.0019410762585584049
+         ]
+        },
+        "ratio": 0.9960087537765503,
+        "residual_norm2_mean": 1.7771695454915364
+       },
+       "linear": {
+        "family_mean_ratio": 0.0016979941813252731,
+        "minus_constant": {
+         "family_mean": -0.9956601469990917,
+         "interval": [
+          -0.9963334899066696,
+          -0.9950138376792457
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.9983020058186747,
+         "interval": [
+          -0.9986656643787486,
+          -0.9979343594703539
+         ]
+        },
+        "ratio": 0.0011077296221628785,
+        "residual_norm2_mean": 0.0019765121241410574
+       },
+       "low_rank_16": {
+        "family_mean_ratio": 0.8622256496250349,
+        "minus_constant": {
+         "family_mean": -0.13513249155538237,
+         "interval": [
+          -0.18276086392462246,
+          -0.09182069997009076
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.13777435037496522,
+         "interval": [
+          -0.18586668275082585,
+          -0.09402951048705213
+         ]
+        },
+        "ratio": 0.7490273714065552,
+        "residual_norm2_mean": 1.3364828745524089
+       },
+       "low_rank_4": {
+        "family_mean_ratio": 0.9518124423491374,
+        "minus_constant": {
+         "family_mean": -0.04554569883127984,
+         "interval": [
+          -0.06853529300431545,
+          -0.02718083535942883
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.048187557650862654,
+         "interval": [
+          -0.0715512281918543,
+          -0.029438124340691606
+         ]
+        },
+        "ratio": 0.9046004414558411,
+        "residual_norm2_mean": 1.614070510864258
+       },
+       "low_rank_8": {
+        "family_mean_ratio": 0.9193078950501291,
+        "minus_constant": {
+         "family_mean": -0.07805024613028791,
+         "interval": [
+          -0.10993968905445509,
+          -0.052457438173963825
+         ]
+        },
+        "minus_zero": {
+         "family_mean": -0.08069210494987071,
+         "interval": [
+          -0.11298393739912908,
+          -0.054442535970516806
+         ]
+        },
+        "ratio": 0.8443592190742493,
+        "residual_norm2_mean": 1.5065826416015624
+       },
+       "zero": {
+        "family_mean_ratio": 1.0,
+        "minus_constant": {
+         "family_mean": 0.0026418588195828165,
+         "interval": [
+          0.0019410762585584049,
+          0.0033333276018302186
+         ]
+        },
+        "ratio": 1.0,
+        "residual_norm2_mean": 1.7842910766601563
+       }
+      },
+      "target_norm2_mean": 1.7842910766601563
+     },
+     "lambda": 0.743781265843931,
+     "map_effective_rank": {
+      "linear": 299.039552585558,
+      "low_rank_16": 14.66729675975883,
+      "low_rank_4": 3.5420282325690535,
+      "low_rank_8": 7.424848686124095
+     },
+     "weights_sha256": {
+      "low_rank_16": {
+       "down": "984947245c03318b450db5b53d35e9f04f1edb5d3e796c03270a09d56ac25cc5",
+       "up": "69fb6b309db4b140dad64aef2a7794b263b1941e21e19d72b1993deb61ccf8d6"
+      },
+      "low_rank_4": {
+       "down": "675a8e87bdfeb0aa2a615b0c5d454e8d42ead66615b4bfec670c67360edbdc21",
+       "up": "af6e8db5cca98ea52f1559c36296fd3f634db3187313937dd16bac7eb1b86d1c"
+      },
+      "low_rank_8": {
+       "down": "3648d29d9264655778117019f98472c9da88af5f40076105e96d394bd1f64802",
+       "up": "a0d4196b444a1c65b4266712da4d1cddd6b29794c5d1c221a1e36031836ed6a0"
+      }
+     }
+    }
+   },
+   "target_on_fit": {
+    "effective_rank": 299.06534398352386,
+    "energy_of_the_top_r_singular_directions": {
+     "1": 0.029242191620687284,
+     "16": 0.25110466534310444,
+     "2": 0.05698118386630052,
+     "32": 0.37224644936861223,
+     "4": 0.09542817922650199,
+     "64": 0.5115991605302962,
+     "8": 0.15571103602746145
+    },
+    "norm2_mean": 1.7842911722582822,
+    "positions": 960
+   }
+  }
+ ],
+ "node": "D01",
+ "phase": "fit",
+ "positions": {
+  "cal": {
+   "by_class": {
+    "first_response": 73,
+    "later_response": 219,
+    "prompt": 292
+   },
+   "by_direction": {
+    "my-zh": 288,
+    "zh-my": 296
+   },
+   "families": 32,
+   "families_by_direction": {
+    "my-zh": 26,
+    "zh-my": 31
+   },
+   "positions": 584,
+   "rows": 73
+  },
+  "dev_probe": {
+   "by_class": {
+    "first_response": 63,
+    "later_response": 189,
+    "prompt": 252
+   },
+   "by_direction": {
+    "my-zh": 272,
+    "zh-my": 232
+   },
+   "families": 52,
+   "families_by_direction": {
+    "my-zh": 33,
+    "zh-my": 27
+   },
+   "positions": 504,
+   "rows": 63
+  },
+  "fit": {
+   "by_class": {
+    "first_response": 120,
+    "later_response": 360,
+    "prompt": 480
+   },
+   "by_direction": {
+    "my-zh": 464,
+    "zh-my": 496
+   },
+   "families": 84,
+   "families_by_direction": {
+    "my-zh": 56,
+    "zh-my": 56
+   },
+   "positions": 960,
+   "rows": 120
+  }
+ },
+ "promotion_eligible": false,
+ "registration": {
+  "anchors": {
+   "constant": "the mean difference of the fit positions, added at every position",
+   "linear": "the full ridge map of the chosen ratio (R32 I16: a ridge-fit linear update on identical student states)",
+   "zero": "no compensation: error ratio 1 by construction"
+  },
+  "candidate_rank": 8,
+  "choice": "the ridge ratio with the lowest mean over the two directions of the family-mean error ratio of the rank-8 map on the cal response positions; a tie goes to the larger ratio",
+  "error": "sum of squared residuals over sum of squared targets of a subset; the family mean is the unweighted mean of that ratio over semantic families",
+  "falsified": "a gain on the fit rows or at the prompt positions that is absent on the later response positions of a direction, or a loss there",
+  "features": "x only; no teacher mask, no answer, no future token",
+  "fit_positions": "all eight positions of every captured fit row",
+  "history": "R32 I16: a ridge-fit linear update left 9.89 and 10.14 percent error on its fit sources and 97.28 and 100.74 percent on its holdout sources; a fit gain means nothing without holdout families and a causal prefix dedup. The A02 split keeps every linked row in one group.",
+  "interval": {
+   "level": 0.95,
+   "resamples": 1000,
+   "seed": 20261218,
+   "unit": "semantic family"
+  },
+  "later_response": "the three response-predicting positions after the first one; a layer is judged there",
+  "layers": [
+   3,
+   8,
+   15,
+   31
+  ],
+  "map": "U (V x), V 2048 -> r and U r -> 2048, without an intercept, fitted by reduced-rank ridge regression",
+  "min_families": 20,
+  "neighbour_ranks": [
+   4,
+   16
+  ],
+  "neighbour_rule": "reported at the chosen ratio on every subset; never selected",
+  "no_scan": "no rank or ratio beyond the registered sets is tried",
+  "pass": "per layer, on the dev_probe later-response positions of unseen families: in each direction the family-mean error ratio of the rank-8 map is below that of the zero compensation and of the constant by at least the gain tolerance, the family interval of each paired difference lying below zero, with at least the minimum number of families; the prompt positions are at most 1 percent worse than zero; the mean perturbation of the near-zero positions is at most 1 percent",
+  "ridge_ratios": [
+   0.0001,
+   0.001,
+   0.01
+  ],
+  "storage": "float16: 2 x 2048 x r x 2 bytes per layer; rank 8 is 65,536 bytes a layer, 262,144 for four",
+  "target": "dr(x) = routed_T0(x) - routed_S0(x) on the S0 state x of the same layer; the shared-expert difference is accounted apart and is not fitted",
+  "tolerance": {
+   "capture_noise_ratio": 1e-06,
+   "gain_min": 0.001,
+   "near_zero_perturbation_max": 0.01,
+   "near_zero_rule": "a target norm below 0.001 of the student routed norm",
+   "prompt_worse_than_zero_max": 0.01
+  }
+ },
+ "schema": "R38-R8-D01-FIT-v1",
+ "seconds": 153.29823119599314,
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "written_at_utc": "2026-12-18T17:30:14Z"
+}
