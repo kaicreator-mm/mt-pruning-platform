@@ -1,0 +1,29 @@
+experiment_id: r38-r7-b01-same-state-20261218
+hypothesis: "On the state K64 presents to its MoE, a few deleted K128 experts carry a measurable part of the output K128 would compute, so that a validated swap or a routing bias restores that output"
+historical_basis: "The capability map of B01 (b01/capability-map-v1.md) describes routing mass and is not a causal measurement; the expert-level adapters F2, F3 and F4 failed their screens; the reading rule was frozen in README section 5 before the capture ran"
+code_commit: "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5 (capture and reading, both run by the queue)"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) as the student; 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 (native K128) as the teacher; no weight changed"
+data_identity: "A01 dataset v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878, the 256 planned training rows of the B02 plan; eight positions per row, four prompt and four response"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: none (the capture holds arrays, not a model)
+actual_generation: none
+positive_findings:
+  - "The routed sum of each layer is rebuilt to a relative gap of 0.0005 to 0.0007, so student and teacher are compared on one state"
+  - "The retained experts of K64 are the K128 originals in function: cosine 1.0 and relative difference 0.0 for every selected slot of the four layers"
+  - "Three reconstructions give the same error within 6e-8 in every split and direction (the student; the student routing the K128 originals; the K128 routing restricted to the retained experts): the routing of K64 is the routing of K128 restricted to the retained experts, and the whole difference of the routed sum is the contribution of the deleted experts"
+  - "Every layer proposes one validated swap and layer 31 one validated bias under the frozen rule, so B03 has a candidate to build"
+negative_findings:
+  - "On the state of K64 the routed sum differs from what K128 computes on the same state by 38 to 42 percent (relative error on 1,024 validation positions per layer: layer 3 0.4212, layer 8 0.3876, layer 15 0.4188, layer 31 0.3793)"
+  - "K128 puts 21 to 27 percent of its routing mass on experts K64 lacks, and 67 to 72 percent of its selections are retained experts"
+  - "The missing contribution is diffuse: allowing one deleted expert back lowers the validation error of its layer by at most 3.5 to 4.9 percent in my-zh, and 14 to 19 deleted experts per layer restore at least 1 percent in both directions"
+  - "A validated swap trades one retained expert for one deleted expert and lowers the same-state error of its layer by 2.2 to 4.6 percent (layer 3: slot 19, expert 39 for expert 4; layer 8: slot 27, expert 61 for expert 126; layer 15: slot 40, expert 83 for expert 28; layer 31: slot 21, expert 46 for expert 65); the model keeps 64 experts, so what the removed expert carried is lost"
+  - "Layer 31 holds two deleted experts with a zh-my-specific function: expert 48 restores 8.3 percent of the zh-my error on fit and 10.7 percent on validation against 1.0 percent of the my-zh error, expert 40 5.2 and 8.5 against 1.3; the frozen rule requires a gain in both directions, so neither is proposed, and no such expert exists in the other three layers"
+  - "A router bias passes the rule in one layer of four (layer 31: validation gain my-zh 0.0106, zh-my 0.0657); in layers 3 and 8 the greedy search ends with a negative validation gain, in layer 15 under the rule in my-zh"
+  - "The shared experts of K64 and K128 are not identical in any of the four layers (receipt flag); the reading compares the routed sum only"
+root_cause: "not a failure; the deficit of K64 on its own state is carried by the deleted experts together, with two zh-my-specific exceptions in layer 31"
+remaining_uncertainty: "The errors are local proxies on the state of K64 and the trajectory of the teacher was not recorded; whether the two swaps or the bias move translation quality is measured only by the native screen of B03"
+resource_usage: "capture 467.7 lease seconds (forward 410.0 s), peak 13,999 MiB allocated; reading about 30 single-thread CPU minutes, 4.3 GB, no lease"
+reuse_value: "docs/research/r38-r7/b01/same-state-v1-20261218.json is the frozen reading (sha256 3588bfac5d52e289437800fe7f57eaa70f7d5a1dbe3dbe056cdc776ba034f70a); candidate_build.py reads it"
+next_action: "b03-candidate-queue builds E1 (layer 31 slot 21: expert 46 replaced by expert 65; layer 15 slot 40: expert 83 replaced by expert 28) and B4 (layer 31, biases of slots 3 and 56 down by 0.02 and of slot 14 up by 0.04) and screens both against N0 on SCREEN-64"
+scope: R38_R7_DIAGNOSIS_NOT_A_QUALITY_RESULT
