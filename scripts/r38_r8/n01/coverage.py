@@ -132,9 +132,9 @@ class Pinned:
         if text not in self._tokens:
             spans = gm.grapheme_spans(text)
             encoded = self.tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
-            self._tokens[text] = [(low, high, token) for (low, high), token in zip(
-                token_ranges([(s, e) for _, s, e in spans], encoded['offset_mapping']),
-                encoded['input_ids']) if low is not None]
+            ranges = token_ranges(spans, encoded['offset_mapping'])
+            self._tokens[text] = [(span[0], span[1], token) for span, token in zip(ranges, encoded['input_ids'])
+                                  if span is not None]
         return self._tokens[text]
 
     def template(self, direction):

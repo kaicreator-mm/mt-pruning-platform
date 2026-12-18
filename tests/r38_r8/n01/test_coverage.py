@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -60,11 +61,26 @@ def toy_rows(group, pairs):
     return rows
 
 
+class Words:
+    """A tokenizer stand-in: every word and every run of spaces is one token, with its offsets."""
+
+    def __call__(self, text, add_special_tokens=False, return_offsets_mapping=True):
+        spans = [(m.start(), m.end()) for m in re.finditer(r'\s+|\S+', text)]
+        return {'offset_mapping': spans, 'input_ids': list(range(len(spans)))}
+
+
 class HelperTests(unittest.TestCase):
     def test_the_unit_range_of_every_token(self):
         spans = [('a', 0, 1), ('b', 1, 2), ('c', 2, 3)]
         self.assertEqual(n01.token_ranges(spans, [(0, 2), (2, 2), (2, 3), (3, 4), (0, 1), (1, 3)]),
                          [(0, 2), None, (2, 3), None, (0, 1), (1, 3)])
+
+    def test_the_pinned_segmenter_maps_tokens_to_units(self):
+        pinned = n01.Pinned.__new__(n01.Pinned)
+        pinned.tokenizer, pinned._tokens = Words(), {}
+        self.assertEqual(pinned.tokens('ab cd'), [(0, 1, 0), (1, 2, 2)])
+        self.assertEqual(pinned.tokens('ab cd  ef'), [(0, 1, 0), (1, 2, 2), (2, 3, 4)])
+        self.assertEqual(pinned.units('ab cd'), ('ab', 'cd'))
 
     def test_the_template_pieces(self):
         hits = n01.template_hits(Toy(), 'my-zh')
