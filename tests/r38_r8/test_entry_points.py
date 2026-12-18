@@ -34,6 +34,7 @@ ENTRIES = (
     'scripts/r38_r8/d01/proxy.py',
     'scripts/r38_r8/d02/routing.py',
     'scripts/r38_r8/d03/experts.py',
+    'scripts/r38_r8/b01/layer_map.py',
 )
 NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py')
 
@@ -43,6 +44,8 @@ QUEUE_COMMANDS = (
      '--phase gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-gradient-v1'),
     ('scripts/r38_r8/a02/gradient_worker.py',
      '--phase cal_gradient --version 1 --splits-sha256 %s --grouped' % ('a' * 64), 'r38-r8-a02-calgradient-v1'),
+    ('scripts/r38_r8/b01/layer_map.py', '--phase layer-map --version 1 --dataset-version 1 --grouped',
+     'r38-r8-b01-layermap-v1'),
 )
 
 
