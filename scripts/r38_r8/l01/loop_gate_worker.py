@@ -18,7 +18,7 @@ Phases, each one batch under the shared lease:
   train   GPU, one module (an arm and a gate). 32 updates, checkpoints at 8, 16 and 32, the
           fit probe and the cal rows at every checkpoint.
 
-  loop_worker.py controller|worker --source-commit SHA --phase check --version N [--dataset-version 1]
+  loop_gate_worker.py controller|worker --source-commit SHA --phase check --version N [--dataset-version 1]
 """
 import argparse
 import hashlib
@@ -374,7 +374,7 @@ def worker_train(args, out):
     def probe(step):
         fit, seen = read_losses(module, hidden, logits, probed, check), read_losses(module, hidden, logits, cal, check)
         return dict({'step': step, 'fit_probe_loss': sum(fit) / len(fit), 'cal_loss': sum(seen) / len(seen),
-                     'cal_loss_by_direction': by_direction(seen, cal),
+                     'cal_loss_by_direction': by_direction(seen, cal), 'fit_row_losses': fit, 'cal_row_losses': seen,
                      'parameter_change': parameter_change(module, initial)},
                     **residual_of(module, hidden, residual_rows, check))
 

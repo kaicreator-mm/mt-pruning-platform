@@ -153,7 +153,7 @@ class WorkerTests(unittest.TestCase):
     def setUpClass(cls):
         if not HAS_TORCH:
             raise unittest.SkipTest('the worker imports torch through the adapter')
-        spec = importlib.util.spec_from_file_location('_r8_l01_worker', str(ROOT / 'scripts/r38_r8/l01/loop_worker.py'))
+        spec = importlib.util.spec_from_file_location('_r8_l01_worker', str(ROOT / 'scripts/r38_r8/l01/loop_gate_worker.py'))
         cls.worker = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.worker)
 
