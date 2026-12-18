@@ -11,11 +11,12 @@
 #
 # Do not stop this unit while a controller is running: the lease wrapper is a child of this
 # unit, and killing it leaves a lease without a release record.
-# Usage: r7_b03_queue.sh SOURCE_DIR COMMIT [WAIT_UNIT] [VERSION] [TARGET] [READING_VERSION]
+# Usage: r7_b03_queue.sh SOURCE_DIR COMMIT [WAIT_UNIT] [VERSION] [TARGET] [READING_VERSION] [CAPTURE_COMMIT]
 #   VERSION numbers the candidate, native and derived batches (v1 stopped in the build on
-#   two bias steps over one row; v2 is the first GPU screen); READING_VERSION the capture.
+#   two bias steps over one row; v2 is the first GPU screen); READING_VERSION the capture;
+#   CAPTURE_COMMIT the commit of the capture a reading belongs to (default: COMMIT).
 set -u
-SRC="$1"; COMMIT="$2"; WAIT_UNIT="${3:-}"; VERSION="${4:-1}"; TARGET="${5:-both}"; READING="${6:-1}"
+SRC="$1"; COMMIT="$2"; WAIT_UNIT="${3:-}"; VERSION="${4:-1}"; TARGET="${5:-both}"; READING="${6:-1}"; CAPTURE="${7:-$COMMIT}"
 PANEL=1
 BASELINE=3
 PY=/usr/bin/python3
@@ -105,7 +106,7 @@ rm -f "$ROOT"/.r38-r7-*-"$$.stderr"
 if [ "$TARGET" = zh-my ] && [ ! -d "$ROOT/$DIRECTIONAL" ]; then
   log "directional reading $DIRECTIONAL (CPU)"
   CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 15 "$PYCPU" -I -B \
-    "$SRC/scripts/r38_r7/b01/same_state_direction.py" "$DIRECTIONAL" "$READING" "$COMMIT" \
+    "$SRC/scripts/r38_r7/b01/same_state_direction.py" "$DIRECTIONAL" "$READING" "$CAPTURE" \
     > "$ROOT/.r38-r7-b01-directional-$$.json"
   rc=$?
   tail -c 2000 "$ROOT/.r38-r7-b01-directional-$$.json"; rm -f "$ROOT/.r38-r7-b01-directional-$$.json"
@@ -114,7 +115,7 @@ fi
 if [ ! -f "$ROOT/$CANDIDATE/candidate.json" ]; then
   [ -e "$ROOT/$CANDIDATE" ] && { log "$CANDIDATE exists without candidate.json; needs a look"; exit 6; }
   log "build $CANDIDATE from the reading (CPU, TARGET $TARGET)"
-  nice -n 15 "$PYCPU" -I -B "$SRC/scripts/r38_r7/b03/candidate_build.py" "$CANDIDATE" "$READING" "$COMMIT" "$TARGET" \
+  nice -n 15 "$PYCPU" -I -B "$SRC/scripts/r38_r7/b03/candidate_build.py" "$CANDIDATE" "$READING" "$CAPTURE" "$TARGET" \
     > "$ROOT/.r38-r7-b03-build-$$.json"
   rc=$?
   cat "$ROOT/.r38-r7-b03-build-$$.json"; rm -f "$ROOT/.r38-r7-b03-build-$$.json"
