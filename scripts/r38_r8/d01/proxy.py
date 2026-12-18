@@ -11,6 +11,13 @@ The fit phase never touches a dev_probe position; the probe phase reads them onc
 result exists, and judges every layer there.
 
 The registration below was fixed before any dev_probe value was read (README D01-D04, rule 1).
+
+The probe was read twice. The first output (sha256 f92d5590ad5b8762c89a9e327f08c1327be5165a73df892d2e230cb7b6826619,
+kept on the host as r8-d01-probe-first) held ill-conditioned family ratios in cells where a
+family's only position has a zero target (the first-response cells of dev_probe): the ratio of a
+family is residual over target and that target was zero. A family floor was added (offline
+.FAMILY_FLOOR) and the probe was read again with the same maps, chosen before both reads. The
+judged later-response cells are the same in both outputs; the note is repeated in the result.
 """
 import argparse
 import datetime
@@ -73,6 +80,10 @@ REGISTRATION = {
                '97.28 and 100.74 percent on its holdout sources; a fit gain means nothing without holdout '
                'families and a causal prefix dedup. The A02 split keeps every linked row in one group.',
     'no_scan': 'no rank or ratio beyond the registered sets is tried'}
+NOTE = ('the dev_probe rows were read twice: the first output (sha256 f92d5590ad5b8762c89a9e327f08c1327be5165a73df892d2e230cb7b6826619, '
+        'kept on the host) held ill-conditioned family ratios where a family has a single position of zero target; '
+        'a family floor (%g of the energy of one mean position) was added and the rows were read again with the '
+        'same registered maps' % offline.FAMILY_FLOOR)
 
 
 def response_positions(facts, group, direction):
@@ -178,8 +189,9 @@ def verdict(result):
     for d in DIRECTIONS:
         later = result['dev_probe']['later_response:%s' % d]
         p = later['predictors']
-        row = {'families': later['families'], 'positions': later['positions']}
-        if later['families'] < offline.MIN_FAMILIES:
+        averaged = later.get('families_averaged', later['families'])
+        row = {'families': later['families'], 'families_averaged': averaged, 'positions': later['positions']}
+        if averaged < offline.MIN_FAMILIES:
             row['status'] = 'INSUFFICIENT_EVIDENCE'
         else:
             gain_zero = 1.0 - p['low_rank_%d' % PRIMARY]['family_mean_ratio']
@@ -289,6 +301,7 @@ def main():
                                l['verdict']['by_direction'][d].get('gain_vs_zero', float('nan')),
                                l['verdict']['by_direction'][d].get('gain_on_fit_later_response', float('nan')),
                                l['verdict']['by_direction'][d].get('gain_on_dev_probe_prompt', float('nan'))))
+    negative.append(NOTE)
     failed = [c['name'] for c in checks if not c['ok']]
     good = [str(l['layer']) for l in layers if l['verdict']['layer'] == 'GENERALIZES']
     result = {'schema': 'R38-R8-D01-PROXY-v1', 'node': 'D01', 'phase': 'probe', 'status': STATUS,
@@ -297,7 +310,7 @@ def main():
               'splits_sha256': offline.PUBLISHED_SPLITS_SHA256, 'registration': REGISTRATION, 'checks': checks,
               'checks_failed': failed, 'chosen': fit_result['chosen'],
               'positions': {g: offline.facts_summary(facts, g) for g in offline.GROUPS},
-              'layers': layers, 'generalizes': good,
+              'layers': layers, 'generalizes': good, 'note': NOTE,
               'fit_seconds': fit_result['seconds'], 'seconds': time.monotonic() - started,
               'positive_findings': positive, 'negative_findings': negative,
               'root_cause': ('not a failure: the rank-8 map beats the zero compensation and the constant on the '

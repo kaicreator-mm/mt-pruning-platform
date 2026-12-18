@@ -37,6 +37,7 @@ CLASSES = ('prompt', 'first_response', 'later_response')
 BOOTSTRAP = {'resamples': 1000, 'seed': 20261218, 'unit': 'semantic family', 'level': 0.95}
 MIN_FAMILIES = 20
 NEAR_ZERO = 1e-3                 # a target norm below this share of the student routed norm
+FAMILY_FLOOR = 1e-8              # a family target below this share of one mean position has no ratio
 CAPTURE_NOISE = 1e-6              # squared-error ratio of the float16 storage noise (A01 tolerance basis)
 PROMPT_KEYS = 'prompt', 'first_response', 'later_response'
 
@@ -75,12 +76,14 @@ def position_facts(meta, split, dataset):
 
 
 def load(layer, facts):
-    """x, the routed difference and the student routed output of one layer, beside the position facts."""
+    """x, the routed difference, the student routed output and the S0 routing of one layer, beside
+    the position facts."""
     state = capture.read_layer(layer)
     student = capture.student(state)
     target = capture.target(state)
     return {'layer': int(layer), 'x': state['f']['X'], 'student': student, 'dr': target - student,
-            'target': target, 'facts': facts, 'shared_dr': capture.delta_shared(state)}
+            'target': target, 'facts': facts, 'shared_dr': capture.delta_shared(state),
+            'weights': state['student_weights'], 'ids': state['student_ids']}
 
 
 def split_of():
@@ -154,11 +157,13 @@ def effective_rank(matrix):
 
 
 def family_values(residual, target, families):
-    """The error ratio of every family: sum of squared residuals over sum of squared targets."""
+    """The error ratio of every family: sum of squared residuals over sum of squared targets. A
+    family whose whole target in the subset is below FAMILY_FLOOR of the energy of one mean
+    position has no ratio and is left out (a position where the two models routed alike)."""
     unique, inverse = np.unique(families, return_inverse=True)
     resid = np.bincount(inverse, weights=(residual ** 2).sum(1), minlength=len(unique))
     total = np.bincount(inverse, weights=(target ** 2).sum(1), minlength=len(unique))
-    keep = total > 1e-30
+    keep = total >= FAMILY_FLOOR * max(float((target ** 2).sum()) / max(len(target), 1), 1e-300)
     return unique[keep], resid[keep] / total[keep]
 
 
@@ -187,6 +192,8 @@ def scores(y_true, predictions, idx, facts, references=('zero', 'constant')):
         resid = (value[idx] - target) if value is not None else target
         names, ratios = family_values(resid, target, families)
         table[name] = (names, ratios)
+        if name == 'zero' or 'families_averaged' not in out:
+            out['families_averaged'] = int(len(names))
         out['predictors'][name] = {
             'ratio': float((resid ** 2).sum() / total) if total > 0 else None,
             'family_mean_ratio': float(ratios.mean()), 'residual_norm2_mean': float((resid ** 2).sum()) / max(len(idx), 1)}
@@ -212,14 +219,15 @@ def near_zero(dr, student):
     return np.linalg.norm(dr, axis=1) < NEAR_ZERO * np.maximum(np.linalg.norm(student, axis=1), 1e-30)
 
 
-def by_subset(y_true, predictions, facts, group, directions=DIRECTIONS):
+def by_subset(y_true, predictions, facts, group, directions=DIRECTIONS, references=('zero', 'constant')):
     """scores for every direction and position class of one fit group, and for all its positions."""
     table = {}
     for cls in (None,) + CLASSES:
         for direction in (None,) + tuple(directions):
             idx = select(facts, group, cls, direction)
             if len(idx):
-                table['%s:%s' % (cls or 'all', direction or 'both')] = scores(y_true, predictions, idx, facts)
+                table['%s:%s' % (cls or 'all', direction or 'both')] = scores(
+                    y_true, predictions, idx, facts, references)
     return table
 
 

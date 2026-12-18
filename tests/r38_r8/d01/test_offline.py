@@ -82,7 +82,7 @@ class ErrorTableTests(unittest.TestCase):
         half = target / 2
         table = offline.scores(target, {'zero': None, 'half': half, 'perfect': target}, idx, f)
         p = table['predictors']
-        self.assertEqual((table['positions'], table['families']), (4, 3))
+        self.assertEqual((table['positions'], table['families'], table['families_averaged']), (4, 3, 2))
         self.assertEqual(p['zero']['family_mean_ratio'], 1.0)
         self.assertEqual(p['half']['ratio'], 0.25)
         self.assertEqual(p['half']['family_mean_ratio'], 0.25)
@@ -90,6 +90,18 @@ class ErrorTableTests(unittest.TestCase):
         self.assertEqual(p['half']['minus_zero']['family_mean'], -0.75)        # family c has no target and drops out
         self.assertIsNone(p['half']['minus_zero']['interval'])                 # two families only
         self.assertNotIn('minus_zero', p['zero'])
+
+    def test_a_family_whose_only_target_is_zero_has_no_ratio(self):
+        # a family of one position where the two models routed alike (norm 1e-7) must not average
+        target = np.array([[1.0, 1.0], [1e-7, 0.0], [2.0, 0.0]])
+        f = facts(['dev_probe'] * 3, ['a', 'b', 'c'], ['my-zh'] * 3, ['first_response'] * 3)
+        added = np.array([[0.0, 0.0], [0.01, 0.0], [0.0, 0.0]])
+        table = offline.scores(target, {'zero': None, 'added': target + added}, np.arange(3), f)
+        self.assertEqual((table['families'], table['families_averaged']), (3, 2))
+        self.assertEqual(table['predictors']['added']['family_mean_ratio'], 0.0)
+        self.assertEqual(table['predictors']['added']['minus_zero']['family_mean'], -1.0)
+        names, ratios = offline.family_values(added, target, f['family'])
+        self.assertEqual(names.tolist(), ['a', 'c'])
 
     def test_the_interval_brackets_the_mean_and_needs_families(self):
         values = np.random.default_rng(5).standard_normal(40)
