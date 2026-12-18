@@ -107,6 +107,8 @@ def derive(version, panel_version, baseline_version, source_commit):
                                                                   source_commit)
     result = {}
     for name in sorted(arms):
+        if name == 'S0':             # the A03 baseline is a control, never a screened arm
+            continue
         arm, step = parse_arm(name)
         if arm == 'F0':
             continue
