@@ -29,6 +29,7 @@ ENTRIES = (
     'scripts/r38_r8/r00/baseline.py',
     'scripts/r38_r8/a01/capture_audit.py',
     'scripts/r38_r8/a02/gradient_worker.py',
+    'scripts/r38_r8/a03/evaluation_freeze.py',
 )
 
 # (worker, controller arguments after the source commit, batch the controller reserves)
