@@ -184,7 +184,7 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(data, n01.table_bytes(second))
         self.assertEqual(hashlib.sha256(data).hexdigest(), hashlib.sha256(n01.table_bytes(second)).hexdigest())
         self.assertEqual(json.loads(data)[0]['key'], ['a'], 'a tuple key travels as a list')
-        self.assertEqual(n01.table_name('my-zh', 'token', 5, 0.8), 'my-zh-token-5-80.json')
+        self.assertEqual(n01.table_name('my-zh', 'token', 5, 0.8, 0.1), 'my-zh-token-5-80-010.json')
 
 
 class IndexTests(unittest.TestCase):
@@ -199,19 +199,22 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(index['counts']['grapheme'][('red',)], {('X1',): 6})
         self.assertEqual(index['occurrences']['grapheme'][('car',)], 6)
         self.assertEqual(index['counts']['phrase'][('red', 'car')], {('X1', 'X2'): 3})
-        self.assertEqual(index['counts']['token'][('red', 'car')], {(('red', 'car'), ('X1', 'X2')): 3})
-        self.assertEqual(index['counts']['token'][('blue',)], {((u'blue',), ('X3',)): 6})
-        self.assertEqual(index['counts']['token'][('zz',)], {}, 'a key that never occurs is no entry')
+        self.assertEqual(index['counts']['token'][('red', 'car')], {('X1', 'X2'): 3})
+        self.assertEqual(index['counts']['token'][('blue',)], {('X3',): 6})
+        self.assertNotIn(('zz',), index['counts']['token'], 'a key that never occurs is no entry')
         entries = n01.entries_of(index, 'grapheme')
         self.assertEqual((entries[('car',)]['support'], entries[('car',)]['dominance'],
                           entries[('car',)]['source_coverage'], entries[('car',)]['collision']), (6, 1.0, 1.0, False))
         hits = n01.template_hits(Toy(), 'my-zh')
-        self.assertEqual(len(n01.table_of(entries, 'grapheme', 3, 0.6, hits)), 4)
-        self.assertEqual(len(n01.table_of(entries, 'grapheme', 8, 0.6, hits)), 0)
+        self.assertEqual(len(n01.table_of(entries, 'grapheme', 3, 0.6, 0.25, hits)), 4)
+        self.assertEqual(len(n01.table_of(entries, 'grapheme', 8, 0.6, 0.25, hits)), 0)
         phrase = n01.entries_of(index, 'phrase')
-        self.assertEqual(sorted(n01.table_of(phrase, 'phrase', 3, 0.6, hits)), [('blue', 'bus'), ('blue', 'car'),
+        self.assertEqual(sorted(n01.table_of(phrase, 'phrase', 3, 0.6, 0.25, hits)), [('blue', 'bus'), ('blue', 'car'),
                                                                               ('red', 'bus'), ('red', 'car')])
-        self.assertEqual(n01.table_of(phrase, 'phrase', 5, 0.6, hits), {})
+        self.assertEqual(n01.table_of(phrase, 'phrase', 5, 0.6, 0.25, hits), {})
+        token = n01.entries_of(index, 'token')
+        self.assertEqual(token[('red', 'car')]['target_candidates'], [['X1', 'X2']])
+        self.assertEqual(len(n01.table_of(token, 'token', 3, 0.6, 0.25, hits)), 8, 'four units, four bigrams')
 
     def test_both_phases_on_the_toy_world(self):
         world = [('red car', 'X1 X2')] * 3 + [('blue car', 'X3 X2')] * 3 + [('red bus', 'X1 X4')] * 3 \
@@ -227,16 +230,23 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(report['cal']['my-zh']['grapheme']['closed_on_cal'], False)
             self.assertEqual(report['cal']['my-zh']['grapheme']['chosen']['entries'], 4)
             self.assertEqual(len(list((base / 'raw').iterdir())), len(n01.DIRECTIONS) * len(n01.KEY_TYPES)
-                             * len(n01.SUPPORTS) * len(n01.DOMINANCES))
+                             * len(n01.SUPPORTS) * len(n01.DOMINANCES) * len(n01.OCCURRENCES))
             self.assertNotIn('X1', json.dumps(report), 'no raw phrase is published')
             digest = hashlib.sha256((base / 'fit.json').read_bytes()).hexdigest()
             result = n01.probe_phase(argparse.Namespace(**common, fit=digest), groups, {}, 'd' * 64, Toy())
             self.assertEqual(result['status'], 'N01_RETRIEVAL_GAIN_VERIFIED')
             self.assertEqual(result['open_directions'], list(n01.DIRECTIONS))
             self.assertTrue(all(c['ok'] for c in result['checks']), result['checks'])
+            verdicts = {k: [result['cells'][d][k]['verdict'] for d in n01.DIRECTIONS] for k in n01.KEY_TYPES}
+            self.assertEqual(verdicts['grapheme'], [n01.VERIFIED] * 2)
+            self.assertEqual(verdicts['token'], [n01.VERIFIED] * 2, 'the token family holds a real sense')
+            self.assertEqual(verdicts['phrase'], [n01.CLOSED] * 2, 'twelve candidates are below the gate of twenty')
+            self.assertEqual(result['cells']['my-zh']['token']['matched']['occurrence_rate'], 1.0)
             cell = result['cells']['my-zh']['grapheme']
             self.assertEqual((cell['verdict'], cell['zero_trigger']['rows'], cell['insufficient_coverage']['rows']),
                              (n01.VERIFIED, 0, 0))
+            self.assertEqual((cell['support'], cell['dominance'], cell['occurrence']), (5, 0.95, 0.25),
+                             'ties among passing points go to the higher dominance, then the higher support')
             self.assertEqual((cell['template_control']['candidates_before_removal'],
                               cell['template_control']['candidates_after_removal']), (0, 0))
             self.assertAlmostEqual(cell['advantage'], 0.75)

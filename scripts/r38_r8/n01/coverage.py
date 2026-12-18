@@ -46,7 +46,7 @@ KEY_TYPES = ('token', 'grapheme', 'phrase')
 MAX_TOKENS = 3
 MAX_UNITS = gm.MAX_UNITS
 SUPPORTS, DOMINANCES = (3, 5, 8), (0.60, 0.80, 0.95)
-MIN_SOURCE_OCCURRENCE = gm.MIN_SOURCE_OCCURRENCE
+OCCURRENCES = (0.25, 0.10, 0.03)             # the R6.1 share first; the grid is chosen on cal
 GATE = {'sentences': gm.MIN_MATCHED_SENTENCES, 'candidates': gm.MIN_TABLE_ENTRIES,
         'occurrence': gm.MIN_MATCHED_OCCURRENCE, 'advantage': gm.MIN_MATCHED_ADVANTAGE,
         'coverage': gm.MIN_SOURCE_COVERAGE}
@@ -67,8 +67,10 @@ REGISTRATION = {
     'sense': 'one target phrase of one to four units; a key holds its dominant sense',
     'template': 'a key that occurs in the rendered chat template of its direction is removed, and so is '
                 'a sense that occurs in that template',
-    'grid': {'support': list(SUPPORTS), 'dominance': list(DOMINANCES),
-             'min_source_occurrence': MIN_SOURCE_OCCURRENCE},
+    'grid': {'support': list(SUPPORTS), 'dominance': list(DOMINANCES), 'min_source_occurrence': list(OCCURRENCES)},
+    'grid_note': 'the first registration held the R6.1 occurrence share of 0.25 fixed; its cal reading showed that '
+                 'share to be the binding constraint on coverage (five entries, one percent of the source units), '
+                 'so the share became the third dimension of the grid. No dev_probe row had been read',
     'objective': 'on the cal rows: among the grid points that pass the gate, the largest advantage of sense '
                  'accuracy over the unrelated source; ties go to the higher dominance, then the higher '
                  'support; a family with no passing point carries its best point to the reading and is '
@@ -202,9 +204,11 @@ def extract_all(rows, segment):
                         or any(not low <= a < high for j in range(*span) for a in to_source[j])
                         or not gm.content(source[low:high]) or not gm.content(target[span[0]:span[1]])):
                     continue
-                counts['token'][key][(source[low:high], target[span[0]:span[1]])] += 1
+                counts['token'][key][target[span[0]:span[1]]] += 1
     return {'pairs': len(pairs), 'forward': forward_summary, 'reverse': backward_summary,
-            'counts': counts, 'occurrences': occurrences, 'reverse_counts': reverse}
+            'counts': {kind: dict(found) for kind, found in counts.items()},
+            'occurrences': {kind: dict(found) for kind, found in occurrences.items()},
+            'reverse_counts': reverse}
 
 
 def entry(key, candidates, reverse, occurrence):
@@ -223,18 +227,18 @@ def entry(key, candidates, reverse, occurrence):
 
 def entries_of(index, kind):
     return {key: entry(key, candidates, index['reverse_counts'], index['occurrences'][kind][key])
-            for key, candidates in index['counts'][kind].items()}
+            for key, candidates in index['counts'][kind].items() if candidates}
 
 
-def admitted(item, support, dominance):
+def admitted(item, support, dominance, occurrence):
     return item['support'] >= support and item['dominance'] >= dominance \
-        and item['source_coverage'] >= MIN_SOURCE_OCCURRENCE
+        and item['source_coverage'] >= occurrence
 
 
-def table_of(entries, kind, support, dominance, hits):
+def table_of(entries, kind, support, dominance, occurrence, hits):
     """The admitted keys under one grid point: support, dominance, source occurrence, template."""
     return {key: item for key, item in entries.items()
-            if admitted(item, support, dominance)
+            if admitted(item, support, dominance, occurrence)
             and not is_template(kind, key, item['target_candidates'][0], hits)}
 
 
@@ -244,8 +248,8 @@ def table_bytes(table):
     return json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
 
-def table_name(direction, kind, support, dominance):
-    return '%s-%s-%d-%02d.json' % (direction, kind, support, round(dominance * 100))
+def table_name(direction, kind, support, dominance, occurrence):
+    return '%s-%s-%d-%02d-%03d.json' % (direction, kind, support, round(dominance * 100), round(occurrence * 100))
 
 
 def select(kind, text, table, segment):
@@ -401,7 +405,7 @@ def interval(records, spec=BOOTSTRAP):
 def brief(point):
     summary = point['summary']
     return {'support': point['support'], 'dominance': point['dominance'], 'entries': point['entries'],
-            'sha256': point['sha256'], 'advantage': summary['advantage'],
+            'occurrence': point['occurrence'], 'sha256': point['sha256'], 'advantage': summary['advantage'],
             'occurrence_rate': summary['matched']['occurrence_rate'],
             'unrelated_rate': summary['unrelated']['occurrence_rate'],
             'sentences_with_candidates': summary['matched']['sentences_with_candidates'],
@@ -446,14 +450,15 @@ def fit_phase(args, groups, manifest, digest, segment):
             points = []
             for dominance in DOMINANCES:
                 for support in SUPPORTS:
-                    table = table_of(entries, kind, support, dominance, hits)
-                    data = table_bytes(table)
-                    with (raw / table_name(direction, kind, support, dominance)).open('xb') as handle:
-                        handle.write(data)
-                    summary = summarize(reading(cal, table, kind, segment, control))
-                    points.append({'support': support, 'dominance': dominance, 'entries': len(table),
-                                   'sha256': hashlib.sha256(data).hexdigest(), 'summary': summary,
-                                   'failed': failed(summary)})
+                    for occurrence in OCCURRENCES:
+                        table = table_of(entries, kind, support, dominance, occurrence, hits)
+                        data = table_bytes(table)
+                        with (raw / table_name(direction, kind, support, dominance, occurrence)).open('xb') as handle:
+                            handle.write(data)
+                        summary = summarize(reading(cal, table, kind, segment, control))
+                        points.append({'support': support, 'dominance': dominance, 'occurrence': occurrence,
+                                       'entries': len(table), 'sha256': hashlib.sha256(data).hexdigest(),
+                                       'summary': summary, 'failed': failed(summary)})
             best, closed = choose(points)
             facts['families'][kind] = {'extracted_keys': len(entries), 'keys_with_support': len(supported),
                                        'template_keys_removed': removed,
@@ -492,15 +497,16 @@ def probe_phase(args, groups, manifest, digest, segment):
             closed = frozen['cal'][direction][kind]['closed_on_cal']
             chosen = frozen['cal'][direction][kind]['chosen']
             entries = entries_of(index, kind)
-            table = table_of(entries, kind, chosen['support'], chosen['dominance'], hits)
-            stored = (raw / table_name(direction, kind, chosen['support'], chosen['dominance'])).read_bytes()
+            table = table_of(entries, kind, chosen['support'], chosen['dominance'], chosen['occurrence'], hits)
+            stored = (raw / table_name(direction, kind, chosen['support'], chosen['dominance'],
+                                       chosen['occurrence'])).read_bytes()
             reproduced = (hashlib.sha256(table_bytes(table)).hexdigest() == chosen['sha256']
                           == hashlib.sha256(stored).hexdigest())
             if not reproduced:
                 problems.append('%s %s: the fit rows do not reproduce the frozen table' % (direction, kind))
             template = segment.template(direction)
             unfiltered = {key: item for key, item in entries.items()
-                          if admitted(item, chosen['support'], chosen['dominance'])}
+                          if admitted(item, chosen['support'], chosen['dominance'], chosen['occurrence'])}
             records = reading(dev, table, kind, segment, control)
             summary = summarize(records, with_keys=True)
             summary['template_control'] = {
@@ -510,6 +516,7 @@ def probe_phase(args, groups, manifest, digest, segment):
             miss = failed(summary) + (['template'] if summary['template_control']['candidates_after_removal'] else [])
             verdict = CLOSED if closed else VERIFIED if not miss and summary['interval']['lower'] > 0 else NO_GAIN
             probe[direction][kind] = dict({'support': chosen['support'], 'dominance': chosen['dominance'],
+                                           'occurrence': chosen['occurrence'],
                                            'entries': len(table), 'sha256': chosen['sha256'],
                                            'frozen_table_reproduced': reproduced, 'closed_on_cal': closed,
                                            'cal': chosen, 'verdict': verdict}, **summary)
@@ -549,10 +556,11 @@ def cells_order():
 def findings(record):
     """The findings of the reading, one line per cell, and what follows for N02."""
     cells = record['cells']
-    line = lambda d, k: ('%s %s (support %d, dominance %.2f, %d entries): sense accuracy %.3f against %.3f '
-                         'for the unrelated source, %d of %d rows trigger, source coverage %.3f, family '
-                         'bootstrap [%.3f, %.3f], %s' % (
-                             d, k, cells[d][k]['support'], cells[d][k]['dominance'], cells[d][k]['entries'],
+    line = lambda d, k: ('%s %s (support %d, dominance %.2f, occurrence %.2f, %d entries): sense accuracy '
+                         '%.3f against %.3f for the unrelated source, %d of %d rows trigger, source coverage '
+                         '%.3f, family bootstrap [%.3f, %.3f], %s' % (
+                             d, k, cells[d][k]['support'], cells[d][k]['dominance'], cells[d][k]['occurrence'],
+                             cells[d][k]['entries'],
                              cells[d][k]['matched']['occurrence_rate'],
                              cells[d][k]['unrelated']['occurrence_rate'],
                              cells[d][k]['matched']['sentences_with_candidates'], cells[d][k]['sentences'],
@@ -638,7 +646,8 @@ def main():
     segment = Pinned()
     if args.phase == 'fit':
         report = fit_phase(args, groups, manifest, digest, segment)
-        print(json.dumps({d: {k: (v['chosen']['support'], v['chosen']['dominance'], v['chosen']['entries'],
+        print(json.dumps({d: {k: (v['chosen']['support'], v['chosen']['dominance'], v['chosen']['occurrence'],
+                                 v['chosen']['entries'],
                                  round(v['chosen']['advantage'], 4), v['closed_on_cal'])
                              for k, v in report['cal'][d].items()} for d in DIRECTIONS}, indent=1))
         return 0
