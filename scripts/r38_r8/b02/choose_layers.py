@@ -76,7 +76,8 @@ REGISTRATION = {
 def rank_layers(layer_map, count=LAYERS):
     """The layers with the largest E_student over the R7 fit rows, both directions summed."""
     measured = {int(name): facts for name, facts in layer_map['layers'].items() if facts['measured']}
-    score = {layer: sum(facts['r7_splits']['fit'][d]['all']['E_student'] for d in DIRECTIONS)
+    # the layer map keeps the R7 splits as their all-class cell: r7_splits[split][direction]
+    score = {layer: sum(facts['r7_splits']['fit'][d]['E_student'] for d in DIRECTIONS)
              for layer, facts in measured.items()}
     return sorted(score, key=lambda layer: (-score[layer], layer))[:count], score
 

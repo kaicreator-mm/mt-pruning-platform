@@ -30,8 +30,10 @@ FLAGS = [False] * 4 + [True] * 4
 
 
 def layer_map(errors):
-    rows = {'layers': {str(n): {'measured': True, 'r7_splits': {'fit': {d: {'all': {'E_student': e}} for d in
-                                                                              select.DIRECTIONS}}} for n, e in errors}}
+    # the shape the B01 report writes: r7_splits[split][direction] is the all-class cell
+    rows = {'layers': {str(n): {'measured': True, 'r7_splits': {'fit': {d: {'E_student': e, 'positions': 2048}
+                                                                        for d in select.DIRECTIONS}}}
+                       for n, e in errors}}
     rows['layers']['99'] = {'measured': False, 'reason': 'no mask'}
     return rows
 
