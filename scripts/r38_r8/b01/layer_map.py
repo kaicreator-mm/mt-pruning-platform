@@ -160,17 +160,14 @@ def worker_map(args, out):
     table = cells(split, direction, classes_of(meta))
     captured_reading = json.loads((r8_common.REPO / 'docs/research/r38-r8/results/A01/capture.json').read_bytes())
     layers, reuse = {}, {}
-    for layer in moe:
+    layers, reuse = {}, {}
+
+    def measure(layer, X):
+        """The reading of one MoE layer on the captured states; every tensor of the layer is
+        released when this returns."""
         started_layer = time.monotonic()
         mlp = blocks[layer].mlp
-        if layer not in kept:
-            layers[str(layer)] = {'positions': total, 'mask': None, 'measured': None,
-                                  'reason': 'the retained-expert mask has no entry for this layer'}
-            captured[layer] = None
-            continue
-        X = torch.cat(captured[layer], dim=0).to('cuda')
-        if X.shape != (total, b02_schedule.WIDTH):
-            raise RuntimeError('the MoE of layer %d was not called once per row' % layer)
+        reused = None
         prefix = 'blk.%d.' % layer
         store = i61_gguf_model.Store([t for name, t in tensors.items() if name.startswith(prefix)], device='cuda')
         teacher_router, _ = store.get(prefix + 'ffn_gate_inp.weight', ('F32',), (128, b02_schedule.WIDTH))
@@ -238,9 +235,9 @@ def worker_map(args, out):
                                                                             / full_gap[mask_t].clamp(min=1e-30) ** 2).mean()),
                                 'positions_without_routed_difference': int(quiet[mask_t].sum())}
                 if layer in CAPTURED:
-                    reuse[str(layer)] = compare_with_capture(measured, captured_reading['layers'][str(layer)])
-                    if reuse[str(layer)] > REUSE_TOLERANCE:
-                        raise RuntimeError('layer %d does not reproduce the R7 reading: %g' % (layer, reuse[str(layer)]))
+                    reused = compare_with_capture(measured, captured_reading['layers'][str(layer)])
+                    if reused > REUSE_TOLERANCE:
+                        raise RuntimeError('layer %d does not reproduce the R7 reading: %g' % (layer, reused))
                 pairs = out / ('layer-%02d-pairs.npz' % layer)
                 np.savez(pairs, X=X.cpu().numpy(), Ps=p_student.cpu().numpy(), Pt=p_teacher.cpu().numpy(),
                          Ws=mlp.router.cpu().numpy(), bs=mlp.bias.cpu().numpy(), Wt=teacher_router.cpu().numpy(),
@@ -248,13 +245,29 @@ def worker_map(args, out):
                          **{'arm_' + arm: value.cpu().numpy() for arm, value in arms.items()},
                          shared_student=shared_student.cpu().numpy(), shared_teacher=shared_teacher.cpu().numpy(),
                          student_ids=ids_s.cpu().numpy(), teacher_ids=ids_t.cpu().numpy())
-                layers[str(layer)] = {'positions': total, 'mask': kept[layer], 'measured': measured,
+        reading = {'positions': total, 'mask': kept[layer], 'measured': measured,
                                       'pairs': {'file': pairs.name, 'sha256': common.mw.l02_worker.sha256_file(pairs),
                                                 'bytes': pairs.stat().st_size},
                                       'rebuilt_relative_gap': gap, 'seconds': time.monotonic() - started_layer}
+        return reading, reused
+
+    for layer in moe:
+        if layer not in kept:
+            layers[str(layer)] = {'positions': total, 'mask': None, 'measured': None,
+                                  'reason': 'the retained-expert mask has no entry for this layer'}
+            captured[layer] = None
+            continue
+        X = torch.cat(captured[layer], dim=0).to('cuda')
         captured[layer] = None
-        print(json.dumps({'layer': layer, 'positions': total, 'gap': gap}), flush=True)
-        del store, banks, out_teacher, out_student, X, rebuilt, pinned, state, p_student, p_teacher
+        if X.shape != (total, b02_schedule.WIDTH):
+            raise RuntimeError('the MoE of layer %d was not called once per row' % layer)
+        layers[str(layer)], reused = measure(layer, X)
+        if reused is not None:
+            reuse[str(layer)] = reused
+        del X
+        print(json.dumps({'layer': layer, 'positions': total,
+                          'gap': layers[str(layer)]['rebuilt_relative_gap'],
+                          'seconds': round(layers[str(layer)]['seconds'], 1)}), flush=True)
         torch.cuda.empty_cache()
     return {'batch': args.batch, 'phase': PHASE, 'source_commit': args.source_commit, 'status': 'LAYER_MAP_COMPLETE',
             'rows': len(order), 'positions': total, 'blocks': len(blocks), 'moe_layers': moe,

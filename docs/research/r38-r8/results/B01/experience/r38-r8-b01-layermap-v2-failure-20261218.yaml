@@ -1,0 +1,24 @@
+experiment_id: "r38-r8-b01-layermap-v2-failure-20261218"
+hypothesis: "The same-state layer map over every MoE layer can be measured in one GPU batch from the corrected worker"
+historical_basis: "the first attempt r38-r8-b01-layermap-v1 stopped on the import order of the gguf reader; this worker sets that path first"
+code_commit: "1fb24ff9e33860527c2b99115ba36459c791c1c6"
+model_identity: "K64 a196d5a4aa26 and the K128 teacher 5c19d11ce191, both read on the V100 inside the lease"
+data_identity: "the R7 capture positions over the A01 v1 dataset; no dev_probe content is read by this worker"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the model loaded in 17 seconds and the first MoE layer was measured and written: the student parts rebuilt the pinned MoE of layer 1 to a relative gap of 0.000643"
+  - "the failure was caught by the no-replay controller: chain receipt CHAIN_FAILED_NO_REPLAY, return code 4, no worker receipt; the lease was released and every lock was free at 18:24:59Z"
+  - "the timing shows the plan fits the lease: 7 min 34 s from the loaded model to the first measured layer, most of it the prefill of 256 rows (R7 measured 410 s for it and 18 s for four layers), so 47 layers need about 13 minutes"
+negative_findings:
+  - "the worker stopped after the first layer on an unbound name in a cleanup statement (UnboundLocalError: out_student, deleted earlier in the same iteration)"
+  - "a technical failure, not a measurement: no layer reading of this identity enters a result"
+  - "the unit tests cannot see a name that is only unbound on the GPU path"
+root_cause: "a cleanup statement at the end of the layer loop listed a name that an earlier statement of the same iteration had already deleted"
+remaining_uncertainty: "the per-layer time is known only as a bound; the remaining 46 MoE layers and the comparison with the R7 reading of the four captured layers have not run"
+resource_usage: "7 min 51 s wall clock and 7 min 40 s CPU inside the lease, 13.8 GB host memory peak, up to 13.5 GB GPU memory; one 95.7 MB pair file of layer 1 left in the batch directory; the lease was released"
+reuse_value: "the per-layer body is now a nested function whose tensors are released on return, and every layer prints its seconds; the identity r38-r8-b01-layermap-v2 is closed and is not reused"
+next_action: "run the layer map as r38-r8-b01-layermap-v3 from the corrected commit, then write the layer map report"
+scope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"
