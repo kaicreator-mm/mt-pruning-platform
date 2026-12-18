@@ -32,8 +32,9 @@ ENTRIES = (
     'scripts/r38_r8/a02/gradient_analyze.py',
     'scripts/r38_r8/a03/evaluation_freeze.py',
     'scripts/r38_r8/d01/proxy.py',
+    'scripts/r38_r8/d02/routing.py',
 )
-NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py',)
+NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py')
 
 # (worker, controller arguments after the source commit, batch the controller reserves)
 QUEUE_COMMANDS = (
