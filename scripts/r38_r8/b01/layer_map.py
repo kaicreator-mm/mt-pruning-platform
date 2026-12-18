@@ -30,8 +30,13 @@ for _p in (HERE, HERE.parents[0], HERE.parents[0] / 'a01', HERE.parents[1], HERE
 
 import r8_common  # noqa: E402
 
+GGUF_PY = Path('/home/cc/.cache/mt-pruning/r28-flex/llama.cpp/gguf-py')    # the gguf reader of the pinned build
+if GGUF_PY.is_dir() and str(GGUF_PY) not in sys.path:
+    sys.path.insert(0, str(GGUF_PY))
+
 import b02_schedule  # noqa: E402
 import b02_worker  # noqa: E402
+import same_state_worker as r7  # noqa: E402
 
 common = r8_common.r7
 LABEL = 'MT_PRUNING_R38_R8_B01_LAYER_MAP'
@@ -103,10 +108,9 @@ def worker_map(args, out):
     import torch
     import dataset_factory
     import fast_moe
-    import gguf
+    import gguf                                                  # noqa: F401  found through the path set above
     import i61_gguf_model
     import capture as r8_capture
-    import same_state_worker as r7
     from same_state_analyze import position_table
     model, decode, kv, _, _ = b02_worker.parts(args)
     check = b02_worker.guard(args)

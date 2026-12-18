@@ -1,0 +1,22 @@
+experiment_id: "r38-r8-b01-layermap-v1-failure-20261218"
+hypothesis: "The same-state layer map over every MoE layer can be measured in one GPU batch from the first registered worker"
+historical_basis: "the R7 same-state capture worker (r38-r7-b01-same-state-v1), whose gguf reader path is set when its module is imported"
+code_commit: "b0eee5664862e4f5fdfb1915cd0ef163b9cbeefa"
+model_identity: "none loaded: the worker stopped on an import before any model was read"
+data_identity: "none read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the failure was caught by the no-replay controller in 1.7 seconds of worker time: chain receipt CHAIN_FAILED_NO_REPLAY, return code 4, no worker receipt"
+  - "the shared lease was released and every lock was free at 18:05:25Z"
+negative_findings:
+  - "the worker imported the gguf reader before the module that puts the reader of the pinned build on the path (ModuleNotFoundError: gguf); a technical failure, not a measurement"
+  - "the unit tests cannot see an import order that only fails under the GPU interpreter"
+root_cause: "import order in worker_map: gguf was imported before same_state_worker, which sets GGUF_PY on sys.path"
+remaining_uncertainty: "none for the cause; the measurement itself has not been made under this identity"
+resource_usage: "3.9 CPU-seconds and 232 MB at the peak inside the lease; no GPU memory; the lease was released"
+reuse_value: "the path of the gguf reader is now set by the worker module itself, before any use; the identity r38-r8-b01-layermap-v1 is closed and is not reused"
+next_action: "run the layer map as r38-r8-b01-layermap-v2 from the corrected commit"
+scope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"
