@@ -1,0 +1,65 @@
+"""Every R38-R8 script that a queue or a hand invokes with `python -I -B` must start cleanly.
+
+Isolated mode leaves the script's directory off the import path: a script that imports a
+sibling module without putting its own directory on the path fails only there (the first V100
+run of the A01 audit did). Each entry is started without arguments from a neutral working
+directory: it must print its usage (argparse exit 2 or SystemExit 1) and never a traceback.
+The R7 controller forwards a worker's arguments itself, so every controller command a queue
+issues is also parsed by the worker's own parser before anything reaches the lease.
+"""
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+for _p in ('scripts/r38_r8', 'scripts/r38_r7', 'scripts/r38_r6_1', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01',
+           'scripts/r38_r4/l02'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+import r8_common  # noqa: E402
+
+# scripts with a command line; host_readback.py takes no arguments and is run by hand with a
+# redirect, so it is covered by its own unit tests
+ENTRIES = (
+    'scripts/r38_r8/r00/baseline.py',
+    'scripts/r38_r8/a01/capture_audit.py',
+)
+
+# (worker, controller arguments after the source commit, batch the controller reserves)
+QUEUE_COMMANDS = ()
+
+
+class IsolatedEntryTests(unittest.TestCase):
+    def test_every_entry_starts_without_a_traceback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for entry in ENTRIES:
+                with self.subTest(entry=entry):
+                    done = subprocess.run([sys.executable, '-I', '-B', str(ROOT / entry)],
+                                          capture_output=True, text=True, cwd=folder)
+                    output = done.stdout + done.stderr
+                    self.assertIn(done.returncode, (1, 2), output[-600:])
+                    self.assertNotIn('Traceback', output, output[-600:])
+
+
+class QueueCommandTests(unittest.TestCase):
+    def test_every_queue_command_reaches_its_worker(self):
+        for relative, command, batch in QUEUE_COMMANDS:
+            with self.subTest(command=command):
+                spec = importlib.util.spec_from_file_location('_r8_queue_' + Path(relative).stem, str(ROOT / relative))
+                worker = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(worker)
+                args = worker.build_parser().parse_args(
+                    ['controller', '--source-commit', 'c'] + command.split())
+                args.batch = worker.resolve_batch(args)
+                self.assertEqual(args.batch, batch)
+                self.assertEqual(r8_common.controller.__globals__['admitted_worker_command'](
+                    str(ROOT / relative), args.batch, 'c', worker.forward(args)), None)
+
+
+if __name__ == '__main__':
+    unittest.main()
