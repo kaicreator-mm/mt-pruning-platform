@@ -1,0 +1,1149 @@
+{
+ "arms": [
+  "routed",
+  "shared",
+  "combined"
+ ],
+ "batch": "r38-r8-b02-prefix-v1",
+ "checks": [
+  {
+   "detail": "the batch ran the committed selection 374432398a7f3862 on its 73 rows",
+   "name": "committed_selection",
+   "ok": true
+  },
+  {
+   "detail": "relative logit change 0 over 8 rows",
+   "name": "zero_pad_equals_plain",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code_commit": "31ab6851fc3e5478fa1d26b5acd44fe2622f5dd7",
+ "families": 32,
+ "fixed_prefix": {
+  "18": {
+   "my-zh": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.046710630964585824,
+       "1": -0.006855445262130268
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.0018512128840115652,
+       "upper": 0.048019109436103866
+      },
+      "logit_change": 0.02960829995572567,
+      "mean_change": 0.021415539413081004,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.014747380620081043,
+       "1": 0.0003349019817131407
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.008862835115979652,
+       "upper": 0.025627119389052194
+      },
+      "logit_change": 0.02894674986600876,
+      "mean_change": 0.007941487929740644,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.06172337454106463,
+       "1": -0.006085789592094336
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": 0.0010682694716976854,
+       "upper": 0.0623207029329933
+      },
+      "logit_change": 0.027771763503551483,
+      "mean_change": 0.029702380367072893,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.008719702294145367,
+       "1": -0.0006937521336344527
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.012035311996802554,
+       "upper": 0.02000261090841948
+      },
+      "logit_change": 0.028673764318227768,
+      "mean_change": 0.0042744599254715635,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": 0.014354052107879206,
+       "1": 0.0032309668651364252
+      },
+      "hit_rate_arm": 0.5277777777777778,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.007997909551597652,
+       "upper": 0.03415842064310305
+      },
+      "logit_change": 0.017092008143663406,
+      "mean_change": 0.009101484076584003,
+      "positions": 36,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.0020794335634267904,
+       "1": 0.009693196689363057
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": 0.0009840342744782164,
+       "upper": 0.010411094948520057
+      },
+      "logit_change": 0.015472888015210629,
+      "mean_change": 0.005674821706230028,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    }
+   },
+   "zh-my": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": -0.022188328240726595,
+       "1": -0.02826940603544396
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.04411842771632082,
+       "upper": -0.009594463655896621
+      },
+      "logit_change": 0.03810029849410057,
+      "mean_change": -0.024653630049395796,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.002988155728265459,
+       "1": 0.0029941157401531704
+      },
+      "hit_rate_arm": 0.8378378378378378,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.006118572970683123,
+       "upper": 0.011245615106141436
+      },
+      "logit_change": 0.03542045131325722,
+      "mean_change": 0.0029905719493010176,
+      "pass": false,
+      "positions": 111,
+      "regressions": 2,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": -0.0106517251504308,
+       "1": -0.03104450632433024
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.053524245561730605,
+       "upper": 0.022130562800769166
+      },
+      "logit_change": 0.03761078417301178,
+      "mean_change": -0.018919068869579222,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.002425307458176548,
+       "1": 0.004588540788103677
+      },
+      "hit_rate_arm": 0.8378378378378378,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.0004866761342609174,
+       "upper": 0.00734533500547143
+      },
+      "logit_change": 0.034635547548532486,
+      "mean_change": 0.003302293943282141,
+      "pass": false,
+      "positions": 111,
+      "regressions": 2,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": -0.007506532536166591,
+       "1": -0.010197014491814116
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.019225091951709877,
+       "upper": -0.0008937281217388373
+      },
+      "logit_change": 0.023713016882538795,
+      "mean_change": -0.008597268464131804,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.002022378443588092,
+       "1": 0.0014109966464287834
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.0005982664275239602,
+       "upper": 0.004941121713173808
+      },
+      "logit_change": 0.023502161726355553,
+      "mean_change": 0.001774520958253237,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    }
+   }
+  },
+  "20": {
+   "my-zh": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.013254049602485458,
+       "1": 0.021030065253666286
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.0015840108457375796,
+       "upper": 0.03654998034284831
+      },
+      "logit_change": 0.026403624564409256,
+      "mean_change": 0.01692605699332085,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.02095092912082021,
+       "1": 0.010517204646021128
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": 0.00502227615841009,
+       "upper": 0.028776876237995998
+      },
+      "logit_change": 0.03128010779619217,
+      "mean_change": 0.0160238925632762,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.010224487523756627,
+       "1": 0.0054147385025691405
+      },
+      "hit_rate_arm": 0.5277777777777778,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.006406023103516097,
+       "upper": 0.024354581531186244
+      },
+      "logit_change": 0.025749437510967255,
+      "mean_change": 0.007953217152640314,
+      "positions": 36,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.01753441850131933,
+       "1": 0.0082869617229638
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": 0.003246525488983143,
+       "upper": 0.02594694625575492
+      },
+      "logit_change": 0.03091663308441639,
+      "mean_change": 0.01316756391154033,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": 0.0007503879835559545,
+       "1": 0.008517442063106607
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.006937714799278183,
+       "upper": 0.019329726812046782
+      },
+      "logit_change": 0.0072365934029221535,
+      "mean_change": 0.004418163521121541,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.0064973426051437855,
+       "1": 0.004823485089182926
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": 0.002497832060937365,
+       "upper": 0.009381496274727397
+      },
+      "logit_change": 0.00918757077306509,
+      "mean_change": 0.00570690988927338,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    }
+   },
+   "zh-my": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.024850648364113163,
+       "1": -0.03179760509695863
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.02698053207672944,
+       "upper": 0.04441853975951355
+      },
+      "logit_change": 0.0319395586848259,
+      "mean_change": 0.001885140204219194,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.002857004433529007,
+       "1": 0.0033149458892024895
+      },
+      "hit_rate_arm": 0.8378378378378378,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.0105497247916145,
+       "upper": 0.007945743026066696
+      },
+      "logit_change": 0.029818600043654442,
+      "mean_change": -0.00035486241080002193,
+      "pass": false,
+      "positions": 111,
+      "regressions": 2,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.023047166787095688,
+       "1": -0.029722656013414433
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.025458646400734936,
+       "upper": 0.0416705837247145
+      },
+      "logit_change": 0.026801494881510735,
+      "mean_change": 0.0016539953814834782,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.0006341268367646769,
+       "1": 0.006279723531675548
+      },
+      "hit_rate_arm": 0.8468468468468469,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.0035630435281172475,
+       "upper": 0.00862772939991384
+      },
+      "logit_change": 0.029553376138210297,
+      "mean_change": 0.002168785474765144,
+      "pass": false,
+      "positions": 111,
+      "regressions": 2,
+      "repairs": 1
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": -0.001766410222112375,
+       "1": 0.001935346053600521
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.008266216537453817,
+       "upper": 0.006816460008636227
+      },
+      "logit_change": 0.01227907370775938,
+      "mean_change": -0.00026569821844498473,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.0055798357017892795,
+       "1": 0.0011275693772189596
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": 0.0015204400677814006,
+       "upper": 0.007081495729437967
+      },
+      "logit_change": 0.01824164018034935,
+      "mean_change": 0.0037748628675040147,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    }
+   }
+  },
+  "35": {
+   "my-zh": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": -0.020547256735306673,
+       "1": -0.023497766626379042
+      },
+      "hit_rate_arm": 0.5277777777777778,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.05176257825296489,
+       "upper": 0.004907890898748795
+      },
+      "logit_change": 0.0672735869884491,
+      "mean_change": -0.021940553072757513,
+      "positions": 36,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves"
+      ],
+      "halves": {
+       "0": -0.01011785046246491,
+       "1": 0.015427034339118822
+      },
+      "hit_rate_arm": 0.4722222222222222,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.033804709858754105,
+       "upper": 0.04028189757393084
+      },
+      "logit_change": 0.07550129294395447,
+      "mean_change": 0.0019450118049496301,
+      "pass": false,
+      "positions": 108,
+      "regressions": 0,
+      "repairs": 1
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": -0.026644285044121238,
+       "1": -0.03166090848646812
+      },
+      "hit_rate_arm": 0.5277777777777778,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.06075480111413574,
+       "upper": -0.0004278789909019704
+      },
+      "logit_change": 0.06393125653266907,
+      "mean_change": -0.029013246114118374,
+      "positions": 36,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.014197308010536066,
+       "1": 0.01695524687381169
+      },
+      "hit_rate_arm": 0.46296296296296297,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.03592450333536846,
+       "upper": 0.038137409458016996
+      },
+      "logit_change": 0.07422944158315659,
+      "mean_change": 0.0005136206848503745,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 1
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": -0.000373482128979001,
+       "1": 0.0003243633488155491
+      },
+      "hit_rate_arm": 0.5277777777777778,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.012716558484980316,
+       "upper": 0.011296215551820669
+      },
+      "logit_change": 0.016020778566598892,
+      "mean_change": -4.394398668713014e-05,
+      "positions": 36,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.002159746126843649,
+       "1": -0.0027966673689090882
+      },
+      "hit_rate_arm": 0.46296296296296297,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.009237782964815519,
+       "upper": 0.003449784143379441
+      },
+      "logit_change": 0.018052903935313225,
+      "mean_change": -0.002460514491152329,
+      "pass": false,
+      "positions": 108,
+      "regressions": 0,
+      "repairs": 0
+     }
+    }
+   },
+   "zh-my": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.017609824470458658,
+       "1": -0.004868781406745863
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.0052732939012220086,
+       "upper": 0.02596259211858266
+      },
+      "logit_change": 0.0539899542927742,
+      "mean_change": 0.00849687614186223,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.0029553577267327482,
+       "1": 0.003958756484624044
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.0069537721779115045,
+       "upper": 0.007193485219698168
+      },
+      "logit_change": 0.049520839005708694,
+      "mean_change": -0.00015233845185837316,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.009563065111747577,
+       "1": 0.004803142445545442
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.006418968465258037,
+       "upper": 0.025001143430126892
+      },
+      "logit_change": 0.0502336360514164,
+      "mean_change": 0.007633366733557523,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.0042746018452644976,
+       "1": 0.000863733448303113
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.008553578680464028,
+       "upper": 0.004288666885705189
+      },
+      "logit_change": 0.04701342433691025,
+      "mean_change": -0.0021914929424668174,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": 0.0012504915109109954,
+       "1": -0.020935904972058477
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.023992939974258273,
+       "upper": 0.005427000519513773
+      },
+      "logit_change": 0.01724819839000702,
+      "mean_change": -0.007743993549752304,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.0002995417324951411,
+       "1": 0.003488342416166132
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.001306249536578885,
+       "upper": 0.0047062277323208475
+      },
+      "logit_change": 0.020404677838087082,
+      "mean_change": 0.0015922987664158132,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    }
+   }
+  },
+  "9": {
+   "my-zh": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.0069653497844946715,
+       "1": 0.006483470139167313
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.023628931307816733,
+       "upper": 0.035903347464708905
+      },
+      "logit_change": 0.03197650611400604,
+      "mean_change": 0.00673779550753453,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.010925236938259843,
+       "1": -0.02503047594869071
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.041253305221390396,
+       "upper": 0.004267622790454576
+      },
+      "logit_change": 0.03368300572037697,
+      "mean_change": -0.017586044248741085,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.028620234862931904,
+       "1": -0.0008851390792936881
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.008959596043551397,
+       "upper": 0.04439464108531176
+      },
+      "logit_change": 0.030944151803851128,
+      "mean_change": 0.014687141612436486,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.007648073520772813,
+       "1": -0.02207480197973257
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.03645579138106701,
+       "upper": 0.006165111535007046
+      },
+      "logit_change": 0.03271909058094025,
+      "mean_change": -0.014460695293059366,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": 0.0027361942553206496,
+       "1": 0.004104181982684703
+      },
+      "hit_rate_arm": 0.5,
+      "hit_rate_zero": 0.5277777777777778,
+      "interval": {
+       "lower": -0.013656812493856115,
+       "upper": 0.02030960493721068
+      },
+      "logit_change": 0.015206398442387581,
+      "mean_change": 0.00338218845990923,
+      "positions": 36,
+      "regressions": 1,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.005999204216590314,
+       "1": -0.0030620381859240726
+      },
+      "hit_rate_arm": 0.4537037037037037,
+      "hit_rate_zero": 0.46296296296296297,
+      "interval": {
+       "lower": -0.0054239680238442455,
+       "upper": 0.009000898385890807
+      },
+      "logit_change": 0.014041109941899776,
+      "mean_change": 0.001720284193180743,
+      "pass": false,
+      "positions": 108,
+      "regressions": 1,
+      "repairs": 0
+     }
+    }
+   },
+   "zh-my": {
+    "combined": {
+     "first_response": {
+      "halves": {
+       "0": 0.016455677596655702,
+       "1": -0.02328355089048273
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.022855908132603294,
+       "upper": 0.02587762913879263
+      },
+      "logit_change": 0.045369427651166916,
+      "mean_change": 0.0003451795613293106,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 7.006351986340384e-05,
+       "1": -0.0023922780785748427
+      },
+      "hit_rate_arm": 0.8468468468468469,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.007934691684767174,
+       "upper": 0.0054666904243686485
+      },
+      "logit_change": 0.04845231771469116,
+      "mean_change": -0.0009281830740980473,
+      "pass": false,
+      "positions": 111,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "routed": {
+     "first_response": {
+      "halves": {
+       "0": 0.017961648373413783,
+       "1": -0.02040957938257293
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.018225049162359546,
+       "upper": 0.023202392338479032
+      },
+      "logit_change": 0.04481728374958038,
+      "mean_change": 0.002405745229094845,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "mean",
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": 0.002026658745311386,
+       "1": 0.0016332779986315573
+      },
+      "hit_rate_arm": 0.8468468468468469,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.006014515174810767,
+       "upper": 0.009640272481333709
+      },
+      "logit_change": 0.047695182263851166,
+      "mean_change": 0.001867180064224969,
+      "pass": false,
+      "positions": 111,
+      "regressions": 1,
+      "repairs": 0
+     }
+    },
+    "shared": {
+     "first_response": {
+      "halves": {
+       "0": -0.004016310588233616,
+       "1": -0.004057674311593473
+      },
+      "hit_rate_arm": 0.7567567567567568,
+      "hit_rate_zero": 0.7567567567567568,
+      "interval": {
+       "lower": -0.014436756014957437,
+       "upper": 0.0037133276692742356
+      },
+      "logit_change": 0.027227405458688736,
+      "mean_change": -0.004033079665271396,
+      "positions": 37,
+      "regressions": 0,
+      "repairs": 0
+     },
+     "later_response": {
+      "failed": [
+       "bootstrap",
+       "halves",
+       "argmax"
+      ],
+      "halves": {
+       "0": -0.000335071991933298,
+       "1": 2.2554026478853e-05
+      },
+      "hit_rate_arm": 0.8558558558558559,
+      "hit_rate_zero": 0.8558558558558559,
+      "interval": {
+       "lower": -0.005320820447974957,
+       "upper": 0.003913843336781092
+      },
+      "logit_change": 0.028747348114848137,
+      "mean_change": -0.00019008847095539896,
+      "pass": false,
+      "positions": 111,
+      "regressions": 0,
+      "repairs": 0
+     }
+    }
+   }
+  }
+ },
+ "free_generation": "not run: no cell passes the fixed prefix",
+ "hook_check": {
+  "relative": 0.0,
+  "rows": 8,
+  "tolerance": 0.0001
+ },
+ "layers": [
+  "18",
+  "9",
+  "35",
+  "20"
+ ],
+ "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+ "negative_findings": [
+  "layer 18, my-zh, routed: 108 later response positions, mean change +0.0043, family bootstrap [-0.0120, +0.0200], halves +0.0087 and -0.0007, repairs 0, regressions 1, logit change 0.029, no gain",
+  "layer 18, my-zh, shared: 108 later response positions, mean change +0.0057, family bootstrap [+0.0010, +0.0104], halves +0.0021 and +0.0097, repairs 0, regressions 1, logit change 0.015, no gain",
+  "layer 18, my-zh, combined: 108 later response positions, mean change +0.0079, family bootstrap [-0.0089, +0.0256], halves +0.0147 and +0.0003, repairs 0, regressions 1, logit change 0.029, no gain",
+  "layer 18, zh-my, routed: 111 later response positions, mean change +0.0033, family bootstrap [-0.0005, +0.0073], halves +0.0024 and +0.0046, repairs 0, regressions 2, logit change 0.035, no gain",
+  "layer 18, zh-my, shared: 111 later response positions, mean change +0.0018, family bootstrap [-0.0006, +0.0049], halves +0.0020 and +0.0014, repairs 0, regressions 0, logit change 0.024, no gain",
+  "layer 18, zh-my, combined: 111 later response positions, mean change +0.0030, family bootstrap [-0.0061, +0.0112], halves +0.0030 and +0.0030, repairs 0, regressions 2, logit change 0.035, no gain",
+  "layer 9, my-zh, routed: 108 later response positions, mean change -0.0145, family bootstrap [-0.0365, +0.0062], halves -0.0076 and -0.0221, repairs 0, regressions 1, logit change 0.033, no gain",
+  "layer 9, my-zh, shared: 108 later response positions, mean change +0.0017, family bootstrap [-0.0054, +0.0090], halves +0.0060 and -0.0031, repairs 0, regressions 1, logit change 0.014, no gain",
+  "layer 9, my-zh, combined: 108 later response positions, mean change -0.0176, family bootstrap [-0.0413, +0.0043], halves -0.0109 and -0.0250, repairs 0, regressions 1, logit change 0.034, no gain",
+  "layer 9, zh-my, routed: 111 later response positions, mean change +0.0019, family bootstrap [-0.0060, +0.0096], halves +0.0020 and +0.0016, repairs 0, regressions 1, logit change 0.048, no gain",
+  "layer 9, zh-my, shared: 111 later response positions, mean change -0.0002, family bootstrap [-0.0053, +0.0039], halves -0.0003 and +0.0000, repairs 0, regressions 0, logit change 0.029, no gain",
+  "layer 9, zh-my, combined: 111 later response positions, mean change -0.0009, family bootstrap [-0.0079, +0.0055], halves +0.0001 and -0.0024, repairs 0, regressions 1, logit change 0.048, no gain",
+  "layer 35, my-zh, routed: 108 later response positions, mean change +0.0005, family bootstrap [-0.0359, +0.0381], halves -0.0142 and +0.0170, repairs 1, regressions 1, logit change 0.074, no gain",
+  "layer 35, my-zh, shared: 108 later response positions, mean change -0.0025, family bootstrap [-0.0092, +0.0034], halves -0.0022 and -0.0028, repairs 0, regressions 0, logit change 0.018, no gain",
+  "layer 35, my-zh, combined: 108 later response positions, mean change +0.0019, family bootstrap [-0.0338, +0.0403], halves -0.0101 and +0.0154, repairs 1, regressions 0, logit change 0.076, no gain",
+  "layer 35, zh-my, routed: 111 later response positions, mean change -0.0022, family bootstrap [-0.0086, +0.0043], halves -0.0043 and +0.0009, repairs 0, regressions 0, logit change 0.047, no gain",
+  "layer 35, zh-my, shared: 111 later response positions, mean change +0.0016, family bootstrap [-0.0013, +0.0047], halves +0.0003 and +0.0035, repairs 0, regressions 0, logit change 0.020, no gain",
+  "layer 35, zh-my, combined: 111 later response positions, mean change -0.0002, family bootstrap [-0.0070, +0.0072], halves -0.0030 and +0.0040, repairs 0, regressions 0, logit change 0.050, no gain",
+  "layer 20, my-zh, routed: 108 later response positions, mean change +0.0132, family bootstrap [+0.0032, +0.0259], halves +0.0175 and +0.0083, repairs 0, regressions 1, logit change 0.031, no gain",
+  "layer 20, my-zh, shared: 108 later response positions, mean change +0.0057, family bootstrap [+0.0025, +0.0094], halves +0.0065 and +0.0048, repairs 0, regressions 1, logit change 0.009, no gain",
+  "layer 20, my-zh, combined: 108 later response positions, mean change +0.0160, family bootstrap [+0.0050, +0.0288], halves +0.0210 and +0.0105, repairs 0, regressions 1, logit change 0.031, no gain",
+  "layer 20, zh-my, routed: 111 later response positions, mean change +0.0022, family bootstrap [-0.0036, +0.0086], halves -0.0006 and +0.0063, repairs 1, regressions 2, logit change 0.030, no gain",
+  "layer 20, zh-my, shared: 111 later response positions, mean change +0.0038, family bootstrap [+0.0015, +0.0071], halves +0.0056 and +0.0011, repairs 0, regressions 0, logit change 0.018, no gain",
+  "layer 20, zh-my, combined: 111 later response positions, mean change -0.0004, family bootstrap [-0.0105, +0.0079], halves -0.0029 and +0.0033, repairs 0, regressions 2, logit change 0.030, no gain",
+  "across the 24 cells the argmax repairs 3 positions and regresses 20",
+  "5 cells raise the cross entropy with a family bootstrap above zero: layer 18 my-zh shared, layer 20 my-zh routed, layer 20 my-zh shared, layer 20 my-zh combined, layer 20 zh-my shared"
+ ],
+ "next_action": "the fixed prefix selects no cell: the set of layers and positions with a repeatable downstream gain is empty, and free generation does not run",
+ "node": "B02",
+ "passing_cells": [],
+ "positive_findings": [
+  "a zero pad through the hook gives the plain forward: relative logit change 0 over 8 rows",
+  "the interventions reach the logits: the mean relative logit change at the later response positions is 0.009 at the smallest cell and 0.076 at the largest"
+ ],
+ "promotion_eligible": false,
+ "registration": {
+  "arms": {
+   "combined": "routed and shared together",
+   "routed": "the teacher routing output minus the student routed output of the same layer and state",
+   "shared": "the teacher shared expert minus the student shared expert",
+   "zero": "the plain forward; a zero pad through the same hook must give the same logits"
+  },
+  "bootstrap": {
+   "level": 0.95,
+   "resamples": 1000,
+   "seed": 20261218,
+   "unit": "semantic family"
+  },
+  "falsifier": "no layer and arm passes for any direction: the difference of a single layer does not reach the later logits, or reaches them with as many new errors as repairs",
+  "historical_difference": "R7 B02 trained expert adapters under the full development gate and kept none; the D nodes of this round showed that no map of the S0 state predicts the difference across families. B02 does not fit anything: it places the true difference of a layer on the cal rows and reads what follows",
+  "hypothesis": "At some MoE layer the routed difference of the deleted experts changes the logits of the later response positions: supplying the teacher output there lowers the cross entropy of the reference token without new argmax errors",
+  "layers": "the 4 measured MoE layers with the largest E_student over the R7 fit rows, summed over both directions (B01 layer map)",
+  "metric": "the cross entropy of the reference token at each response position, arm against zero; a negative change is a gain. No reference is an input of any forward",
+  "positions": "the four positions of a row that predict a response token, in the order of the capture",
+  "report": "the fixed prefix first; free generation only for a cell that passes; an empty set of passing cells is the negative result",
+  "rows": "the captured rows of the cal group of A02; no dev_probe row is read",
+  "verdict": "a layer and arm pass for a direction when, at the later response positions, the mean change is below zero, the upper bound of the family bootstrap is below zero, both halves (families by the parity of the sha256 of their id) are below zero, and the argmax repairs outnumber the regressions"
+ },
+ "root_cause": "the true routed or shared difference of one layer, placed on the response positions, does not lower the cross entropy of the later response positions in a repeatable way: the best cell (layer 9, my-zh, combined: -0.0176) fails on bootstrap, argmax, 5 cells are worse with an interval above zero, and the argmax regresses 20 positions against 3 repairs",
+ "rows": 73,
+ "schema": "R38-R8-B02-INTERVENTIONS-v1",
+ "selection_sha256": "374432398a7f38628f8d3d58b5560985bc26f5de97449048ad93d3e229045296",
+ "status": "B02_NO_DOWNSTREAM_GAIN",
+ "worker_code_commit": "39b670186241ff00dd333396e4c887fbf37f0de9",
+ "worker_seconds": 1584.7339143040008,
+ "written_at_utc": "2026-12-18T19:35:11Z"
+}
