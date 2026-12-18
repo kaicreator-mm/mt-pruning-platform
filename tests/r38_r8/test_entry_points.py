@@ -44,6 +44,7 @@ ENTRIES = (
     'scripts/r38_r8/l01/loop_gate_worker.py',
     'scripts/r38_r8/l01/loop_reading.py',
     'scripts/r38_r8/l02/not_opened.py',
+    'scripts/r38_r8/p01/runtime_worker.py',
 )
 NEEDS_NUMPY = ('scripts/r38_r8/d01/proxy.py', 'scripts/r38_r8/d02/routing.py', 'scripts/r38_r8/d03/experts.py',
                'scripts/r38_r8/b02/analyze.py')
@@ -63,6 +64,7 @@ QUEUE_COMMANDS = (
     ('scripts/r38_r8/l01/loop_gate_worker.py',
      '--phase train --version 1 --module shared-trainable --dataset-version 1 --check-version 1 --grouped',
      'r38-r8-l01-train-shared-trainable-v1'),
+    ('scripts/r38_r8/p01/runtime_worker.py', '--phase runtime --version 1 --build-version 1', 'r38-r8-p01-runtime-v1'),
 )
 
 
