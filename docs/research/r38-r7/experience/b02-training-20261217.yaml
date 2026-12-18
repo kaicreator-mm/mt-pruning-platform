@@ -267,3 +267,26 @@ evidence:
   checks: [docs/research/r38-r7/b02/check-v2.json, docs/research/r38-r7/b02/check-v3.json]
   code: [scripts/r38_r7/b02/b02_worker.py, scripts/r38_r7/b02/b02_driver.py, scripts/r38_r7/b02/b02_schedule.py, scripts/r38_r7/b02/expert_adapters.py]
   v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-b02-train-f2-v1, -f3-v1, -f4-v1 (checkpoints under run/); archived on Google Drive"
+
+# Required fields of specification section 23, added on 2026-12-18 from the sections above of this
+# file; nothing was re-measured.
+historical_basis: "R38-R7 registers the expert-level adapters with F0 as the matched control on the composite path and F2, the attention adapter, as the control of the mechanism; the capability map (b01/capability-map-v1.md) fixed the eight experts of F4 before any training"
+code_commit: "e012174a4b819ee510e76183ccc0c0619a00a859"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) with a zero-initialised adapter per arm: F2 attention rank 8, F3 shared-expert rank 8, F4 routed-expert rank 4; 131,072 parameters per arm"
+data_identity: "A01 dataset v1, train sha256 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; 256 planned rows (128 per direction), 37,982 supervised tokens (3,864 my-zh and 34,118 zh-my)"
+actual_training_updates: "64 per arm, 192 over three arms"
+actual_training_tokens: "37,982 per arm, counted once over the 256 rows"
+checkpoint_identity: "steps 32 and 64 of each arm, each verified by a fresh reload; identities and file hashes in actual_training above"
+actual_generation: "none in these batches; the arms are generated on SCREEN-64 in the generation batches and screened under R7-GATE-v1"
+positive_findings:
+  - "F2 trained on the plain path with both checkpoints verified by a fresh reload (first batch loss 2.3018, last 1.6195)"
+  - "The zero adapter of F2, F3 and F4 equals the base on all four check rows (check v2 and v3)"
+negative_findings:
+  - "F3 and F4 of this round were trained under the defective forward of the composite path, which lacked the closing output norm (experience/b02-composite-path-norm-20261218.yaml): their losses and checkpoints are not evidence about the adapters; the first batch loss of 2.1125 against 2.3018 for F2 comes from the sharper un-normalized logits"
+  - "Training losses do not fall as a quality signal; F4 receives gradient norms about ten times smaller than F2 and F3"
+  - "The number of tokens routed to each selected expert was not recorded by the training run; it was measured later in r38-r7-b02-routed-tokens-v1"
+root_cause: "For F3 and F4, the forward defect described in experience/b02-composite-path-norm-20261218.yaml; for the losses, 256 rows with four rows per update are noisy and the arms differ in how much gradient reaches their sites"
+remaining_uncertainty: "none for F2; whether F3 or F4 would help with more updates or a higher learning rate is not tested (the redone arms fail their screens and rule 5 closes the strategy)"
+resource_usage: "lease wall 1,962,617 ms (F2), 1,949,483 ms (F3) and 1,914,290 ms (F4); peak 12,685 MiB allocated per arm"
+reuse_value: "F2 of this file is valid and is the F2 that was generated and screened; the F3 and F4 checkpoints of this file are kept only as the record of the defective forward and were not screened"
+next_action: "done: F3 and F4 were retrained from the initial state on the corrected composite path (experience/b02-redo-training-20261218.yaml)"

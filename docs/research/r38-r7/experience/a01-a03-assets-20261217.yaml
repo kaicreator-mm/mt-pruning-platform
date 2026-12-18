@@ -77,3 +77,21 @@ evidence:
   panel_preflight: docs/research/r38-r7/a03/preflight-v1.json
   dataset_manifest: docs/research/r38-r7/a01/manifest-v1.json
   readme: docs/research/r38-r7/README.md
+
+# Required fields of specification section 23, added on 2026-12-18 from the sections above of this
+# file; nothing was re-measured.
+hypothesis: "Development panels can be built from evaluation-only OmniL2L candidates that no earlier batch used, with no near-duplicate of any R7 training sentence, and the unused ALT train split holds 300 clean, pool-balanced pairs for a first training batch"
+historical_basis: "Specification section 5 asks for the historical assets to be inventoried and what is missing to be built; the R6.1 registration held 32 screening rows, and the R7 screens and trainings needed larger panels and a pool-balanced training batch"
+code_commit: "panels 299012af88ad28ccaf1f5a602a1a3eaeb7b6a5b9; dataset 56c0855ac671726fd9429cfe6acfa1786617f738"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) is the model whose tokenizer built the token records; no weight changed"
+data_identity: "dataset v1 train sha256 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878; panels v1 sha256 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a; labels sha256 ab978fb0bcb8616ec74fb1dad50ebc64bc439bd84cdd72dc968f415ab52364dd"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none (a data asset: no checkpoint was written)"
+actual_generation: "none (0 quality generation requests)"
+root_cause: "not a failure: the defects met while building (a tokenizer proof that compared a tuple with a list; source hashes resolved one directory too high) stopped two builds before any output was accepted"
+remaining_uncertainty: "Labels are one author's judgement of the reference, and the evaluation-only corpus is conversational: its longest sources are 199 Burmese or 53 Chinese characters"
+resource_usage: "CPU only; no GPU lease"
+reuse_value: "Panels v1 (192 rows, SCREEN-64), dataset v1 (600 rows in six pools) and the labels of 384 candidates are the data assets of every later R7 stage"
+next_action: "none for the assets; they are used as they are"
+scope: "R38_R7_DATA_ASSETS_NOT_A_QUALITY_RESULT"

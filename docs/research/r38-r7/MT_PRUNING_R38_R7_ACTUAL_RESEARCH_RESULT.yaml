@@ -1,0 +1,161 @@
+# R38-R7 result. Every candidate of the round failed the R7-GATE-v1 screen or left the outputs
+# where its control has them; nothing is adopted and the frozen best model is unchanged. Each
+# paired comparison comes from one arithmetic: the full-prefix research path (A02 qualified no
+# cached runtime for memory arms) or, for the expert and router candidates, the native runtime of
+# the A03 arm. Numbers are quoted from the records under docs/research/r38-r7. Raw text, token
+# ids and model states stay on the V100 and Google Drive.
+OUTPUT_LABEL: MT_PRUNING_R38_R7_ACTUAL_RESEARCH_RESULT
+as_of: "2026-12-18"
+status: R38_R7_COMPLETE_NO_CANDIDATE_ADOPTED_BEST_MODEL_UNCHANGED
+completed_nodes: [A01, A02, A03, N01, N02, B01, B02, B03, B04, L01]
+active_nodes: []
+negative_closed_nodes:
+  - "A02 (runtime): the cached KV runtime is NOT_QUALIFIED_FOR_MEMORY_ARMS; no tested variant makes it exact with the full-prefix path; the tie tolerance of 0.25 is unchanged"
+  - "N01 and N02: COMPLETE_NEGATIVE on the full-prefix path under the R6.1 rule"
+  - "B02: the expert-level adapters F2, F3 and F4 fail the screen against F0; the strategy is closed by rule 5"
+  - "B03: E1 and E2 fail the screen in zh-my"
+  - "B04: B4 fails the screen in both directions"
+  - "L01: closed for this round by decision, not by a failed screen: no trained arm moves the outputs measurably; L4@32 is not negative in my-zh as a near-identical copy of its control and was not advanced to the full panel"
+not_started: "N03 (its precondition is not met), L02, L03, L5, X01, X02, Q01, Q02, Z01: each needs a component that passed its screen"
+
+starting_models:
+  S0_K64: {model_sha256: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170", bytes: 11294002976,
+           physical_experts_per_layer: 64, research_runtime: "torch full-prefix path", native_runtime: "native runtime of the A03 arm"}
+  S1_K64_with_B01_at_128: {checkpoint_sha256: "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+                           checkpoint: "r38-r5-b01-train-v8 step 128, 1,632,560 bytes",
+                           module: "four-layer rank-8 attention-output adapter, 131,072 parameters, layers 3, 8, 15 and 31"}
+  T0_native_K128: {model_sha256: "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619", bytes: 18236702240,
+                   note: "the file does not fit the card: 40 expert layers run on the CPU"}
+  T1_native_K96_swap8: {model_sha256: "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d", bytes: 13933995680,
+                        note: "diagnostic reference only"}
+best_current_model:
+  status: "unchanged: K64 with the R5 attention adapter B01@128; no R7 candidate is adopted"
+  r7_evidence_on_B01_at_128: "on SCREEN-64 B01@128 shows no advantage over the un-tuned K64: paired chrF++ +0.0197 my-zh (-0.98 .. +1.14) and -0.2167 zh-my (-2.43 .. +1.91); classes equal in my-zh (25 / 4 / 3); in zh-my 18 / 10 / 4 against 21 / 10 / 1 with three new errors, all major, and no recovery"
+  gap_to_K128: "unchanged: S0 against T0 +1.2353 my-zh and -2.2187 zh-my; correct rows 25 against 32 of 32 in my-zh and 21 against 26 of 32 in zh-my"
+
+dataset:
+  accepted_training_rows: "600 rows (300 pairs; 300 my-zh and 300 zh-my) of the A01 dataset v1; 256 planned rows were consumed by the expert-adapter arms and 128 my-zh rows by the loop arms; the expert and router candidates are built without training"
+  semantic_families: {training_pools: 6, pairs_per_pool: 50,
+                      pool_names: [entity_poi, general_retention, long_sentence, negation_roles, number_time_unit, rare_word_loanword],
+                      evaluation_panels: "panels v1: 192 evaluation-only rows in 192 distinct families over four development panels; SCREEN-64 is the 32 + 32 screening subset"}
+  direction_balance: "training 300 my-zh and 300 zh-my; screening rows 32 and 32; the N01 and N02 screen used the 32 screening rows of the R6.1 registration (16 and 16), not the R7 panels"
+  token_balance: {supervised_tokens_my_zh: 8837, supervised_tokens_zh_my: 76785, note: "about 9 to 1: the Chinese side is short"}
+  capability_coverage: "primary capability labels of the 384 labelling candidates: multi_clause 77, condition_cause 64, negation 51, number_time_unit 47, rare_word_loanword 41, entity_poi 32, roles_relations 26, terminology 26, idiom_culture 12, ordinary 8"
+
+expert_recovery:
+  diagnosed_layers: [3, 8, 15, 31]
+  causal_expert_findings:
+    method: "same-state capture on the real model: 256 planned training rows, eight positions per row (2,048 positions; 1,024 validation positions per layer); the K128 router and experts applied to the state K64 presents to its MoE"
+    one_state: "the routed sum of each layer is rebuilt to a relative gap of 0.0005 to 0.0007, so student and teacher are compared on one state"
+    retained_experts: "the retained experts of K64 are the K128 originals in function (cosine 1.0 and relative difference 0.0 for every selected slot)"
+    routing: "three reconstructions agree within 6e-8: the routing of K64 is the routing of K128 restricted to the retained experts, and the whole difference of the routed sum is the contribution of the deleted experts"
+    error_of_K64_on_its_own_state: {layer_3: 0.4212, layer_8: 0.3876, layer_15: 0.4188, layer_31: 0.3793, unit: "relative error on the validation positions"}
+    deleted_mass: "K128 puts 21 to 27 percent of its routing mass on experts K64 lacks; 67 to 72 percent of its selections are retained experts"
+    diffuse_deficit: "allowing one deleted expert back lowers the validation error of its layer by at most 3.5 to 4.9 percent in my-zh; 14 to 19 deleted experts per layer restore at least 1 percent in both directions"
+    validated_swaps_both_directions: "layer 3 slot 19 (expert 39 for 4), layer 8 slot 27 (61 for 126), layer 15 slot 40 (83 for 28), layer 31 slot 21 (46 for 65); each lowers the same-state error of its layer by 2.2 to 4.6 percent"
+    zh_my_specific_experts: "layer 31 only: expert 48 restores 8.3 percent of the zh-my error on fit and 10.7 percent on validation against 1.0 percent of the my-zh error; expert 40 restores 5.2 and 8.5 against 1.3; no other layer holds one"
+    shared_experts: "the shared experts of K64 and K128 are not identical in any of the four layers; the reading compares the routed sum only"
+    capability_map: "routing mass on the training rows (a description, not a causal measurement): among experts above 5 percent of a layer's mass the pool share spreads by at most 1.5 points; direction is the visible axis only in layer 31 (experts 24, 17, 22 and 37 carry 2.2 to 3.0 times more zh-my than my-zh mass)"
+  ffn_adapter_results:
+    arms: "F2 attention-output adapter (the attention control, plain path), F3 shared-expert residual, F4 routed-expert residual on the eight heaviest experts of the four layers; 131,072 parameters each; 64 updates on 256 rows; F0 is the matched control on the composite path and reproduces the 64 outputs of the un-tuned K64 token for token"
+    F2_at_64: {my_zh: -0.6571, zh_my: -1.9006, new_errors_zh_my: 2, new_major_zh_my: 3, recovered: 0}
+    F3_at_64: {my_zh: -1.0613, zh_my: -1.4564, new_errors_zh_my: 3, new_major_zh_my: 3, recovered: 0}
+    F4_at_64: {my_zh: -0.2063, zh_my: -0.5278, new_errors_zh_my: 2, new_major_zh_my: 1, recovered: 0}
+    invalid_first_round: "the first training of F3 and F4 and the first F0 generation ran on a composite path without the closing output norm (found from F0 against S0; experience/b02-composite-path-norm-20261218.yaml); those numbers, reported in Issue #30 batch 3, are not evidence; F3 and F4 were retrained from the initial state at check v4, where the composite path equals the plain path on every position of the four check rows"
+    decision: "all three fail the screen against F0 in both directions; the strategy is closed by rule 5"
+  capacity_reallocation_results:
+    E1_two_validated_swaps: {build: "layer 31 slot 21 expert 46 for 65 and layer 15 slot 40 expert 83 for 28; a byte copy of S0 with 5,252,067 bytes changed in ten tensors",
+                             my_zh_vs_N0: 0.6922, my_zh_changed: "6 improved, 1 worsened, 25 identical", zh_my_vs_N0: -0.1448,
+                             zh_my_changed: "9 improved, 8 worsened, 15 identical", new_errors_zh_my: 1, new_major_zh_my: 1, recovered: 0,
+                             against_T0: "+1.7364 / -2.6361"}
+    E2_zh_my_specific_swap: {build: "layer 31 slot 21 expert 46 for 48 (the direction-specific reading registered at f52b7e38); 2,626,629 bytes changed in five tensors",
+                             my_zh_vs_N0: 0.3125, my_zh_changed: "2 improved, 1 worsened, 29 identical", zh_my_vs_N0: -0.1210,
+                             zh_my_changed: "4 improved, 5 worsened, 23 identical", new_errors_zh_my: 1, new_major_zh_my: 1, recovered: 0,
+                             against_T0: "+1.3567 / -2.6123"}
+    decision: "both fail the screen in zh-my; both replace the same slot of layer 31 by different deleted experts and show the same pattern (a my-zh chrF++ gain without a class change, a tie-level zh-my loss with one new major error), so the effect follows the slot; the same-state gains of 4 to 11 percent did not reach the outputs"
+  router_results:
+    B4_layer_31_bias: {build: "slots 3 and 56 down by 0.02, slot 14 up by 0.04; 11 bytes changed",
+                       my_zh_vs_N0: -0.0012, zh_my_vs_N0: -0.4428, new_errors_zh_my: 4, new_major_zh_my: 2, recovered: 1, against_T0: "+1.0430 / -2.9341"}
+    same_state_bias_proposals: "one layer of four (31: validation gain my-zh 0.0106, zh-my 0.0657)"
+    decision: "closed negative at the screen; the bias of one layer cannot reach the deleted experts"
+  adopted_candidate: none
+
+ngram_engram:
+  kv_runtime_status: "original cached KV path NOT_QUALIFIED_FOR_MEMORY_ARMS. Exact check v2 ended EXACT_RUNTIME_NOT_CLOSE_ENOUGH: in all 20 traced records the first difference is the first projection of block 0 at step 1, where the one-row product equals the cached value bitwise and differs from the batched full-prefix value in 10 to 16 of 2,048 elements (largest absolute gap 1.5e-05 to 3.05e-05); the difference grows to a last-step logit gap of 0.031 to 1.123 and the argmax differs in 1 of all compared steps. Of 32 candidate-runtime reports (padded decode, reduction flag off, ordered expert accumulation, flag and ordered) none is exact: the largest logit difference is 0.250 to 1.048 by default and not below 0.172 in any variant; the padded runtime reaches 0.266 at best and is not adopted. For non-memory arms the cached decoder stays the R6.1 research runtime under its own acceptance rule; the full-prefix research path is the control path of this round"
+  memory_coverage: "the historical R4 M02 NGRAM memory module, unchanged: checkpoint step 12 (sha256 baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313), 3,147,776 parameters, read back with the pinned loader on the V100 on 2026-12-18; its tag and count index is fitted on the twelve historical M02 training rows (ALT110 rows of the authenticated R5 panel), orders 2, 2, 3 and 3 with 710, 717, 1280 and 1295 occupied slots; no memory was trained in R6.1 or R7. The N-gram arms had the memory enabled on all 32 rows; it changed 4 of 16 and 5 of 16 rows of the un-tuned K64 and 3 of 16 and 7 of 16 rows of K64 with B01@128"
+  retrieval_precision: "not measured as a precision in R7; the address audit of A02 found 0 mismatches in prompt and source positions over 82 rows and 1,425 continuation tokens in both memory modes (4 to 175 memory positions per prompt)"
+  generation_delta:
+    N2_minus_N0: {my_zh: 3.8587, zh_my: 0.7741, note: "2 improved and 2 worsened of 16 in my-zh, 4 and 1 of 16 in zh-my; tie-level; 0 recovered, 1 new zh-my error"}
+    N3_minus_N1: {my_zh: 1.0367, zh_my: -0.7755, note: "2 improved and 1 worsened of 16 in my-zh, 2 and 4 of 16 in zh-my; the gain on the un-tuned K64 does not transfer to K64 with B01@128"}
+    interaction: "(N3 minus N1) minus (N2 minus N0): my-zh -2.8220, zh-my -1.5496"
+    N02_arms: "none eligible: the source-span memory and the direction gate lose 1.1026 chrF++ in zh-my (2 improved, 4 worsened); the confidence gate never fires (output identical to its control on all 32 rows); the major share rises from 3 to 4 of 16 for the N-gram arm with B01@128 in zh-my"
+  adopted_candidate: none
+
+loop:
+  zero_init_baseline_equivalence: "check v2 passed on the real model: the base of the loop runtime is the plain path on every position of two check rows and in a short generation; a zero module of L3 and of L4 leaves the logits unchanged; residual bound 0.1459 (one quarter of the RMS of h1, 0.5837, over 128 planned rows); RMS of h2 minus h1 0.0648"
+  direct_control_delta: "L3 against L0 on the 32 my-zh screening rows: -0.0322 at 32 updates (3 improved, 3 worsened, 26 identical) and -0.0657 at 64 updates (4, 4, 24); no recovery and no new error"
+  recurrent_delta: "L4 against L0: +0.0103 at 32 updates (2 improved, 3 worsened, 27 identical; -0.11 .. +0.15) and -0.3071 at 64 updates (2, 3, 27); against L3 at the same checkpoint +0.0426 and -0.2414; the bare loop L1 against L0 -2.2652 on 18 changed rows; the added residual is 0.16 to 0.28 percent of the RMS of h1 for L4 and 0.23 to 0.38 percent for L3; gate mean 0.018 on response positions; no trained arm recovers or adds an error"
+  state_distillation_delta: "not run: no state distillation was registered in R7 (the incomplete-teacher distillation is on the do-not-repeat list)"
+  adaptive_activation: "not registered: L5, the compute-matched control, is required only when L4 passes its screen, and L4 was not advanced; L03 needs a real gain first and a verified teacher-state cache"
+  adopted_candidate: none
+  budget: "L3 and L4 trained separately: 64 updates of two my-zh rows (128 rows, 3,864 supervised tokens), rank 4, 67,584 parameters, checkpoints at 32 and 64; zh-my was not generated for these arms"
+  note: "L4@32 is not negative against its control with zero recoveries; the full panel was not run (about 11 GPU hours for the candidate and its control and a review of about 150 outputs for a candidate that differs from its control on 5 rows; step 2 of the gate needs a net recovery; the L5 rule forbids adoption before a compute-matched control is registered and run)"
+
+quality:
+  versus_K64: "the comparison with the un-tuned K64 is kept for every candidate. On the full-prefix path against F0, which equals S0 on all 64 rows: F2 -0.6571 / -1.9006, F3 -1.0613 / -1.4564, F4 -0.2063 / -0.5278 (my-zh / zh-my); the loop arms are tie-level against L0, which equals S0 on the 32 my-zh rows. Native candidates against S0 across the two runtimes: E1 +0.5011 / -0.4174, E2 +0.1215 / -0.3936, B4 -0.1923 / -0.7154; N0, the S0 file under the native runtime, against S0 -0.1910 / -0.2726"
+  versus_B01_128: "S1 against S0: +0.0197 my-zh and -0.2167 zh-my; classes equal in my-zh (25 / 4 / 3); zh-my 18 / 10 / 4 against 21 / 10 / 1 (three new errors, all major; none recovered)"
+  versus_K128: "paired chrF++ against native T0 on SCREEN-64 (my-zh / zh-my): S0 +1.2353 / -2.2187, S1 +1.2550 / -2.4354, F2@64 +0.5782 / -4.1193, F3@64 +0.1740 / -3.6752, F4@64 +1.0290 / -2.7465, E1 +1.7364 / -2.6361, B4 +1.0430 / -2.9341, E2 +1.3567 / -2.6123. Error transitions S0 against T0: my-zh 7 new (3 major), 0 recovered; zh-my 6 new (1 major), 1 recovered. T0 has 0 major errors in both directions. Reference T1 (K96 swap8): S0 against T1 +3.0812 / -0.0852. No R7 candidate narrows the gap to K128"
+  semantic_recovery: "none: no candidate recovers an error of the un-tuned K64 on the screening rows (F2, F3, F4, E1, E2 and the loop arms recover none; B4 recovers one and adds four); no candidate reached the full panel"
+  severe_errors: "un-tuned K64 on SCREEN-64: 3 major of 32 in my-zh and 1 of 32 in zh-my; new major errors in zh-my: F2 3, F3 3, F4 1, E1 1, B4 2, E2 1; the loop arms 0 (my-zh only); K128 0 in both directions"
+  retention: "DEV_RETENTION rows (8 per direction), correct / minor / major: S0 7 / 0 / 1 and 4 / 4 / 0; S1 7 / 0 / 1 and 4 / 2 / 2; T0 8 / 0 / 0 and 6 / 2 / 0; T1 7 / 1 / 0 and 4 / 4 / 0"
+
+resources:
+  model_size: {K64: "11,294,002,976 bytes", K96_swap8: "13,933,995,680 bytes", K128: "18,236,702,240 bytes",
+               trained_parts: "131,072 parameters per expert-adapter arm and for B01@128, 67,584 per loop arm",
+               candidates: "byte copies of S0: 2,626,629 to 5,252,067 bytes changed for the swaps and 11 bytes for the bias; the file size and the count of 64 physical experts per layer are unchanged"}
+  peak_vram: {device: "Tesla V100-SXM2-16GB", full_prefix_generation_mib: 12513, expert_adapter_training_mib: 12685,
+              loop_training_mib: 12680, same_state_capture_mib: 13999, a02_localize_mib: 14775, native_runtime_observed_mib: 11295,
+              note: "native K128 does not fit the card: 40 expert layers run on the CPU"}
+  training_speed: {expert_adapter: "64 updates of 4 rows in about 1,850 to 1,960 s", loop: "64 updates of 2 rows in 779 to 795 s"}
+  inference_speed: {full_prefix: "6,445 to 6,726 s for the 64 screening rows; 5,533 lease s for the 192 my-zh generations of the L01 screen (about 29 s per my-zh row); 1.38 to 1.41 s per token on the shortest check row",
+                     native_runtime: "192 rows in 125 s for K96; 64 rows in about 145 s per K64 arm (439 lease s for three arms, 291 for two)",
+                     native_K128_with_CPU_MoE: "6,580 s for 192 rows"}
+gpu_queue:
+  final_state: "checked on 2026-12-18 before this report: GPU 0 percent and 0 MiB used; no R38-R7 unit in any state; the only running user units are unrelated to this round; disk 77 percent used; every lease was released by its task"
+  batches_this_round: "A02 localize v1 and v2, exact-check v1 and v2; A03 kvcheck v1 to v3, torch S0 and S1 screen v3, native T0 and T1 v3; N01 and N02 full-prefix a, b and c v3; B02 profile v1 to v3, check v2 to v4, training F2, F3 and F4 v1, training F3 and F4 v2, generation F0 v1 and v2, F2-64 v1, F3-64 and F4-64 v2, routed-tokens v1; B01 same-state capture v1 (the readings are CPU steps); L01 check v1 and v2, training L4 v3 and v4 and L3 v4, generation v2; B03 candidate v1 to v3, native v2 and v3"
+  failed_identities_kept: "every identity that ended CHAIN_FAILED_NO_REPLAY is kept and never reused"
+experience_backfill:
+  files: 25
+  directory: "docs/research/r38-r7/experience"
+  form: "each file carries the 17 fields of specification section 23 and a scope, once; the five earliest files (the asset inventory, A02, the first B02 training, N01 and N02, the queue failures) were written in a series form and received the required top-level fields on 2026-12-18 from their own sections, nothing re-measured; the count of failed identities in the queue-failure note was corrected from four to the five listed attempts"
+  list: [a01-a03-assets-20261217, a02-cached-full-prefix-rounding-20261217, a03-analysis-argument-order-20261218,
+         a03-baselines-20261218, b01-same-state-20261218, b01-directional-reading-20261218, b02-training-20261217,
+         b02-composite-path-norm-20261218, b02-f2-attention-control-screen-20261218, b02-f3-shared-expert-screen-20261218,
+         b02-f4-routed-expert-screen-20261218, b02-redo-training-20261218, b02-analysis-arm-parser-20261218,
+         b03-layout-dimension-order-20261218, b03-bias-steps-overlap-20261218, b03-queue-preflight-version-20261218,
+         b03-e1-expert-substitution-screen-20261218, b03-e2-directional-swap-screen-20261218, b04-router-bias-screen-20261218,
+         l01-registration-defect-20261218, l01-output-norm-defect-20261218, l01-training-device-mismatch-20261218,
+         l01-loop-screen-20261218, n01-n02-full-prefix-20261217, queue-chain-failures-20261217]
+  issue_30_batches: "batch 4 issuecomment-7827623063, batch 5 issuecomment-7835443893, batch 6 issuecomment-7836432672, batch 7 issuecomment-7839495680, and the final result comment"
+  correction_of_record: "Issue #30 batch 3 carried training numbers of the first F3 and F4 round; that round ran on a forward without the output norm and is not evidence (see ffn_adapter_results.invalid_first_round)"
+remaining_blockers:
+  - "The deficit of K64 is the contribution of the deleted experts, spread over many of them; no compact substitute was found: single-expert swaps recover 2 to 11 percent of a layer's same-state error and do not reach the outputs"
+  - "Expert-level adapters on the eight heaviest experts, trained for 64 updates, lower chrF++ in both directions or stay at the control"
+  - "The gated loop stays almost closed at this budget (added residual under 0.4 percent of h1)"
+  - "The cached KV runtime cannot reproduce the full-prefix logits closely enough, so every comparison of the round needed the full-prefix path at about 1.4 s per token on the shortest row"
+  - "Small training budgets and small development panels: 64 screening rows, one author; zh-my not generated for the loop arms"
+next_experiments:
+  - "Distil the routed sum of K128 on the state of K64 into every retained expert of a layer (the same-state capture holds the target per position): the deficit is distributed, so a per-layer target is the next test; the history of the earlier distillation rounds is checked first to stay outside the do-not-repeat list"
+  - "If the swap line is continued: a swap on slot 21 of layer 31 validated for both directions; E1 and E2 each gained in my-zh on that slot and lost zh-my on one row"
+  - "A loop whose gate can open (an initial bias nearer zero) under a budget fixed in advance, with the compute-matched control L5 registered first"
+  - "Any further candidate needs the full panel: about 5.5 GPU hours per arm for the 192 rows in both directions on the full-prefix path (three times the 64-row screen), about 11 GPU hours with its control; a faster qualified runtime is the largest enabler"
+code_commit: "records through 763d4a9f768eb225eac3d7c770351865b8053280 on task/mt-pruning-platform-i30-r5-k3; this file is added by the commit after it"
+artifact_commit: "task/mt-pruning-platform-i30-r5-k3; records under docs/research/r38-r7"
+drive_archive:
+  - "gdrive:MT-Pruning/R38-R7/A01-A03-A02-v1/r38-r7-a01-a03-a02-v1-raw.tar.gz (768,335 bytes; sha256 0d92571e2a7acde0bdf32a4d9156e9af38848e1990a3b25fc29a5da8fe3e2449)"
+  - "gdrive:MT-Pruning/R38-R7/N01-N02-fullprefix-v3/r38-r7-n01n02-fullprefix-v3-raw.tar.gz (2,131,038 bytes; sha256 13d43b743da7cbd02566f01eeda927320c914d5241a15da67fa5c01767e66f03)"
+  - "gdrive:MT-Pruning/R38-R7/B02-train-v1/r38-r7-b02-train-v1-raw.tar.gz (8,816,469 bytes; sha256 f7671445a5200dd707c9dcd76092bbc835be2a03db8eb6cce75e991f63292749)"
+  - "gdrive:MT-Pruning/R38-R7/A03-base-stage-v3/r38-r7-base-stage-v3-raw.tar.gz (10,881,825 bytes; sha256 228713319223d89dbe8c2eb622a9bd4ca2630019e099a3675cff483bd9c8a830)"
+  - "gdrive:MT-Pruning/R38-R7/B02-stage-v1/r38-r7-b02-stage-v1-raw.tar.gz (14,898,706 bytes; sha256 222192c2667bc0050b15d398b655fad8fb5158a9423ff87c6befe381a5cf55af)"
+  - "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst (6,045,514,304 bytes; sha256 4905cec659516611d000b922630cf7659a981f38289763adb2356301f8433ac0)"
+  - "gdrive:MT-Pruning/R38-R7/L01-B03-stage-v1/r38-r7-l01-b03-stage-v1-raw.tar.gz (26,089,328 bytes; sha256 915c783bcc9ca60beebc8a34a3f36076a53fb3e6a5d200c7db16b41146b7c26f)"

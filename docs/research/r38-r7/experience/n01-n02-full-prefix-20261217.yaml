@@ -189,3 +189,19 @@ evidence:
   readme: docs/research/r38-r7/README.md
   code: [scripts/r38_r7/n01/full_prefix_worker.py, scripts/r38_r7/n01/analyze_full_prefix.py, scripts/r38_r7/n01/review_full_prefix.py, scripts/r38_r6_1/analyze_memory.py]
   v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-n01n02-fullprefix-{a,b,c}-v3 and r38-r7-n01n02-fullprefix-derived-v3 (texts and token ids stay on the V100 and Google Drive)"
+
+# Required fields of specification section 23, added on 2026-12-18 from the sections above of this
+# file; nothing was re-measured.
+hypothesis: "N01: the existing N-gram prompt memory raises the paired chrF++ of un-tuned K64 (N2 against N0) and of K64 with B01@128 (N3 against N1); N02: a source-span memory, a direction gate or a confidence gate on K64 with B01@128 is mechanically eligible for a larger development under the R6.1 rule"
+historical_basis: "R38-R6.1 ran its memory arms on the cached decoder; A02 of this round found that runtime not qualified for memory arms (experience/a02-cached-full-prefix-rounding-20261217.yaml), so the arms were moved to the full-prefix research path under the unchanged R6.1 rule"
+code_commit: "a, b and c v3 841ff103fa15ceb6c5996dd1121484b496046b9d; derived v3 a4c0aaf37f3ef8e5b9c467eaf056d3a7c56cb72a; review binding b1a342750a704660e6962b878258219809d2e515"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64) without and with the adapter 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603 (B01@128, r38-r5-b01-train-v8 step 128); the memory is the historical R4 NGRAM checkpoint baddfb046226941e19281a12c470803797920c187e7bb61abef251578d784313, step 12"
+data_identity: "R6.1 panel v1 (sha256 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05): the 32 screening rows of the R6.1 registration (16 my-zh, 16 zh-my); the N-gram index is fitted on the twelve historical M02 training rows"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none (no weight changed)"
+actual_generation: "seven arms (N0, N1, N2, N3, S2, S3, S4) on the 32 rows over three leases, 206.5 lease minutes"
+root_cause: "The existing N-gram memory changes a few rows in both directions without a robust difference or a class recovery; its small gain on the un-tuned K64 does not transfer to K64 with B01@128 (negative interaction), and the gates either lower zh-my or never fire"
+remaining_uncertainty: "A development screen on 32 rows with one author; outputs of one full-prefix realization are not comparable row by row with those of the cached decoder"
+resource_usage: "206.5 lease minutes over three leases (wall 4,210,131 ms, 4,250,968 ms and 3,932,075 ms); analysis and review on the CPU"
+reuse_value: "scripts/r38_r7/n01/full_prefix_worker.py is a working control path for memory research (seven arms over three leases with every chain terminal); the lessons above on isolated imports, gates that never fire and means that rest on few rows"

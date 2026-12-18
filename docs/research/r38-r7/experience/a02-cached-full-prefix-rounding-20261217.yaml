@@ -148,3 +148,18 @@ evidence:
   lease_history: docs/research/r38-r7/a02/lease-history-r7-a02.ndjson
   readme: docs/research/r38-r7/README.md
   v100_raw: "/home/cc/.cache/mt-pruning/r38-r7-a02-localize-v2, r38-r7-a02-exact-check-v2 (report files byte-identical to the copies above)"
+
+# Required fields of specification section 23, added on 2026-12-18 from the sections above of this
+# file; nothing was re-measured.
+hypothesis: "The R6.1 source_base NOT_A_TIE failure is an addressing bug in the memory index, or it is caused by fp16 reduced-precision reductions or by expert accumulation order; or a decode step padded to the prefill row count reproduces the full-prefix logits closely enough to qualify the cached memory decoder under the unchanged tie rule"
+historical_basis: "The R6.1 N02 run on the cached decoder ended source_base NOT_A_TIE, and A03 kvcheck v2 of this round saw the cached decoder change a token of the un-tuned K64 where the full-prefix margin is 0.6875 (experience/queue-chain-failures-20261217.yaml), so the memory arms could not run on that runtime"
+code_commit: "localize v1 dae08fb408acc8e11d9fe284baa920e326ccd165; localize v2 fd2116c45cef3faaa699645ff71a89b86000b132; exact check v1 4cd640c3f397c41e2a6268e7367c589a8b345f12; exact check v2 8c01942f8ede90f399dee26597b0cd7ac5074c42"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64), with the R5 adapter 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603 (B01@128) in the configurations named recovered; no weight changed"
+data_identity: "R6.1 panel v1 (sha256 2604d14ad8624a8bcf874c8e1053f99be9f9c211edd715a6058ac5d16d58cd05): 82 rows and 1,425 continuation tokens in the address audit, four traced rows"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none (no model state was written)"
+actual_generation: "no quality generation (0 requests); 20 traced records on four rows and 24 padded comparisons over 232 steps"
+remaining_uncertainty: "none open for the diagnosis: both paths are bitwise reproducible run to run and the discrepancy is deterministic; a cached runtime that is exact with the full-prefix path was not found"
+resource_usage: "localize v2 1,284 s of lease, exact check v2 524 s, exact check v1 79 s before its argument error, localize v1 about five minutes held by a stopped unit and recovered as a stale lease; peak memory localize v2 14,775 MiB allocated (15,668 reserved) and exact check v2 12,657 (14,368)"
+reuse_value: "docs/research/r38-r7/a02/localize-v2.json and exact-check-v2.json are the reference measurements of how the batch shape changes the fp16 products of this model; the full-prefix path is the control path of the round"

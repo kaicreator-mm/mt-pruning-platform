@@ -1,6 +1,6 @@
 experiment_id: r38-r7-queue-chain-failures-20261217
 scope: R38_R7_TECHNICAL_FAILURES_NO_QUALITY_RESULT
-note: "Every identity below is a real attempt. Four batch identities ended CHAIN_FAILED_NO_REPLAY; none is deleted or reused. None of these attempts produced a quality result."
+note: "Every identity below is a real attempt. Five batch identities ended CHAIN_FAILED_NO_REPLAY; none is deleted or reused. None of these attempts produced a quality result."
 attempts:
   - experiment_id: r38-r7-b02-profile-v1
     source_commit: 3448e4dee1b6ca6c78c58d63a4f9db8509dd128b
@@ -129,3 +129,27 @@ evidence:
   b02_check_receipts: [docs/research/r38-r7/b02/check-v1.chain_receipt.json, docs/research/r38-r7/b02/profile-v3.chain_receipt.json]
   kvcheck_report: docs/research/r38-r7/a03/kvcheck-v2.json
   tests: tests/r38_r7/test_entry_points.py
+
+# Required fields of specification section 23, added on 2026-12-18 from the sections above of this
+# file; nothing was re-measured.
+hypothesis: "Each of these attempts would have produced its batch as registered (the expert profile, the A03 kvcheck, the B02 zero-adapter check); the record is kept so that no failed identity is replayed"
+historical_basis: "The first GPU batches of R38-R7 on 2026-12-17, run by the first versions of the queue scripts under the shared lease"
+code_commit: "3448e4dee1b6ca6c78c58d63a4f9db8509dd128b, 972fe22e7b48ed2efb1ab13dd370ebed4ee3e0d7, a4c0aaf37f3ef8e5b9c467eaf056d3a7c56cb72a and b1a342750a704660e6962b878258219809d2e515, per attempt above"
+model_identity: "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 (S0, K64), with the R5 adapter 5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603 as S1 in the kvcheck; no weight changed"
+data_identity: "A01 dataset v1 (train sha256 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878) for the profile; panels v1 (sha256 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a) for the kvcheck"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "kvcheck v2: 64 check steps on four rows for S0 and S1; kvcheck v3 repeated the check at the fixed code; no quality generation"
+positive_findings:
+  - "kvcheck v2 is a valid runtime observation although its chain failed: the cached decoder changes a token of the un-tuned K64 where the full-prefix margin is 0.6875, which is not a tie"
+  - "Every failed batch released its lease; no identity was replayed"
+  - "Each failure has a fix with a test: the worker's own parser before the lease, import paths under isolated mode, a receipt written when the phase function returns, the parent directory before the first arm"
+negative_findings:
+  - "Five identities ended CHAIN_FAILED_NO_REPLAY (profile v1 and v2, kvcheck v1 and v2, check v1); the cached-decoder validation cost 15.5 minutes of lease without informing a decision"
+  - "check v2 recorded composite_path_equals_plain_path as false on all four check rows; at the time this was accepted without a cause, and it was later found to be a missing output norm (experience/b02-composite-path-norm-20261218.yaml)"
+root_cause: "Entry points and controllers that were not run end to end under isolated mode before their first lease: an argument order, import paths, a missing parent directory, a receipt nobody wrote, a gate that read a non-empty list as true, and a validation of a runtime already left not admitted"
+remaining_uncertainty: "none for these attempts; each fix has a test"
+resource_usage: "17.6 lease minutes for the failed attempts (breakdown in gpu_cost_of_the_failures above); kvcheck v2 was a complete measurement of 13.6 minutes"
+reuse_value: "The lessons above and the tests they produced (tests/r38_r7/test_entry_points.py)"
+next_action: "none: every failed identity is kept as CHAIN_FAILED_NO_REPLAY and the later batches at the fixed code ended CHAIN_TERMINAL"
