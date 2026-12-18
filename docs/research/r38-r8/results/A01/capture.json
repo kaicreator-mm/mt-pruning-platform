@@ -1,0 +1,1328 @@
+{
+ "checks": [
+  {
+   "detail": "the Drive archive lists md5 0333bec168bcd799cc721a7603d70479 (R7 recorded 0333bec168bcd799cc721a7603d70479), 6045514304 bytes",
+   "name": "package_md5",
+   "ok": true
+  },
+  {
+   "detail": "44 array files equal the capture receipt; missing [], mismatched []",
+   "name": "shards",
+   "ok": true
+  },
+  {
+   "detail": "256 rows, 2048 positions, [8] per row as the receipt states (2048 positions, [8] per row and 256 rows expected)",
+   "name": "positions",
+   "ok": true
+  },
+  {
+   "detail": "the mask file equals its pin and the receipt; every layer names 64 distinct K128 experts of 128, the same in the mask file",
+   "name": "expert_ids",
+   "ok": true
+  },
+  {
+   "detail": "layer 3: every metric of the R7 reading reproduced within 1e-06 (largest difference 0.0)",
+   "name": "layer_3_reproduces_r7",
+   "ok": true
+  },
+  {
+   "detail": "layer 3: the three reconstructions agree within 1e-06 (largest 1.778191460743983e-07)",
+   "name": "layer_3_three_way",
+   "ok": true
+  },
+  {
+   "detail": "layer 3: every retained expert is the K128 original (largest relative difference 0.0)",
+   "name": "layer_3_retained_identical",
+   "ok": true
+  },
+  {
+   "detail": "layer 3: the receipt gap 0.0006767201703041792 lies in the band R7 reported (quoted, not recomputed)",
+   "name": "layer_3_receipt_gap",
+   "ok": true
+  },
+  {
+   "detail": "layer 3: routed difference on validation 0.42121458053588867",
+   "name": "layer_3_routed_difference",
+   "ok": true
+  },
+  {
+   "detail": "layer 8: every metric of the R7 reading reproduced within 1e-06 (largest difference 0.0)",
+   "name": "layer_8_reproduces_r7",
+   "ok": true
+  },
+  {
+   "detail": "layer 8: the three reconstructions agree within 1e-06 (largest 1.5524329910476808e-07)",
+   "name": "layer_8_three_way",
+   "ok": true
+  },
+  {
+   "detail": "layer 8: every retained expert is the K128 original (largest relative difference 0.0)",
+   "name": "layer_8_retained_identical",
+   "ok": true
+  },
+  {
+   "detail": "layer 8: the receipt gap 0.0006660529179498553 lies in the band R7 reported (quoted, not recomputed)",
+   "name": "layer_8_receipt_gap",
+   "ok": true
+  },
+  {
+   "detail": "layer 8: routed difference on validation 0.3876190781593323",
+   "name": "layer_8_routed_difference",
+   "ok": true
+  },
+  {
+   "detail": "layer 15: every metric of the R7 reading reproduced within 1e-06 (largest difference 0.0)",
+   "name": "layer_15_reproduces_r7",
+   "ok": true
+  },
+  {
+   "detail": "layer 15: the three reconstructions agree within 1e-06 (largest 1.2734980714412814e-07)",
+   "name": "layer_15_three_way",
+   "ok": true
+  },
+  {
+   "detail": "layer 15: every retained expert is the K128 original (largest relative difference 0.0)",
+   "name": "layer_15_retained_identical",
+   "ok": true
+  },
+  {
+   "detail": "layer 15: the receipt gap 0.0004675592645071447 lies in the band R7 reported (quoted, not recomputed)",
+   "name": "layer_15_receipt_gap",
+   "ok": true
+  },
+  {
+   "detail": "layer 15: routed difference on validation 0.4187733829021454",
+   "name": "layer_15_routed_difference",
+   "ok": true
+  },
+  {
+   "detail": "layer 31: every metric of the R7 reading reproduced within 1e-06 (largest difference 0.0)",
+   "name": "layer_31_reproduces_r7",
+   "ok": true
+  },
+  {
+   "detail": "layer 31: the three reconstructions agree within 1e-06 (largest 1.272234868565647e-07)",
+   "name": "layer_31_three_way",
+   "ok": true
+  },
+  {
+   "detail": "layer 31: every retained expert is the K128 original (largest relative difference 0.0)",
+   "name": "layer_31_retained_identical",
+   "ok": true
+  },
+  {
+   "detail": "layer 31: the receipt gap 0.0006268146680667996 lies in the band R7 reported (quoted, not recomputed)",
+   "name": "layer_31_receipt_gap",
+   "ok": true
+  },
+  {
+   "detail": "layer 31: routed difference on validation 0.3793109655380249",
+   "name": "layer_31_routed_difference",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code_commit": "7ebf5f8b8c9768648c37bcf2dbb213338eb516cc",
+ "expert_ids": {
+  "layers": {
+   "15": {
+    "deleted": 64,
+    "distinct": 64,
+    "equals_mask_file": true,
+    "ids_sha256": "c37bf2359139e9c23f72aa8cc726e391f434ac2e163c993e058f8b89ecee8a88",
+    "range_ok": true,
+    "retained": 64
+   },
+   "3": {
+    "deleted": 64,
+    "distinct": 64,
+    "equals_mask_file": true,
+    "ids_sha256": "55010675d63fc7cb75232993791441501205eb69ecdfdc95138523a0fadb8898",
+    "range_ok": true,
+    "retained": 64
+   },
+   "31": {
+    "deleted": 64,
+    "distinct": 64,
+    "equals_mask_file": true,
+    "ids_sha256": "4105b5c6ffd780aedf2f4d133c1bcae80a63dcf74f0202fe50684b52b4a3529f",
+    "range_ok": true,
+    "retained": 64
+   },
+   "8": {
+    "deleted": 64,
+    "distinct": 64,
+    "equals_mask_file": true,
+    "ids_sha256": "c26b22a881baef170a6228755f0478a97cd058555a8feb8d625769f90fd2619c",
+    "range_ok": true,
+    "retained": 64
+   }
+  },
+  "mask_file": "/home/cc/.cache/mt-pruning/r28-mask-design/out/mask-robust64.json",
+  "mask_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "pinned_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3",
+  "receipt_sha256": "b215a0d2c00c75416999dbaf61d3dfb1af5a85bebd01d534c3ec550e3f2188c3"
+ },
+ "layers": {
+  "15": {
+   "anomalies": {
+    "max_target_norm": 3.393319845199585,
+    "min_target_norm": 0.4738282859325409,
+    "nonfinite": 0,
+    "positions_routed_delta_above_2": 0,
+    "positions_routed_delta_below_1e-3": 118,
+    "positions_with_full_overlap": 118,
+    "positions_without_selection_overlap": 0,
+    "routed_delta_ratio_max": 1.1979795694351196,
+    "routed_delta_ratio_mean": 0.4156940281391144,
+    "routed_delta_ratio_min": 5.1141178403213416e-08,
+    "teacher_selection_all_deleted": 0,
+    "zero_target_norm": 0
+   },
+   "by_split": {
+    "fit": {
+     "both": {
+      "E_student": 0.41261470317840576,
+      "E_student_routing_teacher_functions": 0.41261470317840576,
+      "E_teacher_routing_retained": 0.41261470317840576,
+      "deleted_mass": 0.249594047665596,
+      "positions": 1024,
+      "selection_overlap": 0.7130126953125
+     },
+     "my-zh": {
+      "E_student": 0.438882052898407,
+      "E_student_routing_teacher_functions": 0.438882052898407,
+      "E_teacher_routing_retained": 0.438882052898407,
+      "deleted_mass": 0.26160433888435364,
+      "positions": 512,
+      "selection_overlap": 0.704345703125
+     },
+     "zh-my": {
+      "E_student": 0.38634735345840454,
+      "E_student_routing_teacher_functions": 0.38634735345840454,
+      "E_teacher_routing_retained": 0.38634735345840454,
+      "deleted_mass": 0.23758377134799957,
+      "positions": 512,
+      "selection_overlap": 0.7216796875
+     }
+    },
+    "validation": {
+     "both": {
+      "E_student": 0.4187733829021454,
+      "E_student_routing_teacher_functions": 0.4187733829021454,
+      "E_teacher_routing_retained": 0.418773353099823,
+      "deleted_mass": 0.25505495071411133,
+      "positions": 1024,
+      "selection_overlap": 0.709716796875
+     },
+     "my-zh": {
+      "E_student": 0.42424729466438293,
+      "E_student_routing_teacher_functions": 0.42424729466438293,
+      "E_teacher_routing_retained": 0.42424726486206055,
+      "deleted_mass": 0.25101640820503235,
+      "positions": 512,
+      "selection_overlap": 0.716552734375
+     },
+     "zh-my": {
+      "E_student": 0.41329944133758545,
+      "E_student_routing_teacher_functions": 0.41329944133758545,
+      "E_teacher_routing_retained": 0.41329944133758545,
+      "deleted_mass": 0.2590935230255127,
+      "positions": 512,
+      "selection_overlap": 0.702880859375
+     }
+    }
+   },
+   "files": 11,
+   "positions": 2048,
+   "r7_record": {
+    "file": "same-state-v1-20261218.json",
+    "max_abs_difference": {
+     "E_student": 0.0,
+     "E_student_routing_teacher_functions": 0.0,
+     "E_teacher_routing_retained": 0.0,
+     "deleted_mass": 0.0,
+     "positions": 0,
+     "selection_overlap": 0.0
+    },
+    "reproduced": true,
+    "tolerance": 1e-06
+   },
+   "receipt_gap_in_r7_band": true,
+   "receipt_rebuilt_relative_gap": 0.0004675592645071447,
+   "receipt_rebuilt_relative_gap_quoted_not_recomputed": true,
+   "retained_expert_worst_cosine": 1.0,
+   "retained_expert_worst_relative_difference": 0.0,
+   "routed_difference_in_r7_band": true,
+   "routed_difference_validation_both": 0.4187733829021454,
+   "shared": {
+    "fit": {
+     "my-zh": {
+      "full_delta_relative": 0.2893940508365631,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.438882052898407,
+      "routed_shared_alignment": 0.0028728218749165535,
+      "shared_norm_ratio_teacher_over_student": 0.9984679222106934,
+      "shared_relative_difference": 0.0953453779220581,
+      "shared_share_of_full_delta_squared": 0.14334064722061157
+     },
+     "zh-my": {
+      "full_delta_relative": 0.2584545910358429,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.38634735345840454,
+      "routed_shared_alignment": 0.000444745528511703,
+      "shared_norm_ratio_teacher_over_student": 0.998353123664856,
+      "shared_relative_difference": 0.09252675622701645,
+      "shared_share_of_full_delta_squared": 0.17763754725456238
+     }
+    },
+    "validation": {
+     "my-zh": {
+      "full_delta_relative": 0.28263038396835327,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.42424729466438293,
+      "routed_shared_alignment": 0.00171238137409091,
+      "shared_norm_ratio_teacher_over_student": 0.9989291429519653,
+      "shared_relative_difference": 0.09522908180952072,
+      "shared_share_of_full_delta_squared": 0.14530333876609802
+     },
+     "zh-my": {
+      "full_delta_relative": 0.2750318944454193,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.41329944133758545,
+      "routed_shared_alignment": 0.0022001920733600855,
+      "shared_norm_ratio_teacher_over_student": 0.998704731464386,
+      "shared_relative_difference": 0.0922350287437439,
+      "shared_share_of_full_delta_squared": 0.15627634525299072
+     }
+    }
+   },
+   "shared_experts_identical": false,
+   "three_way_reconstruction_max_relative_difference": 1.2734980714412814e-07,
+   "tolerance_basis": {
+    "fp16_unit_roundoff": 0.00048828125,
+    "rebuilt_relative_gap_from_receipt": 0.0004675592645071447,
+    "rule": "a relative proxy error below 1e-3 is capture noise; it is never read as a gain",
+    "storage": "expert outputs in float16, routing in float32",
+    "worst_case_sum_of_eight_terms": 0.00390625
+   },
+   "usable": {
+    "by_response_flag": {
+     "predicts_response": 1024,
+     "prompt": 1024
+    },
+    "by_split": {
+     "fit": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     },
+     "validation": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     }
+    },
+    "positions": 2048
+   }
+  },
+  "3": {
+   "anomalies": {
+    "max_target_norm": 3.367018699645996,
+    "min_target_norm": 0.2063107192516327,
+    "nonfinite": 0,
+    "positions_routed_delta_above_2": 0,
+    "positions_routed_delta_below_1e-3": 95,
+    "positions_with_full_overlap": 95,
+    "positions_without_selection_overlap": 4,
+    "routed_delta_ratio_max": 1.3942149877548218,
+    "routed_delta_ratio_mean": 0.4190487265586853,
+    "routed_delta_ratio_min": 6.085324599780506e-08,
+    "teacher_selection_all_deleted": 4,
+    "zero_target_norm": 0
+   },
+   "by_split": {
+    "fit": {
+     "both": {
+      "E_student": 0.4168829321861267,
+      "E_student_routing_teacher_functions": 0.4168829321861267,
+      "E_teacher_routing_retained": 0.4168829321861267,
+      "deleted_mass": 0.27133381366729736,
+      "positions": 1024,
+      "selection_overlap": 0.672607421875
+     },
+     "my-zh": {
+      "E_student": 0.4141724407672882,
+      "E_student_routing_teacher_functions": 0.4141724407672882,
+      "E_teacher_routing_retained": 0.4141724407672882,
+      "deleted_mass": 0.2696785032749176,
+      "positions": 512,
+      "selection_overlap": 0.674560546875
+     },
+     "zh-my": {
+      "E_student": 0.4195934534072876,
+      "E_student_routing_teacher_functions": 0.4195934534072876,
+      "E_teacher_routing_retained": 0.4195934534072876,
+      "deleted_mass": 0.27298903465270996,
+      "positions": 512,
+      "selection_overlap": 0.670654296875
+     }
+    },
+    "validation": {
+     "both": {
+      "E_student": 0.42121458053588867,
+      "E_student_routing_teacher_functions": 0.42121458053588867,
+      "E_teacher_routing_retained": 0.42121458053588867,
+      "deleted_mass": 0.2722644805908203,
+      "positions": 1024,
+      "selection_overlap": 0.6689453125
+     },
+     "my-zh": {
+      "E_student": 0.4298797845840454,
+      "E_student_routing_teacher_functions": 0.4298797845840454,
+      "E_teacher_routing_retained": 0.4298797845840454,
+      "deleted_mass": 0.27530619502067566,
+      "positions": 512,
+      "selection_overlap": 0.668212890625
+     },
+     "zh-my": {
+      "E_student": 0.41254931688308716,
+      "E_student_routing_teacher_functions": 0.41254931688308716,
+      "E_teacher_routing_retained": 0.41254931688308716,
+      "deleted_mass": 0.2692227363586426,
+      "positions": 512,
+      "selection_overlap": 0.669677734375
+     }
+    }
+   },
+   "files": 11,
+   "positions": 2048,
+   "r7_record": {
+    "file": "same-state-v1-20261218.json",
+    "max_abs_difference": {
+     "E_student": 0.0,
+     "E_student_routing_teacher_functions": 0.0,
+     "E_teacher_routing_retained": 0.0,
+     "deleted_mass": 0.0,
+     "positions": 0,
+     "selection_overlap": 0.0
+    },
+    "reproduced": true,
+    "tolerance": 1e-06
+   },
+   "receipt_gap_in_r7_band": true,
+   "receipt_rebuilt_relative_gap": 0.0006767201703041792,
+   "receipt_rebuilt_relative_gap_quoted_not_recomputed": true,
+   "retained_expert_worst_cosine": 1.0,
+   "retained_expert_worst_relative_difference": 0.0,
+   "routed_difference_in_r7_band": true,
+   "routed_difference_validation_both": 0.42121458053588867,
+   "shared": {
+    "fit": {
+     "my-zh": {
+      "full_delta_relative": 0.361123651266098,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.4141724407672882,
+      "routed_shared_alignment": -0.0012099307496100664,
+      "shared_norm_ratio_teacher_over_student": 1.0002987384796143,
+      "shared_relative_difference": 0.10057581961154938,
+      "shared_share_of_full_delta_squared": 0.09638071060180664
+     },
+     "zh-my": {
+      "full_delta_relative": 0.36399999260902405,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.4195934534072876,
+      "routed_shared_alignment": -0.00030549458460882306,
+      "shared_norm_ratio_teacher_over_student": 1.0002495050430298,
+      "shared_relative_difference": 0.09829816222190857,
+      "shared_share_of_full_delta_squared": 0.07192204892635345
+     }
+    },
+    "validation": {
+     "my-zh": {
+      "full_delta_relative": 0.37218934297561646,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.4298797845840454,
+      "routed_shared_alignment": -0.002508858684450388,
+      "shared_norm_ratio_teacher_over_student": 1.000870704650879,
+      "shared_relative_difference": 0.10027411580085754,
+      "shared_share_of_full_delta_squared": 0.08542677760124207
+     },
+     "zh-my": {
+      "full_delta_relative": 0.3572532534599304,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.41254931688308716,
+      "routed_shared_alignment": -0.0032423478551208973,
+      "shared_norm_ratio_teacher_over_student": 0.9999139904975891,
+      "shared_relative_difference": 0.09870564937591553,
+      "shared_share_of_full_delta_squared": 0.0687548965215683
+     }
+    }
+   },
+   "shared_experts_identical": false,
+   "three_way_reconstruction_max_relative_difference": 1.778191460743983e-07,
+   "tolerance_basis": {
+    "fp16_unit_roundoff": 0.00048828125,
+    "rebuilt_relative_gap_from_receipt": 0.0006767201703041792,
+    "rule": "a relative proxy error below 1e-3 is capture noise; it is never read as a gain",
+    "storage": "expert outputs in float16, routing in float32",
+    "worst_case_sum_of_eight_terms": 0.00390625
+   },
+   "usable": {
+    "by_response_flag": {
+     "predicts_response": 1024,
+     "prompt": 1024
+    },
+    "by_split": {
+     "fit": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     },
+     "validation": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     }
+    },
+    "positions": 2048
+   }
+  },
+  "31": {
+   "anomalies": {
+    "max_target_norm": 9.458731651306152,
+    "min_target_norm": 0.7877278923988342,
+    "nonfinite": 0,
+    "positions_routed_delta_above_2": 0,
+    "positions_routed_delta_below_1e-3": 134,
+    "positions_with_full_overlap": 134,
+    "positions_without_selection_overlap": 0,
+    "routed_delta_ratio_max": 1.6912217140197754,
+    "routed_delta_ratio_mean": 0.37009045481681824,
+    "routed_delta_ratio_min": 0.0,
+    "teacher_selection_all_deleted": 0,
+    "zero_target_norm": 0
+   },
+   "by_split": {
+    "fit": {
+     "both": {
+      "E_student": 0.3608699142932892,
+      "E_student_routing_teacher_functions": 0.3608699142932892,
+      "E_teacher_routing_retained": 0.3608698844909668,
+      "deleted_mass": 0.21459102630615234,
+      "positions": 1024,
+      "selection_overlap": 0.7244873046875
+     },
+     "my-zh": {
+      "E_student": 0.38944369554519653,
+      "E_student_routing_teacher_functions": 0.38944369554519653,
+      "E_teacher_routing_retained": 0.38944369554519653,
+      "deleted_mass": 0.22834603488445282,
+      "positions": 512,
+      "selection_overlap": 0.71923828125
+     },
+     "zh-my": {
+      "E_student": 0.33229613304138184,
+      "E_student_routing_teacher_functions": 0.33229613304138184,
+      "E_teacher_routing_retained": 0.33229613304138184,
+      "deleted_mass": 0.20083606243133545,
+      "positions": 512,
+      "selection_overlap": 0.729736328125
+     }
+    },
+    "validation": {
+     "both": {
+      "E_student": 0.3793109655380249,
+      "E_student_routing_teacher_functions": 0.3793109655380249,
+      "E_teacher_routing_retained": 0.3793109655380249,
+      "deleted_mass": 0.2224908322095871,
+      "positions": 1024,
+      "selection_overlap": 0.720458984375
+     },
+     "my-zh": {
+      "E_student": 0.39787793159484863,
+      "E_student_routing_teacher_functions": 0.39787793159484863,
+      "E_teacher_routing_retained": 0.39787793159484863,
+      "deleted_mass": 0.23535795509815216,
+      "positions": 512,
+      "selection_overlap": 0.71435546875
+     },
+     "zh-my": {
+      "E_student": 0.36074405908584595,
+      "E_student_routing_teacher_functions": 0.36074405908584595,
+      "E_teacher_routing_retained": 0.36074405908584595,
+      "deleted_mass": 0.20962370932102203,
+      "positions": 512,
+      "selection_overlap": 0.7265625
+     }
+    }
+   },
+   "files": 11,
+   "positions": 2048,
+   "r7_record": {
+    "file": "same-state-v1-20261218.json",
+    "max_abs_difference": {
+     "E_student": 0.0,
+     "E_student_routing_teacher_functions": 0.0,
+     "E_teacher_routing_retained": 0.0,
+     "deleted_mass": 0.0,
+     "positions": 0,
+     "selection_overlap": 0.0
+    },
+    "reproduced": true,
+    "tolerance": 1e-06
+   },
+   "receipt_gap_in_r7_band": true,
+   "receipt_rebuilt_relative_gap": 0.0006268146680667996,
+   "receipt_rebuilt_relative_gap_quoted_not_recomputed": true,
+   "retained_expert_worst_cosine": 1.0,
+   "retained_expert_worst_relative_difference": 0.0,
+   "routed_difference_in_r7_band": true,
+   "routed_difference_validation_both": 0.3793109655380249,
+   "shared": {
+    "fit": {
+     "my-zh": {
+      "full_delta_relative": 0.3092713952064514,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.38944369554519653,
+      "routed_shared_alignment": -0.00021609064424410462,
+      "shared_norm_ratio_teacher_over_student": 0.9904364943504333,
+      "shared_relative_difference": 0.1423969864845276,
+      "shared_share_of_full_delta_squared": 0.2131875902414322
+     },
+     "zh-my": {
+      "full_delta_relative": 0.2567792534828186,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.33229613304138184,
+      "routed_shared_alignment": 0.0051522646099328995,
+      "shared_norm_ratio_teacher_over_student": 0.9957162141799927,
+      "shared_relative_difference": 0.1310873180627823,
+      "shared_share_of_full_delta_squared": 0.21740350127220154
+     }
+    },
+    "validation": {
+     "my-zh": {
+      "full_delta_relative": 0.3144368529319763,
+      "positions": 512,
+      "positions_alignment_read_on": 511,
+      "positions_without_routed_difference": 1,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.39787793159484863,
+      "routed_shared_alignment": 0.0005686099757440388,
+      "shared_norm_ratio_teacher_over_student": 0.9907467365264893,
+      "shared_relative_difference": 0.14122501015663147,
+      "shared_share_of_full_delta_squared": 0.21030133962631226
+     },
+     "zh-my": {
+      "full_delta_relative": 0.26761963963508606,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.36074405908584595,
+      "routed_shared_alignment": 0.002590182702988386,
+      "shared_norm_ratio_teacher_over_student": 0.9956198930740356,
+      "shared_relative_difference": 0.130683034658432,
+      "shared_share_of_full_delta_squared": 0.20950475335121155
+     }
+    }
+   },
+   "shared_experts_identical": false,
+   "three_way_reconstruction_max_relative_difference": 1.272234868565647e-07,
+   "tolerance_basis": {
+    "fp16_unit_roundoff": 0.00048828125,
+    "rebuilt_relative_gap_from_receipt": 0.0006268146680667996,
+    "rule": "a relative proxy error below 1e-3 is capture noise; it is never read as a gain",
+    "storage": "expert outputs in float16, routing in float32",
+    "worst_case_sum_of_eight_terms": 0.00390625
+   },
+   "usable": {
+    "by_response_flag": {
+     "predicts_response": 1024,
+     "prompt": 1024
+    },
+    "by_split": {
+     "fit": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     },
+     "validation": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     }
+    },
+    "positions": 2048
+   }
+  },
+  "8": {
+   "anomalies": {
+    "max_target_norm": 5.891648292541504,
+    "min_target_norm": 0.3198432922363281,
+    "nonfinite": 0,
+    "positions_routed_delta_above_2": 0,
+    "positions_routed_delta_below_1e-3": 213,
+    "positions_with_full_overlap": 213,
+    "positions_without_selection_overlap": 0,
+    "routed_delta_ratio_max": 1.2892316579818726,
+    "routed_delta_ratio_mean": 0.3912074565887451,
+    "routed_delta_ratio_min": 3.862272279775425e-08,
+    "teacher_selection_all_deleted": 0,
+    "zero_target_norm": 0
+   },
+   "by_split": {
+    "fit": {
+     "both": {
+      "E_student": 0.3947957158088684,
+      "E_student_routing_teacher_functions": 0.3947957158088684,
+      "E_teacher_routing_retained": 0.3947957158088684,
+      "deleted_mass": 0.2562829256057739,
+      "positions": 1024,
+      "selection_overlap": 0.68359375
+     },
+     "my-zh": {
+      "E_student": 0.4389396607875824,
+      "E_student_routing_teacher_functions": 0.4389396607875824,
+      "E_teacher_routing_retained": 0.4389396607875824,
+      "deleted_mass": 0.2833346426486969,
+      "positions": 512,
+      "selection_overlap": 0.656982421875
+     },
+     "zh-my": {
+      "E_student": 0.3506518006324768,
+      "E_student_routing_teacher_functions": 0.3506518006324768,
+      "E_teacher_routing_retained": 0.3506518006324768,
+      "deleted_mass": 0.22923117876052856,
+      "positions": 512,
+      "selection_overlap": 0.710205078125
+     }
+    },
+    "validation": {
+     "both": {
+      "E_student": 0.3876190781593323,
+      "E_student_routing_teacher_functions": 0.3876190781593323,
+      "E_teacher_routing_retained": 0.3876190781593323,
+      "deleted_mass": 0.2513676881790161,
+      "positions": 1024,
+      "selection_overlap": 0.6929931640625
+     },
+     "my-zh": {
+      "E_student": 0.4182007312774658,
+      "E_student_routing_teacher_functions": 0.4182007312774658,
+      "E_teacher_routing_retained": 0.41820070147514343,
+      "deleted_mass": 0.26856839656829834,
+      "positions": 512,
+      "selection_overlap": 0.674560546875
+     },
+     "zh-my": {
+      "E_student": 0.3570375442504883,
+      "E_student_routing_teacher_functions": 0.3570375442504883,
+      "E_teacher_routing_retained": 0.3570374846458435,
+      "deleted_mass": 0.23416700959205627,
+      "positions": 512,
+      "selection_overlap": 0.71142578125
+     }
+    }
+   },
+   "files": 11,
+   "positions": 2048,
+   "r7_record": {
+    "file": "same-state-v1-20261218.json",
+    "max_abs_difference": {
+     "E_student": 0.0,
+     "E_student_routing_teacher_functions": 0.0,
+     "E_teacher_routing_retained": 0.0,
+     "deleted_mass": 0.0,
+     "positions": 0,
+     "selection_overlap": 0.0
+    },
+    "reproduced": true,
+    "tolerance": 1e-06
+   },
+   "receipt_gap_in_r7_band": true,
+   "receipt_rebuilt_relative_gap": 0.0006660529179498553,
+   "receipt_rebuilt_relative_gap_quoted_not_recomputed": true,
+   "retained_expert_worst_cosine": 1.0,
+   "retained_expert_worst_relative_difference": 0.0,
+   "routed_difference_in_r7_band": true,
+   "routed_difference_validation_both": 0.3876190781593323,
+   "shared": {
+    "fit": {
+     "my-zh": {
+      "full_delta_relative": 0.3703095316886902,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.4389396607875824,
+      "routed_shared_alignment": 0.0016157699283212423,
+      "shared_norm_ratio_teacher_over_student": 0.9997080564498901,
+      "shared_relative_difference": 0.09496312588453293,
+      "shared_share_of_full_delta_squared": 0.07006364315748215
+     },
+     "zh-my": {
+      "full_delta_relative": 0.3038598895072937,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.3506518006324768,
+      "routed_shared_alignment": 0.0013624263228848577,
+      "shared_norm_ratio_teacher_over_student": 0.9992735385894775,
+      "shared_relative_difference": 0.09291396290063858,
+      "shared_share_of_full_delta_squared": 0.1959446519613266
+     }
+    },
+    "validation": {
+     "my-zh": {
+      "full_delta_relative": 0.3540525436401367,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.4182007312774658,
+      "routed_shared_alignment": 0.00332986400462687,
+      "shared_norm_ratio_teacher_over_student": 0.9990866184234619,
+      "shared_relative_difference": 0.09589067101478577,
+      "shared_share_of_full_delta_squared": 0.10144595801830292
+     },
+     "zh-my": {
+      "full_delta_relative": 0.30979281663894653,
+      "positions": 512,
+      "positions_alignment_read_on": 512,
+      "positions_without_routed_difference": 0,
+      "positions_without_shared_difference": 0,
+      "routed_delta_relative": 0.3570375442504883,
+      "routed_shared_alignment": 0.0036080009303987026,
+      "shared_norm_ratio_teacher_over_student": 0.9993558526039124,
+      "shared_relative_difference": 0.09363256394863129,
+      "shared_share_of_full_delta_squared": 0.1729402244091034
+     }
+    }
+   },
+   "shared_experts_identical": false,
+   "three_way_reconstruction_max_relative_difference": 1.5524329910476808e-07,
+   "tolerance_basis": {
+    "fp16_unit_roundoff": 0.00048828125,
+    "rebuilt_relative_gap_from_receipt": 0.0006660529179498553,
+    "rule": "a relative proxy error below 1e-3 is capture noise; it is never read as a gain",
+    "storage": "expert outputs in float16, routing in float32",
+    "worst_case_sum_of_eight_terms": 0.00390625
+   },
+   "usable": {
+    "by_response_flag": {
+     "predicts_response": 1024,
+     "prompt": 1024
+    },
+    "by_split": {
+     "fit": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     },
+     "validation": {
+      "both": 1024,
+      "my-zh": 512,
+      "zh-my": 512
+     }
+    },
+    "positions": 2048
+   }
+  }
+ },
+ "node": "A01",
+ "package": {
+  "archive": "gdrive:MT-Pruning/R38-R7/B01-capture-v1/r38-r7-b01-capture-v1-raw.tar.zst",
+  "archive_bound_by_md5": true,
+  "archive_bytes_listed": 6045514304,
+  "archive_md5_listed": "0333bec168bcd799cc721a7603d70479",
+  "archive_sha256_in_plan": "4905cec659516611d000b922630cf7659a981f38289763adb2356301f8433ac0",
+  "batch": "r38-r7-b01-same-state-v1",
+  "chain_status": "CHAIN_TERMINAL",
+  "directory": "/home/cc/.cache/mt-pruning/r38-r7-b01-same-state-v1",
+  "source_commit": "0ca4d7b1832e0bfbeb76c949ed13096abcd1c5a5",
+  "worker_receipt_sha256": "f8d916c1f0ef44ebcdca4b8a8d5aafadf23f3745b1451f6f4e6a482297033417",
+  "worker_receipt_status": "COMPLETE"
+ },
+ "positions": {
+  "first_position_min": 5,
+  "last_position_max": 505,
+  "per_row": [
+   4,
+   4
+  ],
+  "position_sha256": "f85988744b6e6663914e8fd654497448fbb8a4c7201227c3bd0f518f0078934d",
+  "positions": 2048,
+  "positions_predicting_a_response": 1024,
+  "prompt_positions": 1024,
+  "rows": 256,
+  "rows_by_direction": {
+   "my-zh": 128,
+   "zh-my": 128
+  },
+  "rows_by_pool": {
+   "entity_poi": 44,
+   "general_retention": 42,
+   "long_sentence": 42,
+   "negation_roles": 42,
+   "number_time_unit": 42,
+   "rare_word_loanword": 44
+  }
+ },
+ "positions_by_split": {
+  "fit": {
+   "both": 1024,
+   "my-zh": 512,
+   "zh-my": 512
+  },
+  "validation": {
+   "both": 1024,
+   "my-zh": 512,
+   "zh-my": 512
+  }
+ },
+ "promotion_eligible": false,
+ "r7_reading": {
+  "file": "same-state-v1-20261218.json",
+  "sha256": "3588bfac5d52e289437800fe7f57eaa70f7d5a1dbe3dbe056cdc776ba034f70a"
+ },
+ "r7_split_rule": "rows sorted by token-record hash inside each direction alternate between fit and validation",
+ "schema": "R38-R8-A01-CAPTURE-AUDIT-v1",
+ "seconds": 30.743981371997506,
+ "shards": {
+  "files": {
+   "layer-03-Ps.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "d380e6c98fb1068cf26f2466dde058d22cd12476f5921b7fddf480eb0c3959ea",
+    "shape": [
+     2048,
+     64
+    ]
+   },
+   "layer-03-Pt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "cff6caf1c3235bd12c655ae3245a74b9556d1045a65ac299d5e6eabdf65e126c",
+    "shape": [
+     2048,
+     128
+    ]
+   },
+   "layer-03-Ws.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "c171ec3442792bb0594a070052b9962b1044a36a4261313219ff1a6128aa2419",
+    "shape": [
+     64,
+     2048
+    ]
+   },
+   "layer-03-Wt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "279eb78df02b256434a8e0921c99b228af3ee15b27beb71045e83dc49082656f",
+    "shape": [
+     128,
+     2048
+    ]
+   },
+   "layer-03-X.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "b377ac977be9acd6ce46df4786b143a702a6fca887b3d8d1b1c58bef3045a477",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-03-Ys.npy": {
+    "bytes": 536871040,
+    "dtype": "float16",
+    "sha256": "a11f446da8c72ceb6b7e605ee2d5e1221dda86b308c50ced343d013a6f663344",
+    "shape": [
+     64,
+     2048,
+     2048
+    ]
+   },
+   "layer-03-Yt.npy": {
+    "bytes": 1073741952,
+    "dtype": "float16",
+    "sha256": "c4d8cd70961cb0a1e3033c581f8a20c6d6be9b3b415119bb0cb171f8659e8475",
+    "shape": [
+     128,
+     2048,
+     2048
+    ]
+   },
+   "layer-03-bs.npy": {
+    "bytes": 384,
+    "dtype": "float32",
+    "sha256": "810aef068d49a80a3d535add1e262f228de00d75463d572509ca52983c41e174",
+    "shape": [
+     64
+    ]
+   },
+   "layer-03-bt.npy": {
+    "bytes": 640,
+    "dtype": "float32",
+    "sha256": "389cc40f693358e2d2e56ae4f1bd3e9617d20cd01a37018391bac44132f14d54",
+    "shape": [
+     128
+    ]
+   },
+   "layer-03-shared_student.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "d05841d82f6cc1094393f1e1812fffd7bcfbe26d4dd8c24a327c601ac13fdda3",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-03-shared_teacher.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "cd9e7024d0cdce15dcd1cf986faf5d161d6dddd0b1a63e5b4a433afd9aa104e6",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-08-Ps.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "48f3eb1e59c7ce96e17fdf986f5af1066d381d4133366c83e2b44b10dd6cd0ed",
+    "shape": [
+     2048,
+     64
+    ]
+   },
+   "layer-08-Pt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "1dfa06336373f5fc76aac99cadd4937f93409e5cd03251e458a1c57dd494339d",
+    "shape": [
+     2048,
+     128
+    ]
+   },
+   "layer-08-Ws.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "871ee391876d75697fe2a6162a5b438fda2388da389e78af641b922d1430351e",
+    "shape": [
+     64,
+     2048
+    ]
+   },
+   "layer-08-Wt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "da4f184fcd6efc33e231ee4e5859456dfc1a873dfcc110405604f01b0e2ce421",
+    "shape": [
+     128,
+     2048
+    ]
+   },
+   "layer-08-X.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "397b9943ecc26be7152cc3ccbb7867359e960f1d884c07391e57db045ac9c672",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-08-Ys.npy": {
+    "bytes": 536871040,
+    "dtype": "float16",
+    "sha256": "b316a86b79024e89852f5db21af83e14fb4c963185ce4f69e0df4ee7c8886733",
+    "shape": [
+     64,
+     2048,
+     2048
+    ]
+   },
+   "layer-08-Yt.npy": {
+    "bytes": 1073741952,
+    "dtype": "float16",
+    "sha256": "ca1a1dc2bd023b7544097c2b013c3d1f124a8f425ae26802ba571cb396c1f0d8",
+    "shape": [
+     128,
+     2048,
+     2048
+    ]
+   },
+   "layer-08-bs.npy": {
+    "bytes": 384,
+    "dtype": "float32",
+    "sha256": "765f1be52f26226477f88510cbde2b4b3649548b10cec41d971aaa91d919b5e7",
+    "shape": [
+     64
+    ]
+   },
+   "layer-08-bt.npy": {
+    "bytes": 640,
+    "dtype": "float32",
+    "sha256": "214024114e0b31209f196f2088cd08d92a2b469206f031240676fa831ee5319f",
+    "shape": [
+     128
+    ]
+   },
+   "layer-08-shared_student.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "bd653502456bb203982c2756cea3b6b11f6e9939b4c4e7d6fa6970e6afaebd4b",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-08-shared_teacher.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "2ef5588140a1d7d653d23b486bf2001d4fa7dfdf0744fa09481d33be05abe2f3",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-15-Ps.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "4c0d4bc494e747462374b94234fc0c9a3fcbf95ac6c88002209c080693a3a7d7",
+    "shape": [
+     2048,
+     64
+    ]
+   },
+   "layer-15-Pt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "034e4c6a67913c90aff068988de21aac05ac8ec87f17845d505248256df2cf75",
+    "shape": [
+     2048,
+     128
+    ]
+   },
+   "layer-15-Ws.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "388bcb5b9eba114a726ae332d92403c54e6b9b63c376d0afdd835b84c9fbbe76",
+    "shape": [
+     64,
+     2048
+    ]
+   },
+   "layer-15-Wt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "f6c9413f839512062b1244dc6ad9723b82f7bf41d0d488df2ce2dde4fd5eb556",
+    "shape": [
+     128,
+     2048
+    ]
+   },
+   "layer-15-X.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "cc1d2fc2597a990d12fe4fb54d7858547a15f4d455291823764aa1e72cb3e4d7",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-15-Ys.npy": {
+    "bytes": 536871040,
+    "dtype": "float16",
+    "sha256": "5c9f5f972c26ba961219ade0ad6f4927d38bccd7c53015ef8de383018a858459",
+    "shape": [
+     64,
+     2048,
+     2048
+    ]
+   },
+   "layer-15-Yt.npy": {
+    "bytes": 1073741952,
+    "dtype": "float16",
+    "sha256": "a5e1648ca9504cac7d5190c107961faaeb2586ac13b6ca57b8eb2eae51da263c",
+    "shape": [
+     128,
+     2048,
+     2048
+    ]
+   },
+   "layer-15-bs.npy": {
+    "bytes": 384,
+    "dtype": "float32",
+    "sha256": "ced161ce37ec4b6038f485fc60db1fc928686e02f06c02cf694287440b64096c",
+    "shape": [
+     64
+    ]
+   },
+   "layer-15-bt.npy": {
+    "bytes": 640,
+    "dtype": "float32",
+    "sha256": "76527212cee116cdff3939fdf74f116f125654b89447fe5962e4e8f4d8c9d38b",
+    "shape": [
+     128
+    ]
+   },
+   "layer-15-shared_student.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "7c81df78be92fb7c1c915740ef526fdecf5a87f17e9123423477d3f20e330327",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-15-shared_teacher.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "311d650b575583d9c808511ff39d6649736e084fcc0f86fdc4fcb578fbc476c3",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-31-Ps.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "2bc7170000760b21410c3ef4d3e69fa52c5fa9206eb3653f88ff662e9fa7db03",
+    "shape": [
+     2048,
+     64
+    ]
+   },
+   "layer-31-Pt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "7ff9fc876e082de27139993ca40cf29750d85dedcf49f1153bdab105b044951b",
+    "shape": [
+     2048,
+     128
+    ]
+   },
+   "layer-31-Ws.npy": {
+    "bytes": 524416,
+    "dtype": "float32",
+    "sha256": "d95d320d5487c7bcdd863fb109fe4aacd3f4541d04c51da045f35d2bf71db66c",
+    "shape": [
+     64,
+     2048
+    ]
+   },
+   "layer-31-Wt.npy": {
+    "bytes": 1048704,
+    "dtype": "float32",
+    "sha256": "23836314b31615655a6ebfa55aa996b765b7443ae090478b3c54a185bbe823bc",
+    "shape": [
+     128,
+     2048
+    ]
+   },
+   "layer-31-X.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "8a7de48711d512d6849a82b878df845941bf50d3a04abe7fd48099c09280424e",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-31-Ys.npy": {
+    "bytes": 536871040,
+    "dtype": "float16",
+    "sha256": "9cc86041715d1e90bc0ca926b1dacd1d995ee3f7ec12ec5cfb3d695d8b9deb0f",
+    "shape": [
+     64,
+     2048,
+     2048
+    ]
+   },
+   "layer-31-Yt.npy": {
+    "bytes": 1073741952,
+    "dtype": "float16",
+    "sha256": "e96b1b4e813bf5b5e92c8a85614638b76d8127931215b682409149fc95fdbd23",
+    "shape": [
+     128,
+     2048,
+     2048
+    ]
+   },
+   "layer-31-bs.npy": {
+    "bytes": 384,
+    "dtype": "float32",
+    "sha256": "745049be038fa08c38f926e71fc2d4a67ecd2846f4006f1c75721ddec1692f57",
+    "shape": [
+     64
+    ]
+   },
+   "layer-31-bt.npy": {
+    "bytes": 640,
+    "dtype": "float32",
+    "sha256": "f4d0c66842f2c4ced012b570bf02ef569e2bfcc6fc81a26754f8a51eb4dec8bc",
+    "shape": [
+     128
+    ]
+   },
+   "layer-31-shared_student.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "6c94a2b4f66a502b1487523e09452ec8da53130a9cbcb155969553c7e9dbbc78",
+    "shape": [
+     2048,
+     2048
+    ]
+   },
+   "layer-31-shared_teacher.npy": {
+    "bytes": 8388736,
+    "dtype": "float16",
+    "sha256": "a7610781df5e888c97c3df6b3e289335e94e634cce9d594364a1f84b26dc90bd",
+    "shape": [
+     2048,
+     2048
+    ]
+   }
+  },
+  "mismatched": [],
+  "missing": [],
+  "verified": 44
+ },
+ "status": "R38_R8_A01_CAPTURE_AUDIT_PASS",
+ "written_at_utc": "2026-12-18T16:26:06Z"
+}
