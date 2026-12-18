@@ -260,6 +260,24 @@ class GatedLoopTests(unittest.TestCase):
         self.assertGreater(change['up'], 0.0)
         self.assertEqual(change['down'], 0.0)
 
+    def test_parameter_change_moves_the_stored_state_too(self):
+        """The first L4 training on the real model stopped before its first update: the
+        parameters were moved to the CPU and the stored initial state stayed on the device.
+        One CPU cannot show two devices, so the test holds every tensor that is moved."""
+        import l01_adapter
+        from unittest import mock
+        loop = l01_adapter.GatedLoop(width=8, rank=2, gate_rank=2, bound=0.5, arm='L4')
+        initial = {name: tensor.detach().clone() for name, tensor in loop.state_dict().items()}
+        torch.nn.init.normal_(loop.up.weight, std=0.5)
+        squares = {name: float((p.detach().float() - initial[name].float()).pow(2).sum())
+                   for name, p in loop.named_parameters()}
+        moved, native = [], torch.Tensor.cpu
+        with mock.patch.object(torch.Tensor, 'cpu', lambda self, *a, **k: moved.append(self) or native(self)):
+            change = l01_worker.parameter_change(loop, initial)
+        self.assertEqual(len(moved), 2 * len(squares))     # every parameter and every stored state
+        self.assertAlmostEqual(change['up'], squares['up.weight'] ** 0.5, places=6)
+        self.assertAlmostEqual(change['gate'], squares['gate_up.bias'] ** 0.5, places=6)
+
 
 if __name__ == '__main__':
     unittest.main()

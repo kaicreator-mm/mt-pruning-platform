@@ -241,11 +241,13 @@ def probe(loop, hidden, logits, rows, check, device='cuda'):
 
 
 def parameter_change(loop, initial):
-    """L2 change of every parameter group since the start."""
+    """L2 change of every parameter group since the start. Both states are read on the CPU: a
+    fresh run keeps its initial state on the device, a resumed run loads it from disk."""
     groups = {}
     for name, p in loop.named_parameters():
         group = name.split('.')[0]
-        groups[group] = groups.get(group, 0.0) + float((p.detach().float().cpu() - initial[name].float()).pow(2).sum())
+        delta = p.detach().float().cpu() - initial[name].detach().float().cpu()
+        groups[group] = groups.get(group, 0.0) + float(delta.pow(2).sum())
     return {group: value ** 0.5 for group, value in groups.items()}
 
 
