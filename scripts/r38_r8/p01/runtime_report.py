@@ -47,7 +47,13 @@ PREPARATION = (
     {'step': 'smoke', 'version': 6, 'outcome': 'the arithmetic check looked for the traces at another path'},
     {'step': 'smoke', 'version': 7, 'outcome': 'the pinned server and the sidecar on the CPU, a synthetic prompt: '
      'every check passed'},
-    {'step': 'smoke', 'version': 8, 'outcome': 'the same, after the cache check took the statuses of R7'})
+    {'step': 'smoke', 'version': 8, 'outcome': 'the same, after the cache check took the statuses of R7'},
+    {'step': 'smoke', 'version': 9, 'outcome': 'the batch read speed and memory; a repeat carried no timing'},
+    {'step': 'smoke', 'version': 10, 'outcome': 'every check passed with speed and memory'},
+    {'batch': 'r38-r8-p01-runtime-v1', 'outcome': 'terminal on the GPU with every check passed; the decode time of '
+     'the pass without a hook measured the launch of the work, not the work (0.8 ms a step against 8.9 ms of the '
+     'server); its token, bitwise, hook, arithmetic and cache readings stand, its speed does not'},
+    {'step': 'smoke', 'version': 11, 'outcome': 'the wait for the device inside the timing'})
 # what the batch shows for each mechanism of this round; a status is never better than what ran
 SUPPORT = {
     'post_moe_additive': ('the form out = y + gate * up(rms(y - source)) at a block output, the correction of L01 '

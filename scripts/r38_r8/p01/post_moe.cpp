@@ -522,6 +522,9 @@ struct Engine {
         }
         const auto start = std::chrono::steady_clock::now();
         const int rc = llama_decode(ctx, batch);
+        // the work of a call is asynchronous on a device: a pass without a hook would time its
+        // launch only (r38-r8-p01-runtime-v1 read 0.8 ms a step); the wait belongs to the timing
+        llama_synchronize(ctx);
         if (ms) {
             *ms += seconds_since(start) * 1000.0;
         }
