@@ -670,7 +670,10 @@ int main(int argc, char ** argv) {
         ggml_backend_load_all();
         llama_backend_init();
         common_params params;
-        const bool parsed = common_params_parse(int(server_args.size()), server_args.data(), params, LLAMA_EXAMPLE_SERVER);
+        // the parser of the server reads a full argv: the program name comes first
+        std::vector<char *> parser_args(argv, argv + 1);
+        parser_args.insert(parser_args.end(), server_args.begin(), server_args.end());
+        const bool parsed = common_params_parse(int(parser_args.size()), parser_args.data(), params, LLAMA_EXAMPLE_SERVER);
         need(parsed, "the server arguments were not accepted");
         // the server asks for one logit row per sequence and call
         params.n_outputs_max = 1;
