@@ -304,6 +304,9 @@ struct Hook {
             return false;
         }
         const std::string name = tensor->name;
+        // The contract of the scheduler: at `ask` the answer says whether the node is observed;
+        // after an observed node is computed the answer says whether to go on. A false answer
+        // there stops the rest of the graph (r38-r8-p01-smoke-v3 computed nothing after a source).
         if (norm_store && name == "result_norm") {
             if (ask) {
                 return true;
@@ -311,7 +314,7 @@ struct Hook {
             need(tensor->ne[0] == width && tensor->type == GGML_TYPE_F32, "result_norm shape");
             norm_store->assign(width, 0.0f);
             ggml_backend_tensor_get(tensor, norm_store->data(), 0, size_t(width) * sizeof(float));
-            return false;
+            return true;
         }
         if (name.rfind("l_out-", 0) != 0) {
             return false;
@@ -338,7 +341,7 @@ struct Hook {
             sources[layer] = y;
         }
         if (!target) {
-            return false;
+            return true;
         }
         std::vector<float> out(y.size());
         for (int j = 0; j < n_tokens; ++j) {
@@ -746,6 +749,9 @@ int main(int argc, char ** argv) {
                 const auto place = first.find(row.name);
                 if (place == first.end()) {
                     const std::filesystem::path traces = out / "raw" / (tag + "-" + row.name);
+                    if (pass.hooked) {
+                        std::filesystem::create_directories(traces);
+                    }
                     Result result = generate(engine, vocab, row, forced, pass.hooked ? traces : std::filesystem::path());
                     json record = {
                         {"name", row.name}, {"prompt_tokens", row.prompt.size()}, {"finish", result.finish},
