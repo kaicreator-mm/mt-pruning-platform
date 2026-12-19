@@ -436,7 +436,8 @@ def main():
     if failed:
         raise SystemExit('a reference does not reproduce its published number: ' + json.dumps(failed, sort_keys=True))
     reproduced = published_corpus(stored, stats)
-    failed = {arm: item for arm, value in reproduced.items() for d, item in value[d].items() if not item['within_tolerance']}
+    failed = {'%s:%s' % (arm, d): item for arm, value in reproduced.items() for d, item in value.items()
+              if not item['within_tolerance']}
     if failed:
         raise SystemExit('a published native200 corpus score is not reproduced from the stored answers: '
                          + json.dumps(failed, sort_keys=True))
