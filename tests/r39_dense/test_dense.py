@@ -1,0 +1,293 @@
+"""R39-D01: the frozen plan, the protocol binding, the prompt rules and the comparison arithmetic.
+
+Standard library only. Synthetic rows and a stand-in for the pinned protocol stand for the host;
+nothing here is evidence about a model.
+"""
+import argparse
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]      # tests/r39_dense/<this file> -> the repository
+for _p in ('scripts/r39_dense', 'scripts/r38_r8', 'scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r6_1',
+           'scripts/r38_r6/a02', 'scripts/r38_r6/b01', 'scripts/r38_r5/b01', 'scripts/r38_r4/l02'):
+    if str(ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(ROOT / _p))
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, str(ROOT / path))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+plan = load('_r39_dense_plan', 'scripts/r39_dense/dense_plan.py')
+core = load('_r39_dense_core', 'scripts/r39_dense/compare_core.py')
+worker = load('_r39_dense_worker', 'scripts/r39_dense/native_worker.py')
+prepare = load('_r39_dense_prepare', 'scripts/r39_dense/prepare_prompts.py')
+
+
+class FakeFrozen:
+    """Stands in for the pinned protocol: its vocabulary bound and end token are module constants
+    that every function reads while it runs."""
+    VOCAB, EOS = 120832, 120025
+    seen = None
+
+    @classmethod
+    def body(cls, ids, limit):
+        cls.seen = (cls.VOCAB, cls.EOS)
+        return {'ids': list(ids), 'limit': limit}
+
+    @classmethod
+    def request_once(cls, port, request, logfile, timeout, capture_dir):
+        cls.seen = (cls.VOCAB, cls.EOS)
+        return {'port': port}
+
+
+class Raising(FakeFrozen):
+    @classmethod
+    def body(cls, ids, limit):
+        cls.seen = (cls.VOCAB, cls.EOS)
+        raise RuntimeError('the server went away')
+
+
+class PlanTests(unittest.TestCase):
+    def test_identities(self):
+        self.assertEqual(plan.batch_name('smoke', 'D7Q8', 1), 'r39-d01-smoke-d7q8-v1')
+        self.assertEqual(plan.batch_name('native', 'D18Q8', 3), 'r39-d01-native-d18q8-v3')
+        self.assertEqual(len({plan.batch_name('native', arm, 1) for arm in plan.ARMS}), 3)
+
+    def test_every_pinned_hash_is_a_sha256_and_the_dense_files_are_the_official_ones(self):
+        for arm, spec in plan.ARMS.items():
+            self.assertEqual(len(spec['model_sha256']), 64)
+            self.assertGreater(spec['model_bytes'], 0)
+            self.assertIn('tencent/Hy-MT3-', spec['repo'])
+            self.assertLess(spec['eos'], 10 ** 6)
+        for arm, spec in plan.REFERENCES.items():
+            self.assertEqual(len(spec['dev192'][1]), 64)
+            self.assertEqual(len(spec['native200'][1]), 64)
+        self.assertEqual(len(plan.RUNTIME['binary_sha256']), 64)
+        self.assertEqual(len(plan.RUNTIME['protocol_sha256']), 64)
+        self.assertEqual(plan.RETAINED, 'N0')
+
+    def test_native200_cap_is_the_cap_every_earlier_arm_ran_with(self):
+        self.assertEqual(plan.dense_cap(plan.NATIVE200_CAP, 10, 400), 640)
+        self.assertEqual(plan.dense_cap(plan.NATIVE200_CAP, 900, 400), 640)
+
+    def test_development_cap_is_never_below_the_k64_cap_and_never_below_the_reference_plus_headroom(self):
+        self.assertEqual(plan.dense_cap(100, 90, 120), 138)      # the reference in the dense tokenizer is longer
+        self.assertEqual(plan.dense_cap(300, 50, 120), 300)      # the panel cap already has room
+        self.assertEqual(plan.dense_cap(64, 5, 120), 64)         # the floor of the panel rule
+        self.assertEqual(plan.dense_cap(384, 400, 120), 384)     # the ceiling of the panel rule
+        self.assertEqual(plan.dense_cap(0, 400, 120), 384)
+
+    def test_the_context_bounds_the_cap_and_an_exhausted_row_is_refused(self):
+        self.assertEqual(plan.dense_cap(640, 10, 2000), 48)
+        with self.assertRaises(ValueError):
+            plan.dense_cap(640, 10, 2048)
+
+    def test_smoke_rows_are_one_per_panel_and_direction_with_the_fewest_prompt_tokens(self):
+        rows = [{'panel': p, 'direction': d, 'prompt_tokens': n, 'key': k} for p, k, d, n in (
+            ('native200', 'b', 'zh-my', 40), ('native200', 'a', 'zh-my', 40), ('native200', 'c', 'zh-my', 90),
+            ('native200', 'd', 'my-zh', 70), ('dev192', 'e', 'my-zh', 30), ('dev192', 'f', 'zh-my', 55))]
+        self.assertEqual([row['key'] for row in plan.smoke_rows(rows)], ['a', 'd', 'f', 'e'])
+
+    def test_the_anchors_are_the_published_numbers(self):
+        self.assertEqual(plan.ANCHORS['native200']['N0']['zh-my'], 37.11044949691679)
+        self.assertEqual(plan.ANCHORS['native200']['T0']['my-zh'], 22.135310)
+        for panel_name in plan.PANELS:
+            self.assertEqual(set(plan.ANCHORS[panel_name]), {'T0', 'N0'})
+            for arm in plan.ANCHORS[panel_name]:
+                self.assertEqual(set(plan.ANCHORS[panel_name][arm]), set(plan.DIRECTIONS))
+
+
+class ProtocolTests(unittest.TestCase):
+    def setUp(self):
+        FakeFrozen.VOCAB, FakeFrozen.EOS, FakeFrozen.seen = 120832, 120025, None
+        Raising.VOCAB, Raising.EOS, Raising.seen = 120832, 120025, None
+
+    def test_a_bound_call_sees_the_dense_model_and_the_frozen_constants_are_restored(self):
+        protocol = worker.ArmProtocol(FakeFrozen)
+        protocol.bind(128167, 127960)
+        self.assertEqual(protocol.body([1, 2, 3], 640), {'ids': [1, 2, 3], 'limit': 640})
+        self.assertEqual(FakeFrozen.seen, (128167, 127960))
+        self.assertEqual((FakeFrozen.VOCAB, FakeFrozen.EOS), (120832, 120025))
+        self.assertEqual(protocol.request_once(8080, {}, None, 900, None), {'port': 8080})
+        self.assertEqual(FakeFrozen.seen, (128167, 127960))
+        self.assertEqual((FakeFrozen.VOCAB, FakeFrozen.EOS), (120832, 120025))
+
+    def test_the_constants_are_restored_when_the_frozen_code_raises(self):
+        protocol = worker.ArmProtocol(Raising)
+        protocol.bind(10, 9)
+        with self.assertRaises(RuntimeError):
+            protocol.body([1], 5)
+        self.assertEqual((Raising.seen, Raising.VOCAB, Raising.EOS), ((10, 9), 120832, 120025))
+
+    def test_an_unbound_or_twice_bound_protocol_is_refused(self):
+        protocol = worker.ArmProtocol(FakeFrozen)
+        with self.assertRaises(RuntimeError):
+            protocol.body([1], 5)
+        protocol.bind(10, 9)
+        with self.assertRaises(RuntimeError):
+            protocol.bind(10, 9)
+        with self.assertRaises(ValueError):
+            worker.ArmProtocol(FakeFrozen).bind(10, 10)
+        with self.assertRaises(ValueError):
+            worker.ArmProtocol(FakeFrozen).bind('128167', 1)
+        self.assertEqual((FakeFrozen.VOCAB, FakeFrozen.EOS), (120832, 120025))
+
+
+class WorkerTests(unittest.TestCase):
+    def test_the_controller_forwards_what_the_worker_accepts_and_both_name_one_batch(self):
+        parsed = worker.build_parser().parse_args(
+            ['controller', '--source-commit', 'abc', '--phase', 'native', '--arm', 'D7Q4', '--version', '2',
+             '--request-timeout', '300'])
+        forwarded = worker.forward(parsed)
+        admitted = worker.build_parser().parse_args(['worker', '--source-commit', 'abc'] + forwarded)
+        self.assertEqual(worker.resolve_batch(admitted), 'r39-d01-native-d7q4-v2')
+        self.assertEqual(worker.resolve_batch(parsed), 'r39-d01-native-d7q4-v2')
+        self.assertEqual(admitted.request_timeout, 300)
+        self.assertEqual(parsed.version, 2)
+
+    def test_a_missing_phase_or_arm_is_refused_before_any_lease(self):
+        for extra in (['--phase', 'train'], ['--arm', 'K48'], []):
+            with self.assertRaises(SystemExit):
+                worker.build_parser().parse_args(['controller', '--source-commit', 'abc'] + extra)
+
+    def test_the_server_profile_is_the_frozen_one_on_the_dense_model(self):
+        import teacher_panel
+        command = worker.server_command('D7Q8', 8123)
+        frozen = teacher_panel.server_command(8123)
+        self.assertEqual(command[0], plan.ROOT + '/' + plan.RUNTIME['binary'])
+        self.assertNotEqual(command[0], frozen[0])
+        self.assertEqual(command[command.index('--model') + 1], plan.arm_paths('D7Q8')['model'])
+        self.assertEqual(command[command.index('--n-cpu-moe') + 1], '0')
+        for flag in ('--ctx-size', '--batch-size', '--threads', '--parallel', '--cache-type-k', '--cache-type-v',
+                     '--temp', '--top-k', '--top-p', '--seed', '--n-predict'):
+            index = command.index(flag)
+            self.assertEqual(command[index:index + 2], frozen[frozen.index(flag):frozen.index(flag) + 2])
+        self.assertEqual(command.count('--model'), 1)
+
+    def test_summaries_count_ends_flags_and_speed_without_text(self):
+        def record(panel, direction, finish, tokens, chrfpp, digit=False, predicted_ms=1000.0):
+            return {'panel': panel, 'direction': direction, 'finish': finish, 'generated_tokens': tokens,
+                    'chrfpp': chrfpp, 'digit_multiset_diff': digit, 'predicted_ms': predicted_ms,
+                    'prompt_ms': 50.0, 'prompt_tokens': 100, 'text_sha256': '0' * 64}
+        records = [record('native200', 'zh-my', 'eos', 50, 40.0), record('native200', 'zh-my', 'length', 640, 10.0, True),
+                   record('native200', 'my-zh', 'eos', 70, 20.0), record('dev192', 'my-zh', 'eos', 30, 25.0)]
+        groups, speed = worker.summarize(records)
+        self.assertEqual(groups['native200:zh-my'], {
+            'rows': 2, 'eos': 1, 'capped': 1, 'empty': 0, 'chrfpp_mean': 25.0, 'generated_tokens': 690,
+            'number_errors': 1, 'prompt_tokens': 200, 'prompt_ms': 100.0, 'predicted_ms': 2000.0})
+        self.assertEqual(groups['native200:my-zh']['chrfpp_mean'], 20.0)
+        self.assertNotIn('dev192:zh-my', groups)
+        self.assertAlmostEqual(speed['decode_tok_s'], 790 / 4.0)
+        self.assertAlmostEqual(speed['prefill_ms_per_token'], 0.5)
+        self.assertEqual(worker.EMPTY_SHA, plan.hash_text(''))
+
+
+class PromptTests(unittest.TestCase):
+    class FakeTokenizer:
+        def __init__(self, direct, by_text):
+            self.direct, self.by_text = direct, by_text
+
+        def apply_chat_template(self, messages, add_generation_prompt, tokenize=True):
+            return self.direct if tokenize else 'rendered text'
+
+        def __call__(self, text, add_special_tokens):
+            return {'input_ids': self.by_text}
+
+    def test_both_chat_calls_must_agree(self):
+        good = prepare.render(self.FakeTokenizer([5, 6, 7], [5, 6, 7]), [{'role': 'user', 'content': 'x'}])
+        self.assertEqual(good, [5, 6, 7])
+        with self.assertRaises(RuntimeError):
+            prepare.render(self.FakeTokenizer([5, 6], [5, 7]), [{'role': 'user', 'content': 'x'}])
+        with self.assertRaises(RuntimeError):
+            prepare.render(self.FakeTokenizer({'input_ids': [5]}, {'input_ids': [5]}), [])
+
+    def test_counts_report_widened_and_narrowed_caps(self):
+        rows = [{'panel': 'dev192', 'direction': 'my-zh', 'prompt_tokens': 10, 'cap': 100, 'panel_cap': 90},
+                {'panel': 'dev192', 'direction': 'my-zh', 'prompt_tokens': 20, 'cap': 50, 'panel_cap': 60},
+                {'panel': 'dev192', 'direction': 'my-zh', 'prompt_tokens': 30, 'cap': 70, 'panel_cap': 70}]
+        counts = prepare.counts(rows)['dev192:my-zh']
+        self.assertEqual((counts['rows'], counts['cap_widened'], counts['cap_narrowed']), (3, 1, 1))
+        self.assertEqual((counts['prompt_tokens'], counts['prompt_tokens_max']), (60, 30))
+        self.assertEqual(prepare.counts(rows), {'dev192:my-zh': counts})
+
+
+class ArithmeticTests(unittest.TestCase):
+    def test_a_constant_difference_gives_a_closed_interval_and_its_counts(self):
+        result = core.family_bootstrap([1.5] * 40 + [1.5] * 40, ['f%d' % (i // 2) for i in range(80)], resamples=200)
+        self.assertEqual((result['mean'], result['ci95'], result['families'], result['rows']), (1.5, [1.5, 1.5], 40, 80))
+        self.assertEqual((result['improved'], result['worsened'], result['same']), (80, 0, 0))
+
+    def test_families_are_drawn_whole_and_the_interval_stays_inside_the_data(self):
+        values, families = [], []
+        for index in range(12):
+            values += [float(index), float(index)]
+            families += ['f%d' % index] * 2
+        result = core.family_bootstrap(values, families, resamples=400)
+        self.assertEqual((result['families'], result['rows']), (12, 24))
+        self.assertEqual(result['mean'], 5.5)
+        self.assertTrue(result['ci95'][0] <= 5.5 <= result['ci95'][1])
+        self.assertTrue(0.0 <= result['ci95'][0] and result['ci95'][1] <= 11.0)
+        self.assertEqual((result['improved'], result['worsened'], result['same']), (22, 0, 2))
+
+    def test_empty_or_misaligned_inputs_give_no_interval(self):
+        self.assertIsNone(core.family_bootstrap([], []))
+        self.assertIsNone(core.family_bootstrap([1.0], ['a', 'b']))
+        self.assertIsNone(core.paired({}, {'k': {'chrfpp': 1.0, 'family': 'f'}}, ['k']))
+
+    def test_paired_differences_are_per_row_and_follow_the_row_order(self):
+        arm = {'a': {'chrfpp': 10.0, 'family': 'f1'}, 'b': {'chrfpp': 2.0, 'family': 'f2'}}
+        control = {'a': {'chrfpp': 8.0, 'family': 'f1'}, 'c': {'chrfpp': 9.0, 'family': 'f3'}}
+        result = core.paired(arm, control, ['c', 'b', 'a'])
+        self.assertEqual(result['rows'], 1)
+        self.assertEqual(result['mean'], 2.0)
+
+    def test_marks_are_parsed_bound_to_an_output_and_refused_when_malformed_or_doubled(self):
+        text = ('# a comment\n\n'
+                'f2ec12714516 D7Q8 correct kept natural : faithful\r\n'
+                '1ced58657eb4 D18Q8 minor lost : a number is rounded\n'
+                'b566575b0d69 D7Q4 major kept broken : the main clause is missing\n')
+        marks = core.parse_marks(text)
+        self.assertEqual(sorted(marks), [('1ced58657eb4', 'D18Q8'), ('b566575b0d69', 'D7Q4'), ('f2ec12714516', 'D7Q8')])
+        self.assertEqual(marks[('f2ec12714516', 'D7Q8')], {'class': 'correct', 'facts': 'kept', 'fluency': 'natural',
+                                                          'note': 'faithful'})
+        self.assertIsNone(marks[('1ced58657eb4', 'D18Q8')]['fluency'])
+        for bad in ('f2ec12714516 D7Q8 wrong kept : x', 'f2ec12714516 D7Q8 correct : x',
+                    'f2ec127145 D7Q8 correct kept : x', 'f2ec12714516 D7Q8 correct kept natural faithful'):
+            with self.assertRaises(ValueError):
+                core.parse_marks(bad)
+        with self.assertRaises(ValueError):
+            core.parse_marks('f2ec12714516 D7Q8 correct kept : a\nf2ec12714516 D7Q8 minor kept : b')
+
+    def test_class_counts_and_transitions(self):
+        self.assertEqual(core.class_counts({'a': 'correct', 'b': 'minor', 'c': 'minor', 'd': 'major'}),
+                         {'rows': 4, 'correct': 1, 'minor': 2, 'major': 1})
+        control = {'a': 'correct', 'b': 'minor', 'c': 'major', 'd': 'correct', 'e': 'minor'}
+        arm = {'a': 'correct', 'b': 'correct', 'c': 'correct', 'd': 'major'}
+        self.assertEqual(core.transitions(control, arm),
+                         {'rows': 4, 'recovered': 2, 'recovered_from_major': 1, 'new_errors': 1, 'new_major': 1})
+        self.assertEqual(core.transitions(control, {}), {'rows': 0, 'recovered': 0, 'recovered_from_major': 0,
+                                                         'new_errors': 0, 'new_major': 0})
+
+    def test_speed_from_records(self):
+        records = [{'generated_tokens': 100, 'predicted_ms': 1000.0, 'prompt_ms': 500.0, 'prompt_tokens': 1000},
+                   {'generated_tokens': 50, 'predicted_ms': 500.0, 'prompt_ms': 100.0, 'prompt_tokens': 200}]
+        speed = core.speed_from_records(records)
+        self.assertEqual(speed['requests'], 2)
+        self.assertAlmostEqual(speed['decode_tok_s'], 100.0)
+        self.assertAlmostEqual(speed['prefill_ms_per_token'], 0.5)
+        self.assertEqual(core.speed_from_records([])['decode_tok_s'], None)
+
+    def test_within(self):
+        self.assertTrue(core.within(40.0692831, 40.069283, 1e-5))
+        self.assertFalse(core.within(40.07, 40.069283, 1e-5))
+        self.assertFalse(core.within(None, 1.0, 1e-5))
+
+
+if __name__ == '__main__':
+    unittest.main()
