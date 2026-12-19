@@ -369,6 +369,18 @@ class CorpusTests(unittest.TestCase):
         self.assertNotAlmostEqual(plan.ANCHORS['native200']['T0']['zh-my'], 39.676264, places=3)
         self.assertEqual(analyze.ARMS, ('T0', 'N0', 'T1', 'D7Q8', 'D7Q4', 'D18Q8'))
 
+    def test_answers_wrapped_in_backticks_are_counted_and_rescored_without_the_pair(self):
+        import l02_eval
+        texts = {'a': '`你好`', 'b': '你好', 'c': '`', 'd': '``'}
+        references = {'a': '你好', 'b': '你好', 'c': 'z', 'd': 'z'}
+        for key, wrapped in (('a', True), ('b', False), ('c', False), ('d', False)):
+            self.assertIs(analyze.wrapped_in_backticks(texts[key]), wrapped, key)
+        report = analyze.backtick_report(texts, sorted(texts), references)
+        self.assertEqual(report['rows'], 1)
+        self.assertEqual(report['chrfpp_mean_without_the_pair'], l02_eval.chrfpp('你好', '你好'))
+        self.assertLess(report['chrfpp_mean_as_returned'], report['chrfpp_mean_without_the_pair'])
+        self.assertEqual(analyze.backtick_report(texts, ['b'], references), {'rows': 0})
+
 
 class ArithmeticTests(unittest.TestCase):
     def test_a_constant_difference_gives_a_closed_interval_and_its_counts(self):

@@ -266,9 +266,27 @@ def dense_scores(version, meta):
     return scores, facts, kept
 
 
-def tables(scores, meta, stored, stats):
+def wrapped_in_backticks(text):
+    """An answer the model wrapped in a pair of backticks, as the prompt shows the source."""
+    return len(text) > 2 and text.startswith('`') and text.endswith('`')
+
+
+def backtick_report(texts, keys, references):
+    """Supplementary reading: how many answers carry a wrapping pair of backticks, their mean
+    score as returned, and the mean with that pair removed. The tables score the answers as
+    returned; nothing is stripped there."""
+    wrapped = [key for key in keys if key in texts and wrapped_in_backticks(texts[key])]
+    if not wrapped:
+        return {'rows': 0}
+    return {'rows': len(wrapped),
+            'chrfpp_mean_as_returned': core.mean([l02_eval.chrfpp(texts[key], references[key]) for key in wrapped]),
+            'chrfpp_mean_without_the_pair': core.mean(
+                [l02_eval.chrfpp(texts[key][1:-1].strip(), references[key]) for key in wrapped])}
+
+
+def tables(scores, meta, stored, stats, outputs, references):
     """Per panel and direction: mean chrF++, corpus-level chrF++, end counts and digit flags of
-    every arm that has scores."""
+    every arm that has scores; how many answers are wrapped in backticks."""
     out = {}
     for panel_name in plan.PANELS:
         for direction in plan.DIRECTIONS:
@@ -288,6 +306,7 @@ def tables(scores, meta, stored, stats):
                 segment = stats.get((panel_name, direction, arm))
                 if segment is not None:
                     entry['chrfpp_corpus'] = corpus_chrfpp(list(segment.values()))
+                    entry['backtick_wrapped'] = backtick_report(outputs.get(arm, {}), keys, references)
                 item[arm] = entry
             out['%s:%s' % (panel_name, direction)] = item
     for direction in plan.DIRECTIONS:
@@ -446,7 +465,7 @@ def main():
         'anchors': check, 'native200_corpus_reproduced': reproduced,
         'text_score_max_abs_difference': text_scores,
         'inputs': {'panels': facts, 'references': reference_facts, 'dense_batches': dense_facts},
-        'tables': tables(scores, meta, stored, stats), 'paired': paired_deltas(scores, meta, stats),
+        'tables': tables(scores, meta, stored, stats, outputs, references), 'paired': paired_deltas(scores, meta, stats),
         'speed': speed_table(stored, kept),
         'screen64_classes': class_tables(classes, meta['dev192']['screen'], meta['dev192']['direction']),
         'dense_classes_authored': bool(marks),
@@ -459,6 +478,8 @@ def main():
             'independent qualification',
             'the corpus-level bootstrap of this analysis resamples rows with the standard library generator; it '
             'follows the paired bootstrap of the project in method and seed, not in its random stream',
+            'answers are scored as the server returned them; an arm that wraps answers in backticks loses a little '
+            'chrF++ to them, which the backtick_wrapped counts and their supplementary reading show',
             'the references were produced by earlier runs with their own batches; only the dense arms were run here']}
     sheet = review_sheet(meta, scores, dev_texts, kept)
     target.mkdir(mode=0o700)
