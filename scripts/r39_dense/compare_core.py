@@ -64,8 +64,8 @@ def paired_corpus_bootstrap(base, other, score, resamples=CORPUS_RESAMPLES, seed
     """Paired bootstrap of a corpus-level difference (other - base), in the manner of the project's
     paired bootstrap: rows are drawn with replacement, `score` maps per-row statistics to the
     corpus value, and the interval is between the 2.5th and the 97.5th percentile. `base` and
-    `other` map a row key to its statistics. None when they are empty or differ in their keys."""
-    if not base or set(base) != set(other):
+    `other` map a row key to its statistics. None when either is missing, empty, or their keys differ."""
+    if not base or not other or set(base) != set(other):
         return None
     keys = sorted(base)
     rng, deltas = random.Random(seed), []

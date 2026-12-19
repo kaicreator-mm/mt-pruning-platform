@@ -367,6 +367,7 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(1.0 - 1e-9 <= low < 1.7 and 2.3 < high <= 3.0 + 1e-9, spread['ci95'])
         self.assertIsNone(core.paired_corpus_bootstrap({}, {'a': [1]}, score))
         self.assertIsNone(core.paired_corpus_bootstrap({'a': [1]}, {'b': [2]}, score))
+        self.assertIsNone(core.paired_corpus_bootstrap({'a': [1]}, None, score))     # an arm that has not run
         self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0], 50), 2.0)
         self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0, 4.0], 50), 2.5)
         self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0, 4.0], 2.5), 1.075)
