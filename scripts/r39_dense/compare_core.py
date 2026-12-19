@@ -49,6 +49,35 @@ def paired(rows_arm, rows_control, keys):
     return family_bootstrap(values, families)
 
 
+CORPUS_RESAMPLES, CORPUS_SEED = 2000, 42      # the resamples and the seed of the project's bootstrap
+
+
+def percentile(sorted_values, q):
+    """The q-th percentile of sorted values, interpolated linearly (as numpy.percentile)."""
+    position = (len(sorted_values) - 1) * q / 100.0
+    low = int(position)
+    high = min(low + 1, len(sorted_values) - 1)
+    return sorted_values[low] + (sorted_values[high] - sorted_values[low]) * (position - low)
+
+
+def paired_corpus_bootstrap(base, other, score, resamples=CORPUS_RESAMPLES, seed=CORPUS_SEED):
+    """Paired bootstrap of a corpus-level difference (other - base), in the manner of the project's
+    paired bootstrap: rows are drawn with replacement, `score` maps per-row statistics to the
+    corpus value, and the interval is between the 2.5th and the 97.5th percentile. `base` and
+    `other` map a row key to its statistics. None when they are empty or differ in their keys."""
+    if not base or set(base) != set(other):
+        return None
+    keys = sorted(base)
+    rng, deltas = random.Random(seed), []
+    for _ in range(resamples):
+        drawn = [keys[rng.randrange(len(keys))] for _ in keys]
+        deltas.append(score([other[k] for k in drawn]) - score([base[k] for k in drawn]))
+    deltas.sort()
+    return {'delta': score([other[k] for k in keys]) - score([base[k] for k in keys]),
+            'ci95': [percentile(deltas, 2.5), percentile(deltas, 97.5)],
+            'rows': len(keys), 'resamples': resamples, 'seed': seed}
+
+
 def parse_marks(text):
     """`KEY ARM CLASS FACTS [FLUENCY] : NOTE` lines; comments and blank lines are skipped."""
     marks = {}

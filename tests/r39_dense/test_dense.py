@@ -31,6 +31,7 @@ plan = load('_r39_dense_plan', 'scripts/r39_dense/dense_plan.py')
 core = load('_r39_dense_core', 'scripts/r39_dense/compare_core.py')
 worker = load('_r39_dense_worker', 'scripts/r39_dense/native_worker.py')
 prepare = load('_r39_dense_prepare', 'scripts/r39_dense/prepare_prompts.py')
+analyze = load('_r39_dense_analyze', 'scripts/r39_dense/analyze.py')
 
 
 class FakeFrozen:
@@ -323,11 +324,52 @@ class PromptTests(unittest.TestCase):
         self.assertEqual(prepare.counts(rows), {'dev192:my-zh': counts})
 
 
+class CorpusTests(unittest.TestCase):
+    """The corpus-level reading: sentence statistics of the project implementation, summed."""
+
+    def test_sentence_statistics_score_the_sentence_and_a_repeated_sentence_keeps_the_corpus_score(self):
+        import l02_eval
+        hyp, ref = '你好，世界。', '你好，世界！'
+        one = analyze.segment_statistics(hyp, ref)
+        self.assertEqual(len(one), 3 * (l02_eval.CHAR_ORDER + l02_eval.WORD_ORDER))
+        self.assertEqual(l02_eval._f_score(one), l02_eval.chrfpp(hyp, ref))
+        exact = analyze.segment_statistics('abc def', 'abc def')
+        self.assertEqual(l02_eval._f_score(exact), l02_eval.chrfpp('abc def', 'abc def'))
+        self.assertEqual(analyze.corpus_chrfpp([one, one]), l02_eval.chrfpp(hyp, ref))
+        self.assertEqual(analyze.corpus_chrfpp([exact, exact, exact]), 100.0)
+        mixed = analyze.corpus_chrfpp([one, exact])
+        self.assertTrue(0.0 <= mixed <= 100.0)
+        self.assertIsNone(analyze.corpus_chrfpp([]))
+
+    def test_each_panel_is_anchored_with_the_statistic_it_published(self):
+        self.assertEqual(analyze.STATISTIC, {'native200': 'corpus_level_chrfpp', 'dev192': 'sentence_mean_chrfpp'})
+        # the sentence mean of K128 on native200 is not the published number, so the anchor is not it
+        self.assertNotAlmostEqual(plan.ANCHORS['native200']['T0']['zh-my'], 39.676264, places=3)
+        self.assertEqual(analyze.ARMS, ('T0', 'N0', 'T1', 'D7Q8', 'D7Q4', 'D18Q8'))
+
+
 class ArithmeticTests(unittest.TestCase):
     def test_a_constant_difference_gives_a_closed_interval_and_its_counts(self):
         result = core.family_bootstrap([1.5] * 40 + [1.5] * 40, ['f%d' % (i // 2) for i in range(80)], resamples=200)
         self.assertEqual((result['mean'], result['ci95'], result['families'], result['rows']), (1.5, [1.5, 1.5], 40, 80))
         self.assertEqual((result['improved'], result['worsened'], result['same']), (80, 0, 0))
+
+    def test_the_corpus_bootstrap_is_paired_and_a_constant_difference_closes_its_interval(self):
+        score = lambda rows: sum(sum(row) for row in rows) / len(rows)      # noqa: E731  a stand-in corpus score
+        base = {'a': [1], 'b': [3], 'c': [5]}
+        same = core.paired_corpus_bootstrap(base, {'a': [2], 'b': [4], 'c': [6]}, score, resamples=200)
+        self.assertEqual((same['delta'], same['rows'], same['resamples'], same['seed']), (1.0, 3, 200, core.CORPUS_SEED))
+        self.assertAlmostEqual(same['ci95'][0], 1.0)                      # means of thirds: floating noise only
+        self.assertAlmostEqual(same['ci95'][1], 1.0)
+        spread = core.paired_corpus_bootstrap(base, {'a': [2], 'b': [6], 'c': [8]}, score, resamples=400)
+        self.assertAlmostEqual(spread['delta'], 7 / 3)                      # (2 + 6 + 8) / 3 - (1 + 3 + 5) / 3
+        low, high = spread['ci95']                                          # row deltas 1, 3, 3: both ends are reached
+        self.assertTrue(1.0 - 1e-9 <= low < 1.7 and 2.3 < high <= 3.0 + 1e-9, spread['ci95'])
+        self.assertIsNone(core.paired_corpus_bootstrap({}, {'a': [1]}, score))
+        self.assertIsNone(core.paired_corpus_bootstrap({'a': [1]}, {'b': [2]}, score))
+        self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0], 50), 2.0)
+        self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0, 4.0], 50), 2.5)
+        self.assertAlmostEqual(core.percentile([1.0, 2.0, 3.0, 4.0], 2.5), 1.075)
 
     def test_families_are_drawn_whole_and_the_interval_stays_inside_the_data(self):
         values, families = [], []

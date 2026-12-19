@@ -136,7 +136,9 @@ MIN_CAP, HEADROOM, MAX_CAP = 64, 48, 384     # the cap rule of the 192-row panel
 NATIVE200_CAP = MAX_PREDICT                  # every native200 arm ran with n_predict 640
 
 # The numbers the references must reproduce before any dense arm is read (the analysis refuses
-# otherwise): means of the per-row chrF++ the earlier runs recorded.
+# otherwise), each with the statistic its run published: on native200 the corpus-level chrF++ of
+# a direction (chrf_pp in the result files: the per-sentence match statistics summed), on the
+# development panel the mean of the per-sentence chrF++.
 ANCHORS = {
     'native200': {'T0': {'zh-my': 40.069283, 'my-zh': 22.135310},
                   'N0': {'zh-my': 37.11044949691679, 'my-zh': 19.43251940126127}},
@@ -160,11 +162,15 @@ RULES = {
            'had on the row and never below the reference in the dense tokenizer plus 48 tokens',
     'runtime': 'the pinned flex llama.cpp server of the K64 native runs, every layer on the GPU, one server '
                'per batch, one no-replay batch per arm',
-    'metrics': 'per panel and direction: mean of the per-row chrF++ (the project implementation, char 6 word 2 '
-               'beta 2), end-of-generation and cap counts, digit-multiset flags; paired deltas of every dense '
-               'arm against N0 and T0 with improved, worsened and same counts and a 1000-resample bootstrap '
-               'over families (native200: the 100 FLORES lines; dev192: the row families); decode speed, '
-               'prefill time and GPU memory',
+    'metrics': 'two readings of chrF++ through the project implementation (char 6 word 2 beta 2), per panel and '
+               'direction: the corpus-level score of the direction (the per-sentence match statistics summed: the '
+               'statistic the native200 results publish) and the mean of the per-sentence scores (the statistic '
+               'the development panel publishes); end-of-generation and cap counts, digit-multiset flags; paired '
+               'deltas of every dense arm against N0 and T0: of the per-sentence scores with improved, worsened '
+               'and same counts and a 1000-resample bootstrap over families (native200: the 100 FLORES lines; '
+               'dev192: the row families), and of the corpus-level score with a 2000-resample paired bootstrap '
+               'over rows (seed 42, the resamples and the seed of the project bootstrap); decode speed, prefill '
+               'time and GPU memory',
     'semantic': 'on SCREEN-64 the authored classes correct, minor and major of the dense outputs, against the '
                 'classes T0 and N0 already carry; one author, the class definitions of R7',
     'reading': 'a descriptive comparison. No model is adopted, no gate of the pruning line is applied or '
