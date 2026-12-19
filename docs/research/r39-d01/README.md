@@ -1,6 +1,6 @@
 # R39-D01 · K64 保留候选与 Hy-MT3 稠密模型的中缅互译原生对比
 
-**MT_PRUNING_R39_D01_DENSE_REFERENCE_COMPARISON** · 计划 v2 · 2026-12-20（+0630）
+**MT_PRUNING_R39_D01_DENSE_REFERENCE_COMPARISON** · 计划 v3 · 2026-12-20（+0630）
 
 Owner 方向（2026-12-19）：裁剪线完成 R38-R8 后停止；随后把裁剪后的 K64 保留候选与官方
 Hy-MT3-1.8B、Hy-MT3-7B 在中缅双向互译上作对比。本文件和 [`dense_plan.py`](../../../scripts/r39_dense/dense_plan.py)
@@ -71,22 +71,24 @@ T0、N0、T1 在 native200 上重算的语料级分数必须与各自结果文�
 
 ```bash
 # 1. 模型文件（仅网络与磁盘）：/home/cc/mt-ops/r39-d01/download_dense.sh，校验后写 manifest.json
-# 2. 提示词（CPU，需 transformers）：python -I -B scripts/r39_dense/prepare_prompts.py --version 2
+# 2. 提示词（CPU，需 transformers）：python -I -B scripts/r39_dense/prepare_prompts.py --version 3
 # 3. 冒烟（每面板每方向 1 行）与整批，排在 R8 屏幕队列之后，经共享租约；chain.sh 依次跑 D7Q8、D7Q4、
 #    D18Q8，遇非预期结束即停；冒烟结果人工看过之后才发整批：
-bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT smoke 2 r8l01-screen3.service
-bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT native 2 ''
+bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT smoke 3 r8l01-screen3.service
+bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT native 3 ''
 # （单臂：queue.sh SOURCE_DIR COMMIT PHASE ARM VERSION [WAIT_UNIT]）
-# 4. 分析（CPU）：python3 -I -B scripts/r39_dense/analyze.py --version 2 --name v1 [--marks MARKS.txt]
+# 4. 分析（CPU）：python3 -I -B scripts/r39_dense/analyze.py --version 3 --name v1 [--marks MARKS.txt]
 python -m unittest discover -s tests/r39_dense -t .
 ```
 
 队列单元名不得匹配 `^r[0-9]+-`（共享租约会把这种名字当作运行中的波次并拒绝别的批次）。
 原始文本与 token 只留在 V100；仓库只保存哈希、计数和分数。
 
-提示词版本：v1（2026-12-19 17:22Z）在任何批次使用之前作废——它冻结时的计划文本把 native200 的已发表
-数字说成了逐句均值（见「面板与复用」）；计划的指标文字改正后冻结为 v2，提示 token 与 v1 逐行相同，
-批次一律用 v2。v1 目录原样保留，不删除。
+提示词版本（都在任何批次使用之前作废，目录原样保留、不删除）：v1（2026-12-19 17:22Z）冻结时的计划文本把
+native200 的已发表数字说成了逐句均值（见「面板与复用」）；v2（17:43Z）的计划里两处运行时库哈希是抄写笔误
+（`libggml-cpu` 少一位、`libllama-common` 错一位），被租约外的输入预检拦下。改正后冻结为 v3（17:49Z），
+三个版本的提示 token 逐行相同，批次一律用 v3。`queue.sh` 在认领批次身份之前先做与 worker 相同的输入预检
+（模型全文 sha256、GGUF 文件头、运行时、协议、提示词回执绑定），不过就等，不消耗“不复放”的身份。
 
 ## 结果
 
