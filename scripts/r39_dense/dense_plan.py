@@ -10,6 +10,8 @@ Raw text and token ids exist only on the V100; this module names files and hashe
 """
 import hashlib
 import json
+import mmap
+import struct
 
 LABEL = 'MT_PRUNING_R39_D01_DENSE_REFERENCE_COMPARISON'
 SCOPE = 'R39_D01_REFERENCE_COMPARISON_NOT_A_GATE_NOT_INDEPENDENT_QUALITY'
@@ -23,7 +25,10 @@ OPS = '/home/cc/mt-ops/r39-d01'
 
 # The dense arms: official GGUF files of the Tencent repositories at a pinned revision. The
 # tokenizer files come from the original repositories of the same models. sha256 is the LFS oid
-# Hugging Face lists for the file; tokenizer files are pinned by git blob id in TOKENIZER_FILES.
+# Hugging Face lists for the file; tokenizer files are pinned by git blob id in TOKENIZER_PINS.
+# `gguf` is what the file header must say (read before any dense output): the architecture, the
+# token count the server loads (the vocabulary of the protocol bound), the start and end token,
+# and that the server adds no token of its own around a prompt.
 ARMS = {
     'D18Q8': {
         'meaning': 'HUNYUAN_MT3_1_8B_Q8_0_OFFICIAL_GGUF',
@@ -32,7 +37,10 @@ ARMS = {
         '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8', 'model_bytes': 1908528448,
         'tokenizer': 'tok/hy-mt3-1.8b', 'tokenizer_repo': 'tencent/Hy-MT3-1.8B',
         'tokenizer_revision': '3e6f986e50bc409f31168973183bf653b236174d',
-        'eos': 120020, 'bos': 120000},
+        'eos': 120020, 'bos': 120000,
+        'gguf': {'general.architecture': 'hunyuan-dense', 'tokenizer.ggml.tokens': 120818,
+                 'tokenizer.ggml.add_bos_token': False, 'tokenizer.ggml.add_eos_token': False,
+                 'tokenizer.ggml.bos_token_id': 120000, 'tokenizer.ggml.eos_token_id': 120020}},
     'D7Q8': {
         'meaning': 'HUNYUAN_MT3_7B_Q8_0_OFFICIAL_GGUF',
         'repo': 'tencent/Hy-MT3-7B-GGUF', 'revision': '4447cb3fa166b0a9b7219fe942a7fa979ac46423',
@@ -40,7 +48,10 @@ ARMS = {
         'f116ef733c802630375183ba5f6c8f92506f2d354ed708f5b2b9efb7cf621849', 'model_bytes': 8725748608,
         'tokenizer': 'tok/hy-mt3-7b', 'tokenizer_repo': 'tencent/Hy-MT3-7B',
         'tokenizer_revision': '769b1a2c00af445807aa1b623a43f21549b9feae',
-        'eos': 127960, 'bos': 127958},
+        'eos': 127960, 'bos': 127958,
+        'gguf': {'general.architecture': 'hunyuan-dense', 'tokenizer.ggml.tokens': 128167,
+                 'tokenizer.ggml.add_bos_token': False, 'tokenizer.ggml.add_eos_token': False,
+                 'tokenizer.ggml.bos_token_id': 127958, 'tokenizer.ggml.eos_token_id': 127960}},
     'D7Q4': {
         'meaning': 'HUNYUAN_MT3_7B_Q4_K_M_OFFICIAL_GGUF',
         'repo': 'tencent/Hy-MT3-7B-GGUF', 'revision': '4447cb3fa166b0a9b7219fe942a7fa979ac46423',
@@ -48,7 +59,10 @@ ARMS = {
         'e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9', 'model_bytes': 5145531232,
         'tokenizer': 'tok/hy-mt3-7b', 'tokenizer_repo': 'tencent/Hy-MT3-7B',
         'tokenizer_revision': '769b1a2c00af445807aa1b623a43f21549b9feae',
-        'eos': 127960, 'bos': 127958},
+        'eos': 127960, 'bos': 127958,
+        'gguf': {'general.architecture': 'hunyuan-dense', 'tokenizer.ggml.tokens': 128167,
+                 'tokenizer.ggml.add_bos_token': False, 'tokenizer.ggml.add_eos_token': False,
+                 'tokenizer.ggml.bos_token_id': 127958, 'tokenizer.ggml.eos_token_id': 127960}},
 }
 TOKENIZER_FILES = ('chat_template.jinja', 'config.json', 'generation_config.json',
                    'special_tokens_map.json', 'tokenizer.json', 'tokenizer_config.json')
@@ -216,6 +230,58 @@ def arm_paths(arm):
     spec = ARMS[arm]
     return {'model': '%s/%s' % (MODELS, spec['model']),
             'tokenizer': '%s/%s' % (MODELS, spec['tokenizer'])}
+
+
+def vocabulary(arm):
+    """The vocabulary of one dense model as the server loads it: the token count of its GGUF file
+    (the tokenizer library may hold one id fewer than the model)."""
+    return ARMS[arm]['gguf']['tokenizer.ggml.tokens']
+
+
+GGUF_SCALARS = {0: 'B', 1: 'b', 2: 'H', 3: 'h', 4: 'I', 5: 'i', 6: 'f', 10: 'Q', 11: 'q', 12: 'd'}
+
+
+def _gguf_value(buf, pos, kind):
+    """One metadata value of a GGUF v3 header at pos: (value, the position after it)."""
+    if kind == 8:
+        (size,) = struct.unpack_from('<Q', buf, pos)
+        return bytes(buf[pos + 8:pos + 8 + size]).decode('utf-8'), pos + 8 + size
+    if kind == 9:
+        element, pos = _gguf_value(buf, pos, 4)
+        (count,) = struct.unpack_from('<Q', buf, pos)
+        pos += 8
+        items = []
+        for _ in range(count):
+            item, pos = _gguf_value(buf, pos, element)
+            items.append(item)
+        return items, pos
+    if kind == 7:
+        return struct.unpack_from('<B', buf, pos)[0] != 0, pos + 1
+    return struct.unpack_from('<' + GGUF_SCALARS[kind], buf, pos)[0], pos + struct.calcsize(GGUF_SCALARS[kind])
+
+
+def gguf_metadata(path):
+    """The metadata of a GGUF v3 file as a dict; the header only, no tensor is read. The value of
+    tokenizer.ggml.tokens is its length."""
+    with open(path, 'rb') as handle:
+        buf = mmap.mmap(handle.fileno(), 0, access=mmap.ACCESS_READ)
+        try:
+            if bytes(buf[:4]) != b'GGUF':
+                raise RuntimeError('not a GGUF file: %s' % path)
+            version, = struct.unpack_from('<I', buf, 4)
+            if version != 3:
+                raise RuntimeError('GGUF version %d is not read: %s' % (version, path))
+            count, = struct.unpack_from('<Q', buf, 16)
+            out, pos = {}, 24
+            for _ in range(count):
+                key, pos = _gguf_value(buf, pos, 8)
+                kind, = struct.unpack_from('<I', buf, pos)
+                out[key], pos = _gguf_value(buf, pos + 4, kind)
+        finally:
+            buf.close()
+    if isinstance(out.get('tokenizer.ggml.tokens'), list):
+        out['tokenizer.ggml.tokens'] = len(out['tokenizer.ggml.tokens'])
+    return out
 
 
 def reference_rows_native200(result, model):

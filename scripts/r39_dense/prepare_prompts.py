@@ -62,13 +62,18 @@ def render(tokenizer, messages):
     """The prompt token ids of one conversation: the chat template text and nothing added to it.
 
     This is how the K128/K64 prompts of both panels were rendered and how the model card calls the
-    dense models (apply_chat_template); the official GGUF files declare add_bos_token false. The
-    tokenizing call and the text call must agree, and the tokenizer's own default must add nothing
-    to the rendered text, otherwise the prompt sent would not be what the template says.
+    dense models (apply_chat_template); the official GGUF files declare add_bos_token false and the
+    chat template of each model carries its own start token. The tokenizing call and the text call
+    must agree, and the tokenizer's own default must add nothing to the rendered text, otherwise
+    the prompt sent would not be what the template says.
     """
     direct = tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=True)
-    if isinstance(direct, dict):
-        direct = direct['input_ids']
+    if not isinstance(direct, list):
+        direct = direct['input_ids']             # a BatchEncoding in newer transformers
+    if direct and isinstance(direct[0], (list, tuple)):
+        if len(direct) != 1:
+            raise RuntimeError('the template rendered more than one sequence')
+        direct = list(direct[0])
     rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     by_text = tokenizer(rendered, add_special_tokens=False)['input_ids']
     if isinstance(by_text, dict):
@@ -163,17 +168,20 @@ def main():
         facts = identity(dense)
         if facts['bos_token_id'] != spec['bos'] or facts['eos_token_id'] != spec['eos']:
             raise SystemExit('the tokenizer of %s does not carry the planned bos/eos: %s' % (arm, facts))
+        vocabulary = plan.vocabulary(arm)
+        if not facts['length'] <= vocabulary:
+            raise SystemExit('the tokenizer of %s holds ids outside the vocabulary of the model' % arm)
         rows = native200_rows(hy, dense) + dev192_rows(hy, dense)
         for row in rows:
-            if any(not 0 <= i < facts['length'] for i in row['prompt_ids']):
-                raise SystemExit('a prompt id of %s is outside its tokenizer vocabulary' % arm)
+            if any(not 0 <= i < vocabulary for i in row['prompt_ids']):
+                raise SystemExit('a prompt id of %s is outside the vocabulary of the model' % arm)
         rows_by_arm[arm] = rows
-        receipt['arms'][arm] = {'meaning': spec['meaning'], 'tokenizer': facts,
+        receipt['arms'][arm] = {'meaning': spec['meaning'], 'tokenizer': facts, 'vocabulary': vocabulary,
                                 'k128_k64_prompt_reproduced': len(rows), 'counts': counts(rows)}
     target.mkdir(mode=0o700)
     for arm, rows in sorted(rows_by_arm.items()):
         plan.write_new_json(str(target / (arm + '.json')), {
-            'arm': arm, 'version': args.version, 'vocabulary': receipt['arms'][arm]['tokenizer']['length'],
+            'arm': arm, 'version': args.version, 'vocabulary': plan.vocabulary(arm),
             'eos': plan.ARMS[arm]['eos'], 'rows': rows})
         receipt['arms'][arm]['file'] = '%s.json' % arm
         receipt['arms'][arm]['sha256'] = plan.sha256_file(target / (arm + '.json'))

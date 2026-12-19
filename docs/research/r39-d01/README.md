@@ -42,11 +42,13 @@ K128/K64 的输出一律复用，不重跑。分析前参照臂必须先复现�
 
 - **提示**：模型卡 Default Translation 模板（`mtpruning.corpus.build_prompt`，中文源用中文提示、
   其余用英文提示，源文加反引号），用被测模型自己的对话模板渲染，以 token 数组发送；模板文本之外不加任何
-  特殊符（官方 GGUF 文件头声明 `add_bos_token=false`，tokenizer 默认也不补；7B 的模板文本本身不含起始符），
-  与 K128/K64 提示当初的渲染方式（`build_panels.py`）相同。每一行先用 K128/K64 tokenizer 复现面板里
-  K128/K64 的提示 token，复现一致才接受对应的稠密提示。
+  特殊符（三个模型的对话模板都自带起始符，官方 GGUF 文件头声明 `add_bos_token=false`，tokenizer 默认也
+  不补），与 K128/K64 提示当初的渲染方式（`build_panels.py`）相同。每一行先用 K128/K64 tokenizer 复现
+  面板里 K128/K64 的提示 token，复现一致才接受对应的稠密提示。
 - **解码**：冻结的原生贪心协议（temperature 0、top-k 1、top-p 1、seed 0、关前缀缓存、无惩罚），
-  词表上界与结束符换成被测模型的。
+  词表上界与结束符换成被测模型的。词表上界取 GGUF 文件头的 token 数（7B 为 128167，HF tokenizer 只有
+  128166 个 id），结束符为 GGUF 声明的 eos（1.8B：120020；7B：127960）；worker 在每批开始时读文件头核对
+  架构、token 数、起始/结束符与 `add_bos_token=false`，不符则批次不启动。
 - **上限**：native200 每臂 640，与此前各臂相同；dev192 不低于 K128/K64 在该行的上限，且不低于
   稠密 tokenizer 下参考译文 token 数加 48。
 - **运行时**：K64 原生测量所用的钉死 flex llama.cpp 服务（T1、N0、native200 Fusion 同一运行时），

@@ -6,6 +6,7 @@ nothing here is evidence about a model.
 import argparse
 import hashlib
 import importlib.util
+import struct
 import sys
 import tempfile
 import unittest
@@ -104,6 +105,56 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(set(plan.ANCHORS[panel_name]), {'T0', 'N0'})
             for arm in plan.ANCHORS[panel_name]:
                 self.assertEqual(set(plan.ANCHORS[panel_name][arm]), set(plan.DIRECTIONS))
+
+    def test_the_vocabulary_of_an_arm_is_the_token_count_its_gguf_declares(self):
+        for arm, spec in plan.ARMS.items():
+            self.assertEqual(plan.vocabulary(arm), spec['gguf']['tokenizer.ggml.tokens'])
+            self.assertLess(spec['eos'], plan.vocabulary(arm))
+            self.assertLess(spec['bos'], plan.vocabulary(arm))
+            self.assertIs(spec['gguf']['tokenizer.ggml.add_bos_token'], False)
+            self.assertEqual(spec['gguf']['tokenizer.ggml.eos_token_id'], spec['eos'])
+        self.assertEqual(plan.vocabulary('D7Q8'), 128167)     # the tokenizer library holds 128166
+
+    @staticmethod
+    def gguf_file(path, entries, version=3):
+        """A GGUF v3 header with the given (key, (type, value)) entries, then bytes no reader may need."""
+        def value(kind, item):
+            if kind == 8:
+                data = item.encode('utf-8')
+                return struct.pack('<Q', len(data)) + data
+            if kind == 9:
+                return struct.pack('<I', 8) + struct.pack('<Q', len(item)) + b''.join(value(8, text) for text in item)
+            return struct.pack({0: '<B', 4: '<I', 5: '<i', 6: '<f', 7: '<B', 10: '<Q'}[kind], item)
+        out = b'GGUF' + struct.pack('<I', version) + struct.pack('<QQ', 1, len(entries))
+        for key, (kind, item) in entries:
+            out += value(8, key) + struct.pack('<I', kind) + value(kind, item)
+        Path(path).write_bytes(out + b'tensor data that a header reader must not touch' * 4)
+
+    def test_gguf_metadata_reads_the_header_only_and_counts_the_tokens(self):
+        entries = [('general.architecture', (8, 'hunyuan-dense')), ('general.file_type', (4, 7)),
+                   ('tokenizer.ggml.tokens', (9, ['<|startoftext|>', 'a', 'b'])),
+                   ('tokenizer.ggml.merges', (9, ['a b', 'b c'])),
+                   ('tokenizer.ggml.add_bos_token', (7, 0)), ('tokenizer.ggml.bos_token_id', (4, 127958)),
+                   ('tokenizer.ggml.eos_token_id', (4, 127960)), ('some.score', (6, 0.5))]
+        with tempfile.TemporaryDirectory() as directory:
+            good = Path(directory) / 'model.gguf'
+            self.gguf_file(good, entries)
+            metadata = plan.gguf_metadata(str(good))
+            self.assertEqual(metadata, {
+                'general.architecture': 'hunyuan-dense', 'general.file_type': 7, 'tokenizer.ggml.tokens': 3,
+                'tokenizer.ggml.merges': ['a b', 'b c'], 'tokenizer.ggml.add_bos_token': False,
+                'tokenizer.ggml.bos_token_id': 127958, 'tokenizer.ggml.eos_token_id': 127960, 'some.score': 0.5})
+            for arm in plan.ARMS:     # what the worker demands of the header of the model it loads
+                self.assertEqual(set(plan.ARMS[arm]['gguf']), {
+                    'general.architecture', 'tokenizer.ggml.tokens', 'tokenizer.ggml.add_bos_token',
+                    'tokenizer.ggml.add_eos_token', 'tokenizer.ggml.bos_token_id', 'tokenizer.ggml.eos_token_id'})
+            old = Path(directory) / 'old.gguf'
+            self.gguf_file(old, entries, version=2)
+            with self.assertRaises(RuntimeError):
+                plan.gguf_metadata(str(old))
+            (Path(directory) / 'text.gguf').write_bytes(b'not a model')
+            with self.assertRaises(RuntimeError):
+                plan.gguf_metadata(str(Path(directory) / 'text.gguf'))
 
 
 class ProtocolTests(unittest.TestCase):
@@ -227,6 +278,20 @@ class PromptTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             prepare.render(self.FakeTokenizer([5, 6], [5, 6], with_specials=[9, 5, 6]), messages)
         self.assertEqual(prepare.render(self.FakeTokenizer([5, 6], [5, 6], with_specials=[5, 6]), messages), [5, 6])
+
+    def test_the_chat_call_may_return_an_encoding_object_or_a_batch_of_one(self):
+        class Encoding:                      # what apply_chat_template returns in newer transformers
+            def __init__(self, ids):
+                self.ids = ids
+
+            def __getitem__(self, key):
+                return {'input_ids': self.ids, 'attention_mask': [1] * len(self.ids)}[key]
+
+        messages = [{'role': 'user', 'content': 'x'}]
+        self.assertEqual(prepare.render(self.FakeTokenizer(Encoding([5, 6]), [5, 6]), messages), [5, 6])
+        self.assertEqual(prepare.render(self.FakeTokenizer([[5, 6]], [5, 6]), messages), [5, 6])
+        with self.assertRaises(RuntimeError):
+            prepare.render(self.FakeTokenizer([[5, 6], [7, 8]], [5, 6]), messages)
 
     def test_the_tokenizer_directory_is_models_over_the_arm_path_and_must_match_its_pins(self):
         content = b'{"a": 1}\n'

@@ -126,9 +126,15 @@ def server_environment():
 def verify_inputs(arm, prompts_version):
     """Model, server, runtime, protocol and prompts equal the plan; the prompts receipt binds the file."""
     paths = plan.arm_paths(arm)
-    facts = {'model': plan.verified(paths['model'], plan.ARMS[arm]['model_sha256'])}
-    if Path(paths['model']).stat().st_size != plan.ARMS[arm]['model_bytes']:
+    spec = plan.ARMS[arm]
+    facts = {'model': plan.verified(paths['model'], spec['model_sha256'])}
+    if Path(paths['model']).stat().st_size != spec['model_bytes']:
         raise RuntimeError('model of another size: ' + arm)
+    metadata = plan.gguf_metadata(paths['model'])
+    other = {key: metadata.get(key) for key, value in spec['gguf'].items() if metadata.get(key) != value}
+    if other:
+        raise RuntimeError('the GGUF header of %s does not say what the plan names: %r' % (arm, other))
+    facts['gguf'] = dict(spec['gguf'])
     facts['binary'] = plan.verified('%s/%s' % (plan.ROOT, plan.RUNTIME['binary']), plan.RUNTIME['binary_sha256'])
     facts['libraries'] = {name: plan.verified('%s/%s/%s' % (plan.ROOT, plan.RUNTIME['libraries'], name), sha)
                           for name, sha in sorted(plan.RUNTIME['libraries_sha256'].items())}
@@ -141,7 +147,7 @@ def verify_inputs(arm, prompts_version):
         raise RuntimeError('the plan changed after the prompts were frozen')
     facts['prompts'] = plan.verified(str(directory / (arm + '.json')), receipt['arms'][arm]['sha256'])
     facts['prompts_receipt_sha256'] = plan.sha256_file(directory / 'receipt.json')
-    return facts, directory / (arm + '.json'), receipt['arms'][arm]['tokenizer']['length']
+    return facts, directory / (arm + '.json'), plan.vocabulary(arm)
 
 
 def references():
