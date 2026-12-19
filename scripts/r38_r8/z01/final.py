@@ -171,6 +171,10 @@ def close(nodes, attempts, experiences, lease, storage, retained):
     for attempt in attempts:
         attempts_by_status.setdefault(attempt['status'], []).append(attempt['batch'])
     scopes = [item for item in experiences if item['scope']]
+    # an attempt that did not end as a terminal chain: failed without replay, or cut before its
+    # chain receipt was written (a power loss leaves CONTROLLER_RESERVED)
+    unfinished = sorted(batch for status, names in attempts_by_status.items()
+                        if status != 'CHAIN_TERMINAL' for batch in names)
     return {
         'schema': 'R38-R8-Z01-FINAL-v1', 'node': NODE, 'status': STATUS, 'rule': RULE,
         'nodes': nodes, 'by_disposition': by_kind,
@@ -179,7 +183,7 @@ def close(nodes, attempts, experiences, lease, storage, retained):
         'negative_results': by_kind['COMPLETE_NEGATIVE'],
         'conditional_skips': by_kind['SKIPPED_CONDITION'],
         'technical_failures': [item['experiment_id'] for item in scopes
-                               if 'TECHNICAL_FAILURE' in item['scope']] + attempts_by_status.get('CHAIN_FAILED_NO_REPLAY', []),
+                               if 'TECHNICAL_FAILURE' in item['scope']] + unfinished,
         'technical_blocks': by_kind['BLOCKED'] + [item['experiment_id'] for item in scopes
                                                   if item['scope'].startswith('R38_R8_BLOCKED')],
         'missing_evidence': by_kind['MISSING_EVIDENCE'],

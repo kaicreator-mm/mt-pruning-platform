@@ -81,13 +81,15 @@ class ClosingTests(unittest.TestCase):
     def test_the_attempts_and_the_record(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name, status in (('r38-r8-b01-x-v1', 'CHAIN_FAILED_NO_REPLAY'), ('r38-r8-b01-x-v2', 'CHAIN_TERMINAL')):
+            for name, status in (('r38-r8-b01-x-v1', 'CHAIN_FAILED_NO_REPLAY'), ('r38-r8-b01-x-v2', 'CHAIN_TERMINAL'),
+                                 ('r38-r8-b01-x-v3', 'CONTROLLER_RESERVED')):
                 (root / (name + '.chain_receipt.json')).write_text(json.dumps({
                     'batch': name, 'status': status, 'source_commit': 'c' * 40, 'return_code': 4,
-                    'release': {'wall_ms': 60000}}), encoding='utf-8')
+                    'release': {'wall_ms': 60000} if status != 'CONTROLLER_RESERVED' else None}), encoding='utf-8')
             attempts = z01.read_attempts(root)
-            self.assertEqual([a['status'] for a in attempts], ['CHAIN_FAILED_NO_REPLAY', 'CHAIN_TERMINAL'])
-            self.assertEqual(attempts[0]['seconds'], 60.0)
+            self.assertEqual([a['status'] for a in attempts],
+                             ['CHAIN_FAILED_NO_REPLAY', 'CHAIN_TERMINAL', 'CONTROLLER_RESERVED'])
+            self.assertEqual((attempts[0]['seconds'], attempts[2]['seconds']), (60.0, 0.0))
             results = tree(folder)
             nodes = z01.read_nodes(results)
             experiences = z01.read_experiences(results)
@@ -97,7 +99,7 @@ class ClosingTests(unittest.TestCase):
             self.assertIsNone(result['best_candidate'])
             self.assertEqual(result['missing_evidence'], [])
             self.assertIn('L01', result['negative_results'])
-            self.assertEqual(result['technical_failures'], ['toy-failure', 'r38-r8-b01-x-v1'])
+            self.assertEqual(result['technical_failures'], ['toy-failure', 'r38-r8-b01-x-v1', 'r38-r8-b01-x-v3'])
             self.assertEqual(result['technical_blocks'], ['Q01'])
             self.assertEqual(sorted(result['conditional_skips']), ['L02', 'N02', 'Q02', 'X01'])
             self.assertIn('B02', result['negative_results'])
@@ -105,7 +107,8 @@ class ClosingTests(unittest.TestCase):
             self.assertTrue(result['retained_unchanged'])
             experience = z01.experience_record(result, 'a' * 40)
             z01.r8_common.experience(experience)
-            self.assertIn('technical failures: toy-failure, r38-r8-b01-x-v1', experience['negative_findings'])
+            self.assertIn('technical failures: toy-failure, r38-r8-b01-x-v1, r38-r8-b01-x-v3',
+                          experience['negative_findings'])
             held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'x'}, locks_all_free=0), {}, {})
             self.assertFalse(held['lease_released'])
             self.assertIsNone(held['retained_unchanged'])

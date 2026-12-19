@@ -5,9 +5,12 @@
 # first batch that does not end as the queue expects.
 #
 #   screen_queue.sh SOURCE_DIR COMMIT
+# VERSIONS="PHASE:MODULE:SHARD=VERSION ..." gives one shard a later identity after an attempt
+# that was cut before its chain ended; the reading takes the same overrides as --shard.
 # Run it as a transient user unit whose name avoids ^r[0-9]+- (r8_common.stage_unit).
 set -u
 SRC="$1"; COMMIT="$2"
+VERSIONS="${VERSIONS:-}"
 R=/home/cc/.cache/mt-pruning
 M=/home/cc/mt-ops
 PY=/usr/bin/python3
@@ -18,12 +21,18 @@ log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
 # PHASE MODULE SHARD -> "BATCH MINUTES TIMEOUT": the identity and the lease the worker names
 describe() {
-  "$PY" -I -B - "$WORKER" "$@" <<'PY'
+  "$PY" -I -B - "$WORKER" "$@" "$VERSIONS" <<'PY'
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(sys.argv[1]).parent))   # scripts/r38_r8/l01
-import screen_worker
-print(screen_worker.batch_name(sys.argv[2], sys.argv[3], int(sys.argv[4]), 1), *screen_worker.LEASES[sys.argv[2]])
+import screen_reading
+overrides = {}
+for item in sys.argv[5].split():
+    key, _, version = item.rpartition('=')
+    overrides[key] = int(version)
+phase = sys.argv[2]
+print(screen_reading.shard_name(phase, sys.argv[3], int(sys.argv[4]), 1, overrides),
+      *screen_reading.screen.LEASES[phase])
 PY
 }
 
@@ -39,7 +48,7 @@ one() {  # PHASE MODULE SHARD: one batch behind whatever holds the GPU
   read -r batch minutes timeout <<<"$described"
   if terminal "$batch"; then log "$batch is terminal; not repeated"; return 0; fi
   bash "$QUEUE" "$SRC" "$COMMIT" "$REL" "$batch" "$minutes" "$timeout" '' -- \
-    --phase "$1" --version 1 --module "$2" --shard "$3" --grouped
+    --phase "$1" --version "${batch##*-v}" --module "$2" --shard "$3" --grouped
   rc=$?
   [ "$rc" -eq 0 ] || { log "$batch ended with rc=$rc; the chain stops here"; exit "$rc"; }
 }
