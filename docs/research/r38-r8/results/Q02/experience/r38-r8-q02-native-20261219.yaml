@@ -1,0 +1,20 @@
+experiment_id: "r38-r8-q02-native-20261219"
+hypothesis: "the candidate that passed Q01 fits the native deployment gates"
+historical_basis: "verify the native model, the quantized merge, the cache and the resources of the exact candidate that passed Q01; when the export changes the behaviour, the qualification that depends on it is done again; check native quality in both directions, total bytes, physical experts, VRAM, TG, PP and reloadability, and name the product conditions still missing (task-dag Q02)"
+code_commit: "d5b83c359d51ae9589baac7e563ca248e9dff22e"
+model_identity: "none loaded; the retained K64 with B01@128 is not re-decided in R8"
+data_identity: "no row read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the gates of R00 are listed with their limits and marked not evaluated; P02 is P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED with qualification granted: False"
+negative_findings:
+  - "SKIPPED: Q01 hands over no candidate that passed the independent evaluation (Q01_BLOCKED)"
+root_cause: "Q01 hands over no candidate that passed the independent evaluation (Q01_BLOCKED)"
+remaining_uncertainty: "the native cost of a candidate of this round is not measured; the interface of P01 was measured with probe weights only"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the gates, their limits and the recovery condition are written for the next candidate"
+next_action: "a candidate that passes the development gate and the independent evaluation of Q01, with its hash locked"
+scope: "R38_R8_CONDITIONAL_SKIP_NOT_A_NEGATIVE_RESULT"

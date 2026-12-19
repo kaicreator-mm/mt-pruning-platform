@@ -187,8 +187,9 @@ def close(nodes, attempts, experiences, lease, storage, retained):
         'candidate_statement': 'no candidate of the round passed the development gate, so none reaches X01, Q01 or Q02',
         'negative_results': by_kind['COMPLETE_NEGATIVE'],
         'conditional_skips': by_kind['SKIPPED_CONDITION'],
-        'technical_failures': [item['experiment_id'] for item in scopes
-                               if 'TECHNICAL_FAILURE' in item['scope']] + unfinished,
+        # the failed batch identities once, and the records that hold what each failure showed
+        'technical_failures': unfinished,
+        'failure_records': [item['experiment_id'] for item in scopes if 'TECHNICAL_FAILURE' in item['scope']],
         'technical_blocks': by_kind['BLOCKED'] + [item['experiment_id'] for item in scopes
                                                   if item['scope'].startswith('R38_R8_BLOCKED')],
         'missing_evidence': by_kind['MISSING_EVIDENCE'],
@@ -233,11 +234,12 @@ def experience_record(result, code_commit):
         'positive_findings': [
             'negative results: %s' % line(groups['COMPLETE_NEGATIVE']),
             'conditional skips: %s' % line(groups['SKIPPED_CONDITION']),
-            'completed work: %s' % line(groups['COMPLETE'])] + (['passed: %s' % line(groups['PASS'])]
-                                                                if groups['PASS'] else []),
+            'completed work: %s' % line(groups['COMPLETE']),
+            'failure records, one for every failed batch identity: %s' % line(result['failure_records'])]
+            + (['passed: %s' % line(groups['PASS'])] if groups['PASS'] else []),
         'negative_findings': [
             'no candidate: %s' % result['candidate_statement'],
-            'technical failures: %s' % line(result['technical_failures']),
+            'technical failures (batch identities): %s' % line(result['technical_failures']),
             'technical blocks: %s' % line(result['technical_blocks']),
             'missing evidence: %s' % line(result['missing_evidence'])]
             + ([] if result['lease_released'] in (None, True)

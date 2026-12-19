@@ -101,7 +101,8 @@ class ClosingTests(unittest.TestCase):
             self.assertIsNone(result['best_candidate'])
             self.assertEqual(result['missing_evidence'], [])
             self.assertIn('L01', result['negative_results'])
-            self.assertEqual(result['technical_failures'], ['toy-failure', 'r38-r8-b01-x-v1', 'r38-r8-b01-x-v3'])
+            self.assertEqual(result['technical_failures'], ['r38-r8-b01-x-v1', 'r38-r8-b01-x-v3'])
+            self.assertEqual(result['failure_records'], ['toy-failure'])
             self.assertEqual(result['technical_blocks'], ['Q01'])
             self.assertEqual(sorted(result['conditional_skips']), ['L02', 'N02', 'Q02', 'X01'])
             self.assertIn('B02', result['negative_results'])
@@ -109,8 +110,10 @@ class ClosingTests(unittest.TestCase):
             self.assertTrue(result['retained_unchanged'])
             experience = z01.experience_record(result, 'a' * 40)
             z01.r8_common.experience(experience)
-            self.assertIn('technical failures: toy-failure, r38-r8-b01-x-v1, r38-r8-b01-x-v3',
+            self.assertIn('technical failures (batch identities): r38-r8-b01-x-v1, r38-r8-b01-x-v3',
                           experience['negative_findings'])
+            self.assertIn('failure records, one for every failed batch identity: toy-failure',
+                          experience['positive_findings'])
             self.assertIn('the shared lease is free now', experience['resource_usage'])
             held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'r38-r8-b01-x-v2'},
                                                                 locks_all_free=0), {}, {})

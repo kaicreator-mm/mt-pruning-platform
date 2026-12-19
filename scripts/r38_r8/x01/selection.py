@@ -134,9 +134,13 @@ def experience_record(result, code_commit):
             + (['upstream technical failure, not a negative result: %s' % ', '.join(result['technical_failures'])]
                if result.get('technical_failures') else []),
         'root_cause': result['reason'] if skipped else 'not a failure',
-        'remaining_uncertainty': 'a node that stopped before the gate (%s) may still hold a candidate: its record '
-                                 'names the next action; a skip here says nothing about its quality'
-                                 % ', '.join(item['node'] for item in result.get('missing_evidence', [])) ,
+        'remaining_uncertainty': (
+            'a node that stopped before the gate (%s) may still hold a candidate: its record names the next '
+            'action; a skip here says nothing about its quality' % ', '.join(
+                item['node'] for item in result['missing_evidence'])
+            if result.get('missing_evidence') else
+            'no upstream node stopped before the gate: each ends as a negative result or a conditional skip, and '
+            'what a later round finds is not bounded by this record'),
         'resource_usage': 'CPU only, standard library, under a second; no GPU, no lease',
         'reuse_value': 'the disposition of every upstream node with the registered rule of the selection',
         'next_action': ('a later round that runs the missing gate of a measured node starts from its record; a round '

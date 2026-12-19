@@ -1,0 +1,80 @@
+{
+ "blocked_upstream": [
+  "candidate_passed_on_by_x01"
+ ],
+ "code_commit": "d5b83c359d51ae9589baac7e563ca248e9dff22e",
+ "generations": 0,
+ "missing": [
+  "candidate_passed_on_by_x01",
+  "independent_set_sealed"
+ ],
+ "node": "Q01",
+ "preconditions": {
+  "candidate_passed_on_by_x01": {
+   "candidate": null,
+   "evidence": "X01 selection.json",
+   "met": false,
+   "x01_reason": "no upstream node hands over a candidate that passed the development gate: there is nothing to pass on or to combine",
+   "x01_status": "X01_SKIPPED_NO_QUALIFIED_CANDIDATE"
+  },
+  "independent_set_sealed": {
+   "a03_status": "NOT_SEALED_AT_A03",
+   "candidate_pool": {
+    "adequate": 349,
+    "adequate_not_in_panels": 157,
+    "caveat": "they share the pool and the labelling of the development panels; a fresh exposure scan outside the protected directories, the isolation check against the training rows and the sealing of the identity list are preconditions of Q01",
+    "families": 156,
+    "in_families_outside_the_panels": 156,
+    "rows_by_direction": {
+     "my-zh": 80,
+     "zh-my": 76
+    },
+    "source": "the 384 labelled evaluation-only OmniL2L candidates of R7 A03"
+   },
+   "evidence": "A03 evaluation.json independent_set; R00 baseline.json branch_assets Q",
+   "met": false,
+   "prohibited_sources": [
+    "F01 rows, answers and feedback (history only)",
+    "Native200",
+    "#13 FINAL_NEW",
+    "holdout rows",
+    "#95 HOLD data"
+   ],
+   "r00_state": [
+    "NOT_SEALED_AT_R00"
+   ],
+   "requirement": [
+    "new for R8: no model output, judgement or selection of this round exists on any of its rows",
+    "evaluation-only source, qualified for research use, bidirectional",
+    "no exact or near duplicate (0.80 trigram Jaccard) of any training row of A01 v1, of any development panel row, or of the 32 R6.1 screening rows",
+    "sealed before use: the list of row identities and its sha256 committed before the first generation; the sentences are not read by the Builder before Q01",
+    "never used to tune, select or build an index; a failed Q01 is not followed by another set"
+   ]
+  }
+ },
+ "promotion_eligible": false,
+ "reason": "candidate_passed_on_by_x01 is missing; independent_set_sealed is missing",
+ "records_sha256": {
+  "baseline": "baaad5da5c72ee99e5e2a9eef0b8634ff38e1eaddfef8cb3c06e740e1d9a7f25",
+  "evaluation": "ee80fa89b213a87a74b266b39bfdfd68ce127e3c759f3cc571f6096e56883de1",
+  "selection": "52be324c039e6f3d775bf9c4540725be188e05c4508abb953c3fbd90a707a4c2"
+ },
+ "recovery_condition": {
+  "candidate_passed_on_by_x01": "a node of the round hands over a candidate that passed the development gate R7-GATE-v1 and X01 passes it on",
+  "independent_set_sealed": "the identity list of a new research set is committed with its sha256 before the first generation, after the exposure scan and the isolation check of A03"
+ },
+ "rule": "lock one candidate and its hash first, then evaluate on a new independent research set that was not exposed and is allowed for the purpose, paired with S0 and T0; report intervals in both directions, facts, severe errors and retention; beating S0 and reaching K128 are separate verdicts; without qualified independent data the node is recorded BLOCKED (task-dag Q01)",
+ "schema": "R38-R8-Q01-INDEPENDENT-v1",
+ "status": "Q01_BLOCKED",
+ "technical_block": [
+  "independent_set_sealed"
+ ],
+ "verdict": {
+  "beats_S0": "NOT_MEASURED",
+  "intervals": "NOT_MEASURED",
+  "reaches_K128": "NOT_MEASURED",
+  "retention": "NOT_MEASURED"
+ },
+ "written_at_utc": "2026-12-19T18:25:36Z",
+ "x01_status": "X01_SKIPPED_NO_QUALIFIED_CANDIDATE"
+}
