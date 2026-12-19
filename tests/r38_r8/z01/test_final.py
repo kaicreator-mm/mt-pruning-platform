@@ -85,11 +85,13 @@ class ClosingTests(unittest.TestCase):
                                  ('r38-r8-b01-x-v3', 'CONTROLLER_RESERVED')):
                 (root / (name + '.chain_receipt.json')).write_text(json.dumps({
                     'batch': name, 'status': status, 'source_commit': 'c' * 40, 'return_code': 4,
-                    'release': {'wall_ms': 60000} if status != 'CONTROLLER_RESERVED' else None}), encoding='utf-8')
+                    'release': {'event': 'release', 'wall_ms': 60000} if status != 'CONTROLLER_RESERVED' else None}),
+                    encoding='utf-8')
             attempts = z01.read_attempts(root)
             self.assertEqual([a['status'] for a in attempts],
                              ['CHAIN_FAILED_NO_REPLAY', 'CHAIN_TERMINAL', 'CONTROLLER_RESERVED'])
-            self.assertEqual((attempts[0]['seconds'], attempts[2]['seconds']), (60.0, 0.0))
+            self.assertEqual([(a['seconds'], a['released']) for a in attempts],
+                             [(60.0, True), (60.0, True), (0.0, False)])
             results = tree(folder)
             nodes = z01.read_nodes(results)
             experiences = z01.read_experiences(results)
@@ -109,8 +111,23 @@ class ClosingTests(unittest.TestCase):
             z01.r8_common.experience(experience)
             self.assertIn('technical failures: toy-failure, r38-r8-b01-x-v1, r38-r8-b01-x-v3',
                           experience['negative_findings'])
-            held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'x'}, locks_all_free=0), {}, {})
-            self.assertFalse(held['lease_released'])
+            self.assertIn('the shared lease is free now', experience['resource_usage'])
+            held = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'r38-r8-b01-x-v2'},
+                                                                locks_all_free=0), {}, {})
+            self.assertEqual((held['lease_released'], held['lease_free_now'], held['lease_holder_now']),
+                             (False, False, 'r38-r8-b01-x-v2'))
+            self.assertIn('the lease is held by a batch of this round: r38-r8-b01-x-v2',
+                          z01.experience_record(held, 'a' * 40)['negative_findings'])
+            other = z01.close(nodes, attempts, experiences, dict(lease, lease={'batch': 'r39-d01-smoke-v3'},
+                                                                locks_all_free=0), {}, {})
+            self.assertEqual((other['lease_released'], other['lease_free_now']), (True, False))
+            self.assertIn('the shared lease is held now by r39-d01-smoke-v3, not a batch of this round',
+                          z01.experience_record(other, 'a' * 40)['resource_usage'])
+            unread = z01.close(nodes, attempts, experiences, {}, {}, {})
+            self.assertEqual((unread['lease_released'], unread['lease_free_now'], unread['lease_holder_now']),
+                             (None, None, None))
+            self.assertIn('the lease was not read from the host',
+                          z01.experience_record(unread, 'a' * 40)['resource_usage'])
             self.assertIsNone(held['retained_unchanged'])
             negative = z01.read_nodes(tree(tempfile.mkdtemp(), 'L01_NO_MODULE_IMPROVES_CAL', screen=False))
             self.assertEqual(negative['L01']['kind'], 'COMPLETE_NEGATIVE')

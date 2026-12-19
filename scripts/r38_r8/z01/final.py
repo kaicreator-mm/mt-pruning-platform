@@ -129,6 +129,7 @@ def read_attempts(root):
         out.append({'batch': receipt.get('batch'), 'status': receipt.get('status'),
                     'source_commit': receipt.get('source_commit'), 'return_code': receipt.get('return_code'),
                     'worker_receipt_sha256': receipt.get('worker_receipt_sha256'),
+                    'released': (receipt.get('release') or {}).get('event') == 'release',
                     'seconds': round((receipt.get('release') or {}).get('wall_ms', 0) / 1000.0)})
     return out
 
@@ -175,6 +176,10 @@ def close(nodes, attempts, experiences, lease, storage, retained):
     # chain receipt was written (a power loss leaves CONTROLLER_RESERVED)
     unfinished = sorted(batch for status, names in attempts_by_status.items()
                         if status != 'CHAIN_TERMINAL' for batch in names)
+    # the lease is shared with another project: what this round must show is that no batch of
+    # its own holds it; another round's batch may hold it when the round closes
+    holder = ((lease or {}).get('lease') or {}).get('batch')
+    ours = {attempt['batch'] for attempt in attempts}
     return {
         'schema': 'R38-R8-Z01-FINAL-v1', 'node': NODE, 'status': STATUS, 'rule': RULE,
         'nodes': nodes, 'by_disposition': by_kind,
@@ -193,9 +198,20 @@ def close(nodes, attempts, experiences, lease, storage, retained):
         'not_proven': {node: item['not_proven'] for node, item in nodes.items() if item['not_proven']},
         'lease': lease, 'storage_bytes': storage, 'retained_model': {'statement': RETAINED, 'files': retained},
         'retained_unchanged': all(item['unchanged'] for item in retained.values()) if retained else None,
-        'lease_released': (lease or {}).get('lease') is None and (lease or {}).get('locks_all_free') == 1
-        if lease else None,
+        'lease_released': (holder is None or holder not in ours) if lease else None,
+        'lease_holder_now': holder if lease else None,
+        'lease_free_now': (holder is None and lease.get('locks_all_free') == 1) if lease else None,
         'promotion_eligible': False}
+
+
+def lease_text(result):
+    """Where the shared lease stands: not read, free, or held by a batch of this round or of another."""
+    if result['lease_released'] is None:
+        return 'the lease was not read from the host'
+    if result['lease_free_now']:
+        return 'the shared lease is free now'
+    return 'the shared lease is held now by %s, %s batch of this round' % (
+        result['lease_holder_now'], 'a' if not result['lease_released'] else 'not a')
 
 
 def experience_record(result, code_commit):
@@ -224,15 +240,17 @@ def experience_record(result, code_commit):
             'technical failures: %s' % line(result['technical_failures']),
             'technical blocks: %s' % line(result['technical_blocks']),
             'missing evidence: %s' % line(result['missing_evidence'])]
-            + ([] if result['lease_released'] in (None, True) else ['the lease is not free: %s' % result['lease']]),
+            + ([] if result['lease_released'] in (None, True)
+               else ['the lease is held by a batch of this round: %s' % result['lease_holder_now']]),
         'root_cause': 'the mechanisms of the round that reached a measurement did not generalize, or were not '
                       'admitted to a gate; the independent set was never sealed',
         'remaining_uncertainty': '; '.join('%s: %s' % (node, text) for node, text in result['not_proven'].items())
                                 or 'no node record names a remaining uncertainty',
         'resource_usage': '%d batch identities, %.1f lease minutes in total; the directories of the round hold %.2f '
-                          'GiB on the host' % (len(result['attempts']),
-                                               sum(item['seconds'] for item in result['attempts']) / 60.0,
-                                               sum(item or 0 for item in result['storage_bytes'].values()) / (1 << 30)),
+                          'GiB on the host; %s' % (len(result['attempts']),
+                                                   sum(item['seconds'] for item in result['attempts']) / 60.0,
+                                                   sum(item or 0 for item in result['storage_bytes'].values()) / (1 << 30),
+                                                   lease_text(result)),
         'reuse_value': 'the dispositions, the hashes of every artifact and the resume points of the round',
         'next_action': 'the resume points name the first missing step of each open path; none is started here',
         'scope': 'R38_R8_CLOSING_RECORD_NO_CANDIDATE'}

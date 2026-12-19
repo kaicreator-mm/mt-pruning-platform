@@ -1,0 +1,27 @@
+experiment_id: "r38-r8-l01-screen-20261219"
+hypothesis: "a gated correction at W15_16 that lowers the cal loss changes the greedy generation of SCREEN-64 without a loss of chrF++ in either direction"
+historical_basis: "SCREEN-64 of A03 under R7-GATE-v1, both directions; a module is kept only when it passes that gate: the mechanical step, then the authored semantic review against the base with at most one new major class. every generation of a module is paired with the same path and the module output set to zero; the paired OFF generations run in the reverse row order and must equal the base generation of the row token for token. The OFF of an arm is the trainable checkpoint of the arm with its output projection at zero: with a zero output both gates of the arm walk the same path, so one pairing serves the two"
+code_commit: "8e1839330ff0f123584c3c5a7ea1818770df26fa"
+model_identity: "K64 a196d5a4aa26d31c with the checkpointed corrections of L01 at the blocks 15 and 16; the base is S0 of r38-r7-a03-torch-s0-screen-v3"
+data_identity: "the 64 screen rows of the R7 development panel 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a in 64 families; no dev_probe, holdout or independent row"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: {"L5-trainable": "464bfc697467e58952ce44fe7f5c0be588a470e7644ab58fe273fc7717cb9e02", "shared-trainable": "973d317ef183805e2a466b5885b15918afb3186e1a0d40052b2800eea23c7651", "direct-trainable": "66ef4929e97f4ccf6094a4fbbbd863310c1f7a0faaeb3ac938fa2e9169e6e0ff", "L5-fixed": "5bbf3599c8b2f755ae859e60fafba4e39854117d6be1a86a106b7e10b28d3730", "shared-fixed": "bef0acb5bb7d60c1abf27d4d8315dcae210426d9933f5cf77921b66cf0f605b5", "direct-fixed": "34ec25d20d9b241e20e565a97017a397b5c5a9b1b11151c1244a5bcab2bd01a2"}
+actual_generation: "the smoke at 4 tokens on 2 rows; 18 shards of 32 rows by the full-prefix path (576 rows in all)"
+positive_findings:
+  - "the OFF pairing of the arms L5, direct, shared reproduces the base generation of the 64 screen rows token for token, in the reverse order"
+negative_findings:
+  - "L5-fixed: 13 of 64 rows change their tokens (my-zh 4, zh-my 9), paired chrF++ -0.3037 [-0.7980, +0.1354], my-zh -0.2282, zh-my -0.3793, improved 3, worsened 9, mechanical step not passed"
+  - "L5-trainable: 18 of 64 rows change their tokens (my-zh 9, zh-my 9), paired chrF++ -0.1949 [-0.5083, +0.0853], my-zh -0.1675, zh-my -0.2224, improved 8, worsened 10, mechanical step not passed"
+  - "direct-fixed: 15 of 64 rows change their tokens (my-zh 4, zh-my 11), paired chrF++ -0.1987 [-0.6386, +0.1867], my-zh +0.0527, zh-my -0.4501, improved 7, worsened 8, mechanical step not passed"
+  - "direct-trainable: 11 of 64 rows change their tokens (my-zh 5, zh-my 6), paired chrF++ -0.3503 [-0.8337, +0.0777], my-zh -0.2228, zh-my -0.4778, improved 3, worsened 8, mechanical step not passed"
+  - "shared-fixed: 8 of 64 rows change their tokens (my-zh 2, zh-my 6), paired chrF++ -0.2882 [-0.6617, +0.0359], my-zh -0.0019, zh-my -0.5746, improved 2, worsened 6, mechanical step not passed"
+  - "shared-trainable: 9 of 64 rows change their tokens (my-zh 3, zh-my 6), paired chrF++ -0.1047 [-0.4311, +0.1502], my-zh -0.2208, zh-my +0.0113, improved 4, worsened 5, mechanical step not passed"
+  - "with R7 L01 (the full block as its loop: a valid screen on my-zh with zero repairs) this is the second consecutive valid screen failure of the loop strategy; the README of the round stops the strategy here"
+  - "the screen is a development reading on 64 rows with greedy decoding: it is not an independent evaluation and says nothing about translation quality"
+root_cause: "the modules that change tokens lose chrF++ in a direction of SCREEN-64: no module passes the mechanical step of R7-GATE-v1"
+remaining_uncertainty: "SCREEN-64 only, greedy decoding, one checkpoint per module, full-prefix path: another panel, another decoder or another checkpoint has its own screen"
+resource_usage: "the smoke and 18 shards, 58647 s of generation in all, on the shared lease"
+reuse_value: "docs/research/r38-r8/results/L01/screen.json holds every module with its changed rows, its paired chrF++ by direction and by panel, and the pairing of its arm"
+next_action: "L01 ends as a negative result: nothing is kept and X01 receives no candidate from L01"
+scope: "R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY"
