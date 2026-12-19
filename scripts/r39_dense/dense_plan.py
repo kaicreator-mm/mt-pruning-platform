@@ -122,10 +122,10 @@ RUNTIME = {
     'libraries_sha256': {
         'libllama-server-impl.so': '70daf677dfc2238b9df2b841d1eb6fe541ee86634557b6887cf444fc680719de',
         'libggml-cuda.so.1.1.0': 'a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e',
-        'libggml-cpu.so.1.1.0': 'cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe6698035762ff0231f',
+        'libggml-cpu.so.1.1.0': 'cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f',
         'libggml-base.so.1.1.0': 'f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd',
         'libllama.so.1.1.0': '8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110',
-        'libllama-common.so.1.1.0': '577b2ac3228862d5901954a6f5df2c8cea0bc279baf58dacfdb3993e0db1c706',
+        'libllama-common.so.1.1.0': '577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706',
         'libggml.so.1.1.0': '04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072',
         'libmtmd.so': '177d487a4ecd885aa3d2048d275fef4c867e1073c89bffb07eae7ec914df9fed'},
     'protocol': '/opt/mt-pruning/r27-direct-dev156-v1/r21-native-greedy-completion.py',

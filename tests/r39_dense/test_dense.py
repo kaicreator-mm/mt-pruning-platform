@@ -107,6 +107,28 @@ class PlanTests(unittest.TestCase):
             for arm in plan.ANCHORS[panel_name]:
                 self.assertEqual(set(plan.ANCHORS[panel_name][arm]), set(plan.DIRECTIONS))
 
+    def test_every_pinned_hash_is_64_hex_digits_and_the_runtime_is_the_one_r7_pinned(self):
+        # two library hashes of this plan were mistyped when it was written (one digit dropped, one
+        # changed); the host caught it, this keeps it from coming back without the host
+        import re
+        import baseline_worker
+        pinned = [spec['model_sha256'] for spec in plan.ARMS.values()]
+        pinned += list(plan.RUNTIME['libraries_sha256'].values())
+        pinned += [plan.RUNTIME['binary_sha256'], plan.RUNTIME['protocol_sha256']]
+        for arm, spec in plan.REFERENCES.items():
+            pinned += [spec['dev192'][1], spec['native200'][1]]
+        pinned += [sha for _, sha in plan.PANEL_FILES.values()]
+        for name, files in plan.TOKENIZER_PINS.items():
+            pinned += [sha256 for _, sha256, _ in files.values() if sha256]
+        self.assertTrue(all(re.fullmatch(r'[0-9a-f]{64}', sha) for sha in pinned), [
+            sha for sha in pinned if not re.fullmatch(r'[0-9a-f]{64}', sha)])
+        r7 = baseline_worker.NATIVE['T1']
+        for name, sha in r7['runtime'].items():          # the flex runtime R7 measured T1 with
+            self.assertEqual(plan.RUNTIME['libraries_sha256'][name], sha, name)
+        self.assertEqual(plan.RUNTIME['binary_sha256'], r7['binary_sha256'])
+        self.assertEqual(plan.RUNTIME['protocol_sha256'], baseline_worker.teacher_panel.PROTOCOL_SHA256)
+        self.assertEqual(r7['cpu_moe'], 0)
+
     def test_the_vocabulary_of_an_arm_is_the_token_count_its_gguf_declares(self):
         for arm, spec in plan.ARMS.items():
             self.assertEqual(plan.vocabulary(arm), spec['gguf']['tokenizer.ggml.tokens'])

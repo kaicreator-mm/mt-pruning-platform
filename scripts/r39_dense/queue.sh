@@ -50,6 +50,23 @@ r8_common.r7.admitted_worker_command(sys.argv[1], sys.argv[2], sys.argv[3], [
 print('worker command admitted')
 PY
 
+# the inputs are checked outside any lease, exactly as the worker checks them inside one: an
+# incomplete download must not consume a batch identity. CPU and disk only.
+checked=0
+until "$PY" -I -B - "$WORKER" "$ARM" "$VERSION" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]).parent))       # scripts/r39_dense
+import native_worker                                  # noqa: E402
+native_worker.verify_inputs(sys.argv[2], int(sys.argv[3]))
+print('inputs verified', file=sys.stderr)
+PY
+do
+  checked=$((checked + 1))
+  if [ "$checked" -ge 120 ]; then log "$ARM: its inputs are still not what the plan names; the queue stops"; exit 4; fi
+  log "$ARM: inputs not ready (attempt $checked); waiting a minute"; sleep 60
+done
+
 quiet=0; attempt=0
 while :; do
   if [ "$(foreign)" -gt 0 ]; then quiet=0; log "another process holds the GPU; waiting"; sleep 60; continue; fi
