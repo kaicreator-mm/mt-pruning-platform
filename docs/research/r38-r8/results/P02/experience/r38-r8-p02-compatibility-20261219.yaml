@@ -1,0 +1,27 @@
+experiment_id: "r38-r8-p02-compatibility-20261219"
+hypothesis: "every module of the native interface has a native control, a difference on the same prefix and a measured speed and memory"
+historical_basis: "small real probes and non-zero weights verify prefill, incremental decode, logical KV slots and request isolation; every module is listed as covered or not implemented; a candidate that was not covered on the native path is not qualified (task-dag P02)"
+code_commit: "fe1ab4e280c0def4c74c0fa4e61af2d335ba0ec4"
+model_identity: "K64 a196d5a4aa26d31c under the flex server 5cb0f99a3dd420ef with libraries 8871ebda57ce6089; the sidecar is linked against them (program 3fd45c8e094e4b6d)"
+data_identity: "the four check rows of the R7 development panel 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a (prompts only, no reference) and a synthetic prompt for the smoke"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none; the probe weights 2a6866872ea0648694623b849ff610c7ead1e68c77b6c367d481c40d0969c84f are of a registered seed"
+actual_generation: "the pinned server 4 rows; the sidecar 5 passes over the same rows (5 repeats) and 120 fresh passes over the same tokens"
+positive_findings:
+  - "the native control holds: the sidecar without a hook is token-exact with the pinned server"
+  - "the interface with zero weights is bitwise the pass without a hook"
+  - "zero: prefill 0.88 times and decode 1.08 times the pass without a hook (1.06 times the server); prefill COVERED, incremental_decode COVERED, request_isolation COVERED, logical_kv_slot NOT_IMPLEMENTED"
+  - "probe:15: prefill 0.82 times and decode 1.06 times the pass without a hook (1.04 times the server); prefill COVERED, incremental_decode COVERED, request_isolation COVERED, logical_kv_slot NOT_IMPLEMENTED"
+  - "probe:16: prefill 0.88 times and decode 1.07 times the pass without a hook (1.05 times the server); prefill COVERED, incremental_decode COVERED, request_isolation COVERED, logical_kv_slot NOT_IMPLEMENTED"
+  - "probe:15+16: prefill 1.40 times and decode 1.12 times the pass without a hook (1.10 times the server); prefill COVERED, incremental_decode COVERED, request_isolation COVERED, logical_kv_slot NOT_IMPLEMENTED"
+negative_findings:
+  - "logical KV slots were not implemented: the correction holds no state; a module with memory has no native path here"
+  - "no trained candidate was covered: D04 not admitted, N02 not released, B02 empty; nothing is qualified"
+  - "the sidecar is a measurement interface: it synchronizes at every hooked block and computes on the host; the delivery gates of Q02 (bytes, experts, VRAM, TG, PP against Fusion) were not evaluated for a candidate"
+root_cause: "the probes ran natively on the same libraries as the server with their control, their difference and their cost"
+remaining_uncertainty: "speed was read on 4 short rows in one lease next to a quiet GPU, not under the load of Q02; four modules of the interface were probed, none trained"
+resource_usage: "one lease of 36 s (23 s in the sidecar, 5 s in the server); the preparation ran on the CPU without a lease; P02 itself used the CPU only"
+reuse_value: "a candidate that binds a module, its weights, the build and this sidecar by hash starts from the measured control and cost of its pass"
+next_action: "a later round with a trained module qualifies it on this interface before any native comparison; Q02 needs its own candidate and load"
+scope: "R38_R8_NATIVE_INTERFACE_NOT_A_CANDIDATE_QUALIFICATION"

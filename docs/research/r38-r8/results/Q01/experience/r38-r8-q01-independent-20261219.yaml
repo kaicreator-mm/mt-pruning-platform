@@ -1,0 +1,20 @@
+experiment_id: "r38-r8-q01-independent-20261219"
+hypothesis: "a candidate of the round can be judged on a new independent research set against S0 and T0"
+historical_basis: "lock one candidate and its hash first, then evaluate on a new independent research set that was not exposed and is allowed for the purpose, paired with S0 and T0; report intervals in both directions, facts, severe errors and retention; beating S0 and reaching K128 are separate verdicts; without qualified independent data the node is recorded BLOCKED (task-dag Q01)"
+code_commit: "d5b83c359d51ae9589baac7e563ca248e9dff22e"
+model_identity: "none loaded; no candidate exists to lock (X01_SKIPPED_NO_QUALIFIED_CANDIDATE)"
+data_identity: "no row read; the independent set is NOT_SEALED_AT_A03"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the two preconditions were read from the records before any generation: X01 X01_SKIPPED_NO_QUALIFIED_CANDIDATE; the independent set NOT_SEALED_AT_A03"
+negative_findings:
+  - "BLOCKED: candidate_passed_on_by_x01 is missing; independent_set_sealed is missing"
+root_cause: "candidate_passed_on_by_x01 is missing; independent_set_sealed is missing"
+remaining_uncertainty: "a block is not a verdict: whether any candidate of the round beats S0 or reaches K128 on independent data is not measured"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the preconditions and the recovery conditions of Q01 are written with their evidence"
+next_action: "a node of the round hands over a candidate that passed the development gate R7-GATE-v1 and X01 passes it on; the identity list of a new research set is committed with its sha256 before the first generation, after the exposure scan and the isolation check of A03"
+scope: "R38_R8_BLOCKED_MISSING_PRECONDITION_NOT_A_NEGATIVE_RESULT"

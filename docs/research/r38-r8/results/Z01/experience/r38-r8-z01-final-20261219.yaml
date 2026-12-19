@@ -1,0 +1,27 @@
+experiment_id: "r38-r8-z01-final-20261219"
+hypothesis: "every path of the round is terminal and every node has a traceable disposition"
+historical_basis: "after every path is terminal, collect every node and every attempt, including negative results, conditional skips and technical failures; check the #27 lease, the storage list and the retained model. Every node has a traceable disposition; closing without a candidate is allowed. Technical blocks and missing evidence are listed apart and are never written as negative or as passed (task-dag Z01)"
+code_commit: "d2515b7c512b2971505d9a0c8f86ab873f55cbb9"
+model_identity: "the retained model is unchanged"
+data_identity: "no row read; the artifacts of the round under docs/research/r38-r8/results"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none written; the retained checkpoint stays as it was"
+actual_generation: "none in Z01; the attempts of the round are 37 batch identities"
+positive_findings:
+  - "negative results: B02, D01, D02, D03, D04, L01, N01"
+  - "conditional skips: L02, N02, Q02, X01"
+  - "completed work: A02, B01, P02, R00"
+  - "failure records, one for every failed batch identity: r38-r8-b01-layermap-v1-failure-20261218, r38-r8-b01-layermap-v2-failure-20261218, r38-r8-b01-layermap-v3-failure-20261218, r38-r8-l01-check-v1-failure-20261218, r38-r8-l01-screen-shared-trainable-s1-v1-interrupted-20261219"
+  - "passed: A01, A03, P01"
+negative_findings:
+  - "no candidate: no candidate of the round passed the development gate, so none reaches X01, Q01 or Q02"
+  - "technical failures (batch identities): r38-r8-b01-layermap-v1, r38-r8-b01-layermap-v2, r38-r8-b01-layermap-v3, r38-r8-l01-check-v1, r38-r8-l01-screen-shared-trainable-s1-v1"
+  - "technical blocks: Q01, r38-r8-q01-independent-20261219"
+  - "missing evidence: none"
+root_cause: "the mechanisms of the round that reached a measurement did not generalize, or were not admitted to a gate; the independent set was never sealed"
+remaining_uncertainty: "R00: ['the plan sha256 of the capture archive: only its md5 was compared with the R7 record; the shards on the host were verified against the capture receipt', 'that any branch asset marked UNKNOWN, TO_MAKE, TO_CAPTURE or TO_REGISTER exists in a usable form; the node that needs it establishes that', 'any translation quality: R00 reads identities and records, it runs no model']"
+resource_usage: "37 batch identities, 1202.7 lease minutes in total; the directories of the round hold 12.35 GiB on the host; the shared lease is held now by r39-d01-native-d7q8-v3, not a batch of this round"
+reuse_value: "the dispositions, the hashes of every artifact and the resume points of the round"
+next_action: "the resume points name the first missing step of each open path; none is started here"
+scope: "R38_R8_CLOSING_RECORD_NO_CANDIDATE"

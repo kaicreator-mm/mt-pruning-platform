@@ -1,0 +1,24 @@
+experiment_id: "r38-r8-l01-screen-shared-trainable-s1-v1-interrupted-20261219"
+hypothesis: "The screen of the shared-trainable module over the second 32 rows of SCREEN-64 completes in one lease"
+historical_basis: "the fourth shard of the registered plan of the generation step of L01 (screen_worker.PLAN), the one after the terminal chain r38-r8-l01-screen-shared-trainable-s0-v1"
+code_commit: "085b70389c39d264b4086e7402e51e96356f8a0e"
+model_identity: "K64 a196d5a4aa26 with the checkpointed correction of the shared arm and the trainable gate at the blocks 15 and 16, read on the V100 inside the lease"
+data_identity: "the second 32 rows of SCREEN-64 of the R7 development panel 9fe3ca0e0f3f4ea8 in the order of the panel; no dev_probe, holdout or independent row"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "the checkpoint 032.pt of r38-r8-l01-train-shared-trainable-v1, sha256 34dd22e9ce7b, module identity 973d317ef183"
+actual_generation: "not on record: 25 of the 32 rows had written a result file when the host lost power; the partial files stay in the batch directory and no reading of this identity enters a result"
+positive_findings:
+  - "the lease was acquired at 03:19:39Z with a free GPU and free locks, for 75 minutes"
+  - "the no-replay controller keeps the identity closed: the chain receipt stayed CONTROLLER_RESERVED and no worker receipt exists, so a partial shard cannot be read as a result"
+negative_findings:
+  - "the power supply of the site failed at about 04:05Z (the journal of the previous boot ends at 12:05:01 local time): the batch unit and the chain unit r8l01-screen died with the host"
+  - "the ledger of the lease holds the acquire of this batch and no release; a leftover lease.json named the batch after the reboot until the next acquire recovered it as a stale lease"
+  - "the chain stopped with the host: the twelve shards after this one did not run"
+  - "a technical failure of the environment, not a measurement"
+root_cause: "the power supply of the site failed; the host booted again at 05:49:58Z"
+remaining_uncertainty: "how the 25 generated rows read is not examined: a partial shard is not a screen of its 32 rows"
+resource_usage: "45 minutes of the lease with no release record (03:19:39Z to the cut); after the reboot the GPU read 0 MiB with no ECC error, every lock was free and the disk had 301 GB free"
+reuse_value: "the queue script takes a later identity for one shard (VERSIONS) and skips what is terminal, so a chain can be started again after an interruption; the identity r38-r8-l01-screen-shared-trainable-s1-v1 is closed and is not reused"
+next_action: "run the shard as r38-r8-l01-screen-shared-trainable-s1-v2 and start the chain again for the twelve shards after it"
+scope: "R38_R8_TECHNICAL_FAILURE_NOT_A_NEGATIVE_RESULT"

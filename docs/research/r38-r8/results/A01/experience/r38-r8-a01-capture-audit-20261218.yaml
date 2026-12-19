@@ -1,0 +1,24 @@
+experiment_id: "r38-r8-a01-capture-audit-20261218"
+hypothesis: "The R7 same-state capture on the host is the package R7 registered, complete and consistent, so the D nodes of R8 can fit and judge compensations on it without a new GPU capture of the four layers"
+historical_basis: "capture r38-r7-b01-same-state-v1 (R7 B01, commit 0ca4d7b1) and its frozen reading; R00 of this round verified the identity of every shard and bound the Drive archive by md5"
+code_commit: "7ebf5f8b8c9768648c37bcf2dbb213338eb516cc"
+model_identity: "S0 a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170 as the state; T0 5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619 as the counterfactual teacher"
+data_identity: "A01 v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878, the 256 planned training rows of the R7 B02 plan; eight positions per row, 2,048 positions"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none (the capture holds arrays, not a model)"
+actual_generation: "none"
+positive_findings:
+  - "every one of the 44 array files equals the capture receipt; nothing is missing or mismatched"
+  - "the position table equals its receipt hash: 256 rows, 2048 positions, eight per row, four prompt and four response-predicting positions"
+  - "the mask file equals its pin; every layer names 64 distinct K128 experts of 128"
+  - "the R7 reading is reproduced on every recomputable metric: the largest difference is 0.0"
+  - "the routed difference on the validation positions by layer: {'3': 0.4212, '8': 0.3876, '15': 0.4188, '31': 0.3793}"
+negative_findings:
+  - "the shared experts of K64 and K128 differ in every captured layer; the relative difference of the shared output on the validation positions (zh-my) is {'3': 0.0987, '8': 0.0936, '15': 0.0922, '31': 0.1307}"
+root_cause: "not a failure"
+remaining_uncertainty: "the gap between the captured parts and the pinned MoE of the batch is quoted from the receipt ({'3': 0.0006767201703041792, '8': 0.0006660529179498553, '15': 0.0004675592645071447, '31': 0.0006268146680667996}), not recomputed: the pinned output is not stored; the audit covers the four captured layers only"
+resource_usage: "CPU only on the V100: 30.7 s, numpy, no torch, no GPU, no lease"
+reuse_value: "scripts/r38_r8/a01/capture.py is the verified reader of the capture for D01 to D03; docs/research/r38-r8/results/A01/capture.json is its audit"
+next_action: "A02 assigns fit, cal and dev_probe to the captured rows; D01, D02 and D03 fit on the fit rows"
+scope: "R38_R8_DATA_ASSET_AUDIT_NOT_A_QUALITY_RESULT"

@@ -1,0 +1,1905 @@
+{
+ "b01_batch": "r38-r8-b01-layermap-v4",
+ "b01_pairs": {
+  "18": {
+   "bytes": 95687120,
+   "file": "layer-18-pairs.npz",
+   "sha256": "b15173dadfe822c993cf79642d6c042b6d19e7f43b2ae2f4987b222fd04928aa"
+  },
+  "20": {
+   "bytes": 95687120,
+   "file": "layer-20-pairs.npz",
+   "sha256": "2e0e608d8eca4cacf7a05fb4683cc4936b4a93c93035adb35fbf6eb6ffa54b45"
+  },
+  "35": {
+   "bytes": 95687120,
+   "file": "layer-35-pairs.npz",
+   "sha256": "417bc5742a31c5d81fc37e84e62281a2a6dbe14535b939da0930251000c19f22"
+  },
+  "9": {
+   "bytes": 95687120,
+   "file": "layer-09-pairs.npz",
+   "sha256": "97ed4246dc414400bd1562047c6095bc42f4c956d5a4e242513c829760303762"
+  }
+ },
+ "b01_worker_receipt_sha256": "e4625acca3bebf055ea139653b92d7fcbac00bfec4d0735e5dee81e0a9fd5548",
+ "classes": [
+  "first_response",
+  "later_response"
+ ],
+ "code_commit": "28b3c800a4e608158e07fc5c9d2927097011bf33",
+ "dataset_sha256": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+ "families": 32,
+ "fit_error": {
+  "18": 0.9656484425067902,
+  "20": 0.8801756799221039,
+  "35": 0.9000756740570068,
+  "9": 0.9390541017055511
+ },
+ "layer_map_sha256": "c349662fb5e6c0e150a32f5e1f2974eee76fb45e86eb087d1867d3177bc10ec6",
+ "layers": [
+  18,
+  9,
+  35,
+  20
+ ],
+ "node": "B02",
+ "promotion_eligible": false,
+ "registration": {
+  "arms": {
+   "combined": "routed and shared together",
+   "routed": "the teacher routing output minus the student routed output of the same layer and state",
+   "shared": "the teacher shared expert minus the student shared expert",
+   "zero": "the plain forward; a zero pad through the same hook must give the same logits"
+  },
+  "bootstrap": {
+   "level": 0.95,
+   "resamples": 1000,
+   "seed": 20261218,
+   "unit": "semantic family"
+  },
+  "falsifier": "no layer and arm passes for any direction: the difference of a single layer does not reach the later logits, or reaches them with as many new errors as repairs",
+  "historical_difference": "R7 B02 trained expert adapters under the full development gate and kept none; the D nodes of this round showed that no map of the S0 state predicts the difference across families. B02 does not fit anything: it places the true difference of a layer on the cal rows and reads what follows",
+  "hypothesis": "At some MoE layer the routed difference of the deleted experts changes the logits of the later response positions: supplying the teacher output there lowers the cross entropy of the reference token without new argmax errors",
+  "layers": "the 4 measured MoE layers with the largest E_student over the R7 fit rows, summed over both directions (B01 layer map)",
+  "metric": "the cross entropy of the reference token at each response position, arm against zero; a negative change is a gain. No reference is an input of any forward",
+  "positions": "the four positions of a row that predict a response token, in the order of the capture",
+  "report": "the fixed prefix first; free generation only for a cell that passes; an empty set of passing cells is the negative result",
+  "rows": "the captured rows of the cal group of A02; no dev_probe row is read",
+  "verdict": "a layer and arm pass for a direction when, at the later response positions, the mean change is below zero, the upper bound of the family bootstrap is below zero, both halves (families by the parity of the sha256 of their id) are below zero, and the argmax repairs outnumber the regressions"
+ },
+ "rows": [
+  {
+   "base": 0,
+   "direction": "my-zh",
+   "key": "bd25fd659307a959416036c1f90644931c1c6a0584a34488859e915b1acd3b44",
+   "positions": [
+    54,
+    163,
+    271,
+    380,
+    439,
+    450,
+    460,
+    471
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 8,
+   "direction": "zh-my",
+   "key": "2ac61040afa38691fc03525dfd4d7e82996473c98de2c2480e3f233bb7558432",
+   "positions": [
+    7,
+    21,
+    36,
+    50,
+    84,
+    139,
+    194,
+    249
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 32,
+   "direction": "my-zh",
+   "key": "3e44f1552d670977a728d3f0f7ee237a908ab929590ef0c9f099cdf2e1d92600",
+   "positions": [
+    43,
+    131,
+    218,
+    306,
+    354,
+    364,
+    374,
+    384
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 64,
+   "direction": "my-zh",
+   "key": "49065c5b22a2346b19c836dc9693a456bc91498b497d98e09fd949dc627631f5",
+   "positions": [
+    48,
+    145,
+    242,
+    339,
+    391,
+    399,
+    408,
+    416
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 72,
+   "direction": "zh-my",
+   "key": "030211c345c21c24690737a19e41e640a1dc70775191bbc8b1e8c146a2d2b4a5",
+   "positions": [
+    7,
+    23,
+    39,
+    55,
+    98,
+    171,
+    244,
+    317
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 96,
+   "direction": "my-zh",
+   "key": "3ead4f8ca1e5600fd6ec4fc0fe84ae8083dc9e0f8dc17ac39eabedb0b66ffa86",
+   "positions": [
+    54,
+    163,
+    273,
+    382,
+    442,
+    455,
+    467,
+    480
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 136,
+   "direction": "zh-my",
+   "key": "1bcbe64b791512e5faf1d2b648c927526099fa14198da7506aaacbfdc14c0a35",
+   "positions": [
+    8,
+    24,
+    40,
+    56,
+    90,
+    145,
+    199,
+    254
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 160,
+   "direction": "my-zh",
+   "key": "6f3cc185df2b238634eee30a17fe1247ea9cb4e1601de9b55dc387a8ea86bb84",
+   "positions": [
+    40,
+    121,
+    203,
+    284,
+    327,
+    335,
+    343,
+    351
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 184,
+   "direction": "zh-my",
+   "key": "19da56567364675ba1969dd523deab8f9f25491029e8342b18034bad3da88aa7",
+   "positions": [
+    6,
+    18,
+    30,
+    42,
+    62,
+    91,
+    119,
+    148
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 200,
+   "direction": "zh-my",
+   "key": "79ce3702032acd215952a85b143d1dc833e98cadc8a6ccb93b327f96ff26866d",
+   "positions": [
+    10,
+    32,
+    53,
+    75,
+    134,
+    234,
+    333,
+    433
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 248,
+   "direction": "zh-my",
+   "key": "cbb9aa196fdf6f21f97a8eb4a7913814fe7f1598a4c9c1c3e81e0a6d22044bd2",
+   "positions": [
+    8,
+    26,
+    43,
+    61,
+    114,
+    206,
+    297,
+    389
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 264,
+   "direction": "zh-my",
+   "key": "a808a504e21aaf469e699240e433512a412ab248fde6cf3231a0653475b24592",
+   "positions": [
+    9,
+    27,
+    46,
+    64,
+    112,
+    191,
+    271,
+    350
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 304,
+   "direction": "my-zh",
+   "key": "a11d0b6c4978f2a9436bcf2edb6f33f92c0c3df7a2cea43bf73cada7be9a9932",
+   "positions": [
+    32,
+    97,
+    163,
+    228,
+    263,
+    269,
+    275,
+    281
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 360,
+   "direction": "zh-my",
+   "key": "074eb1c59631fe839ca1a7e65796a42920965ea228294edd197c33305b16e3ee",
+   "positions": [
+    9,
+    27,
+    45,
+    63,
+    106,
+    177,
+    249,
+    320
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 368,
+   "direction": "my-zh",
+   "key": "6d56626c17a5d3169376f2e92be00e7dc7713c0f3226d498d8291ea82e10ddc1",
+   "positions": [
+    27,
+    82,
+    138,
+    193,
+    221,
+    224,
+    228,
+    231
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 384,
+   "direction": "my-zh",
+   "key": "62af1af979e5f04e0fcbc015e1b4c20675259656f615edee09e7f6439303353b",
+   "positions": [
+    49,
+    147,
+    245,
+    343,
+    397,
+    407,
+    417,
+    427
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 432,
+   "direction": "my-zh",
+   "key": "c9c1b07b8272cc1d69998de0d9d37fd4f7240214d1a82e44c087c276441b8f7a",
+   "positions": [
+    44,
+    133,
+    223,
+    312,
+    360,
+    368,
+    376,
+    384
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 448,
+   "direction": "my-zh",
+   "key": "7c4b43701b34da6c89784b9173c0845ffa674e7d4eef74d6d38800b74c00639e",
+   "positions": [
+    41,
+    124,
+    206,
+    289,
+    333,
+    340,
+    346,
+    353
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 456,
+   "direction": "zh-my",
+   "key": "2e7f8d663db930a816aa5223150792d69330518fe1ee39c515f0141ddbb562b1",
+   "positions": [
+    10,
+    30,
+    50,
+    70,
+    120,
+    202,
+    284,
+    366
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 488,
+   "direction": "zh-my",
+   "key": "c00de3f7276578ea5a23ee5e602f9649997e26180a92db23c8d4c0be918295b2",
+   "positions": [
+    8,
+    25,
+    41,
+    58,
+    110,
+    198,
+    286,
+    374
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 528,
+   "direction": "my-zh",
+   "key": "b43ddac2bb9ee8f81cfa27f04185f5b903bacb1610d9d98b91dc5d60a31d81c6",
+   "positions": [
+    41,
+    124,
+    206,
+    289,
+    333,
+    340,
+    347,
+    354
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 536,
+   "direction": "zh-my",
+   "key": "cf3253ff33414c2bd1190a27c3f419699145ba6937511287a71dbf1ab8ec4850",
+   "positions": [
+    9,
+    28,
+    48,
+    67,
+    120,
+    209,
+    297,
+    386
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 576,
+   "direction": "my-zh",
+   "key": "7de898dbb9e0169bd6b91789eb85db0d9319a7be8931311da0d6e66873b748b0",
+   "positions": [
+    32,
+    97,
+    161,
+    226,
+    260,
+    266,
+    272,
+    278
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 600,
+   "direction": "zh-my",
+   "key": "c0e85f79e67fb2a87700083e6cb2b912d54534226faf4ebb724f388d3c371ce8",
+   "positions": [
+    6,
+    18,
+    30,
+    42,
+    63,
+    96,
+    128,
+    161
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 632,
+   "direction": "zh-my",
+   "key": "da31be36250a5782fdfdcd534566f5bb660baf32d8856984ed7690529fb51f56",
+   "positions": [
+    8,
+    24,
+    40,
+    56,
+    105,
+    187,
+    270,
+    352
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 640,
+   "direction": "my-zh",
+   "key": "29e5f7a6c220cb8160c5d41379678fd564ba34a5edd37dacfef4447577cc24e4",
+   "positions": [
+    44,
+    133,
+    222,
+    311,
+    359,
+    369,
+    379,
+    389
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 696,
+   "direction": "zh-my",
+   "key": "314bf2f175df889618eef36a209c8fddc465752c877eb7125df539d68e04df6e",
+   "positions": [
+    7,
+    22,
+    37,
+    52,
+    86,
+    142,
+    197,
+    253
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 704,
+   "direction": "my-zh",
+   "key": "92e991377d479af09e63aab43ab1a06e2fb4fdf085cc5f2974c228d995ea6587",
+   "positions": [
+    38,
+    114,
+    190,
+    266,
+    308,
+    318,
+    328,
+    338
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 744,
+   "direction": "zh-my",
+   "key": "538ce9858a5268fe24067f2b1b01e1340303e584b58b6fd48af1675a3bc38f99",
+   "positions": [
+    7,
+    22,
+    36,
+    51,
+    92,
+    160,
+    228,
+    296
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 760,
+   "direction": "zh-my",
+   "key": "4dfb23a690ad2807928f383775dd274dd7631022e4934835321db1f78a980adf",
+   "positions": [
+    5,
+    16,
+    27,
+    38,
+    52,
+    71,
+    91,
+    110
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 768,
+   "direction": "my-zh",
+   "key": "f9a8c6607835b12e950c557f2fe037997e87421a96f59bb1ad45399989ee336a",
+   "positions": [
+    49,
+    147,
+    245,
+    343,
+    395,
+    403,
+    411,
+    419
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 808,
+   "direction": "zh-my",
+   "key": "3e7e076603039055a85b36508a42797c852facec727bd066ba0f40e3a5ff7eee",
+   "positions": [
+    6,
+    20,
+    34,
+    48,
+    80,
+    134,
+    188,
+    242
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 832,
+   "direction": "my-zh",
+   "key": "c2c298955da16ac60464804783cc6df102ee9af36cd99560991b481b046e3257",
+   "positions": [
+    39,
+    117,
+    195,
+    273,
+    314,
+    320,
+    326,
+    332
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 840,
+   "direction": "zh-my",
+   "key": "381490fa509e4ffd02b6e60b674b213b993bb6482cfd833fea0feeaf63945d3d",
+   "positions": [
+    8,
+    25,
+    43,
+    60,
+    111,
+    198,
+    286,
+    373
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 864,
+   "direction": "my-zh",
+   "key": "4b80e06b1df5e2f5b610be44fb89cc2df4897236dfb67641d02a4c70891f11eb",
+   "positions": [
+    42,
+    127,
+    212,
+    297,
+    342,
+    350,
+    358,
+    366
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 872,
+   "direction": "zh-my",
+   "key": "25456885e13408b15bafb3ee5d76a0e9f1f8520baa4274eaa42d19ae01de2686",
+   "positions": [
+    10,
+    30,
+    50,
+    70,
+    121,
+    203,
+    285,
+    367
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 888,
+   "direction": "zh-my",
+   "key": "80085692d55540e027c2a6d657491ff55f89c9cc37e9b05b00525d6eb6da2261",
+   "positions": [
+    12,
+    38,
+    63,
+    89,
+    148,
+    244,
+    340,
+    436
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 896,
+   "direction": "my-zh",
+   "key": "62e7ad8f6832b83d76b0aea80be88c56153d317fc27a87bd8ee0862b79b4f0c7",
+   "positions": [
+    29,
+    87,
+    146,
+    204,
+    236,
+    242,
+    248,
+    254
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 928,
+   "direction": "my-zh",
+   "key": "339aa1909c7f55556ab4f44d7746700879527786caafad717b61c9555f8cc049",
+   "positions": [
+    36,
+    110,
+    184,
+    258,
+    297,
+    305,
+    312,
+    320
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1000,
+   "direction": "zh-my",
+   "key": "15ddd85e2e30b983a25803e8d60d2a837072cb41a22104ddfdb6e93bcef8a25f",
+   "positions": [
+    7,
+    21,
+    35,
+    49,
+    69,
+    95,
+    122,
+    148
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1016,
+   "direction": "zh-my",
+   "key": "07aaa22c4bc52025c6fa5701aa9f92b08d90860db5556ca85b8a78d732ba8a90",
+   "positions": [
+    9,
+    28,
+    48,
+    67,
+    124,
+    221,
+    317,
+    414
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1032,
+   "direction": "zh-my",
+   "key": "3e669e9f4df6616f81b0eca46b082de95af5d27d769a8eb158ead5570276c617",
+   "positions": [
+    10,
+    30,
+    51,
+    71,
+    121,
+    203,
+    285,
+    367
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1088,
+   "direction": "my-zh",
+   "key": "b9b5a3f7fee5960db482ef07dff6e78fcff62283a0ce5cc000c73e8d35935ae1",
+   "positions": [
+    32,
+    96,
+    161,
+    225,
+    260,
+    267,
+    275,
+    282
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1104,
+   "direction": "my-zh",
+   "key": "8efece4e0e43b74b8ab9a2ca8c65143d5f414dcb8113f9f24577c1f52e64e55c",
+   "positions": [
+    49,
+    147,
+    245,
+    343,
+    397,
+    407,
+    417,
+    427
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1136,
+   "direction": "my-zh",
+   "key": "d72835898441759b4ccbee11d60452a856ff9737a50e31cb0ef90239c21bd745",
+   "positions": [
+    35,
+    106,
+    178,
+    249,
+    286,
+    292,
+    298,
+    304
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1168,
+   "direction": "my-zh",
+   "key": "a039bcf36b0609dca044068a9b1cb9214ffc4aa5bc714499e2239f4263461584",
+   "positions": [
+    41,
+    124,
+    207,
+    290,
+    335,
+    343,
+    352,
+    360
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1224,
+   "direction": "zh-my",
+   "key": "7c035203b4ec3d897fbdbb819a60d25948bdfeba29463948dcb8d1265e01dd03",
+   "positions": [
+    8,
+    26,
+    44,
+    62,
+    118,
+    214,
+    310,
+    406
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1240,
+   "direction": "zh-my",
+   "key": "25761afd3026514985850c9a2119afdfc578a5fce5df9f95312f4fbfdf3cd687",
+   "positions": [
+    7,
+    22,
+    36,
+    51,
+    88,
+    150,
+    212,
+    274
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1296,
+   "direction": "my-zh",
+   "key": "8580e339b2140c0ecb025ea78f77ccac86cbece884dcb022f1883f7986781be5",
+   "positions": [
+    46,
+    138,
+    230,
+    322,
+    371,
+    378,
+    386,
+    393
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1312,
+   "direction": "my-zh",
+   "key": "074b9d8d4f58bc20b7d782f926fa63098409a7cef0342b8e9271c8e12df3226f",
+   "positions": [
+    34,
+    102,
+    171,
+    239,
+    276,
+    283,
+    289,
+    296
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1408,
+   "direction": "my-zh",
+   "key": "c5afe6fff6622f3b17e04c3b688ae77865c3472dfd48486df745ac43a888ff71",
+   "positions": [
+    42,
+    128,
+    214,
+    300,
+    345,
+    352,
+    359,
+    366
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1480,
+   "direction": "zh-my",
+   "key": "97ef5d6a8465b7fc1d610e7b915d23a8e4402acff948192f8cfd971202b718ca",
+   "positions": [
+    9,
+    28,
+    46,
+    65,
+    107,
+    173,
+    239,
+    305
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1512,
+   "direction": "zh-my",
+   "key": "7197883a750edc2995e75a81b0155ac08cda4f0178f6cf58f2cf4fdc376ac45e",
+   "positions": [
+    7,
+    23,
+    39,
+    55,
+    91,
+    150,
+    208,
+    267
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1568,
+   "direction": "my-zh",
+   "key": "9bade17e9a8167fd4704743232e2165caa14337cf65d3dba22bb0b2d40cd2a1b",
+   "positions": [
+    18,
+    54,
+    90,
+    126,
+    146,
+    152,
+    157,
+    163
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1608,
+   "direction": "zh-my",
+   "key": "12a28defb7fd8482669cddd2c136afa36eccb2cc4b0f70fd3f71467b2014cdc4",
+   "positions": [
+    8,
+    24,
+    40,
+    56,
+    101,
+    177,
+    253,
+    329
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1616,
+   "direction": "my-zh",
+   "key": "828b23b8a6c6831c36d1351d6feccd327b46b89b42042c845b5be44e483a3b99",
+   "positions": [
+    19,
+    57,
+    96,
+    134,
+    154,
+    157,
+    161,
+    164
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1624,
+   "direction": "zh-my",
+   "key": "2baac1e53d73987802cad41d096b08c53d9099630baccea4361cd50e9f931257",
+   "positions": [
+    7,
+    22,
+    37,
+    52,
+    82,
+    128,
+    175,
+    221
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1640,
+   "direction": "zh-my",
+   "key": "b41b6936f7dd12292da271f321de855b8936d4a7ead013680808c43cb85ea5d8",
+   "positions": [
+    7,
+    22,
+    36,
+    51,
+    90,
+    155,
+    219,
+    284
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1656,
+   "direction": "zh-my",
+   "key": "0c885a5354b532153657490c20e77a6ea42b26beb5e81a82e5f06e5fd50ab524",
+   "positions": [
+    7,
+    21,
+    35,
+    49,
+    82,
+    136,
+    190,
+    244
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1664,
+   "direction": "my-zh",
+   "key": "97bdb86e28e2a3959729524d3a19004c9252822ffd880bce7738cdccb84a6130",
+   "positions": [
+    31,
+    95,
+    158,
+    222,
+    255,
+    260,
+    265,
+    270
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1680,
+   "direction": "my-zh",
+   "key": "8f7018e56807f221be633998858d9a3bae9399778e3cfe8dffbcf7bd7f2a2ff4",
+   "positions": [
+    25,
+    76,
+    126,
+    177,
+    204,
+    209,
+    213,
+    218
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1728,
+   "direction": "my-zh",
+   "key": "5140aff5e141390387dbee8404cd4db241cf766a1e6b21a87f260b6cf6d78df5",
+   "positions": [
+    31,
+    93,
+    155,
+    217,
+    250,
+    256,
+    262,
+    268
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1784,
+   "direction": "zh-my",
+   "key": "93212b8f7628e41b2d1fbe41bd54229255602423de15d8d9f9c948facb28436d",
+   "positions": [
+    8,
+    24,
+    40,
+    56,
+    84,
+    127,
+    169,
+    212
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1792,
+   "direction": "my-zh",
+   "key": "6492fcfb0a98c8d023aed28009186d66e8586d54db936b850d567232a68a0817",
+   "positions": [
+    49,
+    149,
+    248,
+    348,
+    402,
+    414,
+    426,
+    438
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1840,
+   "direction": "my-zh",
+   "key": "ef0515e9932fdcc258260af08c2e70e9fdc2b21d4b437a4d4c9ba17084b77eab",
+   "positions": [
+    52,
+    158,
+    263,
+    369,
+    429,
+    445,
+    462,
+    478
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1872,
+   "direction": "my-zh",
+   "key": "501355c446040426fa828dbc52980478f49fbf2907a623ff48eddc0edeb160f1",
+   "positions": [
+    50,
+    151,
+    253,
+    354,
+    408,
+    416,
+    425,
+    433
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1888,
+   "direction": "my-zh",
+   "key": "33a79665b99b1f968e33937a0d0dda766ab343a5dc8fca22846970afca4153b7",
+   "positions": [
+    40,
+    121,
+    202,
+    283,
+    326,
+    332,
+    338,
+    344
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1904,
+   "direction": "my-zh",
+   "key": "6762a85d14a7b96d86890f2955d4d4af9f712677fc6e6773bd474e17fef44f63",
+   "positions": [
+    21,
+    63,
+    105,
+    147,
+    169,
+    173,
+    178,
+    182
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1912,
+   "direction": "zh-my",
+   "key": "4700a5488a30f3aec1641f60f6342b34d6afc6c06abf853c9967c3f65cead746",
+   "positions": [
+    6,
+    19,
+    33,
+    46,
+    68,
+    100,
+    132,
+    164
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1928,
+   "direction": "zh-my",
+   "key": "46a21ae2836001265817745ad1fc4c44a6910ab7b0f65a43c8bb409e2c82fae7",
+   "positions": [
+    9,
+    29,
+    49,
+    69,
+    127,
+    226,
+    325,
+    424
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1944,
+   "direction": "zh-my",
+   "key": "752266d054d451d173651ec906acf8c2a083665f6e7b597d6129e8bd850a1112",
+   "positions": [
+    8,
+    25,
+    43,
+    60,
+    104,
+    177,
+    251,
+    324
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1960,
+   "direction": "zh-my",
+   "key": "09aa0763c51a2294f204194cb4f6fcaa58b0be0ab3b1d96cf4a2f9e66dc22dc5",
+   "positions": [
+    9,
+    28,
+    46,
+    65,
+    112,
+    190,
+    268,
+    346
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "base": 1976,
+   "direction": "zh-my",
+   "key": "112a8c8d6ff72c92e7d47106179e76e3edc05202497e79f0b648aa3429ed8203",
+   "positions": [
+    8,
+    24,
+    40,
+    56,
+    99,
+    172,
+    246,
+    319
+   ],
+   "predicts_response": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "rows_by_direction": {
+  "my-zh": 36,
+  "zh-my": 37
+ },
+ "schema": "R38-R8-B02-SELECTION-v1",
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "written_at_utc": "2026-12-18T19:05:15Z"
+}

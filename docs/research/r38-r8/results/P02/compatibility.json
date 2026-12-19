@@ -1,0 +1,462 @@
+{
+ "aspects": {
+  "incremental_decode": "the hook ran at every decode step; the cached steps stay in the statuses R7 admits",
+  "logical_kv_slot": "not implemented: the correction holds no state, so no logical slot was given to it; a module with memory needs its own design and its own check",
+  "prefill": "the hook ran at every prefill chunk and the arithmetic of a dumped position was recomputed",
+  "request_isolation": "a request that returned after another request reproduced its logits bitwise",
+  "trained_weights": ""
+ },
+ "batch": "r38-r8-p01-runtime-v2",
+ "candidates": {
+  "B02": "no cell of the fixed prefix passes",
+  "D04": "not admitted: no offline scheme of D01 to D03 generalizes",
+  "L01_L02": "L02 skipped by rule (B02 has no layer signal); L01 is read by its own record",
+  "N02": "not released: N01 verified no retrieval gain"
+ },
+ "code_commit": "fe1ab4e280c0def4c74c0fa4e61af2d335ba0ec4",
+ "identity": {
+  "binary_sha256": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf",
+  "compile_log_sha256": "362c4af116abaed3f8bb175ba18ec782cc6bb7da9a88ef5691c5db575485ad40",
+  "model_bytes": 11294002976,
+  "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+  "panel_sha256": "9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a",
+  "probe_weights_sha256": "2a6866872ea0648694623b849ff610c7ead1e68c77b6c367d481c40d0969c84f",
+  "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+  "runtime_sha256": {
+   "libggml-base.so.1.1.0": "f5f23cb9ffd543a2b2571c6a038bf9d279f0a2eb8d0b0008d2e210406dad87bd",
+   "libggml-cpu.so.1.1.0": "cb4671be500c2c3d80a149f9b08d4334dc4e960e61dcfe669803576b2ff0231f",
+   "libggml-cuda.so.1.1.0": "a6f737ab6b63d7bb608ddc38517b72fc480801f7fedecbe4d607c78f656e956e",
+   "libggml.so.1.1.0": "04394e0d8c41c345ba0e2df493fcd8d8bd19acf42cfba334b781e6ad51a81072",
+   "libllama-common.so.1.1.0": "577b2ac3228862d5901954a6f5df2c8cea2bc279baf58dacfdb3993e0db1c706",
+   "libllama-server-impl.so": "70daf677dfc2238b9df2b841d1eb6fe541ee86634557b6887cf444fc680719de",
+   "libllama.so.1.1.0": "8871ebda57ce6089c71c381579e0062a1c49e9bb2cdf0fd6dfd0cc6616a95110"
+  },
+  "sidecar_program_sha256": "3fd45c8e094e4b6d35691d604bdb1b33b4d68cbc52e05b24d4a84565834d6f54",
+  "sidecar_source_sha256": "1b89bd595a87133d27db73d3f0bee4478548651ba760126982793d4264153bb0"
+ },
+ "memory": {
+  "server": {
+   "buffers_mib": {
+    "CPU_Mapped model": 132.75,
+    "CUDA0 KV": 192.0,
+    "CUDA0 compute": 86.01,
+    "CUDA0 model": 10633.17,
+    "CUDA_Host compute": 18.02,
+    "CUDA_Host model": 0.0
+   },
+   "peak_mib": 11295,
+   "samples": 9
+  },
+  "sidecar": {
+   "buffers_mib": {
+    "CPU_Mapped model": 132.75,
+    "CUDA0 KV": 192.0,
+    "CUDA0 compute": 86.01,
+    "CUDA0 model": 10633.17,
+    "CUDA_Host compute": 18.02,
+    "CUDA_Host model": 0.0
+   },
+   "peak_mib": 11293,
+   "samples": 43
+  }
+ },
+ "modules": {
+  "probe:15": {
+   "cache": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL",
+   "covered": {
+    "incremental_decode": "COVERED",
+    "logical_kv_slot": "NOT_IMPLEMENTED",
+    "prefill": "COVERED",
+    "request_isolation": "COVERED",
+    "trained_weights": "NONE: no trained module reached P02 in this round"
+   },
+   "first_divergence": {
+    "r0": null,
+    "r1": 13,
+    "r2": null,
+    "r3": 30
+   },
+   "kind": "probe",
+   "layers": [
+    15
+   ],
+   "memory": {
+    "server_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "server_peak_mib": 11295,
+    "sidecar_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "sidecar_peak_mib": 11293
+   },
+   "native_control": "the pass without a hook, token-exact with the pinned server on 4 rows",
+   "qualification": "NOT_GRANTED: the weights are a registered probe, not a trained candidate",
+   "relative_correction": [
+    0.0014756714199031357,
+    0.21256646383668584
+   ],
+   "same_prefix": {
+    "r0": {
+     "logit_change_max": 0.6960785388946533,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.5257902145385742
+    },
+    "r1": {
+     "logit_change_max": 1.2310316562652588,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.7266165614128113
+    },
+    "r2": {
+     "logit_change_max": 2.668797492980957,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.3690946102142334
+    },
+    "r3": {
+     "logit_change_max": 1.2619770765304565,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.118889570236206
+    }
+   },
+   "speed": {
+    "decode_ms_per_step_mean": 9.26617822368421,
+    "decode_over_off": 1.0552013115326102,
+    "decode_over_server": 1.0395087957886637,
+    "prefill_ms_mean": 65.5711005,
+    "prefill_over_off": 0.8177734737338813
+   }
+  },
+  "probe:15+16": {
+   "cache": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL",
+   "covered": {
+    "incremental_decode": "COVERED",
+    "logical_kv_slot": "NOT_IMPLEMENTED",
+    "prefill": "COVERED",
+    "request_isolation": "COVERED",
+    "trained_weights": "NONE: no trained module reached P02 in this round"
+   },
+   "first_divergence": {
+    "r0": null,
+    "r1": 8,
+    "r2": null,
+    "r3": 30
+   },
+   "kind": "probe",
+   "layers": [
+    15,
+    16
+   ],
+   "memory": {
+    "server_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "server_peak_mib": 11295,
+    "sidecar_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "sidecar_peak_mib": 11293
+   },
+   "native_control": "the pass without a hook, token-exact with the pinned server on 4 rows",
+   "qualification": "NOT_GRANTED: the weights are a registered probe, not a trained candidate",
+   "relative_correction": [
+    0.0010485218838952165,
+    0.21256646383668584
+   ],
+   "same_prefix": {
+    "r0": {
+     "logit_change_max": 0.9721298217773438,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.4443349838256836
+    },
+    "r1": {
+     "logit_change_max": 1.3670082092285156,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.8022351264953613
+    },
+    "r2": {
+     "logit_change_max": 1.9627208709716797,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.1750383377075195
+    },
+    "r3": {
+     "logit_change_max": 1.6622681617736816,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.7550923824310303
+    }
+   },
+   "speed": {
+    "decode_ms_per_step_mean": 9.811469661275586,
+    "decode_over_off": 1.1172972723725634,
+    "decode_over_server": 1.100681291283695,
+    "prefill_ms_mean": 112.52499275,
+    "prefill_over_off": 1.403361442790598
+   }
+  },
+  "probe:16": {
+   "cache": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL",
+   "covered": {
+    "incremental_decode": "COVERED",
+    "logical_kv_slot": "NOT_IMPLEMENTED",
+    "prefill": "COVERED",
+    "request_isolation": "COVERED",
+    "trained_weights": "NONE: no trained module reached P02 in this round"
+   },
+   "first_divergence": {
+    "r0": null,
+    "r1": 13,
+    "r2": null,
+    "r3": 30
+   },
+   "kind": "probe",
+   "layers": [
+    16
+   ],
+   "memory": {
+    "server_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "server_peak_mib": 11295,
+    "sidecar_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "sidecar_peak_mib": 11293
+   },
+   "native_control": "the pass without a hook, token-exact with the pinned server on 4 rows",
+   "qualification": "NOT_GRANTED: the weights are a registered probe, not a trained candidate",
+   "relative_correction": [
+    0.0010476713035840646,
+    0.14834926565379583
+   ],
+   "same_prefix": {
+    "r0": {
+     "logit_change_max": 0.6264894008636475,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.44590091705322266
+    },
+    "r1": {
+     "logit_change_max": 1.3553504943847656,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 0.5480285882949829
+    },
+    "r2": {
+     "logit_change_max": 3.042344093322754,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.5263359546661377
+    },
+    "r3": {
+     "logit_change_max": 1.3080613613128662,
+     "logits_bitwise": false,
+     "terminal_norm_change_max": 1.2470555305480957
+    }
+   },
+   "speed": {
+    "decode_ms_per_step_mean": 9.355197828353436,
+    "decode_over_off": 1.0653385656768257,
+    "decode_over_server": 1.0494952928986336,
+    "prefill_ms_mean": 70.361346,
+    "prefill_over_off": 0.8775152757274759
+   }
+  },
+  "zero": {
+   "cache": "KV_CACHE_TOKEN_IDENTICAL_ON_PANEL",
+   "covered": {
+    "incremental_decode": "COVERED",
+    "logical_kv_slot": "NOT_IMPLEMENTED",
+    "prefill": "COVERED",
+    "request_isolation": "COVERED",
+    "trained_weights": "NONE: no trained module reached P02 in this round"
+   },
+   "first_divergence": {
+    "r0": null,
+    "r1": null,
+    "r2": null,
+    "r3": null
+   },
+   "kind": "zero",
+   "layers": [],
+   "memory": {
+    "server_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "server_peak_mib": 11295,
+    "sidecar_buffers_mib": {
+     "CPU_Mapped model": 132.75,
+     "CUDA0 KV": 192.0,
+     "CUDA0 compute": 86.01,
+     "CUDA0 model": 10633.17,
+     "CUDA_Host compute": 18.02,
+     "CUDA_Host model": 0.0
+    },
+    "sidecar_peak_mib": 11293
+   },
+   "native_control": "the pass without a hook, token-exact with the pinned server on 4 rows",
+   "qualification": "NOT_A_MODULE: the interface with every weight at zero",
+   "relative_correction": [
+    0.0,
+    0.0
+   ],
+   "same_prefix": {
+    "r0": {
+     "logit_change_max": 0.0,
+     "logits_bitwise": true,
+     "terminal_norm_change_max": null
+    },
+    "r1": {
+     "logit_change_max": 0.0,
+     "logits_bitwise": true,
+     "terminal_norm_change_max": null
+    },
+    "r2": {
+     "logit_change_max": 0.0,
+     "logits_bitwise": true,
+     "terminal_norm_change_max": null
+    },
+    "r3": {
+     "logit_change_max": 0.0,
+     "logits_bitwise": true,
+     "terminal_norm_change_max": null
+    }
+   },
+   "speed": {
+    "decode_ms_per_step_mean": 9.465977711051718,
+    "decode_over_off": 1.0779538073323198,
+    "decode_over_server": 1.061922925918573,
+    "prefill_ms_mean": 70.761335,
+    "prefill_over_off": 0.8825037598537313
+   }
+  }
+ },
+ "native_control": {
+  "off_equals_server": {
+   "ok": true,
+   "rows": {
+    "r0": true,
+    "r1": true,
+    "r2": true,
+    "r3": true
+   }
+  },
+  "zero_equals_off": {
+   "kept_rows_bitwise": {
+    "r0": true,
+    "r1": true,
+    "r2": true,
+    "r3": true
+   },
+   "logits": {
+    "bitwise": true,
+    "differing_values": 0,
+    "max_abs": 0.0
+   },
+   "ok": true
+  }
+ },
+ "node": "P02",
+ "p01_checks_failed": [],
+ "p01_code_commit": "49f4c9ac8ffd6332d892ad846e9a99bf4e060dc0",
+ "p01_status": "P01_INTERFACE_VERIFIED",
+ "promotion_eligible": false,
+ "qualification_granted": false,
+ "schema": "R38-R8-P02-COMPATIBILITY-v1",
+ "speed": {
+  "off": {
+   "decode_ms_per_step_max": 9.289959444444444,
+   "decode_ms_per_step_mean": 8.781431677928545,
+   "prefill_ms_max": 128.19615100000001,
+   "prefill_ms_mean": 80.18247425000001
+  },
+  "probe:15": {
+   "decode_ms_per_step_max": 9.582307,
+   "decode_ms_per_step_mean": 9.26617822368421,
+   "prefill_ms_max": 116.718293,
+   "prefill_ms_mean": 65.5711005
+  },
+  "probe:15+16": {
+   "decode_ms_per_step_max": 10.806344763157895,
+   "decode_ms_per_step_mean": 9.811469661275586,
+   "prefill_ms_max": 288.143062,
+   "prefill_ms_mean": 112.52499275
+  },
+  "probe:16": {
+   "decode_ms_per_step_max": 9.688701111111111,
+   "decode_ms_per_step_mean": 9.355197828353436,
+   "prefill_ms_max": 128.37744600000002,
+   "prefill_ms_mean": 70.361346
+  },
+  "server": {
+   "decode_ms_per_step_max": 9.274111111111111,
+   "decode_ms_per_step_mean": 8.913996938961988,
+   "prefill_ms_max": 109.261,
+   "prefill_ms_mean": 61.888
+  },
+  "zero": {
+   "decode_ms_per_step_max": 9.856520555555555,
+   "decode_ms_per_step_mean": 9.465977711051718,
+   "prefill_ms_max": 133.940314,
+   "prefill_ms_mean": 70.761335
+  }
+ },
+ "status": "P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED",
+ "support": {
+  "extra_shared_visit": {
+   "basis": "the shared arm of L01, one more visit of the shared expert of blocks 15 and 16: the interface has no access to the weights of the block",
+   "status": "NOT_IMPLEMENTED"
+  },
+  "low_rank_gate_and_bound": {
+   "basis": "a rank-8 gate that reads the state, its bias -2 and its weights at zero, and the bound of L01 at block 16 with the source block 14: a probe ran",
+   "status": "PROBE_VERIFIED"
+  },
+  "post_moe_additive": {
+   "basis": "the form out = y + gate * up(rms(y - source)) at a block output, the correction of L01 in its direct arm: a probe ran at block 15",
+   "status": "PROBE_VERIFIED"
+  },
+  "prefix_substitution": {
+   "basis": "block outputs of prompt positions replaced by given values: a write of the same tensors; B02 selected no cell",
+   "status": "NOT_NEEDED"
+  },
+  "retrieval_memory": {
+   "basis": "a retrieved vector added at a block: the additive form with a second input; N02 released no module to run",
+   "status": "NOT_RUN"
+  },
+  "trained_weights": {
+   "basis": "no module was trained for this interface in this round: a qualification binds a module, its weights, the build and the arithmetic path",
+   "status": "NONE_TO_QUALIFY"
+  }
+ },
+ "written_at_utc": "2026-12-18T22:51:21Z"
+}

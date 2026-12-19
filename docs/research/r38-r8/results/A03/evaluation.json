@@ -1,0 +1,1284 @@
+{
+ "checks": [
+  {
+   "detail": "the split rebuilt on this host is the published assignment db5cc8ba1e982f55",
+   "name": "split_identity",
+   "ok": true
+  },
+  {
+   "detail": "panels.json equals its in-tree manifest (9fe3ca0e0f3f4ea8); 192 rows, 64 screening",
+   "name": "panel_identity",
+   "ok": true
+  },
+  {
+   "detail": "SCREEN-64 is the rows of index 0 to 7 of every panel and direction; every row is its own family",
+   "name": "screen_identity",
+   "ok": true
+  },
+  {
+   "detail": "no development row is trainable and every reference is judged adequate",
+   "name": "panel_rows_not_trainable",
+   "ok": true
+  },
+  {
+   "detail": "the cap of every row is min(384, max(64, reference tokens + 48))",
+   "name": "generation_cap_rule",
+   "ok": true
+  },
+  {
+   "detail": "no development text is an exact or a near duplicate of a training text (1200 training texts against 384 development texts)",
+   "name": "development_vs_training",
+   "ok": true
+  },
+  {
+   "detail": "the four R7 arms, each CHAIN_TERMINAL on the 64 screening rows of the bound panel, classes from their marks files, family bootstrap of 1000 resamples; files baselines-v3-20261218.json b1a875330ca75b7a and four marks files",
+   "name": "historical_baselines_bound",
+   "ok": true
+  },
+  {
+   "detail": "no sealed independent research set exists at A03; of the 384 labelled evaluation-only candidates 349 are judged adequate, 157 of them are outside the development panels and 156 also outside their families",
+   "name": "independent_set_recorded",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code_commit": "3925985636ec12078c49bed9da1169723cc42098",
+ "controls_by_strategy": {
+  "B02": [
+   "the zero intervention on the same student state"
+  ],
+  "D04": [
+   "S0 on the same torch full-prefix path (the A03 baseline)",
+   "the isomorphic CE-only arm of the same structure, data order and update budget",
+   "the zero compensation on the training path"
+  ],
+  "L01": [
+   "L0, the base forward",
+   "the direct correction of the W15_16 visit (the matched direct adapter)",
+   "the bare extra shared visit",
+   "L5, the compute-matched non-recurrent control, registered before any training",
+   "the off pair of every arm"
+  ],
+  "L02": [
+   "the direct state-distillation arm of the same budget",
+   "the CE-only arm"
+  ],
+  "N02": [
+   "S0",
+   "a parameter-matched adapter without memory",
+   "the static memory arm"
+  ],
+  "Q01": [
+   "S0 and T0 on the independent set",
+   "the retention group"
+  ],
+  "Q02": [
+   "the native S0 under the same runtime",
+   "the Fusion anchor for speed"
+  ],
+  "X01": [
+   "S0 (the full gate)",
+   "the matched ablation of each mechanism",
+   "the other candidate when a combination is tried"
+  ],
+  "rule": "a candidate gain is computed only against controls of its own path: a torch full-prefix candidate against torch controls, a native candidate against native controls, and a cached candidate only after its qualification (README P01 and P02); the distance to T0 and the historical S0-minus-T0 pairs are reported as distances and are never read as a candidate gain; speed is compared on one runtime under one load only"
+ },
+ "development": {
+  "decoding": {
+   "end_of_sequence": 120025,
+   "generation_cap": "min(384, max(64, reference tokens + 48)) per row, as the panels were built",
+   "max_prompt_plus_cap": 395,
+   "native": "the frozen greedy protocol of the A03 arm, sha256 f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+   "native_context": 2048,
+   "torch": "full-prefix greedy, one arm per lease; the cached decoder is not admitted for torch outputs (R7 kvcheck: KV_CACHE_DIVERGENCE_DO_NOT_USE)"
+  },
+  "full_192": {
+   "difficulty": {
+    "1": 54,
+    "2": 121,
+    "3": 17
+   },
+   "prompt_tokens_max": 280,
+   "rows": 192,
+   "rule": "all 192 rows; when the 64 screened rows are identical only the other 128 are generated"
+  },
+  "panels": {
+   "batch": "r38-r7-a03-panels-v1",
+   "csv_sha256": "4947fa6b539b5979a0f6dea47707a3c93468080e25b8af3e0940cd1c83153f82",
+   "exposure_scan_of_r7": {
+    "hits": 2,
+    "pool_files_only": true,
+    "scan": "sha256 of group and text hashes of the 384 candidates over every json/jsonl/ndjson file of the cache, excluding the protected final-evaluation directories"
+   },
+   "families": 192,
+   "isolation_of_r7": {
+    "adequate_candidates": 349,
+    "alt_train_sentences": 20106,
+    "family_dropped": "a family label shared by two adequate candidates keeps the lower source hash",
+    "isolated": {},
+    "isolated_candidates": 0,
+    "rule": "normalized exact or character trigram Jaccard >= 0.80 in either language"
+   },
+   "labels_sha256": "ab978fb0bcb8616ec74fb1dad50ebc64bc439bd84cdd72dc968f415ab52364dd",
+   "panel_sha256": "9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a",
+   "rows": 192,
+   "rows_by_panel_direction": {
+    "DEV_COMPUTATION:my-zh": 32,
+    "DEV_COMPUTATION:zh-my": 32,
+    "DEV_KNOWLEDGE:my-zh": 32,
+    "DEV_KNOWLEDGE:zh-my": 32,
+    "DEV_LONG_CONTEXT:my-zh": 16,
+    "DEV_LONG_CONTEXT:zh-my": 16,
+    "DEV_RETENTION:my-zh": 16,
+    "DEV_RETENTION:zh-my": 16
+   },
+   "source_commit": "299012af88ad28ccaf1f5a602a1a3eaeb7b6a5b9",
+   "status": "R38_R7_A03_PANEL_PASS"
+  },
+  "screen_64": {
+   "pool_role": {
+    "fresh": 51,
+    "retention": 13
+   },
+   "rows": 64,
+   "rows_by_direction": {
+    "my-zh": 32,
+    "zh-my": 32
+   },
+   "rule": "the rows of index 0 to 7 of each panel and direction",
+   "token_records_sha256": "10f58b4e68980b97d49af7e61f388e5d2c98bee87ce63f7e0a6bc34c6c786fdb"
+  }
+ },
+ "gates": {
+  "Q01": "one frozen candidate and its hash on a new independent set against S0 and T0; the full gate against S0, the gap to T0 and the retention groups reported; beating S0 and reaching K128 are separate verdicts; no data is BLOCKED",
+  "Q02": {
+   "delivery_bytes_max": 11294002976,
+   "physical_experts_per_layer_max": 64,
+   "prompt_processing_ratio_to_fusion_max": 1.1,
+   "rule": "same machine and load, PP unit stated, throughput converted first; the stricter existing project gate applies; a changed export is a new candidate",
+   "throughput_ratio_to_fusion_min": 0.95,
+   "vram_max_gib": 16
+  },
+  "X01": "a candidate must pass the full gate against S0 and carry a matched ablation of its mechanism; one candidate passes through; several: one complementary combination at most, the best single kept when it fails; choice by net recoveries, the gain of the weaker direction, total bytes",
+  "full_192": {
+   "capped_or_truncated": "not more in either direction",
+   "correct_share_delta": ">= 0 in both directions",
+   "identity_rule": "when the 64 screened rows are identical, only the remaining 128 rows are generated",
+   "net_recoveries_min": 1,
+   "new_major_total": 0,
+   "paired_chrfpp": ">= 0 in both directions"
+  },
+  "reporting": "per direction chrF++, correct/minor/major transitions, net recoveries, naturalness, numbers and entities, negation and roles, omissions, truncation; 1,000-resample paired bootstrap over semantic families with 95 percent intervals; the gap to T0 for every candidate",
+  "rule": "R7-GATE-v1 for the screen and the full panel, unchanged; the R8 README adds selection, independent and deployment steps. No threshold changes after a result is seen",
+  "screen_64": {
+   "new_major_total_max": 1,
+   "on_failure": "closed as negative at screen",
+   "paired_chrfpp": ">= 0 in both directions against the matched control",
+   "strategy_rule": "two consecutive valid screen failures of one strategy close the strategy"
+  }
+ },
+ "historical_baselines": {
+  "arms": {
+   "S0": {
+    "batch": "r38-r7-a03-torch-s0-screen-v3",
+    "capped_by_group": {
+     "DEV_COMPUTATION:my-zh": 0,
+     "DEV_COMPUTATION:zh-my": 0,
+     "DEV_KNOWLEDGE:my-zh": 0,
+     "DEV_KNOWLEDGE:zh-my": 1,
+     "DEV_LONG_CONTEXT:my-zh": 0,
+     "DEV_LONG_CONTEXT:zh-my": 3,
+     "DEV_RETENTION:my-zh": 0,
+     "DEV_RETENTION:zh-my": 0
+    },
+    "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "checkpoint_step": 128,
+    "chrfpp_mean_by_group": {
+     "DEV_COMPUTATION:my-zh": 19.231254032406813,
+     "DEV_COMPUTATION:zh-my": 31.503811756002115,
+     "DEV_KNOWLEDGE:my-zh": 22.988319329454626,
+     "DEV_KNOWLEDGE:zh-my": 30.795816740963122,
+     "DEV_LONG_CONTEXT:my-zh": 16.6329728065911,
+     "DEV_LONG_CONTEXT:zh-my": 32.21880022203412,
+     "DEV_RETENTION:my-zh": 29.88551049760618,
+     "DEV_RETENTION:zh-my": 32.12480429410261
+    },
+    "classes_on_screen": {
+     "my-zh": {
+      "correct": 25,
+      "facts_lost": 3,
+      "major": 3,
+      "minor": 4
+     },
+     "zh-my": {
+      "correct": 21,
+      "facts_lost": 1,
+      "fluency_awkward": 5,
+      "fluency_natural": 27,
+      "major": 1,
+      "minor": 10
+     }
+    },
+    "commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "decoder": "full_prefix",
+    "grouped_experts": true,
+    "lease_seconds": 6663,
+    "marks_file": "screen-s0-marks.txt",
+    "marks_sha256": "e4eea68b3910b4026ebe1271001bbbab699b0c122d27ee274682f6be4e640b01",
+    "meaning": "K64_FUSION_BASE",
+    "memory_peak_mib": {
+     "allocated_peak_mib": 12511,
+     "reserved_peak_mib": 13080
+    },
+    "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "outputs_inheriting_a_mark": 0,
+    "row_set": "screen",
+    "rows": 64,
+    "runtime": "torch_full_prefix",
+    "seconds": 6645,
+    "status": "CHAIN_TERMINAL",
+    "unparsed_marks": {}
+   },
+   "S1": {
+    "batch": "r38-r7-a03-torch-s1-screen-v3",
+    "capped_by_group": {
+     "DEV_COMPUTATION:my-zh": 0,
+     "DEV_COMPUTATION:zh-my": 0,
+     "DEV_KNOWLEDGE:my-zh": 0,
+     "DEV_KNOWLEDGE:zh-my": 1,
+     "DEV_LONG_CONTEXT:my-zh": 0,
+     "DEV_LONG_CONTEXT:zh-my": 4,
+     "DEV_RETENTION:my-zh": 0,
+     "DEV_RETENTION:zh-my": 0
+    },
+    "checkpoint_sha256": "5306c37f4dec84275e6d0a351d38747f3dcba15bc2b17396ad1369e9b7394603",
+    "checkpoint_step": 128,
+    "chrfpp_mean_by_group": {
+     "DEV_COMPUTATION:my-zh": 19.651005000004886,
+     "DEV_COMPUTATION:zh-my": 31.088055966587408,
+     "DEV_KNOWLEDGE:my-zh": 23.79779853283026,
+     "DEV_KNOWLEDGE:zh-my": 30.767250936445294,
+     "DEV_LONG_CONTEXT:my-zh": 15.68345840854954,
+     "DEV_LONG_CONTEXT:zh-my": 31.431626070621746,
+     "DEV_RETENTION:my-zh": 29.68471461402836,
+     "DEV_RETENTION:zh-my": 32.48942586682942
+    },
+    "classes_on_screen": {
+     "my-zh": {
+      "correct": 12,
+      "facts_lost": 3,
+      "major": 3,
+      "minor": 3
+     },
+     "zh-my": {
+      "correct": 15,
+      "facts_lost": 4,
+      "fluency_awkward": 4,
+      "fluency_broken": 1,
+      "fluency_natural": 21,
+      "major": 3,
+      "minor": 8
+     }
+    },
+    "commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "decoder": "full_prefix",
+    "grouped_experts": true,
+    "lease_seconds": 6508,
+    "marks_file": "screen-s1-marks.txt",
+    "marks_sha256": "e08da7830b4f810e06819070b2ec88f8a3815285e9bcf6c3205e4a2241dc93a7",
+    "meaning": "K64_PLUS_B01_AT_128",
+    "memory_peak_mib": {
+     "allocated_peak_mib": 12513,
+     "reserved_peak_mib": 13082
+    },
+    "model_sha256": "a196d5a4aa26d31c1831d4eea1cc06f26c7fb3623b3e76b535e8b71f1273a170",
+    "outputs_inheriting_a_mark": 20,
+    "row_set": "screen",
+    "rows": 64,
+    "runtime": "torch_full_prefix",
+    "seconds": 6487,
+    "status": "CHAIN_TERMINAL",
+    "unparsed_marks": {}
+   },
+   "T0": {
+    "batch": "r38-r7-a03-native-t0-v3",
+    "binary_sha256": "cf2b8861dc6e1de1205bbd32770885d6212bdecf977cb186e78e4c703a86972f",
+    "capped_by_group": {
+     "DEV_COMPUTATION:my-zh": 0,
+     "DEV_COMPUTATION:zh-my": 1,
+     "DEV_KNOWLEDGE:my-zh": 0,
+     "DEV_KNOWLEDGE:zh-my": 1,
+     "DEV_LONG_CONTEXT:my-zh": 0,
+     "DEV_LONG_CONTEXT:zh-my": 3,
+     "DEV_RETENTION:my-zh": 0,
+     "DEV_RETENTION:zh-my": 0
+    },
+    "chrfpp_mean_by_group": {
+     "DEV_COMPUTATION:my-zh": 18.86865232227737,
+     "DEV_COMPUTATION:zh-my": 32.6842624648079,
+     "DEV_KNOWLEDGE:my-zh": 24.683962278303923,
+     "DEV_KNOWLEDGE:zh-my": 31.915412283922976,
+     "DEV_LONG_CONTEXT:my-zh": 17.587510822663287,
+     "DEV_LONG_CONTEXT:zh-my": 32.45551960729263,
+     "DEV_RETENTION:my-zh": 22.65683730684252,
+     "DEV_RETENTION:zh-my": 38.46290464940495
+    },
+    "classes_on_screen": {
+     "my-zh": {
+      "correct": 32,
+      "facts_lost": 0
+     },
+     "zh-my": {
+      "correct": 26,
+      "facts_lost": 0,
+      "fluency_awkward": 4,
+      "fluency_natural": 28,
+      "minor": 6
+     }
+    },
+    "commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "lease_seconds": 6614,
+    "marks_file": "screen-t0-marks.txt",
+    "marks_sha256": "67602fe8f1082579ad0b1cef07bb3809512d0722144ae8706a9001e2e67e4b4f",
+    "meaning": "ORIGINAL_K128_NATIVE",
+    "model_bytes": 18236702240,
+    "model_sha256": "5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619",
+    "n_cpu_moe": 40,
+    "outputs_inheriting_a_mark": 0,
+    "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+    "runtime": "native",
+    "seconds": 6580,
+    "status": "CHAIN_TERMINAL",
+    "unparsed_marks": {}
+   },
+   "T1": {
+    "batch": "r38-r7-a03-native-t1-v3",
+    "binary_sha256": "5cb0f99a3dd420ef804ce570c76a2e47226497a66f49ec6a3a123753577855cf",
+    "capped_by_group": {
+     "DEV_COMPUTATION:my-zh": 0,
+     "DEV_COMPUTATION:zh-my": 1,
+     "DEV_KNOWLEDGE:my-zh": 0,
+     "DEV_KNOWLEDGE:zh-my": 1,
+     "DEV_LONG_CONTEXT:my-zh": 0,
+     "DEV_LONG_CONTEXT:zh-my": 3,
+     "DEV_RETENTION:my-zh": 0,
+     "DEV_RETENTION:zh-my": 0
+    },
+    "chrfpp_mean_by_group": {
+     "DEV_COMPUTATION:my-zh": 19.8514732182039,
+     "DEV_COMPUTATION:zh-my": 29.75514023427743,
+     "DEV_KNOWLEDGE:my-zh": 21.444631960941525,
+     "DEV_KNOWLEDGE:zh-my": 29.1503966116415,
+     "DEV_LONG_CONTEXT:my-zh": 16.274816983040964,
+     "DEV_LONG_CONTEXT:zh-my": 33.53342372050396,
+     "DEV_RETENTION:my-zh": 18.84235105113857,
+     "DEV_RETENTION:zh-my": 34.54512065727132
+    },
+    "classes_on_screen": {
+     "my-zh": {
+      "correct": 19,
+      "facts_lost": 1,
+      "minor": 3
+     },
+     "zh-my": {
+      "correct": 18,
+      "facts_lost": 3,
+      "fluency_awkward": 6,
+      "fluency_natural": 24,
+      "minor": 12
+     }
+    },
+    "commit": "455f96271a37524b417698b843e40af7f2d401dd",
+    "lease_seconds": 152,
+    "marks_file": "screen-t1-marks.txt",
+    "marks_sha256": "ce06af9278bc7f37b73b0ad2c851b18c70e09776982a31037605e548d9366cbf",
+    "meaning": "EXISTING_K96_SWAP8_NATIVE",
+    "model_bytes": 13933995680,
+    "model_sha256": "adfbede85ca07d13646a5abd835c8974e73a12e23ad07287bec3d3bcc053290d",
+    "n_cpu_moe": 0,
+    "outputs_inheriting_a_mark": 12,
+    "protocol_sha256": "f1e766db6df1335185ea37f531f4d0fc1f22fca8069d0faa60d32a3a6be383b4",
+    "runtime": "native",
+    "seconds": 125,
+    "status": "CHAIN_TERMINAL",
+    "unparsed_marks": {}
+   }
+  },
+  "bootstrap": {
+   "resamples": 1000,
+   "seed": 20261217,
+   "unit": "semantic family"
+  },
+  "class_transitions": {
+   "S0_minus_T0": {
+    "all": {
+     "my-zh": {
+      "better_class": 0,
+      "new_errors": 7,
+      "new_major_errors": 3,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 7
+     },
+     "zh-my": {
+      "better_class": 1,
+      "new_errors": 6,
+      "new_major_errors": 1,
+      "recovered_errors": 1,
+      "rows": 32,
+      "worse_class": 6
+     }
+    }
+   },
+   "S0_minus_T1": {
+    "all": {
+     "my-zh": {
+      "better_class": 1,
+      "new_errors": 5,
+      "new_major_errors": 3,
+      "recovered_errors": 1,
+      "rows": 32,
+      "worse_class": 6
+     },
+     "zh-my": {
+      "better_class": 6,
+      "new_errors": 5,
+      "new_major_errors": 1,
+      "recovered_errors": 6,
+      "rows": 32,
+      "worse_class": 5
+     }
+    }
+   },
+   "S1_minus_S0": {
+    "all": {
+     "my-zh": {
+      "better_class": 0,
+      "new_errors": 0,
+      "new_major_errors": 0,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 0
+     },
+     "zh-my": {
+      "better_class": 0,
+      "new_errors": 3,
+      "new_major_errors": 3,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 5
+     }
+    }
+   },
+   "S1_minus_T0": {
+    "all": {
+     "my-zh": {
+      "better_class": 0,
+      "new_errors": 7,
+      "new_major_errors": 3,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 7
+     },
+     "zh-my": {
+      "better_class": 0,
+      "new_errors": 8,
+      "new_major_errors": 4,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 8
+     }
+    }
+   },
+   "S1_minus_T1": {
+    "all": {
+     "my-zh": {
+      "better_class": 1,
+      "new_errors": 5,
+      "new_major_errors": 3,
+      "recovered_errors": 1,
+      "rows": 32,
+      "worse_class": 6
+     },
+     "zh-my": {
+      "better_class": 4,
+      "new_errors": 6,
+      "new_major_errors": 4,
+      "recovered_errors": 4,
+      "rows": 32,
+      "worse_class": 8
+     }
+    }
+   },
+   "T1_minus_T0": {
+    "all": {
+     "my-zh": {
+      "better_class": 0,
+      "new_errors": 3,
+      "new_major_errors": 0,
+      "recovered_errors": 0,
+      "rows": 32,
+      "worse_class": 3
+     },
+     "zh-my": {
+      "better_class": 1,
+      "new_errors": 7,
+      "new_major_errors": 0,
+      "recovered_errors": 1,
+      "rows": 32,
+      "worse_class": 7
+     }
+    }
+   }
+  },
+  "complete_panel": false,
+  "derived": "r38-r7-a03-baselines-derived-v3",
+  "file": "baselines-v3-20261218.json",
+  "kvcheck": {
+   "batch": "r38-r7-a03-kvcheck-v3",
+   "check_rows": 4,
+   "divergences": 1,
+   "identical_rows": {
+    "S0": 3,
+    "S1": 4
+   },
+   "kvcheck_sha256": "6b1ce4ccadac00baf09764042028c6f99aec5e7c8a947bc162e1f3b78cc4574c",
+   "status": "KV_CACHE_DIVERGENCE_DO_NOT_USE"
+  },
+  "limitations": "One author on the 64 screening rows of the A03 panels, a development panel; Burmese fluency is a non-native judgement; a text judged in an earlier R7 review keeps its class",
+  "note": "T0 and T1 are native-runtime outputs; S0 and S1 are torch outputs of the full-prefix path, the cached decoder having failed its check on these panels. Speed is never compared across the two runtimes. T0 ran with 40 expert layers on the CPU and T1 with every expert layer on the GPU: the times of the two native batches are not compared.",
+  "paired_chrfpp": {
+   "S0_minus_T0": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -3.2391990426507413,
+       6.223180385157393
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 0,
+      "improved": 12,
+      "mean_paired_delta": 1.235273483992905,
+      "pairs": 32,
+      "same_score": 1,
+      "second_capped": 0,
+      "worsened": 19
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -4.612384335524814,
+       0.1308498340406331
+      ],
+      "families": 32,
+      "first_capped": 4,
+      "identical_outputs": 0,
+      "improved": 9,
+      "mean_paired_delta": -2.2187164980816245,
+      "pairs": 32,
+      "same_score": 1,
+      "second_capped": 5,
+      "worsened": 22
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -4.871577085796952,
+       5.476856612952474
+      ],
+      "improved": 3,
+      "mean_paired_delta": 0.3626017101294454,
+      "worsened": 4
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -6.108326600950663,
+       4.212209363065233
+      ],
+      "improved": 3,
+      "mean_paired_delta": -1.1804507088057834,
+      "worsened": 5
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       -8.321077346574368,
+       6.370013597211901
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.695642948849297,
+      "worsened": 6
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -5.608307390018455,
+       3.6513197567967977
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.1195955429598556,
+      "worsened": 5
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -4.058659651551856,
+       1.895769356451833
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.9545380160721897,
+      "worsened": 5
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -2.9498358618324283,
+       2.228513839193317
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.236719385258517,
+      "worsened": 5
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       -5.303255421451131,
+       24.434446138789532
+      ],
+      "improved": 4,
+      "mean_paired_delta": 7.228673190763661,
+      "worsened": 4
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -11.341307750539649,
+       -1.5453401974440428
+      ],
+      "improved": 1,
+      "mean_paired_delta": -6.338100355302341,
+      "worsened": 7
+     }
+    }
+   },
+   "S0_minus_T1": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -0.6040945104424045,
+       7.596425047755667
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 0,
+      "improved": 14,
+      "mean_paired_delta": 3.08119586318344,
+      "pairs": 32,
+      "same_score": 0,
+      "second_capped": 0,
+      "worsened": 18
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -2.2230022649151273,
+       1.8929759991725386
+      ],
+      "families": 32,
+      "first_capped": 4,
+      "identical_outputs": 0,
+      "improved": 12,
+      "mean_paired_delta": -0.08521205264806231,
+      "pairs": 32,
+      "same_score": 1,
+      "second_capped": 5,
+      "worsened": 19
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -6.315071440509738,
+       5.2939302870117
+      ],
+      "improved": 4,
+      "mean_paired_delta": -0.6202191857970837,
+      "worsened": 4
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -1.508145796804925,
+       5.453496080143145
+      ],
+      "improved": 3,
+      "mean_paired_delta": 1.7486715217246847,
+      "worsened": 5
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       -2.2342794605115737,
+       7.387314842501663
+      ],
+      "improved": 2,
+      "mean_paired_delta": 1.5436873685131016,
+      "worsened": 6
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -3.450596849425915,
+       6.785608208528247
+      ],
+      "improved": 4,
+      "mean_paired_delta": 1.6454201293216193,
+      "worsened": 3
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -1.9611072367205558,
+       2.5770408864471994
+      ],
+      "improved": 3,
+      "mean_paired_delta": 0.35815582355013587,
+      "worsened": 5
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -4.004936637242085,
+       1.6498563917922024
+      ],
+      "improved": 3,
+      "mean_paired_delta": -1.314623498469845,
+      "worsened": 5
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       0.4819671547523291,
+       26.507159678227406
+      ],
+      "improved": 5,
+      "mean_paired_delta": 11.043159446467607,
+      "worsened": 3
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -4.721280262516604,
+       -0.15200515949728555
+      ],
+      "improved": 2,
+      "mean_paired_delta": -2.420316363168708,
+      "worsened": 6
+     }
+    }
+   },
+   "S1_minus_S0": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -0.9769358923548024,
+       1.141702713733121
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 9,
+      "improved": 12,
+      "mean_paired_delta": 0.01972997233858248,
+      "pairs": 32,
+      "same_score": 11,
+      "second_capped": 0,
+      "worsened": 9
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -2.4339136301671553,
+       1.9129047137000315
+      ],
+      "families": 32,
+      "first_capped": 5,
+      "identical_outputs": 3,
+      "improved": 15,
+      "mean_paired_delta": -0.216718543154523,
+      "pairs": 32,
+      "same_score": 3,
+      "second_capped": 4,
+      "worsened": 14
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -2.2713301799152026,
+       2.9960253754472737
+      ],
+      "improved": 4,
+      "mean_paired_delta": 0.4197509675980724,
+      "worsened": 3
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -5.713891222178121,
+       5.161843771164236
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.41575578941470726,
+      "worsened": 3
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       0.13626898054235292,
+       1.7799179943594974
+      ],
+      "improved": 4,
+      "mean_paired_delta": 0.8094792033756342,
+      "worsened": 0
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -2.523468328583682,
+       1.882713043689623
+      ],
+      "improved": 5,
+      "mean_paired_delta": -0.028565804517828752,
+      "worsened": 2
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -3.387502543846688,
+       1.7576080619384098
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.9495143980415564,
+      "worsened": 4
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -3.8892545227750324,
+       2.4025969578662045
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.7871741514123709,
+      "worsened": 5
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       -1.299980479287418,
+       1.0439935191119112
+      ],
+      "improved": 1,
+      "mean_paired_delta": -0.2007958835778203,
+      "worsened": 2
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -4.74351265082664,
+       5.501878039579728
+      ],
+      "improved": 4,
+      "mean_paired_delta": 0.36462157272681495,
+      "worsened": 4
+     }
+    }
+   },
+   "S1_minus_T0": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -2.8546181931941232,
+       6.339295911220806
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 0,
+      "improved": 11,
+      "mean_paired_delta": 1.2550034563314874,
+      "pairs": 32,
+      "same_score": 2,
+      "second_capped": 0,
+      "worsened": 19
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -4.632329446599945,
+       -0.009025497464609233
+      ],
+      "families": 32,
+      "first_capped": 5,
+      "identical_outputs": 0,
+      "improved": 7,
+      "mean_paired_delta": -2.4354350412361474,
+      "pairs": 32,
+      "same_score": 0,
+      "second_capped": 5,
+      "worsened": 25
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -3.215615969438035,
+       4.9907498068024685
+      ],
+      "improved": 4,
+      "mean_paired_delta": 0.7823526777275178,
+      "worsened": 2
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -6.381895734394764,
+       3.224411108848235
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.5962064982204907,
+      "worsened": 6
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       -7.30710526508215,
+       6.863807537177678
+      ],
+      "improved": 2,
+      "mean_paired_delta": -0.8861637454736631,
+      "worsened": 6
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -5.3515760884704076,
+       3.8712514003534793
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.1481613474776844,
+      "worsened": 6
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -4.374025125796196,
+       0.2958108157734989
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.904052414113746,
+      "worsened": 6
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -1.821150949212548,
+       0.19058548470983228
+      ],
+      "improved": 1,
+      "mean_paired_delta": -1.023893536670888,
+      "worsened": 7
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       -6.11711394184702,
+       24.690271178754376
+      ],
+      "improved": 3,
+      "mean_paired_delta": 7.0278773071858405,
+      "worsened": 5
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -12.150885806756051,
+       -0.5408432503550111
+      ],
+      "improved": 2,
+      "mean_paired_delta": -5.973478782575526,
+      "worsened": 6
+     }
+    }
+   },
+   "S1_minus_T1": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -0.5221813323869453,
+       7.761531675345641
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 0,
+      "improved": 12,
+      "mean_paired_delta": 3.100925835522023,
+      "pairs": 32,
+      "same_score": 2,
+      "second_capped": 0,
+      "worsened": 18
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -2.9598807950089276,
+       2.1876532889237157
+      ],
+      "families": 32,
+      "first_capped": 5,
+      "identical_outputs": 0,
+      "improved": 14,
+      "mean_paired_delta": -0.3019305958025853,
+      "pairs": 32,
+      "same_score": 0,
+      "second_capped": 5,
+      "worsened": 18
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -4.993185521761295,
+       5.2761078434672095
+      ],
+      "improved": 3,
+      "mean_paired_delta": -0.20046821819901128,
+      "worsened": 4
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -2.1716839531290497,
+       6.368473912178901
+      ],
+      "improved": 3,
+      "mean_paired_delta": 1.3329157323099774,
+      "worsened": 5
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       -1.1461430988632828,
+       7.8919734439914215
+      ],
+      "improved": 3,
+      "mean_paired_delta": 2.353166571888736,
+      "worsened": 4
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -2.8341291081511004,
+       6.21500508059717
+      ],
+      "improved": 5,
+      "mean_paired_delta": 1.6168543248037905,
+      "worsened": 3
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -1.9277943494765324,
+       0.9030706952212044
+      ],
+      "improved": 2,
+      "mean_paired_delta": -0.5913585744914205,
+      "worsened": 6
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -5.0499575248242365,
+       0.5543370898574098
+      ],
+      "improved": 2,
+      "mean_paired_delta": -2.101797649882216,
+      "worsened": 6
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       0.18254911869278911,
+       26.69373780645655
+      ],
+      "improved": 4,
+      "mean_paired_delta": 10.842363562889787,
+      "worsened": 4
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -8.614705336690108,
+       4.479714114402655
+      ],
+      "improved": 4,
+      "mean_paired_delta": -2.055694790441893,
+      "worsened": 4
+     }
+    }
+   },
+   "T1_minus_T0": {
+    "all": {
+     "my-zh": {
+      "bootstrap_95": [
+       -3.8034081284413523,
+       -0.09362224764519497
+      ],
+      "families": 32,
+      "first_capped": 0,
+      "identical_outputs": 9,
+      "improved": 6,
+      "mean_paired_delta": -1.8459223791905353,
+      "pairs": 32,
+      "same_score": 11,
+      "second_capped": 0,
+      "worsened": 15
+     },
+     "zh-my": {
+      "bootstrap_95": [
+       -4.043302049273192,
+       -0.02671541119532239
+      ],
+      "families": 32,
+      "first_capped": 5,
+      "identical_outputs": 2,
+      "improved": 9,
+      "mean_paired_delta": -2.133504445433562,
+      "pairs": 32,
+      "same_score": 2,
+      "second_capped": 5,
+      "worsened": 21
+     }
+    },
+    "by_panel_direction": {
+     "DEV_COMPUTATION:my-zh": {
+      "bootstrap_95": [
+       -2.2781197732905345,
+       4.52381279551372
+      ],
+      "improved": 3,
+      "mean_paired_delta": 0.9828208959265291,
+      "worsened": 3
+     },
+     "DEV_COMPUTATION:zh-my": {
+      "bootstrap_95": [
+       -6.155912029623197,
+       -0.0006961441329815798
+      ],
+      "improved": 1,
+      "mean_paired_delta": -2.929122230530468,
+      "worsened": 7
+     },
+     "DEV_KNOWLEDGE:my-zh": {
+      "bootstrap_95": [
+       -7.216926102186836,
+       -0.04376820719423047
+      ],
+      "improved": 1,
+      "mean_paired_delta": -3.2393303173623984,
+      "worsened": 4
+     },
+     "DEV_KNOWLEDGE:zh-my": {
+      "bootstrap_95": [
+       -6.163567641306523,
+       0.7321677909988216
+      ],
+      "improved": 2,
+      "mean_paired_delta": -2.765015672281475,
+      "worsened": 5
+     },
+     "DEV_LONG_CONTEXT:my-zh": {
+      "bootstrap_95": [
+       -3.2062501615198857,
+       -0.04805442200351506
+      ],
+      "improved": 2,
+      "mean_paired_delta": -1.3126938396223256,
+      "worsened": 4
+     },
+     "DEV_LONG_CONTEXT:zh-my": {
+      "bootstrap_95": [
+       -1.6479055007057206,
+       3.7183125984545153
+      ],
+      "improved": 5,
+      "mean_paired_delta": 1.077904113211328,
+      "worsened": 3
+     },
+     "DEV_RETENTION:my-zh": {
+      "bootstrap_95": [
+       -8.027710366322864,
+       -0.3427477536823287
+      ],
+      "improved": 0,
+      "mean_paired_delta": -3.8144862557039456,
+      "worsened": 4
+     },
+     "DEV_RETENTION:zh-my": {
+      "bootstrap_95": [
+       -8.681195961068482,
+       1.862968089814573
+      ],
+      "improved": 1,
+      "mean_paired_delta": -3.917783992133633,
+      "worsened": 6
+     }
+    }
+   }
+  },
+  "promotion": "history: R7 adopted none of these as a new model",
+  "rows_compared": 64,
+  "rows_never_generated_in_r7": 128,
+  "sha256": "b1a875330ca75b7abaf5e152a4bccfbe64f23b0ef8fb415212901f68ffb62e55"
+ },
+ "independent_set": {
+  "affects": "the independent verdict of Q01 only; nothing else waits for it",
+  "candidate_pool": {
+   "adequate": 349,
+   "adequate_not_in_panels": 157,
+   "caveat": "they share the pool and the labelling of the development panels; a fresh exposure scan outside the protected directories, the isolation check against the training rows and the sealing of the identity list are preconditions of Q01",
+   "families": 156,
+   "in_families_outside_the_panels": 156,
+   "rows_by_direction": {
+    "my-zh": 80,
+    "zh-my": 76
+   },
+   "source": "the 384 labelled evaluation-only OmniL2L candidates of R7 A03"
+  },
+  "prohibited_sources": [
+   "F01 rows, answers and feedback (history only)",
+   "Native200",
+   "#13 FINAL_NEW",
+   "holdout rows",
+   "#95 HOLD data"
+  ],
+  "requirement": [
+   "new for R8: no model output, judgement or selection of this round exists on any of its rows",
+   "evaluation-only source, qualified for research use, bidirectional",
+   "no exact or near duplicate (0.80 trigram Jaccard) of any training row of A01 v1, of any development panel row, or of the 32 R6.1 screening rows",
+   "sealed before use: the list of row identities and its sha256 committed before the first generation; the sentences are not read by the Builder before Q01",
+   "never used to tune, select or build an index; a failed Q01 is not followed by another set"
+  ],
+  "status": "NOT_SEALED_AT_A03"
+ },
+ "isolation": {
+  "development_rows": 192,
+  "examples": [],
+  "hits": {},
+  "memory": {
+   "historical_index": "the R4 M02 N-gram index (fitted on twelve ALT110 rows) is history and is not reused by R8 (R7 N01/N02 negative)",
+   "rule": "an R8 memory index is built from fit rows only; its keys are compared with the development texts by the same rule before any memory arm is generated (N01)"
+  },
+  "rule": "normalized exact or character trigram Jaccard >= 0.80 in either language",
+  "training_rows": 600
+ },
+ "node": "A03",
+ "promotion_eligible": false,
+ "review": {
+  "author": "one authored reviewer of the Builder session, as the R7 reviews were; the limit is stated with every result",
+  "binding": "the marks are bound to the outputs by row key and hypothesis hash after the sheet is closed; the bound review is part of the node result",
+  "blinding": "a review sheet shows, per row, the source, the reference and the outputs of every system of the batch under neutral labels (A, B, C ...) in the order of a seeded permutation (seed 20261218, one draw per row); the label-to-arm key is written beside the sheet and is not opened until every mark of the batch is authored",
+  "identical_outputs": "an output equal to an earlier marked text of the same row key inherits that mark by text hash; it is not judged again and is not counted as a new judgement",
+  "order": "rows in token-record hash order inside each panel and direction, my-zh before zh-my; every row of a batch is marked for every system; no row is skipped",
+  "record": "per output: class, facts kept or lost, an English note, Burmese fluency for zh-my; raw text stays on the V100"
+ },
+ "schema": "R38-R8-A03-EVALUATION-FREEZE-v1",
+ "scoring": {
+  "bootstrap": {
+   "interval": 0.95,
+   "resamples": 1000,
+   "seed": 20261217,
+   "unit": "semantic family"
+  },
+  "further": "repetition, truncation and cap rates; numbers and entities; negation and roles; omissions",
+  "naturalness": "for zh-my only: natural, awkward or broken Burmese",
+  "primary": "paired chrF++ of every output against its reference (sacrebleu chrF++ through l02_eval.score_texts, character order 6), the mean of the per-row paired differences, per direction",
+  "rule": "no single chrF++ or NLL value substitutes for the classes; a small panel or an interval that crosses zero is stated as uncertain; in my-zh the R7 screening rows disagreed in sign between chrF++ and the authored classes",
+  "semantic": "one authored class per output: correct: the meaning of the source is kept, key facts included; minor: a wrong word, an awkward phrase or a dropped detail that does not change the meaning; major: wrong meaning, a changed key fact (number, negation, entity, role), an omitted main clause, or unintelligible output",
+  "transitions": "recovered and new errors by class transition against the control, minor and major counted"
+ },
+ "seconds": 1.0432525950018317,
+ "selection": {
+  "budget": "S0 fills the delivery limit of 11,294,002,976 bytes; every added projection, index or bypass weight counts as delivery; a merge or requantization that changes behaviour is a new candidate",
+  "full": "all 192 rows under R7-GATE-v1: paired chrF++ >= 0 and correct share not below the control in both directions, zero new major classes, at least one net recovery, no direction with more capped or truncated outputs",
+  "order": "net recoveries, then the gain of the weaker direction, then total bytes; the smallest passing implementation is preferred to a larger one",
+  "pass_through": "one candidate that passes the full gate is carried to Q01 as it is",
+  "screen": "SCREEN-64 under R7-GATE-v1: paired chrF++ >= 0 in both directions and at most one new major class against the matched control; two consecutive valid screen failures close the strategy",
+  "several": "the best single and at most one complementary combination are compared; the interaction is reported per direction; when the combination fails the single is kept"
+ },
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "status": "R38_R8_A03_EVALUATION_PROTOCOL_FROZEN",
+ "training_dataset_sha256": "50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878",
+ "written_at_utc": "2026-12-18T17:05:12Z"
+}

@@ -1,0 +1,28 @@
+experiment_id: "r38-r8-a03-evaluation-freeze-20261218"
+hypothesis: "One frozen protocol lets every candidate of the round be read against the same rows, the same controls and the same classes, so that a gain in one place is comparable to a loss in another"
+historical_basis: "the evaluation rules R7 froze on 2026-12-17 (R7 README section 5, R7-GATE-v1) and the gates of the R8 README registered by R00"
+code_commit: "3925985636ec12078c49bed9da1169723cc42098"
+model_identity: "none loaded; the baselines are quoted: S0 r38-r7-a03-torch-s0-screen-v3, T0 r38-r7-a03-native-t0-v3"
+data_identity: "A03 v1 panels 9fe3ca0e0f3f4ea874bd3058023f9597d157ab1ba8cbba7788a56352f8a0091a (192 rows, SCREEN-64) and A01 v1 50144c07c7bb0253f6e624a2c913c45fab4634b7a3824afbcab846a67cf4c878 (600 rows)"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none (the historical baselines are quoted from baselines-v3-20261218.json)"
+positive_findings:
+  - "the split rebuilt on this host is the published assignment db5cc8ba1e982f55"
+  - "panels.json equals its in-tree manifest (9fe3ca0e0f3f4ea8); 192 rows, 64 screening"
+  - "SCREEN-64 is the rows of index 0 to 7 of every panel and direction; every row is its own family"
+  - "no development row is trainable and every reference is judged adequate"
+  - "the cap of every row is min(384, max(64, reference tokens + 48))"
+  - "no development text is an exact or a near duplicate of a training text (1200 training texts against 384 development texts)"
+  - "the four R7 arms, each CHAIN_TERMINAL on the 64 screening rows of the bound panel, classes from their marks files, family bootstrap of 1000 resamples; files baselines-v3-20261218.json b1a875330ca75b7a and four marks files"
+  - "no sealed independent research set exists at A03; of the 384 labelled evaluation-only candidates 349 are judged adequate, 157 of them are outside the development panels and 156 also outside their families"
+negative_findings:
+  - "no sealed independent research set exists; 156 labelled candidates outside the panel families could be sealed for Q01 after an exposure scan"
+  - "the reviewer is one author and the panels are small: 64 screening rows, 192 in all"
+root_cause: "not a failure"
+remaining_uncertainty: "the remaining candidates share the pool of the development panels; whether they qualify as an independent set is decided when Q01 is reached, not here"
+resource_usage: "CPU only on the V100: 1.0 s, standard library, no model, no GPU, no lease"
+reuse_value: "docs/research/r38-r8/results/A03/evaluation.json is the protocol every later node cites"
+next_action: "every candidate of D04, N02 and L01 is screened on SCREEN-64 against its registered control"
+scope: "R38_R8_PROTOCOL_FREEZE_NOT_A_QUALITY_RESULT"

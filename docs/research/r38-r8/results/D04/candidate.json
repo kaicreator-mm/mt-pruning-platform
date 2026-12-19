@@ -1,0 +1,70 @@
+{
+ "candidate": null,
+ "checks": [
+  {
+   "detail": "the three readings cite one assignment db5cc8ba1e982f55",
+   "name": "one_assignment",
+   "ok": true
+  }
+ ],
+ "checks_failed": [],
+ "code_commit": "1fb24ff9e33860527c2b99115ba36459c791c1c6",
+ "negative_findings": [
+  "D01: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)",
+  "D02: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)",
+  "D03: no layer generalizes (3 FAILS, 8 FAILS, 15 FAILS, 31 FAILS)"
+ ],
+ "next_action": "D04 is skipped by rule; no expert compensation is trained in this round. N01, L01 and P01 continue on their own branches",
+ "node": "D04",
+ "nodes": {
+  "D01": {
+   "code_commit": "8366c1422c0a69444176cb5f7bda8f92a1e3b592",
+   "generalizes": [],
+   "sha256": "2b51cbf957a1ae44a98ea1c0e6bfeb3e09b1e8d0bab791f82ca4e291e1d5dc5b",
+   "status": "R38_R8_D01_SHARED_LOW_RANK_MAP_READ",
+   "verdicts": {
+    "15": "FAILS",
+    "3": "FAILS",
+    "31": "FAILS",
+    "8": "FAILS"
+   }
+  },
+  "D02": {
+   "code_commit": "1197f39e37e475ee5a8a54b032c0f079d764c43e",
+   "generalizes": [],
+   "sha256": "84a53325c935b30d4d449bb76d6efb4400b0d5f2fce1c6651f75fa1aa677eb95",
+   "status": "R38_R8_D02_ROUTING_CONDITIONED_MAP_READ",
+   "verdicts": {
+    "15": "FAILS",
+    "3": "FAILS",
+    "31": "FAILS",
+    "8": "FAILS"
+   }
+  },
+  "D03": {
+   "code_commit": "1d455eb575fe89ff5d5fabc48f59b324911fb60e",
+   "generalizes": [],
+   "sha256": "9b7f43adf50871a4a72788901dd8f9af367360f32459a1865310bf4956793be0",
+   "status": "R38_R8_D03_EXPERT_COEFFICIENT_MAP_READ",
+   "verdicts": {
+    "15": "FAILS",
+    "3": "FAILS",
+    "31": "FAILS",
+    "8": "FAILS"
+   }
+  }
+ },
+ "positive_findings": [
+  "D01: R38_R8_D01_SHARED_LOW_RANK_MAP_READ",
+  "D02: R38_R8_D02_ROUTING_CONDITIONED_MAP_READ",
+  "D03: R38_R8_D03_EXPERT_COEFFICIENT_MAP_READ"
+ ],
+ "promotion_eligible": false,
+ "reason": "no offline scheme generalizes to the unseen families at the later response positions; the intersection with the effective layers of B02 is empty whatever B02 finds",
+ "root_cause": "the routed difference is not predictable from the S0 state across semantic families: a linear, low-rank, routing-conditioned or per-expert map of the fit rows is worse than no compensation on the unseen families",
+ "rule": "D04 trains the simplest compensation that passed its offline reading and shares an effective layer with B02; an empty intersection skips D04 (README D01-D04, rule 2)",
+ "schema": "R38-R8-D04-ADMISSION-v1",
+ "splits_sha256": "db5cc8ba1e982f55a29fddebb263bc8fa99f24aa21685a2185c2a735170750e5",
+ "status": "D04_NOT_ADMITTED_NO_PASSING_D_SCHEME",
+ "written_at_utc": "2026-12-18T18:06:53Z"
+}

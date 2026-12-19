@@ -1,0 +1,57 @@
+{
+ "blocked_upstream": "Q01: candidate_passed_on_by_x01 is missing; independent_set_sealed is missing",
+ "code_commit": "d5b83c359d51ae9589baac7e563ca248e9dff22e",
+ "direct_cause": "Q01 hands over no candidate that passed the independent evaluation (Q01_BLOCKED)",
+ "gates": {
+  "generation_throughput_over_fusion": {
+   "evaluated": false,
+   "min": 0.95
+  },
+  "native_quality_both_directions": {
+   "evaluated": false
+  },
+  "physical_experts_per_layer": {
+   "evaluated": false,
+   "max": 64
+  },
+  "prompt_processing_over_fusion": {
+   "evaluated": false,
+   "max": 1.1
+  },
+  "reloadability": {
+   "evaluated": false
+  },
+  "rule": "same machine and load, PP unit stated, throughput converted first; the stricter existing project gate applies; a changed export is a new candidate",
+  "total_bytes": {
+   "evaluated": false,
+   "max": 11294002976
+  },
+  "vram": {
+   "evaluated": false,
+   "max_gib": 16
+  }
+ },
+ "measurements": 0,
+ "node": "Q02",
+ "p02_modules": [
+  "probe:15",
+  "probe:15+16",
+  "probe:16",
+  "zero"
+ ],
+ "p02_qualification_granted": false,
+ "p02_status": "P02_INTERFACE_MEASURED_NO_CANDIDATE_QUALIFIED",
+ "promotion_eligible": false,
+ "q01_status": "Q01_BLOCKED",
+ "reason": "there is no candidate to measure: every gate stays not evaluated",
+ "records_sha256": {
+  "baseline": "baaad5da5c72ee99e5e2a9eef0b8634ff38e1eaddfef8cb3c06e740e1d9a7f25",
+  "compatibility": "eed685362a57cfda35c87206f3484273f4646bca237e302ff2673f170cca1552",
+  "independent": "5de3123cc0e98411ec3dec6cda99f385049ee84045a89bddab3980d7d85d8b17"
+ },
+ "recovery_condition": "a candidate that passes the development gate and the independent evaluation of Q01, with its hash locked",
+ "rule": "verify the native model, the quantized merge, the cache and the resources of the exact candidate that passed Q01; when the export changes the behaviour, the qualification that depends on it is done again; check native quality in both directions, total bytes, physical experts, VRAM, TG, PP and reloadability, and name the product conditions still missing (task-dag Q02)",
+ "schema": "R38-R8-Q02-NATIVE-v1",
+ "status": "Q02_SKIPPED_NO_CANDIDATE",
+ "written_at_utc": "2026-12-19T18:25:36Z"
+}
