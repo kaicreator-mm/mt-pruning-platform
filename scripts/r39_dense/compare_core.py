@@ -114,6 +114,32 @@ def transitions(control, arm):
     return out
 
 
+def inherit_classes(rows, classified, arms):
+    """Classes of the outputs of `arms` on each row: the authored mark, else the class of a classified
+    output of that row with the same text (the same_as rule of the R7 review). `classified` maps
+    (key, arm) to its class with the facts and the fluency. Returns the classes by (key, arm), each
+    with its source, and the outputs that neither a mark nor an identical classified text covers."""
+    out, missing = {}, []
+    for row in rows:
+        by_text = {}
+        for arm, item in row['outputs'].items():
+            if (row['key'], arm) in classified:
+                by_text.setdefault(item['text_sha256'], arm)
+        for arm in arms:
+            item = row['outputs'].get(arm)
+            if item is None:
+                continue
+            key = (row['key'], arm)
+            same = by_text.get(item['text_sha256'])
+            if key in classified:
+                out[key] = dict(classified[key], source='mark')
+            elif same is not None:
+                out[key] = dict(classified[(row['key'], same)], source='same text as ' + same)
+            else:
+                missing.append('%s %s' % key)
+    return out, missing
+
+
 def speed_from_records(records):
     """Decode speed and prefill time of native records that carry tokens and timings."""
     tokens = sum(r['generated_tokens'] for r in records)

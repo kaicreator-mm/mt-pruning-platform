@@ -1,6 +1,6 @@
 """R39-D01: the comparison. CPU only, torch-free; runs on the V100 where the raw outputs are.
 
-    python3 -I -B scripts/r39_dense/analyze.py --version 2 --name v1 [--marks MARKS.txt]
+    python3 -I -B scripts/r39_dense/analyze.py --version 3 --name v2 [--marks MARKS.txt]
 
 Two readings of chrF++, both through the project implementation (char 6, word 2, beta 2): the
 corpus-level score of a direction (the per-sentence match statistics summed over its rows: the
@@ -13,10 +13,11 @@ the answers those runs stored.
 
 Writes, once, into r39-d01-analysis-<name>/: analysis.json (hashes, counts and scores, no text),
 review-sheet.json (the SCREEN-64 texts for the authored classes; stays on the V100) and, with
---marks, classes.json (the authored classes of the dense outputs and what they give against N0
-and T0).
+--marks, classes.json (the class of every dense output on SCREEN-64: the mark it was read with,
+else the class of the classified output of the row with the same text; no text).
 """
 import argparse
+import collections
 import json
 import sys
 from pathlib import Path
@@ -45,6 +46,7 @@ SCORE_TOLERANCE = 1e-6            # a score scored again on a stored text agains
 SPEED_KEYS = ('decode_tok_s', 'prefill_ms_per_token', 'vram_peak_mib', 'model_bytes', 'wall_seconds', 'requests')
 STATISTIC = {'native200': 'corpus_level_chrfpp', 'dev192': 'sentence_mean_chrfpp'}   # what each panel published
 PRIOR_REVIEW = REPO / 'docs/research/r38-r7/b03/semantic-review-v3-20261218.json'
+CLASS_FIELDS = ('class', 'facts', 'fluency', 'note')
 CODE = ('dense_plan.py', 'compare_core.py', 'analyze.py')
 
 
@@ -362,14 +364,38 @@ def speed_table(stored, kept):
     return out
 
 
-def prior_classes():
-    """The classes the R7 review authored for T0, N0 and the other arms of SCREEN-64."""
+def prior_classes(sheet):
+    """The classes the R7 review authored for T0, N0 and T1 on SCREEN-64, each bound to the text it
+    was read on: the hash of that review must be the hash of the text the panels store."""
     out = {}
     if PRIOR_REVIEW.is_file():
         for row in plan.read_json(PRIOR_REVIEW)['rows']:
             for arm, item in row['systems'].items():
-                out[(row['key'], arm)] = item['class']
+                out[(row['key'], arm)] = {name: item[name] for name in CLASS_FIELDS + ('text_sha256',)}
+    for row in sheet:
+        for arm, item in row['outputs'].items():
+            if (row['key'], arm) in out and out[(row['key'], arm)]['text_sha256'] != item['text_sha256']:
+                raise RuntimeError('the R7 review classified another text for %s %s' % (row['key'], arm))
     return out
+
+
+def dense_classes(sheet, prior, marks):
+    """The class of every dense output on SCREEN-64: its mark, else the class of the classified output
+    with the same text. A mark may name a dense output of a row of the sheet only; with marks every
+    dense output is classified, or the classes are not written."""
+    outputs = {(row['key'], arm) for row in sheet for arm in row['outputs']}
+    stray = sorted('%s %s' % key for key in marks if key not in outputs or key[1] not in DENSE)
+    if stray:
+        raise SystemExit('a mark names an output that is not a dense output of a row of SCREEN-64: %s' % stray)
+    classified = dict(prior)
+    classified.update(marks)
+    classes, unclassified = core.inherit_classes(sheet, classified, DENSE)
+    if marks and unclassified:
+        raise SystemExit('a dense output on SCREEN-64 has neither a mark nor a classified output with the same '
+                         'text: %s' % sorted(unclassified))
+    if not marks:
+        classes = {}                  # without the authored classes the dense arms are not classified
+    return classes
 
 
 def class_tables(classes, screen, direction):
@@ -457,9 +483,17 @@ def main():
         raise SystemExit('a stored per-sentence score is not the score of the stored text: '
                          + json.dumps(failed, sort_keys=True))
 
-    classes = prior_classes()
+    sheet = review_sheet(meta, scores, dev_texts, kept)
+    prior = prior_classes(sheet)
     marks = core.parse_marks(Path(args.marks).read_text(encoding='utf-8')) if args.marks else {}
-    classes.update({key: mark['class'] for key, mark in marks.items()})
+    authored = dense_classes(sheet, prior, marks)
+    classes = {key: item['class'] for key, item in prior.items()}
+    classes.update({key: item['class'] for key, item in authored.items()})
+    sources = {arm: {'marks': sum(item['source'] == 'mark' for (key, name), item in authored.items() if name == arm),
+                     'inherited': sorted({'%s: %d' % (source, count) for source, count in
+                                          collections.Counter(item['source'] for (key, name), item in authored.items()
+                                                             if name == arm and item['source'] != 'mark').items()})}
+               for arm in DENSE}
     report = {
         'status': STATUS, 'version': args.version, 'name': args.name, 'scope': plan.SCOPE, 'rules': plan.RULES,
         'statistic_of_each_panel': STATISTIC,
@@ -470,10 +504,13 @@ def main():
         'speed': speed_table(stored, kept),
         'screen64_classes': class_tables(classes, meta['dev192']['screen'], meta['dev192']['direction']),
         'dense_classes_authored': bool(marks),
+        'dense_classes_sources': sources,
         'marks_sha256': plan.sha256_file(args.marks) if args.marks else None,
         'code_sha256': {name: plan.sha256_file(HERE / name) for name in CODE},
         'limitations': [
             'one author reads the classes on 64 screening rows of an exposed development panel',
+            'a dense output with the text of a classified output of the same row carries that class; '
+            'classes.json says of each output whether it was read or inherited',
             'the cap of a dense arm on a development row is never below the cap the K128/K64 arms had',
             'native200 is an exposed research panel and the development rows are exposed: nothing here is an '
             'independent qualification',
@@ -482,7 +519,6 @@ def main():
             'answers are scored as the server returned them; an arm that wraps answers in backticks loses a little '
             'chrF++ to them, which the backtick_wrapped counts and their supplementary reading show',
             'the references were produced by earlier runs with their own batches; only the dense arms were run here']}
-    sheet = review_sheet(meta, scores, dev_texts, kept)
     target.mkdir(mode=0o700)
     with (target / 'review-sheet.json').open('x', encoding='utf-8') as handle:
         json.dump(sheet, handle, ensure_ascii=False, indent=1)
@@ -490,7 +526,8 @@ def main():
     if args.marks:
         plan.write_new_json(str(target / 'classes.json'), {
             'marks_sha256': report['marks_sha256'],
-            'marks': {'%s %s' % key: value for key, value in sorted(marks.items())}})
+            'outputs': {'%s %s' % key: {name: item[name] for name in CLASS_FIELDS + ('source',)}
+                        for key, item in sorted(authored.items())}})
     print(json.dumps({'status': STATUS, 'directory': str(target), 'anchors_reproduced': True,
                       'native200_corpus_reproduced': {arm: all(v['within_tolerance'] for v in value.values())
                                                       for arm, value in reproduced.items()},

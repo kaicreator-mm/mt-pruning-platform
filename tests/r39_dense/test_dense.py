@@ -457,6 +457,59 @@ class ArithmeticTests(unittest.TestCase):
         self.assertEqual(core.transitions(control, {}), {'rows': 0, 'recovered': 0, 'recovered_from_major': 0,
                                                          'new_errors': 0, 'new_major': 0})
 
+    def test_a_dense_output_with_the_text_of_a_classified_output_inherits_its_class_and_an_uncovered_one_is_reported(self):
+        rows = [{'key': 'k1', 'outputs': {'T0': {'text_sha256': 'a'}, 'N0': {'text_sha256': 'b'}, 'D7Q8': {'text_sha256': 'a'},
+                                          'D7Q4': {'text_sha256': 'b'}, 'D18Q8': {'text_sha256': 'c'}}},
+                {'key': 'k2', 'outputs': {'T0': {'text_sha256': 'd'}, 'D7Q8': {'text_sha256': 'd'}}}]
+        prior = {('k1', 'T0'): {'class': 'correct', 'facts': 'kept', 'fluency': None, 'note': 'faithful'},
+                 ('k1', 'N0'): {'class': 'minor', 'facts': 'lost', 'fluency': None, 'note': 'a pizza'},
+                 ('k2', 'T0'): {'class': 'correct', 'facts': 'kept', 'fluency': None, 'note': 'faithful'}}
+        marks = {('k2', 'D7Q8'): {'class': 'minor', 'facts': 'lost', 'fluency': None, 'note': 'cut'}}
+        classified = dict(prior)
+        classified.update(marks)
+        out, missing = core.inherit_classes(rows, classified, ('D7Q8', 'D7Q4', 'D18Q8'))
+        self.assertEqual(missing, ['k1 D18Q8'])
+        self.assertEqual(out[('k1', 'D7Q8')], {'class': 'correct', 'facts': 'kept', 'fluency': None, 'note': 'faithful',
+                                               'source': 'same text as T0'})
+        self.assertEqual(out[('k1', 'D7Q4')]['class'], 'minor')
+        self.assertEqual(out[('k1', 'D7Q4')]['source'], 'same text as N0')
+        self.assertEqual(out[('k2', 'D7Q8')]['source'], 'mark')            # the mark wins over the text of T0
+        self.assertEqual(out[('k2', 'D7Q8')]['class'], 'minor')
+        self.assertNotIn(('k2', 'D7Q4'), out)                              # an arm without an output on the row
+        self.assertEqual(core.inherit_classes(rows, prior, ('D7Q8', 'D7Q4', 'D18Q8'))[1],
+                         ['k1 D18Q8'])                              # k2 D7Q8 has the text of T0 there
+        self.assertEqual(core.inherit_classes(rows, {}, ('D7Q8',)), ({}, ['k1 D7Q8', 'k2 D7Q8']))
+
+    def test_the_prior_classes_are_bound_to_the_text_they_were_read_on(self):
+        import json
+        item = {'class': 'correct', 'facts': 'kept', 'fluency': None, 'note': 'faithful', 'text_sha256': 'a'}
+        other = dict(item, **{'class': 'minor', 'facts': 'lost', 'text_sha256': 'b'})
+        sheet = [{'key': 'k1', 'outputs': {'T0': {'text_sha256': 'a'}, 'N0': {'text_sha256': 'b'},
+                                          'D7Q8': {'text_sha256': 'a'}, 'D7Q4': {'text_sha256': 'b'},
+                                          'D18Q8': {'text_sha256': 'c'}}}, {'key': 'k2', 'outputs': {}}]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'review.json'
+            path.write_text(json.dumps({'rows': [{'key': 'k1', 'systems': {'T0': item, 'N0': other}}]}),
+                            encoding='utf-8')
+            with mock.patch.object(analyze, 'PRIOR_REVIEW', path):
+                prior = analyze.prior_classes(sheet)
+                self.assertEqual(prior, {('k1', 'T0'): item, ('k1', 'N0'): other})
+                self.assertEqual(analyze.dense_classes(sheet, prior, {}), {})          # no marks, no dense classes
+                with self.assertRaises(RuntimeError):
+                    analyze.prior_classes([{'key': 'k1', 'outputs': {'T0': {'text_sha256': 'b'}}}])
+                with self.assertRaises(SystemExit):                                 # not on the sheet, or not a dense arm
+                    analyze.dense_classes(sheet, prior, {('k9', 'D7Q8'): {'class': 'correct'}})
+                with self.assertRaises(SystemExit):
+                    analyze.dense_classes(sheet, prior, {('k1', 'T0'): {'class': 'correct'}})
+                with self.assertRaises(SystemExit):                                 # an output nothing classifies
+                    analyze.dense_classes(sheet, prior, {('k1', 'D7Q8'): {'class': 'correct'}})
+                read = {'class': 'correct', 'facts': 'kept', 'fluency': None, 'note': 'faithful'}
+                classes = analyze.dense_classes(
+                    sheet, prior, {('k1', 'D7Q8'): read, ('k1', 'D18Q8'): dict(read, **{'class': 'minor'})})
+                self.assertEqual(classes[('k1', 'D7Q8')]['source'], 'mark')
+                self.assertEqual(classes[('k1', 'D7Q4')]['source'], 'same text as N0')
+                self.assertEqual(classes[('k1', 'D18Q8')]['class'], 'minor')
+
     def test_speed_from_records(self):
         records = [{'generated_tokens': 100, 'predicted_ms': 1000.0, 'prompt_ms': 500.0, 'prompt_tokens': 1000},
                    {'generated_tokens': 50, 'predicted_ms': 500.0, 'prompt_ms': 100.0, 'prompt_tokens': 200}]
