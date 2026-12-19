@@ -1,0 +1,60 @@
+{
+ "candidates": {},
+ "code_commit": "d2515b7c512b2971505d9a0c8f86ab873f55cbb9",
+ "gate": "a candidate must pass the full gate against S0 and carry a matched ablation of its mechanism; one candidate passes through, several: one complementary combination at most (R00)",
+ "missing_evidence": [],
+ "negative": [],
+ "node": "X01",
+ "not_negative": [
+  "N02",
+  "L02"
+ ],
+ "promotion_eligible": false,
+ "reason": "no upstream node hands over a candidate that passed the development gate: there is nothing to pass on or to combine",
+ "records_sha256": {
+  "D04": "9762f6ba7b4c94a8e8ecc1780cd23f2c97671c677b7fd2a2cdd75319c802da40",
+  "L01": "bd9f3f4eec22a4636f51eeae40f806b2515a85d4dda6d69fe402ca5be4fa1646",
+  "L02": "866dfc7ca095ab761e795997166fb3574df6ff334652d75926c11d7f02951301",
+  "N02": "1bddfabe3b8feb1db78f747f7f1691b674efd2cc1a816290915fbbab9908a017"
+ },
+ "rule": "one valid candidate is passed on; several are compared first as the best single candidate and one complementary combination, by direction; L01 and L02 share a source and one is chosen; the simplest qualified model is kept by the registered rule, a failed combination keeps the qualified single, and nothing qualified skips the node (task-dag X01)",
+ "schema": "R38-R8-X01-SELECTION-v1",
+ "selected": null,
+ "status": "X01_SKIPPED_NO_QUALIFIED_CANDIDATE",
+ "technical_failures": [],
+ "upstream": {
+  "D04": {
+   "candidate": null,
+   "code_commit": "1fb24ff9e33860527c2b99115ba36459c791c1c6",
+   "kind": "COMPLETE_NEGATIVE",
+   "next_action": "D04 is skipped by rule; no expert compensation is trained in this round. N01, L01 and P01 continue on their own branches",
+   "reason": "no offline scheme of D01 to D03 generalizes, so no compensation was trained",
+   "status": "D04_NOT_ADMITTED_NO_PASSING_D_SCHEME"
+  },
+  "L01": {
+   "candidate": null,
+   "code_commit": "8e1839330ff0f123584c3c5a7ea1818770df26fa",
+   "kind": "COMPLETE_NEGATIVE",
+   "next_action": "L01 ends as a negative result: nothing is kept and X01 receives no candidate from L01",
+   "reason": "every module that changes tokens loses chrF++ in a direction of SCREEN-64",
+   "status": "L01_NO_MODULE_PASSES_SCREEN_MECHANICAL"
+  },
+  "L02": {
+   "candidate": null,
+   "code_commit": "c197fc0bcb14427c0c5fc7fee8582cfa7e60a7e0",
+   "kind": "SKIPPED_CONDITION",
+   "next_action": "L02 does not run in this round whatever L01 finds; the comparison of the direct and the recurrent supervision waits for a round with a layer signal",
+   "reason": "B02 passed no cell, so the window has no layer signal",
+   "status": "L02_SKIPPED_NO_LAYER_SIGNAL"
+  },
+  "N02": {
+   "candidate": null,
+   "code_commit": "dd35fb73bf223d2008df3f21d6f3b6b8840484bb",
+   "kind": "SKIPPED_CONDITION",
+   "next_action": "no new Engram is trained in this round; the comparison of S0, static memory, the equal-parameter adapter and the new memory is not run",
+   "reason": "N01 verified no retrieval gain, so no new memory was trained",
+   "status": "N02_NOT_RELEASED_NO_RETRIEVAL_GAIN"
+  }
+ },
+ "written_at_utc": "2026-12-19T18:30:28Z"
+}

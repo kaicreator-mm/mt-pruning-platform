@@ -1,0 +1,20 @@
+experiment_id: "r38-r8-x01-selection-20261219"
+hypothesis: "at least one mechanism of the round hands over a candidate that passed the development gate"
+historical_basis: "one valid candidate is passed on; several are compared first as the best single candidate and one complementary combination, by direction; L01 and L02 share a source and one is chosen; the simplest qualified model is kept by the registered rule, a failed combination keeps the qualified single, and nothing qualified skips the node (task-dag X01)"
+code_commit: "d2515b7c512b2971505d9a0c8f86ab873f55cbb9"
+model_identity: "none loaded; X01 reads the records of D04, N02, L01, L02"
+data_identity: "no row read; the records of the round under docs/research/r38-r8/results"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the rule was applied to four terminal records: D04 D04_NOT_ADMITTED_NO_PASSING_D_SCHEME; N02 N02_NOT_RELEASED_NO_RETRIEVAL_GAIN; L01 L01_NO_MODULE_PASSES_SCREEN_MECHANICAL; L02 L02_SKIPPED_NO_LAYER_SIGNAL"
+negative_findings:
+  - "no candidate to pass on or to combine: the selection is skipped by condition, not negated"
+root_cause: "no upstream node hands over a candidate that passed the development gate: there is nothing to pass on or to combine"
+remaining_uncertainty: "no upstream node stopped before the gate: each ends as a negative result or a conditional skip, and what a later round finds is not bounded by this record"
+resource_usage: "CPU only, standard library, under a second; no GPU, no lease"
+reuse_value: "the disposition of every upstream node with the registered rule of the selection"
+next_action: "a later round that runs the missing gate of a measured node starts from its record; a round with several gated candidates writes the combination ablation before calling this script"
+scope: "R38_R8_CONDITIONAL_SKIP_NOT_A_NEGATIVE_RESULT"
