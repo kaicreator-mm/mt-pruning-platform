@@ -200,14 +200,14 @@ def collect(version, overrides, train_version, smoke_version):
     screened = [module for phase, module in screen.PLAN if phase == SCREEN]
     return {'smoke': {'batch': smoke['batch'], 'off_equals_base': smoke['off_equals_base'],
                       'on_equals_base': {name: item['on_equals_base'] for name, item in smoke['modules'].items()}},
-            'base': base, 'training': training, 'passes': passes, 'modules': modules, 'pairing': pairing,
+            'base': base, 'training': training, 'passes': passes, 'modules': modules, 'off_pairing': pairing,
             'families': len({line['family'] for line in modules_rows[screened[0]]}),
             'registration': screen.REGISTRATION}
 
 
 def findings(record):
     """The findings of the generation step from its numbers."""
-    modules, pairing, status = record['modules'], record['pairing'], record['status']
+    modules, pairing, status = record['modules'], record['off_pairing'], record['status']
     positive = []
     negative = []
     held = sorted(arm for arm, item in pairing.items() if item['holds'])
@@ -292,6 +292,22 @@ def experience_record(record, code_commit):
         'scope': SCOPES.get(record['status'], 'R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY')}
 
 
+def record_of(collected, code_commit):
+    """The record of the generation step: the status follows from the modules and the pairings,
+    and the findings from the status."""
+    modules, pairing = collected['modules'], collected['off_pairing']
+    if sorted(modules) != sorted(screen.SCREENED) or sorted(pairing) != sorted(loop_worker.ARMS):
+        raise RuntimeError('the plan was not read in full')
+    record = {'schema': 'R38-R8-L01-SCREEN-v1', 'node': NODE, 'status': decide(modules, pairing),
+              'code_commit': code_commit, 'smoke': collected['smoke'], 'base': collected['base'],
+              'model_sha256': collected['base']['model_sha256'], 'passes': collected['passes'],
+              'off_pairing': pairing, 'modules': modules, 'training': collected['training'],
+              'rows': {'screen': screen.SCREEN_ROWS, 'shard': screen.SHARD_ROWS, 'families': collected['families']},
+              'registration': collected['registration'], 'promotion_eligible': False}
+    record.update(findings(record))
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--train-version', type=int, default=1)
@@ -305,19 +321,9 @@ def main():
     for item in args.shard:
         key, _, version = item.rpartition('=')
         overrides[key] = int(version)
-    collected = collect(args.version, overrides, args.train_version, args.smoke_version)
-    modules, pairing = collected['modules'], collected['pairing']
-    if sorted(modules) != sorted(screen.SCREENED) or sorted(pairing) != sorted(loop_worker.ARMS):
-        raise RuntimeError('the plan was not read in full')
-    status = decide(modules, pairing)
-    record = {'schema': 'R38-R8-L01-SCREEN-v1', 'node': NODE, 'status': status,
-              'written_at_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-              'code_commit': args.code_commit, 'smoke': collected['smoke'], 'base': collected['base'],
-              'model_sha256': collected['base']['model_sha256'], 'passes': collected['passes'],
-              'off_pairing': pairing, 'modules': modules, 'training': collected['training'],
-              'rows': {'screen': screen.SCREEN_ROWS, 'shard': screen.SHARD_ROWS, 'families': collected['families']},
-              'registration': collected['registration'], 'promotion_eligible': False}
-    record.update(findings(record))
+    record = record_of(collect(args.version, overrides, args.train_version, args.smoke_version), args.code_commit)
+    record['written_at_utc'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    status, modules, pairing = record['status'], record['modules'], record['off_pairing']
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     with (out / ARTIFACT).open('x', encoding='utf-8', newline='\n') as handle:

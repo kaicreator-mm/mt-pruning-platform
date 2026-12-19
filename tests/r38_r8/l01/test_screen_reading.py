@@ -128,7 +128,8 @@ class ModuleTests(unittest.TestCase):
 
 
 class RecordTests(unittest.TestCase):
-    def record(self, status):
+    def collected(self, status):
+        """What the terminal shards give the reading, shaped so that the status comes out as asked."""
         lines = {'my-zh': [line(i, identical=i % 8 != 0, delta=0.5 if status != reading.NO_PASS else -0.5)
                            for i in range(0, 64, 2)],
                  'zh-my': [line(i, identical=i % 8 != 0, delta=0.5 if status == reading.REVIEW else -0.5)
@@ -147,9 +148,11 @@ class RecordTests(unittest.TestCase):
         passes = {'%s:%s' % (module, phase): {'module': module, 'phase': phase, 'rows': 64, 'seconds': 2000.0,
                                               'shards': [{'batch': 'b', 'seconds': 1000.0}, {'batch': 'c', 'seconds': 1000.0}]}
                   for phase, module in screen.PLAN}
-        return {'status': status, 'modules': modules, 'pairing': pairing, 'passes': passes,
-                'model_sha256': reading.r8_common.MODEL_SHA256, 'base': BASE, 'registration': screen.REGISTRATION,
-                'rows': {'families': 32}}
+        return {'modules': modules, 'off_pairing': pairing, 'passes': passes, 'base': BASE,
+                'registration': screen.REGISTRATION, 'families': 32,
+                'smoke': {'batch': 'r38-r8-l01-screen-smoke-v1', 'off_equals_base': True, 'on_equals_base': {}},
+                'training': {name: {'batch': 'b', 'checkpoint_sha256': 'c' * 64, 'identity': 'i' * 64}
+                             for name in screen.SCREENED}}
 
     def test_every_status_is_written_with_its_findings_and_an_experience_record(self):
         actions = {reading.FAILED: 'new identities', reading.NO_CHANGE: 'ends as a negative result',
@@ -158,15 +161,16 @@ class RecordTests(unittest.TestCase):
                               (reading.NO_CHANGE, 'R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY'),
                               (reading.NO_PASS, 'R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY'),
                               (reading.REVIEW, 'R38_R8_DEVELOPMENT_ONLY_NOT_INDEPENDENT_QUALITY')):
-            record = self.record(status)
-            record.update(reading.findings(record))
+            record = reading.record_of(self.collected(status), 'a' * 40)   # the assembly main writes
+            self.assertEqual((record['status'], record['schema'], record['node']), (status, 'R38-R8-L01-SCREEN-v1', 'L01'))
             experience = reading.experience_record(record, 'a' * 40)
             reading.r8_common.experience(experience)
             self.assertEqual(experience['scope'], scope)
-            self.assertEqual(reading.decide(record['modules'], record['pairing']), status)
+            self.assertEqual(reading.decide(record['modules'], record['off_pairing']), status)
             self.assertIn(actions[status], experience['next_action'])
             self.assertTrue(any(text.startswith('L5-trainable: ') for text in experience['negative_findings']))
             self.assertIn('18 shards', experience['actual_generation'])
+            self.assertIn('18 shards, 18000 s', experience['resource_usage'])
             if status == reading.FAILED:
                 self.assertTrue(any('OFF pairing of the arm shared differs from the base' in text
                                     for text in experience['negative_findings']))
@@ -174,6 +178,8 @@ class RecordTests(unittest.TestCase):
             else:
                 self.assertTrue(any('not an independent evaluation' in text for text in experience['negative_findings']))
                 self.assertTrue(any('reproduces the base generation' in text for text in experience['positive_findings']))
+        with self.assertRaises(RuntimeError):
+            reading.record_of(dict(self.collected(reading.NO_PASS), off_pairing={'L5': {'holds': True}}), 'a' * 40)
 
     def test_the_plan_is_covered(self):
         self.assertEqual(reading.screen.SHARDS * len(reading.screen.PLAN), 18)
