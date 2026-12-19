@@ -32,6 +32,7 @@ core = load('_r39_dense_core', 'scripts/r39_dense/compare_core.py')
 worker = load('_r39_dense_worker', 'scripts/r39_dense/native_worker.py')
 prepare = load('_r39_dense_prepare', 'scripts/r39_dense/prepare_prompts.py')
 analyze = load('_r39_dense_analyze', 'scripts/r39_dense/analyze.py')
+experience = load('_r39_dense_experience', 'scripts/r39_dense/experience.py')
 
 
 class FakeFrozen:
@@ -523,6 +524,48 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(core.within(40.0692831, 40.069283, 1e-5))
         self.assertFalse(core.within(40.07, 40.069283, 1e-5))
         self.assertFalse(core.within(None, 1.0, 1e-5))
+
+
+class ExperienceTests(unittest.TestCase):
+    """The experience record quotes the committed result files; nothing in it is typed by hand."""
+
+    def test_the_record_is_the_committed_text_and_quotes_files_at_their_pins(self):
+        import json
+        a, c, receipts = experience.load()
+        record = experience.record(a, c, receipts)
+        self.assertEqual(tuple(record), tuple(experience.r8_common.EXPERIENCE_FIELDS))
+        text = experience.r8_common.experience(record)
+        committed = (ROOT / 'docs/research/r39-d01/experience/r39-d01-dense-reference-comparison-20261220.yaml'
+                     ).read_text(encoding='utf-8')
+        self.assertEqual(text, committed)
+        self.assertIn('+2.418 [+1.441, +3.529] zh-my and +3.689 [+1.069, +5.258] my-zh', text)
+        self.assertIn('11 of the 12 minor rows of 7B-Q8 and 11 of the 12 of 7B-Q4', text)
+        self.assertIn('52 / 12 / 0 against N0 43 / 17 / 4 and T0 58 / 6 / 0', text)
+        self.assertIn(receipts['native']['D7Q8']['identity']['prompts_receipt_sha256'], text)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'analysis.json'
+            path.write_text('{}', encoding='utf-8')
+            with self.assertRaises(RuntimeError):                     # not the file the record quotes
+                experience.pinned('analysis.json', experience.ANALYSIS[1], folder)
+            # a working tree on Windows may hold the committed bytes with CRLF line endings: same file
+            import hashlib
+            path.write_bytes(b'{"a": 1}\n')
+            lf = hashlib.sha256(b'{"a": 1}\n').hexdigest()
+            self.assertEqual(experience.pinned('analysis.json', lf, folder), {'a': 1})
+            path.write_bytes(b'{"a": 1}\r\n')
+            self.assertEqual(experience.pinned('analysis.json', lf, folder), {'a': 1})
+            path.write_bytes(b'{"a": 2}\r\n')
+            with self.assertRaises(RuntimeError):                     # another content, CRLF or not
+                experience.pinned('analysis.json', lf, folder)
+        changed = json.loads(json.dumps(a))
+        for pair in changed['paired']:
+            changed['paired'][pair]['corpus']['ci95'] = [-9.0, 9.0]
+        with self.assertRaises(RuntimeError):                         # would say above N0 with an interval holding zero
+            experience.record(changed, c, receipts)
+        for pair in changed['paired']:
+            changed['paired'][pair]['corpus']['ci95'] = [1.0, 2.0]
+        with self.assertRaises(RuntimeError):                         # would say 1.8B is level with N0
+            experience.record(changed, c, receipts)
 
 
 if __name__ == '__main__':
