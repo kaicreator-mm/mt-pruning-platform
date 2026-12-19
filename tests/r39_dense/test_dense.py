@@ -4,10 +4,13 @@ Standard library only. Synthetic rows and a stand-in for the pinned protocol sta
 nothing here is evidence about a model.
 """
 import argparse
+import hashlib
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]      # tests/r39_dense/<this file> -> the repository
 for _p in ('scripts/r39_dense', 'scripts/r38_r8', 'scripts/r38_r7', 'scripts/r38_r7/a03', 'scripts/r38_r6_1',
@@ -187,17 +190,29 @@ class WorkerTests(unittest.TestCase):
         self.assertAlmostEqual(speed['prefill_ms_per_token'], 0.5)
         self.assertEqual(worker.EMPTY_SHA, plan.hash_text(''))
 
+    def test_placement_is_read_from_every_model_load_and_only_a_complete_one_passes(self):
+        log = ('srv init: whatever\n0.1 I load_tensors: offloaded 49/49 layers to GPU\n'
+               '0.1 I load_tensors:        CUDA0 model buffer size = 10633.17 MiB\n'
+               '0.2 I load_tensors: offloaded 49/49 layers to GPU\n')
+        self.assertEqual(worker.placement(log), [(49, 49), (49, 49)])
+        self.assertTrue(worker.fully_on_gpu([(49, 49), (49, 49)]))
+        self.assertEqual(worker.placement('load_tensors: offloaded 33/49 layers to GPU'), [(33, 49)])
+        self.assertFalse(worker.fully_on_gpu([(49, 49), (33, 49)]))
+        self.assertEqual(worker.placement('load_tensors: offloading 47 repeating layers to GPU'), [])
+        self.assertFalse(worker.fully_on_gpu([]))
+
 
 class PromptTests(unittest.TestCase):
     class FakeTokenizer:
-        def __init__(self, direct, by_text):
+        def __init__(self, direct, by_text, with_specials=None):
             self.direct, self.by_text = direct, by_text
+            self.with_specials = by_text if with_specials is None else with_specials
 
         def apply_chat_template(self, messages, add_generation_prompt, tokenize=True):
             return self.direct if tokenize else 'rendered text'
 
-        def __call__(self, text, add_special_tokens):
-            return {'input_ids': self.by_text}
+        def __call__(self, text, add_special_tokens=True):
+            return {'input_ids': self.with_specials if add_special_tokens else self.by_text}
 
     def test_both_chat_calls_must_agree(self):
         good = prepare.render(self.FakeTokenizer([5, 6, 7], [5, 6, 7]), [{'role': 'user', 'content': 'x'}])
@@ -206,6 +221,32 @@ class PromptTests(unittest.TestCase):
             prepare.render(self.FakeTokenizer([5, 6], [5, 7]), [{'role': 'user', 'content': 'x'}])
         with self.assertRaises(RuntimeError):
             prepare.render(self.FakeTokenizer({'input_ids': [5]}, {'input_ids': [5]}), [])
+
+    def test_a_tokenizer_that_adds_special_tokens_of_its_own_is_refused(self):
+        messages = [{'role': 'user', 'content': 'x'}]
+        with self.assertRaises(RuntimeError):
+            prepare.render(self.FakeTokenizer([5, 6], [5, 6], with_specials=[9, 5, 6]), messages)
+        self.assertEqual(prepare.render(self.FakeTokenizer([5, 6], [5, 6], with_specials=[5, 6]), messages), [5, 6])
+
+    def test_the_tokenizer_directory_is_models_over_the_arm_path_and_must_match_its_pins(self):
+        content = b'{"a": 1}\n'
+        blob = hashlib.sha1(b'blob %d\0' % len(content) + content).hexdigest()
+        pins = {'hy-mt3-7b': {'config.json': (len(content), None, blob)}}
+        spec = {'tokenizer': 'tok/hy-mt3-7b'}
+        # prepare_prompts resolves its own `import dense_plan`, so the plan it reads is prepare.plan
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(prepare.plan, 'MODELS', directory), \
+                mock.patch.dict(prepare.plan.TOKENIZER_PINS, pins):
+            self.assertRaises(RuntimeError, prepare.verified_tokenizer, spec)          # nothing downloaded
+            misplaced = Path(directory) / 'hy-mt3-7b'
+            misplaced.mkdir()
+            (misplaced / 'config.json').write_bytes(content)
+            self.assertRaises(RuntimeError, prepare.verified_tokenizer, spec)          # beside tok/, not in it
+            placed = Path(directory) / 'tok' / 'hy-mt3-7b'
+            placed.mkdir(parents=True)
+            (placed / 'config.json').write_bytes(b'{"a": 2}\n')
+            self.assertRaises(RuntimeError, prepare.verified_tokenizer, spec)          # another content
+            (placed / 'config.json').write_bytes(content)
+            self.assertEqual(prepare.verified_tokenizer(spec), placed)
 
     def test_counts_report_widened_and_narrowed_caps(self):
         rows = [{'panel': 'dev192', 'direction': 'my-zh', 'prompt_tokens': 10, 'cap': 100, 'panel_cap': 90},

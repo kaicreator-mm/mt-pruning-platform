@@ -22,7 +22,12 @@ case "$PHASE" in
 esac
 BATCH="r39-d01-$PHASE-$(printf '%s' "$ARM" | tr 'A-Z' 'a-z')-v$VERSION"
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
-gpu_apps() { nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -c . || true; }
+foreign() {
+  local apps workflows
+  apps=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -c .)
+  workflows=$(pgrep -af 'xmodel_ext.workflow|df1[0-9]_arms' | grep -v pgrep | grep -c .)
+  echo $((apps + workflows))
+}
 
 waited=0
 while [ -n "$WAIT_UNIT" ] && systemctl --user is-active --quiet "$WAIT_UNIT" && [ "$waited" -lt 420 ]; do
@@ -31,11 +36,14 @@ done
 [ -z "$WAIT_UNIT" ] || log "waited ${waited} minutes for $WAIT_UNIT"
 
 if [ -e "$R/$BATCH" ] || [ -e "$R/$BATCH.chain_receipt.json" ]; then log "$BATCH exists; not repeated"; exit 0; fi
+# the worker must accept exactly what the controller forwards and resolve the reserved batch;
+# importing the worker first puts scripts/r38_r8 and the rest on the path
 "$PY" -I -B - "$WORKER" "$BATCH" "$COMMIT" "$PHASE" "$ARM" "$VERSION" <<'PY' || exit 4
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(sys.argv[1]).parents[1]))   # scripts/r39_dense
-import r8_common  # noqa: E402
+sys.path.insert(0, str(Path(sys.argv[1]).parent))       # scripts/r39_dense
+import native_worker                                  # noqa: E402
+import r8_common                                      # noqa: E402
 r8_common.r7.admitted_worker_command(sys.argv[1], sys.argv[2], sys.argv[3], [
     '--phase', sys.argv[4], '--arm', sys.argv[5], '--version', sys.argv[6],
     '--request-timeout', '900', '--startup-seconds', '900'])
@@ -44,7 +52,7 @@ PY
 
 quiet=0; attempt=0
 while :; do
-  if [ "$(gpu_apps)" -gt 0 ]; then quiet=0; log "another process holds the GPU; waiting"; sleep 60; continue; fi
+  if [ "$(foreign)" -gt 0 ]; then quiet=0; log "another process holds the GPU; waiting"; sleep 60; continue; fi
   quiet=$((quiet + 1))
   if [ "$quiet" -lt 2 ]; then sleep 60; continue; fi
   "$PY" -I -B "$WORKER" controller --source-commit "$COMMIT" --phase "$PHASE" --arm "$ARM" --version "$VERSION" \

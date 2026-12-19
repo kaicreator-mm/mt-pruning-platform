@@ -136,9 +136,10 @@ RULES = {
                 'the original K128',
     'prompt': 'the Default Translation prompt of the model card as mtpruning.corpus.build_prompt writes it '
               '(Chinese prompt for a Chinese source, English otherwise; the source in backticks), rendered '
-              'with the chat template of the model under test and sent as a token-id array; for each row the '
-              'K128/K64 prompt of the panel must be reproduced from the same source text before a dense prompt '
-              'is accepted',
+              'with the chat template of the model under test and sent as a token-id array; nothing is added '
+              'around the template text (the official GGUF files declare add_bos_token false and the tokenizer '
+              'adds none), as the K128/K64 prompts were rendered; for each row the K128/K64 prompt of the '
+              'panel must be reproduced from the same source text before a dense prompt is accepted',
     'decoding': 'the frozen native greedy protocol (temperature 0, top-k 1, top-p 1, seed 0, prefix cache off, '
                 'no penalty), with the vocabulary bound and the end token of the model under test',
     'cap': 'native200: 640 for every arm as in the earlier runs; dev192: never below the cap the K128/K64 arms '

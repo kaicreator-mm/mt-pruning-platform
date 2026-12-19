@@ -16,6 +16,7 @@ Raw text and token ids stay on the V100; receipts hold hashes, counts and scores
 import argparse
 import hashlib
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -53,6 +54,17 @@ def captured_text_sha(text):
 
 
 EMPTY_SHA = captured_text_sha('')
+PLACEMENT = re.compile(r'load_tensors: offloaded (\d+)/(\d+) layers to GPU')
+
+
+def placement(log_text):
+    """The layer placement the server reported: (on the GPU, total) per model load."""
+    return [(int(on), int(total)) for on, total in PLACEMENT.findall(log_text)]
+
+
+def fully_on_gpu(loaded):
+    """Every model load the server reported put all of its layers on the GPU."""
+    return bool(loaded) and all(on == total for on, total in loaded)
 
 
 class ArmProtocol:
@@ -199,6 +211,9 @@ def run_arm(args, out):
                 props = json.load(response)
             if props.get('model_path') != plan.arm_paths(arm)['model']:
                 raise RuntimeError('the native server loaded another model')
+            loaded = placement(log.read_text(encoding='utf-8', errors='replace'))
+            if not fully_on_gpu(loaded):
+                raise RuntimeError('the server did not place every layer on the GPU: %r' % (loaded,))
             r8_common.write_new(room / 'props.json', props)
             peak = after_load = gpu_memory_mib()
             for row in rows:
@@ -244,7 +259,7 @@ def run_arm(args, out):
         'batch': args.batch, 'phase': args.phase, 'source_commit': args.source_commit, 'arm': arm,
         'arm_meaning': plan.ARMS[arm]['meaning'], 'identity': facts, 'rows': len(rows),
         'row_keys': [row['key'] for row in rows], 'groups': groups, 'speed': speed,
-        'vram_mib_after_load': after_load, 'vram_mib_peak_sampled': peak,
+        'vram_mib_after_load': after_load, 'vram_mib_peak_sampled': peak, 'layers_on_gpu': loaded,
         'model_bytes': plan.ARMS[arm]['model_bytes'], 'seconds': seconds,
         'protocol_sha256': plan.RUNTIME['protocol_sha256'], 'server_command': server_command(arm, port),
         'code_sha256': {name: plan.sha256_file(HERE / name) for name in CODE},

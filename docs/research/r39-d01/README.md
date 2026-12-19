@@ -41,14 +41,17 @@ K128/K64 的输出一律复用，不重跑。分析前参照臂必须先复现�
 ## 规则（冻结）
 
 - **提示**：模型卡 Default Translation 模板（`mtpruning.corpus.build_prompt`，中文源用中文提示、
-  其余用英文提示，源文加反引号），用被测模型自己的对话模板渲染，以 token 数组发送。每一行先用
-  K128/K64 tokenizer 复现面板里 K128/K64 的提示 token，复现一致才接受对应的稠密提示。
+  其余用英文提示，源文加反引号），用被测模型自己的对话模板渲染，以 token 数组发送；模板文本之外不加任何
+  特殊符（官方 GGUF 文件头声明 `add_bos_token=false`，tokenizer 默认也不补；7B 的模板文本本身不含起始符），
+  与 K128/K64 提示当初的渲染方式（`build_panels.py`）相同。每一行先用 K128/K64 tokenizer 复现面板里
+  K128/K64 的提示 token，复现一致才接受对应的稠密提示。
 - **解码**：冻结的原生贪心协议（temperature 0、top-k 1、top-p 1、seed 0、关前缀缓存、无惩罚），
   词表上界与结束符换成被测模型的。
 - **上限**：native200 每臂 640，与此前各臂相同；dev192 不低于 K128/K64 在该行的上限，且不低于
   稠密 tokenizer 下参考译文 token 数加 48。
 - **运行时**：K64 原生测量所用的钉死 flex llama.cpp 服务（T1、N0、native200 Fusion 同一运行时），
-  全层在 GPU，每批一个服务，每臂一个不复放批次。
+  全层在 GPU（worker 读服务日志里的 `offloaded n/n layers to GPU` 并要求两者相等，否则批次失败），
+  每批一个服务，每臂一个不复放批次。
 - **指标**：按面板与方向给出逐句 chrF++ 均值、结束方式与触顶数、数字多重集标志；每个稠密臂对
   N0 与 T0 的配对差值（改善/变差/相同计数、按家族 1000 次自助法 95% 区间）；解码速度、prefill
   耗时与显存。
@@ -60,9 +63,11 @@ K128/K64 的输出一律复用，不重跑。分析前参照臂必须先复现�
 ```bash
 # 1. 模型文件（仅网络与磁盘）：/home/cc/mt-ops/r39-d01/download_dense.sh，校验后写 manifest.json
 # 2. 提示词（CPU，需 transformers）：python -I -B scripts/r39_dense/prepare_prompts.py --version 1
-# 3. 冒烟（每面板每方向 1 行）与整批，排在 R8 屏幕队列之后，经共享租约：
-bash scripts/r39_dense/queue.sh SOURCE_DIR COMMIT smoke D7Q8 1 r8l01-screen3.service
-bash scripts/r39_dense/queue.sh SOURCE_DIR COMMIT native D7Q8 1 ''
+# 3. 冒烟（每面板每方向 1 行）与整批，排在 R8 屏幕队列之后，经共享租约；chain.sh 依次跑 D7Q8、D7Q4、
+#    D18Q8，遇非预期结束即停；冒烟结果人工看过之后才发整批：
+bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT smoke r8l01-screen3.service
+bash scripts/r39_dense/chain.sh SOURCE_DIR COMMIT native ''
+# （单臂：queue.sh SOURCE_DIR COMMIT PHASE ARM VERSION [WAIT_UNIT]）
 # 4. 分析（CPU）：python3 -I -B scripts/r39_dense/analyze.py --version 1 --name v1 [--marks MARKS.txt]
 python -m unittest discover -s tests/r39_dense -t .
 ```

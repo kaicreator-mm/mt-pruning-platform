@@ -30,6 +30,7 @@ import compare_core as core    # noqa: E402
 import dense_plan as plan      # noqa: E402
 import l02_eval                # noqa: E402  the project's chrF++
 import panels                  # noqa: E402
+import r8_common               # noqa: E402  the terminal-chain check of the R7/R8 controller
 
 STATUS = 'R39_D01_COMPARISON_WRITTEN'
 ARMS = ('T0', 'N0', 'T1', 'D7Q8', 'D7Q4', 'D18Q8')
@@ -121,15 +122,17 @@ def rescore_native200(rows, directory):
 
 
 def dense_scores(version, meta):
-    """The dense batches: every one a terminal chain of the planned model, protocol and rows."""
+    """The dense batches: every one a terminal chain whose worker receipt matches its chain receipt
+    (r8_common.terminal), run on the frozen prompts with this plan, the planned model, protocol
+    and server, over the rows of the two panels."""
     scores, facts, kept = {'native200': {}, 'dev192': {}}, {}, {}
+    frozen_path = Path(plan.PROMPTS % version) / 'receipt.json'
+    frozen = plan.read_json(frozen_path)
     for arm in DENSE:
         batch = plan.batch_name('native', arm, version)
-        chain = plan.read_json('%s/%s.chain_receipt.json' % (plan.ROOT, batch))
-        if chain.get('status') != 'CHAIN_TERMINAL':
-            raise RuntimeError('%s is %s, not a terminal chain' % (batch, chain.get('status')))
-        room = Path(plan.ROOT, batch, arm)
-        receipt, records = plan.read_json(room.parent / 'worker_receipt.json'), plan.read_json(room / 'records.json')
+        source, receipt = r8_common.terminal(batch)
+        room = source / arm
+        records = plan.read_json(room / 'records.json')
         identity = receipt['identity']
         if receipt.get('arm') != arm or receipt.get('rows') != DENSE_ROWS or len(records) != DENSE_ROWS:
             raise RuntimeError('%s holds %s rows of %s' % (batch, receipt.get('rows'), receipt.get('arm')))
@@ -137,6 +140,11 @@ def dense_scores(version, meta):
                 or identity['protocol']['sha256'] != plan.RUNTIME['protocol_sha256'] \
                 or identity['binary']['sha256'] != plan.RUNTIME['binary_sha256']:
             raise RuntimeError('%s ran another model, protocol or server than the plan names' % batch)
+        if identity['prompts']['sha256'] != frozen['arms'][arm]['sha256'] \
+                or identity['prompts_receipt_sha256'] != plan.sha256_file(frozen_path):
+            raise RuntimeError('%s ran on prompts other than the frozen ones' % batch)
+        if receipt['code_sha256']['dense_plan.py'] != plan.sha256_file(HERE / 'dense_plan.py'):
+            raise RuntimeError('%s ran another plan than this analysis reads' % batch)
         for panel_name in plan.PANELS:
             rows = [r for r in records if r['panel'] == panel_name]
             if {r['key'] for r in rows} != set(meta[panel_name]['order']):
@@ -146,8 +154,9 @@ def dense_scores(version, meta):
                            'finish': r['finish'], 'digit_multiset_diff': bool(r['digit_multiset_diff'])}
                 for r in rows}
         facts[arm] = {'batch': batch, 'source_commit': receipt['source_commit'],
+                      'chain_receipt_sha256': plan.sha256_file(source.with_name(batch + '.chain_receipt.json')),
                       'records_sha256': plan.sha256_file(room / 'records.json'),
-                      'worker_receipt_sha256': plan.sha256_file(room.parent / 'worker_receipt.json')}
+                      'worker_receipt_sha256': plan.sha256_file(source / 'worker_receipt.json')}
         kept[arm] = {'receipt': receipt, 'records': records,
                      'raw': plan.read_json(room / 'raw-v100-only.json')}
     return scores, facts, kept
@@ -232,6 +241,7 @@ def speed_table(stored, kept):
                     for panel_name in plan.PANELS}
         out[arm]['vram_mib_after_load'] = receipt['vram_mib_after_load']
         out[arm]['vram_mib_peak_sampled'] = receipt['vram_mib_peak_sampled']
+        out[arm]['layers_on_gpu'] = receipt['layers_on_gpu']
     return out
 
 

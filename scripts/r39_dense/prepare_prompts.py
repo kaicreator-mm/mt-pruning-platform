@@ -42,9 +42,10 @@ def git_blob_sha1(path):
     return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
 
 
-def verified_tokenizer(name):
-    """The tokenizer directory of one model equals its pinned files."""
-    directory = Path(plan.MODELS) / name
+def verified_tokenizer(spec):
+    """The tokenizer directory of one arm (MODELS/<tokenizer>) equals its pinned files."""
+    name = spec['tokenizer'].split('/')[-1]
+    directory = Path(plan.MODELS) / spec['tokenizer']
     for file, (size, sha256, blob) in plan.TOKENIZER_PINS[name].items():
         path = directory / file
         if not path.is_file() or path.stat().st_size != size:
@@ -58,7 +59,13 @@ def verified_tokenizer(name):
 
 
 def render(tokenizer, messages):
-    """The prompt token ids of one conversation, by the two calls that must agree."""
+    """The prompt token ids of one conversation: the chat template text and nothing added to it.
+
+    This is how the K128/K64 prompts of both panels were rendered and how the model card calls the
+    dense models (apply_chat_template); the official GGUF files declare add_bos_token false. The
+    tokenizing call and the text call must agree, and the tokenizer's own default must add nothing
+    to the rendered text, otherwise the prompt sent would not be what the template says.
+    """
     direct = tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=True)
     if isinstance(direct, dict):
         direct = direct['input_ids']
@@ -66,9 +73,12 @@ def render(tokenizer, messages):
     by_text = tokenizer(rendered, add_special_tokens=False)['input_ids']
     if isinstance(by_text, dict):
         raise RuntimeError('tokenizer returned a dictionary')
-    if [int(x) for x in direct] != [int(x) for x in by_text]:
+    plain = [int(x) for x in direct]
+    if plain != [int(x) for x in by_text]:
         raise RuntimeError('direct and text chat tokenization differ')
-    return [int(x) for x in direct]
+    if plain != [int(x) for x in tokenizer(rendered)['input_ids']]:
+        raise RuntimeError('the tokenizer adds special tokens of its own to the rendered text')
+    return plain
 
 
 def reference_tokens(tokenizer, reference):
@@ -81,7 +91,7 @@ def identity(tokenizer):
             'eos_token': tokenizer.eos_token, 'eos_token_id': tokenizer.eos_token_id}
 
 
-def native200_rows(hy, dense, dense_name):
+def native200_rows(hy, dense):
     from mtpruning.corpus import build_prompt
     path = '%s/%s' % (plan.ROOT, plan.PANEL_FILES['native200'][0])
     plan.verified(path, plan.PANEL_FILES['native200'][1])
@@ -148,13 +158,12 @@ def main():
                    name: plan.sha256_file(HERE / name) for name in CODE}, 'arms': {}}
     rows_by_arm = {}
     for arm, spec in sorted(plan.ARMS.items()):
-        name = spec['tokenizer'].split('/')[-1]
-        directory = verified_tokenizer(name)
+        directory = verified_tokenizer(spec)
         dense = transformers.AutoTokenizer.from_pretrained(str(directory), local_files_only=True, trust_remote_code=False)
         facts = identity(dense)
         if facts['bos_token_id'] != spec['bos'] or facts['eos_token_id'] != spec['eos']:
             raise SystemExit('the tokenizer of %s does not carry the planned bos/eos: %s' % (arm, facts))
-        rows = native200_rows(hy, dense, name) + dev192_rows(hy, dense)
+        rows = native200_rows(hy, dense) + dev192_rows(hy, dense)
         for row in rows:
             if any(not 0 <= i < facts['length'] for i in row['prompt_ids']):
                 raise SystemExit('a prompt id of %s is outside its tokenizer vocabulary' % arm)
