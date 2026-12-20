@@ -141,12 +141,22 @@ def load(arm):
     return AutoModelForCausalLM.from_pretrained(p01_budget.HF[ARMS[arm]['model']], **kwargs)
 
 
+def prepare(arm, model):
+    """A base as the training path holds it. The preparation peft asks of a quantized base casts every parameter that
+    is not quantized to float32, so the layer norms of a trained 4-bit model run in float32 while those of a base
+    loaded for inference stay in float16: the two are not compared as if they were one path."""
+    from peft import prepare_model_for_kbit_training
+    if not ARMS[arm]['quantization']:
+        return model
+    return prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
+                                           gradient_checkpointing_kwargs={'use_reentrant': False})
+
+
 def lora_model(arm, model, modules):
     """The base with LoRA adapters on its attention projections, ready for gradient checkpointing."""
-    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from peft import LoraConfig, get_peft_model
     if ARMS[arm]['quantization']:
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
-                                                gradient_checkpointing_kwargs={'use_reentrant': False})
+        model = prepare(arm, model)
     else:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
         model.enable_input_require_grads()
@@ -200,6 +210,8 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
     """The whole path over one arm: checks, steps and readings; the receipt is written once."""
     import torch
     from peft import PeftModel
+    if ARMS[arm]['quantization']:
+        import bitsandbytes
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
@@ -238,10 +250,18 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
     gc.collect()
     if on_gpu:
         torch.cuda.empty_cache()
-    reloaded = PeftModel.from_pretrained(loader(), str(out / 'adapter')).eval()
+    reloaded = PeftModel.from_pretrained(prepare(arm, loader()), str(out / 'adapter')).eval()
     reload = compare(answer(reloaded, probe), trained)              # both are CPU copies
     del reloaded
     gc.collect()
+    served = None
+    if spec['quantization']:                 # the same adapters on a base loaded the way P01 loads one
+        if on_gpu:
+            torch.cuda.empty_cache()
+        plain = PeftModel.from_pretrained(loader(), str(out / 'adapter')).eval()
+        served = compare(answer(plain, probe), trained)
+        del plain
+        gc.collect()
     checks = {
         'adapters_at_zero_leave_the_base_unchanged': close(at_zero),
         'loss_finite_and_lower_after_the_steps': all(step['loss'] == step['loss'] for step in steps)
@@ -264,6 +284,7 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
                         'quantization': spec['quantization'], 'load_seconds': load_seconds,
+                        'bitsandbytes': bitsandbytes.__version__ if spec['quantization'] else None,
                         'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None,
                         'attention_modules_wrapped': len(modules),
                         'module_suffixes': sorted({name.rsplit('.', 1)[-1] for name in modules})},
@@ -274,6 +295,7 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
                  'row_ids': [row['id'] for row in rows]},
         'checks': checks, 'failed_checks': sorted(k for k, v in checks.items() if not v),
         'at_zero': at_zero, 'off': off, 'on': on, 'reload': reload,
+        'reload_under_the_inference_preparation': served,
         'steps': steps, 'loss_after_on_the_training_batch': loss_after,
         'actual_training_updates': len(steps), 'actual_training_tokens': len(steps) * supervised,
         'frozen_before': frozen_before, 'frozen_after': frozen_after,

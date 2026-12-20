@@ -262,7 +262,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     gc.collect()
     if on_gpu:
         torch.cuda.empty_cache()
-    reloaded = PeftModel.from_pretrained(loader(), str(chosen)).eval()
+    reloaded = PeftModel.from_pretrained(p02_path.prepare(MODELS[model], loader()), str(chosen)).eval()
     reload = p02_path.compare(p02_path.answer(reloaded, p02_path.tensors(probe, pad, device)), trained)
     del reloaded
     gc.collect()

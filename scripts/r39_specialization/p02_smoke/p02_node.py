@@ -22,7 +22,7 @@ import common  # noqa: E402
 NODE = 'P02'
 ARMS_OF = {'hy-mt3-1.8b': 'hf18-fp16', 'hy-mt3-7b': 'hf7-nf4'}
 KEYS = ('status', 'failed_checks', 'checks', 'recipe', 'environment', 'steps', 'at_zero', 'off', 'on', 'reload',
-        'loss_after_on_the_training_batch', 'actual_training_updates', 'actual_training_tokens', 'wall_seconds',
+        'reload_under_the_inference_preparation', 'bitsandbytes', 'loss_after_on_the_training_batch', 'actual_training_updates', 'actual_training_tokens', 'wall_seconds',
         'frozen_before', 'frozen_after')
 
 
@@ -44,7 +44,7 @@ def assemble(reasons=None):
         path = common.RESULTS / NODE / ('%s.worker_receipt.json' % arm)
         if path.is_file():
             receipt = common.read_json(path)
-            models[model] = dict({key: receipt[key] for key in KEYS}, arm=arm, meaning=receipt['meaning'],
+            models[model] = dict({key: receipt[key] for key in KEYS if key in receipt}, arm=arm, meaning=receipt['meaning'],
                                  ready=receipt['status'] == 'USABLE', data=receipt.get('data'),
                                  worker_receipt={'file': path.name, 'sha256': common.sha256_file(path)})
         else:
