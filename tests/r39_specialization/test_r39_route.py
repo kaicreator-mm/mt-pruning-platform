@@ -60,16 +60,45 @@ class Routes(unittest.TestCase):
             self.assertEqual(value['dependencies']['K01']['status'], 'BLOCKED')
             self.assertEqual(len(digest), 64)
             value, _ = build('L02')
-            self.assertEqual((value['status'], value['dependencies']['L01']['status']), ('SKIPPED_CONDITION', 'NOT_RUN'))
+            self.assertEqual(value['status'], 'WAITING')
+            self.assertFalse((results / 'L02' / 'receipt.json').exists())
+            put('L01', 'PASS')
+            self.assertEqual(build('L02')[0]['detail'], 'CE_ONLY')
+            put('L01', 'COMPLETE_NEGATIVE')
+            self.assertEqual(build('L02')[0]['status'], 'SKIPPED_CONDITION')
+
+    def test_positive_routes_do_not_write_terminal_receipts(self):
+        with Tree():
+            for node in ('K01', 'L01', 'Q01'):
+                put(node, 'PASS')
+            for node in ('K02', 'K03', 'L02', 'Q02'):
+                value, digest = build(node)
+                self.assertEqual(value['status'], 'READY')
+                self.assertIsNone(digest)
+            put('F01', 'FAILED_TECHNICAL', usable18=False)
+            self.assertEqual(build('K02')[0]['failed_on'], 'F01')
+
+    def test_historical_unreached_loop_keeps_selection_pending(self):
+        with Tree():
+            self.assertEqual(build('X01')[0]['status'], 'WAITING')
+            from unittest.mock import patch
+            with patch('admission.admitted', side_effect=RuntimeError('no fit')):
+                self.assertEqual(build('L01')[0]['status'], 'WAITING')
+            with patch('admission.admitted', return_value=([1, 2], 'review')):
+                self.assertEqual(build('L01')[0]['status'], 'READY')
 
     def test_x01_keeps_the_bases_without_a_new_candidate_and_passes_one_through(self):
         with Tree() as results:
             put('F01', 'COMPLETE_NEGATIVE', new_candidate=False)
             put('F02', 'COMPLETE_NEGATIVE', new_candidate=False)
+            for name in ('K02', 'K03', 'L02'):
+                put(name, 'SKIPPED_CONDITION')
             (results / 'E02' / 'receipt.json').unlink(missing_ok=True)      # E02 not reached in this tree
+            self.assertEqual(build('X01')[0]['status'], 'WAITING')
+            put('E02', 'COMPLETE_NEGATIVE', new_candidate=False)
             value, _ = build('X01')
             self.assertEqual((value['status'], value['passed'], value['new_qualification_closed']), ('COMPLETE_NEGATIVE', [], True))
-            self.assertEqual(value['candidates']['E02']['status'], 'NOT_RUN')
+            self.assertEqual(value['candidates']['E02']['status'], 'COMPLETE_NEGATIVE')
             self.assertEqual(build('Q01')[0]['status'], 'SKIPPED_CONDITION')
             self.assertEqual(build('Q02')[0]['failed_on'], 'Q01')
 

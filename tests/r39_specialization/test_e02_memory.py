@@ -320,11 +320,11 @@ class Node(unittest.TestCase):
         import e02_node
         import f01_node
 
-        def mark(key, direction, screen, base, candidate):
-            return {'key': key * 64, 'direction': direction, 'screen': screen, 'base': base, 'candidate': candidate}
-
-        marks = [mark('a', 'zh-my', True, 'minor', 'correct'), mark('b', 'my-zh', True, 'correct', 'correct'),
-                 mark('c', 'zh-my', False, 'correct', 'correct'), mark('d', 'my-zh', False, 'minor', 'minor')]
+        import test_f01_sft
+        patcher = test_f01_sft.mock.patch.object(f01_node, 'evidence', test_f01_sft.fixture_evidence)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        marks = test_f01_sft.complete_marks()
         with tempfile.TemporaryDirectory() as tmp:
             root, original = Path(tmp), common.RESULTS
             common.RESULTS = root / 'results'
@@ -353,8 +353,9 @@ class Node(unittest.TestCase):
         self.assertEqual(arms['shuffled']['status'], 'COMPLETE_NEGATIVE')         # a reading could not have saved it
         self.assertNotIn('classes_not_read', arms['shuffled'])
         self.assertEqual([text[:11] for text in unread['not_proven'] if 'classes were not read' in text], ['run-memory:'])
-        self.assertEqual((read['status'], read['new_candidate'], read['usable_start']['candidate']), ('PASS', True, 'run-memory'))
-        self.assertEqual(read['gain_attributed_to_the_memory'], True)
+        self.assertEqual((read['status'], read['new_candidate'], read['usable_start']['candidate']), ('BLOCKED', False, None))
+        self.assertIsNone(read['gain_attributed_to_the_memory'])
+        self.assertIn('hint', read['unread_or_missing_controls'])
         self.assertEqual(read['candidates'][0]['status'], 'PASS')
         self.assertEqual(read['candidates'][0]['plan']['gate'], {'full_dev192': 'as F01'})     # read under the name of the plan
         self.assertEqual(len(digest), 64)

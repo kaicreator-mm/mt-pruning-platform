@@ -12,6 +12,7 @@ start of this capacity; when none does, the original 1.8B stays the usable start
 is kept as evidence.
 """
 import argparse
+import re
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ for _p in (NODES, NODES / 'p01_baseline', HERE):
         sys.path.insert(0, str(_p))
 
 import common  # noqa: E402
+import f01_gate  # noqa: E402
 import p01_budget  # noqa: E402
 
 NODE = 'F01'
@@ -65,12 +67,12 @@ def semantic(marks):
 
 def passes(table):
     rows = [v for v in table.values() if v.get('rows')]
-    return bool(rows) and all(v['new_major'] <= 1 for v in rows)
+    return len(rows) == 2 and sum(v['new_major'] for v in rows) <= 1
 
 
 def passes_full(table):
     rows = [v for v in table.values() if v.get('rows')]
-    if not rows:
+    if len(rows) != 2:
         return False
     repaired = sum(v['repaired'] for v in rows)
     broken = sum(v['broken'] for v in rows)
@@ -78,15 +80,74 @@ def passes_full(table):
         v['candidate']['correct'] >= v['base']['correct'] for v in rows) and repaired - broken >= 1
 
 
-def decide(gate, marks):
-    """(status, screen, full): a set has passed only when both its steps were read and passed."""
+def panel_index(records):
+    index = {}
+    for row in records:
+        key = row['key']
+        if (not re.fullmatch('[0-9a-f]{64}', key) or key in index
+                or row['direction'] not in common.DIRECTIONS or type(row['screen']) is not bool):
+            raise RuntimeError('invalid dev record identity')
+        index[key] = (row['direction'], row['screen'])
+    for d in common.DIRECTIONS:
+        members = [screen for direction, screen in index.values() if direction == d]
+        if len(members) != 96 or sum(members) != 32:
+            raise RuntimeError('expected 32 SCREEN and 96 full rows in each direction')
+    return index
+
+
+def decide(gate, marks, records=None):
     mechanical = gate['mechanical']
+    if any(type(mechanical.get(k)) is not bool for k in ('screen_64', 'full_dev192')):
+        return 'BLOCKED', False, False
+    if not all(mechanical[k] for k in ('screen_64', 'full_dev192')):
+        return 'COMPLETE_NEGATIVE', False, False
+    if not marks or records is None:
+        return 'BLOCKED', False, False
+    try:
+        if panel_index(marks) != panel_index(records) or any(
+                row[arm] not in CLASSES for row in marks for arm in ('base', 'candidate')):
+            return 'BLOCKED', False, False
+    except (RuntimeError, KeyError, TypeError):
+        return 'BLOCKED', False, False
     classes = semantic(marks)
-    screen = mechanical['screen_64'] and bool(classes and classes.get('screen') and passes(classes['screen']))
-    if not screen:
-        return 'COMPLETE_NEGATIVE', screen, False
-    full = mechanical['full_dev192'] and bool(classes and classes.get('all') and passes_full(classes['all']))
+    screen = passes(classes['screen'])
+    full = screen and passes_full(classes['all'])
     return ('PASS' if full else 'COMPLETE_NEGATIVE'), screen, full
+
+
+def evidence(run_dir, node, train, plan, run, gate, marks_file, variant):
+    """Recompute the gate on the exact two outputs before accepting marks."""
+    base_path = Path(plan['base']['baseline_records'])
+    candidate_path = Path(run_dir) / 'records.json'
+    plan_path = common.RESULTS / node / train['plan']['file']
+    before = common.sha256_file(base_path)
+    after = common.sha256_file(candidate_path)
+    if (common.sha256_file(plan_path) != train['plan']['sha256']
+            or before != plan['base']['baseline_records_sha256'] or before != gate['base']['sha256']
+            or after != run['records']['sha256'] or after != gate['candidate']['sha256']
+            or run['budget']['sha256'] != plan['base']['baseline_budget_sha256']
+            or run['arm'] != plan['base']['arm'] or run['status'] != 'RUN_COMPLETE'
+            or run.get('variant') != ('e02-' + variant if node == 'E02' else 'candidate')):
+        raise RuntimeError('mismatched plan, worker or paired record hashes')
+    base, rows = map(f01_gate.records, (base_path, candidate_path))
+    if panel_index(base) != panel_index(rows):
+        raise RuntimeError('dev panel mismatch')
+    replay = f01_gate.gate(base, rows, node == 'E02' and variant == 'hint',
+                           data_root='/home/cc/.cache/mt-pruning/r39-r1-data')
+    if any(replay[k] != gate.get(k) for k in replay):
+        raise RuntimeError('gate replay mismatch')
+    marks = []
+    if marks_file:
+        envelope = common.read_json(marks_file)
+        if (not isinstance(envelope, dict) or envelope.get('base_sha256') != before
+                or envelope.get('candidate_sha256') != after
+                or envelope.get('marks_sha256') != common.sha(common.canonical(envelope['marks']))):
+            raise RuntimeError('marks are not bound to this pair')
+        marks = envelope['marks']
+        if panel_index(marks) != panel_index(base) or any(
+                row[arm] not in CLASSES for row in marks for arm in ('base', 'candidate')):
+            raise RuntimeError('invalid marks or panel')
+    return base, marks
 
 
 def steps(gate, marks):
@@ -118,17 +179,15 @@ def separate(results):
     return out
 
 
-def candidate(run_dir, train_dir, marks_path=None, node=NODE):
+def candidate(run_dir, train_dir, marks_path=None, node=NODE, variant=None):
     """What one candidate did: its training, its run on dev192, its gate and, where read, the classes."""
     train = common.read_json(Path(train_dir) / 'train_receipt.json')
     run = common.read_json(Path(run_dir) / 'worker_receipt.json')
     gate = common.read_json(Path(run_dir) / 'gate.json')
     plan = common.read_json(common.RESULTS / node / train['plan']['file'])
     marks_file = Path(marks_path) if marks_path else None
-    marks = common.read_json(marks_file) if marks_file and marks_file.is_file() else []
-    if any(len(m['key']) != 64 for m in marks):
-        raise RuntimeError('a mark does not name a row by the sha256 of its record')
-    status, screen, full = decide(gate, marks)
+    panel, marks = evidence(run_dir, node, train, plan, run, gate, marks_file, variant)
+    status, screen, full = decide(gate, marks, panel)
     return {
         'name': Path(run_dir).name, 'status': status, 'screen_passed': screen, 'full_dev192_passed': full,
         'plan': {'file': train['plan']['file'], 'sha256': train['plan']['sha256'],
@@ -137,7 +196,7 @@ def candidate(run_dir, train_dir, marks_path=None, node=NODE):
         'training': {k: train[k] for k in TRAINING},
         'candidate_run': {'records': run['records'], 'tables': run['tables'], 'speed': run['speed'], 'adapter': run['adapter'],
                           'budget_sha256': run['budget']['sha256'], 'decoding': run['decoding']},
-        'gate': {'mechanical': gate['mechanical'], 'steps': steps(gate, marks), 'failed_readings': gate.get('failed_readings'),
+        'gate': {'gate_sha256': common.sha256_file(Path(run_dir) / 'gate.json'), 'mechanical': gate['mechanical'], 'steps': steps(gate, marks), 'failed_readings': gate.get('failed_readings'),
                  'sets': gate['sets'], 'bootstrap': gate['bootstrap'], 'base': gate.get('base'), 'candidate': gate.get('candidate'),
                  'pairing': gate.get('pairing')},
         'semantic': {'marks_file': marks_file.name if marks else None, 'sha256': common.sha256_file(marks_file) if marks else None,
@@ -149,14 +208,15 @@ def run(runs, trains, marks=(), out_name='receipt.json', node=NODE, capacity=CAP
         runs_without_candidate=RUNS_WITHOUT_A_CANDIDATE, code=CODE):
     """The receipt over every candidate in the order tried; the first that passed is the usable start.
     F02 writes its receipt with the 7B and its own runs that produced no candidate."""
-    if len(runs) != len(trains):
+    if not runs or len(runs) != len(trains):
         raise RuntimeError('%d runs against %d training directories' % (len(runs), len(trains)))
     written = dict(item.split('=', 1) for item in marks)
     results = [candidate(run_dir, train_dir, written.get(Path(run_dir).name), node) for run_dir, train_dir in zip(runs, trains)]
     chosen = next((c for c in results if c['status'] == 'PASS'), None)
     unread = [c['name'] for c in results if not c['semantic']['read']]
     value = {
-        'node': node, 'title': common.node(node)['title'], 'status': 'PASS' if chosen else 'COMPLETE_NEGATIVE',
+        'node': node, 'title': common.node(node)['title'], 'status': 'PASS' if chosen else
+        'BLOCKED' if any(c['status'] == 'BLOCKED' for c in results) else 'COMPLETE_NEGATIVE',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(code),
         'host': common.host_facts(),

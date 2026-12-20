@@ -31,6 +31,7 @@ for _p in (NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
         sys.path.insert(0, str(_p))
 
 import p01_budget  # noqa: E402
+import admission  # noqa: E402
 import common  # noqa: E402
 import p02_path  # noqa: E402
 
@@ -60,9 +61,17 @@ def sft_rows(data_root, model=MODEL):
         if digest != receipt['snapshot'][name]['sha256']:
             raise RuntimeError('D03 output changed since its receipt: %s' % name)
         facts[name] = digest
+    accepted, facts['sft_review_sha256'] = admission.admitted(data_root, 'sft')
+    allowed = {row['id'] for row in accepted}
+    if {row['direction'] for row in accepted} != set(common.DIRECTIONS):
+        raise RuntimeError('both directions require admitted SFT fit rows')
     tokens = {row['id']: row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[1])}
     rows = []
     for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[0]):
+        if row['state'] != 'IN_DATASET' or row['role'] == 'dev_probe':
+            continue
+        if row['role'] == 'fit' and row['id'] not in allowed:
+            continue
         if row['kind'] == 'pair' and row['track'] in p01_budget.SFT_TRACKS and row['role'] in ROLES and row['id'] in tokens:
             token = tokens[row['id']]
             prompt, response = token['prompt_ids'], token['response_ids']

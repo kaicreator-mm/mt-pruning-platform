@@ -142,7 +142,9 @@ def main():
     marks = bind(Path(args.lines).read_text(encoding='utf-8').splitlines(), args.base, args.candidate,
                  args.data_root, args.blind)
     path = common.RESULTS / args.node / args.out
-    digest = common.write_new(path, marks)
+    digest = common.write_new(path, {'base_sha256': common.sha256_file(args.base),
+                                    'candidate_sha256': common.sha256_file(args.candidate),
+                                    'marks_sha256': common.sha(common.canonical(marks)), 'marks': marks})
     print(json.dumps({'marks': len(marks), 'screen': sum(m['screen'] for m in marks), 'file': path.name, 'sha256': digest}))
     return 0
 

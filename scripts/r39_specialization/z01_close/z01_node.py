@@ -133,12 +133,14 @@ def build(history=None, status=None):
     skipped = [n for n, e in nodes.items() if e['status'] == 'SKIPPED_CONDITION']
     failed = [n for n, e in nodes.items() if e['status'] == 'FAILED_TECHNICAL']
     not_run = [n for n, e in nodes.items() if e['status'] == 'NOT_RUN']
+    unresolved = [n for n, e in nodes.items() if n != NODE and e['status'] not in common.TERMINAL]
     lease = lease_resources(history) if history else None
     held = common.read_json(status) if status else None
     released = bool(held) and held.get('lease') is None
     return {
         'node': NODE, 'title': common.node(NODE)['title'],
-        'status': 'PASS' if not missing else 'FAILED_TECHNICAL',
+        'status': 'FAILED_TECHNICAL' if missing else 'BLOCKED' if unresolved else 'PASS',
+        'unresolved': unresolved, 'all_terminal': not unresolved,
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(CODE), 'host': common.host_facts(),
         'nodes': nodes,

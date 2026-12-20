@@ -11,8 +11,8 @@ surface form, one ACCEPT, one REJECT and one ABSTAIN per gating family, two vari
 minimal pair), the spans (every aligned, affected or visible span occurs in its text) and the
 labels. The mechanical checks of common.py run on every pair.
 
-Candidates and trainable records are counted apart: a candidate is every valid row, a trainable
-record is a pair without a recorded doubt and without a mechanical fail. Gemini kept generating
+Structural checks do not confer semantic admission. A structurally eligible
+record is a candidate for review. Gemini kept generating
 after the snapshot; the later files are listed as what they are and are not part of this snapshot,
 which is never rewritten.
 
@@ -212,7 +212,7 @@ def run(data_root, out_name, snapshot_name, with_drive=True):
                                                         'ISOLATED_MECHANICAL_REVIEW', 'GATING_CASE', 'FAILED') if by_state[s]}
         flags[track] = dict(sorted(flag_count.items()))
         candidates[track] = {'candidates': len(rows), 'families': len({r['family_id'] for r in rows}),
-                             'trainable_pairs': sum(by_state['QUALIFIED_CANDIDATE'].values()),
+                             'structural_pairs': sum(by_state['QUALIFIED_CANDIDATE'].values()), 'trainable_pairs': 0,
                              'gating_cases': sum(by_state['GATING_CASE'].values()),
                              'uncertain': sum(r['self_check'] == 'UNCERTAIN' for r in rows),
                              'directions': dict(Counter(r['direction'] for r in rows))}
@@ -233,11 +233,13 @@ def run(data_root, out_name, snapshot_name, with_drive=True):
     for track in sorted(TRACK_KEYS):
         digest, count = d01.write_jsonl_new(out / ('items-%s.jsonl' % track), items[track])
         outputs['items-%s.jsonl' % track] = {'sha256': digest, 'rows': count}
-    trainable = sum(c['trainable_pairs'] for c in candidates.values())
-    passed = (not not_ok and not problems and not inside_families and not duplicated and trainable > 0
+    structural = sum(c['structural_pairs'] for c in candidates.values())
+    passed = (not not_ok and not problems and not inside_families and not duplicated and structural > 0
               and all(all(v.values()) for v in agrees.values()))
     receipt = {
-        'node': NODE, 'title': common.node(NODE)['title'], 'status': 'PASS' if passed else 'FAILED_TECHNICAL',
+        'node': NODE, 'title': common.node(NODE)['title'], 'status': 'BLOCKED' if passed else 'FAILED_TECHNICAL',
+        'structure_passed': passed, 'semantic_review': 'PENDING',
+        'resume_point': 'publish a snapshot-bound semantic subset through admission.py',
         'recorded_at': common.now(), 'operator': OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['common.py', 'd01_recover.py', 'd02_import.py']), 'host': common.host_facts(),
         'data_root': str(data_root),
@@ -257,13 +259,13 @@ def run(data_root, out_name, snapshot_name, with_drive=True):
         'tracks': {t: {'declared': declared[t], 'actual': candidates[t], 'declared_agrees': agrees[t],
                        'states': states[t], 'flags': flags[t]} for t in sorted(TRACK_KEYS)},
         'totals': {'candidates': sum(c['candidates'] for c in candidates.values()),
-                   'trainable_pairs': trainable, 'gating_cases': sum(c['gating_cases'] for c in candidates.values()),
+                   'structural_pairs': structural, 'trainable_pairs': 0, 'gating_cases': sum(c['gating_cases'] for c in candidates.values()),
                    'uncertain': sum(c['uncertain'] for c in candidates.values())},
         'later_files_not_in_this_snapshot': later,
         'snapshot_output': outputs,
         'meaning': {
             'candidate': 'a valid row of the snapshot',
-            'trainable_pair': 'a pair with self_check PASS and no mechanical fail; fidelity not reviewed',
+            'structural_pair': 'a pair with self_check PASS and no mechanical fail; fidelity not reviewed',
             'GATING_CASE': 'a B4 row: gating data with its label; never a training pair in this batch',
             'later_files': 'files generated after the snapshot: a later snapshot would have to be frozen '
                            'and checked the same way before any use',

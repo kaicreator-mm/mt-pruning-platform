@@ -3,7 +3,7 @@ needs transformers (the venv of P02).
 
   python -I -B scripts/r39_specialization/d03_build.py --data-root DIR [--out NAME] [--snapshot NAME]
 
-The qualified candidates of D01 and the trainable records of D02 are pooled by the use the plan
+The structural candidates of D01 and D02 are pooled by the use the plan
 gives them (SFT, Loop, Engram), grouped (one group never crosses fit, cal and dev_probe),
 deduplicated and split by group. A group joins what belongs together: a record or sense family, a
 unified lineage group of the reviews, the entity lineage of the E4 dictionary, the same entity, the
@@ -416,12 +416,14 @@ def run(data_root, out_name, snapshot_name):
         and control['queries'] > 0 and control['found'] == control['queries'] \
         and all(f['assistant_turn_is_target_then_eos'] for f in facts.values())
     receipt = {
-        'node': NODE, 'title': common.node(NODE)['title'], 'status': 'PASS' if passed else 'FAILED_TECHNICAL',
+        'node': NODE, 'title': common.node(NODE)['title'], 'status': 'BLOCKED' if passed else 'FAILED_TECHNICAL',
+        'structure_passed': passed, 'semantic_review': 'PENDING',
+        'resume_point': 'use admission.py to verify a purpose-specific semantic review',
         'recorded_at': common.now(), 'operator': OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['common.py', 'd01_recover.py', 'd03_build.py']), 'host': common.host_facts(),
         'data_root': str(data_root), 'inputs': inputs, 'protection': protection,
         'pools': {pool: list(tracks) for pool, tracks in POOLS.items()}, 'seed': SEED, 'split_of_1000': list(SPLIT),
-        'roles': {'fit': 'trained on', 'cal': 'chooses the checkpoint and the settings',
+        'roles': {'fit': 'candidate for review, no training admission', 'cal': 'chooses the checkpoint and the settings',
                   'dev_probe': 'the dev split of this dataset, frozen here; not the registered panel dev192'},
         'near_duplicate_rule': 'normalized character trigram Jaccard >= %.2f, the rule of R7 (textutil)' % common.NEAR_DUPLICATE_JACCARD,
         'summary': summary, 'removals': removals, 'sft_fit': fit, 'self_checks': {'faults': faults},
@@ -433,7 +435,7 @@ def run(data_root, out_name, snapshot_name):
                        'Owner decision and lists it under what does not flow back; the rows are in the isolation '
                        'index, so their cal and dev_probe roles stay protected'],
         'not_proven': [
-            'Fidelity of any row: the pools hold what D01 and D02 called qualified and trainable.',
+            'Fidelity of any row: only structural candidates enter the pools.',
             'Semantic grouping beyond the recorded families, lineage groups, entities and the near-duplicate rule.',
             'No independent evaluation set was built: Q01 has none until one is constructed, isolated and sealed.',
         ],

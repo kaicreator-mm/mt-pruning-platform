@@ -87,6 +87,7 @@ class Plan(unittest.TestCase):
 
 
 class Receipt(unittest.TestCase):
+    @test_f01_sft.mock.patch.object(f01_node, 'evidence', test_f01_sft.fixture_evidence)
     def test_the_receipt_of_f02_is_written_for_the_7b(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, original = Path(tmp), common.RESULTS

@@ -43,6 +43,24 @@ def reading(candidate):
     return out
 
 
+def attribution(by_arm):
+    # A failed or unread control is not evidence that memory repairs more translations.
+    if set(by_arm) != set(ARMS) or any(not c['semantic']['read'] or c.get('status') in ('BLOCKED', 'FAILED_TECHNICAL')
+                                       for c in by_arm.values()):
+        return None
+    if len({c['gate']['base']['sha256'] for c in by_arm.values()}) != 1:
+        raise RuntimeError('different E02 control bases')
+    real = by_arm['memory']['semantic']['sets']['all']
+    for name in ('shuffled', 'adapter', 'hint'):
+        other = by_arm[name]['semantic']['sets']['all']
+        if (any(real[d]['candidate']['correct'] < other[d]['candidate']['correct']
+                or real[d]['candidate']['major'] > other[d]['candidate']['major']
+                for d in common.DIRECTIONS)
+                or sum(real[d]['net_repairs'] - other[d]['net_repairs'] for d in common.DIRECTIONS) <= 0):
+            return False
+    return True
+
+
 def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
     plan = common.read_json(common.RESULTS / NODE / 'plan.json')
     written = dict(item.split('=', 1) for item in marks)
@@ -51,7 +69,7 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
     for arm in ARMS:
         if arm in runs:
             run_dir = runs[arm]
-            candidate = f01_node.candidate(run_dir, trains[arm] or run_dir, written.get(Path(run_dir).name), NODE)
+            candidate = f01_node.candidate(run_dir, trains[arm] or run_dir, written.get(Path(run_dir).name), NODE, variant=arm)
             results.append(dict(candidate, arm=arm))
     for c in results:
         # an arm that passed both mechanical steps and was not read is not negative: its classes are missing. An arm that
@@ -63,14 +81,15 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
         raise RuntimeError('the run of the real memory is missing')
     training = common.read_json(Path(memory_train) / 'train_receipt.json')
     gates = training['functional_gates']
-    qualified = sorted(g['name'] for g in gates) == sorted(e02_memory.FUNCTIONAL) and not training['functional_failed'] \
+    qualified = sorted(g['name'] for g in gates) == sorted(e02_memory.FUNCTIONAL) and all(g['ok'] is True for g in gates) and not training['functional_failed'] \
         and training['checks']['reload_reproduces_the_trained_answers'] and training['checks']['base_not_moved']
     real = next(c for c in results if c['arm'] == 'memory')
     by_arm = {c['arm']: c for c in results}
     reached = [arm for arm in ('shuffled', 'adapter', 'hint') if arm in by_arm and by_arm[arm]['full_dev192_passed']]
-    status = 'PASS' if real['status'] == 'PASS' and qualified else \
-        'FAILED_TECHNICAL' if not qualified else \
-        'BLOCKED' if real['status'] == 'BLOCKED' else 'COMPLETE_NEGATIVE'
+    gain = attribution(by_arm) if qualified and real['status'] == 'PASS' else None
+    status = real['status'] if qualified else 'FAILED_TECHNICAL'
+    if status == 'PASS' and gain is not True:
+        status = 'BLOCKED' if gain is None else 'COMPLETE_NEGATIVE'
     value = {
         'node': NODE, 'title': common.node(NODE)['title'], 'status': status,
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
@@ -89,12 +108,15 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
         'real_memory': {'name': real['name'], 'status': real['status'], 'screen_passed': real['screen_passed'],
                         'full_dev192_passed': real['full_dev192_passed']},
         'controls_reaching_the_full_gate': reached,
-        'gain_attributed_to_the_memory': (real['status'] == 'PASS' and not reached) if real['status'] == 'PASS' else None,
+        'memory_development_status': real['status'],
+        'gain_attributed_to_the_memory': gain,
+        'unread_or_missing_controls': [n for n in ARMS[1:] if n not in by_arm or not by_arm[n]['semantic']['read']],
         'usable_start': {'model': 'Hy-MT3-1.8B', 'candidate': real['name'] if status == 'PASS' else None,
                          'meaning': ('the memory of %s on the HF weights' % real['name']) if status == 'PASS' else
                                     'the original Hy-MT3-1.8B: %s' % (
                                         'the memory did not pass its functional gates' if not qualified else
                                         'the classes of the real memory were not read' if real['status'] == 'BLOCKED' else
+                                        'memory has no established gain against all controls' if real['status'] == 'PASS' else
                                         'the real memory did not pass the development gate; every arm is kept as evidence')},
         'usable18': True, 'new_candidate': status == 'PASS',
         'not_proven': [

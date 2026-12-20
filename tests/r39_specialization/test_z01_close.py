@@ -61,6 +61,9 @@ class Close(unittest.TestCase):
             value = z01_node.build(None, None)
         order = common.order()
         self.assertEqual(list(value['nodes']), order)
+        self.assertIn('L01', value['unresolved'])
+        self.assertFalse(value['all_terminal'])
+        self.assertEqual(value['status'], 'BLOCKED')
         counted = [n for kind in KINDS for n in value['counts'][kind]]
         self.assertEqual(sorted(counted), sorted(n for n in order if n != 'Z01'))
         self.assertEqual((value['nodes']['Z01']['status'], value['nodes']['Z01']['receipt_sha256']), ('CLOSING', None))

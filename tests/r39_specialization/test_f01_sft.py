@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -192,7 +193,7 @@ class Gate(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             f01_gate.gate(arm(6, REF), other)
 
-    def test_a_row_with_a_block_after_the_user_text_is_paired_by_its_digest_only_when_asked(self):
+    def test_hint_requires_a_complete_independent_reconstruction(self):
         base, candidate = arm(12, REF), arm(12, REF)
         for n in (0, 3, 6):
             candidate[n].update(prompt_ids=[1, 2, 9, 9, 3],
@@ -201,20 +202,27 @@ class Gate(unittest.TestCase):
         candidate[3]['budget'] = 200                                     # the block leaves less room, never more
         with self.assertRaisesRegex(RuntimeError, 'same rows, prompts and budgets'):
             f01_gate.gate(base, candidate)
-        value = f01_gate.gate(base, candidate, appended=True)
+        with self.assertRaises(RuntimeError):
+            f01_gate.gate(base, candidate, appended=True)
+        expected = {b['key']: (b['prompt_ids'], b['budget'], c['prompt_ids'], c['budget'], c.get('hint'))
+                    for b, c in zip(base, candidate)}
+        patcher = mock.patch.object(f01_gate, 'rebuilt_hints', return_value=expected)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        value = f01_gate.gate(base, candidate, appended=True, data_root='dummy')
         self.assertEqual(value['mechanical'], {'screen_64': True, 'full_dev192': True})
         self.assertEqual(tuple(value['pairing'][k] for k in ('rows_with_a_block', 'tokens_added', 'budgets_lowered', 'hints')),
                          (3, 6, 1, 3))
         for fault in ('another prompt', 'a larger budget', 'a token count that does not match'):
             wrong = json.loads(json.dumps(candidate))
             if fault == 'another prompt':
-                wrong[0]['hint']['base_prompt_sha256'] = 'f' * 64
+                wrong[0]['prompt_ids'][0] = 99
             elif fault == 'a larger budget':
                 wrong[3]['budget'] = 301
             else:
                 wrong[6]['hint']['appended_tokens'] = 3
             with self.assertRaisesRegex(RuntimeError, 'same rows, prompts and budgets'):
-                f01_gate.gate(base, wrong, appended=True)
+                f01_gate.gate(base, wrong, appended=True, data_root='dummy')
 
     def test_an_arm_against_itself_is_zero_everywhere_and_passes(self):
         records = arm(24, REF)
@@ -288,17 +296,31 @@ class Semantic(unittest.TestCase):
 
     def test_the_screen_set_tolerates_one_new_major_and_the_full_set_none(self):
         gate = {'mechanical': {'screen_64': True, 'full_dev192': True}}
-        one = [mark(1, 'zh-my', True, 'correct', 'major')] + [mark(n, 'zh-my', True, 'correct', 'correct') for n in range(2, 30)]
-        one += [mark(n, 'my-zh', True, 'correct', 'correct') for n in range(30, 60)]
-        self.assertEqual(f01_node.decide(gate, one), ('COMPLETE_NEGATIVE', True, False))      # a new major on dev192
-        repaired = [mark(1, 'zh-my', True, 'minor', 'correct')] + one[1:]
-        self.assertEqual(f01_node.decide(gate, repaired), ('PASS', True, True))
-        self.assertEqual(f01_node.decide({'mechanical': {'screen_64': False, 'full_dev192': True}}, repaired),
-                         ('COMPLETE_NEGATIVE', False, False))
-        self.assertEqual(f01_node.decide(gate, []), ('COMPLETE_NEGATIVE', False, False))
+        repaired = complete_marks()
+        one = [dict(repaired[0], base='correct', candidate='major')] + repaired[1:]
+        self.assertEqual(f01_node.decide(gate, one, repaired), ('COMPLETE_NEGATIVE', True, False))
+        two = [one[0], dict(one[1], candidate='major')] + one[2:]
+        self.assertEqual(f01_node.decide(gate, two, repaired), ('COMPLETE_NEGATIVE', False, False))
+        self.assertEqual(f01_node.decide(gate, repaired, repaired), ('PASS', True, True))
+        for wrong in ([], repaired[:1], repaired[:-1], [repaired[0]] * 192,
+                      [dict(repaired[0], key='a' * 64)] + repaired[1:],
+                      [dict(repaired[0], screen=False)] + repaired[1:],
+                      [dict(repaired[0], direction='my-zh')] + repaired[1:],
+                      [dict(repaired[0], candidate='?')] + repaired[1:]):
+            self.assertEqual(f01_node.decide(gate, wrong, repaired)[0], 'BLOCKED')
 
 
-SRC = '\u1000\u1001 source'
+def complete_marks():
+    return [dict(key='%064x' % i, direction=common.DIRECTIONS[i % 2], screen=i < 64,
+                 base='minor' if i == 0 else 'correct', candidate='correct') for i in range(192)]
+
+
+def fixture_evidence(run_dir, node, train, plan, run, gate, marks_file, variant):
+    # Receipt formatting tests have synthetic workers. Real hash and gate replay are tested separately.
+    return complete_marks(), common.read_json(marks_file) if marks_file else []
+
+
+SRC = 'ကခ source'
 
 
 class Read(unittest.TestCase):
@@ -397,12 +419,9 @@ class Receipt(unittest.TestCase):
             common.write_new(root / (name + '-marks.json'), marks)
         return run, train
 
+    @mock.patch.object(f01_node, 'evidence', fixture_evidence)
     def test_the_receipt_names_the_first_candidate_that_passed(self):
-        def mark(key, direction, screen, base, candidate):
-            return {'key': key * 64, 'direction': direction, 'screen': screen, 'base': base, 'candidate': candidate}
-
-        marks = [mark('a', 'zh-my', True, 'minor', 'correct'), mark('b', 'my-zh', True, 'correct', 'correct'),
-                 mark('c', 'zh-my', False, 'correct', 'correct'), mark('d', 'my-zh', False, 'minor', 'minor')]
+        marks = complete_marks()
         with tempfile.TemporaryDirectory() as tmp:
             root, original = Path(tmp), common.RESULTS
             common.RESULTS = root / 'results'

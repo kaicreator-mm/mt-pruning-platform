@@ -34,6 +34,7 @@ for _p in (NODES, HERE.parent / 'p01_baseline', REPO):
         sys.path.insert(0, str(_p))
 
 import p01_budget  # noqa: E402  the HF directories, the operator
+import admission  # noqa: E402
 import common  # noqa: E402
 
 NODE = 'P02'
@@ -58,12 +59,16 @@ def fit_rows(data_root, model):
         if digest != receipt['snapshot'][name]['sha256']:
             raise RuntimeError('D03 output changed since its receipt: %s' % name)
         facts[name] = digest
+    accepted, facts['sft_review_sha256'] = admission.admitted(data_root, 'sft')
+    allowed = {row['id'] for row in accepted}
+    if {row['direction'] for row in accepted} != set(common.DIRECTIONS):
+        raise RuntimeError('both directions require admitted SFT fit rows')
     tokens = {row['id']: row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[1])}
     chosen = []
     for direction in common.DIRECTIONS:
         pairs = [row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[0])
                  if row['kind'] == 'pair' and row['track'] in p01_budget.SFT_TRACKS and row['role'] == 'fit'
-                 and row['direction'] == direction and row['id'] in tokens]
+                 and row['direction'] == direction and row['id'] in tokens and row['id'] in allowed]
         pairs = [row for row in pairs
                  if len(tokens[row['id']]['prompt_ids']) + len(tokens[row['id']]['response_ids']) <= LORA['max_sequence']]
         for row in sorted(pairs, key=lambda r: r['id'])[:LORA['rows_per_direction']]:
@@ -71,6 +76,8 @@ def fit_rows(data_root, model):
             chosen.append({'id': row['id'], 'direction': direction, 'track': row['track'],
                            'input_ids': token['prompt_ids'] + token['response_ids'],
                            'labels': [-100] * len(token['prompt_ids']) + list(token['response_ids'])})
+    if len(chosen) != len(common.DIRECTIONS) * LORA['rows_per_direction']:
+        raise RuntimeError('not enough admitted rows within the smoke budget')
     return chosen, facts
 
 

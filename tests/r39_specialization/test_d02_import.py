@@ -143,10 +143,11 @@ class Snapshot(unittest.TestCase):
             receipt, digest = d02.run(self.root, 'receipt.json', 'd02', with_drive=False)
         finally:
             common.WAVE01, common.RESULTS = original, original_results
-        self.assertEqual(receipt['status'], 'PASS')
+        self.assertEqual(receipt['status'], 'BLOCKED')
+        self.assertEqual(receipt['totals']['structural_pairs'], 9)
         self.assertEqual(receipt['identity']['files'], {'VERIFIED': 6})
         self.assertEqual((receipt['totals']['candidates'], receipt['totals']['trainable_pairs'],
-                          receipt['totals']['gating_cases']), (12, 9, 3))
+                          receipt['totals']['gating_cases']), (12, 0, 3))
         self.assertEqual(len(receipt['later_files_not_in_this_snapshot']), 1)
         self.assertEqual(receipt['row_problems'], {})
         self.assertTrue(all(all(v.values()) for v in [t['declared_agrees'] for t in receipt['tracks'].values()]))

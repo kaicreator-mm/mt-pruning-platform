@@ -34,7 +34,10 @@ def receipt(node):
     path = common.RESULTS / node / 'receipt.json'
     if not path.is_file():
         return None, None
-    return common.read_json(path), common.sha256_file(path)
+    value = common.read_json(path)
+    if value.get('node') != node:
+        raise RuntimeError('receipt node mismatch: ' + node)
+    return value, common.sha256_file(path)
 
 
 def head(node):
@@ -84,15 +87,47 @@ def select():
     return value, common.write_new(common.RESULTS / 'X01' / 'receipt.json', value)
 
 
+def pending(node, state, detail):
+    # Scheduling decisions are never written as terminal receipts.
+    return {'node': node, 'status': state, 'detail': detail, 'run': False}, None
+
+
 def build(node):
+    parents = dag()[1][node]['after_terminal']
+    deps = {name: receipt(name)[0] for name in parents}
+    waiting = [name for name, rec in deps.items() if not rec or rec.get('status') not in common.TERMINAL]
+    if waiting:
+        return pending(node, 'WAITING', 'nonterminal dependencies: ' + ','.join(waiting))
     if node == 'X01':
+        # A historical skip caused by a missing dependency must not close a new round.
+        for name in ('L02', 'K02', 'K03'):
+            for parent, bound in deps[name].get('dependencies', {}).items():
+                current, digest = receipt(parent)
+                if not current or current.get('status') not in common.TERMINAL or digest != bound.get('receipt_sha256'):
+                    return pending(node, 'WAITING', 'stale route: ' + name)
         return select()
-    if node == 'K02':
-        return skipped(node, 'K01', 'K01 is BLOCKED: no teacher set is admitted for training')
-    if node == 'K03':
-        return skipped(node, 'K01', 'K01 is BLOCKED: no teacher set is admitted for training')
+    if node in ('K02', 'K03'):
+        model, flag = ('F01', 'usable18') if node == 'K02' else ('F02', 'usable7')
+        if deps['K01']['status'] != 'PASS':
+            return skipped(node, 'K01', 'no admitted teacher set')
+        if deps[model].get(flag) is not True:
+            return skipped(node, model, 'no usable model')
+        return pending(node, 'READY', 'matched-source distillation and reference control')
+    if node == 'L01':
+        if deps['F01'].get('usable18') is not True:
+            return skipped(node, 'F01', 'no usable 1.8B start')
+        if deps['D03']['status'] != 'PASS':
+            return skipped(node, 'D03', 'no D03 structure')
+        import admission
+        try:
+            rows, pin = admission.admitted(admission.ROOT, 'loop')
+        except (RuntimeError, OSError, KeyError, ValueError) as error:
+            return pending(node, 'WAITING', str(error))
+        return pending(node, 'READY', {'pairs': len(rows) // 2, 'review_sha256': pin})
     if node == 'L02':
-        return skipped(node, 'L01', 'L01 has no terminal state in this round: the Loop structure was not qualified')
+        if deps['L01']['status'] != 'PASS':
+            return skipped(node, 'L01', 'structure did not qualify')
+        return pending(node, 'READY', 'matched teacher' if deps['K01']['status'] == 'PASS' else 'CE_ONLY')
     x01, _ = receipt('X01')
     if node == 'Q01':
         if x01 and x01['status'] == 'PASS':
@@ -104,17 +139,19 @@ def build(node):
             return value, common.write_new(common.RESULTS / node / 'receipt.json', value)
         return skipped(node, 'X01', 'X01 is not PASS: there is no candidate to evaluate independently')
     if node == 'Q02':
+        if deps['Q01']['status'] == 'PASS':
+            return pending(node, 'READY', 'native qualification')
         return skipped(node, 'Q01', 'Q01 did not pass: no candidate was frozen for a native export')
     raise SystemExit('%s is not routed by this module' % node)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('node', choices=('X01', 'Q01', 'Q02', 'K02', 'K03', 'L02'))
+    parser.add_argument('node', choices=('X01', 'Q01', 'Q02', 'K02', 'K03', 'L01', 'L02'))
     args = parser.parse_args()
     value, digest = build(args.node)
     print(json.dumps({'node': args.node, 'status': value['status'], 'failed_on': value.get('failed_on'),
-                      'passed': value.get('passed'), 'sha256': digest}, ensure_ascii=False))
+                      'detail': value.get('detail'), 'passed': value.get('passed'), 'sha256': digest}, ensure_ascii=False))
     return 0
 
 

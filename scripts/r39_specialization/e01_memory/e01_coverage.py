@@ -36,6 +36,7 @@ for _p in (NODES, NODES / 'p01_baseline'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import admission  # noqa: E402
 import common  # noqa: E402
 import p01_budget  # noqa: E402
 
@@ -59,7 +60,8 @@ def r8():
     if name not in sys.modules:
         mine = sys.modules.pop('common', None)
         mine and sys.modules.__setitem__('r39_specialization_common', mine)
-        front = [str(_p) for _p in (HERE, NODES / 'p01_baseline', NODES) if str(_p) in sys.path]
+        own = {str(p) for p in (HERE, NODES / 'p01_baseline', NODES)}
+        front = [p for p in sys.path if p in own]
         for _p in front:
             sys.path.remove(_p)
         for name_ in ('r38_r8', 'r38_r6_1', 'r38_r6/b01', 'r38_r5/b01', 'r38_r4/l02'):     # the R8 module puts these in front itself
@@ -69,6 +71,9 @@ def r8():
             spec = importlib.util.spec_from_file_location(name, SCRIPTS / 'r38_r8' / 'n01' / 'coverage.py')
             sys.modules[name] = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(sys.modules[name])
+        except Exception:
+            sys.modules.pop(name, None)
+            raise
         finally:
             if mine is not None:
                 sys.modules['common'] = mine
@@ -425,11 +430,14 @@ def main():
                           'open_directions': value['open_directions'], 'sha256': digest}, ensure_ascii=False))
         return 0
     rows, rows_sha = d03_rows(args.data_root)
-    split, digest, apart = groups(rows)
+    accepted, pin = admission.admitted(args.data_root, 'index')
+    allowed = {row['id'] for row in accepted}
+    split, digest, apart = groups([r for r in rows if r['role'] != 'fit' or r['id'] in allowed])
     segment = dense()
     if args.command == 'fit':
         report = fit(args.raw, split, digest, rows_sha, args.code_commit,
                      common.sha256_file(Path(p01_budget.HF['hy-mt3-1.8b']) / 'tokenizer.json'), segment)
+        report['index_review_sha256'] = pin
         written = common.write_new(common.RESULTS / NODE / 'fit.json', report)
         print(json.dumps({'node': NODE, 'fit': written, 'cal': {d: {k: (v['chosen']['entries'], v['chosen']['advantage'], v['closed_on_cal'])
                                                                       for k, v in table.items()} for d, table in report['cal'].items()}}, ensure_ascii=False))

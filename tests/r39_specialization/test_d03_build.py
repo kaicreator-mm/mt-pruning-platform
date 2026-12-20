@@ -336,7 +336,8 @@ class Node(unittest.TestCase):
                 d03.run(self.data, 'receipt-2.json', 'd03')
         finally:
             d03.load_tokenizers, d03.protected_texts = original
-        self.assertEqual(receipt['status'], 'PASS')
+        self.assertEqual(receipt['status'], 'BLOCKED')
+        self.assertTrue(receipt['structure_passed'])
         self.assertEqual(receipt['removals']['isolation_control'], {'queries': 1, 'found': 1})
         self.assertEqual(receipt['self_checks'], {'faults': []})
         self.assertGreater(receipt['sft_fit']['zh-my']['pairs'], 0)
@@ -351,7 +352,7 @@ class Node(unittest.TestCase):
                          receipt['sft_fit']['zh-my']['pairs'])
         self.assertTrue((self.data / 'd03' / 'tokens-fake.jsonl').exists())
         self.assertEqual(common.sha256_file(common.RESULTS / 'D03' / 'receipt.json'), digest)
-        self.assertEqual(common.read_json(common.RESULTS / 'D03' / 'receipt.json')['status'], 'PASS')
+        self.assertEqual(common.read_json(common.RESULTS / 'D03' / 'receipt.json')['status'], 'BLOCKED')
 
 
 if __name__ == '__main__':

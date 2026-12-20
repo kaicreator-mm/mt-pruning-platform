@@ -24,6 +24,7 @@ for _p in (HERE, NODES, NODES / 'p01_baseline', NODES / 'e01_memory', NODES / 'f
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import admission  # noqa: E402
 import common  # noqa: E402
 import e01_coverage  # noqa: E402
 import e02_memory  # noqa: E402
@@ -173,6 +174,9 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
             'code_sha256': common.code_sha256(CODE)}
     recipe = plan['recipe']
     if rows is None:
+        _, pin = admission.admitted(data_root, 'index')
+        if common.read_json(common.RESULTS / 'E01' / 'fit.json').get('index_review_sha256') != pin:
+            raise RuntimeError('E01 index lacks its matching semantic admission')
         rows, facts = f01_train.sft_rows(data_root, e02_memory.MODEL)
         if facts != plan['data']['inputs']:
             raise RuntimeError('the dataset is not the one the plan registered')

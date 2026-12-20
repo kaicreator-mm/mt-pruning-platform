@@ -40,7 +40,9 @@ GATES = {
                  'loss of the last ten steps is under that of the first',
     'reload': 'the saved memory on a freshly loaded base reproduces the answers of the trained memory',
 }
-RULE = ('E02 passes when the real memory passes the seven functional gates and the development gate on dev192 '
+RULE = ('Candidate adoption also requires complete paired readings for all three controls, more net repairs '
+        'than each, and no directional loss of correct count or increase in major count. '
+        'The real memory must pass the seven functional gates and the development gate on dev192 '
         '(the mechanical step and the blind semantic step, the gate of F01) against the 1.8B base of P01. The '
         'controls are read beside it and do not lower the bar: the same memory with its vectors passed along among '
         'the keys says whether a gain needs the right key, the adapter of equal parameter count without memory says '

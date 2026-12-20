@@ -12,7 +12,7 @@ The mechanical step of the gate is decided here; the classes correct, minor and 
 author only for a candidate that passes it. Raw text stays in the record files on the V100.
 
 A candidate that carries a block after the user text of some rows (the hint arm of E02) is gated with
---appended: such a row is paired by the digest of the base prompt and the tokens the block added, and
+--appended: reconstruct every token and budget from the registered index and panel. Then
 the gate writes what the blocks did under `pairing`. The readings are the same.
 """
 import argparse
@@ -56,6 +56,8 @@ def paired(base, candidate):
     """Rows by key present in both files, and the keys that are not."""
     left = {row['key']: row for row in base}
     right = {row['key']: row for row in candidate}
+    if len(left) != len(base) or len(right) != len(candidate):
+        raise RuntimeError('duplicate record key')
     common_keys = sorted(set(left) & set(right))
     return [(left[k], right[k]) for k in common_keys], sorted(set(left) ^ set(right))
 
@@ -123,26 +125,59 @@ def prompt_digest(ids):
     return hashlib.sha256(json.dumps([int(x) for x in ids], separators=(',', ':')).encode()).hexdigest()
 
 
-def same_decoding(base, candidate, appended=False):
-    """The rows were asked the same thing under the same budget: prompts and budgets agree. With `appended`
-    (a candidate that carries a block after the user text of some rows), such a row names instead the
-    digest of the prompt it was built from and the tokens the block added; the block never raises a budget."""
-    keys = {row['key']: row for row in candidate}
-    if not appended:
-        return all(keys[row['key']]['prompt_ids'] == row['prompt_ids'] and keys[row['key']]['budget'] == row['budget']
-                   for row in base if row['key'] in keys)
+def rebuilt_hints(data_root):
+    """Rebuild from the pinned dev panel, address and template, never from candidate hits."""
+    sys.path.insert(0, str(NODES / 'e02_engram'))
+    from e02_candidate import e02_memory, e01_coverage, p01_hf, p01_budget
+    from transformers import AutoTokenizer
 
-    def agrees(row):
-        other = keys.get(row['key'])
-        if other is None:
+    plan = common.read_json(common.RESULTS / 'E02' / 'plan.json')
+    fit = common.read_json(common.RESULTS / 'E01' / 'fit.json')
+    keys, tables = e02_memory.address(fit, plan['index']['raw_dir'])
+    if e02_memory.address_facts(keys)['sha256'] != plan['index']['address']['sha256']:
+        raise RuntimeError('wrong E01 address')
+    panel, _ = p01_budget.dev192(data_root)
+    model = e02_memory.MODEL
+    tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[model], local_files_only=True)
+    prepared, sha, _ = p01_hf.prompts(tokenizer, panel, model)
+    if sha != plan['base']['baseline_budget_sha256']:
+        raise RuntimeError('wrong budget')
+    segment, expected = e01_coverage.dense(), {}
+    for row, original in zip(prepared, panel, strict=True):
+        source = original['source']
+        user, text, ids = e02_memory.prompt(tokenizer, row['direction'], source)
+        if ids != row['prompt_ids']:
+            raise RuntimeError('base template mismatch')
+        row['hits'], _ = e02_memory.hits(text, ids, source, row['direction'], tables, segment, tokenizer)
+        hint = None
+        if row['hits']:
+            block, count, omitted = e02_memory.hint_of(row, keys, decode=lambda t: tokenizer.decode([int(t)]).strip())
+            content = user + '\n\n<retrieval_data>\n' + block + '\n</retrieval_data>'
+            out = tokenizer.apply_chat_template([{'role': 'user', 'content': content}],
+                                                add_generation_prompt=True, tokenize=True)
+            ids = out if isinstance(out, list) else out['input_ids']
+            hint = {'base_prompt_sha256': prompt_digest(row['prompt_ids']), 'hints': count, 'omitted': omitted,
+                    'appended_tokens': len(ids) - len(row['prompt_ids']), 'budget_before': row['budget']}
+        expected[row['key']] = (row['prompt_ids'], row['budget'], ids,
+                                min(row['budget'], p01_budget.CONTEXT - len(ids)), hint)
+    return expected
+
+
+def same_decoding(base, candidate, appended=False, *, expected=None):
+    keys = {row['key']: row for row in candidate}
+    if len(keys) != len(candidate) or len(keys) != len(base) or set(keys) != {r['key'] for r in base}:
+        return False
+    if appended and (not expected or set(expected) != set(keys)):
+        return False
+    for row in base:
+        other = keys[row['key']]
+        if any(row.get(k) != other.get(k) for k in ('direction', 'family', 'source_sha256', 'text_reference', 'screen')):
             return False
-        if other['prompt_ids'] == row['prompt_ids']:
-            return other['budget'] == row['budget']
-        hint = other.get('hint') or {}
-        return (hint.get('base_prompt_sha256') == prompt_digest(row['prompt_ids'])
-                and len(other['prompt_ids']) == len(row['prompt_ids']) + hint['appended_tokens']
-                and other['budget'] <= row['budget'])
-    return all(agrees(row) for row in base)
+        want = (row['prompt_ids'], row['budget'], row['prompt_ids'], row['budget'], None)
+        got = (row['prompt_ids'], row['budget'], other['prompt_ids'], other['budget'], other.get('hint'))
+        if got != (expected[row['key']] if appended else want) or other['budget'] <= 0:
+            return False
+    return True
 
 
 def appended_facts(base, candidate):
@@ -184,9 +219,10 @@ def failed(sets):
     return out
 
 
-def gate(base_records, candidate_records, appended=False):
+def gate(base_records, candidate_records, appended=False, *, data_root=None):
     pairs, unpaired = paired(base_records, candidate_records)
-    if unpaired or not same_decoding(base_records, candidate_records, appended):
+    expected = rebuilt_hints(data_root) if appended and data_root else None
+    if unpaired or not same_decoding(base_records, candidate_records, appended, expected=expected):
         raise RuntimeError('the two runs do not cover the same rows, prompts and budgets: %d unpaired' % len(unpaired))
     sets = {}
     for name, chosen in (('screen', [p for p in pairs if p[0]['screen']]), ('all', pairs)):
@@ -205,11 +241,14 @@ def main():
     parser.add_argument('--base', required=True)
     parser.add_argument('--candidate', required=True)
     parser.add_argument('--out', required=True)
-    parser.add_argument('--appended', action='store_true',
-                        help='the candidate carries a block after the user text of some rows (the hint arm of E02): '
-                             'such a row is paired by the digest of the base prompt and the tokens the block added')
+    parser.add_argument('--appended', action='store_true', help='rebuild the E02 hint control from the frozen index')
+    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
-    value = gate(records(args.base), records(args.candidate), args.appended)
+    if args.appended:
+        worker = common.read_json(Path(args.candidate).with_name('worker_receipt.json'))
+        if worker.get('variant') != 'e02-hint' or worker['records']['sha256'] != common.sha256_file(args.candidate):
+            raise RuntimeError('appended mode requires an E02 hint worker')
+    value = gate(records(args.base), records(args.candidate), args.appended, data_root=args.data_root)
     for name in ('base', 'candidate'):
         value[name] = {'file': Path(getattr(args, name)).name, 'sha256': common.sha256_file(getattr(args, name))}
     digest = common.write_new(args.out, value)
