@@ -89,7 +89,7 @@ def attention_modules(model):
     names = []
     for name, module in model.named_modules():
         weight = getattr(module, 'weight', None)
-        if name.rsplit('.', 1)[-1] in ATTENTION and weight is not None and getattr(weight, 'dim', 0) == 2:
+        if name.rsplit('.', 1)[-1] in ATTENTION and weight is not None and callable(getattr(weight, 'dim', None)) and weight.dim() == 2:
             names.append(name)
     return sorted(names)
 

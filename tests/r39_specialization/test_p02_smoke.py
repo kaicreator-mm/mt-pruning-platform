@@ -59,7 +59,7 @@ class WithTorch(unittest.TestCase):
         self.assertEqual((facts['max_abs'], facts['same_argmax'], facts['positions']), (0.0, 4, 4))
         self.assertTrue(smoke.close(facts))
         moved = left.clone()
-        moved[0, 0] = torch.tensor([0.0, 0.005])
+        moved[0, 0] = torch.tensor([1.005, 0.0])
         self.assertTrue(smoke.close(smoke.compare(moved, left)))
         flipped = left.clone()
         flipped[0, 0] = torch.tensor([0.0, 2.0])
