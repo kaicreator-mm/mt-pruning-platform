@@ -63,13 +63,15 @@ def cached(model, **inputs):
 
 def by_hand(attention, states, cos, sin):
     """Keys and values of an attention as its forward makes them, from the states it was given."""
+    import torch
     from transformers.models.hunyuan_v1_dense.modeling_hunyuan_v1_dense import apply_rotary_pos_emb
     batch, length = states.shape[0], states.shape[1]
     heads, dim = attention.k_proj.out_features // attention.head_dim, attention.head_dim
-    keys = attention.k_proj(states).view(batch, length, heads, dim).transpose(1, 2)
-    queries = attention.q_proj(states).view(batch, length, -1, dim).transpose(1, 2)
-    _, keys = apply_rotary_pos_emb(queries, keys, cos, sin)
-    return attention.key_layernorm(keys), attention.v_proj(states).view(batch, length, heads, dim).transpose(1, 2)
+    with torch.inference_mode():                          # the states were read under inference
+        keys = attention.k_proj(states).view(batch, length, heads, dim).transpose(1, 2)
+        queries = attention.q_proj(states).view(batch, length, -1, dim).transpose(1, 2)
+        _, keys = apply_rotary_pos_emb(queries, keys, cos, sin)
+        return attention.key_layernorm(keys), attention.v_proj(states).view(batch, length, heads, dim).transpose(1, 2)
 
 
 def visits(model, block, ids, own):
