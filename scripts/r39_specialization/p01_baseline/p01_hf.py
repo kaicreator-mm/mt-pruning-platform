@@ -196,7 +196,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         handle.write(records_bytes)
     receipt = {
         'node': NODE, 'part': 'hf_baseline', 'arm': arm, 'meaning': ARMS[arm]['meaning'],
-        'variant': 'candidate' if adapter else 'base',
+        'variant': 'candidate' if (adapter or loop) else 'base',      # a run with a Loop state on is a candidate too
         'adapter': ({'path': str(adapter), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(adapter).iterdir()) if f.is_file()}}
                     if adapter else None),
         'loop': ({'path': str(loop), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(loop).iterdir()) if f.is_file()}}
