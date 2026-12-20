@@ -1,0 +1,20 @@
+experiment_id: "r39-r1-k03-skipped-20261220"
+hypothesis: "K128与已有合格教师数据，对齐SFT对照，重点修复中译缅长度与复杂句错误。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "1c78ba183520f73f873401af88e3ce0d8f2fe7ae"
+model_identity: "none run"
+data_identity: "none read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the route is recorded as it was: K01 PASS, F02 usable 7B start (dependencies: F02 COMPLETE_NEGATIVE; K01 BLOCKED)"
+negative_findings:
+  - "K03 did not run: K01 is BLOCKED: no teacher set is admitted for training"
+root_cause: "K01 did not pass"
+remaining_uncertainty: "双向开发门通过方候选。"
+resource_usage: "no GPU, no lease"
+reuse_value: "scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped, with the dependency it failed on"
+next_action: "a teacher set admitted for training (the resume point of K01), then the 7B under the development gate"
+scope: "R39_DENSE_R1_K03_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT"

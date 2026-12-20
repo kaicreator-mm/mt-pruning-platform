@@ -1,0 +1,24 @@
+experiment_id: "r39-r1-k01-teachers-20261220"
+hypothesis: "复用获准历史多教师译文，另按需要对fit源句以原始K128与合格7B（可用时）生成。用参考事实过滤及统一评分；教师禁止接触评价。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; docs/research/r39-data/inventory.json 389f902b3bad, its distillation section"
+code_commit: "b857a72fd4a1c129895c3775dae97b74687ebd4d"
+model_identity: "K128: GGUF 5c19d11ce191 (18236702240 bytes); the dense 7B: the runtime P01 qualified; nothing was run"
+data_identity: "the inventory only: 3400 train and 600 dev candidates over 1620 and 1699 train source rows (zh-my and my-zh); no candidate text and no source sentence was opened"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the teachers are identified from the records: the four-teacher acceptance of Wave01 (folder 1529XHbmXZUke8WJ0ldKAfUe1MiNEldFJ), the original K128, the dense 7B"
+  - "the speeds are known: K128 34.5 seconds a row over 192 rows, the 7B 6.36 seconds a row over 192 rows"
+negative_findings:
+  - "the historical candidates are CANDIDATE_PREPARATION_ONLY_NOT_TRAINING_ADMITTED: ACCEPT_SCOPED_QWEN4_MAX_4000_CANDIDATE_DELIVERY_HOLD_TRAINING"
+  - "the hold R00 bound: #95 (R38-R2-A02) is OPEN: the Myanmar corpus, grouping and evaluation contract is on HOLD; PROJECT_OVERRIDES: \"A02 #95 live HOLD, zero expansion; no fresh/final/native200/#13/teacher authority by migration\""
+  - "no teacher set was generated: about 5.2 hours with the 7B or 28.4 hours with K128 for the 2971 fit sources"
+  - "the filtering with the reference facts and the unified score, and the same-source control, were not built"
+root_cause: "a teacher set admitted for training: the historical candidates are on a delivery hold (#95, R38-R2-A02, no teacher authority by migration), and no new set was generated"
+remaining_uncertainty: "anything about the quality of the historical candidates: they were not opened; that the 7B would be a better teacher than the references of the fit pairs"
+resource_usage: "CPU only; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/k01_teacher/k01_node.py reads the teacher candidates, the holds and the speeds from what the repository records, without opening a candidate"
+next_action: "to open the line: a resumable generation of the 2971 fit sources with the 7B base on the V100 under the lease (about 5.2 hours, in batches of at most 180 minutes; the generation path is the one of the P01 worker and of the F02 candidate module, the driver over the fit sources is not written), then the filtering with the reference facts and the unified score, the same-source control, and K02 and K03"
+scope: "R39_DENSE_R1_K01_TEACHER_CANDIDATES_BLOCKED_NOT_A_TRAINING_ADMISSION"

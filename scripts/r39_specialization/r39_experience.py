@@ -611,7 +611,7 @@ def k01(receipt, attempts):
     historical = teachers['historical_four_teacher']
     return {
         'experiment_id': 'r39-r1-k01-teachers-20261220',
-        'hypothesis': receipt['work'],
+        'hypothesis': common.node('K01')['work'],
         'historical_basis': BASIS + '; docs/research/r39-data/inventory.json %s, its distillation section'
                             % historical['inventory']['sha256'][:12],
         'code_commit': receipt['code_commit'],
