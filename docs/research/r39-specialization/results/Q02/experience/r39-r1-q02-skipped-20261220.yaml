@@ -1,0 +1,20 @@
+experiment_id: "r39-r1-q02-skipped-20261220"
+hypothesis: "精确候选导出Q4/Q8 GGUF；LoRA合并、Engram侧车及Loop逻辑需单列。原生无支持时保持研究结果，不能宣称可部署。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "af4e944bc8a53f0a3c1a3afdb25a771e9078dfc3"
+model_identity: "none run"
+data_identity: "none read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the route is recorded as it was: all dependencies PASS (dependencies: Q01 SKIPPED_CONDITION)"
+negative_findings:
+  - "Q02 did not run: Q01 did not pass: no candidate was frozen for a native export"
+root_cause: "Q01 did not pass"
+remaining_uncertainty: "重载及同前缀OFF等价、实际双向质量、累计文件字节、显存、tok/s、每句耗时和截断。"
+resource_usage: "no GPU, no lease"
+reuse_value: "scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped, with the dependency it failed on"
+next_action: "Q01 first; then the export of the frozen candidate to Q4 and Q8 GGUF, with the merge, the sidecar and the logical loop listed apart"
+scope: "R39_DENSE_R1_Q02_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT"

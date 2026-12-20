@@ -1,0 +1,20 @@
+experiment_id: "r39-r1-x01-selection-20261220"
+hypothesis: "7B与1.8B分开选择。仅一个合格项直接传递；多个时验证最有价值的一个互补组合，确保同一基座，特别检查记忆/LoRA/Loop负交互。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "af4e944bc8a53f0a3c1a3afdb25a771e9078dfc3"
+model_identity: "the bases of P01; the candidates as their receipts name them"
+data_identity: "none read beyond the receipts of the candidate nodes"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none new"
+actual_generation: "none"
+positive_findings:
+  - "the candidates as their receipts end: E02 COMPLETE_NEGATIVE; F01 COMPLETE_NEGATIVE; F02 COMPLETE_NEGATIVE; K02 SKIPPED_CONDITION; K03 SKIPPED_CONDITION; L02 SKIPPED_CONDITION"
+negative_findings:
+  - "no new candidate passed the full development gate: the bases stay and the later qualification is closed"
+root_cause: "no candidate passed both steps of the development gate on dev192"
+remaining_uncertainty: "若无新候选保留基座并关闭后续新资格；禁止以交叉熵或代理质量晋级。"
+resource_usage: "CPU only; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/r39_route.py selects among the candidate nodes by receipt and never on a cross-entropy or a proxy"
+next_action: "no new candidate passed the full development gate: the bases stay and the later qualification is closed"
+scope: "R39_DENSE_R1_X01_SELECTION_NOT_AN_INDEPENDENT_QUALIFICATION"

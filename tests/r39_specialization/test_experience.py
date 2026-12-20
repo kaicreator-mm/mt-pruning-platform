@@ -45,9 +45,12 @@ class Records(unittest.TestCase):
         try:
             finished = [node for node in experience.RECORDS if (original / node / 'receipt.json').is_file()]
             self.assertTrue({'R00', 'D01', 'D02', 'D03', 'P02'} <= set(finished))
-            for node in finished:                      # a builder waits for the receipt of its node
+            for node in finished:                      # the receipts of the round, and a registered plan where a node has one
                 (common.RESULTS / node).mkdir()
                 (common.RESULTS / node / 'receipt.json').write_bytes((original / node / 'receipt.json').read_bytes())
+                if (original / node / 'plan.json').is_file():
+                    (common.RESULTS / node / 'plan.json').write_bytes((original / node / 'plan.json').read_bytes())
+            for node in finished:                      # a builder waits for the receipt of its node
                 record, path, digest = experience.write(node)
                 self.assertEqual(experience.missing(record), [])
                 self.assertEqual(common.sha256_file(path), digest)
