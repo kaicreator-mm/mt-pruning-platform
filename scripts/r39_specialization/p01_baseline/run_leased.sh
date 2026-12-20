@@ -26,7 +26,7 @@ attempt=0
 while :; do
   "$L" run --holder zcode:builder-i152 --project mt-pruning-platform --batch "r39-r1-p01-$ARM-v$VERSION" \
     --kind gpu --max-minutes "$MINUTES" --unit "mt-r39r1-lease-p01-$ARM-v$VERSION" -- \
-    "$PY" -I -B "$W/scripts/r39_specialization/p01_baseline/hf_baseline.py" "${ARGS[@]}"
+    "$PY" -I -B "$W/scripts/r39_specialization/p01_baseline/p01_hf.py" "${ARGS[@]}"
   rc=$?
   if [ "$rc" -eq 0 ]; then log "r39-r1-p01-$ARM-v$VERSION terminal"; exit 0; fi
   if [ "$rc" -eq 75 ] && [ "$attempt" -lt 120 ]; then attempt=$((attempt + 1)); log "lease busy ($attempt)"; sleep 60; continue; fi

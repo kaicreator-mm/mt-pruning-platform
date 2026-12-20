@@ -1,6 +1,6 @@
 """P01: the generation budget of a row, registered before any generation. CPU; needs transformers.
 
-  python -I -B scripts/r39_specialization/p01_baseline/budget.py [--data-root DIR] [--out NAME]
+  python -I -B scripts/r39_specialization/p01_baseline/p01_budget.py [--data-root DIR] [--out NAME]
 
 The cap of R39-D01 came from the tokens of the reference translation (plus 48, at most 384), and the
 7B hit it on 27 of the 96 zh-my rows of dev192. The budget here is a function of the source alone:
@@ -136,7 +136,7 @@ def register(data_root, out_name='budget.json'):
     value = {
         'node': NODE, 'part': PART, 'status': 'REGISTERED_BEFORE_GENERATION', 'recorded_at': common.now(),
         'operator': OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['p01_baseline/budget.py']), 'host': common.host_facts(),
+        'code_sha256': common.code_sha256(['p01_baseline/p01_budget.py']), 'host': common.host_facts(),
         'rule': RULE, 'base': BASE, 'ceiling': CEILING, 'context': CONTEXT, 'slope_factor': SLOPE_FACTOR,
         'slope_derivation': 'twice the largest ratio of translation tokens to source tokens over the SFT fit pairs '
                             'of D03 (FT, B2, B6 with the role fit), rounded up and at least 1; source tokens are '

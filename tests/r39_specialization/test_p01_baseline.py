@@ -11,13 +11,13 @@ for _p in (HERE.parents[1], NODES, NODES / 'p01_baseline', HERE.parents[1] / 'sc
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import baseline  # noqa: E402
-import budget  # noqa: E402
+import p01_scores  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
-import hf_baseline  # noqa: E402
+import p01_hf  # noqa: E402
 import l02_eval  # noqa: E402
-import node  # noqa: E402
-import identity  # noqa: E402
+import p01_node  # noqa: E402
+import p01_identity  # noqa: E402
 
 REF = 'အပြင်မှာ မိုးဖွဲဖွဲ စရွာနေပြီ၊ အပြင်ထွက်ရင် ထီးယူသွားဖို့ နော်။'
 OUT = 'အပြင်မှာ မိုးဖွဲဖွဲ စရွာနေပြီ၊ အပြင်ထွက်ရင် ထီးယူသွားပါ။'
@@ -28,36 +28,36 @@ def record(key, direction='zh-my', text=OUT, reference=REF, screen=False, **chan
            'prompt_tokens': 50, 'new_tokens': 21, 'finish': 'eos', 'end_token': 120020, 'prefill_s': 0.05,
            'decode_s': 2.0, 'wall_s': 2.1}
     row.update(changes)
-    return baseline.score(row, reference)
+    return p01_scores.score(row, reference)
 
 
 class Budget(unittest.TestCase):
     def test_the_slope_is_twice_the_largest_ratio_and_covers_every_fit_pair(self):
-        k, largest = budget.slope([6, 19, 50, 90], [94, 161, 456, 825])
+        k, largest = p01_budget.slope([6, 19, 50, 90], [94, 161, 456, 825])
         self.assertEqual((k, round(largest, 2)), (32, 15.67))
-        self.assertEqual(budget.slope([], [])[0], 1)
-        self.assertEqual(budget.slope([62, 192, 425], [5, 17, 34])[0], 1)
+        self.assertEqual(p01_budget.slope([], [])[0], 1)
+        self.assertEqual(p01_budget.slope([62, 192, 425], [5, 17, 34])[0], 1)
         for source, target in zip([6, 19, 50, 90], [94, 161, 456, 825]):
-            self.assertLessEqual(target, budget.budget(source, k))
+            self.assertLessEqual(target, p01_budget.budget(source, k))
 
     def test_the_budget_has_a_base_a_slope_and_a_ceiling(self):
-        self.assertEqual(budget.budget(0, 32), budget.BASE)
-        self.assertEqual(budget.budget(13, 32), 64 + 416)
-        self.assertEqual(budget.budget(1000, 32), budget.CEILING)
-        self.assertEqual(budget.quantile([1, 2, 3, 4], 0.5), 2)
-        self.assertIsNone(budget.quantile([], 0.5))
+        self.assertEqual(p01_budget.budget(0, 32), p01_budget.BASE)
+        self.assertEqual(p01_budget.budget(13, 32), 64 + 416)
+        self.assertEqual(p01_budget.budget(1000, 32), p01_budget.CEILING)
+        self.assertEqual(p01_budget.quantile([1, 2, 3, 4], 0.5), 2)
+        self.assertIsNone(p01_budget.quantile([], 0.5))
 
 
 class Flags(unittest.TestCase):
     def test_backticks_and_stuck_words(self):
-        self.assertTrue(baseline.wrapped_in_backticks('`译文`'))
-        self.assertFalse(baseline.wrapped_in_backticks('``'))
-        self.assertFalse(baseline.wrapped_in_backticks('译文'))
-        self.assertEqual(baseline.longest_run('abc de ကျွန်တော် ရန်ကုန်'), 9)
+        self.assertTrue(p01_scores.wrapped_in_backticks('`译文`'))
+        self.assertFalse(p01_scores.wrapped_in_backticks('``'))
+        self.assertFalse(p01_scores.wrapped_in_backticks('译文'))
+        self.assertEqual(p01_scores.longest_run('abc de ကျွန်တော် ရန်ကုန်'), 9)
         run_of = 'က' * 30
-        self.assertTrue(baseline.stuck_words('a ' + run_of, 'က ခ ဂ'))
-        self.assertFalse(baseline.stuck_words('a ' + run_of, run_of))
-        self.assertFalse(baseline.stuck_words('a ' + 'က' * 16, 'က ခ'))
+        self.assertTrue(p01_scores.stuck_words('a ' + run_of, 'က ခ ဂ'))
+        self.assertFalse(p01_scores.stuck_words('a ' + run_of, run_of))
+        self.assertFalse(p01_scores.stuck_words('a ' + 'က' * 16, 'က ခ'))
 
     def test_a_record_is_scored_against_its_reference(self):
         row = record('k1')
@@ -68,35 +68,35 @@ class Flags(unittest.TestCase):
         self.assertEqual(record('k4', direction='my-zh', text='a' * 40, reference='好了')['stuck_words'], False)
 
     def test_the_corpus_score_is_the_sentence_score_of_one_row(self):
-        statistics = baseline.segment_statistics(OUT, REF)
-        self.assertAlmostEqual(baseline.corpus_chrfpp([statistics]), l02_eval.chrfpp(OUT, REF), places=9)
-        self.assertAlmostEqual(baseline.corpus_chrfpp([statistics, statistics]), l02_eval.chrfpp(OUT, REF), places=9)
+        statistics = p01_scores.segment_statistics(OUT, REF)
+        self.assertAlmostEqual(p01_scores.corpus_chrfpp([statistics]), l02_eval.chrfpp(OUT, REF), places=9)
+        self.assertAlmostEqual(p01_scores.corpus_chrfpp([statistics, statistics]), l02_eval.chrfpp(OUT, REF), places=9)
 
     def test_how_a_row_ended(self):
-        self.assertEqual(hf_baseline.finish_of([5, 120020], 300, [120020]), ('eos', 120020))
-        self.assertEqual(hf_baseline.finish_of([5, 4] * 10, 20, [120020]), ('budget', None))
-        self.assertEqual(hf_baseline.finish_of([5], 20, [120020]), ('other', None))
-        self.assertEqual(hf_baseline.as_list([1, 2]), [1, 2])
-        self.assertEqual(hf_baseline.as_list(7), [7])
+        self.assertEqual(p01_hf.finish_of([5, 120020], 300, [120020]), ('eos', 120020))
+        self.assertEqual(p01_hf.finish_of([5, 4] * 10, 20, [120020]), ('budget', None))
+        self.assertEqual(p01_hf.finish_of([5], 20, [120020]), ('other', None))
+        self.assertEqual(p01_hf.as_list([1, 2]), [1, 2])
+        self.assertEqual(p01_hf.as_list(7), [7])
 
 
 class Tables(unittest.TestCase):
     def test_a_table_counts_scores_flags_and_speed(self):
         rows = [record('a', screen=True), record('b', text='`x`', reference='y', finish='budget', new_tokens=30, decode_s=3.0),
                 record('c', direction='my-zh', text='好了。', reference='好了。')]
-        table = baseline.table([r for r in rows if r['direction'] == 'zh-my'])
+        table = p01_scores.table([r for r in rows if r['direction'] == 'zh-my'])
         self.assertEqual((table['rows'], table['ended_by_the_end_token'], table['hit_the_budget']), (2, 1, 1))
         self.assertEqual((table['wrapped_in_backticks'], table['new_tokens']), (1, 51))
         self.assertAlmostEqual(table['decode_tokens_per_second'], (20 + 29) / 5.0)
         self.assertEqual(table['chrfpp_sentence_mean'], (rows[0]['chrfpp'] + rows[1]['chrfpp']) / 2)
-        tables = baseline.tables(rows)
+        tables = p01_scores.tables(rows)
         self.assertEqual((tables['all']['my-zh']['rows'], tables['screen']['my-zh']['rows'], tables['screen']['zh-my']['rows']), (1, 0, 1))
         self.assertEqual(tables['screen']['my-zh'], {'rows': 0})
 
 
 class Published(unittest.TestCase):
     def test_the_published_dev192_numbers_are_read_by_hash_and_native200_is_not(self):
-        before = node.published()
+        before = p01_node.published()
         d18 = before['dev192']['D18Q8']['zh-my']
         self.assertEqual((d18['rows'], d18['eos'], d18['capped'], d18['backtick_wrapped']['rows']), (96, 86, 10, 6))
         self.assertAlmostEqual(d18['chrfpp_mean'], 32.536221092369566)
@@ -129,12 +129,12 @@ def run_of(arm, rows=192):
 class Node(unittest.TestCase):
     def test_a_model_qualifies_check_by_check(self):
         identity = identity_of('hy-mt3-1.8b')
-        self.assertTrue(all(node.checks('hy-mt3-1.8b', identity, {'hf18-fp16': run_of('hf18-fp16')}).values()))
+        self.assertTrue(all(p01_node.checks('hy-mt3-1.8b', identity, {'hf18-fp16': run_of('hf18-fp16')}).values()))
         smoke = {'hf18-fp16': run_of('hf18-fp16', rows=4)}
-        self.assertIn('baseline_recorded_in_both_directions', [k for k, v in node.checks('hy-mt3-1.8b', identity, smoke).items() if not v])
+        self.assertIn('baseline_recorded_in_both_directions', [k for k, v in p01_node.checks('hy-mt3-1.8b', identity, smoke).items() if not v])
         other = identity_of('hy-mt3-1.8b', weights_status='NOT_VERIFIED')
-        self.assertFalse(node.checks('hy-mt3-1.8b', other, {})['hf_weights_verified'])
-        report = node.model_report('hy-mt3-1.8b', identity, {'hf18-fp16': run_of('hf18-fp16')}, node.published())
+        self.assertFalse(p01_node.checks('hy-mt3-1.8b', other, {})['hf_weights_verified'])
+        report = p01_node.model_report('hy-mt3-1.8b', identity, {'hf18-fp16': run_of('hf18-fp16')}, p01_node.published())
         self.assertTrue(report['qualified'])
         control = report['truncation_control']['hf18-fp16']['zh-my']
         self.assertEqual((control['native_r39_d01']['hit_the_cap'], control['hf_registered_budget']['hit_the_budget']), (10, 0))
@@ -153,7 +153,7 @@ class Node(unittest.TestCase):
             run18 = run_of('hf18-fp16')
             run18['budget']['sha256'] = common.sha256_file(common.RESULTS / 'P01' / 'budget.json')
             common.write_new(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json', run18)
-            value, digest = node.run('receipt.json', ['hf18-fp16'])
+            value, digest = p01_node.run('receipt.json', ['hf18-fp16'])
         finally:
             common.RESULTS = original
         self.assertEqual((value['status'], value['qualified_models']), ('PASS', ['hy-mt3-1.8b']))
@@ -169,11 +169,11 @@ class Identity(unittest.TestCase):
         path = Path(tmp.name) / 'f.bin'
         path.write_bytes(b'hello')
         expected = {'bytes': 5, 'sha256': common.sha(b'hello'), 'git_blob_sha1': None}
-        self.assertEqual(identity.check_file(path, expected)['status'], 'VERIFIED')
-        self.assertEqual(identity.check_file(path, dict(expected, bytes=4))['status'], 'MISMATCH')
-        blob = {'bytes': 5, 'sha256': None, 'git_blob_sha1': identity.verify_hf.blob_sha1(path)}
-        self.assertEqual(identity.check_file(path, blob)['status'], 'VERIFIED')
-        self.assertEqual(identity.check_file(Path(tmp.name) / 'missing', expected), {'status': 'MISSING'})
+        self.assertEqual(p01_identity.check_file(path, expected)['status'], 'VERIFIED')
+        self.assertEqual(p01_identity.check_file(path, dict(expected, bytes=4))['status'], 'MISMATCH')
+        blob = {'bytes': 5, 'sha256': None, 'git_blob_sha1': p01_identity.verify_hf.blob_sha1(path)}
+        self.assertEqual(p01_identity.check_file(path, blob)['status'], 'VERIFIED')
+        self.assertEqual(p01_identity.check_file(Path(tmp.name) / 'missing', expected), {'status': 'MISSING'})
         tmp.cleanup()
 
 

@@ -13,8 +13,8 @@ for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization', 
         sys.path.insert(0, str(_p))
 
 import common  # noqa: E402
-import plan  # noqa: E402
-import train  # noqa: E402
+import f01_plan  # noqa: E402
+import f01_train  # noqa: E402
 
 try:
     import torch
@@ -38,8 +38,8 @@ def synthetic_rows():
 
 class WithoutTorch(unittest.TestCase):
     def test_the_steps_hold_both_directions_in_equal_numbers(self):
-        recipe = dict(train.RECIPE, epochs=2, rows_per_direction_per_step=4, max_sequence=64)
-        steps = train.steps_of(synthetic_rows(), recipe)
+        recipe = dict(f01_train.RECIPE, epochs=2, rows_per_direction_per_step=4, max_sequence=64)
+        steps = f01_train.steps_of(synthetic_rows(), recipe)
         self.assertEqual(len(steps), 20)                               # min(40, 40) // 4 a step, two epochs
         for step in steps:
             self.assertEqual(sum(r['direction'] == 'zh-my' for r in step), 4)
@@ -47,21 +47,21 @@ class WithoutTorch(unittest.TestCase):
             self.assertTrue(all(r['role'] == 'fit' for r in step))
         zh = [step[:4] for step in steps]
         self.assertTrue(all([r['length'] for r in chunk] == sorted(r['length'] for r in chunk) for chunk in zh))
-        self.assertEqual(train.steps_of(synthetic_rows(), recipe), steps)          # the same seed, the same steps
+        self.assertEqual(f01_train.steps_of(synthetic_rows(), recipe), steps)          # the same seed, the same steps
 
     def test_the_learning_rate_warms_up_then_decays_to_a_tenth(self):
-        self.assertAlmostEqual(train.lr_at(0, 100, 10, 1e-4), 1e-5)
-        self.assertAlmostEqual(train.lr_at(9, 100, 10, 1e-4), 1e-4)
-        self.assertAlmostEqual(train.lr_at(99, 100, 10, 1e-4), 1e-5)
-        self.assertGreater(train.lr_at(50, 100, 10, 1e-4), 1e-5)
-        self.assertLess(train.lr_at(50, 100, 10, 1e-4), 1e-4)
+        self.assertAlmostEqual(f01_train.lr_at(0, 100, 10, 1e-4), 1e-5)
+        self.assertAlmostEqual(f01_train.lr_at(9, 100, 10, 1e-4), 1e-4)
+        self.assertAlmostEqual(f01_train.lr_at(99, 100, 10, 1e-4), 1e-5)
+        self.assertGreater(f01_train.lr_at(50, 100, 10, 1e-4), 1e-5)
+        self.assertLess(f01_train.lr_at(50, 100, 10, 1e-4), 1e-4)
 
     def test_the_gate_is_the_one_the_plan_states(self):
-        text = json.dumps(plan.GATE)
+        text = json.dumps(f01_plan.GATE)
         for phrase in ('not negative', 'at most one', 'no row becomes major', 'at least one net repair'):
             self.assertIn(phrase, text)
-        self.assertEqual(sorted(train.MODULES), ['attention', 'attention-ffn'])
-        self.assertIn('down_proj', train.MODULES['attention-ffn'])
+        self.assertEqual(sorted(f01_train.MODULES), ['attention', 'attention-ffn'])
+        self.assertIn('down_proj', f01_train.MODULES['attention-ffn'])
 
 
 @unittest.skipUnless(torch is not None, 'torch is not installed here')
@@ -80,19 +80,19 @@ class WithTorch(unittest.TestCase):
             return AutoModelForCausalLM.from_config(config)
 
         rows, facts = synthetic_rows(), {'rows.jsonl': 'a', 'tokens.jsonl': 'b'}
-        recipe = dict(train.RECIPE, epochs=2, rows_per_direction_per_step=4, cal_every=4, lr=1e-2, max_sequence=64)
-        steps = len(train.steps_of(rows, recipe))
+        recipe = dict(f01_train.RECIPE, epochs=2, rows_per_direction_per_step=4, cal_every=4, lr=1e-2, max_sequence=64)
+        steps = len(f01_train.steps_of(rows, recipe))
         registered = {'recipe': recipe, 'data': {'inputs': facts},
                       'steps': {'total': steps, 'warmup': 1, 'checkpoints': list(range(4, steps + 1, 4))}}
-        original_rows, original_results = train.sft_rows, common.RESULTS
-        train.sft_rows = lambda root: (rows, facts)
+        original_rows, original_results = f01_train.sft_rows, common.RESULTS
+        f01_train.sft_rows = lambda root: (rows, facts)
         with tempfile.TemporaryDirectory() as tmp:
             common.RESULTS = Path(tmp)
             common.write_new(common.RESULTS / 'F01' / 'plan-attention.json', registered)
             try:
-                value = train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0)
+                value = f01_train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0)
             finally:
-                train.sft_rows, common.RESULTS = original_rows, original_results
+                f01_train.sft_rows, common.RESULTS = original_rows, original_results
         self.assertEqual(value['status'], 'TRAINED')
         self.assertTrue(all(value['checks'].values()), value['checks'])
         self.assertEqual((value['actual_training_updates'], value['modules_wrapped'], value['trainable_parameters'] > 0), (steps, 8, True))

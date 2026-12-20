@@ -1,6 +1,6 @@
 """P02: is there a real fine-tuning path for each model on this GPU. One arm per run, under the #27 lease.
 
-  python -I -B scripts/r39_specialization/p02_smoke/smoke.py --arm hf18-fp16 --out DIR
+  python -I -B scripts/r39_specialization/p02_smoke/p02_path.py --arm hf18-fp16 --out DIR
 
 The V100 has no BF16 and no FlashAttention: the 1.8B is loaded in float16 with float32 adapters, the
 7B as NF4 weights in float16 compute with float32 adapters. What is measured, in this order:
@@ -33,7 +33,7 @@ for _p in (NODES, HERE.parent / 'p01_baseline', REPO):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import budget  # noqa: E402  the HF directories, the operator
+import p01_budget  # noqa: E402  the HF directories, the operator
 import common  # noqa: E402
 
 NODE = 'P02'
@@ -62,7 +62,7 @@ def fit_rows(data_root, model):
     chosen = []
     for direction in common.DIRECTIONS:
         pairs = [row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[0])
-                 if row['kind'] == 'pair' and row['track'] in budget.SFT_TRACKS and row['role'] == 'fit'
+                 if row['kind'] == 'pair' and row['track'] in p01_budget.SFT_TRACKS and row['role'] == 'fit'
                  and row['direction'] == direction and row['id'] in tokens]
         pairs = [row for row in pairs
                  if len(tokens[row['id']]['prompt_ids']) + len(tokens[row['id']]['response_ids']) <= LORA['max_sequence']]
@@ -138,7 +138,7 @@ def load(arm):
         kwargs['quantization_config'] = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type=spec['bnb_4bit_quant_type'], bnb_4bit_compute_dtype=torch.float16,
             bnb_4bit_use_double_quant=spec['bnb_4bit_use_double_quant'])
-    return AutoModelForCausalLM.from_pretrained(budget.HF[ARMS[arm]['model']], **kwargs)
+    return AutoModelForCausalLM.from_pretrained(p01_budget.HF[ARMS[arm]['model']], **kwargs)
 
 
 def lora_model(arm, model, modules):
@@ -257,8 +257,8 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
     facts = {
         'node': NODE, 'part': 'fine_tuning_smoke', 'arm': arm, 'meaning': spec['meaning'],
         'status': 'USABLE' if all(checks.values()) else 'FAILED_TECHNICAL',
-        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['p02_smoke/smoke.py']), 'host': common.host_facts(),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['p02_smoke/p02_path.py']), 'host': common.host_facts(),
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
                         'quantization': spec['quantization'], 'load_seconds': load_seconds,
@@ -287,7 +287,7 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
 def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     from transformers import AutoTokenizer
     rows, inputs = fit_rows(data_root, ARMS[arm]['model'])
-    tokenizer = AutoTokenizer.from_pretrained(budget.HF[ARMS[arm]['model']])
+    tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[ARMS[arm]['model']])
     facts = exercise(arm, lambda: load(arm), tokenizer.pad_token_id, rows, out)
     facts['data']['inputs'] = inputs
     return facts

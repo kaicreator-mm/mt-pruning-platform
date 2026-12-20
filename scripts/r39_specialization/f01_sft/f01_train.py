@@ -1,7 +1,7 @@
 """F01: the 1.8B fine-tuned on the SFT fit pairs of D03, with the checkpoint chosen on the cal rows.
-GPU, under the #27 lease, after plan.py has registered the arm.
+GPU, under the #27 lease, after f01_plan.py has registered the arm.
 
-  python -I -B scripts/r39_specialization/f01_sft/train.py --arm attention --out DIR
+  python -I -B scripts/r39_specialization/f01_sft/f01_train.py --arm attention --out DIR
 
 Each step holds both directions in equal numbers, sorted by length inside a direction so that a
 step pads little. The loss is the token-mean cross-entropy of the step over the translation and the
@@ -25,9 +25,9 @@ for _p in (NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import budget  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
-import smoke  # noqa: E402
+import p02_path  # noqa: E402
 
 NODE = 'F01'
 MODEL = 'hy-mt3-1.8b'
@@ -56,7 +56,7 @@ def sft_rows(data_root, model=MODEL):
     tokens = {row['id']: row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[1])}
     rows = []
     for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[0]):
-        if row['kind'] == 'pair' and row['track'] in budget.SFT_TRACKS and row['role'] in ROLES and row['id'] in tokens:
+        if row['kind'] == 'pair' and row['track'] in p01_budget.SFT_TRACKS and row['role'] in ROLES and row['id'] in tokens:
             token = tokens[row['id']]
             prompt, response = token['prompt_ids'], token['response_ids']
             rows.append({'id': row['id'], 'track': row['track'], 'role': row['role'], 'direction': row['direction'],
@@ -102,7 +102,7 @@ def cross_entropy(model, rows, pad, size=8):
         for start in range(0, len(rows), size):
             batch = rows[start:start + size]
             supervised = sum(sum(label != -100 for label in row['labels']) for row in batch)
-            total += float(model(**smoke.tensors(batch, pad)).loss) * supervised
+            total += float(model(**p02_path.tensors(batch, pad)).loss) * supervised
             count += supervised
     return total / count
 
@@ -134,17 +134,17 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     cal = sorted((r for r in rows if r['role'] == 'cal' and r['length'] <= recipe['max_sequence']), key=lambda r: r['length'])
     probe = [next(r for r in cal if r['direction'] == d) for d in common.DIRECTIONS]
     if pad is None:
-        pad = AutoTokenizer.from_pretrained(budget.HF[MODEL]).pad_token_id
+        pad = AutoTokenizer.from_pretrained(p01_budget.HF[MODEL]).pad_token_id
     torch.manual_seed(recipe['seed'])
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    loader = loader or (lambda: smoke.load('hf18-fp16'))
+    loader = loader or (lambda: p02_path.load('hf18-fp16'))
     base = loader()
-    modules = [name for name in smoke.attention_modules(base) + mlp_modules(base) if name.rsplit('.', 1)[-1] in MODULES[arm]]
+    modules = [name for name in p02_path.attention_modules(base) + mlp_modules(base) if name.rsplit('.', 1)[-1] in MODULES[arm]]
     peft = wrap(base, modules)
     trainable = sum(p.numel() for p in peft.parameters() if p.requires_grad)
     with peft.disable_adapter():
-        reference = smoke.answer(peft, smoke.tensors(probe, pad))
+        reference = p02_path.answer(peft, p02_path.tensors(probe, pad))
     cal_before = cross_entropy(peft, cal, pad)
     parameters = [p for p in peft.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(parameters, lr=recipe['lr'], weight_decay=recipe['weight_decay'])
@@ -160,7 +160,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         for group in optimizer.param_groups:
             group['lr'] = rate
         optimizer.zero_grad(set_to_none=True)
-        loss = peft(**smoke.tensors(batch_rows, pad)).loss
+        loss = peft(**p02_path.tensors(batch_rows, pad)).loss
         loss.backward()
         norm = float(torch.nn.utils.clip_grad_norm_(parameters, recipe['gradient_clip']))
         optimizer.step()
@@ -180,23 +180,23 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     if selected['step'] != total:                      # bring the selected adapters back into memory
         peft.load_adapter(str(chosen), adapter_name='selected')
         peft.set_adapter('selected')
-    trained = smoke.answer(peft, smoke.tensors(probe, pad))
+    trained = p02_path.answer(peft, p02_path.tensors(probe, pad))
     with peft.disable_adapter():
-        off = smoke.compare(smoke.answer(peft, smoke.tensors(probe, pad)), reference)
+        off = p02_path.compare(p02_path.answer(peft, p02_path.tensors(probe, pad)), reference)
     del peft, base
     import gc
     gc.collect()
     torch.cuda.empty_cache()
     reloaded = PeftModel.from_pretrained(loader(), str(chosen)).eval()
-    reload = smoke.compare(smoke.answer(reloaded, smoke.tensors(probe, pad)), trained)
+    reload = p02_path.compare(p02_path.answer(reloaded, p02_path.tensors(probe, pad)), trained)
     del reloaded
     gc.collect()
     shutil.copytree(chosen, out / 'candidate')
     first, last = log[0]['loss'], sum(e['loss'] for e in log[-10:]) / 10
     value = {
         'node': NODE, 'part': 'sft_training', 'arm': arm, 'status': 'TRAINED',
-        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['f01_sft/train.py']), 'host': common.host_facts(),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['f01_sft/f01_train.py']), 'host': common.host_facts(),
         'plan_sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % arm)),
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': torch.cuda.get_device_name(0),
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)),
@@ -211,8 +211,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
                              'seconds_per_step': sum(e['seconds'] for e in log) / len(log)},
         'cal_readings': readings, 'selected': dict(selected, path=str(chosen)),
         'off': off, 'reload': reload,
-        'checks': {'off_equals_the_base_token_for_token': smoke.close(off),
-                   'reload_reproduces_the_trained_answers': smoke.close(reload),
+        'checks': {'off_equals_the_base_token_for_token': p02_path.close(off),
+                   'reload_reproduces_the_trained_answers': p02_path.close(reload),
                    'cal_cross_entropy_lower_than_the_base': selected['cal_cross_entropy'] < cal_before},
         'actual_training_updates': total, 'actual_training_tokens': sum(e['supervised_tokens'] for e in log),
         'wall_seconds': time.perf_counter() - started, 'log': log,

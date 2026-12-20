@@ -2,7 +2,7 @@
 
 GPU, under the #27 lease, with the venv of P02:
 
-  python -I -B scripts/r39_specialization/p01_baseline/hf_baseline.py --arm hf18-fp16 --out DIR [--limit N]
+  python -I -B scripts/r39_specialization/p01_baseline/p01_hf.py --arm hf18-fp16 --out DIR [--limit N]
 
 The prompt is the one R39-D01 froze: the Default Translation prompt of the model card, rendered
 with the chat template of the model as token ids, nothing added around it; the tokenizing call and
@@ -31,8 +31,8 @@ for _p in (NODES, HERE, REPO):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import baseline  # noqa: E402
-import budget  # noqa: E402
+import p01_scores  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
 
 NODE = 'P01'
@@ -94,11 +94,11 @@ def prompts(tokenizer, rows, model_name):
         rendered = tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
         if [int(x) for x in ids] != [int(x) for x in tokenizer(rendered, add_special_tokens=False)['input_ids']]:
             raise RuntimeError('the tokenizing call and the text call disagree on dev192 row %d' % index)
-        source = budget.source_tokens(tokenizer, row['source'])
+        source = p01_budget.source_tokens(tokenizer, row['source'])
         out.append({'key': row['token_record_sha256'], 'index': index, 'direction': row['direction'],
                     'family': row['semantic_family'], 'screen': bool(row['screen']),
                     'prompt_ids': [int(x) for x in ids], 'prompt_tokens': len(ids), 'source_tokens': source,
-                    'budget': min(budget.budget(source, slopes[model_name][row['direction']]), budget.CONTEXT - len(ids)),
+                    'budget': min(p01_budget.budget(source, slopes[model_name][row['direction']]), p01_budget.CONTEXT - len(ids)),
                     'source_sha256': common.text_sha(row['source']), 'text_reference': row['reference']})
     return out, common.sha256_file(path), registered
 
@@ -114,7 +114,7 @@ def load(arm, adapter=None):
             load_in_4bit=True, bnb_4bit_quant_type=quantization['bnb_4bit_quant_type'],
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=quantization['bnb_4bit_use_double_quant'])
     torch.cuda.reset_peak_memory_stats()
-    model = AutoModelForCausalLM.from_pretrained(budget.HF[ARMS[arm]['model']], **kwargs).eval()
+    model = AutoModelForCausalLM.from_pretrained(p01_budget.HF[ARMS[arm]['model']], **kwargs).eval()
     if adapter:                                             # a candidate: the same base with saved adapters
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, str(adapter)).eval()
@@ -144,11 +144,11 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
-    rows, panel_sha = budget.dev192(data_root)
+    rows, panel_sha = p01_budget.dev192(data_root)
     if limit:
         keep = {d: [r for r in rows if r['direction'] == d][:limit // 2] for d in common.DIRECTIONS}
         rows = [r for d in common.DIRECTIONS for r in keep[d]]
-    tokenizer = AutoTokenizer.from_pretrained(budget.HF[model_name])
+    tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[model_name])
     prepared, budget_sha, registered = prompts(tokenizer, rows, model_name)
     if any(row['budget'] < 1 for row in prepared):
         raise RuntimeError('a row leaves no room to generate')
@@ -178,7 +178,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
             if len(records) % 16 == 0:
                 print(json.dumps({'rows': len(records), 'of': len(prepared), 'at': common.now()}), flush=True)
     for record in records:
-        baseline.score(record, record['text_reference'])
+        p01_scores.score(record, record['text_reference'])
     facts.update(load_seconds=load_seconds,
                  peak_allocated_mib=torch.cuda.max_memory_allocated() >> 20,
                  gpu_memory_used_mib_after=gpu_memory_used_mib())
@@ -191,9 +191,9 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         'variant': 'candidate' if adapter else 'base',
         'adapter': ({'path': str(adapter), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(adapter).iterdir()) if f.is_file()}}
                     if adapter else None),
-        'status': 'RUN_COMPLETE', 'recorded_at': common.now(), 'operator': budget.OPERATOR,
+        'status': 'RUN_COMPLETE', 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
         'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(
-            ['p01_baseline/budget.py', 'p01_baseline/baseline.py', 'p01_baseline/hf_baseline.py']),
+            ['p01_baseline/p01_budget.py', 'p01_baseline/p01_scores.py', 'p01_baseline/p01_hf.py']),
         'host': common.host_facts(), 'environment': facts, 'quantization': ARMS[arm]['quantization'],
         'decoding': {'do_sample': False, 'num_beams': 1, 'repetition_penalty': REPEAT_PENALTY,
                      'end_token_ids': eos_ids, 'pad_token_id': pad,
@@ -205,7 +205,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
                   'end_tokens_seen': {str(t): sum(r['end_token'] == t for r in records) for t in sorted(set(r['end_token'] for r in records if r['end_token'] is not None))}},
         'speed': {'load_seconds': load_seconds, 'wall_seconds': sum(r['wall_s'] for r in records),
                   'peak_allocated_mib': facts['peak_allocated_mib'], 'gpu_memory_used_mib_after': facts['gpu_memory_used_mib_after']},
-        'tables': baseline.tables(records),
+        'tables': p01_scores.tables(records),
         'records': {'file': 'records.json', 'sha256': common.sha(records_bytes), 'rows': len(records),
                     'holds_text_and_token_ids': True, 'location': str(out)},
         'scope': 'R39_DENSE_R1_P01_HF_BASELINE_ON_AN_EXPOSED_DEVELOPMENT_PANEL_NOT_A_GATE_NOT_INDEPENDENT_QUALITY',

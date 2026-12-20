@@ -1,7 +1,7 @@
 """P01: are the HF weights, the GGUF files and the tokenizers what they are said to be, and what do
 the two runtimes disagree on. CPU only; hashes about 34 GB.
 
-  python -I -B scripts/r39_specialization/p01_baseline/identity.py [--out NAME]
+  python -I -B scripts/r39_specialization/p01_baseline/p01_identity.py [--out NAME]
 
 - HF weights: every file of the two directories against what Hugging Face lists at the pinned
   revision (sha256 of the LFS object, or the git blob id), read again here; the listing is retried,
@@ -208,7 +208,7 @@ def run(out_name='identity.json', base='/home/cc/.cache/mt-pruning/r39-r1-hf'):
                              config=configs(base, model, arm, gguf))
     value = {
         'node': NODE, 'part': PART, 'status': 'RECORDED', 'recorded_at': common.now(), 'operator': budget_operator(),
-        'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(['p01_baseline/identity.py']),
+        'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(['p01_baseline/p01_identity.py']),
         'host': common.host_facts(), 'hf_base': base, 'models': models, 'gguf': gguf, 'native_runtime': runtime(),
         'not_established': 'that the GGUF conversion preserves the HF weights: identity is shown by the hashes of each '
                            'side against its publisher, by the header, and by what the baseline reads show',
@@ -219,8 +219,8 @@ def run(out_name='identity.json', base='/home/cc/.cache/mt-pruning/r39-r1-hf'):
 
 def budget_operator():
     sys.path.insert(0, str(HERE))
-    import budget
-    return budget.OPERATOR
+    import p01_budget
+    return p01_budget.OPERATOR
 
 
 def main():

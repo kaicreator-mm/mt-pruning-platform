@@ -1,6 +1,6 @@
 """F01: the fine-tuning of the 1.8B on the SFT fit pairs of D03, fixed before any training. CPU.
 
-  python -I -B scripts/r39_specialization/f01_sft/plan.py [--arm NAME]
+  python -I -B scripts/r39_specialization/f01_sft/f01_plan.py [--arm NAME]
 
 Writes results/F01/plan-<arm>.json once: the data and its identity, every number of the recipe, the
 steps, the rule that selects the checkpoint and the thresholds of the development gate. The gate is
@@ -17,9 +17,9 @@ for _p in (NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import budget  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
-import train  # noqa: E402
+import f01_train  # noqa: E402
 
 NODE = 'F01'
 GATE = {
@@ -36,9 +36,9 @@ GATE = {
 
 
 def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
-    rows, facts = train.sft_rows(data_root)
+    rows, facts = f01_train.sft_rows(data_root)
     base = common.read_json(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json')
-    recipe = dict(train.RECIPE, modules=list(train.MODULES[arm]), lora=train.LORA)
+    recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA)
     per_epoch = min(sum(r['role'] == 'fit' and r['direction'] == d for r in rows) for d in common.DIRECTIONS) \
         // recipe['rows_per_direction_per_step']
     total = per_epoch * recipe['epochs']
@@ -46,9 +46,9 @@ def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
               for role in ('fit', 'cal', 'dev_probe')}
     value = {
         'node': NODE, 'part': 'sft_plan', 'arm': arm, 'status': 'REGISTERED_BEFORE_TRAINING',
-        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['f01_sft/plan.py', 'f01_sft/train.py']), 'host': common.host_facts(),
-        'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16', 'hf_directory': budget.HF['hy-mt3-1.8b'],
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['f01_sft/f01_plan.py', 'f01_sft/f01_train.py']), 'host': common.host_facts(),
+        'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16', 'hf_directory': p01_budget.HF['hy-mt3-1.8b'],
                  'baseline_records': base['records']['location'] + '/records.json',
                  'baseline_records_sha256': base['records']['sha256'], 'baseline_budget_sha256': base['budget']['sha256']},
         'data': {'dataset': 'D03, pool SFT (FT, B2, B6), the rows with the role fit are trained on, cal selects, '
@@ -67,7 +67,7 @@ def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--arm', choices=sorted(train.MODULES), default='attention')
+    parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
     value = build(args.arm, args.data_root)

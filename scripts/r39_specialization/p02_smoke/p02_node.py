@@ -1,7 +1,7 @@
 """P02: the receipt of the node from the arm receipts. A model is ready when its arm is USABLE; the
 node passes when at least one model is, and names the state of the other.
 
-  python -I -B scripts/r39_specialization/p02_smoke/node.py [--out NAME] [--reason MODEL TEXT]
+  python -I -B scripts/r39_specialization/p02_smoke/p02_node.py [--out NAME] [--reason MODEL TEXT]
 
 --reason records why an arm that has no receipt was not run, with its resume point.
 """
@@ -16,7 +16,7 @@ for _p in (NODES, NODES / 'p01_baseline'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import budget  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
 
 NODE = 'P02'
@@ -56,9 +56,9 @@ def assemble(reasons=None):
         'status': 'PASS' if any(ready.values()) else ('BLOCKED' if all(f['status'] == 'NOT_RUN' for f in models.values())
                                                      else 'FAILED_TECHNICAL'),
         'recorded_at': common.now(),
-        'operator': budget.OPERATOR,
+        'operator': p01_budget.OPERATOR,
         'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['p02_smoke/smoke.py', 'p02_smoke/node.py']), 'host': common.host_facts(),
+        'code_sha256': common.code_sha256(['p02_smoke/p02_path.py', 'p02_smoke/p02_node.py']), 'host': common.host_facts(),
         'model18_ready': ready['hy-mt3-1.8b'], 'model7_ready': ready['hy-mt3-7b'], 'models': models,
         'gpu': bf16_hardware(),
         'basis_of_ready': 'a real optimizer step with gradients, moved adapters and unchanged frozen weights, OFF '

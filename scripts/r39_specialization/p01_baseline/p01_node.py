@@ -1,7 +1,7 @@
 """P01: the receipt of the node, from the registered budget, the identity record and the baseline
 runs. CPU; torch-free. Reads only what the other parts wrote.
 
-  python -I -B scripts/r39_specialization/p01_baseline/node.py [--out NAME]
+  python -I -B scripts/r39_specialization/p01_baseline/p01_node.py [--out NAME]
 
 The published numbers of R39-D01 on dev192 are reused as numbers (its analysis file, by hash);
 no stored answer of that comparison is read, and nothing of native200 enters this node.
@@ -19,8 +19,8 @@ for _p in (NODES, HERE, REPO):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import baseline  # noqa: E402
-import budget  # noqa: E402
+import p01_scores  # noqa: E402
+import p01_budget  # noqa: E402
 import common  # noqa: E402
 
 NODE = 'P01'
@@ -129,15 +129,15 @@ def run(out_name='receipt.json', arms=None):
             data = records.read_bytes()
             if common.sha(data) != receipt['records']['sha256']:
                 raise RuntimeError('the stored rows of %s are not what its receipt hashed' % arm)
-            receipt['tables'] = baseline.tables(common.read_jsonl(records))
+            receipt['tables'] = p01_scores.tables(common.read_jsonl(records))
     models = {model: model_report(model, identity, {arm: r for arm, r in receipts.items() if arm in HF_ARMS[model]}, before)
               for model in HF_ARMS}
     qualified = sorted(model for model, report in models.items() if report['qualified'])
     value = {
         'node': NODE, 'title': common.node(NODE)['title'], 'status': 'PASS' if qualified else 'FAILED_TECHNICAL',
-        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['p01_baseline/budget.py', 'p01_baseline/baseline.py', 'p01_baseline/hf_baseline.py',
-                                           'p01_baseline/identity.py', 'p01_baseline/node.py']),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['p01_baseline/p01_budget.py', 'p01_baseline/p01_scores.py', 'p01_baseline/p01_hf.py',
+                                           'p01_baseline/p01_identity.py', 'p01_baseline/p01_node.py']),
         'host': common.host_facts(), 'qualified_models': qualified, 'models': models,
         'budget': {'file': 'budget.json', 'sha256': common.sha256_file(common.RESULTS / NODE / 'budget.json'),
                    'registered_at': registered['recorded_at'], 'registered_at_commit': registered['code_commit'], 'rule': registered['rule']},
