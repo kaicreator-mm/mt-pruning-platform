@@ -28,9 +28,11 @@ echo "$TORCH_SHA256  $WHEELS/$TORCH_WHEEL" | sha256sum -c - >/dev/null 2>&1 || {
 mkdir -p "$OPS"
 log "building $DEST"
 "$PY" -m venv --copies "$DEST" || { log "venv failed"; exit 4; }
-"$DEST/bin/python" -m pip install --quiet --find-links "$WHEELS" --index-url "$INDEX" \
+# the torch stack comes from the wheelhouse only: with an index in play pip fetched the large
+# NVIDIA wheels from the index at a few hundred kilobytes a second instead of the local files
+"$DEST/bin/python" -m pip install --quiet --no-index --find-links "$WHEELS" \
   "$WHEELS/$TORCH_WHEEL" transformers==5.24.1 peft==0.21.2 accelerate==1.13.0 safetensors==0.8.0 numpy==2.5.5 \
-  || { log "torch stack failed"; exit 4; }
+  || { log "the torch stack is not complete in the wheelhouse"; exit 4; }
 "$DEST/bin/python" -m pip install --quiet --index-url "$INDEX" bitsandbytes==0.45.5 sacrebleu==2.6.0 \
   || { log "bitsandbytes or sacrebleu failed"; exit 4; }
 "$DEST/bin/python" -m pip freeze > "$DEST/pip-freeze.txt"
