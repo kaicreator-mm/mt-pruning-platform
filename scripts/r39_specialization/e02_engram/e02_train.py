@@ -42,10 +42,11 @@ def carries(model):
 
 
 def tensors(model, rows, pad, device, hits=True):
-    """The batch of p02_path.tensors, with the hits of the rows when the model carries the memory."""
+    """The batch of p02_path.tensors, with the hits of the rows when the model carries the memory; `hits` may
+    name the hits of every row of the batch in place of those of the rows (a list), or none (False)."""
     batch = p02_path.tensors(rows, pad, device)
-    if carries(model) and hits:
-        batch['hits'] = [e02_memory.pairs(r) for r in rows]
+    if carries(model) and hits is not False and hits is not None:
+        batch['hits'] = [e02_memory.pairs(r) for r in rows] if hits is True else hits
     return batch
 
 
@@ -115,8 +116,8 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
     is read; at its end the others. Two cal rows stand for a request with hits and one without."""
     if not carries(model):
         return []
-    with_hit = next(r for r in rows if r['hits'] and r['role'] == 'cal')
-    without = next(r for r in rows if not r['hits'] and r['role'] == 'cal' and r['direction'] == with_hit['direction'])
+    with_hit = next(r for r in rows if r.get('hits') and r['role'] == 'cal')
+    without = next(r for r in rows if not r.get('hits') and r['role'] == 'cal' and r['direction'] == with_hit['direction'])
     if stage == 'start':
         facts = p02_path.compare(answer(model, [with_hit, without], pad, device),
                                  p02_path.answer(model.base, p02_path.tensors([with_hit, without], pad, device)))
@@ -127,8 +128,12 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
     alone = answer(model, [with_hit], pad, device)
     both = answer(model, [with_hit, without], pad, device)
     future = p02_path.compare(alone[:, :prompt], answer(model, [altered], pad, device)[:, :prompt])
-    isolated = [p02_path.compare(both[n:n + 1, :len(row['input_ids'])], answer(model, [row], pad, device)[:, :len(row['input_ids'])])
-                for n, row in enumerate((with_hit, without))]
+    # the same batch with no request carrying hits: the request without hits must not see the hits of its neighbour
+    quiet = answer(model, [with_hit, without], pad, device, hits=[[], []])
+    neighbour = p02_path.compare(both[1:2, :len(without['input_ids'])], quiet[1:2, :len(without['input_ids'])])
+    alone_in_batch = [p02_path.compare(both[n:n + 1, :len(row['input_ids'])],
+                                       answer(model, [row], pad, device)[:, :len(row['input_ids'])])
+                      for n, row in enumerate((with_hit, without))]
     after = p02_path.compare(answer(model, [without], pad, device, hits=False),
                              p02_path.answer(model.base, p02_path.tensors([without], pad, device)))
     learnable = {'loss_first_step': log[0]['loss'], 'loss_mean_last_10': sum(e['loss'] for e in log[-10:]) / min(10, len(log)),
@@ -138,12 +143,15 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
                  'output_abs_max': float(model.memory.out.weight.detach().abs().max())}
     return [
         gate('miss_equivalence', exact(after),
-             dict(after, cal_requests_without_hits=sum(not r['hits'] for r in rows if r['role'] == 'cal'))),
+             dict(after, cal_requests_without_hits=sum(not r.get('hits') for r in rows if r['role'] == 'cal'))),
         gate('future_isolation', hit_facts['max_position_before_the_answer'] and p02_path.close(future),
              dict(future, hits_before_the_answer=hit_facts['max_position_before_the_answer'], prompt_tokens=prompt)),
-        gate('request_isolation', all(p02_path.close(f) for f in isolated) and exact(after),
-             {'alone_and_in_a_batch': isolated, 'request_without_hits_after_hits': after}),
-        gate('conflict_refusal', all(not keys[h['index']]['collision'] for r in rows for h in r['hits']),
+        gate('request_isolation', exact(after) and exact(neighbour),
+             {'request_without_hits_after_hits': after, 'neighbour_with_and_without_hits': neighbour,
+              'alone_and_in_a_padded_batch': alone_in_batch,
+              'batch_numerics': 'a request alone and the same request in a padded float16 batch differ by the kernels; '
+                                'read apart, not gated'}),
+        gate('conflict_refusal', all(not keys[h['index']]['collision'] for r in rows for h in r.get('hits', ())),
              {'keys_with_a_second_sense': sum(k['collision'] for k in keys), 'refused_matches': hit_facts['refused'],
               'hits': hit_facts['hits']}),
         gate('learnable', learnable['out_gradient_step_1'] > 0 and learnable['table_gradient_step_2'] > 0
@@ -179,7 +187,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[e02_memory.MODEL])
     hit_facts = {'max_position_before_the_answer': None, 'refused': 0, 'hits': 0}
     if arm == 'memory':
-        hit_facts = e02_memory.training_rows(rows, keys, tables, segment or e01_coverage.dense(), tokenizer, sources)
+        hit_facts = e02_memory.training_rows(                          # fit and cal only: dev_probe is not read
+            [r for r in rows if r['role'] in ('fit', 'cal')], keys, tables, segment or e01_coverage.dense(), tokenizer, sources)
     cal = sorted((r for r in rows if r['role'] == 'cal' and r['length'] <= recipe['max_sequence']), key=lambda r: r['length'])
     probe = [next(r for r in cal if r['direction'] == d) for d in common.DIRECTIONS]
     if pad is None:
