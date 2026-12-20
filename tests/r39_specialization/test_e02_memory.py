@@ -147,7 +147,8 @@ class Address(unittest.TestCase):
             facts = e02_memory.training_rows(rows, keys, tables, Fake(), tokenizer, sources)
             self.assertEqual((facts['rows'], facts['hits'], facts['refused'], facts['max_position_before_the_answer']), (3, 3, 0, True))
             self.assertEqual(facts['rows_with_a_hit'], {'zh-my': 1, 'my-zh': 1})
-            block, count, omitted = e02_memory.hint_of({'hits': [{'index': n, 'support': 5} for n in range(10)]}, keys)
+            block, count, omitted = e02_memory.hint_of({'hits': [{'index': n % len(keys), 'support': 5} for n in range(10)]},
+                                                       keys, decode=str)
             self.assertEqual((count, omitted, json.loads(block)['translation_memory'][0]['support']), (8, 2, 5))
         with_index(look)
 

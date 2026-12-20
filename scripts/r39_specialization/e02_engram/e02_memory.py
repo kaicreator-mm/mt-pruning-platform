@@ -186,12 +186,17 @@ def training_rows(rows, keys, tables, segment, tokenizer, sources=None):
     return facts
 
 
-def hint_of(row, keys, max_hints=8, max_bytes=2048):
+def hint_of(row, keys, decode=None, max_hints=8, max_bytes=2048):
     """The retrieval data of a row for the prompt-side control, in the form of R6.1: the matched keys with
-    the sense the index stored, capped in count and bytes. The reference is never an input."""
-    selected = [{'source_pattern': keys[h['index']]['key'] if keys[h['index']]['family'] != 'token' else
-                 [int(t) for t in keys[h['index']]['key']],
-                 'target_candidates': [keys[h['index']]['sense']], 'support': h['support']} for h in row.get('hits', ())]
+    the sense the index stored, capped in count and bytes. A key of model tokens is written as text through
+    `decode`, one token at a time, and is left out when there is no decode. The reference is never an input."""
+    selected = []
+    for hit in row.get('hits', ()):
+        key = keys[hit['index']]
+        if key['family'] == 'token' and decode is None:
+            continue
+        selected.append({'source_pattern': key['key'] if key['family'] != 'token' else [decode(t) for t in key['key']],
+                         'target_candidates': [key['sense']], 'support': hit['support']})
     selected = selected[:max_hints]
     omitted = max(0, len(row.get('hits', ())) - len(selected))
     while True:

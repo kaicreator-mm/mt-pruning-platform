@@ -82,7 +82,7 @@ def run(arm, out, train_dir=None, limit=None, data_root='/home/cc/.cache/mt-prun
             facts['hits'] += len(row['hits'])
             facts['refused'] += refused
             if arm == 'hint' and row['hits']:
-                block, count, omitted = e02_memory.hint_of(row, keys)
+                block, count, omitted = e02_memory.hint_of(row, keys, decode=lambda token: tokenizer.decode([int(token)]).strip())
                 messages = [{'role': 'user', 'content': user + '\n\n<retrieval_data>\n' + block + '\n</retrieval_data>'}]
                 hinted = tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=True)
                 hinted = [int(x) for x in (hinted if isinstance(hinted, list) else hinted['input_ids'])]
