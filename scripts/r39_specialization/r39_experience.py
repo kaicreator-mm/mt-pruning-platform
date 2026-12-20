@@ -448,27 +448,42 @@ def f02(receipt, attempts):
 def e02(receipt, attempts):
     by_arm = {c['arm']: c for c in receipt['candidates']}
     training, readings = receipt['training'], receipt['readings']
-    memory = training.get('memory')
+    adapter = common.read_json(common.RESULTS / 'E02' / 'plan.json')['controls']['adapter']
+    trained = {arm: t for arm, t in training.items() if arm not in ('shuffled', 'hint')}   # the shuffled arm is the memory
+    whole = lambda arm: (by_arm[arm]['gate']['sets'] or {}).get('all') or {}   # noqa: E731
 
     def line(arm):
         c, r = by_arm[arm], readings.get(arm, {})
-        return ('%s (%s) is %s: dev192 sentence-mean chrF++ %s; corpus %s; new major %s; %s' % (
+        pairing = c['gate'].get('pairing')
+        return ('%s (%s) is %s: dev192 sentence-mean chrF++ %s; corpus %s; rows improved, worsened, with another text %s; '
+                'new major %s%s; %s' % (
             arm, c['name'], c['status'],
             ', '.join('%s %+.3f' % (d, v['sentence_mean_chrfpp_difference']) for d, v in r.items()) or 'not read',
             ', '.join('%s %+.3f' % (d, v['corpus_chrfpp_difference']) for d, v in r.items()) or 'not read',
-            ', '.join('%s %s' % (d, v['new_major']) for d, v in r.items()) or 'not read',
+            ', '.join('%s %d, %d, %d' % (d, t['rows_improved'], t['rows_worsened'], t['rows_with_another_text'])
+                      for d, t in whole(arm).items()),
+            ', '.join('%s %s' % (d, v['new_major']) for d, v in r.items())
+            if any(v['new_major'] is not None for v in r.values()) else 'not read',
+            ('; the block of the hints on %d rows adds %d tokens' % (pairing['rows_with_a_block'], pairing['tokens_added']))
+            if pairing else '',
             ', '.join('%s %s %s %+.3f' % (f['set'], f['direction'], f['reading'], f['value'])
-                     for f in (c['gate']['failed_readings'] or [])) or 'no reading failed'))
+                      for f in (c['gate']['failed_readings'] or [])) or 'no reading failed'))
 
     gates = receipt['functional_gates']
     real = receipt['real_memory']
     qualified = receipt['functional_qualified']
-    adapter = common.read_json(common.RESULTS / 'E02' / 'plan.json')['controls']['adapter']
-    root = ('the memory did not pass its functional gates: %s' % ', '.join(g['name'] for g in gates if not g['ok'])
-            if not qualified else
-            'not a failure: the real memory passed its functional gates and the development gate' if real['full_dev192_passed'] else
-            'the real memory passed its functional gates and did not pass the development gate: %s' % (
-                'the mechanical step' if not by_arm['memory']['gate']['steps']['full_mechanical'] else 'the blind semantic step'))
+    if not qualified:
+        root = 'the memory did not pass its functional gates: %s' % ', '.join(g['name'] for g in gates if not g['ok'])
+    elif real['full_dev192_passed']:
+        root = 'not a failure: the real memory passed its functional gates and the development gate'
+    else:
+        t = whole('memory')
+        root = ('the real memory passed its functional gates and did not pass the development gate: %s. On dev192 it '
+                'changes the text of %s, and over the rows it changes the better and the worse are close (%s)' % (
+                    'the mechanical step' if not by_arm['memory']['gate']['steps']['full_mechanical'] else 'the blind semantic step',
+                    ', '.join('%d of %d rows in %s' % (v['rows_with_another_text'], v['rows'], d) for d, v in t.items()),
+                    ', '.join('%d better and %d worse in %s' % (v['rows_improved'], v['rows_worsened'], d) for d, v in t.items())))
+    minutes = lambda seconds: '%.1f wall minutes' % (seconds / 60)   # noqa: E731
     return {
         'experiment_id': 'r39-r1-e02-engram-20261220',
         'hypothesis': 'A trainable memory addressed by the keys E01 verified, written at the matched key in the prompt '
@@ -486,12 +501,15 @@ def e02(receipt, attempts):
                              else adapter['trainable_parameters']),
         'data_identity': 'D03 pool SFT as F01; the hits of the training rows come from the prompts: %s' % json.dumps(
             receipt['hits_on_the_training_rows'], sort_keys=True),
-        'actual_training_updates': sum(t['actual_training_updates'] for t in training.values() if t.get('actual_training_updates')),
-        'actual_training_tokens': sum(t['actual_training_tokens'] for t in training.values() if t.get('actual_training_tokens')),
+        'actual_training_updates': sum(t['actual_training_updates'] or 0 for t in trained.values()),
+        'actual_training_tokens': sum(t['actual_training_tokens'] or 0 for t in trained.values()),
         'checkpoint_identity': '; '.join('%s: step %s of %s' % (arm, (t.get('selected') or {}).get('step'), (t.get('data') or {}).get('steps'))
-                                         for arm, t in training.items()),
-        'actual_generation': '; '.join('%s: %d rows of dev192 in %.0f wall seconds' % (
-            arm, c['candidate_run']['records']['rows'], c['candidate_run']['speed']['wall_seconds']) for arm, c in by_arm.items()),
+                                         for arm, t in trained.items())
+                               + '; shuffled: the memory of the memory arm with its vectors passed along among the keys'
+                               + ('; hint: not trained' if 'hint' in by_arm else ''),
+        'actual_generation': '; '.join('%s: %d rows of dev192 in %s' % (
+            arm, c['candidate_run']['records']['rows'], minutes(c['candidate_run']['speed']['wall_seconds']))
+            for arm, c in by_arm.items()),
         'positive_findings': ['%s: %s' % (g['name'], 'ok' if g['ok'] else 'NOT OK') for g in gates]
                             + [line(arm) for arm in ('memory', 'shuffled', 'adapter', 'hint') if arm in by_arm],
         'negative_findings': ['%s did not pass: %s' % (g['name'], json.dumps(g['detail'])) for g in gates if not g['ok']]
@@ -499,18 +517,23 @@ def e02(receipt, attempts):
                              + list(attempts),
         'root_cause': root,
         'remaining_uncertainty': '; '.join(receipt['not_proven']),
-        'resource_usage': 'GPU on the V100 under the #27 lease: ' + '; '.join(
-            '%s %.0f wall minutes' % (arm, (t.get('wall_seconds') or 0) / 60 + by_arm[arm]['candidate_run']['speed']['wall_seconds'] / 60)
-            for arm, t in training.items() if arm in by_arm),
+        'resource_usage': 'GPU on the V100 under the #27 lease: the trainings ' + '; '.join(
+            '%s %s' % (arm, minutes(t['wall_seconds'])) for arm, t in trained.items() if t.get('wall_seconds'))
+            + '; the candidates on dev192 ' + '; '.join(
+                '%s %s' % (arm, minutes(c['candidate_run']['speed']['wall_seconds'])) for arm, c in by_arm.items()),
         'reuse_value': 'scripts/r39_specialization/e02_engram/ builds the address from a verified index, trains a memory '
                        'and an adapter of equal count on the same steps, reads seven functional gates on the real model, '
                        'and runs four candidates through the paired gate',
         'next_action': ('the memory of %s is a new candidate of the 1.8B; X01 reads it against the controls (those reaching '
                        'the full gate: %s)' % (real['name'], receipt['controls_reaching_the_full_gate'] or 'none'))
                       if real['full_dev192_passed'] else
-                      ('the trainable memory over the index of E01 is closed for this round: %s; the usable start of the 1.8B '
-                       'is the original model; the index would need more verified keys before a larger table, and the gain, '
-                       'if any, would have to show against the shuffled memory and the adapter' % root),
+                      ('the trainable memory over the index of E01 is closed for this round: the real memory did not pass '
+                       'the %s of the development gate; the usable start of the 1.8B is the original model; the index '
+                       'would need more verified keys before a larger table, and a gain would have to show against the '
+                       'shuffled memory, the adapter and the hints'
+                       % ('blind semantic step' if by_arm['memory']['gate']['steps']['full_mechanical'] else 'mechanical step')
+                       if qualified else
+                       'the memory is not qualified before any generation is read again: %s' % root),
         'scope': receipt['scope'],
     }
 

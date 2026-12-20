@@ -54,8 +54,10 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
             candidate = f01_node.candidate(run_dir, trains[arm] or run_dir, written.get(Path(run_dir).name), NODE)
             results.append(dict(candidate, arm=arm))
     for c in results:
-        # an arm that passed the mechanical step of the screen set and was not read is not negative: its classes are missing
-        if not c['semantic']['read'] and c['gate']['steps']['screen_mechanical']:
+        # an arm that passed both mechanical steps and was not read is not negative: its classes are missing. An arm that
+        # failed a mechanical step is negative whatever a reading would say
+        steps = c['gate']['steps']
+        if not c['semantic']['read'] and steps['screen_mechanical'] and steps['full_mechanical']:
             c['status'], c['classes_not_read'] = 'BLOCKED', True
     if not any(c['arm'] == 'memory' for c in results):
         raise RuntimeError('the run of the real memory is missing')
@@ -98,11 +100,14 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
         'not_proven': [
             'anything as an independent qualification: dev192 is exposed development and SCREEN-64 is inside it',
             'anything of a larger table: 16M and 32M were not registered, the table holds one vector a verified key',
-        ] + ['%s: it passed the mechanical step of the screen set and its classes were not read, so its semantic step is '
-             'not read and its state rests on that' % c['name'] for c in results
-            if not c['semantic']['read'] and c['gate']['steps']['screen_mechanical']]
-          + ['that the classes read here would be the classes of an author independent of the builder',
-             'the cal cross-entropy of a model that writes better translations: it selects a checkpoint and nothing else'],
+        ] + ['%s: it passed both mechanical steps and its classes were not read, so its semantic step is not read and its '
+             'state rests on that' % c['name'] for c in results
+            if c.get('classes_not_read')]
+          + ['that the classes read here would be the classes of an author independent of the builder']
+          * int(any(c['semantic']['read'] for c in results))
+          + ['the cal cross-entropy of a model that writes better translations: it selects a checkpoint and nothing else',
+             'the memory, shuffled and hint arms read the source of every row of dev192 against the keys before they '
+             'generate it: a hit addressed from the source of the row is their treatment'],
         'scope': 'R39_DENSE_R1_E02_ENGRAM_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION',
     }
     return value, common.write_new(common.RESULTS / NODE / out_name, value)

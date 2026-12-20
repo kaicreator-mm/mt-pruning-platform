@@ -330,15 +330,17 @@ class Node(unittest.TestCase):
             common.RESULTS = root / 'results'
             try:
                 common.write_new(common.RESULTS / 'E02' / 'plan.json', {
-                    'base': {}, 'rule': '', 'gate': {}, 'selection': 'cal', 'functional_gates': {},
+                    'base': {}, 'rule': '', 'development_gate': {'full_dev192': 'as F01'}, 'selection': 'cal',
+                    'functional_gates': {},
                     'index': {'address': {}, 'verified': {}},
                     'memory': {k: None for k in ('keys', 'by_direction', 'trainable_parameters', 'parameters', 'written_at',
                                                   'initialisation', 'gate', 'refusal', 'scale_not_registered')}})
                 memory = self.arm(root, 'memory', {'screen_64': True, 'full_dev192': True}, True)
                 adapter = self.arm(root, 'adapter', {'screen_64': False, 'full_dev192': False}, False)
+                shuffled = self.arm(root, 'shuffled', {'screen_64': True, 'full_dev192': False}, False)
                 marks_file = root / 'marks.json'
                 common.write_new(marks_file, marks)
-                runs = {'memory': memory[0], 'adapter': adapter[0]}
+                runs = {'memory': memory[0], 'adapter': adapter[0], 'shuffled': shuffled[0]}
                 unread, _ = e02_node.run(memory[1], adapter[1], runs, (), 'unread.json')
                 read, digest = e02_node.run(memory[1], adapter[1], runs, ['run-memory=%s' % marks_file], 'read.json')
             finally:
@@ -348,10 +350,13 @@ class Node(unittest.TestCase):
         self.assertEqual((arms['memory']['status'], arms['memory']['classes_not_read']), ('BLOCKED', True))
         self.assertEqual(arms['memory']['gate']['steps']['screen_semantic'], None)
         self.assertEqual(arms['adapter']['status'], 'COMPLETE_NEGATIVE')          # it failed the mechanical step
-        self.assertTrue(any('run-memory' in text and 'classes were not read' in text for text in unread['not_proven']))
+        self.assertEqual(arms['shuffled']['status'], 'COMPLETE_NEGATIVE')         # a reading could not have saved it
+        self.assertNotIn('classes_not_read', arms['shuffled'])
+        self.assertEqual([text[:11] for text in unread['not_proven'] if 'classes were not read' in text], ['run-memory:'])
         self.assertEqual((read['status'], read['new_candidate'], read['usable_start']['candidate']), ('PASS', True, 'run-memory'))
         self.assertEqual(read['gain_attributed_to_the_memory'], True)
         self.assertEqual(read['candidates'][0]['status'], 'PASS')
+        self.assertEqual(read['candidates'][0]['plan']['gate'], {'full_dev192': 'as F01'})     # read under the name of the plan
         self.assertEqual(len(digest), 64)
 
 

@@ -131,7 +131,8 @@ def candidate(run_dir, train_dir, marks_path=None, node=NODE):
     status, screen, full = decide(gate, marks)
     return {
         'name': Path(run_dir).name, 'status': status, 'screen_passed': screen, 'full_dev192_passed': full,
-        'plan': {'file': train['plan']['file'], 'sha256': train['plan']['sha256'], 'gate': plan['gate'],
+        'plan': {'file': train['plan']['file'], 'sha256': train['plan']['sha256'],
+                 'gate': plan.get('gate') if 'gate' in plan else plan['development_gate'],    # E02 names it so
                  'selection': plan['selection'], 'registered_after': plan.get('registered_after')},
         'training': {k: train[k] for k in TRAINING},
         'candidate_run': {'records': run['records'], 'tables': run['tables'], 'speed': run['speed'], 'adapter': run['adapter'],
