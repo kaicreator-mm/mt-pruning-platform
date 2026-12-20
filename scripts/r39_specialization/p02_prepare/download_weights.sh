@@ -12,7 +12,6 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 BASE=/home/cc/.cache/mt-pruning/r39-r1-hf
 OPS=/home/cc/mt-ops/r39-r1
 LIMIT=${LIMIT_RATE:-8M}
-PARALLEL=${PARALLEL:-3}
 
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
@@ -51,14 +50,14 @@ fetch tencent/Hy-MT3-1.8B "$REV18" model.safetensors "$BASE/hy-mt3-1.8b" || exit
 log "the 1.8B weights are complete"
 fetch tencent/Hy-MT3-7B "$REV7" model.safetensors.index.json "$BASE/hy-mt3-7b" || exit 4
 
-# the four 7B shards, a few streams at a time
-running=0
-for n in 00001 00002 00003 00004; do
-  fetch tencent/Hy-MT3-7B "$REV7" "model-$n-of-00004.safetensors" "$BASE/hy-mt3-7b" &
-  running=$((running + 1))
-  if [ "$running" -ge "$PARALLEL" ]; then wait -n; running=$((running - 1)); fi
-done
-wait
+# The four 7B shards through the hub client (download_hub.py, in the venv of this batch): curl
+# against the Xet bridge returned exit 0 on truncated bodies, so a shard could end as a short file
+# named complete, and its connections ran at kilobytes a second.
+PYHUB=/home/cc/venvs/mt-r39-dense-r1/bin/python
+"$PYHUB" -I -B "$HERE/download_hub.py"
+rc=$?
+[ "$rc" -eq 0 ] || { log "the hub download stopped rc=$rc before any verification"; exit 4; }
+
 missing=0
 for n in 00001 00002 00003 00004; do [ -e "$BASE/hy-mt3-7b/model-$n-of-00004.safetensors" ] || missing=1; done
 [ "$missing" -eq 0 ] || { log "a 7B shard is missing; the download stops before any verification"; exit 4; }
