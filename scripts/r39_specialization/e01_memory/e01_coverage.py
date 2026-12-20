@@ -206,6 +206,11 @@ def conflict(pairs, table, kind, segment):
     return out
 
 
+def directions_of(verified):
+    """The directions of the verified cells; a cell is named by its direction and its key family."""
+    return sorted({cell.split(' ')[0] for cell in verified})
+
+
 def probe(raw, fit_sha, split, digest, apart, code_commit, segment, results=None):
     """Read the dev_probe rows once, with the frozen tables of the committed fit.json. The result file is
     claimed before the first row is read, so a second reading cannot start."""
@@ -272,7 +277,7 @@ def probe(raw, fit_sha, split, digest, apart, code_commit, segment, results=None
               'dev_probe_rows': {d: len(module.of_group(split, 'dev_probe', d)) for d in DIRECTIONS},
               'cells': cells, 'conflict_rejection': rejection,
               'status': 'E01_RETRIEVAL_GAIN_VERIFIED' if verified else 'E01_NO_RETRIEVAL_GAIN',
-              'verified': verified, 'open_directions': sorted({d for d in verified}),
+              'verified': verified, 'open_directions': directions_of(verified),
               'released_to_training': bool(verified),
               'checks': checks, 'checks_failed': [c['name'] for c in checks if not c['ok']]}
     with target.open('w', encoding='utf-8', newline='\n') as handle:
@@ -326,7 +331,7 @@ def cell_facts(cells):
 def run(out_name='receipt.json'):
     fit_report = common.read_json(common.RESULTS / NODE / 'fit.json')
     record = common.read_json(common.RESULTS / NODE / 'coverage.json')
-    verified, opened = record['verified'], record['open_directions']
+    verified, opened = record['verified'], directions_of(record['verified'])
     value = {
         'node': NODE, 'title': common.node(NODE)['title'],
         'status': 'PASS' if verified else 'COMPLETE_NEGATIVE',
@@ -353,6 +358,10 @@ def run(out_name='receipt.json'):
         'verified': verified, 'open_directions': opened,
         'closed_directions': [d for d in DIRECTIONS if d not in opened],
         'released_to_training': record['released_to_training'],
+        'open_directions_read_from': ('the verified cells; coverage.json was written by a first probe that listed '
+                                      'the cells themselves under open_directions (%s); the reading was not repeated'
+                                      % ', '.join(record['open_directions'])) if record['open_directions'] != opened
+        else 'the verified cells, as coverage.json lists them',
         'checks': record['checks'], 'checks_failed': record['checks_failed'],
         'read_with': 'the code of R8 N01 (scripts/r38_r8/n01/coverage.py), unchanged: keys, grid, objective, gates, '
                      'the unrelated source and the family bootstrap',

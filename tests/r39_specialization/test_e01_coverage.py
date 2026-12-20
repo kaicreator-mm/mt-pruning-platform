@@ -87,6 +87,17 @@ def cell(verdict, coverage=0.2, rate=0.5, unrelated=0.2, shuffled=0.2):
 
 
 class Receipt(unittest.TestCase):
+    def write_and_run(self, fit, record):
+        with tempfile.TemporaryDirectory() as tmp:
+            original = common.RESULTS
+            common.RESULTS = Path(tmp)
+            try:
+                common.write_new(common.RESULTS / 'E01' / 'fit.json', fit)
+                common.write_new(common.RESULTS / 'E01' / 'coverage.json', record)
+                return e01_coverage.run()
+            finally:
+                common.RESULTS = original
+
     def test_the_node_passes_when_a_cell_is_verified(self):
         fit = {'registration': {'gate': {'coverage': 0.05}}, 'code_commit': 'a' * 40, 'written_at_utc': 'x',
                'directions': {d: {'fit_rows': 10, 'cal_rows': 5, 'families': {'token': {'extracted_keys': 3, 'keys_with_support': 2,
@@ -97,23 +108,28 @@ class Receipt(unittest.TestCase):
                   'dev_probe_rows': {'zh-my': 9, 'my-zh': 9}, 'conflict_rejection': {'zh-my': {'token': {}}},
                   'cells': {'zh-my': {'token': cell('E01_GAIN_VERIFIED')}, 'my-zh': {'token': cell('E01_NO_GAIN_ON_DEV_PROBE')}},
                   'checks': [{'name': 'committed_registration', 'ok': True, 'detail': ''}], 'checks_failed': []}
-        with tempfile.TemporaryDirectory() as tmp:
-            original = common.RESULTS
-            common.RESULTS = Path(tmp)
-            try:
-                common.write_new(common.RESULTS / 'E01' / 'fit.json', fit)
-                common.write_new(common.RESULTS / 'E01' / 'coverage.json', record)
-                value, digest = e01_coverage.run()
-            finally:
-                common.RESULTS = original
+        value, digest = self.write_and_run(fit, record)
         self.assertEqual((value['status'], value['open_directions'], value['closed_directions'], value['released_to_training']),
                          ('PASS', ['zh-my'], ['my-zh'], True))
         self.assertEqual(value['cells']['zh-my']['token']['source_coverage'], 0.2)
         self.assertEqual((value['index']['fit']['committed_before_the_reading'], value['index']['rows']['zh-my']), (False, {'fit': 10, 'cal': 5, 'dev_probe': 9}))
         self.assertEqual(len(digest), 64)
+        self.assertEqual(value['open_directions_read_from'], 'the verified cells, as coverage.json lists them')
         self.assertEqual(json.loads(json.dumps(value))['verified'], ['zh-my token'])
-        record.update(verified=[], open_directions=[], released_to_training=False)
-        self.assertEqual(cell('x')['verdict'], 'x')
+
+    def test_the_directions_come_from_the_cells_when_the_reading_file_lists_the_cells_as_directions(self):
+        # the first probe wrote the names of the cells under open_directions; the reading is not repeated for that
+        record = {'verified': ['zh-my token'], 'open_directions': ['zh-my token'], 'released_to_training': True,
+                  'fit_sha256': 'b' * 64, 'dev_probe_rows': {'zh-my': 9, 'my-zh': 9},
+                  'conflict_rejection': {'zh-my': {'token': {}}},
+                  'cells': {'zh-my': {'token': cell('E01_GAIN_VERIFIED')}, 'my-zh': {'token': cell('E01_NO_GAIN_ON_DEV_PROBE')}},
+                  'checks': [], 'checks_failed': []}
+        fit = {'registration': {'gate': {}}, 'code_commit': 'a' * 40, 'written_at_utc': 'x',
+               'directions': {d: {'fit_rows': 1, 'cal_rows': 1, 'families': {}} for d in common.DIRECTIONS}}
+        value, _ = self.write_and_run(fit, record)
+        self.assertEqual((value['status'], value['open_directions'], value['closed_directions']), ('PASS', ['zh-my'], ['my-zh']))
+        self.assertTrue(value['open_directions_read_from'].startswith('the verified cells; coverage.json was written by a first probe'))
+        self.assertEqual(e01_coverage.directions_of(['my-zh phrase', 'zh-my token', 'zh-my phrase']), ['my-zh', 'zh-my'])
 
 
 if __name__ == '__main__':
