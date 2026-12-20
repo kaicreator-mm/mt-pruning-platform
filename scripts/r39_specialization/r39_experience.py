@@ -418,6 +418,97 @@ def sft(receipt, node, capacity, precision, why, cause, action):
     }
 
 
+def f02(receipt, attempts):
+    zh_my = [c['gate']['sets']['all']['zh-my']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
+    my_zh = [c['gate']['sets']['all']['my-zh']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
+    seconds = sum(c['training']['training_quality']['seconds_per_step'] for c in receipt['candidates']) / max(1, len(receipt['candidates']))
+    passed = receipt['usable_start']['candidate']
+    return sft(receipt, 'F02', 'Hy-MT3-7B', 'NF4 base with float16 compute',
+               why='the first registered plan (plan-attention-direction.json, three epochs, 519 steps) could not end inside '
+                   'the 180 minutes one lease batch holds: the step of the 7B at one row a micro-batch took 31.5 seconds on '
+                   'the V100 and a cal reading about 6.5 minutes; it was stopped after its first checkpoint, 38 minutes into '
+                   'its lease, and wrote no receipt. The lease history shows that batch as rc 0 because a stopped unit '
+                   'reads as exited; the chain then asked for the candidate batch, which ended in 9 seconds on rc 1 with no '
+                   'candidate. The second plan (one epoch, 173 steps) was registered with its reason and trained',
+               cause=('the SFT fit pairs moved the 7B on dev192 by %+.3f to %+.3f chrF++ in zh-my and %+.3f to %+.3f in '
+                      'my-zh over the candidates; where each stopped is in its finding' % (min(zh_my), max(zh_my), min(my_zh), max(my_zh))
+                     if not passed else 'not a failure: a candidate passed both steps on both sets'),
+               action=('the LoRA SFT of the attention projections of the 7B over the SFT pool is closed for this round after '
+                       'one completed plan; the usable start of the 7B is the original model; three epochs are %.1f hours of '
+                       'steps alone at %.1f seconds a step, more than one lease batch holds, so a longer plan needs a training '
+                       'that resumes across batches; another plan of the 7B needs fit pairs of a known fidelity, which is the '
+                       'teacher set K01 could not produce in this round' % (519 * seconds / 3600, seconds)) if not passed else
+                      'the adapters of %s are the usable start of the 7B; X01 reads whether they pass as a new candidate' % passed)
+
+
+def e02(receipt, attempts):
+    by_arm = {c['arm']: c for c in receipt['candidates']}
+    training, readings = receipt['training'], receipt['readings']
+    memory = training.get('memory')
+
+    def line(arm):
+        c, r = by_arm[arm], readings.get(arm, {})
+        return ('%s (%s) is %s: dev192 sentence-mean chrF++ %s; corpus %s; new major %s; %s' % (
+            arm, c['name'], c['status'],
+            ', '.join('%s %+.3f' % (d, v['sentence_mean_chrfpp_difference']) for d, v in r.items()) or 'not read',
+            ', '.join('%s %+.3f' % (d, v['corpus_chrfpp_difference']) for d, v in r.items()) or 'not read',
+            ', '.join('%s %s' % (d, v['new_major']) for d, v in r.items()) or 'not read',
+            ', '.join('%s %s %s %+.3f' % (f['set'], f['direction'], f['reading'], f['value'])
+                     for f in (c['gate']['failed_readings'] or [])) or 'no reading failed'))
+
+    gates = receipt['functional_gates']
+    real = receipt['real_memory']
+    qualified = receipt['functional_qualified']
+    root = ('the memory did not pass its functional gates: %s' % ', '.join(g['name'] for g in gates if not g['ok'])
+            if not qualified else
+            'not a failure: the real memory passed its functional gates and the development gate' if real['full_dev192_passed'] else
+            'the real memory passed its functional gates and did not pass the development gate: %s' % (
+                'the mechanical step' if not by_arm['memory']['gate']['steps']['full_mechanical'] else 'the blind semantic step'))
+    return {
+        'experiment_id': 'r39-r1-e02-engram-20261220',
+        'hypothesis': 'A trainable memory addressed by the keys E01 verified, written at the matched key in the prompt '
+                      'through a context gate and a zero output, passes its functional gates and the development gate '
+                      'against the 1.8B base in both directions',
+        'historical_basis': BASIS + '; E01 (receipt %s); the plan of E02 (sha256 %s, registered before training)' % (
+            common.sha256_file(common.RESULTS / 'E01' / 'receipt.json')[:12], receipt['plan']['sha256'][:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B in float16 with the memory: %d keys, %s trainable parameters (%s), written at %s; '
+                          'the adapter of equal count: LoRA r%d on the query projections of %d layers' % (
+                              receipt['memory']['keys'], receipt['memory']['trainable_parameters'],
+                              ', '.join('%s %d' % kv for kv in sorted(receipt['memory']['parameters'].items())),
+                              receipt['memory']['written_at'], receipt['candidates'][2]['training']['recipe'].get('lora', {}).get('r')
+                              if len(receipt['candidates']) > 2 else 38, 32),
+        'data_identity': 'D03 pool SFT as F01; the hits of the training rows come from the prompts: %s' % json.dumps(
+            receipt['hits_on_the_training_rows'], sort_keys=True),
+        'actual_training_updates': sum(t['actual_training_updates'] for t in training.values() if t.get('actual_training_updates')),
+        'actual_training_tokens': sum(t['actual_training_tokens'] for t in training.values() if t.get('actual_training_tokens')),
+        'checkpoint_identity': '; '.join('%s: step %s of %s' % (arm, (t.get('selected') or {}).get('step'), (t.get('data') or {}).get('steps'))
+                                         for arm, t in training.items()),
+        'actual_generation': '; '.join('%s: %d rows of dev192 in %.0f wall seconds' % (
+            arm, c['candidate_run']['records']['rows'], c['candidate_run']['speed']['wall_seconds']) for arm, c in by_arm.items()),
+        'positive_findings': ['%s: %s' % (g['name'], 'ok' if g['ok'] else 'NOT OK') for g in gates]
+                            + [line(arm) for arm in ('memory', 'shuffled', 'adapter', 'hint') if arm in by_arm],
+        'negative_findings': ['%s did not pass: %s' % (g['name'], json.dumps(g['detail'])) for g in gates if not g['ok']]
+                             + ['%s is %s' % (arm, by_arm[arm]['status']) for arm in by_arm if by_arm[arm]['status'] != 'PASS']
+                             + list(attempts),
+        'root_cause': root,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'GPU on the V100 under the #27 lease: ' + '; '.join(
+            '%s %.0f wall minutes' % (arm, (t.get('wall_seconds') or 0) / 60 + by_arm[arm]['candidate_run']['speed']['wall_seconds'] / 60)
+            for arm, t in training.items() if arm in by_arm),
+        'reuse_value': 'scripts/r39_specialization/e02_engram/ builds the address from a verified index, trains a memory '
+                       'and an adapter of equal count on the same steps, reads seven functional gates on the real model, '
+                       'and runs four candidates through the paired gate',
+        'next_action': ('the memory of %s is a new candidate of the 1.8B; X01 reads it against the controls (those reaching '
+                       'the full gate: %s)' % (real['name'], receipt['controls_reaching_the_full_gate'] or 'none'))
+                      if real['full_dev192_passed'] else
+                      ('the trainable memory over the index of E01 is closed for this round: %s; the usable start of the 1.8B '
+                       'is the original model; the index would need more verified keys before a larger table, and the gain, '
+                       'if any, would have to show against the shuffled memory and the adapter' % root),
+        'scope': receipt['scope'],
+    }
+
+
 def f01(receipt, attempts):
     zh_my = [c['gate']['sets']['all']['zh-my']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
     return sft(receipt, 'F01', 'Hy-MT3-1.8B', 'HF weights in float16',
@@ -663,7 +754,7 @@ RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p0
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
            'L02': routed('L02', 'L01 first: the structure qualification of the looped window, with its controls registered'),
-           'X01': x01, 'Q01': q01,
+           'F02': f02, 'E02': e02, 'X01': x01, 'Q01': q01,
            'Q02': routed('Q02', 'Q01 first; then the export of the frozen candidate to Q4 and Q8 GGUF, with the merge, the '
                                   'sidecar and the logical loop listed apart'),
            'Z01': z01}
@@ -673,7 +764,7 @@ ATTEMPTS = {
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
     'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [], 'K01': [], 'K02': [], 'K03': [], 'L02': [],
-    'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
+    'F02': [], 'E02': [], 'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
 }
 
 
