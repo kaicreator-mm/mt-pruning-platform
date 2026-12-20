@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -261,6 +261,45 @@ def pair_checks(source, target, direction):
     if ratio < low or ratio > high:
         flags.append('length_ratio_outlier')
     return fails, flags
+
+
+class NearIndex:
+    """Exact and near-duplicate lookup under the R7 rule, exact in result and cheap on large sets.
+
+    A text A is a near-duplicate of B when the Jaccard of their trigram sets is at least t, which
+    needs at least a fraction t of the trigrams of A to be in B (c >= t(|A|+|B|)/(1+t) and c <= min
+    give c >= t|A|). So at most (1-t)|A| trigrams of A are outside B, and among any (1-t)|A|+1
+    trigrams of A at least one is in B: probing the (1-t)|A|+1 trigrams of A that have the shortest
+    posting lists finds every near-duplicate, and only those candidates are scored. A common
+    trigram (a Burmese sentence ending, a Chinese function word) has a posting list as long as the
+    set; the probes avoid it unless the text has nothing rarer.
+    """
+
+    def __init__(self, entries, threshold=NEAR_DUPLICATE_JACCARD):
+        self.threshold = threshold
+        self.grams, self.posting = {}, defaultdict(list)
+        for label, text in sorted(set(entries)):
+            grams = textutil.trigrams(text)
+            self.grams[label] = grams
+            for gram in grams:
+                self.posting[gram].append(label)
+
+    def matches(self, normalized):
+        """Labels whose text is the same as or a near-duplicate of the normalized text."""
+        grams = textutil.trigrams(normalized)
+        if not grams:
+            return sorted((label for label, size in self.grams.items() if not size), key=str)
+        keep = int((1 - self.threshold) * len(grams)) + 1
+        probes = sorted(grams, key=lambda gram: len(self.posting.get(gram, ())))[:keep]
+        candidates = set()
+        for gram in probes:
+            candidates.update(self.posting.get(gram, ()))
+        found = []
+        for label in candidates:
+            common_ = len(grams & self.grams[label])          # the true intersection, not what the probes saw
+            if common_ / (len(grams) + len(self.grams[label]) - common_) >= self.threshold:
+                found.append(label)
+        return sorted(found, key=str)
 
 
 def load_receipt(path):
