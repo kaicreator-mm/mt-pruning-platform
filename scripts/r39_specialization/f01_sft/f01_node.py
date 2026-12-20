@@ -177,7 +177,7 @@ def run(runs, trains, marks=(), out_name='receipt.json', node=NODE, capacity=CAP
         ],
         'scope': 'R39_DENSE_R1_%s_SFT_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION' % node,
     }
-    return value, common.write_new(common.RESULTS / NODE / out_name, value)
+    return value, common.write_new(common.RESULTS / node / out_name, value)
 
 
 def main():

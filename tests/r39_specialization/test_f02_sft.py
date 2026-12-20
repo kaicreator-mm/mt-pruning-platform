@@ -97,6 +97,8 @@ class Receipt(unittest.TestCase):
                 run, train = helper.candidate(root, 'only', {'screen_64': False, 'full_dev192': False})
                 value, _ = f01_node.run([run], [train], (), 'receipt.json', NODE, f02_node.CAPACITY,
                                         ['plan-test.json: a run that ended on memory'], f02_node.CODE)
+                self.assertTrue((common.RESULTS / 'F02' / 'receipt.json').is_file())      # under its own node
+                self.assertFalse((common.RESULTS / 'F01' / 'receipt.json').exists())
             finally:
                 common.RESULTS = original
         self.assertEqual((value['node'], value['status'], value['title'] != ''), ('F02', 'COMPLETE_NEGATIVE', True))
