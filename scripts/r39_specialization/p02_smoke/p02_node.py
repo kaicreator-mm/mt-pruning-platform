@@ -38,6 +38,17 @@ def bf16_hardware():
     return None
 
 
+def gpu_of(models):
+    """The GPU facts from the receipt of a ready arm, read under the lease while its smoke ran; the live probe,
+    which starts CUDA, only when no arm is ready."""
+    for facts in models.values():
+        environment = facts.get('environment') or {}
+        if facts.get('ready') and 'bf16_in_hardware' in environment:
+            return {'bf16_in_hardware': environment['bf16_in_hardware'], 'torch': environment['torch'],
+                    'cuda': environment.get('cuda'), 'read': 'in the receipt of the arm, under the lease'}
+    return bf16_hardware()
+
+
 def assemble(reasons=None):
     models = {}
     for model, arm in ARMS_OF.items():
@@ -60,7 +71,7 @@ def assemble(reasons=None):
         'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['p02_smoke/p02_path.py', 'p02_smoke/p02_node.py']), 'host': common.host_facts(),
         'model18_ready': ready['hy-mt3-1.8b'], 'model7_ready': ready['hy-mt3-7b'], 'models': models,
-        'gpu': bf16_hardware(),
+        'gpu': gpu_of(models),
         'basis_of_ready': 'a real optimizer step with gradients, moved adapters and unchanged frozen weights, OFF '
                           'equal to the base token for token, ON changing the probe, and a reloaded adapter reproducing '
                           'the trained answers: a path, not a quality result',
