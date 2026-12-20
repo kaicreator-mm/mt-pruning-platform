@@ -49,7 +49,8 @@ def build(signals, data_root, base=None):
     handoff = None
     if base is not None:
         plan = common.read_json(base)
-        if (plan.get('node') != 'L01' or sorted(plan['controls']) != sorted(l01_model.ARMS) or plan['window_sizes'] != list(l01_common.SIZES)
+        if (plan.get('node') != 'L01' or sorted(plan['controls']) != sorted(arm for arm in l01_model.ARMS if arm != 'loop')
+                or plan['window_sizes'] != list(l01_common.SIZES)
                 or plan['extra_visits'] != 1 or plan['layers'] != value['layers'] or plan['hidden_size'] != hidden):
             raise RuntimeError('the handoff plan names other arms, sizes, layers or visits')
         handoff = {'file': str(base), 'sha256': common.sha256_file(base), 'review_sha256': plan['review_sha256'],
