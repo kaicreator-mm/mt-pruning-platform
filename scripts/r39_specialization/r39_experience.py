@@ -419,10 +419,9 @@ def sft(receipt, node, capacity, precision, why, cause, action):
 
 
 def f02(receipt, attempts):
-    zh_my = [c['gate']['sets']['all']['zh-my']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
-    my_zh = [c['gate']['sets']['all']['my-zh']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
     seconds = sum(c['training']['training_quality']['seconds_per_step'] for c in receipt['candidates']) / max(1, len(receipt['candidates']))
     passed = receipt['usable_start']['candidate']
+    read = (receipt['candidates'][0]['semantic'].get('sets') or {}).get('all') or {}
     return sft(receipt, 'F02', 'Hy-MT3-7B', 'NF4 base with float16 compute',
                why='the first registered plan (plan-attention-direction.json, three epochs, 519 steps) could not end inside '
                    'the 180 minutes one lease batch holds: the step of the 7B at one row a micro-batch took 31.5 seconds on '
@@ -430,14 +429,19 @@ def f02(receipt, attempts):
                    'its lease, and wrote no receipt. The lease history shows that batch as rc 0 because a stopped unit '
                    'reads as exited; the chain then asked for the candidate batch, which ended in 9 seconds on rc 1 with no '
                    'candidate. The second plan (one epoch, 173 steps) was registered with its reason and trained',
-               cause=('the SFT fit pairs moved the 7B on dev192 by %+.3f to %+.3f chrF++ in zh-my and %+.3f to %+.3f in '
-                      'my-zh over the candidates; where each stopped is in its finding' % (min(zh_my), max(zh_my), min(my_zh), max(my_zh))
+               cause=('the one-epoch adapters raise chrF++ on dev192 in both directions and still make major errors the '
+                      'base did not make: %s; the gate asks for no new major error and for a correct share not lower than '
+                      'the base' % '; '.join(
+                          '%s new major %d, correct %d from %d, repaired %d, broken %d'
+                          % (d, v['new_major'], v['candidate']['correct'], v['base']['correct'], v['repaired'], v['broken'])
+                          for d, v in read.items())
                      if not passed else 'not a failure: a candidate passed both steps on both sets'),
                action=('the LoRA SFT of the attention projections of the 7B over the SFT pool is closed for this round after '
                        'one completed plan; the usable start of the 7B is the original model; three epochs are %.1f hours of '
-                       'steps alone at %.1f seconds a step, more than one lease batch holds, so a longer plan needs a training '
-                       'that resumes across batches; another plan of the 7B needs fit pairs of a known fidelity, which is the '
-                       'teacher set K01 could not produce in this round' % (519 * seconds / 3600, seconds)) if not passed else
+                       'steps alone at the %.1f seconds a step of the one-epoch run, more than one lease batch holds, so a '
+                       'longer plan needs a training that resumes across batches; another plan of the 7B needs fit pairs of a '
+                       'known fidelity, which is the teacher set K01 could not produce in this round'
+                       % (519 * seconds / 3600, seconds)) if not passed else
                       'the adapters of %s are the usable start of the 7B; X01 reads whether they pass as a new candidate' % passed)
 
 
