@@ -7,7 +7,10 @@ Each step holds both directions in equal numbers, sorted by length inside a dire
 step pads little. A step is run as micro-batches of `microbatch_rows` rows with the losses scaled by
 their supervised tokens: the loss of the step is still the token-mean cross-entropy over the
 translation and the end token, and the logits of one micro-batch stay inside the memory of the GPU
-(the first run of this node, 16 rows of up to 1024 tokens in one forward, ran out of memory on them). At the registered checkpoints the token-mean cross-entropy on the cal rows is read and
+(the first run of this node, 16 rows of up to 1024 tokens in one forward, ran out of memory on them). Under the
+weighting `direction` the loss of a step is instead the mean over the two directions of the token-mean
+cross-entropy of each direction, so that the direction of short answers weighs as much as the other; the cal
+reading that selects the checkpoint follows the same weighting. At the registered checkpoints the cal rows are read and
 the adapters are saved; the checkpoint with the lowest cal reading is the candidate. The candidate
 is then checked the way P02 checked the path: adapters off equal the base token for token, and the
 saved adapters on a fresh base reproduce the trained answers. Raw text and token ids stay on the V100.
@@ -42,7 +45,7 @@ RECIPE = {'optimizer': 'AdamW', 'lr': 1e-4, 'weight_decay': 0.0, 'warmup_share':
           'microbatch_rows': 4,
           'precision': 'float16 base, float32 adapters',
           'loss': 'token-mean cross-entropy of the step over the translation and the end token; every step holds '
-                  'both directions in equal numbers'}
+                  'both directions in equal numbers', 'loss_weighting': 'tokens'}
 ROLES = ('fit', 'cal', 'dev_probe')
 
 
@@ -119,16 +122,50 @@ def supervised_tokens(rows):
     return sum(sum(label != -100 for label in row['labels']) for row in rows)
 
 
-def backward_step(peft, rows, pad, device, size):
-    """The gradients of one step over its micro-batches; the token-mean loss of the whole step."""
-    total = supervised_tokens(rows)
-    loss = 0.0
+def direction_piece(logits, labels, index, count):
+    """One direction's share of the loss of a step under the weighting `direction`: the summed cross-entropy of
+    its rows, over the supervised tokens of the direction in the whole step and the number of directions."""
+    import torch
+    summed = torch.nn.functional.cross_entropy(logits[index][:, :-1].reshape(-1, logits.shape[-1]).float(),
+                                               labels[index][:, 1:].reshape(-1), ignore_index=-100, reduction='sum')
+    return summed / count
+
+
+def backward_step(peft, rows, pad, device, size, weighting='tokens'):
+    """The gradients of one step over its micro-batches; the loss of the step is the token-mean cross-entropy,
+    or under the weighting `direction` the mean over the directions of the token-mean of each direction."""
+    if weighting not in ('tokens', 'direction'):
+        raise RuntimeError('unknown loss weighting %r' % weighting)
+    counted = {d: supervised_tokens([r for r in rows if r['direction'] == d]) for d in common.DIRECTIONS}
+    if weighting == 'direction' and not all(counted.values()):
+        raise RuntimeError('a step without rows of a direction cannot weigh the directions alike')
+    total, loss = sum(counted.values()), 0.0
     for part in parts(rows, size):
-        output = peft(**p02_path.tensors(part, pad, device))
-        share = supervised_tokens(part) / total
-        (output.loss * share).backward()
-        loss += float(output.loss.detach()) * share
+        batch = p02_path.tensors(part, pad, device)
+        output = peft(**batch)
+        if weighting == 'tokens':
+            share = supervised_tokens(part) / total
+            (output.loss * share).backward()
+            loss += float(output.loss.detach()) * share
+            continue
+        piece = 0.0
+        for direction, count in counted.items():
+            index = [n for n, r in enumerate(part) if r['direction'] == direction]
+            if index:
+                piece = piece + direction_piece(output.logits, batch['labels'], index, len(counted) * count)
+        piece.backward()
+        loss += float(piece.detach())
     return loss
+
+
+def cal_reading(model, cal, pad, device, weighting='tokens'):
+    """The cal rows at a checkpoint: the pooled token-mean cross-entropy, that of each direction, and the
+    reading the selection reads, which follows the weighting of the recipe."""
+    pooled = cross_entropy(model, cal, pad, device=device)
+    by_direction = {d: cross_entropy(model, [r for r in cal if r['direction'] == d], pad, device=device)
+                    for d in common.DIRECTIONS}
+    return {'cal_cross_entropy': pooled, 'cal_by_direction': by_direction,
+            'selection_reading': pooled if weighting == 'tokens' else sum(by_direction.values()) / len(by_direction)}
 
 
 def wrap(model, modules):
@@ -172,13 +209,14 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     trainable = sum(p.numel() for p in peft.parameters() if p.requires_grad)
     with peft.disable_adapter():
         reference = p02_path.answer(peft, p02_path.tensors(probe, pad, device))
-    cal_before = cross_entropy(peft, cal, pad, device=device)
+    weighting = recipe.get('loss_weighting', 'tokens')
+    cal_before = cal_reading(peft, cal, pad, device, weighting)
     parameters = [p for p in peft.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(parameters, lr=recipe['lr'], weight_decay=recipe['weight_decay'])
     warmup, total = plan['steps']['warmup'], plan['steps']['total']
     checkpoints, log = set(plan['steps']['checkpoints']), []
     (out / 'checkpoints').mkdir(mode=0o700, parents=True)
-    readings = [{'step': 0, 'cal_cross_entropy': cal_before}]
+    readings = [dict(cal_before, step=0)]
     peft.train()
     for index, batch_rows in enumerate(steps, 1):
         if on_gpu:
@@ -188,7 +226,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         for group in optimizer.param_groups:
             group['lr'] = rate
         optimizer.zero_grad(set_to_none=True)
-        loss = backward_step(peft, batch_rows, pad, device, recipe['microbatch_rows'])
+        loss = backward_step(peft, batch_rows, pad, device, recipe['microbatch_rows'], weighting)
         norm = float(torch.nn.utils.clip_grad_norm_(parameters, recipe['gradient_clip']))
         optimizer.step()
         if on_gpu:
@@ -199,11 +237,11 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
                     'seconds': time.perf_counter() - tick})
         if index in checkpoints:
             peft.save_pretrained(str(out / 'checkpoints' / ('step-%05d' % index)))
-            readings.append({'step': index, 'cal_cross_entropy': cross_entropy(peft, cal, pad, device=device),
-                             'train_seconds_so_far': sum(entry['seconds'] for entry in log)})
+            readings.append(dict(cal_reading(peft, cal, pad, device, weighting), step=index,
+                                 train_seconds_so_far=sum(entry['seconds'] for entry in log)))
             peft.train()
             print(json.dumps(readings[-1]), flush=True)
-    selected = min(readings[1:], key=lambda r: (round(r['cal_cross_entropy'], 9), -r['step']))
+    selected = min(readings[1:], key=lambda r: (round(r['selection_reading'], 9), -r['step']))
     chosen = out / 'checkpoints' / ('step-%05d' % selected['step'])
     if selected['step'] != total:                      # bring the selected adapters back into memory
         peft.load_adapter(str(chosen), adapter_name='selected')
@@ -243,7 +281,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         'off': off, 'reload': reload,
         'checks': {'off_equals_the_base_token_for_token': p02_path.close(off),
                    'reload_reproduces_the_trained_answers': p02_path.close(reload),
-                   'cal_cross_entropy_lower_than_the_base': selected['cal_cross_entropy'] < cal_before},
+                   'cal_cross_entropy_lower_than_the_base': selected['cal_cross_entropy'] < cal_before['cal_cross_entropy'],
+                   'selection_reading_lower_than_the_base': selected['selection_reading'] < cal_before['selection_reading']},
         'actual_training_updates': total, 'actual_training_tokens': sum(e['supervised_tokens'] for e in log),
         'wall_seconds': time.perf_counter() - started, 'log': log,
         'scope': 'R39_DENSE_R1_F01_SFT_TRAINING_NOT_A_QUALITY_RESULT',

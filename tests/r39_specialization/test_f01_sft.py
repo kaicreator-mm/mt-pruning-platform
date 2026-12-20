@@ -21,6 +21,7 @@ import f01_plan  # noqa: E402
 import p01_budget  # noqa: E402
 import p01_scores  # noqa: E402
 import f01_train  # noqa: E402
+import p02_path  # noqa: E402
 
 try:
     import torch
@@ -72,7 +73,8 @@ class WithoutTorch(unittest.TestCase):
 
 @unittest.skipUnless(torch is not None, 'torch is not installed here')
 class WithTorch(unittest.TestCase):
-    def test_the_training_run_on_a_tiny_model_on_the_cpu(self):
+    def tiny_train(self, **changes):
+        """A training run on a tiny model on the CPU, under the recipe with the given changes."""
         try:
             from transformers import AutoModelForCausalLM, HunYuanDenseV1Config
         except ImportError:
@@ -86,10 +88,11 @@ class WithTorch(unittest.TestCase):
             return AutoModelForCausalLM.from_config(config)
 
         rows, facts = synthetic_rows(), {'rows.jsonl': 'a', 'tokens.jsonl': 'b'}
-        recipe = dict(f01_train.RECIPE, epochs=2, rows_per_direction_per_step=4, cal_every=4, lr=1e-2, max_sequence=64)
+        recipe = dict(f01_train.RECIPE, epochs=2, rows_per_direction_per_step=4, cal_every=4, lr=1e-2, max_sequence=64, **changes)
         steps = len(f01_train.steps_of(rows, recipe))
+        checkpoints = list(range(4, steps + 1, 4))
         registered = {'name': 'test', 'recipe': recipe, 'data': {'inputs': facts},
-                      'steps': {'total': steps, 'warmup': 1, 'checkpoints': list(range(4, steps + 1, 4))}}
+                      'steps': {'total': steps, 'warmup': 1, 'checkpoints': checkpoints}}
         original_rows, original_results = f01_train.sft_rows, common.RESULTS
         f01_train.sft_rows = lambda root: (rows, facts)
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,13 +102,73 @@ class WithTorch(unittest.TestCase):
                 value = f01_train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0, device='cpu')
             finally:
                 f01_train.sft_rows, common.RESULTS = original_rows, original_results
+        return value, steps, checkpoints
+
+    def test_the_training_run_on_a_tiny_model_on_the_cpu(self):
+        value, steps, checkpoints = self.tiny_train()
         self.assertEqual(value['status'], 'TRAINED')
         self.assertTrue(all(value['checks'].values()), value['checks'])
         self.assertEqual((value['actual_training_updates'], value['modules_wrapped'], value['trainable_parameters'] > 0), (steps, 8, True))
-        self.assertEqual(len(value['cal_readings']), 1 + len(registered['steps']['checkpoints']))
+        self.assertEqual(len(value['cal_readings']), 1 + len(checkpoints))
         self.assertEqual(value['selected']['step'], min(value['cal_readings'][1:], key=lambda r: r['cal_cross_entropy'])['step'])
         self.assertEqual(value['off']['same_argmax'], value['off']['positions'])
         self.assertEqual(value['reload']['max_abs'], 0.0)
+
+    def test_the_training_run_weighing_each_direction_alike(self):
+        value, steps, checkpoints = self.tiny_train(loss_weighting='direction')
+        self.assertEqual(value['status'], 'TRAINED')
+        self.assertTrue(all(value['checks'].values()), value['checks'])
+        self.assertEqual(value['actual_training_updates'], steps)
+        self.assertEqual(value['recipe']['loss_weighting'], 'direction')
+        self.assertEqual(len(value['cal_readings']), 1 + len(checkpoints))
+        reading = value['cal_readings'][-1]
+        self.assertEqual(sorted(reading['cal_by_direction']), sorted(common.DIRECTIONS))
+        self.assertAlmostEqual(reading['selection_reading'], sum(reading['cal_by_direction'].values()) / 2)
+        self.assertEqual(value['selected']['step'], min(value['cal_readings'][1:], key=lambda r: r['selection_reading'])['step'])
+
+    def test_the_two_weightings_of_a_step(self):
+        import types
+
+        class Stub(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.randn(300, 300, generator=torch.Generator().manual_seed(0)))
+
+            def forward(self, input_ids, attention_mask, labels):
+                logits = torch.nn.functional.one_hot(input_ids, 300).float() @ self.weight
+                loss = torch.nn.functional.cross_entropy(logits[:, :-1].reshape(-1, 300), labels[:, 1:].reshape(-1),
+                                                         ignore_index=-100)
+                return types.SimpleNamespace(logits=logits, loss=loss)
+
+        rows = []
+        for direction, n in (('zh-my', 6), ('my-zh', 1), ('zh-my', 6), ('my-zh', 1)):
+            response = [3 + (len(rows) * 7 + j) % 290 for j in range(n)]
+            rows.append({'direction': direction, 'input_ids': [1, 5] + response, 'labels': [-100, -100] + response})
+        parts = (rows[:2], rows[2:])
+        model = Stub()
+        alike = f01_train.backward_step(model, rows, 0, 'cpu', 2, 'direction')
+        other, expected = Stub(), 0.0
+        for part in parts:
+            out = other(**p02_path.tensors(part, 0, 'cpu'))
+            for direction, count in (('zh-my', 12), ('my-zh', 2)):
+                index = [n for n, r in enumerate(part) if r['direction'] == direction]
+                expected = expected + f01_train.direction_piece(out.logits, p02_path.tensors(part, 0, 'cpu')['labels'], index, 2 * count)
+        expected.backward()
+        self.assertAlmostEqual(alike, float(expected), places=5)
+        self.assertTrue(torch.allclose(model.weight.grad, other.weight.grad, atol=1e-6, rtol=1e-4))
+        model, other = Stub(), Stub()
+        pooled = f01_train.backward_step(model, rows, 0, 'cpu', 2, 'tokens')
+        expected = 0.0
+        for part in parts:
+            expected = expected + other(**p02_path.tensors(part, 0, 'cpu')).loss * (f01_train.supervised_tokens(part) / 14)
+        expected.backward()
+        self.assertAlmostEqual(pooled, float(expected), places=5)
+        self.assertTrue(torch.allclose(model.weight.grad, other.weight.grad, atol=1e-6, rtol=1e-4))
+        self.assertNotAlmostEqual(alike, pooled, places=4)
+        with self.assertRaisesRegex(RuntimeError, 'without rows of a direction'):
+            f01_train.backward_step(Stub(), rows[:2], 0, 'cpu', 2, 'direction')
+        with self.assertRaisesRegex(RuntimeError, 'unknown loss weighting'):
+            f01_train.backward_step(Stub(), rows, 0, 'cpu', 2, 'answers')
 
 
 REF = 'အပြင်မှာ မိုးဖွဲဖွဲ စရွာနေပြီ၊ အပြင်ထွက်ရင် ထီးယူသွားဖို့ နော်။'
@@ -152,6 +215,9 @@ class Gate(unittest.TestCase):
         records = arm(24, REF)
         value = f01_gate.gate(records, arm(24, WORSE))
         self.assertEqual(value['mechanical'], {'screen_64': False, 'full_dev192': False})
+        self.assertEqual(sorted({(f['set'], f['direction']) for f in value['failed_readings']}),
+                         sorted((name, d) for name in ('screen_64', 'full_dev192') for d in common.DIRECTIONS))
+        self.assertEqual({f['reading'] for f in value['failed_readings']}, {'chrfpp_sentence_mean', 'chrfpp_corpus'})
         for table in value['sets']['all'].values():
             self.assertLess(table['chrfpp_corpus']['difference'], 0)
             self.assertEqual(table['rows_worsened'], table['rows'])
@@ -162,6 +228,8 @@ class Gate(unittest.TestCase):
         value = f01_gate.gate(base, candidate)
         self.assertEqual(value['mechanical'], {'screen_64': False, 'full_dev192': False})
         self.assertEqual(value['sets']['all']['my-zh']['candidate']['hit_the_budget'], 2)
+        self.assertEqual([(f['set'], f['reading'], f['value']) for f in value['failed_readings']],
+                         [('screen_64', 'hit_the_budget', 1), ('full_dev192', 'hit_the_budget', 2)])
 
     def test_flags_are_counted_for_both_arms(self):
         base, candidate = arm(8, REF), arm(8, REF)
@@ -263,6 +331,55 @@ class Read(unittest.TestCase):
             f01_read.bind(['000000000002 c', '000000000002 m'], self.base_file, self.candidate_file, self.root)
         with self.assertRaisesRegex(RuntimeError, 'one or two letters'):
             f01_read.bind(['000000000001 c x'], self.base_file, self.candidate_file, self.root)
+
+
+class Receipt(unittest.TestCase):
+    def candidate(self, root, name, mechanical, marks=None):
+        """A training directory, a run directory and its gate, as the workers leave them."""
+        train, run = root / ('train-' + name), root / ('run-' + name)
+        for path in (train, run):
+            path.mkdir()
+        common.write_new(train / 'train_receipt.json', dict({'plan': {'file': 'plan-test.json', 'sha256': 'b' * 64}},
+                                                            **{k: None for k in f01_node.TRAINING}))
+        common.write_new(run / 'worker_receipt.json', {
+            'records': {'sha256': 'c' * 64}, 'tables': {}, 'speed': {}, 'adapter': {'path': name},
+            'budget': {'sha256': 'd' * 64}, 'decoding': {}})
+        common.write_new(run / 'gate.json', {
+            'mechanical': mechanical, 'failed_readings': [], 'sets': {}, 'bootstrap': 'families',
+            'base': {'sha256': 'e' * 64}, 'candidate': {}})
+        if marks is not None:
+            common.write_new(root / (name + '-marks.json'), marks)
+        return run, train
+
+    def test_the_receipt_names_the_first_candidate_that_passed(self):
+        def mark(key, direction, screen, base, candidate):
+            return {'key': key * 64, 'direction': direction, 'screen': screen, 'base': base, 'candidate': candidate}
+
+        marks = [mark('a', 'zh-my', True, 'minor', 'correct'), mark('b', 'my-zh', True, 'correct', 'correct'),
+                 mark('c', 'zh-my', False, 'correct', 'correct'), mark('d', 'my-zh', False, 'minor', 'minor')]
+        with tempfile.TemporaryDirectory() as tmp:
+            root, original = Path(tmp), common.RESULTS
+            common.RESULTS = root / 'results'
+            try:
+                common.write_new(common.RESULTS / 'F01' / 'plan-test.json', {'gate': {}, 'selection': 'cal', 'registered_after': None})
+                first = self.candidate(root, 'first', {'screen_64': True, 'full_dev192': False})
+                second = self.candidate(root, 'second', {'screen_64': True, 'full_dev192': True}, marks)
+                value, digest = f01_node.run([first[0], second[0]], [first[1], second[1]], ['run-second=%s' % (root / 'second-marks.json')])
+                alone, _ = f01_node.run([first[0]], [first[1]], (), 'receipt-first-only.json')
+            finally:
+                common.RESULTS = original
+        self.assertEqual((value['status'], value['usable_start']['candidate'], value['new_candidate']), ('PASS', 'run-second', True))
+        self.assertEqual([c['status'] for c in value['candidates']], ['COMPLETE_NEGATIVE', 'PASS'])
+        none = {'screen_mechanical': True, 'screen_semantic': None, 'full_mechanical': False, 'full_semantic': None}
+        self.assertEqual(value['candidates'][0]['gate']['steps'], none)
+        self.assertEqual(value['candidates'][1]['gate']['steps'],
+                         {'screen_mechanical': True, 'screen_semantic': True, 'full_mechanical': True, 'full_semantic': True})
+        self.assertEqual(value['candidates'][1]['semantic']['sets']['all']['zh-my']['net_repairs'], 1)
+        self.assertEqual((alone['status'], alone['usable_start']['adapter'], alone['usable_start']['candidate']), ('COMPLETE_NEGATIVE', None, None))
+        self.assertEqual(len(alone['not_proven']), 4)
+        self.assertEqual(len(digest), 64)
+        with self.assertRaisesRegex(RuntimeError, 'against'):
+            f01_node.run([first[0]], [])
 
 
 if __name__ == '__main__':

@@ -129,6 +129,24 @@ def mechanical(sets):
     return {'screen_64': passed(sets['screen']), 'full_dev192': passed(sets['all'])}
 
 
+def failed(sets):
+    """What kept a set from passing the mechanical step, named by reading, direction and value."""
+    out = []
+    for name in ('screen_64', 'full_dev192'):
+        table = sets['screen' if name == 'screen_64' else 'all']
+        for d in common.DIRECTIONS:
+            if not table.get(d, {}).get('rows'):
+                out.append({'set': name, 'direction': d, 'reading': 'rows', 'value': 0})
+                continue
+            r = table[d]
+            for reading, value, sign in (('chrfpp_sentence_mean', r['chrfpp_sentence_mean']['difference'], -1),
+                                         ('chrfpp_corpus', r['chrfpp_corpus']['difference'], -1),
+                                         ('hit_the_budget', r['candidate']['hit_the_budget'] - r['base']['hit_the_budget'], 1)):
+                if value * sign > 0:
+                    out.append({'set': name, 'direction': d, 'reading': reading, 'value': value})
+    return out
+
+
 def gate(base_records, candidate_records):
     pairs, unpaired = paired(base_records, candidate_records)
     if unpaired or not same_decoding(base_records, candidate_records):
@@ -136,7 +154,7 @@ def gate(base_records, candidate_records):
     sets = {}
     for name, chosen in (('screen', [p for p in pairs if p[0]['screen']]), ('all', pairs)):
         sets[name] = {d: report([p for p in chosen if p[0]['direction'] == d]) for d in common.DIRECTIONS}
-    return {'rows': len(pairs), 'sets': sets, 'mechanical': mechanical(sets),
+    return {'rows': len(pairs), 'sets': sets, 'mechanical': mechanical(sets), 'failed_readings': failed(sets),
             'semantic_reading_required_for': [name for name in ('screen_64', 'full_dev192') if mechanical(sets)[name]],
             'bootstrap': 'families resampled %d times for the sentence mean, rows in pairs %d times for the corpus score, seed %d'
                          % (FAMILY_RESAMPLES, ROW_RESAMPLES, SEED)}

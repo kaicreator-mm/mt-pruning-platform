@@ -35,11 +35,21 @@ GATE = {
 }
 
 
-def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+WEIGHTINGS = ('tokens', 'direction')
+
+
+def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens'):
+    """The plan of one arm; the weighting `direction` is registered after the first candidate of the node
+    kept zh-my and lost a little of my-zh on the development panel: its steps weigh both directions alike."""
     name = name or arm
+    if weighting not in WEIGHTINGS:
+        raise ValueError('unknown loss weighting %r' % weighting)
     rows, facts = f01_train.sft_rows(data_root)
     base = common.read_json(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json')
-    recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA)
+    recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA, loss_weighting=weighting)
+    if weighting == 'direction':
+        recipe['loss'] = ('the mean over the two directions of the token-mean cross-entropy of the direction over '
+                          'the translation and the end token; every step holds both directions in equal numbers')
     per_epoch = min(sum(r['role'] == 'fit' and r['direction'] == d for r in rows) for d in common.DIRECTIONS) \
         // recipe['rows_per_direction_per_step']
     total = per_epoch * recipe['epochs']
@@ -59,7 +69,13 @@ def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
         'recipe': recipe, 'steps': {'per_epoch': per_epoch, 'total': total,
                                     'warmup': max(1, int(recipe['warmup_share'] * total)),
                                     'checkpoints': sorted({n for n in range(recipe['cal_every'], total + 1, recipe['cal_every'])} | {total})},
-        'selection': 'the checkpoint with the lowest token-mean cross-entropy on the cal rows; ties go to the later step',
+        'selection': ('the checkpoint with the lowest token-mean cross-entropy on the cal rows; ties go to the later step'
+                      if weighting == 'tokens' else
+                      'the checkpoint with the lowest mean over the two directions of the token-mean cross-entropy '
+                      'on the cal rows; ties go to the later step'),
+        'registered_after': (None if weighting == 'tokens' else
+                             'plan-attention-micro4.json: its candidate kept zh-my on dev192 and lost my-zh; the '
+                             'first plan of the node measured its supervised tokens zh-my about ten to one'),
         'gate': GATE,
         'scope': 'R39_DENSE_R1_F01_SFT_PLAN_REGISTERED_BEFORE_TRAINING',
     }
@@ -70,9 +86,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
     parser.add_argument('--name', help='the name of the plan file (default: the arm)')
+    parser.add_argument('--weighting', choices=WEIGHTINGS, default='tokens')
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
-    value = build(args.arm, args.name, args.data_root)
+    value = build(args.arm, args.name, args.data_root, args.weighting)
     digest = common.write_new(common.RESULTS / NODE / ('plan-%s.json' % value['name']), value)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'steps': value['steps'], 'rows': value['data']['rows'],
                       'over': value['data']['rows_over_max_sequence'], 'sha256': digest}, ensure_ascii=False))

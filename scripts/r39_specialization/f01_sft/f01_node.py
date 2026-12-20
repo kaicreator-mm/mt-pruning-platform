@@ -1,13 +1,15 @@
-"""F01: the receipt of the node from the plan, the training receipt, the candidate run and the gate.
+"""F01: the receipt of the node from the plans, the training receipts, the candidate runs and the gates.
 Torch-free.
 
-  python -I -B scripts/r39_specialization/f01_sft/f01_node.py --run TRAIN_DIR --candidate RUN_DIR
+  python -I -B scripts/r39_specialization/f01_sft/f01_node.py --run RUN_DIR ... --train TRAIN_DIR ... [--marks NAME=FILE ...]
 
-The gate has two steps. The mechanical one is in gate.json (f01_gate.py). The semantic one reads the
-classes an author gave the SCREEN-64 pairs (screen-marks.json, by row hash, with no text): correct,
-minor and major as R7 defined them. A candidate is admitted to the full panel only when the screen
-set passes both steps; it is a new candidate only when dev192 passes both. A candidate that is not
-admitted leaves the original 1.8B as the usable start of this capacity.
+Each candidate is one trained adapter set and its run on dev192 beside the base of P01, paired row by
+row by f01_gate.py. The gate has two steps. The mechanical one is in gate.json. The semantic one reads
+the classes an author gave the pairs (a marks file by row hash, with no text): correct, minor and major
+as R7 defined them. A candidate is admitted past the screen set only when that set passes both steps,
+and is a new candidate only when dev192 passes both. The first candidate that passes is the usable
+start of this capacity; when none does, the original 1.8B stays the usable start and every candidate
+is kept as evidence.
 """
 import argparse
 import json
@@ -26,7 +28,14 @@ import p01_budget  # noqa: E402
 NODE = 'F01'
 CLASSES = ('correct', 'minor', 'major')
 RANK = {'correct': 0, 'minor': 1, 'major': 2}
-MARKS = common.RESULTS / NODE / 'screen-marks.json'
+CODE = ['f01_sft/f01_plan.py', 'f01_sft/f01_train.py', 'f01_sft/f01_gate.py', 'f01_sft/f01_read.py', 'f01_sft/f01_node.py']
+TRAINING = ('arm', 'recipe', 'modules_wrapped', 'trainable_parameters', 'data', 'training_quality', 'cal_readings',
+            'selected', 'off', 'reload', 'checks', 'actual_training_updates', 'actual_training_tokens', 'wall_seconds',
+            'environment')
+RUNS_WITHOUT_A_CANDIDATE = [
+    'plan-attention.json: the first registered plan ran out of memory on the logits of its first steps (16 rows of up '
+    'to 1024 tokens in one forward); no checkpoint was written',
+]
 
 
 def counts(marks):
@@ -65,6 +74,7 @@ def passes_full(table):
 
 
 def decide(gate, marks):
+    """(status, screen, full): a set has passed only when both its steps were read and passed."""
     mechanical = gate['mechanical']
     classes = semantic(marks)
     screen = mechanical['screen_64'] and bool(classes and classes.get('screen') and passes(classes['screen']))
@@ -74,44 +84,67 @@ def decide(gate, marks):
     return ('PASS' if full else 'COMPLETE_NEGATIVE'), screen, full
 
 
-def run(train_dir, candidate_dir, out_name='receipt.json', marks_path=None):
+def steps(gate, marks):
+    """The four readings of the gate of one candidate; None where a step was not read."""
+    classes = semantic(marks)
+    return {'screen_mechanical': gate['mechanical']['screen_64'],
+            'screen_semantic': None if not (classes and classes.get('screen')) else passes(classes['screen']),
+            'full_mechanical': gate['mechanical']['full_dev192'],
+            'full_semantic': None if not (classes and classes.get('all')) else passes_full(classes['all'])}
+
+
+def candidate(run_dir, train_dir, marks_path=None):
+    """What one candidate did: its training, its run on dev192, its gate and, where read, the classes."""
     train = common.read_json(Path(train_dir) / 'train_receipt.json')
-    run = common.read_json(Path(candidate_dir) / 'worker_receipt.json')
-    gate = common.read_json(Path(candidate_dir) / 'gate.json')
+    run = common.read_json(Path(run_dir) / 'worker_receipt.json')
+    gate = common.read_json(Path(run_dir) / 'gate.json')
     plan = common.read_json(common.RESULTS / NODE / train['plan']['file'])
-    marks_file = Path(marks_path) if marks_path else MARKS
-    marks = common.read_json(marks_file) if marks_file.is_file() else []
-    if marks and any(len(m['key']) != 64 for m in marks):
+    marks_file = Path(marks_path) if marks_path else None
+    marks = common.read_json(marks_file) if marks_file and marks_file.is_file() else []
+    if any(len(m['key']) != 64 for m in marks):
         raise RuntimeError('a mark does not name a row by the sha256 of its record')
     status, screen, full = decide(gate, marks)
-    tables = gate['sets']
-    value = {
-        'node': NODE, 'title': common.node(NODE)['title'], 'status': status,
-        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['f01_sft/f01_plan.py', 'f01_sft/f01_train.py', 'f01_sft/f01_gate.py', 'f01_sft/f01_node.py']),
-        'host': common.host_facts(),
-        'plan': {'file': train['plan']['file'], 'sha256': train['plan']['sha256'], 'gate': plan['gate']},
-        'training': {k: train[k] for k in ('arm', 'recipe', 'modules_wrapped', 'trainable_parameters', 'data', 'training_quality',
-                                           'cal_readings', 'selected', 'off', 'reload', 'checks', 'actual_training_updates',
-                                           'actual_training_tokens', 'wall_seconds', 'environment')},
+    return {
+        'name': Path(run_dir).name, 'status': status, 'screen_passed': screen, 'full_dev192_passed': full,
+        'plan': {'file': train['plan']['file'], 'sha256': train['plan']['sha256'], 'gate': plan['gate'],
+                 'selection': plan['selection'], 'registered_after': plan.get('registered_after')},
+        'training': {k: train[k] for k in TRAINING},
         'candidate_run': {'records': run['records'], 'tables': run['tables'], 'speed': run['speed'], 'adapter': run['adapter'],
                           'budget_sha256': run['budget']['sha256'], 'decoding': run['decoding']},
-        'gate': {'mechanical': gate['mechanical'], 'sets': tables, 'bootstrap': gate['bootstrap'],
-                 'base': gate.get('base'), 'candidate': gate.get('candidate')},
-        'semantic': {'marks_file': marks_file.name if marks else None,
-                     'sha256': common.sha256_file(marks_file) if marks else None, 'sets': semantic(marks),
-                     'read': bool(marks)},
-        'screen_passed': screen, 'full_dev192_passed': full,
-        'usable_start': {'model': 'Hy-MT3-1.8B', 'adapter': run['adapter'] if status == 'PASS' else None,
-                         'meaning': 'the fine-tuned adapters on the HF weights' if status == 'PASS' else 'the original 1.8B: '
-                                    'the candidate did not pass the development gate and is kept as evidence only'},
+        'gate': {'mechanical': gate['mechanical'], 'steps': steps(gate, marks), 'failed_readings': gate.get('failed_readings'),
+                 'sets': gate['sets'], 'bootstrap': gate['bootstrap'], 'base': gate.get('base'), 'candidate': gate.get('candidate')},
+        'semantic': {'marks_file': marks_file.name if marks else None, 'sha256': common.sha256_file(marks_file) if marks else None,
+                     'sets': semantic(marks), 'read': bool(marks)},
+    }
+
+
+def run(runs, trains, marks=(), out_name='receipt.json'):
+    """The receipt over every candidate in the order tried; the first that passed is the usable start."""
+    if len(runs) != len(trains):
+        raise RuntimeError('%d runs against %d training directories' % (len(runs), len(trains)))
+    written = dict(item.split('=', 1) for item in marks)
+    results = [candidate(run_dir, train_dir, written.get(Path(run_dir).name)) for run_dir, train_dir in zip(runs, trains)]
+    chosen = next((c for c in results if c['status'] == 'PASS'), None)
+    unread = [c['name'] for c in results if not c['semantic']['read']]
+    value = {
+        'node': NODE, 'title': common.node(NODE)['title'], 'status': 'PASS' if chosen else 'COMPLETE_NEGATIVE',
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(CODE),
+        'host': common.host_facts(),
+        'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16, the baseline of P01', 'records': results[0]['gate']['base']},
+        'candidates': results,
+        'usable_start': {'model': 'Hy-MT3-1.8B', 'candidate': chosen['name'] if chosen else None,
+                         'adapter': chosen['candidate_run']['adapter'] if chosen else None,
+                         'meaning': ('the adapters of %s on the HF weights' % chosen['name']) if chosen else
+                                    'the original 1.8B: no candidate passed the development gate; the candidates are kept '
+                                    'as evidence only'},
         'usable18': True,
-        'new_candidate': status == 'PASS',
-        'earlier_attempts': ['plan-attention.json: the first registered plan ran out of memory on the logits of its '
-                             'first steps (16 rows of up to 1024 tokens in one forward); no checkpoint was written'],
+        'new_candidate': bool(chosen),
+        'runs_without_a_candidate': RUNS_WITHOUT_A_CANDIDATE,
         'not_proven': [
             'anything as an independent qualification: dev192 is exposed development and SCREEN-64 is inside it',
-            'the classes where no authored marks exist',
+        ] + ['%s: its classes were not read, so its screen step is not complete' % name for name in unread] + [
+            'that the classes read here would be the classes of an author independent of the builder',
             'the cal cross-entropy of a model that writes better translations: it selects a checkpoint and nothing else',
         ],
         'scope': 'R39_DENSE_R1_F01_SFT_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION',
@@ -121,14 +154,15 @@ def run(train_dir, candidate_dir, out_name='receipt.json', marks_path=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--run', required=True)
-    parser.add_argument('--candidate', required=True)
+    parser.add_argument('--run', nargs='+', required=True, help='the candidate run directories, in the order tried')
+    parser.add_argument('--train', nargs='+', required=True, help='their training directories, in the same order')
+    parser.add_argument('--marks', nargs='*', default=[], help='NAME=FILE: the classes an author wrote for a candidate')
     parser.add_argument('--out', default='receipt.json')
-    parser.add_argument('--marks', default=None)
     args = parser.parse_args()
-    value, digest = run(args.run, args.candidate, args.out, args.marks)
-    print(json.dumps({'node': NODE, 'status': value['status'], 'screen': value['screen_passed'], 'full': value['full_dev192_passed'],
-                      'mechanical': value['gate']['mechanical'], 'sha256': digest}, ensure_ascii=False))
+    value, digest = run(args.run, args.train, args.marks, args.out)
+    print(json.dumps({'node': NODE, 'status': value['status'], 'usable_start': value['usable_start']['candidate'],
+                      'candidates': [{'name': c['name'], 'status': c['status'], 'steps': c['gate']['steps']} for c in value['candidates']],
+                      'sha256': digest}, ensure_ascii=False))
     return 0
 
 
