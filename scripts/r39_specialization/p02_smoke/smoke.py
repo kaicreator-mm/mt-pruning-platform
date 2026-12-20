@@ -2,10 +2,11 @@
 
   python -I -B scripts/r39_specialization/p02_smoke/smoke.py --arm hf18-fp16 --out DIR
 
-The V100 has no BF16 and no FlashAttention: the 1.8B is loaded in float16 with float16 adapters, the
+The V100 has no BF16 and no FlashAttention: the 1.8B is loaded in float16 with float32 adapters, the
 7B as NF4 weights in float16 compute with float32 adapters. What is measured, in this order:
 
-1. the base answers one probe batch twice, adapters off: the reference for every later comparison;
+1. the base answers one probe batch with the adapters off: the reference for every later comparison,
+   and the adapters at their zero start leave that answer unchanged;
 2. real training: LoRA on the attention projections, AdamW, a few optimizer steps over a batch of
    SFT fit pairs of D03 with the loss on the translation and the end token only: the loss, the
    gradient norm, that the adapters moved and the frozen weights did not, the time and the memory;
@@ -14,7 +15,8 @@ The V100 has no BF16 and no FlashAttention: the 1.8B is loaded in float16 with f
    before the steps;
 5. reload: the adapter saved and loaded onto a fresh base reproduces the trained answers.
 
-The arm is USABLE when every check holds. Raw text and token ids stay on the V100.
+The arm is USABLE when every check holds. exercise() is device neutral, so a tiny model on the CPU
+runs the same path in the tests. Raw text and token ids stay on the V100.
 """
 import argparse
 import gc
@@ -73,6 +75,7 @@ def fit_rows(data_root, model):
 
 
 def tensors(rows, pad, device='cuda'):
+    """The rows as one padded batch; the loss sees the translation and the end token only."""
     import torch
     width = max(len(row['input_ids']) for row in rows)
     ids = torch.full((len(rows), width), pad, dtype=torch.long)
@@ -89,7 +92,8 @@ def attention_modules(model):
     names = []
     for name, module in model.named_modules():
         weight = getattr(module, 'weight', None)
-        if name.rsplit('.', 1)[-1] in ATTENTION and weight is not None and callable(getattr(weight, 'dim', None)) and weight.dim() == 2:
+        if name.rsplit('.', 1)[-1] in ATTENTION and weight is not None and callable(getattr(weight, 'dim', None)) \
+                and weight.dim() == 2:
             names.append(name)
     return sorted(names)
 
@@ -125,6 +129,7 @@ def close(facts):
 
 
 def load(arm):
+    """The base model from its HF weights, in the precision of the arm."""
     import torch
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
     kwargs = {'dtype': torch.float16, 'device_map': {'': 0}, 'trust_remote_code': False, 'local_files_only': True}
@@ -156,7 +161,7 @@ def adapter_norm(peft):
     return float(sum(p.detach().float().norm() ** 2 for name, p in peft.named_parameters() if 'lora_B' in name))
 
 
-def train(peft, batch):
+def train(peft, batch, on_gpu=True):
     """The optimizer steps: loss, gradient norm, time and memory of each."""
     import torch
     torch.manual_seed(LORA['seed'])
@@ -165,7 +170,8 @@ def train(peft, batch):
     steps = []
     peft.train()
     for step in range(LORA['steps']):
-        torch.cuda.synchronize()
+        if on_gpu:
+            torch.cuda.synchronize()
         started = time.perf_counter()
         optimizer.zero_grad(set_to_none=True)
         loss = peft(**batch).loss
@@ -173,12 +179,13 @@ def train(peft, batch):
         norm = float(torch.nn.utils.clip_grad_norm_(parameters, LORA['gradient_clip']))
         before = adapter_norm(peft)
         optimizer.step()
-        torch.cuda.synchronize()
+        if on_gpu:
+            torch.cuda.synchronize()
         steps.append({'step': step + 1, 'loss': float(loss.detach()), 'gradient_norm': norm,
                       'parameters_with_gradient': sum(p.grad is not None for p in parameters),
                       'adapter_b_norm_before': before, 'adapter_b_norm_after': adapter_norm(peft),
                       'seconds': time.perf_counter() - started,
-                      'peak_allocated_mib': torch.cuda.max_memory_allocated() >> 20})
+                      'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None})
     return steps
 
 
@@ -189,26 +196,24 @@ def loss_on(peft, batch):
         return float(peft(**batch).loss)
 
 
-def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+def exercise(arm, loader, pad, rows, out, device='cuda'):
+    """The whole path over one arm: checks, steps and readings; the receipt is written once."""
     import torch
-    import transformers
-    from transformers import AutoTokenizer
     from peft import PeftModel
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
     spec = ARMS[arm]
+    on_gpu = str(device).startswith('cuda')
     torch.manual_seed(LORA['seed'])
-    rows, inputs = fit_rows(data_root, spec['model'])
     if len(rows) != 2 * LORA['rows_per_direction']:
-        raise RuntimeError('only %d fit pairs short enough for the batch' % len(rows))
-    tokenizer = AutoTokenizer.from_pretrained(budget.HF[spec['model']])
-    pad = tokenizer.pad_token_id
-    batch, probe = tensors(rows, pad), tensors([rows[0], rows[LORA['rows_per_direction']]], pad)
+        raise RuntimeError('%d rows for the batch, %d needed' % (len(rows), 2 * LORA['rows_per_direction']))
+    batch, probe = tensors(rows, pad, device), tensors([rows[0], rows[LORA['rows_per_direction']]], pad, device)
+    if on_gpu:
+        torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    base = load(arm)
+    base = loader()
     load_seconds = time.perf_counter() - started
-    torch.cuda.reset_peak_memory_stats()
     modules = attention_modules(base)
     if not modules:
         raise RuntimeError('no attention projection found among the modules LoRA can wrap')
@@ -217,8 +222,8 @@ def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     frozen_before = fingerprint(peft)
     with peft.disable_adapter():
         reference = answer(peft, probe)
-    again = answer(peft, probe)                        # adapters on, still at their zero start
-    steps = train(peft, batch)
+    at_zero = compare(answer(peft, probe), reference)             # adapters on, still at their zero start
+    steps = train(peft, batch, on_gpu)
     frozen_after = fingerprint(peft)
     with peft.disable_adapter():
         off = compare(answer(peft, probe), reference)
@@ -229,49 +234,62 @@ def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     peft.save_pretrained(str(out / 'adapter'))
     del peft, base
     gc.collect()
-    torch.cuda.empty_cache()
-    reloaded = PeftModel.from_pretrained(load(arm), str(out / 'adapter')).eval()
-    reload = compare(answer(reloaded, probe), trained)      # both are CPU copies
+    if on_gpu:
+        torch.cuda.empty_cache()
+    reloaded = PeftModel.from_pretrained(loader(), str(out / 'adapter')).eval()
+    reload = compare(answer(reloaded, probe), trained)              # both are CPU copies
     del reloaded
     gc.collect()
     checks = {
-        'adapters_at_zero_leave_the_base_unchanged': close(again),
-        'loss_finite_and_lower_after_the_steps': all(step['loss'] == step['loss'] for step in steps) and loss_after < steps[0]['loss'],
+        'adapters_at_zero_leave_the_base_unchanged': close(at_zero),
+        'loss_finite_and_lower_after_the_steps': all(step['loss'] == step['loss'] for step in steps)
+        and loss_after < steps[0]['loss'],
         'gradient_norm_positive_at_every_step': all(step['gradient_norm'] > 0 for step in steps),
         'every_trainable_parameter_got_a_gradient': all(step['parameters_with_gradient'] > 0 for step in steps),
-        'adapters_moved': steps[-1]['adapter_b_norm_after'] > 0 and steps[-1]['adapter_b_norm_after'] != steps[0]['adapter_b_norm_before'],
+        'adapters_moved': steps[-1]['adapter_b_norm_after'] > 0
+        and steps[-1]['adapter_b_norm_after'] != steps[0]['adapter_b_norm_before'],
         'frozen_weights_unchanged': frozen_before == frozen_after,
         'off_equals_the_base_token_for_token': close(off),
         'on_changes_the_probe': on['same_argmax'] < on['positions'] or on['max_abs'] > TOLERANCE,
         'reload_reproduces_the_trained_answers': close(reload),
     }
+    supervised = sum(sum(label != -100 for label in row['labels']) for row in rows)
     facts = {
         'node': NODE, 'part': 'fine_tuning_smoke', 'arm': arm, 'meaning': spec['meaning'],
         'status': 'USABLE' if all(checks.values()) else 'FAILED_TECHNICAL',
         'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['p02_smoke/smoke.py']), 'host': common.host_facts(),
-        'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'transformers': transformers.__version__,
-                        'device': torch.cuda.get_device_name(0), 'capability': list(torch.cuda.get_device_capability(0)),
-                        'bf16_supported': bool(torch.cuda.is_bf16_supported()),
-                        'total_memory_mib': torch.cuda.get_device_properties(0).total_memory >> 20,
+        'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
+                        'bf16_supported': bool(torch.cuda.is_bf16_supported()) if on_gpu else None,
                         'quantization': spec['quantization'], 'load_seconds': load_seconds,
-                        'peak_allocated_mib': torch.cuda.max_memory_allocated() >> 20,
-                        'attention_modules_wrapped': len(modules), 'module_suffixes': sorted({m.rsplit('.', 1)[-1] for m in modules})},
-        'recipe': dict(LORA, trainable_parameters=trainable, optimizer='AdamW', precision='float16' if not spec['quantization'] else 'NF4 weights, float16 compute, float32 adapters'),
-        'data': {'rows': len(rows), 'supervised_tokens': sum(sum(label != -100 for label in row['labels']) for row in rows),
-                 'tracks': sorted({row['track'] for row in rows}), 'inputs': inputs},
+                        'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None,
+                        'attention_modules_wrapped': len(modules),
+                        'module_suffixes': sorted({name.rsplit('.', 1)[-1] for name in modules})},
+        'recipe': dict(LORA, trainable_parameters=trainable, optimizer='AdamW',
+                       precision='float16 base, float32 adapters' if not spec['quantization']
+                       else 'NF4 weights, float16 compute, float32 adapters'),
+        'data': {'rows': len(rows), 'supervised_tokens': supervised, 'tracks': sorted({row['track'] for row in rows}),
+                 'row_ids': [row['id'] for row in rows]},
         'checks': checks, 'failed_checks': sorted(k for k, v in checks.items() if not v),
-        'at_zero': again, 'off': off, 'on': on, 'reload': reload,
+        'at_zero': at_zero, 'off': off, 'on': on, 'reload': reload,
         'steps': steps, 'loss_after_on_the_training_batch': loss_after,
-        'actual_training_updates': len(steps),
-        'actual_training_tokens': len(steps) * sum(sum(label != -100 for label in row['labels']) for row in rows),
+        'actual_training_updates': len(steps), 'actual_training_tokens': len(steps) * supervised,
         'frozen_before': frozen_before, 'frozen_after': frozen_after,
         'wall_seconds': time.perf_counter() - started,
-        'meaning_of_usable': 'a real optimizer step, gradients, moved adapters, unchanged base, OFF and reload equal: a path, '
-                             'not a result; nothing here says a fine-tuned model is better',
+        'meaning_of_usable': 'a real optimizer step, gradients, moved adapters, unchanged base, OFF and reload equal: '
+                             'a path, not a result; nothing here says a fine-tuned model is better',
         'scope': 'R39_DENSE_R1_P02_TRAINING_PATH_SMOKE_NOT_A_QUALITY_RESULT',
     }
     common.write_new(out / 'worker_receipt.json', facts)
+    return facts
+
+
+def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+    from transformers import AutoTokenizer
+    rows, inputs = fit_rows(data_root, ARMS[arm]['model'])
+    tokenizer = AutoTokenizer.from_pretrained(budget.HF[ARMS[arm]['model']])
+    facts = exercise(arm, lambda: load(arm), tokenizer.pad_token_id, rows, out)
+    facts['data']['inputs'] = inputs
     return facts
 
 
