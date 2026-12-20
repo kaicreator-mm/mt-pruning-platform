@@ -293,7 +293,7 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', rehe
         trained = answer(base, probe_batch)
         facts_of_arm['trained_against_the_base'] = p02_path.compare(trained, reference)
         facts_of_arm['cost'] = cost(base, long_rows, probe[0], pad)
-        out.mkdir(mode=0o700, parents=True)
+        out.mkdir(mode=0o700, parents=True, exist_ok=True)         # absent when the run began; made once here
         facts_of_arm['state_files'] = l01_model.save(block, out / ('state-' + arm))
         l01_model.uninstall(base, block)
         del block
