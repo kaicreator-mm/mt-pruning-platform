@@ -193,7 +193,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         optimizer.step()
         if on_gpu:
             torch.cuda.synchronize()
-        log.append({'step': index, 'loss': float(loss.detach()), 'gradient_norm': norm, 'lr': rate,
+        log.append({'step': index, 'loss': loss, 'gradient_norm': norm, 'lr': rate,
                     'tokens': sum(r['length'] for r in batch_rows),
                     'supervised_tokens': sum(sum(label != -100 for label in r['labels']) for r in batch_rows),
                     'seconds': time.perf_counter() - tick})
