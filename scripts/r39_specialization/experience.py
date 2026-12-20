@@ -212,11 +212,120 @@ def d03(receipt, attempts):
     }
 
 
-RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03}
+def p01(receipt, attempts):
+    models = receipt['models']
+
+    def read(name):
+        """What one HF arm read on dev192, beside the native arm R39-D01 published."""
+        report = models[name]
+        if not report['hf_runs']:
+            return '%s: no HF run (%s)' % (name, ', '.join(report['failed_checks']))
+        arm, run = next(iter(report['hf_runs'].items()))
+        table, control, speed = run['tables']['all'], report['truncation_control'][arm], run['speed']
+        return ('%s (%s): zh-my sentence mean %.3f and corpus %.3f, the native arm %.3f; my-zh %.3f and %.3f, native %.3f; '
+                'rows at the budget %d and %d against %d and %d at the native cap; %.1f minutes, %d MiB peak'
+                % (name, arm, table['zh-my']['chrfpp_sentence_mean'], table['zh-my']['chrfpp_corpus'],
+                   control['zh-my']['native_r39_d01']['chrfpp_sentence_mean'],
+                   table['my-zh']['chrfpp_sentence_mean'], table['my-zh']['chrfpp_corpus'],
+                   control['my-zh']['native_r39_d01']['chrfpp_sentence_mean'],
+                   control['zh-my']['hf_registered_budget']['hit_the_budget'], control['my-zh']['hf_registered_budget']['hit_the_budget'],
+                   control['zh-my']['native_r39_d01']['hit_the_cap'], control['my-zh']['native_r39_d01']['hit_the_cap'],
+                   speed['wall_seconds'] / 60, speed['peak_allocated_mib']))
+
+    return {
+        'experiment_id': 'r39-r1-p01-baseline-20261220',
+        'hypothesis': 'The two dense models load from the HF weights under the runtime of this batch and read dev192 under '
+                      'a budget registered from the length of the source before any generation, near what R39-D01 '
+                      'published for the native arms',
+        'historical_basis': BASIS + '; the dev192 numbers R39-D01 published, analysis-v2-20261220.json %s'
+                            % receipt['native_published']['sha256'][:12],
+        'code_commit': receipt['code_commit'],
+        'model_identity': '; '.join('%s: weights %s (%d bytes), tokenizer files %s and %s against the tokenizer R39-D01 '
+                                   'used; GGUF %s' % (name, r['identity']['weights_status'], r['identity']['weights_bytes'],
+                                                      r['identity']['tokenizer_files_status'], r['tokenizer_against_r39_d01'],
+                                                      ', '.join('%s %s' % (a, v) for a, v in r['gguf'].items()))
+                                   for name, r in sorted(models.items())),
+        'data_identity': 'dev192, the panel file D03 verified; the stored rows of the arms %s'
+                         % '; '.join('%s %s' % (a, v['records_sha256'][:12]) for a, v in sorted(receipt['arms'].items())),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none',
+        'actual_generation': '; '.join('%s: %d rows of dev192, greedy, no penalty' % (a, v['rows'])
+                                       for a, v in sorted(receipt['arms'].items())),
+        'positive_findings': ['qualified models: %s' % (', '.join(receipt['qualified_models']) or 'none')]
+                             + [read(name) for name in sorted(models) if models[name]['hf_runs']],
+        'negative_findings': ['%s failed: %s' % (name, ', '.join(models[name]['failed_checks']))
+                              for name in sorted(models) if not models[name]['qualified']] + [
+            '%s kept as written: it expected of each capacity the files of both' % attempts[0],
+            'the HF arms and the native arms are different runtimes and, for the 7B, different precisions: the '
+            'differences are read, not paired'],
+        'root_cause': 'not a failure; the first reading of the identity asked each capacity for the files of the other',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'GPU on the V100 under the #27 lease, one arm at a time; raw outputs stay in the cache of the host',
+        'reuse_value': 'scripts/r39_specialization/p01_baseline/ registers a generation budget from the source length, '
+                       'reads dev192 from the HF weights of either model, and pairs every reading with the published '
+                       'native numbers',
+        'next_action': 'F01 and F02 pair their candidates with these records on the same runtime and budget',
+        'scope': receipt['scope'],
+    }
+
+
+def p02(receipt, attempts):
+    models = receipt['models']
+    ready = next(m for m in models.values() if m.get('ready'))
+    inputs = (ready.get('data') or {}).get('inputs') or {}
+
+    def read(name):
+        m = models[name]
+        if not m.get('ready'):
+            return '%s (%s): not ready, %s' % (name, m['arm'], m['reason'])
+        env, steps = m['environment'], m['steps']
+        return ('%s (%s): ready; %d steps over %d rows, loss %s, gradient norms %s, %d trainable parameters on %d '
+                'modules, %d MiB peak; adapters at zero, off and reloaded equal to the base token for token; on, %d of '
+                '%d argmax positions changed; frozen weights unchanged'
+                % (name, m['arm'], len(steps), 2 * m['recipe']['rows_per_direction'],
+                   ' then '.join('%.3f' % x['loss'] for x in steps), ', '.join('%.2f' % x['gradient_norm'] for x in steps),
+                   m['recipe']['trainable_parameters'], env['attention_modules_wrapped'], env['peak_allocated_mib'],
+                   m['on']['positions'] - m['on']['same_argmax'], m['on']['positions']))
+
+    return {
+        'experiment_id': 'r39-r1-p02-smoke-20261220',
+        'hypothesis': 'A real fine-tuning step can be taken on each dense model on the V100 under the runtime of this '
+                      'batch: adapters that move, frozen weights that stay, OFF equal to the base, a saved adapter that '
+                      'reloads',
+        'historical_basis': BASIS + '; the HF weights whose identity P01 established before this node ran',
+        'code_commit': receipt['code_commit'],
+        'model_identity': '; '.join('%s: %s' % (name, m.get('meaning', m['arm'] + ': no run')) for name, m in sorted(models.items())),
+        'data_identity': ('eight fit rows of D03, four per direction, the first by id among those that fit 384 tokens of '
+                          'the model; inputs ' + '; '.join('%s %s' % (n, v[:12]) for n, v in sorted(inputs.items()))
+                          if inputs else 'the fit rows the worker receipt of the arm names'),
+        'actual_training_updates': sum(m.get('actual_training_updates', 0) for m in models.values()),
+        'actual_training_tokens': sum(m.get('actual_training_tokens', 0) for m in models.values()),
+        'checkpoint_identity': 'the adapters of the smoke runs stay in the cache of the host beside their receipts',
+        'actual_generation': 'none: two probe rows of two directions, logits compared position by position',
+        'positive_findings': [read(name) for name in sorted(models) if models[name].get('ready')],
+        'negative_findings': [read(name) for name in sorted(models) if not models[name].get('ready')] + [
+            '%s kept as written: it recorded the 7B as not run while its weights were still downloading'
+            % (attempts[0] if attempts else 'the first receipt'),
+            'three smoke runs of the 1.8B before the fourth wrote a receipt: a dimension test that missed every '
+            'two-dimensional weight, a comparison of a GPU tensor with a CPU copy, and a probe read where a comparison '
+            'was expected'],
+        'root_cause': 'not a failure of the path; the first receipt was written before the 7B weights were on the host',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'GPU on the V100 under the #27 lease: seconds of training and a model load per arm; no lease '
+                          'held after',
+        'reuse_value': 'scripts/r39_specialization/p02_smoke/p02_path.py proves a fine-tuning path of either model with '
+                       'one device-neutral exercise, and is the loader, the wrapper and the comparison of the nodes after',
+        'next_action': 'F01 and F02 train on this path',
+        'scope': receipt['scope'],
+    }
+
+
+RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02}
 ATTEMPTS = {
     'R00': ['attempt-1-blocked-90117549.json', 'attempt-2-blocked-5886dbdf.json'],
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
+    'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'], 'P02': [],
 }
 
 

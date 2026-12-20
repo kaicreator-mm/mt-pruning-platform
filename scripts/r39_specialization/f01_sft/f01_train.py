@@ -191,6 +191,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
+    code = {'code_commit': common.git('rev-parse', 'HEAD'),        # read before anything runs: what the receipt names is what ran
+            'code_sha256': common.code_sha256(['f01_sft/f01_train.py'])}
     on_gpu = torch.cuda.is_available() if device is None else str(device).startswith('cuda')
     device = device or ('cuda' if on_gpu else 'cpu')
     recipe = plan['recipe']
@@ -268,8 +270,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     first, last = log[0]['loss'], sum(e['loss'] for e in log[-10:]) / 10
     value = {
         'node': node, 'part': 'sft_training', 'arm': arm, 'model': model, 'runtime_arm': MODELS[model], 'status': 'TRAINED',
-        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['f01_sft/f01_train.py']), 'host': common.host_facts(),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': code['code_commit'],
+        'code_sha256': code['code_sha256'], 'host': common.host_facts(),
         'plan': {'file': 'plan-%s.json' % plan['name'],
                  'sha256': common.sha256_file(common.RESULTS / node / ('plan-%s.json' % plan['name']))},
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,

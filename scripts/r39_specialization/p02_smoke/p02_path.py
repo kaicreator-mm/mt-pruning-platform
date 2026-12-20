@@ -203,6 +203,8 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
+    code = {'code_commit': common.git('rev-parse', 'HEAD'),        # read before anything runs: what the receipt names is what ran
+            'code_sha256': common.code_sha256(['p02_smoke/p02_path.py'])}
     spec = ARMS[arm]
     on_gpu = str(device).startswith('cuda')
     torch.manual_seed(LORA['seed'])
@@ -257,8 +259,8 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
     facts = {
         'node': NODE, 'part': 'fine_tuning_smoke', 'arm': arm, 'meaning': spec['meaning'],
         'status': 'USABLE' if all(checks.values()) else 'FAILED_TECHNICAL',
-        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
-        'code_sha256': common.code_sha256(['p02_smoke/p02_path.py']), 'host': common.host_facts(),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': code['code_commit'],
+        'code_sha256': code['code_sha256'], 'host': common.host_facts(),
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
                         'quantization': spec['quantization'], 'load_seconds': load_seconds,

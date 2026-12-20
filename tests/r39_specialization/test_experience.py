@@ -43,7 +43,9 @@ class Records(unittest.TestCase):
         original = common.RESULTS
         common.RESULTS = Path(tmp.name)
         try:
-            for node in experience.RECORDS:
+            finished = [node for node in experience.RECORDS if (original / node / 'receipt.json').is_file()]
+            self.assertTrue({'R00', 'D01', 'D02', 'D03', 'P02'} <= set(finished))
+            for node in finished:                      # a builder waits for the receipt of its node
                 (common.RESULTS / node).mkdir()
                 (common.RESULTS / node / 'receipt.json').write_bytes((original / node / 'receipt.json').read_bytes())
                 record, path, digest = experience.write(node)

@@ -45,7 +45,7 @@ def assemble(reasons=None):
         if path.is_file():
             receipt = common.read_json(path)
             models[model] = dict({key: receipt[key] for key in KEYS}, arm=arm, meaning=receipt['meaning'],
-                                 ready=receipt['status'] == 'USABLE',
+                                 ready=receipt['status'] == 'USABLE', data=receipt.get('data'),
                                  worker_receipt={'file': path.name, 'sha256': common.sha256_file(path)})
         else:
             models[model] = {'arm': arm, 'status': 'NOT_RUN', 'ready': False,

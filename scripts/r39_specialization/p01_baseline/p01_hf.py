@@ -144,6 +144,9 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
+    code = {'code_commit': common.git('rev-parse', 'HEAD'),        # read before anything runs: what the receipt names is what ran
+            'code_sha256': common.code_sha256(
+                ['p01_baseline/p01_budget.py', 'p01_baseline/p01_scores.py', 'p01_baseline/p01_hf.py'])}
     rows, panel_sha = p01_budget.dev192(data_root)
     if limit:
         keep = {d: [r for r in rows if r['direction'] == d][:limit // 2] for d in common.DIRECTIONS}
@@ -192,8 +195,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         'adapter': ({'path': str(adapter), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(adapter).iterdir()) if f.is_file()}}
                     if adapter else None),
         'status': 'RUN_COMPLETE', 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
-        'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(
-            ['p01_baseline/p01_budget.py', 'p01_baseline/p01_scores.py', 'p01_baseline/p01_hf.py']),
+        'code_commit': code['code_commit'], 'code_sha256': code['code_sha256'],
         'host': common.host_facts(), 'environment': facts, 'quantization': ARMS[arm]['quantization'],
         'decoding': {'do_sample': False, 'num_beams': 1, 'repetition_penalty': REPEAT_PENALTY,
                      'end_token_ids': eos_ids, 'pad_token_id': pad,
