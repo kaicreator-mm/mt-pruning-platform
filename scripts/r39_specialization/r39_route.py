@@ -31,13 +31,10 @@ def dag():
 
 
 def receipt(node):
-    path = common.RESULTS / node / 'receipt.json'
-    if not path.is_file():
-        return None, None
-    value = common.read_json(path)
-    if value.get('node') != node:
-        raise RuntimeError('receipt node mismatch: ' + node)
-    return value, common.sha256_file(path)
+    """The receipt of a node that counts: the one recorded last. A rerun writes another name and leaves what
+    came before as it is, so a historical skip does not close a route that opened since."""
+    value, _, digest = common.current_receipt(node)
+    return value, digest
 
 
 def head(node):
@@ -65,7 +62,7 @@ def skipped(node, failed, detail):
                  failed_on=failed,
                  detail=detail, run=False,
                  scope='R39_DENSE_R1_%s_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT' % node)
-    return value, common.write_new(common.RESULTS / node / 'receipt.json', value)
+    return value, common.write_receipt(node, value, 'route')
 
 
 def select():
@@ -84,7 +81,7 @@ def select():
                  usable_start={'hy-mt3-1.8b': (eighteen or {}).get('usable_start'), 'hy-mt3-7b': (seven or {}).get('usable_start')},
                  new_qualification_closed=not passed, promoted_on_cross_entropy_or_proxy=False,
                  scope='R39_DENSE_R1_X01_SELECTION_NOT_AN_INDEPENDENT_QUALIFICATION')
-    return value, common.write_new(common.RESULTS / 'X01' / 'receipt.json', value)
+    return value, common.write_receipt('X01', value, 'selection')
 
 
 def pending(node, state, detail):
@@ -136,7 +133,7 @@ def build(node):
                          holdout_read=False,
                          detail='there is no independent set: the holdout is not read (the acceptance of the node)',
                          scope='R39_DENSE_R1_Q01_INDEPENDENT_EVALUATION_BLOCKED_HOLDOUT_NOT_READ')
-            return value, common.write_new(common.RESULTS / node / 'receipt.json', value)
+            return value, common.write_receipt(node, value, 'route')
         return skipped(node, 'X01', 'X01 is not PASS: there is no candidate to evaluate independently')
     if node == 'Q02':
         if deps['Q01']['status'] == 'PASS':

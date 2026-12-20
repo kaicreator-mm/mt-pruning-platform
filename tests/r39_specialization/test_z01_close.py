@@ -58,7 +58,11 @@ class Close(unittest.TestCase):
 
     def test_every_node_is_counted_once_and_the_closing_node_is_not_listed_as_not_reached(self):
         with Tree():
+            # L01 is committed as PASS; the closing is read here from a tree where its receipt is missing
+            (common.RESULTS / 'L01' / 'receipt.json').unlink(missing_ok=True)
             value = z01_node.build(None, None)
+            tree = common.RESULTS
+            missing = [n for n in common.order() if n != 'Z01' and common.current_receipt(n, tree)[0] is None]
         order = common.order()
         self.assertEqual(list(value['nodes']), order)
         self.assertIn('L01', value['unresolved'])
@@ -68,11 +72,11 @@ class Close(unittest.TestCase):
         self.assertEqual(sorted(counted), sorted(n for n in order if n != 'Z01'))
         self.assertEqual((value['nodes']['Z01']['status'], value['nodes']['Z01']['receipt_sha256']), ('CLOSING', None))
         self.assertNotIn('Z01', value['not_reached'])
-        self.assertEqual(value['not_reached'], [n for n in order if n != 'Z01' and not (REAL / n / 'receipt.json').is_file()])
-        for node in order:                                   # the closing node has no receipt in the tree of the test
-            path = REAL / node / 'receipt.json'
-            expected = None if node == 'Z01' or not path.is_file() else common.sha256_file(path)
+        self.assertEqual(value['not_reached'], missing)
+        for node in order:                                   # the receipt that counts is the one recorded last
+            expected = None if node in ('Z01', 'L01') else common.current_receipt(node, REAL)[2]
             self.assertEqual(value['nodes'][node]['receipt_sha256'], expected, node)
+            self.assertEqual(value['nodes'][node].get('receipt_file'), None if node in ('Z01', 'L01') else 'receipt.json', node)
         self.assertTrue(value['counts']['blocked_not_counted_as_passed'])
         self.assertIsNone(value['resources']['lease'])                # no history handed over: nothing is claimed
 

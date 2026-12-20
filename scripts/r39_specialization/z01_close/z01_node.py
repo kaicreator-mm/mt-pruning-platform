@@ -103,11 +103,10 @@ def build(history=None, status=None):
     nodes, missing, next_round = {}, [], {}
     for node in common.order():
         folder = common.RESULTS / node
-        path = folder / 'receipt.json'
+        value, path, digest = (None, None, None) if node == NODE else common.current_receipt(node)   # this receipt closes the round
         entry = {'status': 'NOT_RUN', 'receipt_sha256': None, 'experience': [], 'attempts': []}
-        if path.is_file():
-            value = common.read_json(path)
-            entry.update(status=value['status'], receipt_sha256=common.sha256_file(path),
+        if value is not None:
+            entry.update(status=value['status'], receipt_sha256=digest, receipt_file=path.name,
                          recorded_at=value.get('recorded_at'), code_commit=(value.get('code_commit') or '')[:8],
                          facts=facts(node, value))
             experience = folder / 'experience'

@@ -37,17 +37,22 @@ class Tree:
         self.tmp.cleanup()
 
 
+def clear(node):
+    """The tree of the test: every receipt of a node goes, whatever its name; a real one is never replaced."""
+    for path in (common.RESULTS / node).glob('receipt*.json'):
+        path.unlink()
+
+
 def put(node, status, **extra):
-    path = common.RESULTS / node / 'receipt.json'
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.unlink(missing_ok=True)                      # the tree of the test: a receipt is replaced, never a real one
-    common.write_new(path, dict({'node': node, 'status': status}, **extra))
+    (common.RESULTS / node).mkdir(parents=True, exist_ok=True)
+    clear(node)
+    common.write_new(common.RESULTS / node / 'receipt.json', dict({'node': node, 'status': status}, **extra))
 
 
 def build(node):
     """r39_route.build inside the tree of the test, where a committed receipt of the node itself is removed first."""
     assert common.RESULTS != REAL, 'build() writes a receipt: call it inside a Tree'
-    (common.RESULTS / node / 'receipt.json').unlink(missing_ok=True)
+    clear(node)
     return r39_route.build(node)
 
 
@@ -59,6 +64,7 @@ class Routes(unittest.TestCase):
             self.assertEqual((value['status'], value['failed_on'], value['run']), ('SKIPPED_CONDITION', 'K01', False))
             self.assertEqual(value['dependencies']['K01']['status'], 'BLOCKED')
             self.assertEqual(len(digest), 64)
+            clear('L01')                                                   # committed as PASS: the route is read without it
             value, _ = build('L02')
             self.assertEqual(value['status'], 'WAITING')
             self.assertFalse((results / 'L02' / 'receipt.json').exists())

@@ -124,6 +124,28 @@ def now():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
 
+def current_receipt(node, results=None):
+    """The receipt of a node that counts: of results/<node>/receipt*.json the one recorded last. A node that runs
+    again writes another name and leaves what came before as it is. (value, path, sha256), or three Nones."""
+    newest = None
+    for path in sorted((Path(results) if results else RESULTS).joinpath(node).glob('receipt*.json')):
+        value = read_json(path)
+        if value.get('node') != node:
+            raise RuntimeError('receipt node mismatch: %s' % path)
+        if newest is None or (value.get('recorded_at', ''), path.name) > (newest[0].get('recorded_at', ''), newest[1].name):
+            newest = (value, path)
+    return (newest[0], newest[1], sha256_file(newest[1])) if newest else (None, None, None)
+
+
+def write_receipt(node, value, tag='run', results=None):
+    """A receipt under a name of its own, once: receipt.json when the node has none yet, otherwise
+    receipt-<tag>-<sha12>.json over the content, so that a rerun never covers what came before."""
+    folder = (Path(results) if results else RESULTS) / node
+    if not (folder / 'receipt.json').exists():
+        return write_new(folder / 'receipt.json', value)
+    return write_new(folder / ('receipt-%s-%s.json' % (tag, sha(canonical(value))[:12])), value)
+
+
 def host_facts():
     return {'hostname': socket.gethostname(), 'system': platform.system(), 'release': platform.release(),
             'python': platform.python_version(), 'machine': platform.machine()}
