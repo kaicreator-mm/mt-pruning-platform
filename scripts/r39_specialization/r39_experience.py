@@ -473,9 +473,9 @@ def e01(receipt, attempts):
         'code_commit': receipt['code_commit'],
         'model_identity': 'no model run; the model tokens are those of the tokenizer of Hy-MT3-1.8B (tokenizer.json %s)'
                           % index['tokenizer']['tokenizer_json_sha256'][:12],
-        'data_identity': 'D03 rows %s; the assignment of the pairs to fit, cal and dev_probe %s; fit %s, cal %s, '
+        'data_identity': 'D03 rows %s; fit %s, cal %s, '
                          'dev_probe %s; the disambiguation pairs of B3, 60 a direction, read apart'
-                         % (index['rows_sha256'][:12], fit['splits_sha256'][:12], pair({d: rows[d]['fit'] for d in common.DIRECTIONS}),
+                         % (index['rows_sha256'][:12], pair({d: rows[d]['fit'] for d in common.DIRECTIONS}),
                             pair({d: rows[d]['cal'] for d in common.DIRECTIONS}), pair({d: rows[d]['dev_probe'] for d in common.DIRECTIONS})),
         'actual_training_updates': 0, 'actual_training_tokens': 0,
         'checkpoint_identity': 'none trained; the frozen tables of the six cells by their hashes in fit.json %s; the raw '
