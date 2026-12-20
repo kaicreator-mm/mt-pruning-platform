@@ -272,7 +272,8 @@ def p01(receipt, attempts):
 def p02(receipt, attempts):
     models = receipt['models']
     ready = next(m for m in models.values() if m.get('ready'))
-    inputs = (ready.get('data') or {}).get('inputs') or {}
+    seven = models['hy-mt3-7b']
+    inputs = next(((m.get('data') or {}).get('inputs') for m in models.values() if m.get('ready') and (m.get('data') or {}).get('inputs')), {})
 
     def read(name):
         m = models[name]
@@ -296,8 +297,8 @@ def p02(receipt, attempts):
         'code_commit': receipt['code_commit'],
         'model_identity': '; '.join('%s: %s' % (name, m.get('meaning', m['arm'] + ': no run')) for name, m in sorted(models.items())),
         'data_identity': ('eight fit rows of D03, four per direction, the first by id among those that fit 384 tokens of '
-                          'the model; inputs ' + '; '.join('%s %s' % (n, v[:12]) for n, v in sorted(inputs.items()))
-                          if inputs else 'the fit rows the worker receipt of the arm names'),
+                          'the model; the inputs of the arm that records them: ' + '; '.join('%s %s' % (n, v[:12]) for n, v in sorted(inputs.items()))
+                          if inputs else 'the fit rows of D03 as its receipt names their files (rows.jsonl and the tokens of each model)'),
         'actual_training_updates': sum(m.get('actual_training_updates', 0) for m in models.values()),
         'actual_training_tokens': sum(m.get('actual_training_tokens', 0) for m in models.values()),
         'checkpoint_identity': 'the adapters of the smoke runs stay in the cache of the host beside their receipts',
@@ -306,10 +307,21 @@ def p02(receipt, attempts):
         'negative_findings': [read(name) for name in sorted(models) if not models[name].get('ready')] + [
             '%s kept as written: it recorded the 7B as not run while its weights were still downloading'
             % (attempts[0] if attempts else 'the first receipt'),
+            'the first smoke of the 7B is kept as hf7-nf4.attempt-1-reload-compared-across-preparations.worker_receipt.json: '
+            'eight checks of nine, because the reloaded adapters were compared on a base loaded for inference, whose '
+            'layer norms run in float16 while the trained ones ran in float32 (largest logit difference %.2f, %d of %d '
+            'argmax positions equal); under the preparation it was trained in the reload is exact'
+            % ((seven.get('reload_under_the_inference_preparation') or {}).get('max_abs', 0.0),
+               (seven.get('reload_under_the_inference_preparation') or {}).get('same_argmax', 0),
+               (seven.get('reload_under_the_inference_preparation') or {}).get('positions', 0)),
+            'bitsandbytes 0.45.5 was older than the transformers of the runtime asks (0.46.1): the first runs of the '
+            'two 7B arms stopped on that import; 0.46.1 was installed into the venv of the batch, the only package '
+            'changed (pip freeze before and after kept on the host under /home/cc/mt-ops/r39-r1)',
             'three smoke runs of the 1.8B before the fourth wrote a receipt: a dimension test that missed every '
             'two-dimensional weight, a comparison of a GPU tensor with a CPU copy, and a probe read where a comparison '
             'was expected'],
-        'root_cause': 'not a failure of the path; the first receipt was written before the 7B weights were on the host',
+        'root_cause': 'not a failure of the path; the first receipt was written before the 7B weights were on the '
+                      'host, and the first 7B smoke compared a reload across two preparations of the base',
         'remaining_uncertainty': '; '.join(receipt['not_proven']),
         'resource_usage': 'GPU on the V100 under the #27 lease: seconds of training and a model load per arm; no lease '
                           'held after',
@@ -325,7 +337,8 @@ ATTEMPTS = {
     'R00': ['attempt-1-blocked-90117549.json', 'attempt-2-blocked-5886dbdf.json'],
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
-    'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'], 'P02': [],
+    'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
+    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'],
 }
 
 

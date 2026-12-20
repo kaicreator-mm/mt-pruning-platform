@@ -206,7 +206,7 @@ def loss_on(peft, batch):
         return float(peft(**batch).loss)
 
 
-def exercise(arm, loader, pad, rows, out, device='cuda'):
+def exercise(arm, loader, pad, rows, out, device='cuda', inputs=None):
     """The whole path over one arm: checks, steps and readings; the receipt is written once."""
     import torch
     from peft import PeftModel
@@ -292,7 +292,7 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
                        precision='float16 base, float32 adapters' if not spec['quantization']
                        else 'NF4 weights, float16 compute, float32 adapters'),
         'data': {'rows': len(rows), 'supervised_tokens': supervised, 'tracks': sorted({row['track'] for row in rows}),
-                 'row_ids': [row['id'] for row in rows]},
+                 'row_ids': [row['id'] for row in rows], 'inputs': inputs},
         'checks': checks, 'failed_checks': sorted(k for k, v in checks.items() if not v),
         'at_zero': at_zero, 'off': off, 'on': on, 'reload': reload,
         'reload_under_the_inference_preparation': served,
@@ -312,8 +312,7 @@ def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     from transformers import AutoTokenizer
     rows, inputs = fit_rows(data_root, ARMS[arm]['model'])
     tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[ARMS[arm]['model']])
-    facts = exercise(arm, lambda: load(arm), tokenizer.pad_token_id, rows, out)
-    facts['data']['inputs'] = inputs
+    facts = exercise(arm, lambda: load(arm), tokenizer.pad_token_id, rows, out, inputs=inputs)
     return facts
 
 

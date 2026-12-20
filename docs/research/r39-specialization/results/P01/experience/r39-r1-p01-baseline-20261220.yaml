@@ -1,0 +1,23 @@
+experiment_id: "r39-r1-p01-baseline-20261220"
+hypothesis: "The two dense models load from the HF weights under the runtime of this batch and read dev192 under a budget registered from the length of the source before any generation, near what R39-D01 published for the native arms"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the dev192 numbers R39-D01 published, analysis-v2-20261220.json 466cceac9bda"
+code_commit: "b63f916475b282acafa95b7f8717cc924b01a8f0"
+model_identity: "hy-mt3-1.8b: weights VERIFIED (3582202056 bytes), tokenizer files VERIFIED and IDENTICAL against the tokenizer R39-D01 used; GGUF D18Q8 VERIFIED; hy-mt3-7b: weights VERIFIED (15009178048 bytes), tokenizer files VERIFIED and IDENTICAL against the tokenizer R39-D01 used; GGUF D7Q4 VERIFIED, D7Q8 VERIFIED"
+data_identity: "dev192, the panel file D03 verified; the stored rows of the arms hf18-fp16 7d8a08b47a77; hf7-nf4 3f15e49ee7ba"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "hf18-fp16: 192 rows of dev192, greedy, no penalty; hf7-nf4: 192 rows of dev192, greedy, no penalty"
+positive_findings:
+  - "qualified models: hy-mt3-1.8b, hy-mt3-7b"
+  - "hy-mt3-1.8b (hf18-fp16): zh-my sentence mean 32.710 and corpus 32.632, the native arm 32.536; my-zh 21.294 and 20.453, native 21.304; rows at the budget 0 and 0 against 10 and 0 at the native cap; 7.1 minutes, 3465 MiB peak"
+  - "hy-mt3-7b (hf7-nf4): zh-my sentence mean 30.904 and corpus 31.083, the native arm 30.637; my-zh 21.629 and 18.676, native 21.389; rows at the budget 0 and 0 against 27 and 0 at the native cap; 20.3 minutes, 4646 MiB peak"
+negative_findings:
+  - "attempt-1-union-of-both-capacities-4ac1a54ff1a7.json kept as written: it expected of each capacity the files of both"
+  - "the HF arms and the native arms are different runtimes and, for the 7B, different precisions: the differences are read, not paired"
+root_cause: "not a failure; the first reading of the identity asked each capacity for the files of the other"
+remaining_uncertainty: "that a translation is correct: chrF++ against one reference on an exposed development panel; anything as an independent qualification: dev192 is exposed development, SCREEN-64 is inside it; stuck words in the native answers: not measured in this round (the stored answers were not read)"
+resource_usage: "GPU on the V100 under the #27 lease, one arm at a time; raw outputs stay in the cache of the host"
+reuse_value: "scripts/r39_specialization/p01_baseline/ registers a generation budget from the source length, reads dev192 from the HF weights of either model, and pairs every reading with the published native numbers"
+next_action: "F01 and F02 pair their candidates with these records on the same runtime and budget"
+scope: "R39_DENSE_R1_P01_DENSE_BASELINE_NOT_A_GATE_NOT_INDEPENDENT_QUALIFICATION"

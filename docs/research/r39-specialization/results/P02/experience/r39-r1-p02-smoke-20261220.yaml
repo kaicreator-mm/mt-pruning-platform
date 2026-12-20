@@ -1,0 +1,24 @@
+experiment_id: "r39-r1-p02-smoke-20261220"
+hypothesis: "A real fine-tuning step can be taken on each dense model on the V100 under the runtime of this batch: adapters that move, frozen weights that stay, OFF equal to the base, a saved adapter that reloads"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the HF weights whose identity P01 established before this node ran"
+code_commit: "09752858c1a497fecc41b054181ffa163acbbbe8"
+model_identity: "hy-mt3-1.8b: HUNYUAN_MT3_1_8B_HF_FLOAT16_LORA; hy-mt3-7b: HUNYUAN_MT3_7B_HF_NF4_FLOAT16_COMPUTE_QLORA"
+data_identity: "the fit rows of D03 as its receipt names their files (rows.jsonl and the tokens of each model)"
+actual_training_updates: 6
+actual_training_tokens: 4122
+checkpoint_identity: "the adapters of the smoke runs stay in the cache of the host beside their receipts"
+actual_generation: "none: two probe rows of two directions, logits compared position by position"
+positive_findings:
+  - "hy-mt3-1.8b (hf18-fp16): ready; 3 steps over 8 rows, loss 0.481 then 0.378 then 0.290, gradient norms 1.33, 1.00, 0.83, 6815744 trainable parameters on 128 modules, 5802 MiB peak; adapters at zero, off and reloaded equal to the base token for token; on, 17 of 238 argmax positions changed; frozen weights unchanged"
+  - "hy-mt3-7b (hf7-nf4): ready; 3 steps over 8 rows, loss 0.238 then 0.204 then 0.169, gradient norms 0.34, 0.35, 0.30, 13631488 trainable parameters on 128 modules, 10499 MiB peak; adapters at zero, off and reloaded equal to the base token for token; on, 14 of 348 argmax positions changed; frozen weights unchanged"
+negative_findings:
+  - "attempt-1-7b-not-run-5d0acf293aa0.json kept as written: it recorded the 7B as not run while its weights were still downloading"
+  - "the first smoke of the 7B is kept as hf7-nf4.attempt-1-reload-compared-across-preparations.worker_receipt.json: eight checks of nine, because the reloaded adapters were compared on a base loaded for inference, whose layer norms run in float16 while the trained ones ran in float32 (largest logit difference 0.97, 347 of 348 argmax positions equal); under the preparation it was trained in the reload is exact"
+  - "bitsandbytes 0.45.5 was older than the transformers of the runtime asks (0.46.1): the first runs of the two 7B arms stopped on that import; 0.46.1 was installed into the venv of the batch, the only package changed (pip freeze before and after kept on the host under /home/cc/mt-ops/r39-r1)"
+  - "three smoke runs of the 1.8B before the fourth wrote a receipt: a dimension test that missed every two-dimensional weight, a comparison of a GPU tensor with a CPU copy, and a probe read where a comparison was expected"
+root_cause: "not a failure of the path; the first receipt was written before the 7B weights were on the host, and the first 7B smoke compared a reload across two preparations of the base"
+remaining_uncertainty: "that a fine-tuned model translates better: no gate is read here; stability over a long run: three steps over eight rows"
+resource_usage: "GPU on the V100 under the #27 lease: seconds of training and a model load per arm; no lease held after"
+reuse_value: "scripts/r39_specialization/p02_smoke/p02_path.py proves a fine-tuning path of either model with one device-neutral exercise, and is the loader, the wrapper and the comparison of the nodes after"
+next_action: "F01 and F02 train on this path"
+scope: "R39_DENSE_R1_P02_TRAINING_PATH_SMOKE_NOT_A_QUALITY_RESULT"
