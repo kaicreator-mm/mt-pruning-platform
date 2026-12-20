@@ -26,13 +26,9 @@ NODE = 'F02'
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
-    parser.add_argument('--name', help='the name of the plan file (default: the arm)')
-    parser.add_argument('--weighting', choices=f01_plan.WEIGHTINGS, default='tokens')
-    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
-    args = parser.parse_args()
-    value = f01_plan.build(args.arm, args.name, args.data_root, args.weighting, NODE)
+    args = f01_plan.arguments(argparse.ArgumentParser()).parse_args()
+    value = f01_plan.build(args.arm, args.name, args.data_root, args.weighting, NODE,
+                           changes=f01_plan.changes(args.recipe, args.after), after=args.after)
     digest = f01_plan.write(value, NODE)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'model': value['model'], 'steps': value['steps'],
                       'rows': value['data']['rows'], 'over': value['data']['rows_over_max_sequence'],

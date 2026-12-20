@@ -28,12 +28,13 @@ NODE = 'F02'
 
 class Plan(unittest.TestCase):
     def plan(self, **changes):
+        options = {k: changes.pop(k) for k in ('changes', 'after') if k in changes}
         rows = test_f01_sft.synthetic_rows()
         rows += [dict(rows[0], id='long-%d' % n, direction=d, length=1500) for n, d in enumerate(common.DIRECTIONS)]
         original = f01_train.sft_rows
         f01_train.sft_rows = lambda root, model=None: (rows, {'rows.jsonl': 'a', 'tokens-%s.jsonl' % model: 'b'})
         try:
-            value = f01_plan.build('attention', 'test', 'tokens', **changes)
+            value = f01_plan.build('attention', 'test', 'tokens', **options, **changes)
         finally:
             f01_train.sft_rows = original
         return value
@@ -57,6 +58,19 @@ class Plan(unittest.TestCase):
             finally:
                 common.RESULTS = original
             self.assertEqual(common.sha256_file(Path(tmp) / 'F02' / 'plan-test.json'), digest)
+
+    def test_a_changed_recipe_needs_its_reason_and_changes_the_steps(self):
+        base = {'records': {'location': '/x', 'sha256': 'b' * 64}, 'budget': {'sha256': 'c' * 64}}
+        mild = self.plan(base_receipt=base, weighting='direction', changes={'epochs': '1', 'lr': '5e-5'}, after='the semantic step failed')
+        self.assertEqual((mild['recipe']['epochs'], mild['recipe']['lr']), (1, 5e-5))
+        self.assertEqual((mild['steps']['per_epoch'] * 1, mild['steps']['warmup']), (mild['steps']['total'], max(1, int(0.05 * mild['steps']['total']))))
+        self.assertEqual(mild['registered_after'], 'the semantic step failed')
+        with self.assertRaises(ValueError):
+            f01_plan.changes(['epochs=1'], None)
+        with self.assertRaises(ValueError):
+            f01_plan.changes(['optimizer=SGD'], 'a reason')
+        self.assertEqual(f01_plan.changes(['epochs=1', 'lr=5e-5'], 'a reason'), {'epochs': '1', 'lr': '5e-5'})
+        self.assertEqual((f01_plan.number('12'), f01_plan.number('5e-5')), (12, 5e-5))
 
     def test_the_plan_of_the_1_8b_is_what_it_was(self):
         base = {'records': {'location': '/x', 'sha256': 'b' * 64}, 'budget': {'sha256': 'c' * 64}}

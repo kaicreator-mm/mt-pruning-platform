@@ -65,9 +65,16 @@ REGISTERED_AFTER = {
 }
 
 
-def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens', node=NODE, base_receipt=None):
+def number(text):
+    """A recipe value as it is written on the command line: an integer when it reads as one."""
+    return int(text) if text.isdigit() else float(text)
+
+
+def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens', node=NODE, base_receipt=None,
+          changes=None, after=None):
     """The plan of one arm of one capacity; the weighting `direction` is registered after the first candidate of F01
-    kept zh-my and lost a little of my-zh on the development panel: its steps weigh both directions alike."""
+    kept zh-my and lost a little of my-zh on the development panel: its steps weigh both directions alike. `changes`
+    replaces numbers of the recipe and `after` says why, read from the receipts that came before."""
     name = name or arm
     if weighting not in WEIGHTINGS:
         raise ValueError('unknown loss weighting %r' % weighting)
@@ -78,6 +85,7 @@ def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', we
     recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA, loss_weighting=weighting,
                   microbatch_rows=capacity.get('microbatch_rows', f01_train.RECIPE['microbatch_rows']),
                   precision=capacity.get('precision', f01_train.RECIPE['precision']))
+    recipe.update({k: number(v) for k, v in (changes or {}).items()})
     if weighting == 'direction':
         recipe['loss'] = ('the mean over the two directions of the token-mean cross-entropy of the direction over '
                           'the translation and the end token; every step holds both directions in equal numbers')
@@ -109,11 +117,36 @@ def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', we
                       if weighting == 'tokens' else
                       'the checkpoint with the lowest mean over the two directions of the token-mean cross-entropy '
                       'on the cal rows; ties go to the later step'),
-        'registered_after': REGISTERED_AFTER[node][weighting],
+        'registered_after': after or REGISTERED_AFTER[node][weighting],
         'gate': dict(GATE, **capacity['readings']),
         'scope': 'R39_DENSE_R1_%s_SFT_PLAN_REGISTERED_BEFORE_TRAINING' % node,
     }
     return value
+
+
+def arguments(parser):
+    """The options both plan commands share."""
+    parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
+    parser.add_argument('--name', help='the name of the plan file (default: the arm)')
+    parser.add_argument('--weighting', choices=WEIGHTINGS, default='tokens')
+    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    parser.add_argument('--recipe', action='append', default=[], metavar='KEY=VALUE',
+                        help='a number of the recipe replaced, as epochs=1 or lr=5e-5; each needs its reason in --after')
+    parser.add_argument('--after', help='why this plan was registered after the ones before it')
+    return parser
+
+
+def changes(items, after=None):
+    """The recipe numbers replaced on the command line; a replaced number needs its reason."""
+    out = {}
+    for item in items:
+        key, value = item.split('=', 1)
+        if key not in f01_train.RECIPE or key in ('loss', 'loss_weighting', 'precision', 'decay', 'optimizer'):
+            raise ValueError('%s is not a number of the recipe that a plan may replace' % key)
+        out[key] = value
+    if out and not after:
+        raise ValueError('a changed recipe needs its reason in --after')
+    return out
 
 
 def write(value, node):
@@ -122,13 +155,8 @@ def write(value, node):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
-    parser.add_argument('--name', help='the name of the plan file (default: the arm)')
-    parser.add_argument('--weighting', choices=WEIGHTINGS, default='tokens')
-    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
-    args = parser.parse_args()
-    value = build(args.arm, args.name, args.data_root, args.weighting)
+    args = arguments(argparse.ArgumentParser()).parse_args()
+    value = build(args.arm, args.name, args.data_root, args.weighting, changes=changes(args.recipe, args.after), after=args.after)
     digest = write(value, NODE)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'model': value['model'], 'steps': value['steps'],
                       'rows': value['data']['rows'], 'over': value['data']['rows_over_max_sequence'],
