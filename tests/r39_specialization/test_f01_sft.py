@@ -16,7 +16,9 @@ for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization', 
 import common  # noqa: E402
 import f01_gate  # noqa: E402
 import f01_node  # noqa: E402
+import f01_read  # noqa: E402
 import f01_plan  # noqa: E402
+import p01_budget  # noqa: E402
 import p01_scores  # noqa: E402
 import f01_train  # noqa: E402
 
@@ -198,6 +200,58 @@ class Semantic(unittest.TestCase):
         self.assertEqual(f01_node.decide({'mechanical': {'screen_64': False, 'full_dev192': True}}, repaired),
                          ('COMPLETE_NEGATIVE', False, False))
         self.assertEqual(f01_node.decide(gate, []), ('COMPLETE_NEGATIVE', False, False))
+
+
+SRC = '\u1000\u1001 source'
+
+
+class Read(unittest.TestCase):
+    def setUp(self):
+        from unittest import mock
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        rows = [dict(key=('%012d' % (n + 1)).ljust(64, '0'), index=2 - n, direction=common.DIRECTIONS[n % 2], family='f%d' % n,
+                     screen=n == 1, finish='eos', new_tokens=5, budget=30, prompt_ids=[1], text_reference=REF)
+                for n in range(3)]
+        panel = root / 'r7' / 'x' / 'panels.json'
+        panel.parent.mkdir(parents=True)
+        panel.write_text(json.dumps({'rows': [dict(token_record_sha256=r['key'], source=SRC) for r in rows]}), encoding='utf-8')
+        for patcher in (mock.patch.object(p01_budget, 'PANEL', 'r7/x/panels.json'),
+                        mock.patch.dict(p01_budget.plan.PANEL_FILES, {'dev192': ('x', common.sha256_file(panel))})):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+        def records(text):
+            out = []
+            for row in rows:
+                item = dict(row, text=text(row), source_sha256=common.text_sha(SRC))
+                p01_scores.score(item, REF)
+                out.append(item)
+            return out
+
+        self.base_file, self.candidate_file = root / 'base.jsonl', root / 'candidate.jsonl'
+        for path, text in ((self.base_file, lambda row: REF), (self.candidate_file, lambda row: REF if row['screen'] else WORSE)):
+            path.write_text('\n'.join(json.dumps(r) for r in records(text)) + '\n', encoding='utf-8')
+        self.root = root
+
+    def test_the_sheet_is_in_the_order_of_the_panel_and_shows_the_source(self):
+        text = f01_read.sheet(self.base_file, self.candidate_file, data_root=self.root)
+        self.assertEqual([line[1:4] for line in text.splitlines() if line.startswith('[')], ['000', '001', '002'])
+        self.assertIn('SOURCE: ' + SRC, text)
+        self.assertEqual(text.count('(the text of BASE)'), 1)
+
+    def test_lines_become_marks_by_the_full_key(self):
+        marks = f01_read.bind(['000000000003 c M   # one', '', '000000000002 m', '000000000001 c c'],
+                              self.base_file, self.candidate_file, self.root)
+        self.assertEqual([(m['key'][:12], m['screen'], m['base'], m['candidate']) for m in marks],
+                         [('000000000003', False, 'correct', 'major'), ('000000000002', True, 'minor', 'minor'), ('000000000001', False, 'correct', 'correct')])
+        with self.assertRaisesRegex(RuntimeError, 'two different texts'):
+            f01_read.bind(['000000000003 c'], self.base_file, self.candidate_file, self.root)
+        with self.assertRaisesRegex(RuntimeError, 'second time'):
+            f01_read.bind(['000000000002 c', '000000000002 m'], self.base_file, self.candidate_file, self.root)
+        with self.assertRaisesRegex(RuntimeError, 'one or two letters'):
+            f01_read.bind(['000000000001 c x'], self.base_file, self.candidate_file, self.root)
 
 
 if __name__ == '__main__':
