@@ -15,6 +15,7 @@ for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization', 
 
 import common  # noqa: E402
 import f01_gate  # noqa: E402
+import f01_node  # noqa: E402
 import f01_plan  # noqa: E402
 import p01_scores  # noqa: E402
 import f01_train  # noqa: E402
@@ -167,6 +168,36 @@ class Gate(unittest.TestCase):
         table = f01_gate.gate(base, candidate)['sets']['all']['zh-my']
         self.assertEqual((table['candidate']['wrapped_in_backticks'], table['candidate']['stuck_words']), (1, 1))
         self.assertEqual((table['base']['wrapped_in_backticks'], table['base']['stuck_words']), (0, 0))
+
+
+def mark(key, direction, screen, base, candidate):
+    return {'key': '%064d' % key, 'direction': direction, 'screen': screen, 'base': base, 'candidate': candidate}
+
+
+class Semantic(unittest.TestCase):
+    def test_classes_are_counted_and_compared_with_the_base(self):
+        marks = [mark(1, 'zh-my', True, 'minor', 'correct'), mark(2, 'zh-my', True, 'correct', 'major'),
+                 mark(3, 'my-zh', True, 'correct', 'correct'), mark(4, 'my-zh', True, 'correct', 'major'),
+                 mark(5, 'my-zh', False, 'correct', 'minor')]
+        table = f01_node.counts(marks[:3])
+        self.assertEqual((table['base'], table['candidate']), ({'correct': 2, 'minor': 1, 'major': 0}, {'correct': 2, 'minor': 0, 'major': 1}))
+        self.assertEqual((table['repaired'], table['broken'], table['new_major'], table['net_repairs']), (1, 1, 1, 0))
+        sets = f01_node.semantic(marks)
+        self.assertEqual(sorted(sets['screen']), ['my-zh', 'zh-my'])
+        self.assertEqual(sets['screen']['zh-my']['rows'], 2)
+        self.assertEqual(sets['all']['my-zh']['rows'], 3)
+        self.assertIsNone(f01_node.semantic([]))
+
+    def test_the_screen_set_tolerates_one_new_major_and_the_full_set_none(self):
+        gate = {'mechanical': {'screen_64': True, 'full_dev192': True}}
+        one = [mark(1, 'zh-my', True, 'correct', 'major')] + [mark(n, 'zh-my', True, 'correct', 'correct') for n in range(2, 30)]
+        one += [mark(n, 'my-zh', True, 'correct', 'correct') for n in range(30, 60)]
+        self.assertEqual(f01_node.decide(gate, one), ('COMPLETE_NEGATIVE', True, False))      # a new major on dev192
+        repaired = [mark(1, 'zh-my', True, 'minor', 'correct')] + one[1:]
+        self.assertEqual(f01_node.decide(gate, repaired), ('PASS', True, True))
+        self.assertEqual(f01_node.decide({'mechanical': {'screen_64': False, 'full_dev192': True}}, repaired),
+                         ('COMPLETE_NEGATIVE', False, False))
+        self.assertEqual(f01_node.decide(gate, []), ('COMPLETE_NEGATIVE', False, False))
 
 
 if __name__ == '__main__':
