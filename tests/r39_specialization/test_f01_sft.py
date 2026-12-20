@@ -90,7 +90,7 @@ class WithTorch(unittest.TestCase):
             common.RESULTS = Path(tmp)
             common.write_new(common.RESULTS / 'F01' / 'plan-attention.json', registered)
             try:
-                value = f01_train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0)
+                value = f01_train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0, device='cpu')
             finally:
                 f01_train.sft_rows, common.RESULTS = original_rows, original_results
         self.assertEqual(value['status'], 'TRAINED')

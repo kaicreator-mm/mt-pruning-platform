@@ -93,7 +93,7 @@ def lr_at(step, total, warmup, lr):
     return lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * progress)))
 
 
-def cross_entropy(model, rows, pad, size=8):
+def cross_entropy(model, rows, pad, size=8, device='cuda'):
     """The token-mean cross-entropy of rows under eval, longest first in batches of `size`."""
     import torch
     model.eval()
@@ -102,7 +102,7 @@ def cross_entropy(model, rows, pad, size=8):
         for start in range(0, len(rows), size):
             batch = rows[start:start + size]
             supervised = sum(sum(label != -100 for label in row['labels']) for row in batch)
-            total += float(model(**p02_path.tensors(batch, pad)).loss) * supervised
+            total += float(model(**p02_path.tensors(batch, pad, device)).loss) * supervised
             count += supervised
     return total / count
 
@@ -117,13 +117,15 @@ def wrap(model, modules):
                                             bias='none', task_type='CAUSAL_LM', target_modules=modules))
 
 
-def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', loader=None, pad=None):
+def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', loader=None, pad=None, device=None):
     import torch
     from peft import PeftModel
     from transformers import AutoTokenizer
     out = Path(out)
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
+    on_gpu = torch.cuda.is_available() if device is None else str(device).startswith('cuda')
+    device = device or ('cuda' if on_gpu else 'cpu')
     recipe = plan['recipe']
     rows, facts = sft_rows(data_root)
     if facts != plan['data']['inputs']:
@@ -136,7 +138,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     if pad is None:
         pad = AutoTokenizer.from_pretrained(p01_budget.HF[MODEL]).pad_token_id
     torch.manual_seed(recipe['seed'])
-    torch.cuda.reset_peak_memory_stats()
+    if on_gpu:
+        torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
     loader = loader or (lambda: p02_path.load('hf18-fp16'))
     base = loader()
@@ -144,8 +147,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     peft = wrap(base, modules)
     trainable = sum(p.numel() for p in peft.parameters() if p.requires_grad)
     with peft.disable_adapter():
-        reference = p02_path.answer(peft, p02_path.tensors(probe, pad))
-    cal_before = cross_entropy(peft, cal, pad)
+        reference = p02_path.answer(peft, p02_path.tensors(probe, pad, device))
+    cal_before = cross_entropy(peft, cal, pad, device=device)
     parameters = [p for p in peft.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(parameters, lr=recipe['lr'], weight_decay=recipe['weight_decay'])
     warmup, total = plan['steps']['warmup'], plan['steps']['total']
@@ -154,24 +157,26 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     readings = [{'step': 0, 'cal_cross_entropy': cal_before}]
     peft.train()
     for index, batch_rows in enumerate(steps, 1):
-        torch.cuda.synchronize()
+        if on_gpu:
+            torch.cuda.synchronize()
         tick = time.perf_counter()
         rate = lr_at(index - 1, total, warmup, recipe['lr'])
         for group in optimizer.param_groups:
             group['lr'] = rate
         optimizer.zero_grad(set_to_none=True)
-        loss = peft(**p02_path.tensors(batch_rows, pad)).loss
+        loss = peft(**p02_path.tensors(batch_rows, pad, device)).loss
         loss.backward()
         norm = float(torch.nn.utils.clip_grad_norm_(parameters, recipe['gradient_clip']))
         optimizer.step()
-        torch.cuda.synchronize()
+        if on_gpu:
+            torch.cuda.synchronize()
         log.append({'step': index, 'loss': float(loss.detach()), 'gradient_norm': norm, 'lr': rate,
                     'tokens': sum(r['length'] for r in batch_rows),
                     'supervised_tokens': sum(sum(label != -100 for label in r['labels']) for r in batch_rows),
                     'seconds': time.perf_counter() - tick})
         if index in checkpoints:
             peft.save_pretrained(str(out / 'checkpoints' / ('step-%05d' % index)))
-            readings.append({'step': index, 'cal_cross_entropy': cross_entropy(peft, cal, pad),
+            readings.append({'step': index, 'cal_cross_entropy': cross_entropy(peft, cal, pad, device=device),
                              'train_seconds_so_far': sum(entry['seconds'] for entry in log)})
             peft.train()
             print(json.dumps(readings[-1]), flush=True)
@@ -180,15 +185,16 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     if selected['step'] != total:                      # bring the selected adapters back into memory
         peft.load_adapter(str(chosen), adapter_name='selected')
         peft.set_adapter('selected')
-    trained = p02_path.answer(peft, p02_path.tensors(probe, pad))
+    trained = p02_path.answer(peft, p02_path.tensors(probe, pad, device))
     with peft.disable_adapter():
-        off = p02_path.compare(p02_path.answer(peft, p02_path.tensors(probe, pad)), reference)
+        off = p02_path.compare(p02_path.answer(peft, p02_path.tensors(probe, pad, device)), reference)
     del peft, base
     import gc
     gc.collect()
-    torch.cuda.empty_cache()
+    if on_gpu:
+        torch.cuda.empty_cache()
     reloaded = PeftModel.from_pretrained(loader(), str(chosen)).eval()
-    reload = p02_path.compare(p02_path.answer(reloaded, p02_path.tensors(probe, pad)), trained)
+    reload = p02_path.compare(p02_path.answer(reloaded, p02_path.tensors(probe, pad, device)), trained)
     del reloaded
     gc.collect()
     shutil.copytree(chosen, out / 'candidate')
@@ -198,9 +204,10 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['f01_sft/f01_train.py']), 'host': common.host_facts(),
         'plan_sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % arm)),
-        'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': torch.cuda.get_device_name(0),
-                        'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)),
-                        'peak_allocated_mib': torch.cuda.max_memory_allocated() >> 20},
+        'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
+                        'gpu': torch.cuda.get_device_name(0) if on_gpu else None,
+                        'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
+                        'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None},
         'recipe': recipe, 'modules_wrapped': len(modules), 'trainable_parameters': trainable,
         'data': {'inputs': facts, 'rows_trained_on': len({r['id'] for step in steps for r in step}),
                  'steps': total, 'tokens_seen': sum(e['tokens'] for e in log),

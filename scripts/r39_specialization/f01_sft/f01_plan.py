@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NODES = HERE.parent
-for _p in (NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
+for _p in (HERE, NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
