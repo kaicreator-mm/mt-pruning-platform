@@ -48,14 +48,15 @@ def corpus_chrfpp(statistics):
     return l02_eval._f_score([sum(column) for column in zip(*statistics)])
 
 
-def sacrebleu_scores(hypotheses, references):
-    """The same rows through sacrebleu, when it is installed; None otherwise."""
+def sacrebleu_sentence_mean(hypotheses, references):
+    """The mean sentence score through sacrebleu, when it is installed; None otherwise. The corpus call of
+    sacrebleu 2.6.0 on the V100 returned the first segment's score for corpora of 2 and 96 segments, so
+    the corpus-level reading is the project statistic only."""
     try:
         import sacrebleu
     except ImportError:
         return None
-    return {'sentence_mean': sum(sacrebleu.sentence_chrf(h, [r], word_order=2).score for h, r in zip(hypotheses, references)) / len(hypotheses),
-            'corpus': sacrebleu.CHRF(word_order=2).corpus_score(hypotheses, [[r] for r in references]).score}
+    return sum(sacrebleu.sentence_chrf(h, [r], word_order=2).score for h, r in zip(hypotheses, references)) / len(hypotheses)
 
 
 def score(record, reference):
@@ -86,7 +87,7 @@ def table(records):
         'rows': len(records), 'new_tokens': sum(r['new_tokens'] for r in records),
         'chrfpp_sentence_mean': mean([r['chrfpp'] for r in records]),
         'chrfpp_corpus': corpus_chrfpp(statistics),
-        'sacrebleu_chrf_word_order_2': sacrebleu_scores([r['text'] for r in records], [r['text_reference'] for r in records]),
+        'sacrebleu_sentence_mean': sacrebleu_sentence_mean([r['text'] for r in records], [r['text_reference'] for r in records]),
         'ended_by_the_end_token': sum(r['finish'] == 'eos' for r in records),
         'hit_the_budget': sum(r['finish'] == 'budget' for r in records),
         'empty_answers': sum(not r['text'].strip() for r in records),

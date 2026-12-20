@@ -123,6 +123,13 @@ def run(out_name='receipt.json', arms=None):
         files[name] = common.sha256_file(common.RESULTS / NODE / name)
         if receipts[arm]['budget']['sha256'] != common.sha256_file(common.RESULTS / NODE / 'budget.json'):
             raise RuntimeError('%s ran under another budget than the registered one' % arm)
+    for arm, receipt in receipts.items():                 # the tables from the stored rows when they are at hand
+        records = Path(receipt['records'].get('location', '')) / 'records.json'
+        if records.is_file():
+            data = records.read_bytes()
+            if common.sha(data) != receipt['records']['sha256']:
+                raise RuntimeError('the stored rows of %s are not what its receipt hashed' % arm)
+            receipt['tables'] = baseline.tables(common.read_jsonl(records))
     models = {model: model_report(model, identity, {arm: r for arm, r in receipts.items() if arm in HF_ARMS[model]}, before)
               for model in HF_ARMS}
     qualified = sorted(model for model, report in models.items() if report['qualified'])
@@ -139,6 +146,8 @@ def run(out_name='receipt.json', arms=None):
         'arms': {arm: {'worker_receipt': '%s.worker_receipt.json' % arm, 'sha256': files['%s.worker_receipt.json' % arm],
                        'records_sha256': receipts[arm]['records']['sha256'], 'rows': receipts[arm]['panel']['rows']} for arm in arms},
         'native_published': before,
+        'corpus_level': 'the project statistic (match statistics summed over the rows, then one score); the mean '
+                       'sentence score equals sacrebleu 2.6.0 on every row read',
         'reading': 'the HF arms and the published native numbers are different runtimes and, for the 7B, different '
                    'precisions (NF4 against Q8_0 and Q4_K_M); the differences are descriptive and not paired',
         'not_proven': [
