@@ -1,0 +1,23 @@
+experiment_id: "r39-i152-correction-20261221"
+hypothesis: "Stronger bindings can reject incomplete evidence while preserving the eight historical final decisions."
+historical_basis: "#152, #153 review 6432002966 on c72a0f1cb111abcdfc05caa9619ba0b9784405d1"
+code_commit: "3cf3dba4ca4064adba7bb5f6facb69be142aac4c"
+model_identity: "P01 original 7B NF4 and 1.8B FP16 identities, no model forward in preparation"
+data_identity: "D03 rows 564bc2b7c668, local queue summary c49870c81515, historical development outputs"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "148 affected tests pass with CUDA hidden. All eight development decisions remain negative."
+  - "Rebuilt all hint prompts and budgets. Two independent runs produced identical review queue summaries."
+negative_findings:
+  - "Old fixtures accepted partial panels and missing controls. Enforced exact bindings and complete controls."
+  - "Isolated CLI import initially failed. Adding the path twice exposed an R8 common module collision in nine tests. The loader now removes all matching paths and discards a failed import."
+  - "Two rows share one teacher source and one Loop group is incomplete. All three rows are excluded from the affected queues."
+root_cause: "Reported structure and terminal status had been used as evidence of semantic admission or completed dependencies."
+remaining_uncertainty: "No independent review of this correction, no semantic admission, no GPU teacher generation and no Loop qualification yet."
+resource_usage: "CPU only in a detached copy on the V100 host. Final affected suite 5.921 seconds. No training lease."
+reuse_value: "Keep terminal receipts immutable. A real CLI smoke and negative binding fixtures complement the offline replay."
+next_action: "Independent delta review and local fit-unit review, then K01 pilot and L01 qualification under #27."
+scope: "research_only"

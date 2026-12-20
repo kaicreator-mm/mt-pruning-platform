@@ -1,0 +1,45 @@
+{
+  "scope": "R39_DENSE_R1_CORRECTION_AND_RERUN_PREPARATION",
+  "operator": {"actor_role":"builder","operator_id":"chatgpt:r39-correction","session_ref":"i152-correction-8ca875f5268a-20261221","transport_actor":"kaicreator-mm"},
+  "reviewed_parent": "c72a0f1cb111abcdfc05caa9619ba0b9784405d1",
+  "prior_review_id": 6432002966,
+  "code_commit": "3cf3dba4ca4064adba7bb5f6facb69be142aac4c",
+  "code_tree": "e96a9df6f6a457a6a5cd0e99ac7563a45abaf943",
+  "independent_review_on_fix": "NOT_RUN",
+  "validation": {
+    "runtime": "V100 host, Python 3.13.18, CUDA_VISIBLE_DEVICES empty",
+    "dag": {"nodes":19,"edges":33,"routing_examples":8},
+    "unittest": {"ran":148,"status":"OK","seconds":5.921},
+    "git_diff_check": "PASS",
+    "source_identity": "P01 HF weight shards and tokenizer/config identities verified for both bases",
+    "replay": {"F01":3,"F02":1,"E02":4,"dev_rows_each":192,"screen_each":64,"changed_final_decisions":0,"appended_rows_rebuilt":143,"new_blind_read":false},
+    "limitations": ["Replay reused historical marks by matching file hash, no retroactive review envelopes", "Only CPU compatibility checks on a small fixture-selected plan", "Teacher GPU decode and Loop structure not exercised"]
+  },
+  "snapshot_sha256": "564bc2b7c668e6492250c337fcbf1f7fad03f2a4190d115518e2a363ebf10c48",
+  "queue": {
+    "path": "/home/cc/.cache/mt-pruning/r39-i152-review-564bc2b7c668",
+    "summary_sha256": "c49870c81515aca24409891173a45b8bee13283b33430e987c8a5aa1aa93f73e",
+    "regenerated_equal": true,
+    "sft": {"rows":2971},
+    "index": {"rows":3544},
+    "teacher_source": {"zh-my":1461,"my-zh":1508,"rows":2969,"ambiguous_source_rows_held":2},
+    "loop": {"zh-my":194,"my-zh":179,"groups":373,"L":324,"B5":49,"orphan_rows_held":1},
+    "review_status": "REVIEW_PENDING",
+    "admitted_by_this_correction": 0
+  },
+  "effective_disposition": {
+    "D02":"STRUCTURAL_ONLY_SEMANTIC_REVIEW_PENDING",
+    "D03":"SNAPSHOT_ONLY_USE_VERIFIED_SUBSETS",
+    "F01_F02_E02":"EXPLORATORY_NEGATIVE_EVIDENCE_ONLY",
+    "K01":"DEFERRED_NEW_TEACHER_AND_REVIEW_PENDING",
+    "K02_K03":"AWAIT_NEW_TEACHER_ADMISSION",
+    "L01":"NOT_RUN_AWAIT_PAIRED_FIT_REVIEW",
+    "L02":"WAITING_FOR_L01",
+    "X01":"NO_PROMOTION_RECOMPUTE_AFTER_CURRENT_ROUTES",
+    "Q01_Q02":"NOT_RUN_NO_NEW_CANDIDATE",
+    "Z01":"HISTORICAL_REPORT_DELIVERED_EXECUTION_INCOMPLETE"
+  },
+  "gpu_training_updates":0,
+  "teacher_outputs_created":0,
+  "preserved_bases":["hy-mt3-7b","hy-mt3-1.8b"]
+}
