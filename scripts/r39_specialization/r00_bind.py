@@ -1,6 +1,7 @@
 """R00: bind the baseline, the resources and the data roles of the batch. CPU, standard library only.
 
-  python -I -B scripts/r39_specialization/r00_bind.py [--v100 cc@192.168.100.200] [--ads-mirror PATH] [--out NAME]
+  python -I -B scripts/r39_specialization/r00_bind.py [--v100 cc@192.168.100.200|local]
+                                                     [--ads-mirror PATH] [--ads-remote URL] [--out NAME]
 
 Writes docs/research/r39-specialization/results/R00/<out> once. What a command can read is read
 when the node runs (the remote tips, the worktree, the Task Pack, the DAG check, the V100); what
@@ -205,12 +206,13 @@ print(json.dumps(out))
 
 
 def v100_facts(host):
-    """What the V100 says about itself, read over ssh; UNKNOWN with the reason when it cannot be read."""
+    """What the V100 says about itself: read in place with 'local', else over ssh; UNKNOWN with the reason."""
     if not host:
         return {'status': 'UNKNOWN', 'reason': 'no --v100 given'}
+    command = ['/usr/bin/python3', '-I', '-B', '-'] if host == 'local' else \
+        ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', host, '/usr/bin/python3', '-I', '-B', '-']
     try:
-        run = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', host, '/usr/bin/python3', '-I', '-B', '-'],
-                             input=V100_PROBE, capture_output=True, text=True, encoding='utf-8', timeout=420)
+        run = subprocess.run(command, input=V100_PROBE, capture_output=True, text=True, encoding='utf-8', timeout=420)
     except (OSError, subprocess.TimeoutExpired) as error:
         return {'status': 'UNKNOWN', 'reason': str(error)}
     if run.returncode != 0:
@@ -267,16 +269,22 @@ def dag_check():
             'meaning': 'the planning structure only: node and edge counts and 8 routing checks'}
 
 
-def standard(mirror):
+def standard(mirror=None, remote=None):
     pin = dict(line.split('=', 1) for line in (common.REPO / '.dev-standard' / 'VERSION').read_text(
         encoding='utf-8').splitlines() if '=' in line)
     out = dict(pin)
     out['overrides'] = 'A1_MANUAL_PROTOCOL; manual authorized single writer; pre-PR affected tests; no merge by this batch'
+    out['revision_resolves_in_mirror'] = 'NOT_RUN'
     if mirror:
         run = subprocess.run(['git', '-C', mirror, 'cat-file', '-t', pin['revision']], capture_output=True, text=True)
         out['revision_resolves_in_mirror'] = run.returncode == 0 and run.stdout.strip() == 'commit'
-    else:
-        out['revision_resolves_in_mirror'] = 'NOT_RUN'
+    out['remote_main_tip'] = 'NOT_RUN'
+    if remote:
+        # the revision the repository pins must be reachable where the standard is published
+        run = subprocess.run(['git', 'ls-remote', remote, 'refs/heads/main'], capture_output=True, text=True, timeout=120)
+        tip = run.stdout.split()[0] if run.returncode == 0 and run.stdout.split() else None
+        out['remote_main_tip'] = tip or ('UNKNOWN: ' + run.stderr.strip()[-200:])
+        out['pin_is_the_remote_main_tip'] = tip == pin['revision']
     return out
 
 
@@ -333,8 +341,9 @@ def decide(base, pack, check, v100):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--v100', default='cc@192.168.100.200')
+    parser.add_argument('--v100', default='cc@192.168.100.200', help="'local' reads the V100 in place")
     parser.add_argument('--ads-mirror')
+    parser.add_argument('--ads-remote')
     parser.add_argument('--out', default='receipt.json')
     args = parser.parse_args()
     base, pack, check, v100 = baseline(), task_pack(), dag_check(), v100_facts(args.v100)
@@ -346,7 +355,8 @@ def main():
         'code_commit': base['worktree']['head'],
         'code_sha256': common.code_sha256(p.name for p in HERE.glob('*.py')),
         'checks': checks,
-        'baseline': base, 'standard': standard(args.ads_mirror), 'task_pack': pack, 'dag_check': check,
+        'baseline': base, 'standard': standard(args.ads_mirror, args.ads_remote), 'task_pack': pack,
+        'dag_check': check,
         'resources': {'v100': v100}, 'models': models(v100), 'authority': AUTHORITY, 'data_roles': DATA_ROLES,
         'pending': PENDING,
         'not_proven': [
