@@ -322,7 +322,19 @@ class Read(unittest.TestCase):
         text = f01_read.sheet(self.base_file, self.candidate_file, data_root=self.root)
         self.assertEqual([line[1:4] for line in text.splitlines() if line.startswith('[')], ['000', '001', '002'])
         self.assertIn('SOURCE: ' + SRC, text)
-        self.assertEqual(text.count('(the text of BASE)'), 1)
+        self.assertIn('  CAND  : ' + WORSE, text)
+
+    def test_a_blind_sheet_names_neither_arm_and_bind_puts_the_letters_back(self):
+        blind = f01_read.sheet(self.base_file, self.candidate_file, data_root=self.root, blind=True)
+        self.assertNotIn('chrF++', blind)
+        self.assertEqual(blind.count('  FIRST : ' + REF), 3)              # every key of the fixture starts with 0
+        self.assertEqual((blind.count('  SECOND: ' + REF), blind.count('  SECOND: ' + WORSE)), (1, 2))
+        odd = {'b': {'key': 'b' + '0' * 63, 'text': 'x'}, 'c': {'text': 'y'}}
+        self.assertEqual([r['text'] for r in f01_read.shown(odd, True)], ['y', 'x'])
+        self.assertEqual([r['text'] for r in f01_read.shown(odd, False)], ['x', 'y'])
+        read = f01_read.bind(['000000000003 c M n b'], self.base_file, self.candidate_file, self.root, blind=True)[0]
+        self.assertEqual((read['base'], read['candidate'], read['base_fluency'], read['candidate_fluency']),
+                         ('correct', 'major', 'natural', 'broken'))
 
     def test_lines_become_marks_by_the_full_key(self):
         marks = f01_read.bind(['000000000003 c M   # one', '', '000000000002 m', '000000000001 c c'],

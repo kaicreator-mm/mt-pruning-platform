@@ -1,16 +1,18 @@
-"""F01: the review sheet of a candidate against its base, and the marks an author writes.
+"""F01 and F02: the review sheet of a candidate against its base, and the marks a reader writes.
 Torch-free.
 
-  python -I -B scripts/r39_specialization/f01_sft/f01_read.py sheet --base RECORDS --candidate RECORDS --first N --last M
-  python -I -B scripts/r39_specialization/f01_sft/f01_read.py bind LINES --base RECORDS --candidate RECORDS --out MARKS
+  python -I -B scripts/r39_specialization/f01_sft/f01_read.py sheet --base RECORDS --candidate RECORDS [--first N] [--last M] [--blind]
+  python -I -B scripts/r39_specialization/f01_sft/f01_read.py bind LINES --base RECORDS --candidate RECORDS --out MARKS [--blind]
 
-The sheet is printed on the V100 only: source, reference and the text of each arm with its
-chrF++ and how it ended, in the order of the panel. An author answers with one line per row:
-the first twelve signs of the row key and one letter per arm in the order base, candidate
-(c correct, m minor, M major as R7 defined them). One letter stands for both arms and is
-accepted only when the two texts are the same. On a zh-my row the line may end with the
-fluency of each answer (n natural, a awkward, b broken). bind resolves the keys and writes the
-marks with classes only, once.
+The sheet is printed on the V100 only: source, reference and the text of each arm, in the order of
+the panel. Read blind, a row shows neither which text is the candidate's nor any score: the two
+texts are named FIRST and SECOND, the base first on a row whose key starts with an even hex sign and
+the candidate first otherwise, the same for every reader. A reader answers with one line per row:
+the first twelve signs of the row key and one letter per text (c correct, m minor, M major as R7
+defined them), in the order they were shown. One letter stands for both texts and is accepted only
+when the two are the same. On a zh-my row the line may end with the Burmese fluency of each text
+(n natural, a awkward, b broken). bind resolves the keys, puts the letters back under their arms and
+writes the marks with classes only, once.
 """
 import argparse
 import json
@@ -47,23 +49,40 @@ def panel(base, candidate, data_root=DATA_ROOT):
     return rows
 
 
-def sheet(base, candidate, first=0, last=10 ** 6, data_root=DATA_ROOT):
+def base_first(key):
+    """In a blind sheet the base is the FIRST text of a row whose key starts with an even hex sign."""
+    return int(key[0], 16) % 2 == 0
+
+
+def shown(row, blind):
+    """The two texts of a row in the order a reader sees them."""
+    b, c = row['b'], row['c']
+    return (b, c) if not blind or base_first(b['key']) else (c, b)
+
+
+def sheet(base, candidate, first=0, last=10 ** 6, data_root=DATA_ROOT, blind=False):
     lines = []
     for row in panel(base, candidate, data_root)[first:last]:
         b, c = row['b'], row['c']
+        left, right = shown(row, blind)
         lines.append('=' * 100)
-        lines.append('[%03d] %s %s family %s key %s budget %d end %s/%s chrF++ %.2f/%.2f new %d/%d' % (
-            row['index'], b['direction'], 'screen' if b['screen'] else 'full', b['family'], b['key'][:12], b['budget'],
-            b['finish'], c['finish'], b['chrfpp'], c['chrfpp'], b['new_tokens'], c['new_tokens']))
+        lines.append('[%03d] %s %s family %s key %s' % (
+            row['index'], b['direction'], 'screen' if b['screen'] else 'full', b['family'], b['key'][:12]))
         lines.append('  SOURCE: ' + row['source'])
         lines.append('  REF   : ' + b['text_reference'])
-        lines.append('  BASE  : ' + b['text'])
-        lines.append('  CAND  : ' + (c['text'] if c['text'] != b['text'] else '(the text of BASE)'))
+        if blind:
+            lines.append('  FIRST : ' + left['text'])
+            lines.append('  SECOND: ' + right['text'])
+        else:
+            lines.append('  BASE  : %s  (end %s, %d new tokens, chrF++ %.2f)' % (
+                b['text'], b['finish'], b['new_tokens'], b['chrfpp']))
+            lines.append('  CAND  : %s  (end %s, %d new tokens, chrF++ %.2f)' % (
+                c['text'], c['finish'], c['new_tokens'], c['chrfpp']))
     return '\n'.join(lines)
 
 
-def bind(lines, base, candidate, data_root=DATA_ROOT):
-    """The authored lines as marks: by the full key, with the direction and the set of the row."""
+def bind(lines, base, candidate, data_root=DATA_ROOT, blind=False):
+    """The lines a reader wrote as marks: by the full key, with the direction and the set of the row."""
     rows = {row['b']['key'][:12]: row for row in panel(base, candidate, data_root)}
     marks, seen = [], set()
     for number, line in enumerate(lines, 1):
@@ -81,13 +100,19 @@ def bind(lines, base, candidate, data_root=DATA_ROOT):
             raise RuntimeError('line %d marks row %s a second time' % (number, parts[0]))
         seen.add(parts[0])
         row = rows[parts[0]]
-        if len(parts) == 2 and row['b']['text'] != row['c']['text']:
+        if len(classes) == 1 and row['b']['text'] != row['c']['text']:
             raise RuntimeError('line %d gives one class for two different texts' % number)
         if fluency and row['b']['direction'] != 'zh-my':
             raise RuntimeError('line %d gives a fluency outside zh-my' % number)
-        marks.append({'key': row['b']['key'], 'direction': row['b']['direction'], 'screen': row['b']['screen'],
-                      'base': LETTERS[classes[0]], 'candidate': LETTERS[classes[-1]],
-                      **({'base_fluency': FLUENCY[fluency[0]], 'candidate_fluency': FLUENCY[fluency[1]]} if fluency else {})})
+        shown_classes = [LETTERS[p] for p in classes]
+        shown_fluency = [FLUENCY[p] for p in fluency]
+        if blind and not base_first(row['b']['key']):           # the candidate was shown first
+            shown_classes, shown_fluency = shown_classes[::-1], shown_fluency[::-1]
+        mark = {'key': row['b']['key'], 'direction': row['b']['direction'], 'screen': row['b']['screen'],
+                'base': shown_classes[0], 'candidate': shown_classes[-1]}
+        if fluency:
+            mark.update(base_fluency=shown_fluency[0], candidate_fluency=shown_fluency[1])
+        marks.append(mark)
     return marks
 
 
@@ -100,19 +125,23 @@ def main():
     one.add_argument('--first', type=int, default=0)
     one.add_argument('--last', type=int, default=10 ** 6)
     one.add_argument('--data-root', default=DATA_ROOT)
+    one.add_argument('--blind', action='store_true')
     two = commands.add_parser('bind')
     two.add_argument('lines')
     two.add_argument('--base', required=True)
     two.add_argument('--candidate', required=True)
     two.add_argument('--data-root', default=DATA_ROOT)
+    two.add_argument('--blind', action='store_true')
     two.add_argument('--out', required=True)
+    two.add_argument('--node', default=NODE)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     if args.command == 'sheet':
-        print(sheet(args.base, args.candidate, args.first, args.last, args.data_root))
+        print(sheet(args.base, args.candidate, args.first, args.last, args.data_root, args.blind))
         return 0
-    marks = bind(Path(args.lines).read_text(encoding='utf-8').splitlines(), args.base, args.candidate, args.data_root)
-    path = common.RESULTS / NODE / args.out
+    marks = bind(Path(args.lines).read_text(encoding='utf-8').splitlines(), args.base, args.candidate,
+                 args.data_root, args.blind)
+    path = common.RESULTS / args.node / args.out
     digest = common.write_new(path, marks)
     print(json.dumps({'marks': len(marks), 'screen': sum(m['screen'] for m in marks), 'file': path.name, 'sha256': digest}))
     return 0
