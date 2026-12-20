@@ -161,7 +161,9 @@ if torch is not None:
         def __init__(self, vocab=1024, hidden=16, layers=2):
             super().__init__()
             from types import SimpleNamespace
-            self.config = SimpleNamespace(use_cache=True, vocab_size=vocab, hidden_size=hidden, _attn_implementation='eager')
+            self.config = SimpleNamespace(use_cache=True, vocab_size=vocab, hidden_size=hidden, _attn_implementation='eager',
+                                       model_type='tiny', architectures=['TinyBase'])
+            self.config.to_dict = lambda: {'model_type': 'tiny'}
             self.model = torch.nn.Module()
             self.model.embed_tokens = torch.nn.Embedding(vocab, hidden)
             self.model.layers = torch.nn.ModuleList(

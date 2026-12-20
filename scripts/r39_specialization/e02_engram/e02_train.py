@@ -127,7 +127,7 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
     alone = answer(model, [with_hit], pad, device)
     both = answer(model, [with_hit, without], pad, device)
     future = p02_path.compare(alone[:, :prompt], answer(model, [altered], pad, device)[:, :prompt])
-    isolated = [p02_path.compare(both[n][:len(row['input_ids'])], answer(model, [row], pad, device)[0])
+    isolated = [p02_path.compare(both[n:n + 1, :len(row['input_ids'])], answer(model, [row], pad, device)[:, :len(row['input_ids'])])
                 for n, row in enumerate((with_hit, without))]
     after = p02_path.compare(answer(model, [without], pad, device, hits=False),
                              p02_path.answer(model.base, p02_path.tensors([without], pad, device)))
@@ -135,7 +135,7 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
                  'out_gradient_step_1': log[0]['gradient_norms']['out'],
                  'table_gradient_step_2': log[1]['gradient_norms']['table'],
                  'gate_gradient_step_2': log[1]['gradient_norms']['gate'],
-                 'output_abs_max': float(model.memory.out.weight.abs().max())}
+                 'output_abs_max': float(model.memory.out.weight.detach().abs().max())}
     return [
         gate('miss_equivalence', exact(after),
              dict(after, cal_requests_without_hits=sum(not r['hits'] for r in rows if r['role'] == 'cal'))),

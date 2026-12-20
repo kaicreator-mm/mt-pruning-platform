@@ -290,9 +290,10 @@ def relative(path):
     """A path inside the repository as the tree names it; None for a path outside it."""
     import os
     try:
-        return Path(os.path.relpath(str(path), str(REPO))).as_posix()
+        inside = Path(os.path.relpath(str(path), str(REPO)))
     except ValueError:
         return None
+    return None if '..' in inside.parts else inside.as_posix()
 
 
 def committed_before(path, other):
