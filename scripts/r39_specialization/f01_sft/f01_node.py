@@ -182,8 +182,10 @@ def run(runs, trains, marks=(), out_name='receipt.json', node=NODE, capacity=CAP
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--run', nargs='+', required=True, help='the candidate run directories, in the order tried')
-    parser.add_argument('--train', nargs='+', required=True, help='their training directories, in the same order')
+    parser.add_argument('--run', nargs='+', action='extend', required=True,
+                        help='the candidate run directories, in the order tried; the option may be repeated')
+    parser.add_argument('--train', nargs='+', action='extend', required=True,
+                        help='their training directories, in the same order; the option may be repeated')
     parser.add_argument('--marks', nargs='*', default=[], help='NAME=FILE: the classes an author wrote for a candidate')
     parser.add_argument('--out', default='receipt.json')
     args = parser.parse_args()

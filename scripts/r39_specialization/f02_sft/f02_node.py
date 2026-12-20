@@ -30,8 +30,10 @@ CODE = f01_node.CODE + ['f02_sft/f02_plan.py', 'f02_sft/f02_train.py', 'f02_sft/
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--run', nargs='+', required=True, help='the candidate run directories, in the order tried')
-    parser.add_argument('--train', nargs='+', required=True, help='their training directories, in the same order')
+    parser.add_argument('--run', nargs='+', action='extend', required=True,
+                        help='the candidate run directories, in the order tried; the option may be repeated')
+    parser.add_argument('--train', nargs='+', action='extend', required=True,
+                        help='their training directories, in the same order; the option may be repeated')
     parser.add_argument('--marks', nargs='*', default=[], help='NAME=FILE: the classes an author wrote for a candidate')
     parser.add_argument('--runs-without-a-candidate', nargs='*', default=[],
                         help='what each run that produced no candidate ended on, in the order tried')

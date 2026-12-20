@@ -332,13 +332,117 @@ def p02(receipt, attempts):
     }
 
 
-RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02}
+def sft(receipt, node, capacity, precision, why, cause, action):
+    """The record of an SFT node (F01, F02) from its receipt: one finding per candidate."""
+    candidates = receipt['candidates']
+    chosen = receipt['usable_start']['candidate']
+
+    def finding(c):
+        t, whole, screen = c['training'], c['gate']['sets']['all'], c['gate']['sets']['screen']
+        first, selected = t['cal_readings'][0], t['selected']
+        bound = lambda d: whole[d]['chrfpp_sentence_mean']['family_bootstrap_95'] or [0.0, 0.0]   # noqa: E731
+        read = (c['semantic']['sets'] or {}).get('all')
+        classes = ('; classes read blind: ' + '; '.join(
+            '%s base %d correct, %d minor, %d major; candidate %d, %d, %d; repaired %d, broken %d, new major %d'
+            % (d, v['base']['correct'], v['base']['minor'], v['base']['major'], v['candidate']['correct'],
+               v['candidate']['minor'], v['candidate']['major'], v['repaired'], v['broken'], v['new_major'])
+            for d, v in read.items())) if read else '; classes not read'
+        return (
+            '%s under %s: %d updates over %d supervised tokens in %.0f wall seconds, %d trainable parameters on %d '
+            'modules; step %d of %d selected on cal (%.4f from %.4f); dev192 sentence-mean chrF++ against the base '
+            'zh-my %+.3f (families %+.3f to %+.3f) and my-zh %+.3f (%+.3f to %+.3f), corpus-level %+.3f and %+.3f; '
+            'rows improved, worsened, the same: zh-my %d, %d, %d; my-zh %d, %d, %d; SCREEN-64 %+.3f and %+.3f; '
+            'mechanical step screen %s, full %s%s; %s'
+            % (c['name'], c['plan']['file'], t['actual_training_updates'], t['actual_training_tokens'], t['wall_seconds'],
+               t['trainable_parameters'], t['modules_wrapped'], selected['step'], t['data']['steps'],
+               selected.get('selection_reading', selected['cal_cross_entropy']),
+               first.get('selection_reading', first['cal_cross_entropy']),
+               whole['zh-my']['chrfpp_sentence_mean']['difference'], bound('zh-my')[0], bound('zh-my')[1],
+               whole['my-zh']['chrfpp_sentence_mean']['difference'], bound('my-zh')[0], bound('my-zh')[1],
+               whole['zh-my']['chrfpp_corpus']['difference'], whole['my-zh']['chrfpp_corpus']['difference'],
+               whole['zh-my']['rows_improved'], whole['zh-my']['rows_worsened'], whole['zh-my']['rows_same'],
+               whole['my-zh']['rows_improved'], whole['my-zh']['rows_worsened'], whole['my-zh']['rows_same'],
+               screen['zh-my']['chrfpp_sentence_mean']['difference'], screen['my-zh']['chrfpp_sentence_mean']['difference'],
+               c['gate']['steps']['screen_mechanical'], c['gate']['steps']['full_mechanical'], classes,
+               ', '.join('%s %s %s %+.3f' % (f['set'], f['direction'], f['reading'], f['value'])
+                         for f in (c['gate']['failed_readings'] or [])) or 'no reading failed'))
+
+    def failed(c):
+        steps = c['gate']['steps']
+        how = []
+        if not steps['screen_mechanical']:
+            how.append('the mechanical step of SCREEN-64')
+        if steps['screen_mechanical'] and steps['screen_semantic'] is False:
+            how.append('the semantic step of SCREEN-64')
+        if steps['full_mechanical'] is False:
+            how.append('the mechanical step of dev192')
+        if steps['full_mechanical'] and steps['full_semantic'] is False:
+            how.append('the semantic step of dev192')
+        return '%s is %s on %s' % (c['name'], c['status'], ' and '.join(how) or 'nothing read')
+
+    return {
+        'experiment_id': 'r39-r1-%s-sft-20261220' % node.lower(),
+        'hypothesis': 'LoRA on the attention projections of the %s over the SFT fit pairs of D03 gives translations that '
+                      'pass the development gate against the base in both directions' % capacity,
+        'historical_basis': BASIS + '; the baseline of P01 (receipt %s); the dataset of D03 (receipt %s)' % (
+            common.sha256_file(common.RESULTS / 'P01' / 'receipt.json')[:12],
+            common.sha256_file(common.RESULTS / 'D03' / 'receipt.json')[:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': '%s, %s, with LoRA of rank 16 and alpha 32 on q, k, v and o; the adapters of the candidates: %s'
+                          % (capacity, precision, '; '.join('%s %s' % (c['name'], c['candidate_run']['adapter']['files']['adapter_model.safetensors'][:12])
+                                                            for c in candidates)),
+        'data_identity': 'D03 pool SFT: %d rows trained on, %d cal rows, inputs %s' % (
+            candidates[0]['training']['data']['rows_trained_on'], candidates[0]['training']['data']['cal_rows'],
+            '; '.join('%s %s' % (n, v[:12]) for n, v in sorted(candidates[0]['training']['data']['inputs'].items()))),
+        'actual_training_updates': sum(c['training']['actual_training_updates'] for c in candidates),
+        'actual_training_tokens': sum(c['training']['actual_training_tokens'] for c in candidates),
+        'checkpoint_identity': '; '.join('step %d of %d under %s' % (c['training']['selected']['step'], c['training']['data']['steps'], c['plan']['file'])
+                                         for c in candidates),
+        'actual_generation': '; '.join('%s: %d rows of dev192 in %.0f wall seconds' % (
+            c['name'], c['candidate_run']['records']['rows'], c['candidate_run']['speed']['wall_seconds']) for c in candidates),
+        'positive_findings': [finding(c) for c in candidates] + (
+            ['%s passed both steps on both sets: its adapters are the usable start of this capacity' % chosen] if chosen else []),
+        'negative_findings': [failed(c) for c in candidates if c['status'] != 'PASS'] + [
+            '%s' % text for text in receipt['runs_without_a_candidate']] + [why],
+        'root_cause': cause,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'GPU on the V100 under the #27 lease: %s' % '; '.join(
+            '%s %.0f wall minutes' % (c['name'], (c['training']['wall_seconds'] + c['candidate_run']['speed']['wall_seconds']) / 60)
+            for c in candidates),
+        'reuse_value': 'scripts/r39_specialization/f01_sft/ plans, trains, gates and reads a candidate of either capacity: '
+                       'a plan registered before training, micro-batches that fit the card, a cal selection that follows '
+                       'the weighting of the loss, a paired gate with bootstrap intervals, and a sheet that readers '
+                       'classify blind',
+        'next_action': action,
+        'scope': receipt['scope'],
+    }
+
+
+def f01(receipt, attempts):
+    zh_my = [c['gate']['sets']['all']['zh-my']['chrfpp_sentence_mean']['difference'] for c in receipt['candidates']]
+    return sft(receipt, 'F01', 'Hy-MT3-1.8B', 'HF weights in float16',
+               why='the training receipt of r39-r1-f01-attention-candidate-v2 names the commit and the trainer hash read '
+                   'at the end of its run: the worktree had been advanced while it trained, by commits that only gave the '
+                   'trainer its model and node parameters; the trainer that ran is the one committed in b85255b3 '
+                   '(f01_train.py 4d704438), and the receipts after it name the code they started with',
+               cause='the SFT fit pairs raise the zh-my score of the 1.8B (sentence-mean chrF++ %+.3f to %+.3f on dev192 '
+                    'over the candidates) and do not raise my-zh; the one candidate that passed the mechanical step on '
+                    'both sets added major errors under a blind reading, so a higher chrF++ was not a higher fidelity; '
+                    'the milder plan kept zh-my and lost my-zh at the corpus level. Which property of the fit pairs does '
+                    'this is not established here' % (min(zh_my), max(zh_my)),
+               action='the LoRA SFT of the attention projections of the 1.8B over the SFT pool is closed for this round '
+                      'after three registered plans; the usable start of the 1.8B is the original model; F02 reads the 7B '
+                      'on the same data; another SFT plan of the 1.8B needs fit pairs of a known fidelity, which is the '
+                      'teacher set K01 could not produce in this round')
+
+
+RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01}
 ATTEMPTS = {
     'R00': ['attempt-1-blocked-90117549.json', 'attempt-2-blocked-5886dbdf.json'],
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
-    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'],
+    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [],
 }
 
 
