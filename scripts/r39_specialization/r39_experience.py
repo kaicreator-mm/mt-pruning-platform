@@ -511,13 +511,169 @@ def e01(receipt, attempts):
     }
 
 
-RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01}
+def k01(receipt, attempts):
+    teachers, sources = receipt['teachers'], receipt['fit_sources']
+    historical = teachers['historical_four_teacher']
+    return {
+        'experiment_id': 'r39-r1-k01-teachers-20261220',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS + '; docs/research/r39-data/inventory.json %s, its distillation section'
+                            % historical['inventory']['sha256'][:12],
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'K128: GGUF %s (%d bytes); the dense 7B: the runtime P01 qualified; nothing was run'
+                          % (teachers['k128']['gguf_sha256'][:12], teachers['k128']['bytes']),
+        'data_identity': 'the inventory only: %d train and %d dev candidates over %d and %d train source rows '
+                         '(zh-my and my-zh); no candidate text and no source sentence was opened'
+                         % (historical['candidates']['train'], historical['candidates']['dev'],
+                            historical['source_rows']['train']['zh-my'], historical['source_rows']['train']['my-zh']),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none', 'actual_generation': 'none',
+        'positive_findings': [
+            'the teachers are identified from the records: the four-teacher acceptance of Wave01 (folder %s), the '
+            'original K128, the dense 7B' % historical['folder'],
+            'the speeds are known: K128 %.1f seconds a row over 192 rows, the 7B %.2f seconds a row over 192 rows'
+            % (teachers['k128']['speed']['seconds_a_row'], teachers['dense_7b']['speed']['seconds_a_row'])],
+        'negative_findings': [
+            'the historical candidates are %s: %s' % (historical['status'], historical['verdict']),
+            'the hold R00 bound: %s' % historical['hold'],
+            'no teacher set was generated: about %.1f hours with the 7B or %.1f hours with K128 for the %d fit sources'
+            % (teachers['dense_7b']['hours_for_the_fit_sources'], teachers['k128']['hours_for_the_fit_sources'], sources['rows']),
+            'the filtering with the reference facts and the unified score, and the same-source control, were not built'],
+        'root_cause': receipt['missing_condition'],
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'CPU only; no GPU, no lease',
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/k01_node.py reads the teacher candidates, the holds and '
+                       'the speeds from what the repository records, without opening a candidate',
+        'next_action': receipt['resume_point'],
+        'scope': receipt['scope'],
+    }
+
+
+def routed(node, action):
+    """The record of a node the route did not open."""
+    def build(receipt, attempts):
+        dependencies = '; '.join('%s %s' % (name, d['status']) for name, d in receipt['dependencies'].items())
+        return {
+            'experiment_id': 'r39-r1-%s-skipped-20261220' % node.lower(),
+            'hypothesis': receipt['work'],
+            'historical_basis': BASIS,
+            'code_commit': receipt['code_commit'],
+            'model_identity': 'none run', 'data_identity': 'none read',
+            'actual_training_updates': 0, 'actual_training_tokens': 0,
+            'checkpoint_identity': 'none', 'actual_generation': 'none',
+            'positive_findings': ['the route is recorded as it was: %s (dependencies: %s)' % (receipt['condition'], dependencies)],
+            'negative_findings': ['%s did not run: %s' % (node, receipt['detail'])],
+            'root_cause': '%s did not pass' % receipt['failed_on'],
+            'remaining_uncertainty': receipt['acceptance'],
+            'resource_usage': 'no GPU, no lease',
+            'reuse_value': 'scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped, '
+                           'with the dependency it failed on',
+            'next_action': action,
+            'scope': receipt['scope'],
+        }
+    return build
+
+
+def q01(receipt, attempts):
+    blocked = receipt['status'] == 'BLOCKED'
+    return {
+        'experiment_id': 'r39-r1-q01-independent-20261220',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS,
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'none run', 'data_identity': 'none read; the holdout was not opened',
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none', 'actual_generation': 'none',
+        'positive_findings': ['the route is recorded as it was: %s (X01 %s)'
+                              % (receipt['condition'], receipt['dependencies']['X01']['status'])],
+        'negative_findings': [receipt['detail']],
+        'root_cause': receipt.get('missing_condition') or 'X01 did not pass',
+        'remaining_uncertainty': receipt['acceptance'],
+        'resource_usage': 'no GPU, no lease',
+        'reuse_value': 'scripts/r39_specialization/r39_route.py keeps Q01 from the holdout: without an admitted '
+                       'independent set the node is blocked and nothing is read' if blocked else
+                       'scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped',
+        'next_action': ('an independent two-way research set that was never exposed has to be admitted before Q01 '
+                        'can run' if blocked else 'X01 passes a new candidate first'),
+        'scope': receipt['scope'],
+    }
+
+
+def x01(receipt, attempts):
+    found = receipt['candidates']
+    lines = ['%s %s%s' % (name, c['status'], ' (a new candidate)' if c['new_candidate'] else '') for name, c in found.items()]
+    passed = bool(receipt['passed'])
+    return {
+        'experiment_id': 'r39-r1-x01-selection-20261220',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS,
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'the bases of P01; the candidates as their receipts name them',
+        'data_identity': 'none read beyond the receipts of the candidate nodes',
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none new', 'actual_generation': 'none',
+        'positive_findings': ['the candidates as their receipts end: %s' % '; '.join(lines)],
+        'negative_findings': [] if passed else ['no new candidate passed the full development gate: the bases stay and '
+                                                'the later qualification is closed'],
+        'root_cause': 'not a failure; the selection reads the receipts of the candidate nodes' if passed else
+                      'no candidate passed both steps of the development gate on dev192',
+        'remaining_uncertainty': receipt['acceptance'],
+        'resource_usage': 'CPU only; no GPU, no lease',
+        'reuse_value': 'scripts/r39_specialization/r39_route.py selects among the candidate nodes by receipt and '
+                       'never on a cross-entropy or a proxy',
+        'next_action': receipt['selection'],
+        'scope': receipt['scope'],
+    }
+
+
+def z01(receipt, attempts):
+    counts, lease = receipt['counts'], receipt['resources']['lease'] or {}
+    return {
+        'experiment_id': 'r39-r1-z01-closing-20261220',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS,
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'P01 receipt %s; identity %s; qualified %s' % (
+            receipt['models']['p01_receipt_sha256'][:12], receipt['models']['identity_sha256'][:12],
+            ', '.join(receipt['models']['qualified'])),
+        'data_identity': 'D03 receipt %s; %s' % (receipt['data']['d03_receipt_sha256'][:12],
+                                                   '; '.join('%s %d rows' % (p, n) for p, n in receipt['data']['summary'].items())),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none new; the candidates as their receipts name them', 'actual_generation': 'none',
+        'positive_findings': ['%d nodes: PASS %s; COMPLETE_NEGATIVE %s; BLOCKED %s; SKIPPED_BY_ROUTE %s; FAILED_TECHNICAL %s; '
+                             'not reached %s' % (counts['nodes'], counts['pass'], counts['complete_negative'],
+                                                 counts['blocked'], counts['skipped_by_route'], counts['failed_technical'],
+                                                 counts['not_run'])],
+        'negative_findings': ['%s: %s' % (name, json.dumps(facts, ensure_ascii=False)[:300])
+                              for name, facts in receipt['negative_results'].items()],
+        'root_cause': 'the round closes on what was reached; a blocked node is not counted as passed',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%s hours under the #27 lease over %d batches; lease released at the close: %s' % (
+            lease.get('hours_under_the_lease'), len(lease.get('batches', [])), receipt['resources']['lease_27_released']),
+        'reuse_value': 'scripts/r39_specialization/z01_close/z01_node.py closes the round from the receipts and the '
+                       'lease history, node by node, and lists what was not reached',
+        'next_action': '; '.join('%s: %s' % (name, text) for name, text in receipt['next_round'].items()),
+        'scope': receipt['scope'],
+    }
+
+
+RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
+           'K01': k01, 'K02': routed('K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B '
+                                   'against its reference SFT on the same sources and updates'),
+           'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
+                                  'development gate'),
+           'L02': routed('L02', 'L01 first: the structure qualification of the looped window, with its controls registered'),
+           'X01': x01, 'Q01': q01,
+           'Q02': routed('Q02', 'Q01 first; then the export of the frozen candidate to Q4 and Q8 GGUF, with the merge, the '
+                                  'sidecar and the logical loop listed apart'),
+           'Z01': z01}
 ATTEMPTS = {
     'R00': ['attempt-1-blocked-90117549.json', 'attempt-2-blocked-5886dbdf.json'],
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
-    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [],
+    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [], 'K01': [], 'K02': [], 'K03': [], 'L02': [],
+    'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
 }
 
 
