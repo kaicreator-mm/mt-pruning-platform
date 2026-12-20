@@ -174,7 +174,7 @@ def train(peft, batch):
         before = adapter_norm(peft)
         optimizer.step()
         torch.cuda.synchronize()
-        steps.append({'step': step + 1, 'loss': float(loss), 'gradient_norm': norm,
+        steps.append({'step': step + 1, 'loss': float(loss.detach()), 'gradient_norm': norm,
                       'parameters_with_gradient': sum(p.grad is not None for p in parameters),
                       'adapter_b_norm_before': before, 'adapter_b_norm_after': adapter_norm(peft),
                       'seconds': time.perf_counter() - started,
@@ -231,7 +231,7 @@ def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     gc.collect()
     torch.cuda.empty_cache()
     reloaded = PeftModel.from_pretrained(load(arm), str(out / 'adapter')).eval()
-    reload = compare(answer(reloaded, probe), trained.to('cuda'))
+    reload = compare(answer(reloaded, probe), trained)      # both are CPU copies
     del reloaded
     gc.collect()
     checks = {
