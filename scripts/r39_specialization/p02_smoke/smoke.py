@@ -1,0 +1,291 @@
+"""P02: is there a real fine-tuning path for each model on this GPU. One arm per run, under the #27 lease.
+
+  python -I -B scripts/r39_specialization/p02_smoke/smoke.py --arm hf18-fp16 --out DIR
+
+The V100 has no BF16 and no FlashAttention: the 1.8B is loaded in float16 with float16 adapters, the
+7B as NF4 weights in float16 compute with float32 adapters. What is measured, in this order:
+
+1. the base answers one probe batch twice, adapters off: the reference for every later comparison;
+2. real training: LoRA on the attention projections, AdamW, a few optimizer steps over a batch of
+   SFT fit pairs of D03 with the loss on the translation and the end token only: the loss, the
+   gradient norm, that the adapters moved and the frozen weights did not, the time and the memory;
+3. OFF: with the adapters disabled the probe answers equal the base, token for token;
+4. ON: the adapters change the probe answers, and the loss on the training batch is lower than
+   before the steps;
+5. reload: the adapter saved and loaded onto a fresh base reproduces the trained answers.
+
+The arm is USABLE when every check holds. Raw text and token ids stay on the V100.
+"""
+import argparse
+import gc
+import json
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+NODES = HERE.parent
+SCRIPTS = NODES.parent
+REPO = SCRIPTS.parent
+for _p in (NODES, HERE.parent / 'p01_baseline', REPO):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import budget  # noqa: E402  the HF directories, the operator
+import common  # noqa: E402
+
+NODE = 'P02'
+ARMS = {
+    'hf18-fp16': {'model': 'hy-mt3-1.8b', 'meaning': 'HUNYUAN_MT3_1_8B_HF_FLOAT16_LORA', 'quantization': None},
+    'hf7-nf4': {'model': 'hy-mt3-7b', 'meaning': 'HUNYUAN_MT3_7B_HF_NF4_FLOAT16_COMPUTE_QLORA',
+                'quantization': {'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_use_double_quant': True}},
+}
+ATTENTION = ('q_proj', 'k_proj', 'v_proj', 'o_proj', 'query_key_value')
+LORA = {'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.0, 'lr': 1e-4, 'steps': 3, 'seed': 0,
+        'max_sequence': 384, 'rows_per_direction': 4, 'gradient_clip': 1.0}
+TOLERANCE = 0.01                 # logits: a difference at most this large, and the same argmax everywhere
+
+
+def fit_rows(data_root, model):
+    """SFT fit pairs of D03 with their tokens under one model: the shortest `rows_per_direction` per direction."""
+    receipt = common.read_json(common.RESULTS / 'D03' / 'receipt.json')
+    names = ('rows.jsonl', 'tokens-%s.jsonl' % model)
+    facts = {}
+    for name in names:
+        digest = common.sha256_file(Path(data_root) / 'd03-v2' / name)
+        if digest != receipt['snapshot'][name]['sha256']:
+            raise RuntimeError('D03 output changed since its receipt: %s' % name)
+        facts[name] = digest
+    tokens = {row['id']: row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[1])}
+    chosen = []
+    for direction in common.DIRECTIONS:
+        pairs = [row for row in common.read_jsonl(Path(data_root) / 'd03-v2' / names[0])
+                 if row['kind'] == 'pair' and row['track'] in budget.SFT_TRACKS and row['role'] == 'fit'
+                 and row['direction'] == direction and row['id'] in tokens]
+        pairs = [row for row in pairs
+                 if len(tokens[row['id']]['prompt_ids']) + len(tokens[row['id']]['response_ids']) <= LORA['max_sequence']]
+        for row in sorted(pairs, key=lambda r: r['id'])[:LORA['rows_per_direction']]:
+            token = tokens[row['id']]
+            chosen.append({'id': row['id'], 'direction': direction, 'track': row['track'],
+                           'input_ids': token['prompt_ids'] + token['response_ids'],
+                           'labels': [-100] * len(token['prompt_ids']) + list(token['response_ids'])})
+    return chosen, facts
+
+
+def tensors(rows, pad, device='cuda'):
+    import torch
+    width = max(len(row['input_ids']) for row in rows)
+    ids = torch.full((len(rows), width), pad, dtype=torch.long)
+    labels = torch.full((len(rows), width), -100, dtype=torch.long)
+    mask = torch.zeros((len(rows), width), dtype=torch.long)
+    for index, row in enumerate(rows):
+        n = len(row['input_ids'])
+        ids[index, :n], labels[index, :n], mask[index, :n] = torch.tensor(row['input_ids']), torch.tensor(row['labels']), 1
+    return {'input_ids': ids.to(device), 'attention_mask': mask.to(device), 'labels': labels.to(device)}
+
+
+def attention_modules(model):
+    """The attention projections of the model by their last name, among the modules LoRA can wrap."""
+    names = []
+    for name, module in model.named_modules():
+        weight = getattr(module, 'weight', None)
+        if name.rsplit('.', 1)[-1] in ATTENTION and weight is not None and getattr(weight, 'dim', 0) == 2:
+            names.append(name)
+    return sorted(names)
+
+
+def fingerprint(model):
+    """Two sums over every frozen weight: equal before and after training when the base did not move."""
+    total = absolute = 0.0
+    for parameter in model.parameters():
+        if not parameter.requires_grad:
+            for chunk in parameter.detach().flatten().split(1 << 24):      # no copy of a whole tensor in double
+                total += float(chunk.double().sum())
+                absolute += float(chunk.double().abs().sum())
+    return [round(total, 3), round(absolute, 3)]
+
+
+def answer(model, batch):
+    """The logits of a batch under eval, as a float32 copy on the CPU."""
+    import torch
+    model.eval()
+    with torch.inference_mode():
+        return model(**batch).logits.float().cpu()
+
+
+def compare(left, right):
+    """How far two logit tensors are apart, and whether they pick the same token everywhere."""
+    difference = (left - right).abs()
+    return {'max_abs': float(difference.max()), 'mean_abs': float(difference.mean()),
+            'same_argmax': int((left.argmax(-1) == right.argmax(-1)).sum()), 'positions': left.shape[0] * left.shape[1]}
+
+
+def close(facts):
+    return facts['max_abs'] <= TOLERANCE and facts['same_argmax'] == facts['positions']
+
+
+def load(arm):
+    import torch
+    from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+    kwargs = {'dtype': torch.float16, 'device_map': {'': 0}, 'trust_remote_code': False, 'local_files_only': True}
+    if ARMS[arm]['quantization']:
+        spec = ARMS[arm]['quantization']
+        kwargs['quantization_config'] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type=spec['bnb_4bit_quant_type'], bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=spec['bnb_4bit_use_double_quant'])
+    return AutoModelForCausalLM.from_pretrained(budget.HF[ARMS[arm]['model']], **kwargs)
+
+
+def lora_model(arm, model, modules):
+    """The base with LoRA adapters on its attention projections, ready for gradient checkpointing."""
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    if ARMS[arm]['quantization']:
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
+                                                gradient_checkpointing_kwargs={'use_reentrant': False})
+    else:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
+        model.enable_input_require_grads()
+    model.config.use_cache = False
+    config = LoraConfig(r=LORA['r'], lora_alpha=LORA['lora_alpha'], lora_dropout=LORA['lora_dropout'], bias='none',
+                        task_type='CAUSAL_LM', target_modules=modules)
+    return get_peft_model(model, config)
+
+
+def adapter_norm(peft):
+    import torch
+    return float(sum(p.detach().float().norm() ** 2 for name, p in peft.named_parameters() if 'lora_B' in name))
+
+
+def train(peft, batch):
+    """The optimizer steps: loss, gradient norm, time and memory of each."""
+    import torch
+    torch.manual_seed(LORA['seed'])
+    parameters = [p for p in peft.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(parameters, lr=LORA['lr'])
+    steps = []
+    peft.train()
+    for step in range(LORA['steps']):
+        torch.cuda.synchronize()
+        started = time.perf_counter()
+        optimizer.zero_grad(set_to_none=True)
+        loss = peft(**batch).loss
+        loss.backward()
+        norm = float(torch.nn.utils.clip_grad_norm_(parameters, LORA['gradient_clip']))
+        before = adapter_norm(peft)
+        optimizer.step()
+        torch.cuda.synchronize()
+        steps.append({'step': step + 1, 'loss': float(loss), 'gradient_norm': norm,
+                      'parameters_with_gradient': sum(p.grad is not None for p in parameters),
+                      'adapter_b_norm_before': before, 'adapter_b_norm_after': adapter_norm(peft),
+                      'seconds': time.perf_counter() - started,
+                      'peak_allocated_mib': torch.cuda.max_memory_allocated() >> 20})
+    return steps
+
+
+def loss_on(peft, batch):
+    import torch
+    peft.train()
+    with torch.inference_mode():
+        return float(peft(**batch).loss)
+
+
+def run(arm, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+    import torch
+    import transformers
+    from transformers import AutoTokenizer
+    from peft import PeftModel
+    out = Path(out)
+    if out.exists():
+        raise SystemExit('output directory exists; not repeated: %s' % out)
+    spec = ARMS[arm]
+    torch.manual_seed(LORA['seed'])
+    rows, inputs = fit_rows(data_root, spec['model'])
+    if len(rows) != 2 * LORA['rows_per_direction']:
+        raise RuntimeError('only %d fit pairs short enough for the batch' % len(rows))
+    tokenizer = AutoTokenizer.from_pretrained(budget.HF[spec['model']])
+    pad = tokenizer.pad_token_id
+    batch, probe = tensors(rows, pad), tensors([rows[0], rows[LORA['rows_per_direction']]], pad)
+    started = time.perf_counter()
+    base = load(arm)
+    load_seconds = time.perf_counter() - started
+    torch.cuda.reset_peak_memory_stats()
+    modules = attention_modules(base)
+    if not modules:
+        raise RuntimeError('no attention projection found among the modules LoRA can wrap')
+    peft = lora_model(arm, base, modules)
+    trainable = sum(p.numel() for p in peft.parameters() if p.requires_grad)
+    frozen_before = fingerprint(peft)
+    with peft.disable_adapter():
+        reference = answer(peft, probe)
+    again = answer(peft, probe)                        # adapters on, still at their zero start
+    steps = train(peft, batch)
+    frozen_after = fingerprint(peft)
+    with peft.disable_adapter():
+        off = compare(answer(peft, probe), reference)
+    trained = answer(peft, probe)
+    on = compare(trained, reference)
+    loss_after = loss_on(peft, batch)
+    out.mkdir(mode=0o700, parents=True)
+    peft.save_pretrained(str(out / 'adapter'))
+    del peft, base
+    gc.collect()
+    torch.cuda.empty_cache()
+    reloaded = PeftModel.from_pretrained(load(arm), str(out / 'adapter')).eval()
+    reload = compare(answer(reloaded, probe), trained.to('cuda'))
+    del reloaded
+    gc.collect()
+    checks = {
+        'adapters_at_zero_leave_the_base_unchanged': close(again),
+        'loss_finite_and_lower_after_the_steps': all(step['loss'] == step['loss'] for step in steps) and loss_after < steps[0]['loss'],
+        'gradient_norm_positive_at_every_step': all(step['gradient_norm'] > 0 for step in steps),
+        'every_trainable_parameter_got_a_gradient': all(step['parameters_with_gradient'] > 0 for step in steps),
+        'adapters_moved': steps[-1]['adapter_b_norm_after'] > 0 and steps[-1]['adapter_b_norm_after'] != steps[0]['adapter_b_norm_before'],
+        'frozen_weights_unchanged': frozen_before == frozen_after,
+        'off_equals_the_base_token_for_token': close(off),
+        'on_changes_the_probe': on['same_argmax'] < on['positions'] or on['max_abs'] > TOLERANCE,
+        'reload_reproduces_the_trained_answers': close(reload),
+    }
+    facts = {
+        'node': NODE, 'part': 'fine_tuning_smoke', 'arm': arm, 'meaning': spec['meaning'],
+        'status': 'USABLE' if all(checks.values()) else 'FAILED_TECHNICAL',
+        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['p02_smoke/smoke.py']), 'host': common.host_facts(),
+        'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'transformers': transformers.__version__,
+                        'device': torch.cuda.get_device_name(0), 'capability': list(torch.cuda.get_device_capability(0)),
+                        'bf16_supported': bool(torch.cuda.is_bf16_supported()),
+                        'total_memory_mib': torch.cuda.get_device_properties(0).total_memory >> 20,
+                        'quantization': spec['quantization'], 'load_seconds': load_seconds,
+                        'peak_allocated_mib': torch.cuda.max_memory_allocated() >> 20,
+                        'attention_modules_wrapped': len(modules), 'module_suffixes': sorted({m.rsplit('.', 1)[-1] for m in modules})},
+        'recipe': dict(LORA, trainable_parameters=trainable, optimizer='AdamW', precision='float16' if not spec['quantization'] else 'NF4 weights, float16 compute, float32 adapters'),
+        'data': {'rows': len(rows), 'supervised_tokens': sum(sum(label != -100 for label in row['labels']) for row in rows),
+                 'tracks': sorted({row['track'] for row in rows}), 'inputs': inputs},
+        'checks': checks, 'failed_checks': sorted(k for k, v in checks.items() if not v),
+        'at_zero': again, 'off': off, 'on': on, 'reload': reload,
+        'steps': steps, 'loss_after_on_the_training_batch': loss_after,
+        'actual_training_updates': len(steps),
+        'actual_training_tokens': len(steps) * sum(sum(label != -100 for label in row['labels']) for row in rows),
+        'frozen_before': frozen_before, 'frozen_after': frozen_after,
+        'wall_seconds': time.perf_counter() - started,
+        'meaning_of_usable': 'a real optimizer step, gradients, moved adapters, unchanged base, OFF and reload equal: a path, '
+                             'not a result; nothing here says a fine-tuned model is better',
+        'scope': 'R39_DENSE_R1_P02_TRAINING_PATH_SMOKE_NOT_A_QUALITY_RESULT',
+    }
+    common.write_new(out / 'worker_receipt.json', facts)
+    return facts
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--arm', choices=sorted(ARMS), required=True)
+    parser.add_argument('--out', required=True)
+    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    args = parser.parse_args()
+    facts = run(args.arm, args.out, args.data_root)
+    print(json.dumps({k: facts[k] for k in ('arm', 'status', 'checks', 'failed_checks', 'actual_training_updates',
+                                            'actual_training_tokens', 'wall_seconds')}, ensure_ascii=False))
+    return 0 if facts['status'] == 'USABLE' else 3
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
