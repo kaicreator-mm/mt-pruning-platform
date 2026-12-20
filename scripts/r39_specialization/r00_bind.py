@@ -339,12 +339,25 @@ def gpu_memory_used(v100):
         return None
 
 
+def conflicting_services(v100):
+    """Active services that look like a wave or a batch, minus the preparation units of this batch.
+
+    The preparation units (weights, environment) are named mt-r39r1-*: network and disk only, no
+    GPU and no lease. Anything else that looks like a wave or a batch belongs to someone else.
+    """
+    own = 'mt-r39r1-'
+    found = list(v100.get('wave_or_batch_services') or [])
+    return {'found': found, 'own_preparation': [u for u in found if u.startswith(own)],
+            'conflicting': [u for u in found if not u.startswith(own)]}
+
+
 def decide(base, pack, check, v100):
     """The checks of the node from what was read; the node passes when every check holds."""
     lease = v100.get('lease')
     read = v100.get('status') == 'READ'
     # free only when the lease tool itself reports no holder; an unread lease is not a free lease
     lease_free = isinstance(lease, dict) and 'lease' in lease and lease['lease'] is None
+    services = conflicting_services(v100)
     return {
         'target_tip_is_the_planning_commit': base['target_tip_equals_planning_commit'],
         'worktree_descends_from_the_planning_commit_without_tracked_change':
@@ -355,7 +368,7 @@ def decide(base, pack, check, v100):
         'v100_read': read,
         'v100_lease_free_and_gpu_idle': read and lease_free and gpu_memory_used(v100) == 0
                                          and not v100.get('compute_apps'),
-        'no_wave_or_batch_service_active': read and not v100.get('wave_or_batch_services'),
+        'no_wave_or_batch_service_active': read and not services['conflicting'],
         'no_other_i152_branch': not base['other_i152_branches'],
     }
 
@@ -378,8 +391,8 @@ def main():
         'checks': checks,
         'baseline': base, 'standard': standard(args.ads_mirror, args.ads_remote), 'task_pack': pack,
         'dag_check': check,
-        'resources': {'v100': v100}, 'models': models(v100), 'authority': AUTHORITY, 'data_roles': DATA_ROLES,
-        'pending': PENDING,
+        'resources': {'v100': v100, 'wave_or_batch_services': conflicting_services(v100)}, 'models': models(v100),
+        'authority': AUTHORITY, 'data_roles': DATA_ROLES, 'pending': PENDING,
         'not_proven': [
             'Nothing here is a quality result: no model was loaded, no text was trained or generated.',
             'The data roles restate the plan and the Owner direction for this batch; they do not widen any '

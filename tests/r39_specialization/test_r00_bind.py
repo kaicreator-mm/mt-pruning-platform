@@ -61,6 +61,20 @@ class Decide(unittest.TestCase):
                 if name == 'v100_read' else {name}
             self.assertEqual({k for k, ok in checks.items() if not ok}, expected, name)
 
+    def test_the_preparation_units_of_this_batch_are_not_a_conflicting_wave(self):
+        v100 = a_v100()
+        v100['wave_or_batch_services'] = ['mt-r39r1-weights-v1.service', 'mt-r39r1-venv-v2.service']
+        self.assertTrue(r00_bind.decide(a_base(), a_pack(), a_check(), v100)['no_wave_or_batch_service_active'])
+        services = r00_bind.conflicting_services(v100)
+        self.assertEqual(services['conflicting'], [])
+        self.assertEqual(len(services['own_preparation']), 2)
+        v100['wave_or_batch_services'].append('r8l01-screen3.service')
+        self.assertEqual(r00_bind.conflicting_services(v100)['conflicting'], ['r8l01-screen3.service'])
+        v100['wave_or_batch_services'] = ['mt-r39r2-something.service']
+        self.assertEqual(r00_bind.conflicting_services(v100)['conflicting'], ['mt-r39r2-something.service'])
+        self.assertEqual(r00_bind.conflicting_services({'status': 'UNKNOWN'}),
+                         {'found': [], 'own_preparation': [], 'conflicting': []})
+
     def test_a_busy_gpu_or_an_unread_lease_is_not_quiet(self):
         v100 = a_v100()
         v100['gpu'] = 'Tesla V100-SXM2-16GB, 2351 MiB, 16384 MiB, 0 %, 580.196.07'
