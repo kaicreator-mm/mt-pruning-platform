@@ -53,6 +53,18 @@ CAPACITIES = {
 }
 
 
+# Why a plan other than the first of a node was registered, read from the receipts that came before it
+REGISTERED_AFTER = {
+    'F01': {'tokens': None,
+            'direction': 'plan-attention-micro4.json: its candidate kept zh-my on dev192 and lost my-zh; the first '
+                         'plan of the node weighed the supervised tokens, zh-my about ten to one'},
+    'F02': {'tokens': None,
+            'direction': 'F01: the candidate weighed by tokens lost my-zh on dev192 and the one weighed per direction '
+                         'passed the mechanical step of the gate; the supervised tokens of the 7B are zh-my about '
+                         'sixteen to one'},
+}
+
+
 def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens', node=NODE, base_receipt=None):
     """The plan of one arm of one capacity; the weighting `direction` is registered after the first candidate of F01
     kept zh-my and lost a little of my-zh on the development panel: its steps weigh both directions alike."""
@@ -97,9 +109,7 @@ def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', we
                       if weighting == 'tokens' else
                       'the checkpoint with the lowest mean over the two directions of the token-mean cross-entropy '
                       'on the cal rows; ties go to the later step'),
-        'registered_after': (None if weighting == 'tokens' else
-                             'plan-attention-micro4.json: its candidate kept zh-my on dev192 and lost my-zh; the '
-                             'first plan of the node measured its supervised tokens zh-my about ten to one'),
+        'registered_after': REGISTERED_AFTER[node][weighting],
         'gate': dict(GATE, **capacity['readings']),
         'scope': 'R39_DENSE_R1_%s_SFT_PLAN_REGISTERED_BEFORE_TRAINING' % node,
     }
