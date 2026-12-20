@@ -328,6 +328,21 @@ def cell_facts(cells):
     return out
 
 
+def conflict_reading(rejection):
+    """The pairs of B3 in words: how many matches are keys with a second supported sense, and how often each kind
+    hits the reference."""
+    out = []
+    for direction, kinds in rejection.items():
+        for kind, read in kinds.items():
+            if not read.get('candidates'):
+                out.append('%s %s: no match on the %d pairs' % (direction, kind, read.get('pairs', 0)))
+            else:
+                out.append('%s %s: %d of the %d matches are keys with a second sense; they hit %.3f, the others %.3f'
+                           % (direction, kind, read['collision_candidates'], read['candidates'],
+                              read['collision_occurrence_rate'], read['clean_occurrence_rate']))
+    return out
+
+
 def run(out_name='receipt.json'):
     fit_report = common.read_json(common.RESULTS / NODE / 'fit.json')
     record = common.read_json(common.RESULTS / NODE / 'coverage.json')
@@ -355,6 +370,7 @@ def run(out_name='receipt.json'):
         'gate': fit_report['registration']['gate'],
         'cells': cell_facts(record['cells']),
         'conflict_rejection': record['conflict_rejection'],
+        'conflict_rejection_reading': conflict_reading(record['conflict_rejection']),
         'verified': verified, 'open_directions': opened,
         'closed_directions': [d for d in DIRECTIONS if d not in opened],
         'released_to_training': record['released_to_training'],
@@ -378,6 +394,9 @@ def run(out_name='receipt.json'):
             'anything as a translation result: the reading says whether a source key retrieves a phrase the reference '
             'contains, more often than an unrelated source does',
             'a gain in generated translations: E02 is the node that would train and read it',
+            'conflict rejection as the behaviour of a trained memory: the pairs of B3 say how often a match on a key '
+            'with a second supported sense hits the reference and how often a match on a single-sense key does; they '
+            'do not say which matches a model should refuse',
         ],
         'scope': 'R39_DENSE_R1_E01_MEMORY_COVERAGE_NOT_A_TRANSLATION_RESULT',
     }

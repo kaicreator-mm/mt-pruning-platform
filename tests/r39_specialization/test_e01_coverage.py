@@ -116,6 +116,10 @@ class Receipt(unittest.TestCase):
         self.assertEqual(len(digest), 64)
         self.assertEqual(value['open_directions_read_from'], 'the verified cells, as coverage.json lists them')
         self.assertEqual(json.loads(json.dumps(value))['verified'], ['zh-my token'])
+        self.assertEqual(value['conflict_rejection_reading'], ['zh-my token: no match on the 0 pairs'])
+        self.assertEqual(e01_coverage.conflict_reading({'my-zh': {'token': {'pairs': 4, 'candidates': 10, 'collision_candidates': 6,
+                                                                          'collision_occurrence_rate': 0.5, 'clean_occurrence_rate': 0.25}}}),
+                         ['my-zh token: 6 of the 10 matches are keys with a second sense; they hit 0.500, the others 0.250'])
 
     def test_the_directions_come_from_the_cells_when_the_reading_file_lists_the_cells_as_directions(self):
         # the first probe wrote the names of the cells under open_directions; the reading is not repeated for that
