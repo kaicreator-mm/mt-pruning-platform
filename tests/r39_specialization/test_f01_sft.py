@@ -232,8 +232,19 @@ class Read(unittest.TestCase):
 
         self.base_file, self.candidate_file = root / 'base.jsonl', root / 'candidate.jsonl'
         for path, text in ((self.base_file, lambda row: REF), (self.candidate_file, lambda row: REF if row['screen'] else WORSE)):
-            path.write_text('\n'.join(json.dumps(r) for r in records(text)) + '\n', encoding='utf-8')
+            path.write_text(json.dumps(records(text)), encoding='utf-8')
         self.root = root
+
+    def test_the_gate_reads_the_files_the_worker_writes(self):
+        from unittest import mock
+        out = self.root / 'gate.json'
+        argv = ['f01_gate.py', '--base', str(self.base_file), '--candidate', str(self.candidate_file), '--out', str(out)]
+        with mock.patch.object(sys, 'argv', argv):
+            self.assertEqual(f01_gate.main(), 0)
+        self.assertEqual((common.read_json(out)['rows'], common.read_json(out)['mechanical']['screen_64']), (3, False))
+        self.base_file.write_text('{}', encoding='utf-8')
+        with self.assertRaisesRegex(RuntimeError, 'not the list'):
+            f01_gate.records(self.base_file)
 
     def test_the_sheet_is_in_the_order_of_the_panel_and_shows_the_source(self):
         text = f01_read.sheet(self.base_file, self.candidate_file, data_root=self.root)

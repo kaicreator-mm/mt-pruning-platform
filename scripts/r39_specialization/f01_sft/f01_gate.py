@@ -38,6 +38,14 @@ def interval(values):
     return [values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]]
 
 
+def records(path):
+    """A record file of p01_hf.py: one JSON list."""
+    value = common.read_json(path)
+    if not isinstance(value, list):
+        raise RuntimeError('%s is not the list p01_hf.py writes' % path)
+    return value
+
+
 def paired(base, candidate):
     """Rows by key present in both files, and the keys that are not."""
     left = {row['key']: row for row in base}
@@ -140,7 +148,7 @@ def main():
     parser.add_argument('--candidate', required=True)
     parser.add_argument('--out', required=True)
     args = parser.parse_args()
-    value = gate(common.read_jsonl(args.base), common.read_jsonl(args.candidate))
+    value = gate(records(args.base), records(args.candidate))
     for name in ('base', 'candidate'):
         value[name] = {'file': Path(getattr(args, name)).name, 'sha256': common.sha256_file(getattr(args, name))}
     digest = common.write_new(args.out, value)

@@ -33,7 +33,7 @@ DATA_ROOT = '/home/cc/.cache/mt-pruning/r39-r1-data'
 
 def panel(base, candidate, data_root=DATA_ROOT):
     """The paired rows in the order of the panel, each with the source text the record hashed."""
-    pairs, unpaired = f01_gate.paired(common.read_jsonl(base), common.read_jsonl(candidate))
+    pairs, unpaired = f01_gate.paired(f01_gate.records(base), f01_gate.records(candidate))
     if unpaired:
         raise RuntimeError('%d rows are in one file only' % len(unpaired))
     sources = {row['token_record_sha256']: row['source'] for row in p01_budget.dev192(data_root)[0]}
