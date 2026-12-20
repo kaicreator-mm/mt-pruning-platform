@@ -53,6 +53,10 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
             run_dir = runs[arm]
             candidate = f01_node.candidate(run_dir, trains[arm] or run_dir, written.get(Path(run_dir).name), NODE)
             results.append(dict(candidate, arm=arm))
+    for c in results:
+        # an arm that passed the mechanical step of the screen set and was not read is not negative: its classes are missing
+        if not c['semantic']['read'] and c['gate']['steps']['screen_mechanical']:
+            c['status'], c['classes_not_read'] = 'BLOCKED', True
     if not any(c['arm'] == 'memory' for c in results):
         raise RuntimeError('the run of the real memory is missing')
     training = common.read_json(Path(memory_train) / 'train_receipt.json')
@@ -63,7 +67,8 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
     by_arm = {c['arm']: c for c in results}
     reached = [arm for arm in ('shuffled', 'adapter', 'hint') if arm in by_arm and by_arm[arm]['full_dev192_passed']]
     status = 'PASS' if real['status'] == 'PASS' and qualified else \
-        'FAILED_TECHNICAL' if not qualified else 'COMPLETE_NEGATIVE'
+        'FAILED_TECHNICAL' if not qualified else \
+        'BLOCKED' if real['status'] == 'BLOCKED' else 'COMPLETE_NEGATIVE'
     value = {
         'node': NODE, 'title': common.node(NODE)['title'], 'status': status,
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
@@ -87,12 +92,15 @@ def run(memory_train, adapter_train, runs, marks=(), out_name='receipt.json'):
                          'meaning': ('the memory of %s on the HF weights' % real['name']) if status == 'PASS' else
                                     'the original Hy-MT3-1.8B: %s' % (
                                         'the memory did not pass its functional gates' if not qualified else
+                                        'the classes of the real memory were not read' if real['status'] == 'BLOCKED' else
                                         'the real memory did not pass the development gate; every arm is kept as evidence')},
         'usable18': True, 'new_candidate': status == 'PASS',
         'not_proven': [
             'anything as an independent qualification: dev192 is exposed development and SCREEN-64 is inside it',
             'anything of a larger table: 16M and 32M were not registered, the table holds one vector a verified key',
-        ] + ['%s: its classes were not read, so its screen step is not complete' % c['name'] for c in results if not c['semantic']['read']]
+        ] + ['%s: it passed the mechanical step of the screen set and its classes were not read, so its semantic step is '
+             'not read and its state rests on that' % c['name'] for c in results
+            if not c['semantic']['read'] and c['gate']['steps']['screen_mechanical']]
           + ['that the classes read here would be the classes of an author independent of the builder',
              'the cal cross-entropy of a model that writes better translations: it selects a checkpoint and nothing else'],
         'scope': 'R39_DENSE_R1_E02_ENGRAM_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION',

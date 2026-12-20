@@ -463,6 +463,7 @@ def e02(receipt, attempts):
     gates = receipt['functional_gates']
     real = receipt['real_memory']
     qualified = receipt['functional_qualified']
+    adapter = common.read_json(common.RESULTS / 'E02' / 'plan.json')['controls']['adapter']
     root = ('the memory did not pass its functional gates: %s' % ', '.join(g['name'] for g in gates if not g['ok'])
             if not qualified else
             'not a failure: the real memory passed its functional gates and the development gate' if real['full_dev192_passed'] else
@@ -477,11 +478,12 @@ def e02(receipt, attempts):
             common.sha256_file(common.RESULTS / 'E01' / 'receipt.json')[:12], receipt['plan']['sha256'][:12]),
         'code_commit': receipt['code_commit'],
         'model_identity': 'Hy-MT3-1.8B in float16 with the memory: %d keys, %s trainable parameters (%s), written at %s; '
-                          'the adapter of equal count: LoRA r%d on the query projections of %d layers' % (
-                              receipt['memory']['keys'], receipt['memory']['trainable_parameters'],
-                              ', '.join('%s %d' % kv for kv in sorted(receipt['memory']['parameters'].items())),
-                              receipt['memory']['written_at'], receipt['candidates'][2]['training']['recipe'].get('lora', {}).get('r')
-                              if len(receipt['candidates']) > 2 else 38, 32),
+                          'the adapter of equal count: LoRA r%d, alpha %d on the query projections of %d layers, %d parameters'
+                          % (receipt['memory']['keys'], receipt['memory']['trainable_parameters'],
+                             ', '.join('%s %d' % kv for kv in sorted(receipt['memory']['parameters'].items())),
+                             receipt['memory']['written_at'], adapter['r'], adapter['lora_alpha'], adapter['layers'],
+                             by_arm['adapter']['training']['trainable_parameters'] if 'adapter' in by_arm
+                             else adapter['trainable_parameters']),
         'data_identity': 'D03 pool SFT as F01; the hits of the training rows come from the prompts: %s' % json.dumps(
             receipt['hits_on_the_training_rows'], sort_keys=True),
         'actual_training_updates': sum(t['actual_training_updates'] for t in training.values() if t.get('actual_training_updates')),

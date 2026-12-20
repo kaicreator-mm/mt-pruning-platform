@@ -293,5 +293,67 @@ class MemoryTests(unittest.TestCase):
         with_index(trained)
 
 
+class Node(unittest.TestCase):
+    """The receipt of E02 over the directories the workers leave; no model and no torch."""
+
+    @staticmethod
+    def arm(root, name, mechanical, trained):
+        train, run = root / ('train-' + name), root / ('run-' + name)
+        for path in (train, run):
+            path.mkdir()
+        import f01_node
+        receipt = dict({k: None for k in f01_node.TRAINING},
+                       **{'plan': {'file': 'plan.json', 'sha256': 'b' * 64}, 'functional_failed': [], 'hits': {},
+                          'checks': {'reload_reproduces_the_trained_answers': True, 'base_not_moved': True}})
+        if trained:
+            receipt['functional_gates'] = [{'name': n, 'ok': True, 'detail': {}} for n in e02_memory.FUNCTIONAL]
+        common.write_new(train / 'train_receipt.json', receipt)
+        common.write_new(run / 'worker_receipt.json', {
+            'records': {'rows': 192, 'sha256': 'c' * 64}, 'tables': {}, 'speed': {'wall_seconds': 1.0}, 'adapter': {},
+            'budget': {'sha256': 'd' * 64}, 'decoding': {}})
+        common.write_new(run / 'gate.json', {
+            'mechanical': mechanical, 'failed_readings': [], 'sets': {}, 'bootstrap': 'families',
+            'base': {'sha256': 'e' * 64}, 'candidate': {}})
+        return str(run), str(train)
+
+    def test_an_arm_that_passed_the_mechanical_step_and_was_not_read_is_blocked_not_negative(self):
+        import e02_node
+        import f01_node
+
+        def mark(key, direction, screen, base, candidate):
+            return {'key': key * 64, 'direction': direction, 'screen': screen, 'base': base, 'candidate': candidate}
+
+        marks = [mark('a', 'zh-my', True, 'minor', 'correct'), mark('b', 'my-zh', True, 'correct', 'correct'),
+                 mark('c', 'zh-my', False, 'correct', 'correct'), mark('d', 'my-zh', False, 'minor', 'minor')]
+        with tempfile.TemporaryDirectory() as tmp:
+            root, original = Path(tmp), common.RESULTS
+            common.RESULTS = root / 'results'
+            try:
+                common.write_new(common.RESULTS / 'E02' / 'plan.json', {
+                    'base': {}, 'rule': '', 'gate': {}, 'selection': 'cal', 'functional_gates': {},
+                    'index': {'address': {}, 'verified': {}},
+                    'memory': {k: None for k in ('keys', 'by_direction', 'trainable_parameters', 'parameters', 'written_at',
+                                                  'initialisation', 'gate', 'refusal', 'scale_not_registered')}})
+                memory = self.arm(root, 'memory', {'screen_64': True, 'full_dev192': True}, True)
+                adapter = self.arm(root, 'adapter', {'screen_64': False, 'full_dev192': False}, False)
+                marks_file = root / 'marks.json'
+                common.write_new(marks_file, marks)
+                runs = {'memory': memory[0], 'adapter': adapter[0]}
+                unread, _ = e02_node.run(memory[1], adapter[1], runs, (), 'unread.json')
+                read, digest = e02_node.run(memory[1], adapter[1], runs, ['run-memory=%s' % marks_file], 'read.json')
+            finally:
+                common.RESULTS = original
+        arms = {c['arm']: c for c in unread['candidates']}
+        self.assertEqual((unread['status'], unread['new_candidate'], unread['usable_start']['candidate']), ('BLOCKED', False, None))
+        self.assertEqual((arms['memory']['status'], arms['memory']['classes_not_read']), ('BLOCKED', True))
+        self.assertEqual(arms['memory']['gate']['steps']['screen_semantic'], None)
+        self.assertEqual(arms['adapter']['status'], 'COMPLETE_NEGATIVE')          # it failed the mechanical step
+        self.assertTrue(any('run-memory' in text and 'classes were not read' in text for text in unread['not_proven']))
+        self.assertEqual((read['status'], read['new_candidate'], read['usable_start']['candidate']), ('PASS', True, 'run-memory'))
+        self.assertEqual(read['gain_attributed_to_the_memory'], True)
+        self.assertEqual(read['candidates'][0]['status'], 'PASS')
+        self.assertEqual(len(digest), 64)
+
+
 if __name__ == '__main__':
     unittest.main()
