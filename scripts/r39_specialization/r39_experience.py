@@ -789,6 +789,241 @@ def l01(receipt, attempts):
     }
 
 
+def k02(receipt, attempts):
+    """K02: the distillation against the references of the same rows (the receipt k02_node.py wrote), or the node
+    the route skipped in the first round."""
+    return k02_distillation(receipt, attempts) if 'arms' in receipt else routed(
+        'K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B against its reference '
+               'SFT on the same sources and updates')(receipt, attempts)
+
+
+def k02_distillation(receipt, attempts):
+    """K02 of the resume: sequence distillation against the references of the same rows, read from the receipt."""
+    distill, reference = receipt['arms']['distill'], receipt['arms']['reference']
+    against, weak = receipt['comparison']['distill_against_reference'], receipt['comparison']['not_weaker']
+    teacher, status = receipt['teacher'], receipt['status']
+    trained = [c['training'] for c in receipt['arms'].values()]
+    failed = {arm: [step for step, passed in c['gate']['mechanical'].items() if passed is False]
+              for arm, c in receipt['arms'].items()}
+    changed = receipt['code_against_the_plan']['changed']
+    difference = '; '.join('%s %+.3f over %d rows' % (d, v['chrfpp_sentence_mean']['difference'], v['rows'])
+                           for d, v in sorted(against.items()))
+
+    def classes(c):
+        sets = c['semantic']['sets']
+        if not sets:
+            return 'not read'
+        return '; '.join('%s rows: %s' % (name, ', '.join(
+            '%s correct %d against %d, new major %d, net repairs %+d' % (
+                d, v['candidate']['correct'], v['base']['correct'], v['new_major'], v['net_repairs'])
+            for d, v in table.items())) for name, table in sets.items() if name in ('screen', 'all'))
+
+    if status == 'PASS':
+        cause = ('not a failure: the arm trained on the accepted teacher sequences passed the frozen gate and was not '
+                 'weaker than its same-source control on dev192, which is development and no qualification')
+        action = ('X01 selects among the candidates by receipt; the matched distillation pair of L02 is read on the '
+                  'loop rows beside it')
+    elif status == 'BLOCKED':
+        cause = 'blocked: a gate reading or the classes of an arm are missing, and the node decides nothing'
+        action = ('the classes of both arms are read on their pairs by two readers and adjudicated (f01_read.py bind); '
+                  'k02_node.py then decides the node')
+    elif failed['distill']:
+        cause = 'the distillation arm failed the mechanical step of the frozen gate (%s)' % ', '.join(failed['distill'])
+        action = ('the sequence distillation of the candidates of the 7B on the 1.8B is closed for this teacher: the '
+                  'teacher is the weaker translation by acceptance rate (K01); L02 reads the Loop with its controls; '
+                  'a stronger teacher or another hypothesis is a new registration')
+    elif distill['status'] != 'PASS':
+        cause = 'the distillation arm passed the mechanical step and failed the classes of the frozen gate on the %s rows' % (
+            'SCREEN-64' if not distill['screen_passed'] else 'dev192')
+        action = ('the sequence distillation of the candidates of the 7B on the 1.8B is closed for this teacher under '
+                  'this recipe; L02 reads the Loop with its controls; a stronger teacher is a new registration')
+    else:
+        turned = weak['rows_turned_major_against_the_base']
+        cause = 'the distillation arm passed the frozen gate but was weaker than its same-source control: %s' % (
+            'its sentence-mean chrF++ is lower in a direction' if not weak['chrfpp_not_lower_in_each_direction'] else
+            'it turned more rows major against the base (%s against %s)' % (turned['distill'], turned['reference']))
+        action = ('a higher chrF++ or fewer major errors than the same-source control is not shown by the teacher '
+                  'sequences; the distillation of this teacher is closed for this recipe and L02 reads the Loop')
+    return {
+        'experiment_id': 'r39-r1-k02-sequence-distillation-20261221',
+        'hypothesis': common.node('K02')['work'],
+        'historical_basis': BASIS + '; the resume of Issue #152 (correction receipt #152/7893405830): the original 7B '
+                            'as the teacher and its candidates filtered by reading (K01 receipt %s, %s); the first '
+                            'round skipped the node by route and its receipt is kept as results/K02/receipt.json'
+                            % (teacher['k01_receipt']['file'], teacher['k01_receipt']['sha256'][:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B HF weights in float16 with LoRA (r %d, alpha %d) on the attention projections '
+                          'of every layer, %d trainable parameters an arm; the teacher: %s'
+                          % (distill['training']['recipe']['lora']['r'], distill['training']['recipe']['lora']['alpha'],
+                             distill['training']['trainable_parameters'], teacher['meaning']),
+        'data_identity': 'the accepted teacher candidates of K01 over %d sets (%s) and the references of the same rows; '
+                         'the steps are %s in both arms; rows over the length of the recipe left out: %s'
+                         % (len(teacher['sets']), pair(teacher['rows']),
+                            'the same' if receipt['same_steps_in_both_arms'] else 'not the same',
+                            ', '.join(teacher['rows_excluded_over_max_sequence']) or 'none'),
+        'actual_training_updates': sum(t['actual_training_updates'] for t in trained),
+        'actual_training_tokens': sum(t['actual_training_tokens'] for t in trained),
+        'checkpoint_identity': 'the LoRA adapters of both arms at the last step, no checkpoint selected: %s' % '; '.join(
+            '%s %s' % (arm, ', '.join('%s %s' % (n, d[:12]) for n, d in sorted(c['candidate_run']['adapter']['files'].items())
+                                      if n.startswith('adapter_'))) for arm, c in receipt['arms'].items()),
+        'actual_generation': 'dev192 beside the base of P01, %s wall seconds a run (%d MiB peak allocated at most); the '
+                             'two arms wrote another text on %s of the rows' % (
+                                 ' and '.join('%.0f' % c['candidate_run']['speed']['wall_seconds'] for c in receipt['arms'].values()),
+                                 max(c['candidate_run']['speed']['peak_allocated_mib'] for c in receipt['arms'].values()),
+                                 ' and '.join('%d' % v['rows_with_another_text'] for d, v in sorted(against.items()))),
+        'positive_findings': [
+            'the distillation arm against the reference control, sentence-mean chrF++ by direction: %s' % difference,
+            'under the frozen gate: distillation %s, reference %s' % (distill['status'], reference['status']),
+            'the classes on the marked pairs: distillation %s; reference %s' % (classes(distill), classes(reference)),
+            'the rule against the control: chrF++ not lower in each direction %s; rows turned major against the base %s'
+            % (weak['chrfpp_not_lower_in_each_direction'], weak['rows_turned_major_against_the_base']),
+            'the state learns in both arms: the loss of the first step %.3f and %.3f, the mean of the last ten %.3f and '
+            '%.3f over %d and %d steps' % (
+                trained[0]['training_quality']['loss_first_step'], trained[1]['training_quality']['loss_first_step'],
+                trained[0]['training_quality']['loss_mean_last_10'], trained[1]['training_quality']['loss_mean_last_10'],
+                trained[0]['actual_training_updates'], trained[1]['actual_training_updates']),
+            'with the trained state off the base answers token for token, and the saved adapters reproduce the trained '
+            'answers: %s' % '; '.join('%s %s' % (arm, all(c['training']['checks'].values()))
+                                      for arm, c in receipt['arms'].items()),
+        ],
+        'negative_findings': [
+            'the teacher is the weaker translation in both directions by acceptance rate (the standing of K01); what '
+            'the distillation arm learns from it is read here against the references, not assumed',
+            'the arms that failed the mechanical step of the frozen gate: %s' % (
+                ', '.join('%s (%s)' % (arm, ', '.join(steps)) for arm, steps in failed.items() if steps) or 'none'),
+            'the classes were read on %s' % (', '.join(arm for arm, c in receipt['arms'].items() if c['semantic']['read'])
+                                             or 'no arm'),
+        ] + (['the code changed against the plan in %s' % ', '.join(changed)] if changed else []) \
+          + list(receipt['failures_and_resume_points'][:2]),
+        'root_cause': cause,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%d steps and %d supervised tokens over both arms in %.0f training seconds; two runs on dev192; '
+                          'lease batches %s' % (
+                              sum(t['actual_training_updates'] for t in trained), sum(t['actual_training_tokens'] for t in trained),
+                              sum(t['wall_seconds'] for t in trained),
+                              ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes'])
+                                        for b in receipt['resources']['lease_batches']) or 'none'),
+        'reuse_value': 'scripts/r39_specialization/k02_distill/: k02_rows.py builds the arms from the accepted rows and '
+                       'tokenizes the references as D03 does, k02_plan.py registers the plan before training, '
+                       'k02_train.py trains an arm (resumable, with the off and reload checks), k02_node.py reads the two '
+                       'arms against each other with the families resampled; L02 reads its distillation pair the same way',
+        'next_action': action + ('; %s' % receipt['failures_and_resume_points'][-1]
+                                 if receipt['failures_and_resume_points'] else ''),
+        'scope': receipt['scope'],
+    }
+
+
+def l02(receipt, attempts):
+    """L02: the Loop trained beside its controls (the receipt l02_node.py wrote), or the node the route skipped in
+    the first round."""
+    return l02_training(receipt, attempts) if 'arms' in receipt else routed(
+        'L02', 'L01 first: the structure qualification of the looped window, with its controls registered')(receipt, attempts)
+
+
+def l02_training(receipt, attempts):
+    """L02 of the resume: the Loop trained on the original 1.8B beside its controls, read from the receipt."""
+    arms, status = receipt['arms'], receipt['status']
+    structure, teacher = receipt['structure'], receipt.get('teacher')
+    window, counts = structure['window'], structure['trainable_parameters']
+    trained = {arm: c['training'] for arm, c in arms.items()}
+    passed = next((a for a in receipt['attempts'] if a['passed']), None)
+    failed = {arm: [step for step, ok in c['gate']['mechanical'].items() if ok is False] for arm, c in arms.items()}
+    read = [a for a in receipt['attempts'] if a['relation_errors'] is not None]
+    changed = [c['plan'] for c in receipt['code_against_the_plans'] if c['changed']]
+    group_of = {arm: 'distill' if arm.endswith('_distill') else 'ce' for arm in arms}        # as l02_common names them
+    rows = {group: next(t['data']['rows_trained_on'] for arm, t in trained.items() if group_of[arm] == group)
+            for group in set(group_of.values())}
+    if status == 'PASS':
+        cause = ('not a failure: the loop arm %s passed the frozen gate, was not weaker than its equal-compute control '
+                 'and repaired at least one relation error of the base, on dev192, which is development and no '
+                 'qualification' % passed['loop'])
+        action = 'X01 selects among the candidates by receipt'
+    elif status == 'BLOCKED':
+        cause = 'blocked: a gate reading, the classes or the kinds of an arm are missing, and the node decides nothing'
+        action = ('the classes and the kinds are read on the pairs of the arms that passed the mechanical step by two '
+                  'readers and adjudicated; l02_node.py then decides the node')
+    else:
+        cause = 'no loop arm passed the frozen gate above its equal-compute control with a repaired relation error: %s' % (
+            '; '.join('%s %s (%s)' % (a['loop'], a['status'], (
+                'failed the mechanical step (%s)' % ', '.join(failed[a['loop']]) if failed[a['loop']] else
+                'weaker than its control' if a['not_weaker']['complete'] and not a['not_weaker']['holds'] else
+                'not weaker, net relation repairs %+d' % a['relation_errors']['net'] if a['relation_errors'] else
+                'its kinds were not read')) for a in receipt['attempts']) or 'no attempt was read')
+        action = ('two valid screen failures close the Loop strategy of this capacity (one is read here); a second '
+                  'attempt is registered with its reason, or the usable start of the 1.8B stays the original model')
+    return {
+        'experiment_id': 'r39-r1-l02-loop-training-20261221',
+        'hypothesis': common.node('L02')['work'],
+        'historical_basis': BASIS + '; the resume of Issue #152 (correction receipt #152/7893405830): L01 qualified '
+                            'the window (receipt %s, %s); the first round skipped the node by route and its receipt is '
+                            'kept as results/L02/receipt.json' % (structure['l01_receipt']['file'],
+                                                                 structure['l01_receipt']['sha256'][:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B HF weights in float16; off: LoRA (r %d, alpha %d) on the attention projections, '
+                          '%d parameters; the structural arms: two square matrices on layers %s, %d parameters each'
+                          % (trained['off']['recipe']['lora']['r'] if 'off' in trained else 16,
+                             trained['off']['recipe']['lora']['alpha'] if 'off' in trained else 32,
+                             counts['off'], window['layers'], counts['loop']),
+        'data_identity': 'plans %s; the admitted loop fit rows: %s; %s' % (
+            ' and '.join('%s (%s)' % (p['file'], p['sha256'][:12]) for p in receipt['plans']),
+            ', '.join('%s arms %d rows' % (group, n) for group, n in sorted(rows.items())),
+            'the teacher set of the same rows over %d sets: %s' % (len(teacher['sets']), pair(teacher['rows'])) if teacher
+            else 'no teacher set: the CE arms only'),
+        'actual_training_updates': sum(t['actual_training_updates'] for t in trained.values()),
+        'actual_training_tokens': sum(t['actual_training_tokens'] for t in trained.values()),
+        'checkpoint_identity': 'the state of the last step of each arm, no checkpoint selected: %s' % '; '.join(
+            '%s %s' % (arm, t['selected']['path'].rsplit('/', 1)[-1] and t['selected']['path'].rsplit('/', 2)[-2])
+            for arm, t in trained.items()),
+        'actual_generation': 'dev192 beside the base of P01 for %d arms, %s wall seconds each (%d MiB peak allocated at most)'
+                             % (len(arms), ', '.join('%.0f' % c['candidate_run']['speed']['wall_seconds'] for c in arms.values()),
+                                max(c['candidate_run']['speed']['peak_allocated_mib'] for c in arms.values())),
+        'positive_findings': [
+            'the arms under the frozen gate: %s' % '; '.join('%s %s' % (arm, c['status']) for arm, c in arms.items()),
+            'the loop arms against their equal-compute controls, sentence-mean chrF++ by direction: %s' % '; '.join(
+                '%s: %s' % (a['loop'], ', '.join('%s %+.3f' % (d, v['chrfpp_sentence_mean']['difference'])
+                                                for d, v in sorted(a['distillation_against_control'].items())))
+                for a in receipt['attempts']) or 'no attempt was read',
+            'the relation errors against the base: %s' % '; '.join(
+                '%s repaired %d, broke %d, net %+d' % (a['loop'], a['relation_errors']['repaired'], a['relation_errors']['broken'],
+                                                      a['relation_errors']['net']) for a in read) or 'not read',
+            'the loop arm and its control hold the same parameters: %s' % ', '.join(
+                '%s %d' % (arm, n) for arm, n in sorted(counts.items())),
+            'the state learns in every arm: %s' % '; '.join(
+                '%s %.3f to %.3f over %d steps' % (arm, t['training_quality']['loss_first_step'],
+                                                  t['training_quality']['loss_mean_last_10'], t['actual_training_updates'])
+                for arm, t in trained.items()),
+            'with the trained state off the base answers token for token and the saved state reproduces the trained '
+            'answers: %s' % '; '.join('%s %s' % (arm, all(t['checks'].values())) for arm, t in trained.items()),
+        ],
+        'negative_findings': [
+            'the arms that failed the mechanical step of the frozen gate: %s' % (
+                ', '.join('%s (%s)' % (arm, ', '.join(steps)) for arm, steps in failed.items() if steps) or 'none'),
+            'the classes were read on %s; the kinds on %s' % (
+                ', '.join(arm for arm, c in arms.items() if c['semantic']['read']) or 'no arm',
+                ', '.join(a['loop'] for a in read) or 'no arm'),
+            'the window is where L01 took it by the perturbation signal of the fit rows; whether a second visit there '
+            'helps a translation is what the arms read here, and nothing else',
+        ] + (['the code changed against %s' % ', '.join(changed)] if changed else []) \
+          + list(receipt['failures_and_resume_points'][:2]),
+        'root_cause': cause,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%d steps and %d supervised tokens over %d arms in %.0f training seconds; %d runs on dev192; '
+                          'lease batches %s' % (
+                              sum(t['actual_training_updates'] for t in trained.values()),
+                              sum(t['actual_training_tokens'] for t in trained.values()), len(trained),
+                              sum(t['wall_seconds'] for t in trained.values()), len(arms),
+                              ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes'])
+                                        for b in receipt['resources']['lease_batches']) or 'none'),
+        'reuse_value': 'scripts/r39_specialization/l02_loop/: l02_plan.py registers the arms of a plan under the receipt '
+                       'of L01 (the window, the parameters of an arm as the base is shaped), l02_train.py trains a LoRA '
+                       'or a structural arm from the same steps, l02_read.py merges two readers and binds the kinds of '
+                       'the errors, l02_node.py reads every attempt of a loop arm against its control',
+        'next_action': action + ('; %s' % receipt['failures_and_resume_points'][-1]
+                                 if receipt['failures_and_resume_points'] else ''),
+        'scope': receipt['scope'],
+    }
+
+
 def routed(node, action):
     """The record of a node the route did not open."""
     def build(receipt, attempts):
@@ -904,11 +1139,10 @@ def z01(receipt, attempts):
 
 
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
-           'K01': k01, 'L01': l01, 'K02': routed('K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B '
-                                   'against its reference SFT on the same sources and updates'),
+           'K01': k01, 'L01': l01, 'K02': k02,
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
-           'L02': routed('L02', 'L01 first: the structure qualification of the looped window, with its controls registered'),
+           'L02': l02,
            'F02': f02, 'E02': e02, 'X01': x01, 'Q01': q01,
            'Q02': routed('Q02', 'Q01 first; then the export of the frozen candidate to Q4 and Q8 GGUF, with the merge, the '
                                   'sidecar and the logical loop listed apart'),

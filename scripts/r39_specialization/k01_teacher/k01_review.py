@@ -80,7 +80,7 @@ def rows_of(plan, data_root):
     path = Path(data_root) / 'd03-v2' / 'rows.jsonl'
     if common.sha256_file(path) != plan['inputs']['rows.jsonl']['sha256']:
         raise RuntimeError('changed row snapshot')
-    ids = {member['id'] for unit in plan['units'] for member in unit['members']}
+    ids = {member['id'] for _, member in members_of(plan)}
     rows = {row['id']: row for row in common.read_jsonl(path) if row['id'] in ids}
     if set(rows) != ids:
         raise RuntimeError('the plan names rows outside the snapshot')
@@ -105,13 +105,20 @@ def mechanical(candidate, row):
     return sorted(set(reasons)), sorted(set(flags))
 
 
+def members_of(plan):
+    """Every row of every unit, in the order of the plan: the one row of a teacher_source unit, the two rows of a
+    loop group (rerun.py --purpose loop generates a candidate for each)."""
+    for unit in plan['units']:
+        for member in unit['members']:
+            yield unit, member
+
+
 def sheet(directory, data_root, prefix, per_sheet=16):
     """PREFIX-NN.txt and PREFIX-NN.units.json over the candidates that exist, in the order of the plan."""
     plan, digest, found = candidates(directory)
     rows = rows_of(plan, data_root)
     units, missing = [], []
-    for unit in plan['units']:
-        member = unit['members'][0]
+    for unit, member in members_of(plan):
         candidate = found.get(member['id'])
         if candidate is None:
             missing.append(member['id'])
@@ -242,8 +249,8 @@ def plan_order(plan, units):
     """The units on the sheets in the order of the plan; a unit the plan does not name comes last (it is an error later)."""
     by_key = {unit['key']: unit for unit in units}
     ordered = []
-    for unit in plan['units']:
-        key = key_of(unit['members'][0]['id'])
+    for unit, member in members_of(plan):
+        key = key_of(member['id'])
         if key in by_key:
             ordered.append(by_key.pop(key))
     return ordered + list(by_key.values())

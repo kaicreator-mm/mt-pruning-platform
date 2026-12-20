@@ -33,8 +33,8 @@ class TeacherSet(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def generate(self, texts, finishes=None, directory=None):
-        """A generation directory over zh-my rows, as rerun.py leaves it."""
+    def generate(self, texts, finishes=None, directory=None, grouped=False):
+        """A generation directory over zh-my rows, as rerun.py leaves it; grouped: two rows a unit, as the loop rows."""
         directory = directory or self.candidates
         directory.mkdir(exist_ok=True)
         rows = [dict(id='r%d' % n, kind='pair', role='fit', state='IN_DATASET', direction='zh-my', track='FT',
@@ -44,7 +44,8 @@ class TeacherSet(unittest.TestCase):
         path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
         plan = {'node': 'K01', 'original_model': 'hy-mt3-7b', 'review_sha256': 'abc',
                 'inputs': {'rows.jsonl': {'sha256': common.sha256_file(path)}},
-                'units': [admission.identity([row], 'teacher_source') for row in rows]}
+                'units': [admission.identity(rows[n:n + 2], 'loop') for n in range(0, len(rows), 2)] if grouped
+                else [admission.identity([row], 'teacher_source') for row in rows]}
         pin = common.write_new(directory / 'plan.json', plan)
         for row, text, finish in zip(rows, texts, finishes or ['eos'] * len(texts)):
             common.write_new(directory / (common.sha(row['id']) + '.json'),
@@ -96,6 +97,19 @@ class TeacherSet(unittest.TestCase):
         self.assertEqual((closed[keys[3]]['decision'], closed[keys[3]]['adjudicated']), ('ACCEPT', True))
         with self.assertRaises(FileExistsError):                                 # a set is written once
             k01_review.bind(self.candidates, self.data, [self.root / 'kd-01.units.json'], [], None, self.root / 'final.json')
+
+    def test_a_loop_group_puts_both_of_its_candidates_on_the_sheets_and_into_the_set(self):
+        self.generate([GOOD, GOOD, GOOD, GOOD], grouped=True)
+        made = k01_review.sheet(self.candidates, self.data, self.root / 'kd', per_sheet=3)
+        self.assertEqual([s['units'] for s in made['sheets']], [3, 1])              # four candidates, not two
+        keys = [k01_review.key_of('r%d' % n) for n in (1, 2, 3, 4)]
+        self.assertEqual([u['key'] for u in k01_review.load_units([self.root / 'kd-01.units.json', self.root / 'kd-02.units.json'])],
+                         keys)
+        common.write_new(self.root / 'a.json', [verdict(k, reviewer='reader-a') for k in keys])
+        common.write_new(self.root / 'b.json', [verdict(k, reviewer='reader-b') for k in keys])
+        value, _ = k01_review.bind(self.candidates, self.data, [self.root / 'kd-01.units.json', self.root / 'kd-02.units.json'],
+                                   [self.root / 'a.json', self.root / 'b.json'], None, self.root / 'set.json')
+        self.assertEqual((value['units'], value['accepted'], [entry['key'] for entry in value['rows']]), (4, 4, keys))
 
     def test_a_damaged_candidate_or_a_sheet_of_another_plan_stops_the_binding(self):
         plan, pin = self.generate([GOOD, GOOD])
