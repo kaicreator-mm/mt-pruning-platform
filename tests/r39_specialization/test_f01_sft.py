@@ -8,12 +8,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization', HERE.parents[1] / 'scripts' / 'r39_specialization' / 'f01_sft',
-           HERE.parents[1] / 'scripts' / 'r39_specialization' / 'p01_baseline', HERE.parents[1] / 'scripts' / 'r39_specialization' / 'p02_smoke'):
+           HERE.parents[1] / 'scripts' / 'r39_specialization' / 'p01_baseline', HERE.parents[1] / 'scripts' / 'r39_specialization' / 'p02_smoke',
+           HERE.parents[1] / 'scripts' / 'r39_specialization' / 'f01_sft'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
 import common  # noqa: E402
+import f01_gate  # noqa: E402
 import f01_plan  # noqa: E402
+import p01_scores  # noqa: E402
 import f01_train  # noqa: E402
 
 try:
@@ -100,6 +103,70 @@ class WithTorch(unittest.TestCase):
         self.assertEqual(value['selected']['step'], min(value['cal_readings'][1:], key=lambda r: r['cal_cross_entropy'])['step'])
         self.assertEqual(value['off']['same_argmax'], value['off']['positions'])
         self.assertEqual(value['reload']['max_abs'], 0.0)
+
+
+REF = 'အပြင်မှာ မိုးဖွဲဖွဲ စရွာနေပြီ၊ အပြင်ထွက်ရင် ထီးယူသွားဖို့ နော်။'
+WORSE = 'မိုး'
+BETTER = REF + ' နော်'
+
+
+def arm(n, text, screen_every=3, family_count=4):
+    return [dict(p01_scores.score({'key': 'k%d' % i, 'direction': common.DIRECTIONS[i % 2], 'family': 'f%d' % (i % family_count),
+                                   'screen': i % screen_every == 0, 'finish': 'eos', 'new_tokens': 20, 'prompt_ids': [1, 2, 3],
+                                   'budget': 300, 'wall_s': 1.0, 'prefill_s': 0.1, 'decode_s': 0.9, 'text': text, 'text_reference': REF}, REF))
+            for i in range(n)]
+
+
+class Gate(unittest.TestCase):
+    def test_pairs_and_the_decoding_must_agree(self):
+        pairs, unpaired = f01_gate.paired(arm(6, REF), arm(6, WORSE)[:4])
+        self.assertEqual((len(pairs), unpaired), (4, ['k4', 'k5']))
+        other = arm(6, REF)
+        other[2]['budget'] = 200
+        with self.assertRaises(RuntimeError):
+            f01_gate.gate(arm(6, REF), other)
+
+    def test_an_arm_against_itself_is_zero_everywhere_and_passes(self):
+        records = arm(24, REF)
+        value = f01_gate.gate(records, records)
+        for name in ('screen', 'all'):
+            for table in value['sets'][name].values():
+                self.assertEqual(table['chrfpp_sentence_mean']['difference'], 0.0)
+                self.assertEqual(table['chrfpp_sentence_mean']['family_bootstrap_95'], [0.0, 0.0])
+                self.assertEqual(table['chrfpp_corpus']['difference'], 0.0)
+                self.assertEqual(table['chrfpp_corpus']['row_bootstrap_95'], [0.0, 0.0])
+                self.assertEqual((table['rows_improved'], table['rows_worsened'], table['rows_same']), (0, 0, table['rows']))
+        self.assertEqual(value['mechanical'], {'screen_64': True, 'full_dev192': True})
+
+    def test_a_worse_candidate_fails_and_a_better_one_passes(self):
+        base = arm(24, WORSE)
+        worse = f01_gate.gate(base, arm(24, REF))
+        self.assertEqual(worse['mechanical'], {'screen_64': True, 'full_dev192': True})
+        for table in worse['sets']['all'].values():
+            self.assertGreater(table['chrfpp_sentence_mean']['difference'], 0)
+            self.assertGreater(table['chrfpp_sentence_mean']['family_bootstrap_95'][0], 0)
+            self.assertEqual(table['rows_improved'], table['rows'])
+        records = arm(24, REF)
+        value = f01_gate.gate(records, arm(24, WORSE))
+        self.assertEqual(value['mechanical'], {'screen_64': False, 'full_dev192': False})
+        for table in value['sets']['all'].values():
+            self.assertLess(table['chrfpp_corpus']['difference'], 0)
+            self.assertEqual(table['rows_worsened'], table['rows'])
+
+    def test_more_rows_at_the_budget_fail_the_set(self):
+        base, candidate = arm(8, REF), arm(8, REF)
+        candidate[1]['finish'], candidate[3]['finish'] = 'budget', 'budget'
+        value = f01_gate.gate(base, candidate)
+        self.assertEqual(value['mechanical'], {'screen_64': False, 'full_dev192': False})
+        self.assertEqual(value['sets']['all']['my-zh']['candidate']['hit_the_budget'], 2)
+
+    def test_flags_are_counted_for_both_arms(self):
+        base, candidate = arm(8, REF), arm(8, REF)
+        candidate[0]['wrapped_in_backticks'] = True
+        candidate[2]['stuck_words'] = True
+        table = f01_gate.gate(base, candidate)['sets']['all']['zh-my']
+        self.assertEqual((table['candidate']['wrapped_in_backticks'], table['candidate']['stuck_words']), (1, 1))
+        self.assertEqual((table['base']['wrapped_in_backticks'], table['base']['stuck_words']), (0, 0))
 
 
 if __name__ == '__main__':
