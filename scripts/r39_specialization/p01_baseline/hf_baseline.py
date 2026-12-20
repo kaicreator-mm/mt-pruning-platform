@@ -127,8 +127,7 @@ def environment(arm, model):
              'total_memory_mib': torch.cuda.get_device_properties(0).total_memory >> 20,
              'attention': model.config._attn_implementation,
              'matmul_tf32': torch.backends.cuda.matmul.allow_tf32,
-             'generation_config': json.loads(model.generation_config.json or '{}'
-                                            if hasattr(model.generation_config, 'json') else '{}')}
+             'generation_config': json.loads(json.dumps(model.generation_config.to_dict(), default=str))}
     if ARMS[arm]['quantization']:
         import bitsandbytes
         facts['bitsandbytes'] = bitsandbytes.__version__
