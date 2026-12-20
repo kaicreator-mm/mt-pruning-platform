@@ -1,0 +1,76 @@
+"""R39-DENSE-R1 Z01: the closing receipt (scripts/r39_specialization/z01_close/) over a copy of the real results,
+and the reading of the lease history. Torch-free; nothing is written into the real tree."""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization',
+           HERE.parents[1] / 'scripts' / 'r39_specialization' / 'p01_baseline',
+           HERE.parents[1] / 'scripts' / 'r39_specialization' / 'z01_close'):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import common  # noqa: E402
+import z01_node  # noqa: E402
+
+REAL = common.RESULTS
+KINDS = ('pass', 'complete_negative', 'blocked', 'skipped_by_route', 'failed_technical', 'not_run')
+
+
+class Tree:
+    """The real tree copied: the builders of the experience records run over the committed receipts."""
+
+    def __enter__(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        common.RESULTS = Path(self.tmp.name) / 'results'
+        shutil.copytree(REAL, common.RESULTS)
+        (common.RESULTS / 'Z01' / 'receipt.json').unlink(missing_ok=True)      # the node under test has no receipt in the tree
+        return common.RESULTS
+
+    def __exit__(self, *exc):
+        common.RESULTS = REAL
+        self.tmp.cleanup()
+
+
+class Close(unittest.TestCase):
+    def test_the_lease_history_is_counted_by_node_of_this_round_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            history = Path(tmp) / 'history.log'
+            history.write_text('\n'.join([
+                json.dumps({'event': 'acquire_refused', 'batch': 'r39-r1-e02-memory-v1', 'time': 't'}),
+                'a line the lease writes outside its events',
+                json.dumps({'event': 'release', 'batch': 'r39-r1-e02-memory-v1', 'rc': 0, 'wall_ms': 60000, 'time': 't'}),
+                json.dumps({'event': 'release', 'batch': 'r39-r1-f02-attention-direction-v1', 'rc': 1, 'wall_ms': 120000}),
+                json.dumps({'event': 'release', 'batch': 'another-project-batch', 'rc': 0, 'wall_ms': 99999999}),
+                json.dumps({'event': 'release', 'batch': 'r39-r1-e02-memory-v1', 'rc': 0})]) + '\n', encoding='utf-8')
+            lease = z01_node.lease_resources(str(history))
+        self.assertEqual(lease['by_node'], {
+            'E02': {'batches': 2, 'wall_ms': 60000, 'not_zero': 0},
+            'F02': {'batches': 1, 'wall_ms': 120000, 'not_zero': 1}})
+        self.assertEqual((lease['acquire_refused'], lease['hours_under_the_lease'], len(lease['batches'])), (1, 0.05, 3))
+        self.assertEqual([b['node'] for b in lease['batches']], ['E02', 'F02', 'E02'])
+        self.assertEqual(len(lease['sha256']), 64)
+
+    def test_every_node_is_counted_once_and_the_closing_node_is_not_listed_as_not_reached(self):
+        with Tree():
+            value = z01_node.build(None, None)
+        order = common.order()
+        self.assertEqual(list(value['nodes']), order)
+        counted = [n for kind in KINDS for n in value['counts'][kind]]
+        self.assertEqual(sorted(counted), sorted(n for n in order if n != 'Z01'))
+        self.assertEqual((value['nodes']['Z01']['status'], value['nodes']['Z01']['receipt_sha256']), ('CLOSING', None))
+        self.assertNotIn('Z01', value['not_reached'])
+        self.assertEqual(value['not_reached'], [n for n in order if n != 'Z01' and not (REAL / n / 'receipt.json').is_file()])
+        for node in order:
+            path = REAL / node / 'receipt.json'
+            self.assertEqual(value['nodes'][node]['receipt_sha256'], common.sha256_file(path) if path.is_file() else None, node)
+        self.assertTrue(value['counts']['blocked_not_counted_as_passed'])
+        self.assertIsNone(value['resources']['lease'])                # no history handed over: nothing is claimed
+
+
+if __name__ == '__main__':
+    unittest.main()

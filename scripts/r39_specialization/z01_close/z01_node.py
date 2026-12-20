@@ -111,7 +111,11 @@ def build(history=None, status=None):
             if node in r39_experience.RECORDS:
                 next_round[node] = r39_experience.RECORDS[node](value, [p.name for p in sorted(folder.glob('attempt-*.json'))])['next_action']
         else:
-            entry['resume_point'] = NOT_REACHED.get(node, 'not reached in this round')
+            entry['status'] = 'CLOSING' if node == NODE else 'NOT_RUN'      # this receipt closes the round over the others
+            if node == NODE:
+                entry['meaning'] = 'the closing receipt itself, written after this table was read; its hash is in the issue and the commit'
+            else:
+                entry['resume_point'] = NOT_REACHED.get(node, 'not reached in this round')
         entry['attempts'] = sorted(p.name for p in folder.glob('attempt-*.json')) if folder.is_dir() else []
         nodes[node] = entry
     p01 = common.read_json(common.RESULTS / 'P01' / 'receipt.json')
