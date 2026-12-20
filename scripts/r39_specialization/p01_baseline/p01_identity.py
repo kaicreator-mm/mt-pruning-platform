@@ -80,6 +80,9 @@ def hf_weights(base, model, repo, revision, fallback):
             listing = {path: dict(row, size=row['bytes']) for path, row in listing.items()}
     files = {}
     for name in verify_hf.WANTED:
+        if listing is not None and name not in listing:
+            files[name] = {'status': 'NOT_IN_REVISION'}      # a file of the other capacity only
+            continue
         expected = None
         if listing and name in listing:
             row = listing[name]
@@ -87,10 +90,11 @@ def hf_weights(base, model, repo, revision, fallback):
                         'git_blob_sha1': None if row.get('lfs') else row.get('oid')}
         files[name] = dict(check_file(Path(base) / model / name, expected or {}), expected_bytes=(expected or {}).get('bytes'),
                            pin_read=True if expected else False)
-    weights = {name: row for name, row in files.items() if name.endswith('.safetensors')}
-    others = {name: row for name, row in files.items() if not name.endswith('.safetensors')}
+    in_revision = {name: row for name, row in files.items() if row['status'] != 'NOT_IN_REVISION'}
+    weights = {name: row for name, row in in_revision.items() if name.endswith('.safetensors')}
+    others = {name: row for name, row in in_revision.items() if not name.endswith('.safetensors')}
     return {'repo': repo, 'revision': revision, 'pins_from': source, 'listing_error': error if listing is None else None,
-            'listing_tries': tries,
+            'listing_tries': tries, 'not_in_revision': sorted(n for n, r in files.items() if r['status'] == 'NOT_IN_REVISION'),
             'weights': {name: {'status': row['status'], 'bytes': row.get('bytes'), 'sha256': row.get('sha256')} for name, row in weights.items()},
             'weights_status': 'VERIFIED' if weights and all(r['status'] == 'VERIFIED' for r in weights.values()) else 'NOT_VERIFIED',
             'weights_bytes': sum(r.get('bytes') or 0 for r in weights.values()),

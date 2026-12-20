@@ -176,6 +176,29 @@ class Identity(unittest.TestCase):
         self.assertEqual(p01_identity.check_file(Path(tmp.name) / 'missing', expected), {'status': 'MISSING'})
         tmp.cleanup()
 
+    def test_only_the_files_of_the_revision_are_expected(self):
+        import hashlib
+        data = b'{"a": 1}\n'
+        blob = hashlib.sha1(b'blob %d\x00' % len(data) + data).hexdigest()
+        listing = {'model.safetensors': {'size': len(data), 'lfs': {'oid': common.sha(data)}, 'oid': None},
+                   'config.json': {'size': len(data), 'lfs': None, 'oid': blob}}
+        original = p01_identity.hf_listing
+        p01_identity.hf_listing = lambda repo, revision: (listing, None, 1)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / 'model').mkdir()
+                for name in listing:
+                    (Path(tmp) / 'model' / name).write_bytes(data)
+                whole = p01_identity.hf_weights(tmp, 'model', 'r', 'v', '/nonexistent')
+                (Path(tmp) / 'model' / 'config.json').unlink()
+                lacking = p01_identity.hf_weights(tmp, 'model', 'r', 'v', '/nonexistent')
+        finally:
+            p01_identity.hf_listing = original
+        self.assertEqual((whole['weights_status'], whole['tokenizer_files_status']), ('VERIFIED', 'VERIFIED'))
+        self.assertIn('model-00001-of-00004.safetensors', whole['not_in_revision'])
+        self.assertNotIn('model-00001-of-00004.safetensors', whole['weights'])
+        self.assertEqual((lacking['tokenizer_files_status'], lacking['tokenizer_files']['config.json']['status']), ('NOT_VERIFIED', 'MISSING'))
+
 
 if __name__ == '__main__':
     unittest.main()
