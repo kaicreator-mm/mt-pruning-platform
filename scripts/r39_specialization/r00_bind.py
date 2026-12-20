@@ -14,6 +14,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -163,8 +164,9 @@ st = os.statvfs('/home')
 out['home_free_bytes'] = st.f_bavail * st.f_frsize
 out['load1'] = os.getloadavg()[0]
 info = dict(l.split(':', 1) for l in open('/proc/meminfo').read().splitlines())
-out['mem_total_bytes'] = int(info['MemTotal']) * 1024
-out['mem_available_bytes'] = int(info['MemAvailable']) * 1024
+# the value is "<number> kB"; the first run of this node parsed the whole remainder and stopped
+out['mem_total_bytes'] = int(info['MemTotal'].split()[0]) * 1024
+out['mem_available_bytes'] = int(info['MemAvailable'].split()[0]) * 1024
 out['cpus'] = os.cpu_count()
 probe = ("import json,sys\n"
          "r={'python':sys.version.split()[0]}\n"
@@ -225,19 +227,37 @@ def is_ancestor(older, newer):
                           capture_output=True).returncode == 0
 
 
+def retried(*command, attempts=5, pause=8, timeout=120):
+    """One command again while it fails; the link from the V100 to GitHub resets connections at times.
+
+    Returns (ok, stdout, last error, attempts made).
+    """
+    error = ''
+    for made in range(1, attempts + 1):
+        try:
+            run = subprocess.run(list(command), capture_output=True, text=True, encoding='utf-8', timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as failure:
+            run, error = None, str(failure)
+        if run is not None:
+            if run.returncode == 0:
+                return True, run.stdout.strip(), '', made
+            error = run.stderr.strip()
+        if made < attempts:
+            time.sleep(pause)
+    return False, '', error[-300:], attempts
+
+
 def baseline():
-    try:
-        remote = common.git('ls-remote', 'origin', 'refs/heads/' + INTEGRATION_TARGET, 'refs/heads/main',
-                            'refs/heads/research/r39-data-inventory',
-                            'refs/heads/task/mt-pruning-platform-r39-d01-zcode',
-                            'refs/heads/task/mt-pruning-platform-i152-zcode', 'refs/heads/*i152*')
-        tips, error = dict(reversed(line.split(None, 1)) for line in remote.splitlines()), None
-    except RuntimeError as failure:
-        tips, error = {}, str(failure)[:300]
+    ok, remote, error, made = retried('git', '-C', str(common.REPO), 'ls-remote', 'origin',
+                                      'refs/heads/' + INTEGRATION_TARGET, 'refs/heads/main',
+                                      'refs/heads/research/r39-data-inventory',
+                                      'refs/heads/task/mt-pruning-platform-r39-d01-zcode',
+                                      'refs/heads/task/mt-pruning-platform-i152-zcode', 'refs/heads/*i152*')
+    tips = dict(reversed(line.split(None, 1)) for line in remote.splitlines()) if ok else {}
     head = common.git('rev-parse', 'HEAD')
     return {
         'planning_commit': PLANNING_COMMIT, 'integration_target': INTEGRATION_TARGET,
-        'remote_tips_at_run': tips, 'remote_read_error': error,
+        'remote_tips_at_run': tips, 'remote_read_error': None if ok else error, 'remote_read_attempts': made,
         'target_tip_equals_planning_commit': tips.get('refs/heads/' + INTEGRATION_TARGET) == PLANNING_COMMIT,
         'other_i152_branches': sorted(r for r in tips if 'i152' in r and r != 'refs/heads/task/mt-pruning-platform-i152-zcode'),
         'ancestors_of_planning_commit': {'dag_baseline': is_ancestor(DAG_BASELINE, PLANNING_COMMIT),
@@ -281,9 +301,10 @@ def standard(mirror=None, remote=None):
     out['remote_main_tip'] = 'NOT_RUN'
     if remote:
         # the revision the repository pins must be reachable where the standard is published
-        run = subprocess.run(['git', 'ls-remote', remote, 'refs/heads/main'], capture_output=True, text=True, timeout=120)
-        tip = run.stdout.split()[0] if run.returncode == 0 and run.stdout.split() else None
-        out['remote_main_tip'] = tip or ('UNKNOWN: ' + run.stderr.strip()[-200:])
+        ok, remote_tip, error, made = retried('git', 'ls-remote', remote, 'refs/heads/main', attempts=4)
+        tip = remote_tip.split()[0] if ok and remote_tip.split() else None
+        out['remote_main_tip'] = tip or ('UNKNOWN: ' + error)
+        out['remote_read_attempts'] = made
         out['pin_is_the_remote_main_tip'] = tip == pin['revision']
     return out
 

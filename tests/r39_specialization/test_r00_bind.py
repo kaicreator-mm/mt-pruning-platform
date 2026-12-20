@@ -1,5 +1,6 @@
 """R39-DENSE-R1: R00 decides from what it reads (scripts/r39_specialization/r00_bind.py). No network."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -104,6 +105,18 @@ class ReadFunctions(unittest.TestCase):
 
     def test_an_unreadable_v100_is_unknown_with_the_reason(self):
         self.assertEqual(r00_bind.v100_facts(''), {'status': 'UNKNOWN', 'reason': 'no --v100 given'})
+
+    def test_a_flaky_remote_is_read_again_and_a_dead_one_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / 'attempts'
+            command = [sys.executable, '-I', '-c', 'import pathlib,sys\n'
+                       'p = pathlib.Path(sys.argv[1])\n'
+                       'n = (int(p.read_text()) if p.exists() else 0) + 1\n'
+                       'p.write_text(str(n))\n'
+                       'sys.exit(0 if n >= 3 else 1)\n', str(marker)]
+            self.assertEqual(r00_bind.retried(*command, attempts=5, pause=0), (True, '', '', 3))
+        dead = r00_bind.retried(sys.executable, '-I', '-c', 'import sys;sys.exit(2)', attempts=3, pause=0)
+        self.assertEqual(dead, (False, '', '', 3))
 
     def test_the_receipt_names_every_node_identity_and_no_raw_text(self):
         self.assertEqual(r00_bind.PLANNING_COMMIT, '6df1fa212649d793ca30db6ca56ddadeb218a556')
