@@ -1,0 +1,24 @@
+experiment_id: "r39-r1-d02-import-20261220"
+hypothesis: "The first Wave01 supplement snapshot is what its manifest says: each shard identified by hash, bytes and rows, its records sound in structure, with trainable pairs and gating cases apart"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; docs/research/r39-specialization/wave01-snapshot.json"
+code_commit: "03ee3bbfd5208ba1b1091a4ec6d708a2b3ca5c74"
+model_identity: "none"
+data_identity: "14 shards verified (); items items-B1.jsonl e2d4ca9f1732; items-B2.jsonl dc4cb9a59bd9; items-B3.jsonl b6497c1e597f; items-B4.jsonl e2184ad9fa81; items-B5.jsonl 4631db927722; items-B6.jsonl 273b6e6c6bfb"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "no row problem and no family problem over 988 candidates: 864 trainable pairs, 120 gating cases, 4 uncertain"
+  - "trainable pairs by track: B1 248, B2 249, B3 120, B5 127, B6 120"
+  - "every declared count agrees with the rows read: records, families, directions and uncertain flags"
+negative_findings:
+  - "11 later files with 980 rows are on the Drive and not in the snapshot"
+  - "B4 is gating data: 120 cases, none a training pair here"
+  - "fidelity and the truth of the sense and gating labels are not established: the check is structure and spans"
+root_cause: "not a failure"
+remaining_uncertainty: "Fidelity, naturalness and the truth of the sense and gating labels: checked here for structure and spans only.; The declared sha256 of a shard is the generator's own figure; it is confirmed against the bytes, not against an independent hashing by the planner."
+resource_usage: "CPU on the V100; the supplement folder listed by id through rclone; raw text kept under /home/cc/.cache/mt-pruning/r39-r1-data; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/d02_import.py validates a snapshot shard by shard and leaves each record in one state; a later snapshot is frozen and checked the same way"
+next_action: "D03 pools the trainable pairs and the gating cases; the later files wait for a new snapshot"
+scope: "R39_DENSE_R1_D02_IMPORT_NOT_TRAINING_ADMISSION"

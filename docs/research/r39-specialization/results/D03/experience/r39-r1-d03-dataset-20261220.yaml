@@ -1,0 +1,26 @@
+experiment_id: "r39-r1-d03-dataset-20261220"
+hypothesis: "The qualified candidates of D01 and the trainable records of D02 form one dataset that can be split by group without leakage, keeps the old evaluation roles apart, and is rebuilt with the tokenizer of each model"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the D01 receipt d854b2a593a7 and the D02 receipt 1d96a8fb8774"
+code_commit: "33deba4b90c733cbd81e4e450e21fe49bbfaa1fa"
+model_identity: "none loaded; the tokenizers of Hy-MT3-1.8B and Hy-MT3-7B at their pinned revisions"
+data_identity: "D01 and D02 outputs read back against their receipts (13 files); dev192 9fe3ca0e0f3f; R7 archive 0d92571e2a7a"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "13047 rows: SFT 3735, Loop 927, Engram 8385"
+  - "SFT fit pairs zh-my 1461 and my-zh 1510 with supervised tokens under the 1.8B zh-my 316033 and my-zh 30268 and under the 7B zh-my 528231 and my-zh 32081"
+  - "the assistant turn is the translation and the end token on all 9067 rows with a target under both tokenizers"
+  - "the isolation index finds every one of 1328 protected texts with one character changed; no group matches a protected text"
+  - "no group crosses a role and no text lies in two groups; 9341 groups, the largest of 7 rows"
+negative_findings:
+  - "attempt-1-turn-check-and-length-removal-38c3e235.json kept as written: it read the template tail of the 1.8B as a differing turn, took 430 rows out for length and counted tokens over rows it had taken out"
+  - "no row is a duplicate inside its track and direction and no row overlaps the protected texts, so no removal was exercised on real data"
+  - "the 7B tokenizer leaves 430 rows over 1024 tokens (326 E1 documents, 104 FT pairs); the length budget is left to the training nodes"
+root_cause: "not a failure; the first run measured a template tail as part of the turn"
+remaining_uncertainty: "Fidelity of any row: the pools hold what D01 and D02 called qualified and trainable.; Semantic grouping beyond the recorded families, lineage groups, entities and the near-duplicate rule.; No independent evaluation set was built: Q01 has none until one is constructed, isolated and sealed."
+resource_usage: "CPU on the V100, about 2.5 minutes with both tokenizers; raw text and token ids kept under /home/cc/.cache/mt-pruning/r39-r1-data/d03-v2; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/d03_build.py pools, groups, splits and isolates by rule and rebuilds every row with the tokenizer and chat template of each model; common.NearIndex answers the R7 near-duplicate rule on a set the size of the batch"
+next_action: "F01, F02, L01 and the Engram nodes read the fit, cal and dev_probe rows from this dataset; Q01 still has no independent set"
+scope: "R39_DENSE_R1_D03_DATASET_NOT_TRAINING_ADMISSION_NOT_AN_EVALUATION_ASSET"

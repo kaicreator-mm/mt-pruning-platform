@@ -1,0 +1,22 @@
+experiment_id: "r39-r1-r00-binding-20261220"
+hypothesis: "The handoff of Issue #152 binds to what it names: the planning commit on the integration branch, the Task Pack files at that commit, the pinned standard, the DAG check, and a V100 that is free to be used under the #27 lease"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "287c9469e81acbecd5ea59ddd3e557cc713e097b"
+model_identity: "no model loaded; read on the V100: Hy-MT3-1.8B GGUF Hy-MT3-1.8B-Q8_0.gguf 1908528448 bytes; Hy-MT3-30B-A3B K128 HF weights present; Hy-MT3-7B GGUF Hy-MT3-7B-Q4_K_M.gguf 5145531232 bytes, Hy-MT3-7B-Q8_0.gguf 8725748608 bytes; K64 Fusion and K96 swap8 historical control, stored outputs reused"
+data_identity: "no data text read: file names, sizes and hashes on the V100 only"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "9 of 9 checks true: dag_baseline_and_r39_d01_are_ancestors, dag_check_passes, no_other_i152_branch, no_wave_or_batch_service_active, target_tip_is_the_planning_commit, task_pack_files_equal_the_planning_commit, v100_lease_free_and_gpu_idle, v100_read, worktree_descends_from_the_planning_commit_without_tracked_change"
+negative_findings:
+  - "attempt 1 is kept as attempt-1-blocked-90117549.json: the probe stopped on the memory figure of /proc/meminfo and GitHub reset one ls-remote"
+  - "attempt 2 is kept as attempt-2-blocked-5886dbdf.json: every reading held except that the node counted its own two preparation units as a conflicting wave"
+  - "two environment gaps at claim time: Training environment: /home/cc/venvs/mt-pruning-cuda/bin/python is torch 2; Weights: the V100 holds the official GGUF files of the dense models only; the HF weights that LoRA and QLoRA need are not downloaded"
+root_cause: "not a failure of the binding: the two earlier attempts stopped on defects of the probe itself, each repaired before the third run"
+remaining_uncertainty: "Nothing here is a quality result: no model was loaded, no text was trained or generated.; The data roles restate the plan and the Owner direction for this batch; they do not widen any authority. A source becomes usable only when its node accepts it.; The V100 readings are one moment; a later node reads the lease again before it takes the GPU."
+resource_usage: "CPU only, seconds on the V100 and in the worktree; no GPU and no lease held"
+reuse_value: "scripts/r39_specialization/r00_bind.py binds a batch to its planning commit, its Task Pack, the DAG check, the pinned standard and the readings of the host; its probe reads a memory figure with its unit and does not count the preparation units of its own batch"
+next_action: "D01, D02 and P01 start from this binding; the two environment gaps are closed by P02"
+scope: "R39_DENSE_R1_R00_BINDING_NOT_A_GATE_NOT_TRAINING_ADMISSION"
