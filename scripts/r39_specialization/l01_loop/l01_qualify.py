@@ -264,10 +264,10 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     probe_batch = p02_path.tensors(probe, pad, 'cuda')
     one = torch.tensor([probe[0]['input_ids']], device='cuda')
     reference = answer(base, probe_batch)
-    own = cached(base, input_ids=one)
+    own = cached(base, input_ids=one).cache                      # what the base keeps after a prefill
     arms = {'off': {'trainable_parameters': 0, 'start': p02_path.compare(answer(base, probe_batch), reference),
-                    'visits': {'entries': len(own.cache.layers), 'entries_of_the_base': len(own.cache.layers),
-                               'tokens': int(one.shape[1]), 'lengths': sorted({layer.get_seq_length() for layer in own.cache.layers}),
+                    'visits': {'entries': len(own.layers), 'entries_of_the_base': len(own.layers),
+                               'tokens': int(one.shape[1]), 'lengths': sorted({layer.get_seq_length() for layer in own.layers}),
                                'first_visit_equals_the_base': True, 'second': []},
                     'paths': paths(base, probe), 'cost': cost(base, long_rows, probe[0], pad)}}
     for arm in l01_model.STRUCTURAL:
