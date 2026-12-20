@@ -19,7 +19,7 @@ import d03_build as d03  # noqa: E402
 ZH = '外面开始下小雨了，出门记得带伞。'
 MY = 'အပြင်မှာ မိုးဖွဲဖွဲ စရွာနေပြီ၊ အပြင်ထွက်ရင် ထီးယူသွားဖို့ နော်။'
 LONG = '今天天气很好我们一起去公园散步然后再去吃午饭好吗我很久没有这样放松过了'
-END = chr(20020)                       # the assistant end marker of the fake tokenizer
+END, TAIL = chr(20020), chr(20026)     # the assistant end marker, and what a template appends after it
 
 
 def pair(track, number, state='QUALIFIED_CANDIDATE', **changes):
@@ -37,11 +37,12 @@ def wave(track, number, state='QUALIFIED_CANDIDATE', **changes):
 
 
 class FakeTokenizer:
-    """A character tokenizer whose assistant turn is the content and one end marker (or a newline before it)."""
+    """A character tokenizer whose assistant turn is the content and one end marker; a template may put a
+    newline inside the turn or append a tail after the end marker."""
     eos_token_id, bos_token_id = 120020, 120000
 
-    def __init__(self, newline=False):
-        self.newline = newline
+    def __init__(self, newline=False, tail=False):
+        self.newline, self.tail = newline, tail
 
     def __len__(self):
         return 120818
@@ -50,8 +51,8 @@ class FakeTokenizer:
         return {'input_ids': [100000 + ord(c) for c in text]}
 
     def apply_chat_template(self, messages, add_generation_prompt=False, tokenize=True):
-        text = ''.join(m['content'] + ('\n' if self.newline else '') + (END if m['role'] == 'assistant' else '')
-                       for m in messages)
+        text = ''.join(m['content'] + ('\n' if self.newline else '')
+                       + ((END + (TAIL if self.tail else '')) if m['role'] == 'assistant' else '') for m in messages)
         return [100000 + ord(c) for c in text]
 
 
@@ -154,6 +155,7 @@ class Build(unittest.TestCase):
         self.assertEqual([rows[k]['state'] for k in ('FT-000001', 'FT-000002', 'FT-000003')],
                          ['ISOLATED_EVALUATION_OVERLAP'] * 2 + ['IN_DATASET'])
         self.assertEqual(removals['evaluation_overlap_groups'], 1)
+        self.assertEqual(removals['isolation_control'], {'queries': 1, 'found': 1})
         self.assertEqual(rows['FT-000001']['role'], rows['FT-000002']['role'])
 
     def test_entities_of_one_lineage_are_one_group(self):
@@ -195,7 +197,8 @@ class Tokenize(unittest.TestCase):
         tokens, facts = d03.tokenize_rows(self.rows(), {'fake': FakeTokenizer()})
         ids = lambda text: [100000 + ord(c) for c in text]               # noqa: E731
         prompt = build_prompt('zh', 'my', ZH)[0]
-        self.assertEqual(tokens['fake']['FT-000001'], {'prompt_ids': ids(prompt), 'response_ids': ids(MY) + [120020]})
+        self.assertEqual(tokens['fake']['FT-000001'],
+                         {'prompt_ids': ids(prompt), 'response_ids': ids(MY) + [120020], 'tail_ids': []})
         self.assertEqual(tokens['fake']['E1-000001'], {'ids': ids(MY)})
         self.assertEqual(tokens['fake']['R39-W01-B4-000001'], {'prompt_ids': ids(ZH)})
         self.assertNotIn('FT-000003', tokens['fake'])
@@ -204,15 +207,25 @@ class Tokenize(unittest.TestCase):
         self.assertEqual({k: v for k, v in facts['fake']['tokens'].items() if k.endswith('|rows')},
                          {'doc|E1|cal|rows': 1, 'pair|FT|fit|zh-my|rows': 1, 'pair|FT|fit|my-zh|rows': 1})
         self.assertEqual(facts['fake']['tokens']['pair|FT|fit|zh-my|supervised_tokens'], len(MY) + 1)
-        self.assertEqual(facts['fake']['tokens']['doc|E1|cal|rows'], 1)
+        self.assertEqual(facts['fake']['tokens']['pair|FT|fit|zh-my|rows_within_max_sequence'], 1)
         self.assertEqual(facts['fake']['tokens']['gating|B4|dev_probe|zh-my|prompt_only_rows'], 1)
+        self.assertEqual(facts['fake']['template_after_the_end_token'], {})
 
-    def test_a_template_that_adds_to_the_turn_is_counted_and_long_rows_are_listed(self):
+    def test_what_a_template_appends_after_the_end_token_is_kept_apart(self):
+        tokens, facts = d03.tokenize_rows(self.rows(), {'tail': FakeTokenizer(tail=True)})
+        ids = lambda text: [100000 + ord(c) for c in text]               # noqa: E731
+        self.assertTrue(facts['tail']['assistant_turn_is_target_then_eos'])
+        self.assertEqual(tokens['tail']['FT-000001']['response_ids'], ids(MY) + [120020])
+        self.assertEqual(tokens['tail']['FT-000001']['tail_ids'], ids(TAIL))
+        self.assertEqual(facts['tail']['template_after_the_end_token'], {'[120026]': 2})
+
+    def test_a_template_that_adds_to_the_turn_is_counted_and_long_rows_are_counted(self):
         _, facts = d03.tokenize_rows(self.rows(), {'nl': FakeTokenizer(newline=True)}, max_sequence=20)
         self.assertFalse(facts['nl']['assistant_turn_is_target_then_eos'])
         self.assertEqual(facts['nl']['rows_where_the_turn_differs_from_target_then_eos'], 2)
-        self.assertIn('FT-000001', facts['nl']['over_max_sequence'])
-        self.assertNotIn('R39-W01-B4-000001', facts['nl']['over_max_sequence'])
+        self.assertEqual(facts['nl']['rows_over_max_sequence'], 3)
+        self.assertEqual(facts['nl']['tokens']['rows_over_max_sequence|FT'], 2)
+        self.assertEqual(facts['nl']['tokens']['pair|FT|fit|zh-my|rows_within_max_sequence'], 0)
 
 
 class Inputs(unittest.TestCase):
@@ -313,9 +326,10 @@ class Node(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_the_node_passes_and_writes_once(self):
+        elsewhere = [('dev192:my-zh:0123456789ab:my', textutil.normalize('မနက်ဖြန်မနက်မှာ မိုးရွာမယ်လို့ ထင်ပါတယ် ဆရာကြီး။'))]
         original = d03.load_tokenizers, d03.protected_texts
         d03.load_tokenizers = lambda: {'fake': FakeTokenizer()}
-        d03.protected_texts = lambda root: ([], {'protected_texts': 0})
+        d03.protected_texts = lambda root: (elsewhere, {'protected_texts': len(elsewhere)})
         try:
             receipt, digest = d03.run(self.data, 'receipt.json', 'd03')
             with self.assertRaises(FileExistsError):
@@ -323,6 +337,7 @@ class Node(unittest.TestCase):
         finally:
             d03.load_tokenizers, d03.protected_texts = original
         self.assertEqual(receipt['status'], 'PASS')
+        self.assertEqual(receipt['removals']['isolation_control'], {'queries': 1, 'found': 1})
         self.assertEqual(receipt['self_checks'], {'faults': []})
         self.assertGreater(receipt['sft_fit']['zh-my']['pairs'], 0)
         self.assertGreater(receipt['sft_fit']['my-zh']['pairs'], 0)
@@ -331,6 +346,9 @@ class Node(unittest.TestCase):
         self.assertNotIn('LOOP', receipt['summary'])
         self.assertEqual(receipt['tokenizers']['fake']['assistant_turn_is_target_then_eos'], True)
         self.assertEqual(receipt['snapshot']['rows.jsonl']['rows'], 32)
+        self.assertEqual(receipt['snapshot']['tokens-fake.jsonl']['rows'], 32)
+        self.assertEqual(receipt['sft_fit']['zh-my']['fake']['rows_within_max_sequence'],
+                         receipt['sft_fit']['zh-my']['pairs'])
         self.assertTrue((self.data / 'd03' / 'tokens-fake.jsonl').exists())
         self.assertEqual(common.sha256_file(common.RESULTS / 'D03' / 'receipt.json'), digest)
         self.assertEqual(common.read_json(common.RESULTS / 'D03' / 'receipt.json')['status'], 'PASS')

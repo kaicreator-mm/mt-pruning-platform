@@ -18,7 +18,10 @@ decision. An independent evaluation set is not built here.
 
 Then every pair, gating case and document is rebuilt with the actual tokenizer and chat template of
 each model (the prompt as the user turn with add_generation_prompt, the translation as the assistant
-turn), and the tokens are counted per kind, track, role and direction.
+turn), and the tokens are counted per kind, track, role and direction. The assistant turn is what the
+model produces up to its end token; what a template appends after it is recorded apart. Length is
+counted against a reference budget for each model and applied by the training node, not here: the
+two tokenizers do not spend the same tokens on Burmese.
 
 Raw text and token ids stay in DATA_ROOT/<snapshot>; the receipt holds hashes and counts.
 """
@@ -46,7 +49,7 @@ POOL_OF = {track: pool for pool, tracks in POOLS.items() for track in tracks}
 SEED = 'R39-DENSE-R1-D03-v1'
 SPLIT = (800, 900)                 # of 1000 by hash of the group: fit below 800, cal below 900, dev_probe above
 ROLES = ('fit', 'cal', 'dev_probe')
-MAX_SEQUENCE = 1024
+REFERENCE_MAX_SEQUENCE = 1024   # a budget to count against; each training node applies its own
 MODELS = {'hy-mt3-1.8b': '/home/cc/.cache/mt-pruning/r39-r1-hf/hy-mt3-1.8b',
           'hy-mt3-7b': '/home/cc/.cache/mt-pruning/r39-r1-hf/hy-mt3-7b'}
 R7_ARCHIVE = {'name': 'r38-r7-a01-a03-a02-v1-raw.tar.gz', 'bytes': 768335,
@@ -59,7 +62,7 @@ CARRIED = ('sense_id', 'source_span', 'target_span', 'sense_candidates', 'alignm
            'label', 'source_lexeme', 'target_equivalents', 'invariants', 'changed_fact', 'expected_relation',
            'contrast_type', 'canonical_sense', 'candidate_sense_id', 'expected_action', 'visible_source_prefix',
            'full_source', 'affected_spans')
-STATES = ('IN_DATASET', 'DUPLICATE_REMOVED', 'ISOLATED_EVALUATION_OVERLAP', 'TOO_LONG')
+STATES = ('IN_DATASET', 'DUPLICATE_REMOVED', 'ISOLATED_EVALUATION_OVERLAP')
 normalize = common.textutil.normalize
 
 
@@ -195,8 +198,15 @@ def build(items, protected_entries, lineage=None):
     for row in rows:
         row['state'] = 'ISOLATED_EVALUATION_OVERLAP' if row['group'] in hits else row.get('state', 'IN_DATASET')
         row['role'] = role_of(row['group'])
+    # a positive control of the index: a protected text with one character changed must still be found
+    control = {'queries': 0, 'found': 0}
+    for label, text in sorted(protected_entries):
+        if len(text) >= 30:
+            control['queries'] += 1
+            control['found'] += label in protected.matches(text[:len(text) // 2] + 'x' + text[len(text) // 2 + 1:])
     sizes = Counter(r['group'] for r in rows)
     return rows, {'near_duplicate_links': dict(links), 'duplicates': duplicates, 'groups': len(sizes),
+                  'isolation_control': control,
                   'largest_groups': [[g, n] for g, n in sizes.most_common(8)],
                   'group_size_histogram': dict(sorted(Counter(sizes.values()).items())),
                   'evaluation_overlap_groups': len(hits),
@@ -301,51 +311,61 @@ def user_messages(row):
     return [{'role': 'user', 'content': build_prompt(first, second, row['source'])[0]}]
 
 
-def tokenize_rows(rows, tokenizers, max_sequence=MAX_SEQUENCE):
+def tokenize_rows(rows, tokenizers, max_sequence=REFERENCE_MAX_SEQUENCE):
     """Prompt and response ids of every row that is in the dataset, for each model with its own chat template."""
     tokens, facts = {}, {}
     for name, tokenizer in tokenizers.items():
         eos, stats, out = tokenizer.eos_token_id, Counter(), {}
-        too_long, differs, longest = [], 0, 0
+        differs, longest, tails = 0, 0, Counter()
         for row in rows:
-            if row['state'] not in ('IN_DATASET', 'TOO_LONG'):
+            if row['state'] != 'IN_DATASET':
                 continue
             if row['kind'] == 'doc':
                 ids = [int(x) for x in tokenizer(row['text'], add_special_tokens=False)['input_ids']]
                 out[row['id']] = {'ids': ids}
                 stats['doc|%s|%s|rows' % (row['track'], row['role'])] += 1
                 stats['doc|%s|%s|tokens' % (row['track'], row['role'])] += len(ids)
-                full = ids
+                key, full = None, ids
             else:
                 user = user_messages(row)
                 prompt = render(tokenizer, user, True)
                 if not row['target']:
                     out[row['id']] = {'prompt_ids': prompt}
                     stats['gating|%s|%s|%s|prompt_only_rows' % (row['track'], row['role'], row['direction'])] += 1
-                    full = prompt
+                    key, full = None, prompt
                 else:
                     full = render(tokenizer, user + [{'role': 'assistant', 'content': row['target']}], False)
                     if full[:len(prompt)] != prompt:
                         raise RuntimeError('the prompt is not a prefix of the conversation: %s' % row['id'])
                     response = full[len(prompt):]
+                    # the turn is what the model produces up to its end token; a template may append after it
+                    turn = response.index(eos) + 1 if eos in response else len(response)
                     parts = [int(x) for x in tokenizer(row['target'], add_special_tokens=False)['input_ids']] + [eos]
-                    differs += response != parts
-                    out[row['id']] = {'prompt_ids': prompt, 'response_ids': response}
+                    differs += response[:turn] != parts
+                    if eos not in response:
+                        stats['rows_without_an_end_token_in_the_turn'] += 1
+                    if response[turn:]:
+                        tails[common.canonical(response[turn:]).decode('ascii')] += 1
+                    out[row['id']] = {'prompt_ids': prompt, 'response_ids': response[:turn], 'tail_ids': response[turn:]}
                     key = '%s|%s|%s|%s|' % (row['kind'], row['track'], row['role'], row['direction'])
                     stats[key + 'rows'] += 1
                     stats[key + 'prompt_tokens'] += len(prompt)
-                    stats[key + 'supervised_tokens'] += len(response)
+                    stats[key + 'supervised_tokens'] += turn
+            if key:
+                stats[key + 'rows_within_max_sequence'] += len(full) <= max_sequence
             longest = max(longest, len(full))
             if len(full) > max_sequence:
-                too_long.append(row['id'])
+                stats['rows_over_max_sequence|%s' % row['track']] += 1
         tokens[name] = out
         facts[name] = {'class': type(tokenizer).__name__, 'length': len(tokenizer), 'eos_token_id': eos,
                        'bos_token_id': tokenizer.bos_token_id,
                        'rows_with_a_target': sum(v for k, v in stats.items() if k.endswith('|rows') and not k.startswith('doc|')),
                        'assistant_turn_is_target_then_eos': differs == 0,
                        'rows_where_the_turn_differs_from_target_then_eos': differs,
-                       'longest_sequence': longest,
-                       'over_max_sequence': too_long, 'tokens': dict(sorted(stats.items()))}
+                       'template_after_the_end_token': dict(tails),
+                       'longest_sequence': longest, 'max_sequence': max_sequence,
+                       'rows_over_max_sequence': sum(v for k, v in stats.items() if k.startswith('rows_over_max_sequence|')),
+                       'tokens': dict(sorted(stats.items()))}
     return tokens, facts
 
 
@@ -358,7 +378,8 @@ def fit_table(facts, summary):
                               if key.endswith(' pair'))}
         for name, fact in facts.items():
             entry[name] = {field: sum(fact['tokens'].get('pair|%s|fit|%s|%s' % (track, direction, field), 0)
-                                      for track in POOLS['SFT']) for field in ('prompt_tokens', 'supervised_tokens')}
+                                      for track in POOLS['SFT'])
+                           for field in ('prompt_tokens', 'supervised_tokens', 'rows_within_max_sequence')}
         table[direction] = entry
     return table
 
@@ -369,10 +390,6 @@ def run(data_root, out_name, snapshot_name):
     protected, protection = protected_texts(root)
     rows, removals = build(items, protected, entity_lineage(dictionary))
     tokens, facts = tokenize_rows(rows, load_tokenizers())
-    too_long = {row_id for name in facts for row_id in facts[name]['over_max_sequence']}
-    for row in rows:
-        if row['state'] == 'IN_DATASET' and row['id'] in too_long:
-            row['state'] = 'TOO_LONG'
     summary = summarize(rows)
     # by construction: a group has one role, and a text lies in one group
     roles, texts, faults = {}, {}, []
@@ -385,17 +402,19 @@ def run(data_root, out_name, snapshot_name):
                     faults.append(['text', row['id']])
     outputs = {}
     for name, table in sorted(tokens.items()):
-        data = b''.join(common.canonical({'id': key, **value}) + b'\n'
-                        for key, value in sorted(table.items()) if key not in too_long)
+        data = b''.join(common.canonical({'id': key, **value}) + b'\n' for key, value in sorted(table.items()))
         path = out / ('tokens-%s.jsonl' % name)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open('xb') as handle:
             handle.write(data)
-        outputs[path.name] = {'sha256': common.sha(data), 'rows': sum(1 for key in table if key not in too_long)}
+        outputs[path.name] = {'sha256': common.sha(data), 'rows': len(table)}
     digest, count = d01.write_jsonl_new(out / 'rows.jsonl', rows)
     outputs['rows.jsonl'] = {'sha256': digest, 'rows': count}
     fit = fit_table(facts, summary)
-    passed = all(fit[d]['pairs'] > 0 for d in common.DIRECTIONS) and not faults
+    control = removals['isolation_control']
+    passed = all(fit[d]['pairs'] > 0 for d in common.DIRECTIONS) and not faults \
+        and control['queries'] > 0 and control['found'] == control['queries'] \
+        and all(f['assistant_turn_is_target_then_eos'] for f in facts.values())
     receipt = {
         'node': NODE, 'title': common.node(NODE)['title'], 'status': 'PASS' if passed else 'FAILED_TECHNICAL',
         'recorded_at': common.now(), 'operator': OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
@@ -406,7 +425,9 @@ def run(data_root, out_name, snapshot_name):
                   'dev_probe': 'the dev split of this dataset, frozen here; not the registered panel dev192'},
         'near_duplicate_rule': 'normalized character trigram Jaccard >= %.2f, the rule of R7 (textutil)' % common.NEAR_DUPLICATE_JACCARD,
         'summary': summary, 'removals': removals, 'sft_fit': fit, 'self_checks': {'faults': faults},
-        'max_sequence': MAX_SEQUENCE, 'tokenizers': facts, 'snapshot': outputs,
+        'max_sequence': REFERENCE_MAX_SEQUENCE, 'tokenizers': facts, 'snapshot': outputs,
+        'length': 'counted against the reference budget per model and applied by the training node; no row is taken '
+                  'out for length here',
         'gating_prompt': 'the visible prefix as the user message, no translation template; the format F02 uses is decided there',
         'not_merged': ['the 600 ALT-derived rows of the R7 training archive: the data README excludes ALT110 by the '
                        'Owner decision and lists it under what does not flow back; the rows are in the isolation '
