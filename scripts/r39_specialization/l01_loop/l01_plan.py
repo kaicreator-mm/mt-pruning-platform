@@ -106,7 +106,7 @@ def main():
     cli.add_argument('--data-root', type=Path, default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = cli.parse_args()
     value = build(args.signals, args.data_root, args.base)
-    digest = common.write_new(common.RESULTS / l01_common.NODE / 'plan-%s.json' % value['name'], value)
+    digest = common.write_new(common.RESULTS / l01_common.NODE / ('plan-%s.json' % value['name']), value)
     print(json.dumps({'node': value['node'], 'status': value['status'], 'window': value['window']['layers'],
                       'rows': value['data']['rows'], 'steps': value['steps'], 'sha256': digest}, ensure_ascii=False))
     return 0
