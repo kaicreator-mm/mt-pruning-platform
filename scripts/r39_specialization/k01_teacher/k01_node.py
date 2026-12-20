@@ -79,9 +79,11 @@ def build(f02=None):
                                'sources) or with the original K128 (about %.1f hours) was not affordable in this batch '
                                'after F02 took the lease; that is a choice of this batch, not a rule'
                                % (rows * seconds_7b / 3600, rows, rows * seconds_k128 / 3600)),
-        'resume_point': ('under the lease, generate the fit sources with the qualified 7B in batches of at most 180 '
-                         'minutes (the run of E02 gives the command), filter with the reference facts and the unified '
-                         'score, build the same-source control, then open K02 and K03'),
+        'resume_point': ('to open the line: a resumable generation of the %d fit sources with the 7B base on the V100 under '
+                        'the lease (about %.1f hours, in batches of at most 180 minutes; the generation path is the one of '
+                        'the P01 worker and of the F02 candidate module, the driver over the fit sources is not written), '
+                        'then the filtering with the reference facts and the unified score, the same-source control, '
+                        'and K02 and K03' % (rows, rows * seconds_7b / 3600)),
         'after_f02': f02 or ({'receipt_sha256': common.sha256_file(common.RESULTS / 'F02' / 'receipt.json'),
                               'status': common.read_json(common.RESULTS / 'F02' / 'receipt.json')['status']}
                              if (common.RESULTS / 'F02' / 'receipt.json').is_file() else

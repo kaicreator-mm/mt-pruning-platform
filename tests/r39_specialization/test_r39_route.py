@@ -44,39 +44,46 @@ def put(node, status, **extra):
     common.write_new(path, dict({'node': node, 'status': status}, **extra))
 
 
+def build(node):
+    """r39_route.build inside the tree of the test, where a committed receipt of the node itself is removed first."""
+    assert common.RESULTS != REAL, 'build() writes a receipt: call it inside a Tree'
+    (common.RESULTS / node / 'receipt.json').unlink(missing_ok=True)
+    return r39_route.build(node)
+
+
 class Routes(unittest.TestCase):
     def test_a_node_whose_route_did_not_open_is_skipped_and_names_the_dependency(self):
         with Tree() as results:
             put('K01', 'BLOCKED')
-            value, digest = r39_route.build('K02')
+            value, digest = build('K02')
             self.assertEqual((value['status'], value['failed_on'], value['run']), ('SKIPPED_CONDITION', 'K01', False))
             self.assertEqual(value['dependencies']['K01']['status'], 'BLOCKED')
             self.assertEqual(len(digest), 64)
-            value, _ = r39_route.build('L02')
+            value, _ = build('L02')
             self.assertEqual((value['status'], value['dependencies']['L01']['status']), ('SKIPPED_CONDITION', 'NOT_RUN'))
 
     def test_x01_keeps_the_bases_without_a_new_candidate_and_passes_one_through(self):
         with Tree() as results:
             put('F01', 'COMPLETE_NEGATIVE', new_candidate=False)
             put('F02', 'COMPLETE_NEGATIVE', new_candidate=False)
-            value, _ = r39_route.build('X01')
+            (results / 'E02' / 'receipt.json').unlink(missing_ok=True)      # E02 not reached in this tree
+            value, _ = build('X01')
             self.assertEqual((value['status'], value['passed'], value['new_qualification_closed']), ('COMPLETE_NEGATIVE', [], True))
             self.assertEqual(value['candidates']['E02']['status'], 'NOT_RUN')
-            self.assertEqual(r39_route.build('Q01')[0]['status'], 'SKIPPED_CONDITION')
-            self.assertEqual(r39_route.build('Q02')[0]['failed_on'], 'Q01')
+            self.assertEqual(build('Q01')[0]['status'], 'SKIPPED_CONDITION')
+            self.assertEqual(build('Q02')[0]['failed_on'], 'Q01')
 
     def test_x01_passes_a_candidate_and_q01_is_blocked_without_reading_the_holdout(self):
         with Tree() as results:
             for node in ('F01', 'F02', 'E02', 'K02', 'K03', 'L02'):
                 put(node, 'COMPLETE_NEGATIVE', new_candidate=False)
-            (results / 'E02' / 'receipt.json').unlink()
             put('E02', 'PASS', new_candidate=True)
-            value, _ = r39_route.build('X01')
+            value, _ = build('X01')
             self.assertEqual((value['status'], value['passed']), ('PASS', ['E02']))
             self.assertFalse(value['promoted_on_cross_entropy_or_proxy'])
-            q01, _ = r39_route.build('Q01')
+            q01, _ = build('Q01')
             self.assertEqual((q01['status'], q01['holdout_read'], q01['run']), ('BLOCKED', False, False))
-            self.assertEqual(r39_route.build('Q02')[0]['status'], 'SKIPPED_CONDITION')
+            self.assertEqual(build('Q02')[0]['status'], 'SKIPPED_CONDITION')
 
 
 class Teacher(unittest.TestCase):
