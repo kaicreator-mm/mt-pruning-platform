@@ -35,6 +35,20 @@ RULE = {
                 'disagree an adjudication decides; the admitted reference is shown as the fact record of the row',
     'unified_score': 'chrF++ of the candidate against the reference is recorded for every row and is not a gate',
 }
+MINIMUM = 16                         # accepted candidates a direction needs before its teacher set is usable
+SHARE = 2 / 3                        # the share of the acceptance rate of the references a direction keeps being generated at
+QUALIFICATION = {
+    'usable_set': 'a direction has a usable teacher set with at least %d accepted candidates' % MINIMUM,
+    'standing': 'the teacher stands against the reference by the acceptance rate of its candidates against the '
+                'acceptance rate of the references on the reviewed teacher_source units of the same waves and '
+                'direction: not weaker at or above it, weaker below it',
+    'expansion': 'a direction keeps being generated while the acceptance rate of its candidates is at least two '
+                 'thirds of the acceptance rate of the references; below that its generation stops and the '
+                 'candidates already accepted stay',
+    'node': 'K01 passes and the distillation line opens when at least one direction has a usable teacher set; the '
+            'receipt names for each direction whether the teacher is not weaker than the reference',
+    'registered': 'before the first candidate of the round was read',
+}
 NAMED = {'same_text': 'copy_of_the_source', 'empty_side': 'empty', 'whitespace_or_control': 'whitespace_or_control',
          'no_han_on_zh_side': 'not_in_the_target_script', 'no_myanmar_on_my_side': 'not_in_the_target_script'}
 
@@ -216,6 +230,7 @@ def bind(directory, data_root, units_files, verdict_paths, adjudication_path, ou
              'rejected': sum(entry['decision'] == 'REJECT' for entry in entries),
              'undecided': sum(entry['decision'] is None for entry in entries),
              'disputes_left': disputes, 'by_direction': by_direction, 'rows': entries,
+             'qualification': QUALIFICATION,
              'verdict_files': [str(p) for p in verdict_paths],
              'adjudication_file': str(adjudication_path) if adjudication_path else None,
              'training_admitted': False,
