@@ -96,12 +96,13 @@ def window_class():
                             use_cache=use_cache, position_embeddings=position_embeddings, **kwargs)
                 entered = hidden_states
                 if self.mode == 'direct':                  # one pass, the same wrappers around it
-                    first = entered + delta(self.reentry, entered)
+                    reentered = delta(self.reentry, entered)
+                    first = entered + reentered
                     for layer in self.layers:
                         first = layer(first, **call)
                     out = delta(self.output, first)
                     if self.watch is not None:
-                        self.watch.update(reentry=relative(first - entered, entered), output=relative(out, first))
+                        self.watch.update(reentry=relative(reentered, entered), output=relative(out, first))
                     return first + out
                 first = entered
                 for layer in self.layers:

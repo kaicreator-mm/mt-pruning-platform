@@ -168,7 +168,7 @@ def cost(model, long_rows, row, pad):
                        'tokens_a_second': 1 / statistics.median(decode), 'peak_allocated_mib': decode_memory}}
 
 
-def steps(model, block, rows, pad, recipe, plan, probe_batch):
+def steps(model, block, rows, pad, recipe, plan, probe_batch, probe_rows):
     """The optimizer steps of one arm: what the state does, read at every step and at the checkpoints."""
     import torch
     import f01_train
@@ -187,13 +187,15 @@ def steps(model, block, rows, pad, recipe, plan, probe_batch):
     log, stream = [], []
 
     def read(step):
-        """The norms of the stream over the probe rows under eval: what the re-entry and the output add."""
+        """The norms of the stream over the probe rows under eval (what the re-entry and the output add) and the
+        cross-entropy on the same fixed rows: a reading of the same rows at every checkpoint."""
         model.eval()
         block.watch = {}
         with torch.inference_mode():
             model(**probe_batch, use_cache=False)
         value = dict(block.watch, step=step, reentry_matrix_norm=float(block.reentry.weight.norm()),
-                     output_matrix_norm=float(block.output.weight.norm()))
+                     output_matrix_norm=float(block.output.weight.norm()),
+                     probe_cross_entropy=f01_train.cross_entropy(model, probe_rows, pad, 4, 'cuda'))
         block.watch = None
         model.train()
         return value
@@ -288,7 +290,7 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', rehe
         l01_model.uninstall(base, block)
         del block
         block = l01_model.install(base, window, arm, seed)       # at its start again, for the steps
-        facts_of_arm['steps'] = steps(base, block, rows, pad, recipe, plan, probe_batch)
+        facts_of_arm['steps'] = steps(base, block, rows, pad, recipe, plan, probe_batch, probe)
         facts_of_arm['paths_trained_state'] = paths(base, probe)
         trained = answer(base, probe_batch)
         facts_of_arm['trained_against_the_base'] = p02_path.compare(trained, reference)
