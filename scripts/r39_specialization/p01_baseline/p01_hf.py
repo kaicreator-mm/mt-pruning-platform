@@ -13,7 +13,8 @@ them. The budget of a row is the registered one (budget.json); the file is read 
 
 --limit N takes the first N/2 rows of each direction: a smoke run with its own output directory.
 A full run writes records.json (with text and token ids, on the V100 only) and worker_receipt.json
-(without text), each once.
+(without text), each once. --loop DIR runs a saved Loop state of L01 (a candidate of a structural arm of
+L02) on the same rows; --adapter and --loop are never given together.
 """
 import argparse
 import json
@@ -103,7 +104,7 @@ def prompts(tokenizer, rows, model_name):
     return out, common.sha256_file(path), registered
 
 
-def load(arm, adapter=None):
+def load(arm, adapter=None, loop=None):
     import torch
     from transformers import AutoModelForCausalLM
     kwargs = {'dtype': torch.float16, 'device_map': {'': 0}, 'trust_remote_code': False, 'local_files_only': True}
@@ -118,6 +119,10 @@ def load(arm, adapter=None):
     if adapter:                                             # a candidate: the same base with saved adapters
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, str(adapter)).eval()
+    if loop:                                                 # a Loop candidate: the saved state of a window of L01 on the base
+        sys.path.insert(0, str(NODES / 'l01_loop'))
+        import l01_model
+        l01_model.restore(model, loop)
     return model
 
 
@@ -137,7 +142,7 @@ def environment(arm, model):
     return facts
 
 
-def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', adapter=None):
+def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', adapter=None, loop=None):
     model_name = ARMS[arm]['model']
     import torch
     from transformers import AutoTokenizer
@@ -157,7 +162,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         raise RuntimeError('a row leaves no room to generate')
     torch.manual_seed(0)
     started = time.perf_counter()
-    model = load(arm, adapter)
+    model = load(arm, adapter, loop)
     load_seconds = time.perf_counter() - started
     facts = environment(arm, model)
     eos_ids = as_list(model.generation_config.eos_token_id)
@@ -194,6 +199,8 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         'variant': 'candidate' if adapter else 'base',
         'adapter': ({'path': str(adapter), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(adapter).iterdir()) if f.is_file()}}
                     if adapter else None),
+        'loop': ({'path': str(loop), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(loop).iterdir()) if f.is_file()}}
+                 if loop else None),
         'status': 'RUN_COMPLETE', 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
         'code_commit': code['code_commit'], 'code_sha256': code['code_sha256'],
         'host': common.host_facts(), 'environment': facts, 'quantization': ARMS[arm]['quantization'],
@@ -223,8 +230,11 @@ def main():
     parser.add_argument('--limit', type=int)
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     parser.add_argument('--adapter', help='a saved adapter directory: the candidate of a fine-tuning node')
+    parser.add_argument('--loop', help='a saved Loop state directory: the candidate of a structural arm of L02')
     args = parser.parse_args()
-    receipt = run(args.arm, args.out, args.limit, args.data_root, args.adapter)
+    if args.adapter and args.loop:
+        parser.error('a candidate is either an adapter set or a Loop state')
+    receipt = run(args.arm, args.out, args.limit, args.data_root, args.adapter, args.loop)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'status': receipt['status'], 'rows': receipt['panel']['rows'],
                       'tables': receipt['tables']['all'], 'speed': receipt['speed']}, ensure_ascii=False))
     return 0

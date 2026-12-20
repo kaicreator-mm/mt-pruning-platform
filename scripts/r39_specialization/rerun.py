@@ -1,4 +1,6 @@
-"""Prepare K01 or L01 from checked fit units. The default is CPU-only, without any model load."""
+"""Prepare K01 or L01 from checked fit units. The default is CPU-only, without any model load.
+
+K01 takes --purpose loop to translate the admitted loop rows for the distillation arms of L02."""
 import argparse
 import json
 import os
@@ -17,8 +19,12 @@ import p01_budget
 MODELS = {'K01': 'hy-mt3-7b', 'L01': 'hy-mt3-1.8b'}
 
 
-def prepare(node, data_root, per_direction):
-    purpose = 'teacher_source' if node == 'K01' else 'loop'
+def prepare(node, data_root, per_direction, purpose=None):
+    """K01 over the admitted teacher_source units (default) or, for the distillation arms of L02, over the admitted loop
+    units; L01 over the loop units. A unit of the loop pool holds two rows and the teacher translates both."""
+    purpose = purpose or ('teacher_source' if node == 'K01' else 'loop')
+    if purpose not in ('teacher_source', 'loop') or (node != 'K01' and purpose != 'loop'):
+        raise ValueError('%s does not run over %r' % (node, purpose))
     rows, review_sha = admission.admitted(data_root, purpose)
     groups, held = admission.units(rows, purpose)
     if held or per_direction < 0:
@@ -53,7 +59,7 @@ def prepare(node, data_root, per_direction):
     tokens = {v['id']: v['prompt_ids'] for v in common.read_jsonl(path) if v['id'] in ids}
     if set(tokens) != ids or not all(tokens.values()):
         raise RuntimeError('incomplete prompt coverage')
-    plan = {'node': node, 'role': 'fit', 'original_model': model, 'revision': identity['revision'],
+    plan = {'node': node, 'role': 'fit', 'purpose': purpose, 'original_model': model, 'revision': identity['revision'],
             'inputs': snapshot, 'review_sha256': review_sha, 'training_admitted': False,
             'units': [admission.identity(g, purpose) for g in selected],
             'source_commit': common.git('rev-parse', 'HEAD'), 'code': common.code_sha256(['admission.py', 'rerun.py'])}
@@ -72,19 +78,20 @@ def prepare(node, data_root, per_direction):
         raise RuntimeError('budget drift')
     plan.update(budget_sha256=pin, arm='hf7-nf4', adapter=None, seed=0, greedy=True)
     prompts = []
-    for row, in selected:
-        d = row['direction']
-        content = build_prompt(*d.split('-'), row['source'])[0]
-        prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': content}],
-                                               tokenize=True, add_generation_prompt=True)
-        prompt = prompt if isinstance(prompt, list) else prompt['input_ids']
-        if prompt != tokens[row['id']]:
-            raise RuntimeError('source-only prompt mismatch')
-        count = p01_budget.source_tokens(tokenizer, row['source'])
-        cap = min(p01_budget.budget(count, budget['models'][model][d]['slope']), p01_budget.CONTEXT - len(prompt))
-        if cap < 1:
-            raise RuntimeError('no room for output')
-        prompts.append((row['id'], prompt, cap))
+    for group in selected:
+        for row in group:
+            d = row['direction']
+            content = build_prompt(*d.split('-'), row['source'])[0]
+            prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': content}],
+                                                   tokenize=True, add_generation_prompt=True)
+            prompt = prompt if isinstance(prompt, list) else prompt['input_ids']
+            if prompt != tokens[row['id']]:
+                raise RuntimeError('source-only prompt mismatch')
+            count = p01_budget.source_tokens(tokenizer, row['source'])
+            cap = min(p01_budget.budget(count, budget['models'][model][d]['slope']), p01_budget.CONTEXT - len(prompt))
+            if cap < 1:
+                raise RuntimeError('no room for output')
+            prompts.append((row['id'], prompt, cap))
     return plan, prompts
 
 
@@ -140,10 +147,11 @@ def main():
     cli.add_argument('--out', type=Path, required=True)
     cli.add_argument('--per-direction', type=int, default=0, help='units per direction, zero takes all admitted')
     cli.add_argument('--generate', type=int, default=0, help='K01 only, maximum new candidates inside a #27 lease')
+    cli.add_argument('--purpose', choices=('teacher_source', 'loop'), help='K01 only: the fit rows the teacher translates')
     args = cli.parse_args()
     if args.generate < 0 or (args.generate and args.node != 'K01'):
         cli.error('generation applies only to a positive K01 batch')
-    plan, prompts = prepare(args.node, args.data_root, args.per_direction)
+    plan, prompts = prepare(args.node, args.data_root, args.per_direction, args.purpose)
     args.out.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = args.out / 'plan.json'
     if path.exists():
