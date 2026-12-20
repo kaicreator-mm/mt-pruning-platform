@@ -173,6 +173,10 @@ if torch is not None:
             for parameter in self.parameters():
                 torch.nn.init.normal_(parameter, std=0.2, generator=generator)
 
+        @property
+        def device(self):
+            return self.model.embed_tokens.weight.device
+
         def get_input_embeddings(self):
             return self.model.embed_tokens
 
