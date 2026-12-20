@@ -4,8 +4,10 @@ GPU, under the #27 lease, after f01_plan.py has registered the arm.
   python -I -B scripts/r39_specialization/f01_sft/f01_train.py --arm attention --out DIR
 
 Each step holds both directions in equal numbers, sorted by length inside a direction so that a
-step pads little. The loss is the token-mean cross-entropy of the step over the translation and the
-end token. At the registered checkpoints the token-mean cross-entropy on the cal rows is read and
+step pads little. A step is run as micro-batches of `microbatch_rows` rows with the losses scaled by
+their supervised tokens: the loss of the step is still the token-mean cross-entropy over the
+translation and the end token, and the logits of one micro-batch stay inside the memory of the GPU
+(the first run of this node, 16 rows of up to 1024 tokens in one forward, ran out of memory on them). At the registered checkpoints the token-mean cross-entropy on the cal rows is read and
 the adapters are saved; the checkpoint with the lowest cal reading is the candidate. The candidate
 is then checked the way P02 checked the path: adapters off equal the base token for token, and the
 saved adapters on a fresh base reproduce the trained answers. Raw text and token ids stay on the V100.
@@ -37,6 +39,7 @@ MODULES = {'attention': ('q_proj', 'k_proj', 'v_proj', 'o_proj'),
 RECIPE = {'optimizer': 'AdamW', 'lr': 1e-4, 'weight_decay': 0.0, 'warmup_share': 0.05,
           'decay': 'cosine from the learning rate to a tenth of it', 'epochs': 3, 'rows_per_direction_per_step': 8,
           'gradient_clip': 1.0, 'seed': 0, 'max_sequence': 1024, 'cal_every': 60, 'gradient_checkpointing': True,
+          'microbatch_rows': 4,
           'precision': 'float16 base, float32 adapters',
           'loss': 'token-mean cross-entropy of the step over the translation and the end token; every step holds '
                   'both directions in equal numbers'}
@@ -93,7 +96,7 @@ def lr_at(step, total, warmup, lr):
     return lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * progress)))
 
 
-def cross_entropy(model, rows, pad, size=8, device='cuda'):
+def cross_entropy(model, rows, pad, size=4, device='cuda'):
     """The token-mean cross-entropy of rows under eval, longest first in batches of `size`."""
     import torch
     model.eval()
@@ -105,6 +108,27 @@ def cross_entropy(model, rows, pad, size=8, device='cuda'):
             total += float(model(**p02_path.tensors(batch, pad, device)).loss) * supervised
             count += supervised
     return total / count
+
+
+def parts(rows, size):
+    """Consecutive runs of rows of a step, each a micro-batch."""
+    return [rows[start:start + size] for start in range(0, len(rows), size)]
+
+
+def supervised_tokens(rows):
+    return sum(sum(label != -100 for label in row['labels']) for row in rows)
+
+
+def backward_step(peft, rows, pad, device, size):
+    """The gradients of one step over its micro-batches; the token-mean loss of the whole step."""
+    total = supervised_tokens(rows)
+    loss = 0.0
+    for part in parts(rows, size):
+        output = peft(**p02_path.tensors(part, pad, device))
+        share = supervised_tokens(part) / total
+        (output.loss * share).backward()
+        loss += float(output.loss.detach()) * share
+    return loss
 
 
 def wrap(model, modules):
@@ -164,8 +188,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         for group in optimizer.param_groups:
             group['lr'] = rate
         optimizer.zero_grad(set_to_none=True)
-        loss = peft(**p02_path.tensors(batch_rows, pad, device)).loss
-        loss.backward()
+        loss = backward_step(peft, batch_rows, pad, device, recipe['microbatch_rows'])
         norm = float(torch.nn.utils.clip_grad_norm_(parameters, recipe['gradient_clip']))
         optimizer.step()
         if on_gpu:
@@ -203,7 +226,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         'node': NODE, 'part': 'sft_training', 'arm': arm, 'status': 'TRAINED',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['f01_sft/f01_train.py']), 'host': common.host_facts(),
-        'plan_sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % arm)),
+        'plan': {'file': 'plan-%s.json' % plan['name'], 'sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % plan['name']))},
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'gpu': torch.cuda.get_device_name(0) if on_gpu else None,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
@@ -237,10 +260,11 @@ def mlp_modules(model):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--arm', choices=sorted(MODULES), default='attention')
+    parser.add_argument('--plan', help='the registered plan by name (default: the arm)')
     parser.add_argument('--out', required=True)
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
-    plan = common.read_json(common.RESULTS / NODE / ('plan-%s.json' % args.arm))
+    plan = common.read_json(common.RESULTS / NODE / ('plan-%s.json' % (args.plan or args.arm)))
     if plan['status'] != 'REGISTERED_BEFORE_TRAINING':
         raise SystemExit('the plan of the arm is not registered')
     value = train(args.arm, args.out, plan, args.data_root)

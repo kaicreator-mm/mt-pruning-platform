@@ -35,7 +35,8 @@ GATE = {
 }
 
 
-def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+    name = name or arm
     rows, facts = f01_train.sft_rows(data_root)
     base = common.read_json(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json')
     recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA)
@@ -45,7 +46,7 @@ def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     counts = {role: {d: sum(r['role'] == role and r['direction'] == d for r in rows) for d in common.DIRECTIONS}
               for role in ('fit', 'cal', 'dev_probe')}
     value = {
-        'node': NODE, 'part': 'sft_plan', 'arm': arm, 'status': 'REGISTERED_BEFORE_TRAINING',
+        'node': NODE, 'part': 'sft_plan', 'arm': arm, 'name': name, 'status': 'REGISTERED_BEFORE_TRAINING',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['f01_sft/f01_plan.py', 'f01_sft/f01_train.py']), 'host': common.host_facts(),
         'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16', 'hf_directory': p01_budget.HF['hy-mt3-1.8b'],
@@ -68,10 +69,11 @@ def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--arm', choices=sorted(f01_train.MODULES), default='attention')
+    parser.add_argument('--name', help='the name of the plan file (default: the arm)')
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
-    value = build(args.arm, args.data_root)
-    digest = common.write_new(common.RESULTS / NODE / ('plan-%s.json' % args.arm), value)
+    value = build(args.arm, args.name, args.data_root)
+    digest = common.write_new(common.RESULTS / NODE / ('plan-%s.json' % value['name']), value)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'steps': value['steps'], 'rows': value['data']['rows'],
                       'over': value['data']['rows_over_max_sequence'], 'sha256': digest}, ensure_ascii=False))
     return 0

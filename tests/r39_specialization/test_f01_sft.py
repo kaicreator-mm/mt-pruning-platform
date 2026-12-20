@@ -82,13 +82,13 @@ class WithTorch(unittest.TestCase):
         rows, facts = synthetic_rows(), {'rows.jsonl': 'a', 'tokens.jsonl': 'b'}
         recipe = dict(f01_train.RECIPE, epochs=2, rows_per_direction_per_step=4, cal_every=4, lr=1e-2, max_sequence=64)
         steps = len(f01_train.steps_of(rows, recipe))
-        registered = {'recipe': recipe, 'data': {'inputs': facts},
+        registered = {'name': 'test', 'recipe': recipe, 'data': {'inputs': facts},
                       'steps': {'total': steps, 'warmup': 1, 'checkpoints': list(range(4, steps + 1, 4))}}
         original_rows, original_results = f01_train.sft_rows, common.RESULTS
         f01_train.sft_rows = lambda root: (rows, facts)
         with tempfile.TemporaryDirectory() as tmp:
             common.RESULTS = Path(tmp)
-            common.write_new(common.RESULTS / 'F01' / 'plan-attention.json', registered)
+            common.write_new(common.RESULTS / 'F01' / 'plan-test.json', registered)
             try:
                 value = f01_train.train('attention', Path(tmp) / 'run', registered, loader=loader, pad=0, device='cpu')
             finally:
