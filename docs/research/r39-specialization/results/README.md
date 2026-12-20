@@ -15,6 +15,7 @@ independent quality qualification.
 |---|---|---|---|---|
 | R00 | PASS | [R00/receipt.json](R00/receipt.json) | `287c9469` | V100, 2026-12-20 10:18Z |
 | D01 | PASS | [D01/receipt.json](D01/receipt.json) | `49ea1592` | V100, 2026-12-20 10:34Z |
+| D02 | PASS | [D02/receipt.json](D02/receipt.json) | `03ee3bbf` | V100, 2026-12-20 10:42Z |
 
 ## R00 — binding
 
@@ -64,3 +65,29 @@ The effective records (with the text) are written once on the V100 under
 
 What D01 does not establish: the fidelity of any pair. The reviews are generated; a qualified
 candidate is structurally sound and carries no recorded doubt.
+
+## D02 — import of the first Wave01 snapshot
+
+The 14 shards of the frozen snapshot (`wave01-snapshot.json`, blob `f705a842`) were identified by
+the sha256, the bytes and the row count their manifests declared; the Drive id of each file is the
+id the snapshot lists. No row problem and no family problem: ids are unique over the snapshot, each
+sense family has its three records, each gating family one ACCEPT, one REJECT and one ABSTAIN, each
+minimal pair its variants A and B, and every aligned, affected or visible span occurs in its text.
+
+| Track | Candidates | Trainable pairs | Other | Role in this batch |
+|---|---:|---:|---|---|
+| B1 aligned fragments | 250 | 248 | 2 uncertain | Engram spans |
+| B2 targeted FT | 250 | 249 | 1 uncertain | SFT |
+| B3 disambiguation | 120 (40 families) | 120 | — | disambiguation |
+| B4 gating | 120 (40 families) | 0 | 120 gating cases | prefix gating |
+| B5 minimal pairs | 128 (64 families) | 127 | 1 uncertain | Loop |
+| B6 entity context | 120 | 120 | — | SFT, entity names |
+| Total | 988 | 864 | 4 uncertain, 120 gating cases | |
+
+Gemini kept generating after the snapshot: 11 more shard files (980 rows: B1 350, B2 650, B6 80)
+are listed in the receipt as later files. They are not part of this snapshot, which is not
+rewritten; a later snapshot would be frozen and checked the same way before any use.
+
+The rows are written once on the V100 under `/home/cc/.cache/mt-pruning/r39-r1-data/d02/`; the
+receipt holds their sha256 and row counts. Fidelity and the truth of the sense and gating labels
+are not established here: the check is structure and spans.
