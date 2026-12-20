@@ -14,6 +14,7 @@ for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization'):
 import common  # noqa: E402
 
 BURMESE = 'ရန်ကုန်မှာ နေမယ်။'
+MY_LONG = 'ရန်ကုန်မြို့မှာ နေမည့်အကြောင်း သူက ပြောခဲ့ပါတယ်။'
 
 
 class BytesAndFiles(unittest.TestCase):
@@ -133,8 +134,10 @@ class TextChecks(unittest.TestCase):
         self.assertIn('han_on_myanmar_side', common.pair_checks('你好', 'မင်္ဂလာ (你好)', 'zh-my')[1])
         self.assertIn('myanmar_letters_on_zh_side', common.pair_checks('你好 က', 'မင်္ဂလာပါ', 'zh-my')[1])
         self.assertIn('no_sentence_end', common.pair_checks('你好', 'မင်္ဂလာပါ', 'zh-my')[1])
-        self.assertIn('length_ratio_outside_0.3_to_8',
+        self.assertIn('length_ratio_outlier',
                       common.pair_checks('你好。', 'မင်္ဂလာပါ' * 40 + '။', 'zh-my')[1])
+        self.assertIn('length_ratio_outlier', common.pair_checks(MY_LONG, '好。', 'my-zh')[1])
+        self.assertNotIn('length_ratio_outlier', common.pair_checks(MY_LONG, '他三点到这里。', 'my-zh')[1])
 
     def test_zawgyi_marker(self):
         self.assertFalse(common.zawgyi_marker(BURMESE))

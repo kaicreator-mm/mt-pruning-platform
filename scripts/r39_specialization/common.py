@@ -255,9 +255,11 @@ def pair_checks(source, target, direction):
         flags.append('digits_on_one_side_only')
     if not target.rstrip().endswith(tuple(SENTENCE_END)):
         flags.append('no_sentence_end')
+    # Burmese runs several characters per Chinese one; the bands hold 99 percent of the FT pairs of both directions
+    low, high = (1.2, 12.0) if direction == 'zh-my' else (0.08, 1.5)
     ratio = len(target) / max(1, len(source))
-    if ratio < 0.3 or ratio > 8.0:
-        flags.append('length_ratio_outside_0.3_to_8')
+    if ratio < low or ratio > high:
+        flags.append('length_ratio_outlier')
     return fails, flags
 
 

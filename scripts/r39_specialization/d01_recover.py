@@ -37,7 +37,7 @@ OPERATOR = {'actor_role': 'builder', 'operator_kind': 'other', 'operator_id': 'z
             'session_ref': 'zcode-local-sess-f8835396-20261220', 'transport_actor': 'kaicreator-mm', 'task': '#152'}
 INVENTORY_BLOB = 'cfe5527b563e283c19cd02e5cf715285dce3976c'
 REVIEW_TRACKS = ('review-v2', 'review-v3', 'review-v3.1')
-STATES = ('QUALIFIED_CANDIDATE', 'ISOLATED_UNCERTAIN', 'ISOLATED_MECHANICAL_REVIEW', 'FAILED')
+STATES = ('QUALIFIED_CANDIDATE', 'ISOLATED_UNCERTAIN', 'ISOLATED_MECHANICAL_REVIEW', 'GATING_CASE_WITHOUT_TARGET', 'FAILED')
 REQUIRED = {
     'FT': ('record_id', 'lineage_group_id', 'direction', 'source_text', 'target_text', 'self_check'),
     'E1': ('record_id', 'lineage_group_id', 'text', 'self_check'),
@@ -147,23 +147,30 @@ IDENTITY_OK = ('VERIFIED', 'VERIFIED_UNDER_ANOTHER_NAME', 'RECONSTRUCTED_FROM_SP
 
 
 def manifest_check(batch, hashed, files):
-    """The manifest of a batch against the inventory and against the shards as they were verified."""
+    """The manifest of a batch against the inventory and against the shards as they were verified.
+
+    FT-006 names its shards `parts` with `filename` and `record_count`; the other batches name them
+    `files` with `name` and `rows`.
+    """
     name = batch.get('manifest')
     row = {'manifest': name, 'manifest_id': batch.get('manifest_id')}
     local = hashed.get(name)
     if not local or not local['path'].endswith('.json'):
         return dict(row, status='MISSING')
     manifest = common.read_json(local['path'])
-    listed = {f['name']: f for f in manifest.get('files') or [] if isinstance(f, dict) and 'name' in f}
+    listed = {f['name']: f for f in manifest.get('files') or [] if isinstance(f, dict) and f.get('name')}
+    listed.update({f['filename']: dict(f, name=f['filename'], rows=f.get('record_count'))
+                   for f in manifest.get('parts') or [] if isinstance(f, dict) and f.get('filename')})
     agreed = [n for n, f in listed.items() if n in files and files[n]['status'] in IDENTITY_OK
               and f.get('sha256') == files[n]['sha256']
               and f.get('rows', files[n].get('rows')) == files[n].get('rows')]
+    records = manifest.get('actual_records', manifest.get('total_records'))
     row.update(status='READ', sha256=local['sha256'], files_listed=len(listed), files_agreeing=len(agreed),
                completion_status=manifest.get('completion_status'),
                training_admission_claimed=manifest.get('training_admission_claimed'))
-    if 'actual_records' in manifest:
-        row['actual_records'] = manifest['actual_records']
-        row['records_agree'] = manifest['actual_records'] == batch.get('records')
+    if records is not None:
+        row['actual_records'] = records
+        row['records_agree'] = records == batch.get('records')
         row['direction_counts_agree'] = manifest.get('direction_counts') == batch.get('direction_counts')
         row['uncertain_count_agrees'] = manifest.get('uncertain_count') == batch.get('uncertain_count')
     return row
@@ -358,9 +365,16 @@ def resolve(items, reviews):
 
 
 def classify(item):
-    """One state per translation item from its checks and its effective self_check."""
+    """One state per item from its checks and its effective self_check.
+
+    An E3 case without a target is a gating case by design (REJECT and ABSTAIN carry no translation,
+    and 20 ACCEPT cases carry none): it is counted as what it is, not as a failed pair.
+    """
     if item.get('direction') not in common.DIRECTIONS:
         return 'FAILED', ['direction_not_zh_my_or_my_zh'], []
+    if item['track'] == 'E3' and not (item.get('target') or '').strip():
+        accept = item['label'].get('expected_action') == 'ACCEPT'
+        return 'GATING_CASE_WITHOUT_TARGET', [], ['accept_without_target'] if accept else []
     fails, flags = common.pair_checks(item.get('source') or '', item.get('target') or '', item['direction'])
     other_script = 'han_on_myanmar_side' if item['direction'] == 'zh-my' else 'myanmar_letters_on_zh_side'
     if fails:
@@ -534,6 +548,9 @@ def run(data_root, out_name, with_drive, snapshot_name='d01'):
                                       'v3_e3_label_agrees_with_disposition': dict(Counter(
                                           str(v) for v in label_agrees.elements()))},
         'states': states, 'flags': flags,
+        'e3_cases': {'by_action_and_target': dict(Counter(
+            '%s:%s' % (i['label'].get('expected_action'), 'target' if (i.get('target') or '').strip() else 'no_target')
+            for i in items['E3']))},
         'e1_documents': {'state': dict(Counter(i['state'] for i in items['E1'])), 'problems': dict(doc_problems),
                          'spans': dict(doc_stats)},
         'e4_dictionary': entity_facts, 'lineage': {'unified_groups': len(set(groups.values())), 'items': len(groups)},
@@ -545,7 +562,8 @@ def run(data_root, out_name, with_drive, snapshot_name='d01'):
             'ISOLATED_UNCERTAIN': 'the generator or a review keeps the item uncertain',
             'ISOLATED_MECHANICAL_REVIEW': 'the two sides disagree on digits, or the target carries the script of the '
                                          'the other language; needs a reading before use',
-            'FAILED': 'a missing key, a wrong direction, an empty side, the same text on both sides, whitespace or '
+            'GATING_CASE_WITHOUT_TARGET': 'an E3 case that carries a gating label and no translation',
+            'FAILED': 'a missing key, a wrong direction, an empty side of a pair, the same text on both sides, '
                       'control characters, or a side without the script of its language',
         },
         'not_proven': [

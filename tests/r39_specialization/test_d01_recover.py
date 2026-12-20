@@ -256,6 +256,16 @@ class States(unittest.TestCase):
         self.assertEqual(d01.classify(self.item(direction='en-my'))[0], 'FAILED')
         self.assertEqual(d01.classify(self.item(target=MY + ' '))[0], 'FAILED')
 
+    def test_an_e3_case_without_a_translation_is_a_gating_case(self):
+        case = self.item(track='E3', label={'expected_action': 'ABSTAIN'}, target=None)
+        self.assertEqual(d01.classify(case), ('GATING_CASE_WITHOUT_TARGET', [], []))
+        case = self.item(track='E3', label={'expected_action': 'ACCEPT'}, target=None)
+        self.assertEqual(d01.classify(case), ('GATING_CASE_WITHOUT_TARGET', [], ['accept_without_target']))
+        case = self.item(track='E3', label={'expected_action': 'REJECT'})
+        self.assertEqual(d01.classify(case)[0], 'QUALIFIED_CANDIDATE')
+        # on any other track an empty side is a failed pair
+        self.assertEqual(d01.classify(self.item(target=None))[0], 'FAILED')
+
     def test_e1_documents(self):
         problems, facts = d01.check_doc({'lang': 'my', 'text': MY, 'spans': [{'span': 'နာရီ'}, {'span': '不在'}]})
         self.assertEqual((problems, facts), ([], {'spans': 2, 'spans_in_text': 1, 'zawgyi_marker': 0}))
@@ -295,6 +305,14 @@ class States(unittest.TestCase):
             self.assertEqual((row['status'], row['files_agreeing'], row['records_agree'], row['direction_counts_agree']),
                              ('READ', 1, True, True))
             self.assertEqual(d01.manifest_check({'manifest': 'absent.json'}, hashed, files)['status'], 'MISSING')
+            # FT-006 names its shards parts, with filename and record_count
+            manifest = {'total_records': 1, 'direction_counts': {'zh-my': 1}, 'uncertain_count': 0,
+                        'parts': [{'filename': 'ft-006-part01.jsonl', 'record_count': 1, 'sha256': common.sha(data)}]}
+            write(tmp, 'ft-006-manifest.json', json.dumps(manifest))
+            hashed = d01.hash_directory(tmp)
+            files = {'ft-006-part01.jsonl': {'status': 'VERIFIED', 'sha256': common.sha(data), 'rows': 1}}
+            row = d01.manifest_check({'manifest': 'ft-006-manifest.json', 'records': 1}, hashed, files)
+            self.assertEqual((row['files_agreeing'], row['records_agree']), (1, True))
 
 
 if __name__ == '__main__':
