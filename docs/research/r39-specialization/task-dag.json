@@ -1,0 +1,288 @@
+{
+  "id": "R39-DENSE-R1",
+  "version": "1.0",
+  "baseline_sha": "69e668c2224b5c253ed2d03f1b9291bc72bbe6e1",
+  "models": [
+    "Hy-MT3-1.8B",
+    "Hy-MT3-7B"
+  ],
+  "teacher": "Hy-MT3-30B-A3B K128",
+  "node_count": 19,
+  "edge_count": 33,
+  "conditions": {
+    "always": "all dependencies terminal",
+    "all_pass": "all dependencies PASS",
+    "data": "at least one qualified incoming data subset",
+    "model18": "P02 model18_ready",
+    "model7": "P02 model7_ready",
+    "teacher": "D03/P01 PASS, eligible fit subset and teacher availability; F02 may be negative or blocked; use original K128 or qualified prior teacher",
+    "kd18": "K01 PASS, F01 usable 1.8B start",
+    "kd7": "K01 PASS, F02 usable 7B start",
+    "engram": "E01 PASS for at least one direction, F01 usable 1.8B start",
+    "loop": "D03 PASS, F01 usable 1.8B start, eligible paired fit data",
+    "loop_train": "L01 PASS; K01 optional, run CE-only with controls if teacher unavailable",
+    "select": "at least one new candidate actually passed full development gate"
+  },
+  "nodes": [
+    {
+      "id": "R00",
+      "stage": "P0",
+      "title": "绑定基线、资源及角色",
+      "resource": "CPU",
+      "after_terminal": [],
+      "run_if": "always",
+      "work": "锁定R39-D01与数据盘点、ADS、#27、#95和当前远端状态。核对模型实际可用性及数据用途。",
+      "acceptance": "分模型、分来源记录允许范围与未决事项，不启动冲突任务。",
+      "artifact": "results/R00/receipt.json"
+    },
+    {
+      "id": "D01",
+      "stage": "P0",
+      "title": "恢复历史合格数据",
+      "resource": "CPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "按inventory.json定位并复核原清单、版本、SHA、行数、补丁和来源用途。E4只保留已确认身份和译名的子集。",
+      "acceptance": "记录逐来源有效、隔离及失败数，输出合格候选，不读取受保护内容。",
+      "artifact": "results/D01/receipt.json"
+    },
+    {
+      "id": "D02",
+      "stage": "P0",
+      "title": "增量快照导入",
+      "resource": "CPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "以wave01-snapshot.json固定首批988声明记录及文件ID。逐分片校验并处理候选标签；以新manifest作为后续快照，禁止重写已用快照。",
+      "acceptance": "逐分片行数、SHA、唯一ID、方向、组内关系、span、标签及语义质量核验，候选与可训练条数分开。",
+      "artifact": "results/D02/receipt.json"
+    },
+    {
+      "id": "D03",
+      "stage": "P0",
+      "title": "构建统一数据集",
+      "resource": "CPU",
+      "after_terminal": [
+        "D01",
+        "D02"
+      ],
+      "run_if": "data",
+      "work": "合并合格来源，按语义家族、双向对、近重复、术语实体谱系去重和分组，冻结fit/cal/dev。独立集另行封存。按7B及1.8B实际tokenizer重建样本。",
+      "acceptance": "至少有合格可训练子集才启动训练。记录每方向句对、监督token、去重和剔除情况；保护旧评价角色。",
+      "artifact": "results/D03/receipt.json"
+    },
+    {
+      "id": "P01",
+      "stage": "P0",
+      "title": "稠密基线与截断对照",
+      "resource": "GPU",
+      "after_terminal": [
+        "R00"
+      ],
+      "run_if": "all_pass",
+      "work": "复用D01实测与原生GGUF。7B按源长度预注册更合理的生成预算，正式比较统一语义长度与自然EOS，复测获准开发样本；1.8B排查粘词、反引号。",
+      "acceptance": "分别核对HF和GGUF身份、Tokenizer、上下文、解码及性能；记录两向独立可用的基线。",
+      "artifact": "results/P01/receipt.json"
+    },
+    {
+      "id": "P02",
+      "stage": "P0",
+      "title": "真实微调路径冒烟",
+      "resource": "GPU",
+      "after_terminal": [
+        "P01",
+        "D03"
+      ],
+      "run_if": "all_pass",
+      "work": "分别试1.8B FP16 LoRA与7B NF4/FP16 QLoRA，V100不支持BF16硬件；按实际算子兼容性选择。实测最小反向、梯度、更新、显存、重载和关闭等价。",
+      "acceptance": "两模型按可用/失败分别给出证据；可训练路径以真实优化器步为凭，不能凭安装成功。",
+      "artifact": "results/P02/receipt.json"
+    },
+    {
+      "id": "F01",
+      "stage": "P0",
+      "title": "1.8B常规微调",
+      "resource": "GPU",
+      "after_terminal": [
+        "P02"
+      ],
+      "run_if": "model18",
+      "work": "先小批次方向均衡SFT，再扩大合格FT/B2。固定数据与训练步数，比较Attention LoRA与必要时FFN；校准集选点。",
+      "acceptance": "匹配OFF和基座，记录完整开发门、训练质量及最优可重载公共基座。阴性保留原始1.8B。",
+      "artifact": "results/F01/receipt.json"
+    },
+    {
+      "id": "F02",
+      "stage": "P0",
+      "title": "7B常规微调",
+      "resource": "GPU",
+      "after_terminal": [
+        "P02"
+      ],
+      "run_if": "model7",
+      "work": "使用同源数据与评价，从最简单可行QLoRA开始。单独评估截断、自然度及严重错误。",
+      "acceptance": "通过开发门才保留新候选；基线不覆盖。",
+      "artifact": "results/F02/receipt.json"
+    },
+    {
+      "id": "K01",
+      "stage": "P0",
+      "title": "教师候选与过滤",
+      "resource": "CPU+GPU",
+      "after_terminal": [
+        "D03",
+        "P01",
+        "F02"
+      ],
+      "run_if": "teacher",
+      "work": "复用获准历史多教师译文，另按需要对fit源句以原始K128与合格7B（可用时）生成。用参考事实过滤及统一评分；教师禁止接触评价。",
+      "acceptance": "记录教师身份、源句、筛选依据及可用训练集；同源等数据对照。无合格教师时关掉蒸馏线。",
+      "artifact": "results/K01/receipt.json"
+    },
+    {
+      "id": "K02",
+      "stage": "P0",
+      "title": "1.8B序列蒸馏",
+      "resource": "GPU",
+      "after_terminal": [
+        "F01",
+        "K01"
+      ],
+      "run_if": "kd18",
+      "work": "比较同一初始模型、同一源句、同等更新的参考SFT与筛选教师译文。跨词表不直接逐token KL；确有对齐时另登记状态/词表投影。",
+      "acceptance": "真实生成双向收益和事实修复；校准交叉熵只用于诊断。",
+      "artifact": "results/K02/receipt.json"
+    },
+    {
+      "id": "K03",
+      "stage": "P1",
+      "title": "7B序列蒸馏",
+      "resource": "GPU",
+      "after_terminal": [
+        "F02",
+        "K01"
+      ],
+      "run_if": "kd7",
+      "work": "K128与已有合格教师数据，对齐SFT对照，重点修复中译缅长度与复杂句错误。",
+      "acceptance": "双向开发门通过方候选。",
+      "artifact": "results/K03/receipt.json"
+    },
+    {
+      "id": "E01",
+      "stage": "P0",
+      "title": "记忆覆盖与术语基线",
+      "resource": "CPU+GPU",
+      "after_terminal": [
+        "D03",
+        "P01"
+      ],
+      "run_if": "all_pass",
+      "work": "E1仅缅语单语；使用合格B1、E2、E3、E4/B6构建新双语片段和token/字素索引。术语提示与无关源、打乱记忆对照；方向独立评估。",
+      "acceptance": "覆盖按源文有效单位计算，而非仅触发行数；继承R8 5%覆盖线，真实义项增益和冲突拒绝。无合格方向则关闭训练。",
+      "artifact": "results/E01/receipt.json"
+    },
+    {
+      "id": "E02",
+      "stage": "P1",
+      "title": "1.8B可训练Engram",
+      "resource": "GPU",
+      "after_terminal": [
+        "F01",
+        "E01"
+      ],
+      "run_if": "engram",
+      "work": "重建1.8B token/ngram地址，禁止旧权重迁移；先3M-8M可训练表、零输出初始化、上下文门控，比较OFF、术语提示、等参无记忆Adapter、打乱/真记忆。按覆盖再扩到16M/32M。",
+      "acceptance": "未命中等价、前缀因果、请求隔离、冲突拒绝、真实生成收益。",
+      "artifact": "results/E02/receipt.json"
+    },
+    {
+      "id": "L01",
+      "stage": "P1",
+      "title": "稠密Loop结构资格",
+      "resource": "GPU",
+      "after_terminal": [
+        "F01",
+        "D03"
+      ],
+      "run_if": "loop",
+      "work": "用实际层数配置，fit中按状态/扰动选一个连续2–4层窗口，零输出重入初始化。核验第一轮等价、逻辑visit KV、梯度与输出norm；完整前缀为参考，增量路径单列。",
+      "acceptance": "证实非零且可学习状态、重载及合理额外计算；与直接和无循环等计算对照预注册。",
+      "artifact": "results/L01/receipt.json"
+    },
+    {
+      "id": "L02",
+      "stage": "P1",
+      "title": "Loop训练与蒸馏",
+      "resource": "GPU",
+      "after_terminal": [
+        "L01",
+        "K01"
+      ],
+      "run_if": "loop_train",
+      "work": "使用L和B5完整对照组训练共享重入，比较普通SFT、直接Adapter、等参数等计算非循环、Loop，教师可用时做匹配状态监督或序列蒸馏。优先一次额外访问。",
+      "acceptance": "相对同基座及等计算对照有生成收益，且真实关系错误改善；两次有效筛选失败关闭对应策略。",
+      "artifact": "results/L02/receipt.json"
+    },
+    {
+      "id": "X01",
+      "stage": "P0",
+      "title": "模型内单项与组合选择",
+      "resource": "GPU_IF_NEEDED",
+      "after_terminal": [
+        "F01",
+        "F02",
+        "K02",
+        "K03",
+        "E02",
+        "L02"
+      ],
+      "run_if": "select",
+      "work": "7B与1.8B分开选择。仅一个合格项直接传递；多个时验证最有价值的一个互补组合，确保同一基座，特别检查记忆/LoRA/Loop负交互。",
+      "acceptance": "若无新候选保留基座并关闭后续新资格；禁止以交叉熵或代理质量晋级。",
+      "artifact": "results/X01/receipt.json"
+    },
+    {
+      "id": "Q01",
+      "stage": "P0",
+      "title": "独立研究评价",
+      "resource": "GPU",
+      "after_terminal": [
+        "X01"
+      ],
+      "run_if": "all_pass",
+      "work": "每模型冻结至多一个候选，使用获准且未曝光的新独立双向研究集。配对基座、K128和7B参照，统计方向及错误分类。",
+      "acceptance": "质量改善与追平教师单独裁决。没有独立集合则标阻塞，不读取holdout。",
+      "artifact": "results/Q01/receipt.json"
+    },
+    {
+      "id": "Q02",
+      "stage": "P0",
+      "title": "原生量化与资源实测",
+      "resource": "GPU",
+      "after_terminal": [
+        "Q01"
+      ],
+      "run_if": "all_pass",
+      "work": "精确候选导出Q4/Q8 GGUF；LoRA合并、Engram侧车及Loop逻辑需单列。原生无支持时保持研究结果，不能宣称可部署。",
+      "acceptance": "重载及同前缀OFF等价、实际双向质量、累计文件字节、显存、tok/s、每句耗时和截断。",
+      "artifact": "results/Q02/receipt.json"
+    },
+    {
+      "id": "Z01",
+      "stage": "P0",
+      "title": "终态汇总与经验化",
+      "resource": "CPU",
+      "after_terminal": [
+        "Q02"
+      ],
+      "run_if": "always",
+      "work": "输出所有节点状态、实际实验与负结果、模型散列、数据快照、质量差距、资源、#27释放和下轮建议。",
+      "acceptance": "包括条件跳过、技术阻塞及未证明，GitHub回读，所有尝试经验化。",
+      "artifact": "results/Z01/receipt.json"
+    }
+  ]
+}
