@@ -8,9 +8,12 @@
 # index. Whether bitsandbytes 0.45.5 works with this torch on a V100 is measured by P02, not assumed.
 #
 # Network and disk only: no GPU is used and no lease is taken. Run it under a transient user unit
-# whose name avoids ^r[0-9]+- (the shared lease reads such a name as a running wave).
+# whose name avoids ^r[0-9]+- (the shared lease reads such a name as a running wave). The venv
+# lives under /home/cc/venvs like the other project venvs: the lease counts a process whose
+# command line starts with /home/cc/.cache/mt-pruning/ as a busy mt-pruning process, and a pip
+# install of a few minutes must not refuse the other project its batches.
 set -uo pipefail
-DEST=/home/cc/.cache/mt-pruning/r39-r1-venv
+DEST=/home/cc/venvs/mt-r39-dense-r1
 WHEELS=/home/cc/venvs/xmodel-ext-v010-volta/wheelhouse-r3
 OPS=/home/cc/mt-ops/r39-r1
 INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
