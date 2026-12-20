@@ -76,7 +76,7 @@ class Close(unittest.TestCase):
         for node in order:                                   # the receipt that counts is the one recorded last
             expected = None if node in ('Z01', 'L01') else common.current_receipt(node, REAL)[2]
             self.assertEqual(value['nodes'][node]['receipt_sha256'], expected, node)
-            self.assertEqual(value['nodes'][node].get('receipt_file'), None if node in ('Z01', 'L01') else 'receipt.json', node)
+            self.assertEqual(value['nodes'][node].get('receipt_file'), None if expected is None else common.current_receipt(node, REAL)[1].name, node)
         self.assertTrue(value['counts']['blocked_not_counted_as_passed'])
         self.assertIsNone(value['resources']['lease'])                # no history handed over: nothing is claimed
 

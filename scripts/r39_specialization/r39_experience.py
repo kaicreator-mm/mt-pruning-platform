@@ -632,6 +632,10 @@ def e01(receipt, attempts):
 
 
 def k01(receipt, attempts):
+    return k01_resume(receipt, attempts) if 'per_direction' in receipt else k01_first_round(receipt, attempts)
+
+
+def k01_first_round(receipt, attempts):
     teachers, sources = receipt['teachers'], receipt['fit_sources']
     historical = teachers['historical_four_teacher']
     return {
@@ -665,6 +669,122 @@ def k01(receipt, attempts):
         'reuse_value': 'scripts/r39_specialization/k01_teacher/k01_node.py reads the teacher candidates, the holds and '
                        'the speeds from what the repository records, without opening a candidate',
         'next_action': receipt['resume_point'],
+        'scope': receipt['scope'],
+    }
+
+
+def k01_resume(receipt, attempts):
+    """K01 of the resume: the teacher set the readers bound, read from the receipt k01_resume.py wrote."""
+    per, sets = receipt['per_direction'], receipt['sets']
+    teacher = receipt['teacher']
+    return {
+        'experiment_id': 'r39-r1-k01-teacher-set-20261221',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS + '; the resume of Issue #152 (correction receipt #152/7893405830): the original 7B '
+                            'as the teacher and its candidates filtered by reading; the receipt of the first round is '
+                            'kept as results/K01/receipt.json (%s, %s)' % (receipt['historical']['receipt.json'],
+                                                                          receipt['historical']['sha256'][:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': '%s under %s (%s), revision %s, weights %s; the failed adapter of F02 was not a teacher'
+                          % (teacher['model'], teacher['runtime_arm'], teacher['meaning'], teacher['revision'],
+                             ', '.join('%s %s' % (n, d[:12]) for n, d in sorted(teacher['weights'].items()))),
+        'data_identity': 'the teacher_source manifest of the reviewed waves %s; %d accepted candidates over %d sets, %s'
+                         % (receipt['source_sentences']['review_manifest']['sha256'][:12],
+                            receipt['usable_training_set']['rows'], len(sets),
+                            ' and '.join('%s %d' % (d, n) for d, n in receipt['usable_training_set']['by_direction'].items())),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none', 'actual_generation': '%s; %d candidates over %d plans' % (
+            teacher['generation'], sum(item['units'] for item in sets), len(sets)),
+        'positive_findings': [
+            '%s: %d accepted of %d candidates (%.3f), the reference at %s, %s, mean chrF++ against the reference %.1f'
+            % (d, per[d]['accepted'], per[d]['candidates'], per[d]['acceptance_rate'], per[d]['reference']['rate'],
+               per[d]['standing'], per[d]['mean_chrfpp_against_reference']) for d in common.DIRECTIONS] + [
+            'both directions hold a usable set: K01 passes and the distillation line opens',
+            'the readers stood the teacher against the reference on %d verdicts: %s' % (
+                sum(receipt['readers_standing'].values()),
+                ', '.join('%s %d' % (k, v) for k, v in sorted(receipt['readers_standing'].items()))),
+            'every rejection keeps its reason: %s' % '; '.join(
+                '%s %s' % (d, ', '.join('%s %d' % (k, v) for k, v in sorted(per[d]['rejection_reasons'].items())))
+                for d in common.DIRECTIONS)],
+        'negative_findings': [
+            'the teacher is the weaker translation in both directions by acceptance rate: %s' % '; '.join(
+                '%s %.3f against %.3f' % (d, per[d]['acceptance_rate'], per[d]['reference']['rate']) for d in common.DIRECTIONS),
+            'the acceptance rate of a wave is not that of the one before: %s' % '; '.join(
+                'set %d: %s' % (n + 1, ', '.join('%s %.3f' % (d, item['by_direction'][d]['acceptance_rate'])
+                                                  for d in common.DIRECTIONS))
+                for n, item in enumerate(sets))] + list(receipt['failures_and_resume_points'][:1]),
+        'root_cause': 'not a failure of the node: K01 passes on the sets the readers bound; the standing of the teacher '
+                      'against the reference is read from the acceptance rates and named as it comes',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%s; lease batches %s' % (
+            receipt['resources']['throughput'],
+            ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes']) for b in receipt['resources']['lease_batches'])),
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/k01_review.py (the rule, the sheets, the binding of a set), '
+                       'rerun.py K01 (generation that resumes candidate by candidate under the lease), '
+                       'k01_resume.py (the receipt of the node from the sets)',
+        'next_action': receipt['failures_and_resume_points'][-1],
+        'scope': receipt['scope'],
+    }
+
+
+def l01(receipt, attempts):
+    """L01 of the resume: the structure qualification, read from the receipt l01_node.py wrote."""
+    checks, readings = receipt['checks'], receipt['readings']
+    cost, learn = readings['cost'], readings['learn']
+    window = receipt['window']['chosen']
+    arms = ('direct', 'equal_compute_nonloop', 'loop')
+    last = str(learn['loop']['actual_updates'])
+    return {
+        'experiment_id': 'r39-r1-l01-loop-structure-20261221',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS + '; the resume of Issue #152 (correction receipt #152/7893405830): the Loop line '
+                            'with its OFF, direct and equal-parameter equal-compute controls, registered before anything ran',
+        'code_commit': receipt['run_code']['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B HF weights in float16 on the %s; nothing of the base moves; the trainable state '
+                          'is two square matrices of %d parameters in a block' % (receipt['environment']['device'],
+                                                                                cost['analytic']['trainable_parameters']),
+        'data_identity': 'D03 rows %s, tokens %s; the admitted loop fit rows of the reviewed manifest %s: %d rows'
+                         % (receipt['data']['inputs']['rows.jsonl'][:12], receipt['data']['inputs']['tokens-hy-mt3-1.8b.jsonl'][:12],
+                            receipt['data']['inputs']['loop_review_sha256'][:12], receipt['data']['rows']),
+        'actual_training_updates': sum(learn[a]['actual_updates'] for a in arms),
+        'actual_training_tokens': sum(learn[a]['actual_supervised_tokens'] for a in arms),
+        'checkpoint_identity': 'the states of the three trainable arms under %s, a structural reading and not a candidate'
+                               % receipt['raw_evidence']['qualification'],
+        'actual_generation': 'token by token against the whole prefix on %d positions over %d rows an arm; the cost reading '
+                             'decoded %d tokens a row' % (readings['paths']['loop']['trained_state']['positions'],
+                                                          readings['paths']['loop']['trained_state']['rows'],
+                                                          cost['measured']['loop']['decode']['steps']),
+        'positive_findings': [
+            '%d of %d registered checks hold: %s' % (sum(checks.values()), len(checks), ', '.join(sorted(checks))),
+            'the window by the registered rule: layers %s (score %.3f); the state signal beside it would take the window '
+            'at layer %d and chooses nothing' % (window['layers'], window['score'], receipt['window']['by_state_signal']['start']),
+            'every arm answers the base before its first update, with and without a cache (difference 0.0); the base again '
+            'after the arms (difference %.1f)' % readings['cost']['base_again_after_the_arms']['max_abs'],
+            'the second visit holds %d cache entries against %d of the base, its keys and values as the hand recomputes them '
+            '(%.1f) and apart from the first visit; the incremental path equals the whole prefix on every position outside a near tie'
+            % (readings['visits']['loop']['entries'], readings['visits']['direct']['entries'],
+               readings['visits']['loop']['second'][0]['keys_against_the_hand']),
+            'the state learns: the loss of the first step %.3f, the mean of the last ten %.3f; the probe cross-entropy %.3f to %.3f'
+            % (learn['loop']['loss_first_step'], learn['loop']['loss_mean_last_10'],
+               learn['loop']['probe_cross_entropy']['0'], learn['loop']['probe_cross_entropy'][last]),
+            'the cost is bounded: decode %.3f, prefill %.3f and training memory %.3f times the base and the direct adapter'
+            % (cost['ratios_to_the_base']['loop']['decode'], cost['ratios_to_the_base']['loop']['prefill'],
+               cost['ratios_to_the_base']['loop']['training_memory']),
+            'save and reload reproduce the trained answers (difference %.1f)' % readings['reload']['loop']['max_abs']],
+        'negative_findings': [
+            'no translation quality was read: nothing ran on dev192 and the node makes no candidate',
+            'the first plan could not run and was registered again as v2 with the reason recorded; the first file stays',
+            'the tiny-model tests found two defects of the block before any GPU run: a shallow copy moved the attention index '
+            'of the physical layer, and the direct arm ran its layers twice'] + list(receipt['failures_and_resume_points'][:2]),
+        'root_cause': 'not a failure: the structure qualifies on the window the registered rule took; whether a second visit '
+                      'there helps a translation is the question of L02',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%.0f seconds on the V100 under the #27 lease for the qualification, peak %d MiB allocated; the '
+                          'selection batch ran before it' % (receipt['wall_seconds'], receipt['environment']['peak_allocated_mib']),
+        'reuse_value': 'scripts/r39_specialization/l01_loop/: l01_model.py installs the block (a second visit under the index '
+                       'of its layer plus the number of the layers, twins that share the weights), l01_qualify.py reads the '
+                       'six registered checks; L02 trains the same arms on the same window',
+        'next_action': receipt['failures_and_resume_points'][-1],
         'scope': receipt['scope'],
     }
 
@@ -784,7 +904,7 @@ def z01(receipt, attempts):
 
 
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
-           'K01': k01, 'K02': routed('K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B '
+           'K01': k01, 'L01': l01, 'K02': routed('K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B '
                                    'against its reference SFT on the same sources and updates'),
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
@@ -798,7 +918,7 @@ ATTEMPTS = {
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
-    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [], 'K01': [], 'K02': [], 'K03': [], 'L02': [],
+    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [], 'K01': [], 'L01': [], 'K02': [], 'K03': [], 'L02': [],
     'F02': [],
     'E02': [
         'the first two chains handed their command to the lease wrapper with the separator twice: every step ended in '
@@ -848,8 +968,11 @@ def emit(record):
     return '\n'.join(lines) + '\n'
 
 
-def write(node_id):
-    receipt = common.read_json(common.RESULTS / node_id / 'receipt.json')
+def write(node_id, receipt_name=None):
+    """The record over the receipt named, or over the one of the node that counts (the first round wrote receipt.json
+    and a node that ran again wrote another name beside it)."""
+    receipt = (common.read_json(common.RESULTS / node_id / receipt_name) if receipt_name else None) or \
+        common.current_receipt(node_id)[0]
     record = RECORDS[node_id](receipt, ATTEMPTS[node_id])
     path = common.RESULTS / node_id / 'experience' / (record['experiment_id'] + '.yaml')
     return record, path, common.write_new(path, emit(record).encode('utf-8'))
@@ -858,8 +981,9 @@ def write(node_id):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('node')
+    parser.add_argument('--receipt', help='the receipt file of the node to read (default: the one that counts)')
     args = parser.parse_args()
-    record, path, digest = write(args.node)
+    record, path, digest = write(args.node, args.receipt)
     print('%s %s %s' % (args.node, path.name, digest))
     return 0
 

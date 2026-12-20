@@ -89,7 +89,8 @@ def facts(node, value):
     if node == 'P01':
         return {'qualified_models': value['qualified_models']}
     if node == 'K01':
-        return {'missing_condition': value['missing_condition'], 'distillation_line': value['distillation_line']}
+        # the receipt of the first round names the condition that was missing; the one of the resume names what opened
+        return {k: value[k] for k in ('missing_condition', 'distillation_line') if k in value}
     if node == 'X01':
         return {'passed': value['passed'], 'new_qualification_closed': value['new_qualification_closed']}
     for key in ('failed_on', 'missing_condition', 'new_candidate', 'model18_ready', 'model7_ready', 'usable18', 'usable7',

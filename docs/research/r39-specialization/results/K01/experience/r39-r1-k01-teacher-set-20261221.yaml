@@ -1,0 +1,26 @@
+experiment_id: "r39-r1-k01-teacher-set-20261221"
+hypothesis: "复用获准历史多教师译文，另按需要对fit源句以原始K128与合格7B（可用时）生成。用参考事实过滤及统一评分；教师禁止接触评价。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the resume of Issue #152 (correction receipt #152/7893405830): the original 7B as the teacher and its candidates filtered by reading; the receipt of the first round is kept as results/K01/receipt.json (the receipt of the first round: BLOCKED by the choice of that batch, kept as it is, 5b367ab0a713)"
+code_commit: "3817fbaba8e5c9734fda22bf1a665c99e4d1b5cc"
+model_identity: "Hy-MT3-7B under hf7-nf4 (HUNYUAN_MT3_7B_HF_NF4_FLOAT16_COMPUTE_GPU), revision 769b1a2c00af445807aa1b623a43f21549b9feae, weights model-00001-of-00004.safetensors 329711b5f676, model-00002-of-00004.safetensors 2efc09e614e3, model-00003-of-00004.safetensors 047b53342c47, model-00004-of-00004.safetensors 9ce6de4cbb09; the failed adapter of F02 was not a teacher"
+data_identity: "the teacher_source manifest of the reviewed waves 705b805782e9; 176 accepted candidates over 4 sets, my-zh 92 and zh-my 84"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "greedy, the budget P01 registered, a source-only prompt (rerun.py K01); the teacher never saw a reference or an evaluation row; 233 candidates over 4 plans"
+positive_findings:
+  - "zh-my: 84 accepted of 121 candidates (0.694), the reference at 0.9453, weaker_than_reference, mean chrF++ against the reference 41.4"
+  - "my-zh: 92 accepted of 112 candidates (0.821), the reference at 0.8828, weaker_than_reference, mean chrF++ against the reference 29.6"
+  - "both directions hold a usable set: K01 passes and the distillation line opens"
+  - "the readers stood the teacher against the reference on 466 verdicts: equal 353, teacher_better 7, teacher_worse 106"
+  - "every rejection keeps its reason: zh-my semantic:completeness 1, semantic:completeness,entities 2, semantic:completeness,entities,meaning 1, semantic:completeness,entities,naturalness,polarity_roles 1, semantic:completeness,numbers_units 1, semantic:completeness,polarity_roles 1, semantic:entities 13, semantic:entities,meaning 5, semantic:entities,meaning,numbers_units 2, semantic:entities,naturalness 4, semantic:meaning,numbers_units 1, semantic:naturalness 1, semantic:numbers_units 4; my-zh semantic:completeness,entities 2, semantic:completeness,entities,meaning 1, semantic:completeness,meaning 2, semantic:entities 4, semantic:entities,meaning 4, semantic:entities,polarity_roles 1, semantic:meaning 3, semantic:meaning,polarity_roles 1, semantic:naturalness 2"
+negative_findings:
+  - "the teacher is the weaker translation in both directions by acceptance rate: zh-my 0.694 against 0.945; my-zh 0.821 against 0.883"
+  - "the acceptance rate of a wave is not that of the one before: set 1: zh-my 0.793, my-zh 0.931; set 2: zh-my 0.774, my-zh 0.839; set 3: zh-my 0.733, my-zh 0.679; set 4: zh-my 0.484, my-zh 0.833"
+  - "the first lease batch of wave01 failed before any generation: the transient unit of the lease does not inherit the environment of the shell, so the review manifest was missing; the batch is run through r39-env.sh since"
+root_cause: "not a failure of the node: K01 passes on the sets the readers bound; the standing of the teacher against the reference is read from the acceptance rates and named as it comes"
+remaining_uncertainty: "that the 7B translates better than the references on average: the standing is read direction by direction from the acceptance rates and is named as it comes; that training on the accepted candidates helps the 1.8B: K02 asks that against the same-source control"
+resource_usage: "7B NF4 greedy on the V100: about 14 minutes for 58 to 62 candidates; lease batches r39-r1-k01-w01-limit58-v2 (150 minutes at most), r39-r1-k01-wave02-limit62 (150 minutes at most), r39-r1-k01-wave03-limit58 (150 minutes at most), r39-r1-k01-wave04-limit55 (150 minutes at most)"
+reuse_value: "scripts/r39_specialization/k01_teacher/k01_review.py (the rule, the sheets, the binding of a set), rerun.py K01 (generation that resumes candidate by candidate under the lease), k01_resume.py (the receipt of the node from the sets)"
+next_action: "next entry: another review wave, another generation batch, another bound set; then K02 on the union of the sets"
+scope: "R39_DENSE_R1_K01_TEACHER_SET_FILTERED_BY_READING_NOT_A_TRAINING_QUALITY_RESULT"
