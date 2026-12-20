@@ -166,7 +166,7 @@ class WithTorch(unittest.TestCase):
         self.assertTrue(torch.allclose(model.weight.grad, other.weight.grad, atol=1e-6, rtol=1e-4))
         self.assertNotAlmostEqual(alike, pooled, places=4)
         with self.assertRaisesRegex(RuntimeError, 'without rows of a direction'):
-            f01_train.backward_step(Stub(), rows[:2], 0, 'cpu', 2, 'direction')
+            f01_train.backward_step(Stub(), rows[::2], 0, 'cpu', 2, 'direction')
         with self.assertRaisesRegex(RuntimeError, 'unknown loss weighting'):
             f01_train.backward_step(Stub(), rows, 0, 'cpu', 2, 'answers')
 
