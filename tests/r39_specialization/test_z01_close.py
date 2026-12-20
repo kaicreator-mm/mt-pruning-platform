@@ -66,9 +66,10 @@ class Close(unittest.TestCase):
         self.assertEqual((value['nodes']['Z01']['status'], value['nodes']['Z01']['receipt_sha256']), ('CLOSING', None))
         self.assertNotIn('Z01', value['not_reached'])
         self.assertEqual(value['not_reached'], [n for n in order if n != 'Z01' and not (REAL / n / 'receipt.json').is_file()])
-        for node in order:
+        for node in order:                                   # the closing node has no receipt in the tree of the test
             path = REAL / node / 'receipt.json'
-            self.assertEqual(value['nodes'][node]['receipt_sha256'], common.sha256_file(path) if path.is_file() else None, node)
+            expected = None if node == 'Z01' or not path.is_file() else common.sha256_file(path)
+            self.assertEqual(value['nodes'][node]['receipt_sha256'], expected, node)
         self.assertTrue(value['counts']['blocked_not_counted_as_passed'])
         self.assertIsNone(value['resources']['lease'])                # no history handed over: nothing is claimed
 

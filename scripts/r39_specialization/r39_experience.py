@@ -750,7 +750,7 @@ def z01(receipt, attempts):
     counts, lease = receipt['counts'], receipt['resources']['lease'] or {}
     return {
         'experiment_id': 'r39-r1-z01-closing-20261220',
-        'hypothesis': receipt['work'],
+        'hypothesis': common.node('Z01')['work'],
         'historical_basis': BASIS,
         'code_commit': receipt['code_commit'],
         'model_identity': 'P01 receipt %s; identity %s; qualified %s' % (
@@ -768,8 +768,14 @@ def z01(receipt, attempts):
                               for name, facts in receipt['negative_results'].items()],
         'root_cause': 'the round closes on what was reached; a blocked node is not counted as passed',
         'remaining_uncertainty': '; '.join(receipt['not_proven']),
-        'resource_usage': '%s hours under the #27 lease over %d batches; lease released at the close: %s' % (
-            lease.get('hours_under_the_lease'), len(lease.get('batches', [])), receipt['resources']['lease_27_released']),
+        'resource_usage': '%s hours under the #27 lease over %d batches (%s); %d batches were released under five seconds, '
+                          'units that did not start among them, and are listed apart; %d acquisitions waited on a busy lease; '
+                          'lease released at the close: %s' % (
+            lease.get('hours_under_the_lease'), len(lease.get('batches', [])),
+            '; '.join('%s %d batches, %.1f minutes' % (node, v['batches'], v['wall_ms'] / 60000)
+                      for node, v in sorted(lease.get('by_node', {}).items())),
+            (lease.get('under_five_seconds') or {}).get('count', 0), lease.get('acquire_refused', 0),
+            receipt['resources']['lease_27_released']),
         'reuse_value': 'scripts/r39_specialization/z01_close/z01_node.py closes the round from the receipts and the '
                        'lease history, node by node, and lists what was not reached',
         'next_action': '; '.join('%s: %s' % (name, text) for name, text in receipt['next_round'].items()),
