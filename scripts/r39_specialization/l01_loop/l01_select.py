@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NODES = HERE.parent
-for _p in (NODES, NODES / 'p01_baseline'):
+for _p in (NODES, NODES / 'p01_baseline', HERE):            # -I does not add the directory of the script
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
