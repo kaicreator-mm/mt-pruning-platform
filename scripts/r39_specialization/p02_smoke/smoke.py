@@ -260,7 +260,7 @@ def exercise(arm, loader, pad, rows, out, device='cuda'):
         'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['p02_smoke/smoke.py']), 'host': common.host_facts(),
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
-                        'bf16_supported': bool(torch.cuda.is_bf16_supported()) if on_gpu else None,
+                        'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
                         'quantization': spec['quantization'], 'load_seconds': load_seconds,
                         'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None,
                         'attention_modules_wrapped': len(modules),
