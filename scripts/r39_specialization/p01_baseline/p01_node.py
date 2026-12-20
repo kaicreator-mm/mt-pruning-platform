@@ -129,7 +129,7 @@ def run(out_name='receipt.json', arms=None):
             data = records.read_bytes()
             if common.sha(data) != receipt['records']['sha256']:
                 raise RuntimeError('the stored rows of %s are not what its receipt hashed' % arm)
-            receipt['tables'] = p01_scores.tables(common.read_jsonl(records))
+            receipt['tables'] = p01_scores.tables(common.read_json(records))
     models = {model: model_report(model, identity, {arm: r for arm, r in receipts.items() if arm in HF_ARMS[model]}, before)
               for model in HF_ARMS}
     qualified = sorted(model for model, report in models.items() if report['qualified'])

@@ -163,6 +163,31 @@ class Node(unittest.TestCase):
         tmp.cleanup()
 
 
+    def test_the_tables_are_read_again_from_the_stored_rows_when_they_are_at_hand(self):
+        tmp = tempfile.TemporaryDirectory()
+        original = common.RESULTS
+        common.RESULTS = Path(tmp.name) / 'results'
+        try:
+            common.write_new(common.RESULTS / 'P01' / 'budget.json', {'status': 'REGISTERED_BEFORE_GENERATION', 'recorded_at': 'x',
+                                                                     'code_commit': 'y', 'rule': 'z'})
+            common.write_new(common.RESULTS / 'P01' / 'identity.json', dict(identity_of('hy-mt3-1.8b'), models={
+                **identity_of('hy-mt3-1.8b')['models'],
+                'hy-mt3-7b': dict(identity_of('hy-mt3-1.8b')['models']['hy-mt3-1.8b'], weights_status='NOT_VERIFIED')}))
+            data = common.canonical([record('k%d' % n, direction=common.DIRECTIONS[n % 2]) for n in range(4)]) + b'\n'
+            (Path(tmp.name) / 'records.json').write_bytes(data)
+            run18 = run_of('hf18-fp16')
+            run18['budget']['sha256'] = common.sha256_file(common.RESULTS / 'P01' / 'budget.json')
+            run18['records'] = {'location': tmp.name, 'sha256': common.sha(data)}
+            common.write_new(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json', run18)
+            value, _ = p01_node.run('receipt.json', ['hf18-fp16'])
+        finally:
+            common.RESULTS = original
+        # the tables come from the four stored rows, not from the panel count of the worker receipt
+        self.assertIn('baseline_recorded_in_both_directions', value['models']['hy-mt3-1.8b']['failed_checks'])
+        self.assertEqual(value['arms']['hf18-fp16']['rows'], 192)
+        tmp.cleanup()
+
+
 class Identity(unittest.TestCase):
     def test_a_file_against_its_pin(self):
         tmp = tempfile.TemporaryDirectory()
