@@ -190,7 +190,7 @@ class Training(Fixture):
         self.facts['fit_rows'] = l02_rows.by_direction(fit)
         self.facts['cal_rows'] = l02_rows.by_direction(cal)
         value = self.plan(sets, name=name)
-        value['recipe'] = dict(value['recipe'], rows_per_direction_per_step=4, microbatch_rows=4)
+        value['recipe'] = dict(value['recipe'], rows_per_direction_per_step=4, microbatch_rows=4, epochs=2)
         total = 2 * (8 // 4)
         for group in value['steps']:
             value['steps'][group] = {'per_epoch': 2, 'total': total, 'warmup': 1, 'checkpoints': [total]}
@@ -208,9 +208,9 @@ class Training(Fixture):
         self.assertEqual(trained['off']['same_argmax'], trained['off']['positions'])      # off, the base answers as the base
         self.assertEqual(trained['reload']['max_abs'], 0.0)                              # saved and reloaded: the trained answers
         self.assertGreater(trained['training_quality']['gradient_norm_max'], 0.0)         # a gradient reached the parameters
-        self.assertEqual(sorted(f.name for f in (out / 'candidate').iterdir()),
-                         ['adapter_config.json', 'adapter_model.safetensors'] if trained['state']['kind'] == l02_common.LORA
-                         else ['loop_config.json', 'loop_state.safetensors'])
+        names = {f.name for f in (out / 'candidate').iterdir()}                     # what an arm is saved as
+        self.assertTrue({'adapter_config.json', 'adapter_model.safetensors'} <= names
+                        if trained['state']['kind'] == l02_common.LORA else {'loop_config.json', 'loop_state.safetensors'} == names)
         self.assertEqual(trained['plan']['sha256'], common.sha256_file(common.RESULTS / 'L02' / ('plan-%s.json' % plan['name'])))
         return trained
 

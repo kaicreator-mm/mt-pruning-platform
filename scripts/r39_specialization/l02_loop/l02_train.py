@@ -157,7 +157,8 @@ def train(arm, rows, steps, cal, plan, out, window, pad=None, device=None, loade
                         'peak_allocated_mib': (torch.cuda.max_memory_allocated() >> 20) if on_gpu else None},
         'recipe': recipe, 'window': {'start': window[0], 'size': window[1]},
         'state': {'kind': spec['kind'], 'path': str(out / 'candidate'), 'files': files(out / 'candidate')},
-        'modules_wrapped': (len(plan['recipe']['modules']) * plan['structure']['layers']) if block is None else window[1],
+        'modules_wrapped': (len(plan['recipe']['modules']) * plan['structure']['layers'])
+                          if spec['kind'] == l02_common.LORA else window[1],
         'trainable_parameters': trainable,
         'data': {'inputs': plan['data']['inputs'], 'rows_trained_on': len({r['id'] for step in steps for r in step}),
                  'steps': total, 'tokens_seen': sum(e['tokens'] for e in log),
