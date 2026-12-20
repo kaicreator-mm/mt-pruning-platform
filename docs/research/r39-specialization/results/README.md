@@ -14,6 +14,7 @@ independent quality qualification.
 | Node | Status | Artifact | Code commit | Run |
 |---|---|---|---|---|
 | R00 | PASS | [R00/receipt.json](R00/receipt.json) | `287c9469` | V100, 2026-12-20 10:18Z |
+| D01 | PASS | [D01/receipt.json](D01/receipt.json) | `49ea1592` | V100, 2026-12-20 10:34Z |
 
 ## R00 — binding
 
@@ -29,3 +30,37 @@ Two earlier attempts are kept as they were written, both `BLOCKED`:
   remote tips were read.
 - `attempt-2-blocked-5886dbdf.json` — every reading held except one: the node counted its own two
   preparation units (weights and environment, no GPU and no lease) as a conflicting wave.
+
+## D01 — recovery of the historical data
+
+Every file the inventory lists was hashed where it was copied from its Drive directory (each
+directory read by id) and compared with the sha256 the inventory recorded; the Drive id of the file
+was compared with the id the inventory lists. Then the manifest of each batch was read against its
+shards, the rows of each track were flattened to the items a later node addresses by id, the review
+chains v2, v3 and v3.1 were applied by id, and the mechanical checks ran.
+
+| | zh-my | my-zh | note |
+|---|---:|---:|---|
+| FT qualified candidates | 1660 | 1706 | 89 more stay isolated as uncertain (92 self-flagged, 3 lifted by a review); 45 are isolated because the two sides disagree on digits |
+| E2 examples qualified | 1797 | 1800 | 3 stay uncertain by a v3 patch |
+| E3 cases that are pairs | 200 | 200 | 400 more carry a gating label and no translation (181 ABSTAIN, 199 REJECT, 20 ACCEPT) |
+| L variants qualified | 400 | 400 | 400 groups, each kept whole |
+| E1 documents | 3500 | — | all 12195 candidate spans occur in their text |
+| E4 dictionary | 1140 | — | the entities whose Chinese name is verified; 28860 unverified names are not in it |
+
+Identity of the 145 listings: 136 verified, 6 verified under another name (the five E4-005 files
+as they were fixed, one of them listed twice), 1 reconstructed from its two parts (E4-004
+`aliases-004`, missing from the Drive as one file; the joined bytes hash to the listed sha256),
+1 mismatch (`E4/aliases-003.jsonl`, 8006261 bytes listed against 7465667 on the Drive: identity
+still unresolved, as the inventory said) and 1 missing (`E4/translation-examples-005.jsonl` as the
+original manifest lists it). Every FT, E1, E2, E3, L and review file is verified. All three review
+manifests record `training_admission_claimed: false`.
+
+The effective records (with the text) are written once on the V100 under
+`/home/cc/.cache/mt-pruning/r39-r1-data/d01-v2/`; the receipt holds their sha256 and row counts.
+
+`attempt-1-e3-cases-misclassified-f9bec121.json` is the first run, kept as written: it read the
+400 E3 cases without a translation as failed pairs.
+
+What D01 does not establish: the fidelity of any pair. The reviews are generated; a qualified
+candidate is structurally sound and carries no recorded doubt.
