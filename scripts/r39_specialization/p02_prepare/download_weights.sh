@@ -17,20 +17,25 @@ PARALLEL=${PARALLEL:-3}
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
 fetch() {   # REPO REVISION PATH DEST_DIR
-  local repo=$1 rev=$2 path=$3 dest=$4 url name part rc
+  local repo=$1 rev=$2 path=$3 dest=$4 url name part rc attempt=0
   url="https://huggingface.co/$repo/resolve/$rev/$path"
   name=$(basename "$path")
   if [ -e "$dest/$name" ]; then log "already present: $path"; return 0; fi
   part="$dest/.$name.part"
-  curl -sS -L --fail --retry 8 --retry-delay 15 --retry-all-errors -C - --limit-rate "$LIMIT" \
-    -o "$part" "$url"
-  rc=$?
-  [ "$rc" -eq 0 ] || { log "curl failed rc=$rc: $path"; return 1; }
+  # One connection per call. A retry inside one curl process starts the file over, and the hub reset
+  # the connection every ten to twenty minutes: nine resets put every 7B shard back to zero. A new
+  # call continues from what is on disk.
+  until curl -sS -L --fail -C - --limit-rate "$LIMIT" -o "$part" "$url"; do
+    rc=$?
+    attempt=$((attempt + 1))
+    if [ "$attempt" -ge 400 ]; then log "curl failed rc=$rc on attempt $attempt: $path"; return 1; fi
+    log "curl rc=$rc on $path (attempt $attempt); resuming from $(stat -c %s "$part" 2>/dev/null || echo 0) bytes"
+    sleep 15
+  done
   mv "$part" "$dest/$name"
-  log "fetched $path ($(stat -c %s "$dest/$name") bytes)"
+  log "fetched $path ($(stat -c %s "$dest/$name") bytes) after $attempt resumed connections"
 }
 
-[ -e "$BASE" ] && { log "$BASE exists; not repeated"; exit 3; }
 mkdir -p "$BASE/hy-mt3-1.8b" "$BASE/hy-mt3-7b" "$OPS"
 
 REV18=3e6f986e50bc409f31168973183bf653b236174d
