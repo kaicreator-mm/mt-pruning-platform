@@ -1,7 +1,7 @@
 """R39-DENSE-R1: the experience record of a node, in the seventeen fields every batch of the project
 keeps, written from the receipts so that no number is copied by hand.
 
-  python -I -B scripts/r39_specialization/experience.py NODE
+  python -I -B scripts/r39_specialization/r39_experience.py NODE
 
 Writes docs/research/r39-specialization/results/NODE/experience/<id>.yaml, once.
 """

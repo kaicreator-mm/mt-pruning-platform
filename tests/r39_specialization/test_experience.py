@@ -11,7 +11,7 @@ for _p in (HERE.parents[1], HERE.parents[1] / 'scripts' / 'r39_specialization'):
         sys.path.insert(0, str(_p))
 
 import common  # noqa: E402
-import experience  # noqa: E402
+import r39_experience as experience  # noqa: E402
 
 
 class Records(unittest.TestCase):
