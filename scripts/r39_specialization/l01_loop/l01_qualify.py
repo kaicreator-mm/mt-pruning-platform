@@ -232,7 +232,7 @@ def release():
     torch.cuda.empty_cache()
 
 
-def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', rehearsal=False, steps_at_most=None):
     import torch
     from transformers import AutoTokenizer
     out = Path(out)
@@ -241,8 +241,12 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
     plan = common.read_json(plan_file)
     if plan.get('status') != 'REGISTERED_BEFORE_TRAINING' or plan.get('node') != l01_common.NODE:
         raise RuntimeError('the plan is not registered')
-    if common.code_sha256(l01_common.CODE) != plan['code_sha256']:
+    if common.code_sha256(l01_common.CODE) != plan['code_sha256'] and not rehearsal:
         raise RuntimeError('the code is not the code of the plan')
+    if rehearsal:                                             # a rehearsal: the path with few steps, for nothing
+        plan['recipe']['steps'] = steps_at_most or 4
+        plan['recipe']['watch_at'] = (0, plan['recipe']['steps'])
+        plan['steps']['warmup'] = 1
     code = {'code_commit': common.git('rev-parse', 'HEAD'),        # read before anything runs: what the receipt names is what ran
             'code_sha256': common.code_sha256(CODE)}
     rows, facts = l01_common.loop_rows(data_root)
@@ -300,7 +304,7 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
         release()
         arms[arm] = facts_of_arm
     value = {
-        'node': l01_common.NODE, 'part': 'structure_qualification', 'status': 'READ', 'recorded_at': common.now(),
+        'node': l01_common.NODE, 'part': 'structure_qualification', 'status': 'REHEARSAL' if rehearsal else 'READ', 'recorded_at': common.now(),
         'operator': p01_budget.OPERATOR, 'code_commit': code['code_commit'], 'code_sha256': code['code_sha256'],
         'host': common.host_facts(),
         'plan': {'file': str(plan_file), 'sha256': common.sha256_file(plan_file)}, 'window': plan['window']['layers'],
@@ -315,7 +319,8 @@ def run(plan_file, out, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
                  'decode_steps': DECODE_STEPS, 'identity_checked': identity['revision']},
         'arms': arms, 'base_again_after_the_arms': p02_path.compare(answer(base, probe_batch), reference),
         'wall_seconds': time.perf_counter() - started,
-        'scope': 'R39_DENSE_R1_L01_STRUCTURE_READ_NOT_A_QUALITY_RESULT',
+        'scope': ('R39_DENSE_R1_L01_STRUCTURE_REHEARSAL_NOT_A_RECEIPT' if rehearsal else
+                  'R39_DENSE_R1_L01_STRUCTURE_READ_NOT_A_QUALITY_RESULT'),
     }
     common.write_new(out / 'qualification.json', value)
     return value
@@ -326,8 +331,10 @@ def main():
     cli.add_argument('--plan', required=True, type=Path)
     cli.add_argument('--out', required=True, type=Path)
     cli.add_argument('--data-root', type=Path, default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    cli.add_argument('--rehearsal', action='store_true', help='the path with a few steps, for nothing: not a reading')
+    cli.add_argument('--steps', type=int, help='with --rehearsal: the steps an arm takes')
     args = cli.parse_args()
-    value = run(args.plan, args.out, args.data_root)
+    value = run(args.plan, args.out, args.data_root, args.rehearsal, args.steps)
     print(json.dumps({'node': value['node'], 'status': value['status'], 'window': value['window'],
                       'arms': {arm: {'start': facts['start']['max_abs'], 'reload_max_abs': facts.get('reload', {}).get('max_abs')}
                                for arm, facts in value['arms'].items()},

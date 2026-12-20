@@ -33,7 +33,7 @@ FORMULAS = {
 }
 
 
-def build(signals, data_root, base=None):
+def build(signals, data_root, base=None, name='qualification', after=None):
     directory = Path(signals)
     value = common.read_json(directory / 'signals.json')
     if value.get('status') != 'SELECTED' or value.get('node') != l01_common.NODE:
@@ -63,7 +63,7 @@ def build(signals, data_root, base=None):
                   loss='the mean over the two directions of the token-mean cross-entropy of the direction over the '
                        'translation and the end token; every step holds both directions in equal numbers')
     return {
-        'node': l01_common.NODE, 'part': 'structure_plan', 'name': 'qualification', 'status': 'REGISTERED_BEFORE_TRAINING',
+        'node': l01_common.NODE, 'part': 'structure_plan', 'name': name, 'status': 'REGISTERED_BEFORE_TRAINING',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(l01_common.CODE), 'host': common.host_facts(),
         'model': l01_common.MODEL, 'runtime_arm': l01_common.ARM, 'revision': value['revision'],
@@ -94,6 +94,7 @@ def build(signals, data_root, base=None):
                        'near_tie_margin': l01_common.MARGIN, 'decoder_cost': l01_common.DECODER_COST,
                        'prefill_cost': l01_common.PREFILL_COST, 'memory_cost': l01_common.MEMORY_COST},
         'handoff_plan': handoff,
+        'registered_after': after,
         'meaning': 'PASS qualifies the structure: nothing here says a Looped model translates better; L02 asks that',
         'scope': 'R39_DENSE_R1_L01_STRUCTURE_PLAN_REGISTERED_BEFORE_TRAINING',
     }
@@ -103,9 +104,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('--signals', required=True, type=Path)
     cli.add_argument('--base', type=Path, help='the plan rerun.py L01 wrote at the handoff')
+    cli.add_argument('--name', default='qualification', help='the name of the plan file')
+    cli.add_argument('--after', help='why this plan was registered after the ones before it')
     cli.add_argument('--data-root', type=Path, default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = cli.parse_args()
-    value = build(args.signals, args.data_root, args.base)
+    value = build(args.signals, args.data_root, args.base, args.name, args.after)
     digest = common.write_new(common.RESULTS / l01_common.NODE / ('plan-%s.json' % value['name']), value)
     print(json.dumps({'node': value['node'], 'status': value['status'], 'window': value['window']['layers'],
                       'rows': value['data']['rows'], 'steps': value['steps'], 'sha256': digest}, ensure_ascii=False))
