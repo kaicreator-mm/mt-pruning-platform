@@ -158,7 +158,7 @@ if torch is not None:
         """A causal model of the form the memory and the adapter expect: an embedding, layers with a query
         projection, a head; the loss over the labels."""
 
-        def __init__(self, vocab=400, hidden=16, layers=2):
+        def __init__(self, vocab=1024, hidden=16, layers=2):
             super().__init__()
             from types import SimpleNamespace
             self.config = SimpleNamespace(use_cache=True, vocab_size=vocab, hidden_size=hidden, _attn_implementation='eager')
@@ -179,6 +179,9 @@ if torch is not None:
 
         def enable_input_require_grads(self):
             return None
+
+        def prepare_inputs_for_generation(self, input_ids, attention_mask=None, **kwargs):
+            return {'input_ids': input_ids, 'attention_mask': attention_mask}
 
         def forward(self, input_ids, attention_mask=None, labels=None, **kwargs):
             from types import SimpleNamespace

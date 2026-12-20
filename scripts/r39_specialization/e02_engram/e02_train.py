@@ -153,8 +153,8 @@ def functional(model, rows, pad, device, keys, stage, hit_facts, log=()):
 
 def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', loader=None, pad=None, device=None,
           rows=None, sources=None, tokenizer=None, segment=None, hidden=e02_memory.HIDDEN, dim=e02_memory.DIM,
-          address=None):
-    """One run of one arm of the registered plan."""
+          address=None, limit_steps=None):
+    """One run of one arm of the registered plan; with `limit_steps` the first steps only, a smoke that is not evidence."""
     import torch
     out = Path(out)
     if arm not in ARMS:
@@ -168,8 +168,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
         rows, facts = f01_train.sft_rows(data_root, e02_memory.MODEL)
         if facts != plan['data']['inputs']:
             raise RuntimeError('the dataset is not the one the plan registered')
-    steps = f01_train.steps_of(rows, recipe)
-    if len(steps) != plan['steps']['total']:
+    steps = f01_train.steps_of(rows, recipe)[:limit_steps or None]
+    if not limit_steps and len(steps) != plan['steps']['total']:
         raise RuntimeError('%d steps against the %d the plan registered' % (len(steps), plan['steps']['total']))
     keys, tables = address or e02_memory.address(common.read_json(common.RESULTS / 'E01' / 'fit.json'), plan['index']['raw_dir'])
     if e02_memory.address_facts(keys)['sha256'] != plan['index']['address']['sha256']:
@@ -224,7 +224,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     gates = functional(model, rows, pad, device, keys, 'start', hit_facts)
     optimizer = torch.optim.AdamW(parameters, lr=recipe['lr'], weight_decay=recipe['weight_decay'])
     warmup, total = plan['steps']['warmup'], plan['steps']['total']
-    checkpoints, log = set(plan['steps']['checkpoints']), []
+    checkpoints, log = ({len(steps)} if limit_steps else set(plan['steps']['checkpoints'])), []
     (out / 'checkpoints').mkdir(mode=0o700, parents=True)
     before = cal_reading(model, cal, pad, device)
     readings = [dict(before, step=0)]
@@ -304,7 +304,8 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     first, last = log[0]['loss'], sum(e['loss'] for e in log[-10:]) / len(log[-10:])
     value = {
         'node': NODE, 'part': 'engram_training', 'arm': arm, 'model': e02_memory.MODEL, 'runtime_arm': e02_memory.ARM,
-        'status': 'TRAINED', 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
+        'status': 'SMOKE' if limit_steps else 'TRAINED', 'smoke': bool(limit_steps),
+        'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
         'code_commit': code['code_commit'], 'code_sha256': code['code_sha256'], 'host': common.host_facts(),
         'plan': {'file': 'plan.json', 'sha256': common.sha256_file(common.RESULTS / NODE / 'plan.json')},
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
@@ -331,7 +332,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
                        **{g['name']: g['ok'] for g in gates}),
         'actual_training_updates': total, 'actual_training_tokens': sum(e['supervised_tokens'] for e in log),
         'wall_seconds': time.perf_counter() - started, 'log': log,
-        'scope': 'R39_DENSE_R1_E02_ENGRAM_TRAINING_NOT_A_QUALITY_RESULT',
+        'scope': 'R39_DENSE_R1_E02_ENGRAM_TRAINING_%s' % ('SMOKE_NOT_EVIDENCE' if limit_steps else 'NOT_A_QUALITY_RESULT'),
     }
     common.write_new(out / 'train_receipt.json', value)
     return value
@@ -342,11 +343,12 @@ def main():
     parser.add_argument('--arm', choices=ARMS, required=True)
     parser.add_argument('--out', required=True)
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    parser.add_argument('--limit-steps', type=int, help='the first steps only: a smoke on the real model, not evidence')
     args = parser.parse_args()
     plan = common.read_json(common.RESULTS / NODE / 'plan.json')
     if plan['status'] != 'REGISTERED_BEFORE_TRAINING':
         raise SystemExit('the plan of E02 is not registered')
-    value = train(args.arm, args.out, plan, args.data_root)
+    value = train(args.arm, args.out, plan, args.data_root, limit_steps=args.limit_steps)
     print(json.dumps({k: value[k] for k in ('arm', 'status', 'checks', 'functional_failed', 'selected',
                                             'training_quality', 'wall_seconds')}, ensure_ascii=False))
     return 0
