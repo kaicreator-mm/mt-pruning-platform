@@ -100,6 +100,7 @@ class Receipt(unittest.TestCase):
 
     def test_the_node_passes_when_a_cell_is_verified(self):
         fit = {'registration': {'gate': {'coverage': 0.05}}, 'code_commit': 'a' * 40, 'written_at_utc': 'x',
+               'tokenizer': {'tokenizer_json_sha256': 'c' * 64}, 'raw_dir': '/tmp/e01-raw', 'rows_sha256': 'd' * 64,
                'directions': {d: {'fit_rows': 10, 'cal_rows': 5, 'families': {'token': {'extracted_keys': 3, 'keys_with_support': 2,
                                                                                          'template_keys_removed': 1, 'collision_keys': 1,
                                                                                          'chosen': {}, 'closed_on_cal': False}}}
@@ -116,6 +117,7 @@ class Receipt(unittest.TestCase):
         self.assertEqual(len(digest), 64)
         self.assertEqual(value['open_directions_read_from'], 'the verified cells, as coverage.json lists them')
         self.assertEqual(json.loads(json.dumps(value))['verified'], ['zh-my token'])
+        self.assertEqual((value['index']['tokenizer']['tokenizer_json_sha256'], value['index']['raw_dir']), ('c' * 64, '/tmp/e01-raw'))
         self.assertEqual(value['conflict_rejection_reading'], ['zh-my token: no match on the 0 pairs'])
         self.assertEqual(e01_coverage.conflict_reading({'my-zh': {'token': {'pairs': 4, 'candidates': 10, 'collision_candidates': 6,
                                                                           'collision_occurrence_rate': 0.5, 'clean_occurrence_rate': 0.25}}}),
@@ -129,6 +131,7 @@ class Receipt(unittest.TestCase):
                   'cells': {'zh-my': {'token': cell('E01_GAIN_VERIFIED')}, 'my-zh': {'token': cell('E01_NO_GAIN_ON_DEV_PROBE')}},
                   'checks': [], 'checks_failed': []}
         fit = {'registration': {'gate': {}}, 'code_commit': 'a' * 40, 'written_at_utc': 'x',
+               'tokenizer': {'tokenizer_json_sha256': 'c' * 64}, 'raw_dir': '/tmp/e01-raw', 'rows_sha256': 'd' * 64,
                'directions': {d: {'fit_rows': 1, 'cal_rows': 1, 'families': {}} for d in common.DIRECTIONS}}
         value, _ = self.write_and_run(fit, record)
         self.assertEqual((value['status'], value['open_directions'], value['closed_directions']), ('PASS', ['zh-my'], ['my-zh']))

@@ -355,6 +355,7 @@ def run(out_name='receipt.json'):
                             **{name: common.sha256_file(REPO / name) for name in R8_CODE}),
         'host': common.host_facts(),
         'index': {'tracks': list(TRACKS), 'model_tokens': 'the tokenizer of the 1.8B', 'registration': fit_report['registration'],
+                  'tokenizer': fit_report['tokenizer'], 'raw_dir': fit_report['raw_dir'], 'rows_sha256': fit_report['rows_sha256'],
                   'fit': {'file': 'fit.json', 'sha256': common.sha256_file(common.RESULTS / NODE / 'fit.json'),
                           'code_commit': fit_report['code_commit'], 'written_at': fit_report['written_at_utc'],
                           'committed_before_the_reading': committed_before(common.RESULTS / NODE / 'fit.json',

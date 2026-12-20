@@ -436,13 +436,88 @@ def f01(receipt, attempts):
                       'teacher set K01 could not produce in this round')
 
 
-RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01}
+def e01(receipt, attempts):
+    cells, index, rows, fit = receipt['cells'], receipt['index'], receipt['index']['rows'], receipt['index']['fit']
+
+    def cell(direction, kind):
+        c = cells[direction][kind]
+        interval = c['interval']
+        return ('%s %s: %d entries (support %d, dominance %.2f, occurrence %.2f), %.1f percent of the source units, '
+                'occurrence %.3f against %.3f from an unrelated source and %.3f from a shuffled memory, advantage '
+                '%+.3f in [%+.3f, %+.3f], %d of %d dev_probe rows with a match' % (
+                    direction, kind, c['entries'], c['support'], c['dominance'], c['occurrence'], 100 * c['source_coverage'],
+                    c['occurrence_rate'], c['unrelated_rate'], c['shuffled_rate'], c['advantage'], interval['lower'],
+                    interval['upper'], c['sentences_with_candidates'], rows[direction]['dev_probe']))
+
+    verified = ['%s %s' % (d, k) for d in common.DIRECTIONS for k in cells[d] if cells[d][k]['verdict'] == 'E01_GAIN_VERIFIED']
+    conflict = []
+    for direction, kinds in sorted(receipt['conflict_rejection'].items()):
+        for kind, read in kinds.items():
+            if read['collision_candidates']:
+                conflict.append('%s %s: %d of the %d matches on the pairs of B3 are keys with a second sense; they hit '
+                                 '%.3f, the others %.3f (%s)' % (
+                                     direction, kind, read['collision_candidates'], read['candidates'],
+                                     read['collision_occurrence_rate'], read['clean_occurrence_rate'],
+                                     'lower' if read['collision_occurrence_rate'] < read['clean_occurrence_rate'] else 'not lower'))
+    lower = sum(1 for direction, kinds in receipt['conflict_rejection'].items() for read in kinds.values()
+                if read['collision_candidates'] and read['collision_occurrence_rate'] < read['clean_occurrence_rate'])
+    with_collisions = sum(1 for kinds in receipt['conflict_rejection'].values() for r in kinds.values() if r['collision_candidates'])
+    return {
+        'experiment_id': 'r39-r1-e01-memory-20261220',
+        'hypothesis': 'An index built from the fit pairs of D03 on the tracks B1, E2, E3 and B6 retrieves a phrase the '
+                      'reference contains, on unseen families, more often than an unrelated source does, in at least one '
+                      'key family and direction, over the coverage line of 5 percent that R8 N01 inherited',
+        'historical_basis': BASIS + '; the reading of R8 N01: fit 088a48c4ff46, coverage fb00a6335b9b, no gain, every '
+                            'open cell under the coverage line, the memory branch closed there with a larger fit corpus '
+                            'as its condition',
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'no model run; the model tokens are those of the tokenizer of Hy-MT3-1.8B (tokenizer.json %s)'
+                          % index['tokenizer']['tokenizer_json_sha256'][:12],
+        'data_identity': 'D03 rows %s; the assignment of the pairs to fit, cal and dev_probe %s; fit %s, cal %s, '
+                         'dev_probe %s; the disambiguation pairs of B3, 60 a direction, read apart'
+                         % (index['rows_sha256'][:12], fit['splits_sha256'][:12], pair({d: rows[d]['fit'] for d in common.DIRECTIONS}),
+                            pair({d: rows[d]['cal'] for d in common.DIRECTIONS}), pair({d: rows[d]['dev_probe'] for d in common.DIRECTIONS})),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none trained; the frozen tables of the six cells by their hashes in fit.json %s; the raw '
+                               'tables stay on the V100 under %s and are not in the repository'
+                               % (fit['sha256'][:12], index['raw_dir']),
+        'actual_generation': 'none',
+        'positive_findings': [cell(v.split(' ')[0], v.split(' ')[1]) for v in verified] + [
+            'the grid point of each cell was frozen on the cal rows and committed (%s) before any dev_probe row was read; '
+            'the reading rebuilt the frozen tables from the fit rows and matched their hashes'
+            % fit['code_commit'][:8],
+            'the coverage is counted over the source units of every dev_probe row, not over the rows with a match: '
+            '%s percent' % ', '.join('%.1f %s' % (100 * cells[d][k]['source_coverage'], v) for v in verified
+                                    for d, k in [v.split(' ')])],
+        'negative_findings': [
+            'my-zh grapheme closed on cal: 2 entries, %.2f percent of the source units, %d rows with a match'
+            % (100 * cells['my-zh']['grapheme']['source_coverage'], cells['my-zh']['grapheme']['sentences_with_candidates'])]
+            + conflict + [
+            'keys with a second supported sense hit lower than single-sense keys in %d of the %d cells with such keys on '
+            'the pairs of B3: this reading does not show that a collision marks the unreliable match, so refusing every '
+            'collision would not be a rejection of the wrong matches' % (lower, with_collisions),
+            'coverage.json lists the verified cells under open_directions (the first probe wrote them there); the receipt '
+            'derives the directions from the cells and the reading was not repeated'],
+        'root_cause': 'not a failure; the first probe wrote the names of the cells where the receipt wants the directions',
+        'remaining_uncertainty': '; '.join(receipt['not_proven'] + receipt['deviations_from_r8']),
+        'resource_usage': 'CPU on the V100: the fit phase about 20 seconds, the reading about 10 seconds; no GPU, no lease; '
+                          'raw keys and phrases stay on the V100',
+        'reuse_value': 'scripts/r39_specialization/e01_memory/e01_coverage.py builds an index from the pairs of D03 with the '
+                       'reading of R8 N01 unchanged, freezes one grid point a cell on cal, and reads dev_probe once against '
+                       'the committed tables',
+        'next_action': 'both directions are open to a trainable memory (E02); the pairs of B3 give E02 its reading of '
+                       'conflicts, and the fit corpus of 1761 and 1783 pairs is what a larger table would be sized from',
+        'scope': receipt['scope'],
+    }
+
+
+RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01}
 ATTEMPTS = {
     'R00': ['attempt-1-blocked-90117549.json', 'attempt-2-blocked-5886dbdf.json'],
     'D01': ['attempt-1-e3-cases-misclassified-f9bec121.json'],
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
-    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [],
+    'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [],
 }
 
 
