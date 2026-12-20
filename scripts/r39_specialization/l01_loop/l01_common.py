@@ -81,7 +81,7 @@ def loop_rows(data_root):
         rows.append({'id': row['id'], 'track': row['track'], 'role': row['role'], 'direction': row['direction'],
                      'family': row['family'], 'group': row['group'],
                      'input_ids': prompt + response, 'labels': [-100] * len(prompt) + list(response),
-                     'length': len(prompt) + len(response)})
+                     'prompt': len(prompt), 'length': len(prompt) + len(response)})
     if {row['direction'] for row in rows} != set(common.DIRECTIONS):
         raise RuntimeError('both directions require admitted loop fit rows')
     return rows, facts
