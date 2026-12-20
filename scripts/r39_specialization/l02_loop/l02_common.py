@@ -80,8 +80,14 @@ RULE = {
 GATE = dict(f01_plan.GATE)             # the gate of F01 as it was registered; nothing here lowers or raises it
 
 
-def trainable_count(kind, hidden, layers, recipe):
-    """The trainable parameters of an arm, counted from the model's dimensions."""
+def trainable_count(kind, hidden, layers, recipe, attention=None):
+    """The trainable parameters of an arm, counted from the model's dimensions. LoRA holds A (r by the input of the
+    projection) and B (the output by r) on every projection of every layer; the query, key and value projections read
+    the hidden state, the query projection and the output projection are as wide as the attention (the heads times
+    the head size), and the key and value projections end in the key/value heads, which are fewer under grouped
+    queries. The Loop block is two square matrices of the hidden size."""
     if kind == LORA:
-        return layers * len(recipe['modules']) * 2 * hidden * recipe['lora']['r']
+        width = hidden if attention is None else attention['heads'] * attention['head_dim']
+        key_value = hidden if attention is None else attention['key_value_heads'] * attention['head_dim']
+        return layers * recipe['lora']['r'] * (4 * hidden + 2 * width + 2 * key_value)
     return 2 * hidden * hidden

@@ -138,7 +138,8 @@ def train(arm, rows, steps, cal, plan, out, window, pad=None, device=None, loade
     if spec['kind'] == l02_common.LORA:
         reloaded = PeftModel.from_pretrained(fresh, str(out / 'candidate')).eval()
     else:
-        reloaded, _ = l01_model.restore(fresh, out / 'candidate')
+        l01_model.restore(fresh, out / 'candidate')                    # the block, with its saved matrices, on the fresh base
+        reloaded = fresh
     reload = p02_path.compare(p02_path.answer(reloaded, p02_path.tensors(probe, pad, device)), trained)
     del reloaded
     gc.collect()

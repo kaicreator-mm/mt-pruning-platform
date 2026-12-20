@@ -42,6 +42,10 @@ def build(name, data_root=l02_rows.DATA_ROOT, sets=(), changes=None, after=None)
     window = l01['window']['chosen']
     l01_plan = common.read_json(common.RESULTS / 'L01' / Path(l01['plan']['file']).name)
     hidden, layers = l01_plan['hidden_size'], l01_plan['layers']
+    config = common.read_json(Path(p01_budget.HF[l02_common.MODEL]) / 'config.json')     # the shape of the attention
+    heads = config['num_attention_heads']                                                 # of the base, as its weights state it
+    attention = {'heads': heads, 'key_value_heads': config.get('num_key_value_heads') or heads,
+                 'head_dim': config.get('head_dim') or hidden // heads}
     groups, _, facts = l02_rows.build(data_root, sets)
     base = common.read_json(common.RESULTS / 'P01' / (l02_common.ARM + '.worker_receipt.json'))
     recipe = dict(l02_common.RECIPE)
@@ -77,8 +81,9 @@ def build(name, data_root=l02_rows.DATA_ROOT, sets=(), changes=None, after=None)
                  'baseline_records_sha256': base['records']['sha256'], 'baseline_budget_sha256': base['budget']['sha256']},
         'structure': {'l01_receipt': {'file': l01_path.name, 'sha256': l01_digest},
                       'window': {'start': window['start'], 'size': window['size'], 'layers': window['layers'], 'score': window['score']},
-                      'hidden_size': hidden, 'layers': layers, 'trainable_parameters': {
-                          arm: l02_common.trainable_count(spec['kind'], hidden, layers, recipe) for arm, spec in members.items()}},
+                      'hidden_size': hidden, 'layers': layers, 'attention': attention, 'trainable_parameters': {
+                          arm: l02_common.trainable_count(spec['kind'], hidden, layers, recipe, attention)
+                          for arm, spec in members.items()}},
         'arms': {arm: dict(spec, group=('distill' if spec.get('targets') == 'teacher' else 'ce')) for arm, spec in members.items()},
         'attempts': [list(pair) for pair in l02_common.ATTEMPTS if all(arm in members for arm in pair)],
         'data': {'dataset': 'the complete control groups of the loop pool (L and B5) the readers admitted, role fit; the '
