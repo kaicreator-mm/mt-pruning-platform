@@ -103,7 +103,7 @@ def prompts(tokenizer, rows, model_name):
     return out, common.sha256_file(path), registered
 
 
-def load(arm):
+def load(arm, adapter=None):
     import torch
     from transformers import AutoModelForCausalLM
     kwargs = {'dtype': torch.float16, 'device_map': {'': 0}, 'trust_remote_code': False, 'local_files_only': True}
@@ -115,6 +115,9 @@ def load(arm):
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=quantization['bnb_4bit_use_double_quant'])
     torch.cuda.reset_peak_memory_stats()
     model = AutoModelForCausalLM.from_pretrained(budget.HF[ARMS[arm]['model']], **kwargs).eval()
+    if adapter:                                             # a candidate: the same base with saved adapters
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, str(adapter)).eval()
     return model
 
 
@@ -134,7 +137,7 @@ def environment(arm, model):
     return facts
 
 
-def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', adapter=None):
     model_name = ARMS[arm]['model']
     import torch
     from transformers import AutoTokenizer
@@ -151,7 +154,7 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         raise RuntimeError('a row leaves no room to generate')
     torch.manual_seed(0)
     started = time.perf_counter()
-    model = load(arm)
+    model = load(arm, adapter)
     load_seconds = time.perf_counter() - started
     facts = environment(arm, model)
     eos_ids = as_list(model.generation_config.eos_token_id)
@@ -185,6 +188,9 @@ def run(arm, out, limit=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'
         handle.write(records_bytes)
     receipt = {
         'node': NODE, 'part': 'hf_baseline', 'arm': arm, 'meaning': ARMS[arm]['meaning'],
+        'variant': 'candidate' if adapter else 'base',
+        'adapter': ({'path': str(adapter), 'files': {f.name: common.sha256_file(f) for f in sorted(Path(adapter).iterdir()) if f.is_file()}}
+                    if adapter else None),
         'status': 'RUN_COMPLETE', 'recorded_at': common.now(), 'operator': budget.OPERATOR,
         'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(
             ['p01_baseline/budget.py', 'p01_baseline/baseline.py', 'p01_baseline/hf_baseline.py']),
@@ -214,8 +220,9 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--limit', type=int)
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    parser.add_argument('--adapter', help='a saved adapter directory: the candidate of a fine-tuning node')
     args = parser.parse_args()
-    receipt = run(args.arm, args.out, args.limit, args.data_root)
+    receipt = run(args.arm, args.out, args.limit, args.data_root, args.adapter)
     print(json.dumps({'node': NODE, 'arm': args.arm, 'status': receipt['status'], 'rows': receipt['panel']['rows'],
                       'tables': receipt['tables']['all'], 'speed': receipt['speed']}, ensure_ascii=False))
     return 0

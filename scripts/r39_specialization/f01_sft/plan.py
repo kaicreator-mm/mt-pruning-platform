@@ -1,0 +1,81 @@
+"""F01: the fine-tuning of the 1.8B on the SFT fit pairs of D03, fixed before any training. CPU.
+
+  python -I -B scripts/r39_specialization/f01_sft/plan.py [--arm NAME]
+
+Writes results/F01/plan-<arm>.json once: the data and its identity, every number of the recipe, the
+steps, the rule that selects the checkpoint and the thresholds of the development gate. The gate is
+the one the plan README states; nothing here lowers it.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+NODES = HERE.parent
+for _p in (NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import budget  # noqa: E402
+import common  # noqa: E402
+import train  # noqa: E402
+
+NODE = 'F01'
+GATE = {
+    'screen_64': 'paired with the base on the same runtime (HF float16, greedy, no penalty, the budget registered '
+                 'in P01): the sentence-mean chrF++ difference of each direction is not negative, and at most one '
+                 'row becomes major',
+    'full_dev192': 'both directions: sentence-mean chrF++ and corpus-level chrF++ not lower than the base, the '
+                   'correct share not lower, no row becomes major, at least one net repair, and no more rows ending '
+                   'at the budget',
+    'classes': 'correct, minor and major as R7 defined them, read by one author on the pairs of a row; the '
+               'mechanical step comes first and the classes are read only for a candidate that passes it',
+    'negative': 'a candidate that does not pass keeps the original 1.8B as the usable start of this capacity',
+}
+
+
+def build(arm, data_root='/home/cc/.cache/mt-pruning/r39-r1-data'):
+    rows, facts = train.sft_rows(data_root)
+    base = common.read_json(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json')
+    recipe = dict(train.RECIPE, modules=list(train.MODULES[arm]), lora=train.LORA)
+    per_epoch = min(sum(r['role'] == 'fit' and r['direction'] == d for r in rows) for d in common.DIRECTIONS) \
+        // recipe['rows_per_direction_per_step']
+    total = per_epoch * recipe['epochs']
+    counts = {role: {d: sum(r['role'] == role and r['direction'] == d for r in rows) for d in common.DIRECTIONS}
+              for role in ('fit', 'cal', 'dev_probe')}
+    value = {
+        'node': NODE, 'part': 'sft_plan', 'arm': arm, 'status': 'REGISTERED_BEFORE_TRAINING',
+        'recorded_at': common.now(), 'operator': budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
+        'code_sha256': common.code_sha256(['f01_sft/plan.py', 'f01_sft/train.py']), 'host': common.host_facts(),
+        'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16', 'hf_directory': budget.HF['hy-mt3-1.8b'],
+                 'baseline_records': base['records']['location'] + '/records.json',
+                 'baseline_records_sha256': base['records']['sha256'], 'baseline_budget_sha256': base['budget']['sha256']},
+        'data': {'dataset': 'D03, pool SFT (FT, B2, B6), the rows with the role fit are trained on, cal selects, '
+                            'dev_probe is not read by this node', 'inputs': facts, 'rows': counts,
+                 'max_sequence': recipe['max_sequence'],
+                 'rows_over_max_sequence': sum(r['length'] > recipe['max_sequence'] for r in rows)},
+        'recipe': recipe, 'steps': {'per_epoch': per_epoch, 'total': total,
+                                    'warmup': max(1, int(recipe['warmup_share'] * total)),
+                                    'checkpoints': sorted({n for n in range(recipe['cal_every'], total + 1, recipe['cal_every'])} | {total})},
+        'selection': 'the checkpoint with the lowest token-mean cross-entropy on the cal rows; ties go to the later step',
+        'gate': GATE,
+        'scope': 'R39_DENSE_R1_F01_SFT_PLAN_REGISTERED_BEFORE_TRAINING',
+    }
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--arm', choices=sorted(train.MODULES), default='attention')
+    parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
+    args = parser.parse_args()
+    value = build(args.arm, args.data_root)
+    digest = common.write_new(common.RESULTS / NODE / ('plan-%s.json' % args.arm), value)
+    print(json.dumps({'node': NODE, 'arm': args.arm, 'steps': value['steps'], 'rows': value['data']['rows'],
+                      'over': value['data']['rows_over_max_sequence'], 'sha256': digest}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
