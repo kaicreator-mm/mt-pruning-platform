@@ -90,7 +90,7 @@ def visits(model, block, ids, own):
                                                for n in range(len(own.layers))), 'second': []}
     for n, twin in enumerate(copies):
         attention, index = block.layers[n].self_attn, twin.self_attn.layer_idx
-        keys, values = by_hand(attention, *seen[n])
+        keys, values = by_hand(attention, seen[n][0], *seen[n][1])
         stored, first = cache.layers[index], own.layers[attention.layer_idx]
         fact['second'].append({'layer': attention.layer_idx, 'entry': index,
                                'keys_against_the_hand': float((stored.keys - keys).abs().max()),
