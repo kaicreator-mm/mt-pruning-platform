@@ -162,14 +162,19 @@ def decide(items, required, adjudication=None):
     return ('ACCEPT' if all(valid(v) for v in chosen) else 'REJECT'), checks, evidence, reviewers
 
 
-def bind(purpose, queue_dir, data_root, units_file, verdict_paths, adjudication_path, out):
+def bind(purpose, queue_dir, data_root, units_files, verdict_paths, adjudication_path, out):
     document = queue(Path(queue_dir) / (purpose + '.json'), purpose)
-    units = common.read_json(units_file)
     queue_sha = common.sha256_file(Path(queue_dir) / (purpose + '.json'))
-    if units['purpose'] != purpose or units['queue_sha256'] != queue_sha:
-        raise RuntimeError('the units were drawn from another queue')
+    units_files = [units_files] if not isinstance(units_files, (list, tuple)) else list(units_files)
+    sides = [common.read_json(path) for path in units_files]
+    for side in sides:
+        if side['purpose'] != purpose or side['queue_sha256'] != queue_sha:
+            raise RuntimeError('the units were drawn from another queue')
+    units = [unit for side in sides for unit in side['units']]
+    if len({short(unit) for unit in units}) != len(units):
+        raise RuntimeError('a unit is on two sheets')
     rows, digest = admission.snapshot(data_root)
-    votes, keys = {}, {short(u) for u in units['units']}
+    votes, keys = {}, {short(u) for u in units}
     for path in verdict_paths:
         for key, value in verdicts(path).items():
             if key not in keys:
@@ -179,7 +184,7 @@ def bind(purpose, queue_dir, data_root, units_file, verdict_paths, adjudication_
     if set(adjudications) - set(votes):
         raise RuntimeError('an adjudication names a unit without verdicts')
     reviews, left, disputes = [], [], []
-    for unit in units['units']:
+    for unit in units:
         items = votes.get(short(unit), [])
         if not items:
             left.append(short(unit))
@@ -192,13 +197,13 @@ def bind(purpose, queue_dir, data_root, units_file, verdict_paths, adjudication_
         reviews.append({'unit': unit, 'decision': decision, 'reviewer': reviewers, 'evidence': evidence,
                         'checks': checks, 'verdicts': len(items), 'adjudicated': short(unit) in adjudications})
     manifest = {'snapshot_sha256': document['snapshot_sha256'], 'purpose': purpose, 'reviews': reviews,
-                'source_queue_sha256': queue_sha, 'sheet_units': str(units_file),
+                'source_queue_sha256': queue_sha, 'sheet_units': [str(p) for p in units_files],
                 'verdict_files': [str(p) for p in verdict_paths],
                 'adjudication_file': str(adjudication_path) if adjudication_path else None,
                 'not_reviewed': left, 'disputes_left': disputes}
     found = admission.reviewed(rows, digest, purpose, manifest)
     digest_out = common.write_new(out, manifest)
-    return {'out': str(out), 'sha256': digest_out, 'units': len(units['units']), 'admitted_rows': len(found),
+    return {'out': str(out), 'sha256': digest_out, 'units': len(units), 'admitted_rows': len(found),
             'accepted': sum(r['decision'] == 'ACCEPT' for r in reviews),
             'rejected': sum(r['decision'] == 'REJECT' for r in reviews), 'not_reviewed': left, 'disputes_left': disputes}
 
@@ -217,7 +222,7 @@ def main():
     two.add_argument('--purpose', choices=admission.TRACKS, required=True)
     two.add_argument('--queue', required=True)
     two.add_argument('--data-root', type=Path, default=admission.ROOT)
-    two.add_argument('--units', required=True, help='the PREFIX.units.json of the sheet')
+    two.add_argument('--units', action='append', required=True, help='the PREFIX.units.json of a sheet; more than one')
     two.add_argument('--verdicts', action='append', required=True)
     two.add_argument('--adjudication')
     two.add_argument('--out', required=True)
