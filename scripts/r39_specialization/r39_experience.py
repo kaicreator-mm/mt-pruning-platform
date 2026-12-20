@@ -770,7 +770,26 @@ ATTEMPTS = {
     'D02': [], 'D03': ['attempt-1-turn-check-and-length-removal-38c3e235.json'],
     'P01': ['attempt-1-union-of-both-capacities-4ac1a54ff1a7.json'],
     'P02': ['attempt-1-7b-not-run-5d0acf293aa0.json'], 'F01': [], 'E01': [], 'K01': [], 'K02': [], 'K03': [], 'L02': [],
-    'F02': [], 'E02': [], 'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
+    'F02': [],
+    'E02': [
+        'the first two chains handed their command to the lease wrapper with the separator twice: every step ended in '
+        'LEASE_UNIT_START_FAILED and nothing ran, and the lease history holds those starts as batches of this node with rc 0 '
+        'and 25 to 1052 milliseconds (12 from each chain and 2 probes of the fault, one of them at -660 ms); Z01 lists '
+        'them apart and they hold no run',
+        'the first smoke on the real model (r39-r1-e02-smoke-v1-memory and r39-r1-e02-smoke-v1-adapter, two steps each, '
+        'not evidence) read request_isolation as false: the gate compared a request generated alone with the same request '
+        'inside a padded float16 batch, and the two differ by up to 0.16 with 171 of 173 argmax equal. The gate reads '
+        'what the plan registers since (commit 4c9b259a): a request without hits after one with hits equals the base, and '
+        'the neighbour of a request with hits is the same with and without those hits; the batch numerics are written '
+        'apart and not gated',
+        'the same smoke computed the hits of every row of the pool, dev_probe included, where the plan says dev_probe is '
+        'not read by this node: the sources of the dev_probe rows were matched against the keys and nothing else (nothing '
+        'was trained, selected or generated from them); since 4c9b259a the hits are computed for the fit and cal rows '
+        'only, before any real run',
+        'the second smoke (r39-r1-e02-smoke-v2-memory, r39-r1-e02-smoke-v2-adapter and the four candidates: two steps and '
+        'eight rows each) ended with rc 0 on every step and is not evidence',
+    ],
+    'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
 }
 
 

@@ -53,6 +53,7 @@ class Close(unittest.TestCase):
             'F02': {'batches': 1, 'wall_ms': 120000, 'not_zero': 1}})
         self.assertEqual((lease['acquire_refused'], lease['hours_under_the_lease'], len(lease['batches'])), (1, 0.05, 3))
         self.assertEqual([b['node'] for b in lease['batches']], ['E02', 'F02', 'E02'])
+        self.assertEqual((lease['under_five_seconds']['count'], lease['under_five_seconds']['batches']), (1, ['r39-r1-e02-memory-v1']))
         self.assertEqual(len(lease['sha256']), 64)
 
     def test_every_node_is_counted_once_and_the_closing_node_is_not_listed_as_not_reached(self):

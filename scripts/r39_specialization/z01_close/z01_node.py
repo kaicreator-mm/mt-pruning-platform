@@ -28,6 +28,7 @@ import r39_experience  # noqa: E402
 
 NODE = 'Z01'
 CODE = ['z01_close/z01_node.py']
+EMPTY_MS = 5000                      # a batch released under this ran nothing that could write a receipt
 OWNERS = (('r39-r1-p01', 'P01'), ('r39-r1-p02', 'P02'), ('r39-r1-f01', 'F01'), ('r39-r1-f02', 'F02'),
           ('r39-r1-e02', 'E02'), ('r39-r1-l01', 'L01'))
 NOT_REACHED = {                      # what a node that was not reached needs, by node
@@ -64,10 +65,15 @@ def lease_resources(history):
         entry['wall_ms'] += int(event.get('wall_ms') or 0)
         entry['not_zero'] += int(event.get('rc') or 0) != 0
         total += int(event.get('wall_ms') or 0)
+    short = [e for e in batches if int(e.get('wall_ms') or 0) < EMPTY_MS]
     return {'file': Path(history).name, 'sha256': common.sha256_file(history), 'batches': [
         {'batch': e['batch'], 'node': owner(e['batch']), 'acquired_utc': e.get('time'), 'rc': e.get('rc'),
          'wall_ms': e.get('wall_ms'), 'memory_peak_bytes': e.get('memory_peak_bytes')} for e in batches],
-        'by_node': by_node, 'hours_under_the_lease': round(total / 3600000, 2), 'acquire_refused': refused}
+        'by_node': by_node, 'hours_under_the_lease': round(total / 3600000, 2), 'acquire_refused': refused,
+        'under_five_seconds': {
+            'count': len(short), 'batches': [e['batch'] for e in short],
+            'note': 'a unit that did not start is released at once with rc 0: the lease history does not tell it from a short '
+                    'run; the receipts of the nodes say which batches ran'}}
 
 
 def facts(node, value):
