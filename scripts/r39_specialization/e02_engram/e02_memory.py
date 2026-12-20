@@ -211,7 +211,7 @@ def sense_vectors(keys, tokenizer, embedding):
     """The starting vector of every key: the mean input embedding of the tokens of its stored sense, or zeros
     when the sense has no token."""
     import torch
-    vectors = torch.zeros(len(keys), embedding.shape[1])
+    vectors = torch.zeros(len(keys), embedding.shape[1], device=embedding.device)
     for key in keys:
         tokens = tokenizer(''.join(key['sense']), add_special_tokens=False)['input_ids']
         if tokens:

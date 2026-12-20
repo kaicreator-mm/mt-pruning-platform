@@ -42,7 +42,7 @@ class Memoried(nn.Module):
 
     def __init__(self, base, memory, embedding='model.embed_tokens'):
         super().__init__()
-        self.base, self.memory = base, memory
+        self.base, self.memory = base, memory.to(base.device)     # the memory lives where the base lives
         self.armed = None
         base.get_submodule(embedding).register_forward_hook(self._write)
 
