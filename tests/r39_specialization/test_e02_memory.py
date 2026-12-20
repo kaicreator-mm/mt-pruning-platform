@@ -282,7 +282,8 @@ class MemoryTests(unittest.TestCase):
 
         def trained(fit, keys, tables, raw):
             value = self.train('adapter', keys, tables, raw)
-            self.assertEqual((value['trainable_parameters'], value['modules_wrapped'], value['functional_gates']), (128, 2, []))
+            self.assertEqual((value['trainable_parameters'], value['modules_wrapped']), (128, 2))
+            self.assertEqual([g['name'] for g in value['functional_gates']], ['reload'])
             self.assertTrue(value['checks']['reload_reproduces_the_trained_answers'])
             self.assertTrue(value['checks']['off_equals_the_base_token_for_token'])
         with_index(trained)
