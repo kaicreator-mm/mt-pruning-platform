@@ -94,7 +94,7 @@ class WithTorch(unittest.TestCase):
         registered = {'name': 'test', 'recipe': recipe, 'data': {'inputs': facts},
                       'steps': {'total': steps, 'warmup': 1, 'checkpoints': checkpoints}}
         original_rows, original_results = f01_train.sft_rows, common.RESULTS
-        f01_train.sft_rows = lambda root: (rows, facts)
+        f01_train.sft_rows = lambda root, model=None: (rows, facts)
         with tempfile.TemporaryDirectory() as tmp:
             common.RESULTS = Path(tmp)
             common.write_new(common.RESULTS / 'F01' / 'plan-test.json', registered)
@@ -257,6 +257,10 @@ class Semantic(unittest.TestCase):
         self.assertEqual(sets['screen']['zh-my']['rows'], 2)
         self.assertEqual(sets['all']['my-zh']['rows'], 3)
         self.assertIsNone(f01_node.semantic([]))
+        spoken = f01_node.counts([dict(m, base_fluency='natural', candidate_fluency='awkward') for m in marks[:3]])
+        self.assertEqual(spoken['fluency'], {'base': {'natural': 3, 'awkward': 0, 'broken': 0},
+                                             'candidate': {'natural': 0, 'awkward': 3, 'broken': 0}})
+        self.assertNotIn('fluency', f01_node.counts(marks))
 
     def test_the_screen_set_tolerates_one_new_major_and_the_full_set_none(self):
         gate = {'mechanical': {'screen_64': True, 'full_dev192': True}}
@@ -329,8 +333,14 @@ class Read(unittest.TestCase):
             f01_read.bind(['000000000003 c'], self.base_file, self.candidate_file, self.root)
         with self.assertRaisesRegex(RuntimeError, 'second time'):
             f01_read.bind(['000000000002 c', '000000000002 m'], self.base_file, self.candidate_file, self.root)
-        with self.assertRaisesRegex(RuntimeError, 'one or two letters'):
+        with self.assertRaisesRegex(RuntimeError, 'one or two classes'):
             f01_read.bind(['000000000001 c x'], self.base_file, self.candidate_file, self.root)
+        with self.assertRaisesRegex(RuntimeError, 'outside zh-my'):
+            f01_read.bind(['000000000002 c m n b'], self.base_file, self.candidate_file, self.root)
+        with self.assertRaisesRegex(RuntimeError, 'two fluencies'):
+            f01_read.bind(['000000000003 c M n'], self.base_file, self.candidate_file, self.root)
+        read = f01_read.bind(['000000000003 c M n b'], self.base_file, self.candidate_file, self.root)[0]
+        self.assertEqual((read['base_fluency'], read['candidate_fluency']), ('natural', 'broken'))
 
 
 class Receipt(unittest.TestCase):

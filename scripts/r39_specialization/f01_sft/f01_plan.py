@@ -1,8 +1,9 @@
-"""F01: the fine-tuning of the 1.8B on the SFT fit pairs of D03, fixed before any training. CPU.
+"""F01 and F02: the fine-tuning of one capacity on the SFT fit pairs of D03, fixed before any training. CPU.
 
-  python -I -B scripts/r39_specialization/f01_sft/f01_plan.py [--arm NAME]
+  python -I -B scripts/r39_specialization/f01_sft/f01_plan.py [--arm NAME] [--name NAME] [--weighting direction]
+  python -I -B scripts/r39_specialization/f02_sft/f02_plan.py --arm NAME --name NAME [--weighting direction]
 
-Writes results/F01/plan-<arm>.json once: the data and its identity, every number of the recipe, the
+Writes results/<node>/plan-<name>.json once: the data and its identity, every number of the recipe, the
 steps, the rule that selects the checkpoint and the thresholds of the development gate. The gate is
 the one the plan README states; nothing here lowers it.
 """
@@ -12,8 +13,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-NODES = HERE.parent
-for _p in (HERE, NODES, NODES / 'p01_baseline', NODES / 'p02_smoke'):
+NODES_DIR = HERE.parent
+for _p in (HERE, NODES_DIR, NODES_DIR / 'p01_baseline', NODES_DIR / 'p02_smoke'):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -22,6 +23,7 @@ import common  # noqa: E402
 import f01_train  # noqa: E402
 
 NODE = 'F01'
+WEIGHTINGS = ('tokens', 'direction')
 GATE = {
     'screen_64': 'paired with the base on the same runtime (HF float16, greedy, no penalty, the budget registered '
                  'in P01): the sentence-mean chrF++ difference of each direction is not negative, and at most one '
@@ -31,41 +33,63 @@ GATE = {
                    'at the budget',
     'classes': 'correct, minor and major as R7 defined them, read by one author on the pairs of a row; the '
                'mechanical step comes first and the classes are read only for a candidate that passes it',
-    'negative': 'a candidate that does not pass keeps the original 1.8B as the usable start of this capacity',
+    'negative': 'a candidate that does not pass keeps the original model as the usable start of this capacity',
+}
+# What differs between the two capacities: the model, the runtime arm its base was read on in P01, the
+# micro-batch that fits the card, and the readings the Task DAG asks of the node beside the gate
+CAPACITIES = {
+    'F01': {'model': 'hy-mt3-1.8b', 'base_arm': 'hf18-fp16',
+            'base_meaning': 'Hy-MT3-1.8B HF weights in float16', 'readings': {}},
+    'F02': {'model': 'hy-mt3-7b', 'base_arm': 'hf7-nf4',
+            'base_meaning': 'Hy-MT3-7B HF weights in NF4 with float16 compute', 'microbatch_rows': 1,
+            'precision': 'NF4 base with float16 compute, float32 adapters',
+            'readings': {
+                'truncation': 'read on its own for each arm and direction: the rows that end at the registered budget '
+                               'and those that stop within a tenth of it',
+                'naturalness': 'the Burmese fluency of each zh-my answer, natural, awkward or broken, read by the '
+                               'author of the classes',
+                'severe_errors': 'the major class of each answer on its own: wrong meaning, a changed key fact, an '
+                                 'omitted main clause, or unintelligible'}},
 }
 
 
-WEIGHTINGS = ('tokens', 'direction')
-
-
-def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens'):
-    """The plan of one arm; the weighting `direction` is registered after the first candidate of the node
+def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', weighting='tokens', node=NODE, base_receipt=None):
+    """The plan of one arm of one capacity; the weighting `direction` is registered after the first candidate of F01
     kept zh-my and lost a little of my-zh on the development panel: its steps weigh both directions alike."""
     name = name or arm
     if weighting not in WEIGHTINGS:
         raise ValueError('unknown loss weighting %r' % weighting)
-    rows, facts = f01_train.sft_rows(data_root)
-    base = common.read_json(common.RESULTS / 'P01' / 'hf18-fp16.worker_receipt.json')
-    recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA, loss_weighting=weighting)
+    capacity = CAPACITIES[node]
+    model = capacity['model']
+    rows, facts = f01_train.sft_rows(data_root, model)
+    base = base_receipt or common.read_json(common.RESULTS / 'P01' / (capacity['base_arm'] + '.worker_receipt.json'))
+    recipe = dict(f01_train.RECIPE, modules=list(f01_train.MODULES[arm]), lora=f01_train.LORA, loss_weighting=weighting,
+                  microbatch_rows=capacity.get('microbatch_rows', f01_train.RECIPE['microbatch_rows']),
+                  precision=capacity.get('precision', f01_train.RECIPE['precision']))
     if weighting == 'direction':
         recipe['loss'] = ('the mean over the two directions of the token-mean cross-entropy of the direction over '
                           'the translation and the end token; every step holds both directions in equal numbers')
-    per_epoch = min(sum(r['role'] == 'fit' and r['direction'] == d for r in rows) for d in common.DIRECTIONS) \
-        // recipe['rows_per_direction_per_step']
+    per_epoch = min(sum(r['role'] == 'fit' and r['direction'] == d and r['length'] <= recipe['max_sequence'] for r in rows)
+                    for d in common.DIRECTIONS) // recipe['rows_per_direction_per_step']
     total = per_epoch * recipe['epochs']
     counts = {role: {d: sum(r['role'] == role and r['direction'] == d for r in rows) for d in common.DIRECTIONS}
               for role in ('fit', 'cal', 'dev_probe')}
     value = {
-        'node': NODE, 'part': 'sft_plan', 'arm': arm, 'name': name, 'status': 'REGISTERED_BEFORE_TRAINING',
+        'node': node, 'part': 'sft_plan', 'arm': arm, 'name': name, 'status': 'REGISTERED_BEFORE_TRAINING',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['f01_sft/f01_plan.py', 'f01_sft/f01_train.py']), 'host': common.host_facts(),
-        'base': {'arm': 'hf18-fp16', 'meaning': 'Hy-MT3-1.8B HF weights in float16', 'hf_directory': p01_budget.HF['hy-mt3-1.8b'],
+        'model': model, 'runtime_arm': f01_train.MODELS[model],
+        'base': {'arm': capacity['base_arm'], 'meaning': capacity['base_meaning'], 'hf_directory': p01_budget.HF[model],
                  'baseline_records': base['records']['location'] + '/records.json',
                  'baseline_records_sha256': base['records']['sha256'], 'baseline_budget_sha256': base['budget']['sha256']},
         'data': {'dataset': 'D03, pool SFT (FT, B2, B6), the rows with the role fit are trained on, cal selects, '
-                            'dev_probe is not read by this node', 'inputs': facts, 'rows': counts,
+                            'dev_probe is not read by this node; the tokens are those of the tokenizer of this model',
+                 'inputs': facts, 'rows': counts,
                  'max_sequence': recipe['max_sequence'],
-                 'rows_over_max_sequence': sum(r['length'] > recipe['max_sequence'] for r in rows)},
+                 'rows_over_max_sequence': sum(r['length'] > recipe['max_sequence'] for r in rows),
+                 'fit_rows_over_max_sequence': {d: sum(r['role'] == 'fit' and r['direction'] == d
+                                                       and r['length'] > recipe['max_sequence'] for r in rows)
+                                                for d in common.DIRECTIONS}},
         'recipe': recipe, 'steps': {'per_epoch': per_epoch, 'total': total,
                                     'warmup': max(1, int(recipe['warmup_share'] * total)),
                                     'checkpoints': sorted({n for n in range(recipe['cal_every'], total + 1, recipe['cal_every'])} | {total})},
@@ -76,10 +100,15 @@ def build(arm, name=None, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', we
         'registered_after': (None if weighting == 'tokens' else
                              'plan-attention-micro4.json: its candidate kept zh-my on dev192 and lost my-zh; the '
                              'first plan of the node measured its supervised tokens zh-my about ten to one'),
-        'gate': GATE,
-        'scope': 'R39_DENSE_R1_F01_SFT_PLAN_REGISTERED_BEFORE_TRAINING',
+        'gate': dict(GATE, **capacity['readings']),
+        'scope': 'R39_DENSE_R1_%s_SFT_PLAN_REGISTERED_BEFORE_TRAINING' % node,
     }
     return value
+
+
+def write(value, node):
+    """The plan into the results of its node, once."""
+    return common.write_new(common.RESULTS / node / ('plan-%s.json' % value['name']), value)
 
 
 def main():
@@ -90,9 +119,10 @@ def main():
     parser.add_argument('--data-root', default='/home/cc/.cache/mt-pruning/r39-r1-data')
     args = parser.parse_args()
     value = build(args.arm, args.name, args.data_root, args.weighting)
-    digest = common.write_new(common.RESULTS / NODE / ('plan-%s.json' % value['name']), value)
-    print(json.dumps({'node': NODE, 'arm': args.arm, 'steps': value['steps'], 'rows': value['data']['rows'],
-                      'over': value['data']['rows_over_max_sequence'], 'sha256': digest}, ensure_ascii=False))
+    digest = write(value, NODE)
+    print(json.dumps({'node': NODE, 'arm': args.arm, 'model': value['model'], 'steps': value['steps'],
+                      'rows': value['data']['rows'], 'over': value['data']['rows_over_max_sequence'],
+                      'sha256': digest}, ensure_ascii=False))
     return 0
 
 

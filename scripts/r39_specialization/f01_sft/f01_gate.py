@@ -107,6 +107,7 @@ def report(pairs):
 def arm_facts(rows):
     return {'hit_the_budget': sum(r['finish'] == 'budget' for r in rows), 'ended_by_the_end_token': sum(r['finish'] == 'eos' for r in rows),
             'empty_answers': sum(not r['text'].strip() for r in rows),
+        'within_a_tenth_of_the_budget': sum(r['finish'] != 'budget' and r['new_tokens'] >= 0.9 * r['budget'] for r in rows),
             **{flag: sum(bool(r[flag]) for r in rows) for flag in FLAGS},
             'new_tokens': sum(r['new_tokens'] for r in rows)}
 

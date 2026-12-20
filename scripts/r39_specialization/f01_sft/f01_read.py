@@ -8,8 +8,9 @@ The sheet is printed on the V100 only: source, reference and the text of each ar
 chrF++ and how it ended, in the order of the panel. An author answers with one line per row:
 the first twelve signs of the row key and one letter per arm in the order base, candidate
 (c correct, m minor, M major as R7 defined them). One letter stands for both arms and is
-accepted only when the two texts are the same. bind resolves the keys and writes the marks
-with classes only, once.
+accepted only when the two texts are the same. On a zh-my row the line may end with the
+fluency of each answer (n natural, a awkward, b broken). bind resolves the keys and writes the
+marks with classes only, once.
 """
 import argparse
 import json
@@ -28,6 +29,7 @@ import p01_budget  # noqa: E402
 
 NODE = 'F01'
 LETTERS = {'c': 'correct', 'm': 'minor', 'M': 'major'}
+FLUENCY = {'n': 'natural', 'a': 'awkward', 'b': 'broken'}     # Burmese fluency, zh-my rows only, as R7 read it
 DATA_ROOT = '/home/cc/.cache/mt-pruning/r39-r1-data'
 
 
@@ -69,17 +71,23 @@ def bind(lines, base, candidate, data_root=DATA_ROOT):
         if not line:
             continue
         parts = line.split()
-        if not 2 <= len(parts) <= 3 or parts[0] not in rows or any(p not in LETTERS for p in parts[1:]):
-            raise RuntimeError('line %d is not a row key and one or two letters: %r' % (number, line))
+        classes = parts[1:3] if len(parts) >= 3 else parts[1:2]
+        fluency = parts[3:] if len(parts) >= 3 else []
+        if (not 2 <= len(parts) <= 5 or parts[0] not in rows or any(p not in LETTERS for p in classes)
+                or len(fluency) not in (0, 2) or any(p not in FLUENCY for p in fluency)):
+            raise RuntimeError('line %d is not a row key, one or two classes and, on zh-my, two fluencies: %r'
+                               % (number, line))
         if parts[0] in seen:
             raise RuntimeError('line %d marks row %s a second time' % (number, parts[0]))
         seen.add(parts[0])
         row = rows[parts[0]]
         if len(parts) == 2 and row['b']['text'] != row['c']['text']:
             raise RuntimeError('line %d gives one class for two different texts' % number)
-        classes = [LETTERS[p] for p in parts[1:]]
+        if fluency and row['b']['direction'] != 'zh-my':
+            raise RuntimeError('line %d gives a fluency outside zh-my' % number)
         marks.append({'key': row['b']['key'], 'direction': row['b']['direction'], 'screen': row['b']['screen'],
-                      'base': classes[0], 'candidate': classes[-1]})
+                      'base': LETTERS[classes[0]], 'candidate': LETTERS[classes[-1]],
+                      **({'base_fluency': FLUENCY[fluency[0]], 'candidate_fluency': FLUENCY[fluency[1]]} if fluency else {})})
     return marks
 
 

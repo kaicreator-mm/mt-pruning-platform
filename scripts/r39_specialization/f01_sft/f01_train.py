@@ -36,6 +36,7 @@ import p02_path  # noqa: E402
 
 NODE = 'F01'
 MODEL = 'hy-mt3-1.8b'
+MODELS = {'hy-mt3-1.8b': 'hf18-fp16', 'hy-mt3-7b': 'hf7-nf4'}    # the runtime arm of each capacity
 LORA = {'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.0}
 MODULES = {'attention': ('q_proj', 'k_proj', 'v_proj', 'o_proj'),
            'attention-ffn': ('q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj')}
@@ -168,9 +169,12 @@ def cal_reading(model, cal, pad, device, weighting='tokens'):
             'selection_reading': pooled if weighting == 'tokens' else sum(by_direction.values()) / len(by_direction)}
 
 
-def wrap(model, modules):
-    """The base with LoRA adapters on the named projections, ready for gradient checkpointing."""
+def wrap(model, modules, model_name=MODEL):
+    """The base with LoRA adapters on the named projections, ready for gradient checkpointing; a
+    quantized base goes through the preparation peft asks of it."""
     from peft import LoraConfig, get_peft_model
+    if p02_path.ARMS[MODELS[model_name]]['quantization']:
+        return p02_path.lora_model(MODELS[model_name], model, modules)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     model.enable_input_require_grads()
     model.config.use_cache = False
@@ -178,7 +182,9 @@ def wrap(model, modules):
                                             bias='none', task_type='CAUSAL_LM', target_modules=modules))
 
 
-def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', loader=None, pad=None, device=None):
+def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', loader=None, pad=None, device=None,
+          model=MODEL, node=NODE):
+    """One run of a registered plan: F02 trains the 7B with the same code, data and recipe family."""
     import torch
     from peft import PeftModel
     from transformers import AutoTokenizer
@@ -188,7 +194,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     on_gpu = torch.cuda.is_available() if device is None else str(device).startswith('cuda')
     device = device or ('cuda' if on_gpu else 'cpu')
     recipe = plan['recipe']
-    rows, facts = sft_rows(data_root)
+    rows, facts = sft_rows(data_root, model)
     if facts != plan['data']['inputs']:
         raise RuntimeError('the dataset is not the one the plan registered')
     steps = steps_of(rows, recipe)
@@ -197,15 +203,15 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     cal = sorted((r for r in rows if r['role'] == 'cal' and r['length'] <= recipe['max_sequence']), key=lambda r: r['length'])
     probe = [next(r for r in cal if r['direction'] == d) for d in common.DIRECTIONS]
     if pad is None:
-        pad = AutoTokenizer.from_pretrained(p01_budget.HF[MODEL]).pad_token_id
+        pad = AutoTokenizer.from_pretrained(p01_budget.HF[model]).pad_token_id
     torch.manual_seed(recipe['seed'])
     if on_gpu:
         torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    loader = loader or (lambda: p02_path.load('hf18-fp16'))
+    loader = loader or (lambda: p02_path.load(MODELS[model]))
     base = loader()
     modules = [name for name in p02_path.attention_modules(base) + mlp_modules(base) if name.rsplit('.', 1)[-1] in MODULES[arm]]
-    peft = wrap(base, modules)
+    peft = wrap(base, modules, model)
     trainable = sum(p.numel() for p in peft.parameters() if p.requires_grad)
     with peft.disable_adapter():
         reference = p02_path.answer(peft, p02_path.tensors(probe, pad, device))
@@ -261,10 +267,11 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
     shutil.copytree(chosen, out / 'candidate')
     first, last = log[0]['loss'], sum(e['loss'] for e in log[-10:]) / 10
     value = {
-        'node': NODE, 'part': 'sft_training', 'arm': arm, 'status': 'TRAINED',
+        'node': node, 'part': 'sft_training', 'arm': arm, 'model': model, 'runtime_arm': MODELS[model], 'status': 'TRAINED',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': common.code_sha256(['f01_sft/f01_train.py']), 'host': common.host_facts(),
-        'plan': {'file': 'plan-%s.json' % plan['name'], 'sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % plan['name']))},
+        'plan': {'file': 'plan-%s.json' % plan['name'],
+                 'sha256': common.sha256_file(common.RESULTS / node / ('plan-%s.json' % plan['name']))},
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'gpu': torch.cuda.get_device_name(0) if on_gpu else None,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
@@ -285,7 +292,7 @@ def train(arm, out, plan, data_root='/home/cc/.cache/mt-pruning/r39-r1-data', lo
                    'selection_reading_lower_than_the_base': selected['selection_reading'] < cal_before['selection_reading']},
         'actual_training_updates': total, 'actual_training_tokens': sum(e['supervised_tokens'] for e in log),
         'wall_seconds': time.perf_counter() - started, 'log': log,
-        'scope': 'R39_DENSE_R1_F01_SFT_TRAINING_NOT_A_QUALITY_RESULT',
+        'scope': 'R39_DENSE_R1_%s_SFT_TRAINING_NOT_A_QUALITY_RESULT' % node,
     }
     common.write_new(out / 'train_receipt.json', value)
     return value
