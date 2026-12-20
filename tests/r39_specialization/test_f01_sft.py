@@ -192,6 +192,30 @@ class Gate(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             f01_gate.gate(arm(6, REF), other)
 
+    def test_a_row_with_a_block_after_the_user_text_is_paired_by_its_digest_only_when_asked(self):
+        base, candidate = arm(12, REF), arm(12, REF)
+        for n in (0, 3, 6):
+            candidate[n].update(prompt_ids=[1, 2, 9, 9, 3],
+                                hint={'base_prompt_sha256': f01_gate.prompt_digest(base[n]['prompt_ids']),
+                                      'appended_tokens': 2, 'hints': 1, 'omitted': 0})
+        candidate[3]['budget'] = 200                                     # the block leaves less room, never more
+        with self.assertRaisesRegex(RuntimeError, 'same rows, prompts and budgets'):
+            f01_gate.gate(base, candidate)
+        value = f01_gate.gate(base, candidate, appended=True)
+        self.assertEqual(value['mechanical'], {'screen_64': True, 'full_dev192': True})
+        self.assertEqual(tuple(value['pairing'][k] for k in ('rows_with_a_block', 'tokens_added', 'budgets_lowered', 'hints')),
+                         (3, 6, 1, 3))
+        for fault in ('another prompt', 'a larger budget', 'a token count that does not match'):
+            wrong = json.loads(json.dumps(candidate))
+            if fault == 'another prompt':
+                wrong[0]['hint']['base_prompt_sha256'] = 'f' * 64
+            elif fault == 'a larger budget':
+                wrong[3]['budget'] = 301
+            else:
+                wrong[6]['hint']['appended_tokens'] = 3
+            with self.assertRaisesRegex(RuntimeError, 'same rows, prompts and budgets'):
+                f01_gate.gate(base, wrong, appended=True)
+
     def test_an_arm_against_itself_is_zero_everywhere_and_passes(self):
         records = arm(24, REF)
         value = f01_gate.gate(records, records)

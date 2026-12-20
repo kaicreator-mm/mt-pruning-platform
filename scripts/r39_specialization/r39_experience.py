@@ -788,6 +788,11 @@ ATTEMPTS = {
         'only, before any real run',
         'the second smoke (r39-r1-e02-smoke-v2-memory, r39-r1-e02-smoke-v2-adapter and the four candidates: two steps and '
         'eight rows each) ended with rc 0 on every step and is not evidence',
+        'the gate refused the first run of the hint arm (r39-r1-e02-hint-candidate-v1: 192 rows in 566 wall seconds, 143 rows '
+        'with a block): its prompts carry the retrieval block, and the gate pairs a row by its prompt. A hinted row names '
+        'the digest of the base prompt and the tokens the block added since, the gate pairs such a row by those (--appended) '
+        'and never lets the block raise a budget, and the arm was generated again as r39-r1-e02-hint-candidate-v2; the first '
+        'run stays on the V100 with no gate',
     ],
     'X01': [], 'Q01': [], 'Q02': [], 'Z01': [],
 }

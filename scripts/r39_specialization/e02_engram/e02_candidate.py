@@ -26,6 +26,7 @@ for _p in (HERE, NODES, NODES / 'p01_baseline', NODES / 'e01_memory', NODES / 'f
 import common  # noqa: E402
 import e01_coverage  # noqa: E402
 import e02_memory  # noqa: E402
+import f01_gate  # noqa: E402
 import p01_budget  # noqa: E402
 import p01_hf  # noqa: E402
 import p01_scores  # noqa: E402
@@ -88,6 +89,9 @@ def run(arm, out, train_dir=None, limit=None, data_root='/home/cc/.cache/mt-prun
                 hinted = [int(x) for x in (hinted if isinstance(hinted, list) else hinted['input_ids'])]
                 facts['hints'] += count
                 facts['hint_tokens_added'] += len(hinted) - len(ids)
+                row['hint'] = {'base_prompt_sha256': f01_gate.prompt_digest(ids),      # how the gate pairs the row
+                               'appended_tokens': len(hinted) - len(ids), 'hints': count, 'omitted': omitted,
+                               'budget_before': row['budget']}
                 row['prompt_ids'] = hinted
                 row['budget'] = min(row['budget'], p01_budget.CONTEXT - len(hinted))
     if any(row['budget'] < 1 for row in prepared):

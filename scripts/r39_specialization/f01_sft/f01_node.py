@@ -137,7 +137,8 @@ def candidate(run_dir, train_dir, marks_path=None, node=NODE):
         'candidate_run': {'records': run['records'], 'tables': run['tables'], 'speed': run['speed'], 'adapter': run['adapter'],
                           'budget_sha256': run['budget']['sha256'], 'decoding': run['decoding']},
         'gate': {'mechanical': gate['mechanical'], 'steps': steps(gate, marks), 'failed_readings': gate.get('failed_readings'),
-                 'sets': gate['sets'], 'bootstrap': gate['bootstrap'], 'base': gate.get('base'), 'candidate': gate.get('candidate')},
+                 'sets': gate['sets'], 'bootstrap': gate['bootstrap'], 'base': gate.get('base'), 'candidate': gate.get('candidate'),
+                 'pairing': gate.get('pairing')},
         'semantic': {'marks_file': marks_file.name if marks else None, 'sha256': common.sha256_file(marks_file) if marks else None,
                      'sets': semantic(marks), 'read': bool(marks)},
     }

@@ -10,8 +10,14 @@ worsened and the same, how the rows ended, and the flags.
 
 The mechanical step of the gate is decided here; the classes correct, minor and major are read by an
 author only for a candidate that passes it. Raw text stays in the record files on the V100.
+
+A candidate that carries a block after the user text of some rows (the hint arm of E02) is gated with
+--appended: such a row is paired by the digest of the base prompt and the tokens the block added, and
+the gate writes what the blocks did under `pairing`. The readings are the same.
 """
 import argparse
+import hashlib
+import json
 import random
 import sys
 from pathlib import Path
@@ -112,11 +118,41 @@ def arm_facts(rows):
             'new_tokens': sum(r['new_tokens'] for r in rows)}
 
 
-def same_decoding(base, candidate):
-    """The rows were asked the same thing under the same budget: prompts and budgets agree."""
+def prompt_digest(ids):
+    """The sha256 of the prompt of a row as p01_hf.py holds it: the list of its token ids."""
+    return hashlib.sha256(json.dumps([int(x) for x in ids], separators=(',', ':')).encode()).hexdigest()
+
+
+def same_decoding(base, candidate, appended=False):
+    """The rows were asked the same thing under the same budget: prompts and budgets agree. With `appended`
+    (a candidate that carries a block after the user text of some rows), such a row names instead the
+    digest of the prompt it was built from and the tokens the block added; the block never raises a budget."""
     keys = {row['key']: row for row in candidate}
-    return all(keys[row['key']]['prompt_ids'] == row['prompt_ids'] and keys[row['key']]['budget'] == row['budget']
-               for row in base if row['key'] in keys)
+    if not appended:
+        return all(keys[row['key']]['prompt_ids'] == row['prompt_ids'] and keys[row['key']]['budget'] == row['budget']
+                   for row in base if row['key'] in keys)
+
+    def agrees(row):
+        other = keys.get(row['key'])
+        if other is None:
+            return False
+        if other['prompt_ids'] == row['prompt_ids']:
+            return other['budget'] == row['budget']
+        hint = other.get('hint') or {}
+        return (hint.get('base_prompt_sha256') == prompt_digest(row['prompt_ids'])
+                and len(other['prompt_ids']) == len(row['prompt_ids']) + hint['appended_tokens']
+                and other['budget'] <= row['budget'])
+    return all(agrees(row) for row in base)
+
+
+def appended_facts(base, candidate):
+    """What the appended blocks of a candidate did to the prompts and the budgets of the rows."""
+    keys = {row['key']: row for row in candidate}
+    hinted = [(row, keys[row['key']]) for row in base if row['key'] in keys and keys[row['key']].get('hint')]
+    return {'rule': 'a row with a block after the user text names the digest of the base prompt and the tokens the block added',
+            'rows_with_a_block': len(hinted), 'tokens_added': sum(len(c['prompt_ids']) - len(b['prompt_ids']) for b, c in hinted),
+            'budgets_lowered': sum(c['budget'] < b['budget'] for b, c in hinted),
+            'hints': sum(c['hint'].get('hints', 0) for _, c in hinted)}
 
 
 def mechanical(sets):
@@ -148,17 +184,20 @@ def failed(sets):
     return out
 
 
-def gate(base_records, candidate_records):
+def gate(base_records, candidate_records, appended=False):
     pairs, unpaired = paired(base_records, candidate_records)
-    if unpaired or not same_decoding(base_records, candidate_records):
+    if unpaired or not same_decoding(base_records, candidate_records, appended):
         raise RuntimeError('the two runs do not cover the same rows, prompts and budgets: %d unpaired' % len(unpaired))
     sets = {}
     for name, chosen in (('screen', [p for p in pairs if p[0]['screen']]), ('all', pairs)):
         sets[name] = {d: report([p for p in chosen if p[0]['direction'] == d]) for d in common.DIRECTIONS}
-    return {'rows': len(pairs), 'sets': sets, 'mechanical': mechanical(sets), 'failed_readings': failed(sets),
-            'semantic_reading_required_for': [name for name in ('screen_64', 'full_dev192') if mechanical(sets)[name]],
-            'bootstrap': 'families resampled %d times for the sentence mean, rows in pairs %d times for the corpus score, seed %d'
-                         % (FAMILY_RESAMPLES, ROW_RESAMPLES, SEED)}
+    value = {'rows': len(pairs), 'sets': sets, 'mechanical': mechanical(sets), 'failed_readings': failed(sets),
+             'semantic_reading_required_for': [name for name in ('screen_64', 'full_dev192') if mechanical(sets)[name]],
+             'bootstrap': 'families resampled %d times for the sentence mean, rows in pairs %d times for the corpus score, seed %d'
+                          % (FAMILY_RESAMPLES, ROW_RESAMPLES, SEED)}
+    if appended:
+        value['pairing'] = appended_facts(base_records, candidate_records)
+    return value
 
 
 def main():
@@ -166,8 +205,11 @@ def main():
     parser.add_argument('--base', required=True)
     parser.add_argument('--candidate', required=True)
     parser.add_argument('--out', required=True)
+    parser.add_argument('--appended', action='store_true',
+                        help='the candidate carries a block after the user text of some rows (the hint arm of E02): '
+                             'such a row is paired by the digest of the base prompt and the tokens the block added')
     args = parser.parse_args()
-    value = gate(records(args.base), records(args.candidate))
+    value = gate(records(args.base), records(args.candidate), args.appended)
     for name in ('base', 'candidate'):
         value[name] = {'file': Path(getattr(args, name)).name, 'sha256': common.sha256_file(getattr(args, name))}
     digest = common.write_new(args.out, value)
