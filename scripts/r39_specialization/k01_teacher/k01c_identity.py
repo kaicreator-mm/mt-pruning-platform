@@ -73,7 +73,8 @@ def pins(text):
 
 def gguf_header(path):
     """The metadata of a GGUF file: its magic and version, the key-value pairs of the header and the types of
-    the tensors, counted over the tensor directory. The head of the file is read, never the weights."""
+    the tensors, counted over the tensor directory that follows them at once (the padding to the alignment is
+    before the weights). The head of the file is read, never the weights."""
     with Path(path).open('rb') as handle:
         def read(fmt):
             return struct.unpack('<' + fmt, handle.read(struct.calcsize('<' + fmt)))[0]
@@ -93,8 +94,6 @@ def gguf_header(path):
         for _ in range(count):
             key = value(STRING)
             metadata[key] = value(read('I'))
-        alignment = int(metadata.get('general.alignment') or 32)
-        handle.seek((alignment - handle.tell() % alignment) % alignment, 1)      # the tensor directory is aligned
         types = Counter()
         for _ in range(tensors):
             value(STRING)
