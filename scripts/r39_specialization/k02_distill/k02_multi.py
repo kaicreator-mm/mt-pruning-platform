@@ -136,7 +136,10 @@ def provenance(node, selection_file):
                              'per_direction': per_direction, 'sets': [item for name in sorted(sets) for item in k01e['sets'][name]],
                              'rows_kept_the_reference': sum(item['distill_is_reference'] for item in chosen.values())})
     receipt, path, digest = common.current_receipt(SET_NODE[teacher])
-    if not receipt or receipt['status'] != 'PASS' or not receipt.get('training_admitted'):
+    # the receipt of K01D registers the bound sets of the control teacher as they were admitted and carries no flag;
+    # K01B and K01C say training_admitted in so many words
+    admitted = bool(receipt) and receipt['status'] == 'PASS' and (teacher == 'hy-mt3-7b' or receipt.get('training_admitted'))
+    if not admitted:
         raise RuntimeError('%s has not passed: no teacher set of %s is admitted for training' % (SET_NODE[teacher], teacher))
     files = sets[teacher]
     k02_rows.accepted([Path(f) for f in files])                        # bound, without disputes, every row once

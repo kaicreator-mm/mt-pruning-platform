@@ -74,7 +74,7 @@ def setup(tree, teachers=('k128', 'hy-mt3-7b')):
     for node, name in (('K01C', 'k128'), ('K01B', 'gemini'), ('K01D', 'hy-mt3-7b')):
         if name in sets:
             common.write_new(common.RESULTS / node / 'receipt.json',
-                             {'node': node, 'status': 'PASS', 'training_admitted': True, 'recorded_at': '2026-12-21T00:20:00Z',
+                             {'node': node, 'status': 'PASS', 'training_admitted': node != 'K01D', 'recorded_at': '2026-12-21T00:20:00Z',
                               'teacher_set': sets[name][0], 'sets': [{'name': name, **sets[name][0]}]})
     common.write_new(common.RESULTS / 'K01A' / 'receipt.json', {'node': 'K01A', 'status': 'PASS', 'recorded_at': '2026-12-21T00:10:00Z'})
     return file
