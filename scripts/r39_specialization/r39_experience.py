@@ -1264,9 +1264,99 @@ def loop_training(node):
     """The record of a Loop training node: L02 (the CE-only arms and the control-teacher arms) and L02B of the
     multi-teacher increment (the Loop on the data of the best teacher), or the node the route skipped."""
     def build(receipt, attempts):
-        return l02_training(receipt, attempts) if 'arms' in receipt else routed(
-            node, 'L01 first: the structure qualification of the looped window, with its controls registered')(receipt, attempts)
+        if 'arms' not in receipt:
+            return routed(node, 'L01 first: the structure qualification of the looped window, with its controls registered;'
+                                ' for L02B also L02 and the selection of K01E')(receipt, attempts)
+        return l02_training(receipt, attempts) if node == 'L02' else l02b_training(receipt, attempts)
     return build
+
+
+def l02b_training(receipt, attempts):
+    """L02B: the Loop on the data of the best teacher beside its equal-compute control, the plain 1.8B of the same
+    rows and the CE-only Loop, read from the receipt l02_multi.py wrote."""
+    arms, status, teacher = receipt['arms'], receipt['status'], receipt['teacher']
+    attribution, window = receipt['attribution'], receipt['structure']['window']
+    trained = {arm: c['training'] for arm, c in arms.items()}
+    passed = next((a for a in receipt['attempts'] if a['passed']), None)
+    failed = {arm: [step for step, ok in c['gate']['mechanical'].items() if ok is False] for arm, c in arms.items()}
+    attempt = receipt['attempts'][0] if receipt['attempts'] else None
+    gain, loop = attribution.get('teacher_gain'), attribution.get('ce_only_loop')
+    structure_line = 'not read'
+    if attempt:
+        structure_line = '; '.join('%s %+.3f over %d rows' % (d, v['chrfpp_sentence_mean']['difference'], v['rows'])
+                                   for d, v in sorted(attempt['distillation_against_control'].items()))
+    plain = attribution.get('loop_on_the_teacher_data_against_the_plain_1_8b_on_the_same_rows')
+    if status == 'PASS':
+        cause = ('not a failure: the Loop on the data of %s passed the frozen gate, was not weaker than its equal-compute control '
+                 'and repaired a relation error of the base; development, no qualification' % teacher['teacher_node'])
+        action = 'X01 selects among the candidates by receipt; the gains are attributed as the receipt reads them'
+    elif status == 'BLOCKED':
+        cause = 'blocked: the classes or the kinds the rule reads are missing, and the node decides nothing'
+        action = ('the classes and the kinds are read on the pairs of the arms that passed the mechanical step by two readers '
+                  'and adjudicated; l02_multi.py then decides the node')
+    else:
+        cause = 'the Loop on the data of %s did not pass above its equal-compute control with a repaired relation error: %s' % (
+            teacher['teacher_node'], '; '.join('%s %s (%s)' % (a['loop'], a['status'], (
+                'failed the mechanical step (%s)' % ', '.join(failed[a['loop']]) if failed[a['loop']] else
+                'weaker than its control' if a['not_weaker']['complete'] and not a['not_weaker']['holds'] else
+                'not weaker, net relation repairs %+d' % a['relation_errors']['net'] if a['relation_errors'] else
+                'its kinds were not read')) for a in receipt['attempts']) or 'no attempt was read')
+        action = ('the Loop on the data of this teacher is closed for this recipe: the gains are attributed as the receipt '
+                  'reads them, and another teacher or another window is a new registration')
+    return {
+        'experiment_id': 'r39-r1-l02b-loop-training-%s' % receipt['recorded_at'][:10].replace('-', ''),
+        'hypothesis': common.node('L02B')['work'],
+        'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152: the rows and the steps '
+                            'of the distillation arm of %s (%s) over the selection %s of K01E%s'
+                            % (teacher['teacher_node'], teacher['teacher_plan']['file'], teacher['common']['file'],
+                               '; interim, without Gemini' if teacher.get('interim_without_gemini') else ''),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B HF weights in float16 with the Loop of L01 on the window (%s, %s layers) for loop_distill and '
+                          'its equal-compute control (two square matrices of the hidden size each: %s parameters an arm); the '
+                          'supervised text: %s' % (window['start'], window['layers'], sum(receipt['structure']['trainable_parameters'].values()) // 2,
+                                                   teacher['model']),
+        'data_identity': '%d rows an arm, the rows and the steps of the distillation arm of %s (steps sha256 %s); the cal '
+                         'cross-entropy against the references, a diagnosis only: %s'
+                         % (next(iter(trained.values()))['data']['rows_trained_on'], teacher['teacher_node'],
+                            receipt['plans'][0]['steps']['distill']['sha256'][:12],
+                            '; '.join('%s %.3f to %.3f' % (arm, t['cal_readings'][0]['selection_reading'], t['cal_readings'][-1]['selection_reading'])
+                                      for arm, t in trained.items())),
+        'actual_training_updates': sum(t['actual_training_updates'] for t in trained.values()),
+        'actual_training_tokens': sum(t['actual_training_tokens'] for t in trained.values()),
+        'checkpoint_identity': 'the Loop state and the state of the control at the last step, no checkpoint selected: %s' % '; '.join(
+            '%s %s' % (arm, ', '.join('%s %s' % (n, d[:12]) for n, d in sorted(c['training']['state']['files'].items()))) for arm, c in arms.items()),
+        'actual_generation': 'dev192 beside the base of P01, %s wall seconds a run' % ' and '.join(
+            '%.0f' % c['candidate_run']['speed']['wall_seconds'] for c in arms.values()),
+        'positive_findings': [
+            'the structure gain on this data, the Loop against its equal-compute control, sentence-mean chrF++ by direction: %s' % structure_line,
+            'the Loop on the data of the teacher against the plain 1.8B on the same rows and steps: %s' % (
+                '; '.join('%s %+.3f over %d rows' % (d, v['chrfpp_sentence_mean_difference'], v['rows']) for d, v in sorted(plain.items()))
+                if plain else 'not read'),
+            'the teacher gain from the receipt of %s: %s%s' % (
+                attribution['teacher_node'],
+                '; '.join('%s %+.3f' % (d, v) for d, v in sorted(gain['distill_against_reference'].items())) if gain else 'not read',
+                ' (%s, not weaker: %s)' % (gain['status'], gain['not_weaker']['holds']) if gain else ''),
+            'the CE-only Loop of L02 beside: %s' % ('; '.join('%s %s' % (a['loop'], a['status']) for a in loop['attempts']) if loop else 'not read'),
+            'under the frozen gate: %s' % '; '.join('%s %s' % (arm, c['status']) for arm, c in arms.items()),
+        ],
+        'negative_findings': [
+            'the arms that failed the mechanical step of the frozen gate: %s' % (
+                ', '.join('%s (%s)' % (arm, ', '.join(steps)) for arm, steps in failed.items() if steps) or 'none'),
+            'the relation errors of the base the Loop repairs, less those it breaks: %s' % (
+                attempt['relation_errors'] if attempt and attempt['relation_errors'] is not None else 'not read'),
+            'the classes were read on %s' % (', '.join(arm for arm, c in arms.items() if c['semantic']['read']) or 'no arm'),
+        ] + list(receipt['failures_and_resume_points'][:2]),
+        'root_cause': cause,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%d steps and %d supervised tokens over %d arms in %.0f training seconds; %d runs on dev192; lease batches %s' % (
+            sum(t['actual_training_updates'] for t in trained.values()), sum(t['actual_training_tokens'] for t in trained.values()),
+            len(trained), sum(t['wall_seconds'] for t in trained.values()), len(arms),
+            ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes']) for b in receipt['resources']['lease_batches']) or 'none'),
+        'reuse_value': 'scripts/r39_specialization/l02_loop/l02_multi.py: the Loop and its equal-compute control on the rows and '
+                       'the steps of an arm of K02, with the gains attributed beside the CE-only Loop of L02',
+        'next_action': action,
+        'scope': receipt['scope'],
+    }
 
 
 l02 = loop_training('L02')

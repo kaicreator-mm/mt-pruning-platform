@@ -56,13 +56,17 @@ def decided(loop, weak, errors):
     return ('PASS' if weak['holds'] and errors['net'] >= 1 else 'COMPLETE_NEGATIVE'), weak['holds'] and errors['net'] >= 1
 
 
-def build(plan_names, runs, marks, kinds, batches=(), notes=(), out_name='receipt'):
-    plans = {name: common.read_json(common.RESULTS / NODE / ('plan-%s.json' % name)) for name in plan_names}
+def build(plan_names, runs, marks, kinds, batches=(), notes=(), out_name='receipt', node=NODE, attribution=None):
+    """The receipt of the node; `node` is L02B for the Loop on the data of the best teacher (l02_multi.py), where
+    `attribution` names the teacher gain and the structure gain beside the CE-only Loop of L02."""
+    code = sorted(set(l02_common.CODE) | ({'l02_loop/l02_multi.py'} if node != NODE else set()))
+    plans = {name: common.read_json(common.RESULTS / node / ('plan-%s.json' % name)) for name in plan_names}
     arms_of = {arm: name for name, plan in plans.items() for arm in plan['arms']}
     unknown = [arm for arm in runs if arm not in arms_of]
     if unknown:
         raise RuntimeError('arms outside the plans: %s' % ', '.join(unknown))
-    results = {arm: f01_node.candidate(runs[arm], runs[arm], marks.get(arm), node=NODE) for arm in runs}
+    trained = {arm: common.read_json(Path(runs[arm]) / 'train_receipt.json')['node'] for arm in runs}
+    results = {arm: f01_node.candidate(runs[arm], runs[arm], marks.get(arm), node=node, plan_node=trained[arm]) for arm in runs}
     read = lambda path: common.read_json(path)['rows'] if path else None  # noqa: E731
     marks_of = lambda path: common.read_json(path)['marks'] if path else []  # noqa: E731
     records = {arm: f01_gate.records(Path(runs[arm]) / 'records.json') for arm in runs}
@@ -84,16 +88,16 @@ def build(plan_names, runs, marks, kinds, batches=(), notes=(), out_name='receip
     passed = next((a for a in attempts if a['passed']), None)
     blocked = any(results[arm]['status'] == 'BLOCKED' for arm in runs) or any(a['status'] == 'BLOCKED' for a in attempts)
     status = 'PASS' if passed else 'BLOCKED' if blocked else 'COMPLETE_NEGATIVE'
-    now = common.code_sha256(l02_common.CODE)
+    now = common.code_sha256(code)
     steps = {arm: common.read_json(Path(runs[arm]) / 'train_receipt.json')['data']['steps_sha256'] for arm in runs}
     groups = {arm: arms_of[arm] and plans[arms_of[arm]]['arms'][arm]['group'] for arm in runs}
     same = all(len({steps[a] for a in runs if groups[a] == group}) == 1 for group in set(groups.values()))
     first = plans[plan_names[0]]
     value = {
-        'node': NODE, 'title': common.node(NODE)['title'], 'status': status,
+        'node': node, 'title': common.node(node)['title'], 'status': status,
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': common.git('rev-parse', 'HEAD'),
         'code_sha256': now, 'host': common.host_facts(),
-        'plans': [{'file': 'plan-%s.json' % name, 'sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % name)),
+        'plans': [{'file': 'plan-%s.json' % name, 'sha256': common.sha256_file(common.RESULTS / node / ('plan-%s.json' % name)),
                    'arms': sorted(plan['arms']), 'steps': plan['steps'], 'registered_after': plan.get('registered_after')}
                   for name, plan in plans.items()],
         'code_against_the_plans': [{'plan': name, 'changed': sorted(k for k in plan['code_sha256'] if plan['code_sha256'].get(k) != now.get(k))}
@@ -103,7 +107,7 @@ def build(plan_names, runs, marks, kinds, batches=(), notes=(), out_name='receip
                  'records': next(iter(results.values()))['gate']['base']},
         'structure': first['structure'],
         'teacher': next((plan.get('teacher') for plan in plans.values() if plan.get('teacher')), None),
-        'arms': results, 'attempts': attempts,
+        'arms': results, 'attempts': attempts, 'attribution': attribution,
         'same_steps_within_a_group': same,
         'usable_start': {'model': CAPACITY['name'], 'candidate': passed['loop'] if passed else None,
                          'loop_state': common.read_json(Path(runs[passed['loop']]) / 'worker_receipt.json')['loop'] if passed else None,
@@ -124,9 +128,9 @@ def build(plan_names, runs, marks, kinds, batches=(), notes=(), out_name='receip
             'that another budget, another learning rate or another window would do otherwise: one recipe, one budget and '
             'one state an arm were registered and run',
         ] + ['%s: its classes were not read' % arm for arm, c in results.items() if not c['semantic']['read']],
-        'scope': 'R39_DENSE_R1_%s_LOOP_TRAINING_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION' % NODE,
+        'scope': 'R39_DENSE_R1_%s_LOOP_TRAINING_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION' % node,
     }
-    return value, common.write_new(common.RESULTS / NODE / ('receipt-%s.json' % out_name), value)
+    return value, common.write_new(common.RESULTS / node / ('receipt-%s.json' % out_name), value)
 
 
 def main():
