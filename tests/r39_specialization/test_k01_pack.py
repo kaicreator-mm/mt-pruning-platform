@@ -126,32 +126,37 @@ class Pack(unittest.TestCase):
                 self.assertEqual(common.sha(data), entry['sha256'], entry['path'])
                 self.assertEqual(len(data), entry['bytes'])
             self.assertEqual([f['path'] for f in manifest['files']][:3], ['README.md', 'pilot/zh-my.jsonl', 'pilot/my-zh.jsonl'])
-            sizes = Counter(k01_pack.label_of(r) for r in self.table if r['direction'] == 'zh-my')
+            held = k01_pack.exposes(self.table)
+            kept = [r for r in self.table if r['id'] not in held]
+            self.assertGreaterEqual(len(held), 36)
+            sizes = Counter(k01_pack.label_of(r) for r in kept if r['direction'] == 'zh-my')
             self.assertEqual({k: v['rows'] for k, v in manifest['pilot']['strata']['zh-my'].items()}, dict(sizes))
             self.assertEqual({k: v['pilot'] for k, v in manifest['pilot']['strata']['zh-my'].items()}, k01_pack.allocate(dict(sizes), 64))
             lines = lambda folder: [json.loads(line) for path in sorted(folder.glob('*.jsonl'))
                                     for line in path.read_text(encoding='utf-8').splitlines()]
             records, pilot = lines(out / 'pool'), lines(out / 'pilot')
             self.assertEqual({r['source_id'] for r in pilot}, {r['source_id'] for r in records if r['pilot']})
-            self.assertEqual(len(records), len(self.table))
+            self.assertEqual(len(records), len(kept))
             self.assertEqual(sum(r['pilot'] for r in records), 128)
             self.assertEqual(Counter(r['direction'] for r in records if r['pilot']), {'zh-my': 64, 'my-zh': 64})
-            self.assertEqual(summary['leak_check'], {'texts_of_the_target_side_found': [], 'rows_checked': len(self.table)})
-            self.assertGreaterEqual(summary['data']['pairs_whose_source_is_another_rows_target'], 36)
-            self.assertEqual(summary['data']['admission'] if 'admission' in summary['data'] else summary['data']['review_sha256'], 'a' * 64)
-            blob = ''.join(json.dumps(r, ensure_ascii=False) for r in records)
-            for row in self.table:                                             # the target side is in no value
-                if row['target'] not in {r['source'] for r in self.table}:             # the other direction of a pair
-                    self.assertNotIn(row['target'], blob)
+            self.assertEqual(summary['leak_check'], {'texts_of_the_target_side_beside_the_sources': [], 'rows_admitted': len(self.table),
+                                                     'rows_held_for_exposing_another_rows_target_side': len(held), 'rows_packed': len(kept)})
+            self.assertEqual((summary['data']['held_rows'], summary['data']['pack_rows']), (len(held), len(kept)))
+            self.assertEqual(summary['data']['review_sha256'], 'a' * 64)
+            self.assertEqual(sorted(entry['source_id'] for entry in summary['data']['held']), sorted(held))
+            self.assertTrue(all(set(entry) == {'source_id', 'its_source_carries'} for entry in summary['data']['held']))
+            blob = ''.join(json.dumps(r, ensure_ascii=False) for r in records) + json.dumps(manifest, ensure_ascii=False)
+            for row in self.table:                                             # the target side is in no value and in no source kept
+                self.assertNotIn(row['target'], blob)
                 self.assertTrue(all(text not in blob for text in row.get('invariants') or []))
-                self.assertTrue(all(a['target_span'] not in blob or a['target_span'] in {r['source'] for r in self.table}
-                                   for a in row.get('alignments') or []))
+                self.assertTrue(all(a['target_span'] not in blob for a in row.get('alignments') or []))
             for record in records:
                 self.assertEqual(set(k01_pack.FORBIDDEN) & set(k01_pack.keys(record)), set())
                 self.assertEqual(record['context'], 'none')
                 self.assertEqual(record['usage']['purpose'], 'teacher_source')
                 self.assertEqual(record['row_sha256'], common.sha(common.canonical(next(r for r in self.table if r['id'] == record['source_id']))))
             self.assertIn('T01_ZH_MY', (out / 'README.md').read_text(encoding='utf-8'))
+            self.assertIn('%d 行已准入但未入包' % len(held), (out / 'README.md').read_text(encoding='utf-8'))
             with self.assertRaises(FileExistsError):                            # written once per directory
                 self.build(tmp)
 
@@ -164,8 +169,22 @@ class Pack(unittest.TestCase):
                          [common.sha(table[0]['invariants'][0])[:12]])
         span = next(r for r in table if r['track'] == 'B6')['alignments'][0]['target_span']
         self.assertEqual(k01_pack.leaks([dict(record, target=span)], table), [common.sha(span)[:12], 'keys:' + record['source_id']])
-        reverse = table[11]['source']                                          # the source of a row that is the target of another
-        self.assertNotIn(common.sha(reverse)[:12], k01_pack.leaks([dict(record, source=reverse)], table))
+
+    def test_a_row_whose_source_carries_another_rows_target_side_is_held_and_one_that_carries_its_own_is_not(self):
+        held = k01_pack.exposes(self.table)
+        self.assertEqual(held['FT-TEST-0011'], ['target of FT-TEST-0006'])
+        self.assertNotIn('FT-TEST-0006', held)                                 # the row the text belongs to is kept
+        self.assertTrue(all(reason.split(' of ')[0] in ('target', 'target_span', 'invariant')
+                            for reasons in held.values() for reason in reasons))
+        row = self.table[0]
+        own = dict(row, source=row['source'] + row['invariants'][0][-6:])     # a piece of its own invariant is no text
+        self.assertEqual(k01_pack.exposes([own]), {})
+        own = dict(row, source=row['source'] + row['invariants'][0])           # its own invariant inside its own source
+        self.assertEqual(k01_pack.exposes([own]), {})
+        other = dict(row, id='X-TEST-0001', source=row['source'] + row['invariants'][0])
+        self.assertEqual(k01_pack.exposes([row, other]), {'X-TEST-0001': ['invariant of ' + row['id']]})
+        short = dict(row, source=row['source'] + 'ab')                        # under four characters is no text to hold
+        self.assertEqual(k01_pack.exposes([short, dict(row, id='X-TEST-0001', target='ab', invariants=[])]), {})
 
     def test_the_labels_come_from_the_category_or_the_track_and_never_from_the_target(self):
         domain, phenomena = k01_pack.describe({'track': 'FT', 'category': '购物'})

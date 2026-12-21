@@ -72,6 +72,7 @@ README = '''# R39_TEACHER_SOURCE_PACK %(version)s
 - `manifest.json`：分片路径、行数、每个文件的 SHA-256、准入依据（D03 快照散列、核验清单散列）、pilot 抽样规则。本包身份 = manifest.json 的 SHA-256。
 - `pilot/zh-my.jsonl`、`pilot/my-zh.jsonl`：教师比较 pilot，每向 %(pilot)d 行（`pilot: true`）。**请先交付这两份。**
 - `pool/pool-partNNN.jsonl`：完整已准入池（%(pool)d 行，含 pilot 行）。pilot 之后按分片顺序继续。
+- 另有 %(held)d 行已准入但未入包：其原文里带有别行目标侧的文本（参考译文、语义要点或对齐片段），清单 `data.held` 只记 id 与原因。
 
 ## 教师要做的
 
@@ -161,19 +162,34 @@ def record(row, pilot, pin, digest, review):
     }
 
 
+def secrets(row):
+    """The texts of the target side of a row: the reference, the invariants a reader wrote from it, the target
+    spans of its alignments."""
+    return [('target', row['target'])] + [('invariant', s) for s in row.get('invariants') or []] + \
+           [('target_span', a['target_span']) for a in row.get('alignments') or [] if a.get('target_span')]
+
+
+def exposes(rows):
+    """source id -> what its source carries, for every row whose source holds a text of the target side of
+    another row (a reference, an invariant, a target span). A teacher that reads the pack sees that row beside
+    the one the text belongs to, so the row is held out of the pack. What a row's own source is made of is no
+    exposure: it is what the teacher is asked to translate."""
+    held = {}
+    for row in rows:
+        for other in rows:
+            if other['id'] != row['id']:
+                held.setdefault(row['id'], []).extend('%s of %s' % (kind, other['id']) for kind, text in secrets(other)
+                                                       if len(text) >= 4 and text in row['source'])
+    return {k: v for k, v in held.items() if v}
+
+
 def leaks(records, rows):
-    """The digests of what the pack must not hold and does: the text of a reference, of an invariant or of an
-    alignment target span, inside any value of any record. A text that is itself the source of a row of the pack
-    (the two directions of one pair) is no secret: it is what a teacher is asked to translate."""
-    blob = common.canonical(records).decode('utf-8')
-    sources = {row['source'] for row in rows}
-    secrets = [row['target'] for row in rows] + [s for row in rows for s in row.get('invariants') or []] + \
-              [a['target_span'] for row in rows for a in row.get('alignments') or [] if a.get('target_span')]
-    found = []
-    for text in secrets:
-        if len(text) >= 4 and text not in sources and json.dumps(text, ensure_ascii=False)[1:-1] in blob:
-            found.append(common.sha(text)[:12])
-    for item in records:                                    # the keys themselves: nothing of the target side is named
+    """The digests of what the pack must not hold and does: a text of the target side inside any value of a
+    record but its source, or a key of the target side anywhere in a record."""
+    blob = common.canonical([{**r, 'source': ''} for r in records]).decode('utf-8')
+    found = [common.sha(text)[:12] for row in rows for kind, text in secrets(row)
+             if len(text) >= 4 and json.dumps(text, ensure_ascii=False)[1:-1] in blob]
+    for item in records:
         if set(FORBIDDEN) & set(keys(item)):
             found.append('keys:' + item['source_id'])
     return sorted(set(found))
@@ -198,11 +214,13 @@ def build(data_root, out, identity=None):
     rows, pin = admission.admitted(data_root, 'teacher_source')
     _, digest = admission.snapshot(data_root)
     review = Path(os.getenv('R39_TEACHER_SOURCE_REVIEW') or '').name
-    pilot = choose_pilot(rows)
-    records = [record(row, pilot, pin, digest, review) for row in rows]
+    held = exposes(rows)
+    kept = [row for row in rows if row['id'] not in held]
+    pilot = choose_pilot(kept)
+    records = [record(row, pilot, pin, digest, review) for row in kept]
     found = leaks(records, rows)
-    if found:
-        raise RuntimeError('the pack would hold %d texts of the target side' % len(found))
+    if found or exposes(kept):
+        raise RuntimeError('the pack would hold %d texts of the target side beside its rows' % len(found))
     if len({r['source_id'] for r in records}) != len(records):
         raise RuntimeError('a source id is not unique')
     out = Path(out)
@@ -215,21 +233,21 @@ def build(data_root, out, identity=None):
     pool = sorted(records, key=lambda r: (order[r['direction']], not r['pilot'], seeded(r['source_id'])))
     for number, start in enumerate(range(0, len(pool), SHARD), 1):
         files.append(write_rows(out, out / 'pool' / ('pool-part%03d.jsonl' % number), pool[start:start + SHARD]))
-    readme = (README % {'version': VERSION, 'pilot': PILOT, 'pool': len(records)}).encode('utf-8')
+    readme = (README % {'version': VERSION, 'pilot': PILOT, 'pool': len(records), 'held': len(held)}).encode('utf-8')
     files.insert(0, {'path': 'README.md', 'sha256': common.write_new(out / 'README.md', readme), 'bytes': len(readme)})
     strata = {}
     for direction in common.DIRECTIONS:
-        sizes = Counter(label_of(r) for r in rows if r['direction'] == direction)
+        sizes = Counter(label_of(r) for r in kept if r['direction'] == direction)
         strata[direction] = {label: {'rows': sizes[label], 'pilot': n} for label, n in
                              sorted(allocate(dict(sizes), PILOT).items(), key=lambda kv: seeded('stratum', kv[0]))}
-    reverse = sum(1 for r in rows if any(r['direction'] != o['direction'] and r['source'] == o['target'] for o in rows))
     manifest = {
         'pack': PACK, 'version': VERSION, 'created_at': common.now(), 'node': NODE, 'issue': 'kaicreator-mm/mt-pruning-platform#152',
         'meaning': 'sources only: what a teacher translates, and nothing of the target side',
         'data': {'snapshot_sha256': digest, 'review_sha256': pin, 'review_file': review, 'admitted_rows': len(rows),
-                 'by_direction': dict(Counter(r['direction'] for r in rows)), 'by_track': dict(Counter(r['track'] for r in rows)),
-                 'by_label': dict(Counter(label_of(r) for r in rows)),
-                 'pairs_whose_source_is_another_rows_target': reverse},
+                 'held_rows': len(held), 'pack_rows': len(records),
+                 'by_direction': dict(Counter(r['direction'] for r in kept)), 'by_track': dict(Counter(r['track'] for r in kept)),
+                 'by_label': dict(Counter(label_of(r) for r in kept)),
+                 'held': [{'source_id': k, 'its_source_carries': v} for k, v in sorted(held.items())]},
         'pilot': {'rows_a_direction': PILOT, 'seed': SEED, 'rule': RULE, 'strata': strata},
         'files': files, 'record': FIELDS, 'holds_none_of': list(FORBIDDEN),
         'delivery': {'root': 'R39/Wave03_Gemini_Teacher/', 'zh-my': 'T01_ZH_MY/T01-partNNN.jsonl', 'my-zh': 'T02_MY_ZH/T02-partNNN.jsonl',
@@ -244,7 +262,9 @@ def build(data_root, out, identity=None):
         'data': manifest['data'], 'pilot': {'rows_a_direction': PILOT, 'rows': sum(r['pilot'] for r in records), 'seed': SEED, 'rule': RULE,
                                             'strata': strata},
         'pool_rows': len(records), 'files': files, 'record_fields': sorted(FIELDS),
-        'holds_none_of': list(FORBIDDEN), 'leak_check': {'texts_of_the_target_side_found': found, 'rows_checked': len(rows)},
+        'holds_none_of': list(FORBIDDEN),
+        'leak_check': {'texts_of_the_target_side_beside_the_sources': found, 'rows_admitted': len(rows),
+                       'rows_held_for_exposing_another_rows_target_side': len(held), 'rows_packed': len(records)},
         'k128': identity or None, 'teacher30b_ready': bool(identity and identity.get('verified') is True),
     }
 
