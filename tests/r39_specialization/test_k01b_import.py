@@ -143,24 +143,26 @@ class Import(unittest.TestCase):
         entry, digest = k01b_import.import_delivery(self.root / 'delivery', self.root / 'generation')
         self.assertEqual(len(entry['shards']), 2)
         same, other_track = entry['shards']
-        self.assertEqual((same['imported'], len(same['issues'])), (2, 4))
+        self.assertEqual((same['imported'], len(same['issues']), same['model_unnamed']), (3, 3, 1))
         self.assertTrue(any('not a row of the pack' in i for i in same['issues']))
         self.assertTrue(any('source_sha256' in i for i in same['issues']))
-        self.assertTrue(any('model is not named' in i for i in same['issues']))
+        self.assertTrue(any('model is not named' in i for i in same['notes']))          # a gap of the lineage, recorded, not a stop
         self.assertTrue(any('no admission' in i for i in same['issues']))
         self.assertEqual((other_track['imported'], other_track['same_source']), (0, False))
-        self.assertEqual(entry['imported'], 2)
+        self.assertEqual(entry['imported'], 3)
         files = self.candidates()
-        self.assertEqual(sorted(files), sorted(common.sha(r['source_id']) + '.json' for r in (good, other)))
+        self.assertEqual(sorted(files), sorted(common.sha(r['source_id']) + '.json' for r in (good, other, self.records[4])))
         first, second = files[common.sha(good['source_id']) + '.json'], files[common.sha(other['source_id']) + '.json']
         self.assertEqual((first['id'], first['status'], first['teacher'], first['finish']), (good['source_id'], 'CANDIDATE_ONLY', 'gemini', 'eos'))
         self.assertEqual((first['text'], first['text_sha256']), (t01[0]['teacher_target'], common.text_sha(t01[0]['teacher_target'])))
         self.assertEqual((first['plan_sha256'], first['evidence']['shard_sha256'], first['evidence']['model']),
                          (self.plan_sha, delivery.shards[0]['sha256'], 'gemini-test-1'))
         self.assertEqual((second['text'], second['evidence']['model']), ('译文乙。', 'gemini-test-2'))
+        unnamed = files[common.sha(self.records[4]['source_id']) + '.json']
+        self.assertEqual((unnamed['evidence']['model'], unnamed['evidence']['lineage_notes']), ('unknown', ['the model is not named: the delivery writes unknown']))
         state = k01b_import.status(self.root / 'generation')
-        self.assertEqual((state['imported'], state['rows']), (2, len(self.records)))
-        self.assertEqual(state['by_direction'], {d: {'rows': sum(r['direction'] == d for r in self.records), 'imported': sum(r['direction'] == d for r in (good, other))}
+        self.assertEqual((state['imported'], state['rows']), (3, len(self.records)))
+        self.assertEqual(state['by_direction'], {d: {'rows': sum(r['direction'] == d for r in self.records), 'imported': sum(r['direction'] == d for r in (good, other, self.records[4]))}
                                                  for d in common.DIRECTIONS})
         # delivered again in another shard: the same text is skipped, another text is a conflict, nothing is overwritten
         again = Delivery(self.root / 'delivery')

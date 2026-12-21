@@ -8,7 +8,9 @@ The delivery is mirrored from the Drive by rclone before this runs (gdrive:R39/W
 nothing here talks to the Drive. For every shard the manifest lists: the file is the one its sha256 names, it
 holds the records the manifest counts in the directions it counts, and a same-source record (T01, T02) names a
 row of the pack with the same source hash, direction and family. A record of another track (T03 to T06: sources
-the teacher wrote itself) is listed and hashed and is not a same-source candidate. What passes is one candidate
+the teacher wrote itself) is listed and hashed and is not a same-source candidate. A record the delivery names no
+model for is imported with the gap written on it (lineage_notes) and counted on its shard: the model is a fact of the
+lineage the provider did not give, and the admission of a candidate rests on the readers, not on a name. What passes is one candidate
 file in the layout the review reads (k01_review.py sheet and bind) with the teacher, the model, the batch and the
 shard beside it; a Gemini self-check is copied as a claim and is no admission.
 
@@ -99,12 +101,13 @@ def self_check(value):
 
 
 def normalized(value, pack_records):
-    """(record or None, issues): a same-source record against its row of the pack."""
-    issues = []
+    """(record or None, issues, notes): a same-source record against its row of the pack. An issue stops the record; a
+    note is a gap of the lineage that is recorded and does not stop it."""
+    issues, notes = [], []
     source_id = value.get('source_id')
     row = pack_records.get(source_id)
     if row is None:
-        return None, ['source_id %r is not a row of the pack' % source_id]
+        return None, ['source_id %r is not a row of the pack' % source_id], []
     if value.get('source_sha256') not in (None, row['source_sha256']):
         issues.append('source_sha256 is not the one of its row')
     if isinstance(value.get('source'), str) and value['source'].strip() != row['source']:
@@ -118,11 +121,11 @@ def normalized(value, pack_records):
         issues.append('no translation')
     model = model_of(value)
     if not model or model.lower() == 'unknown':
-        issues.append('the model is not named')
+        notes.append('the model is not named: the delivery writes unknown')
     if value.get('admission_status') not in (None, 'PENDING') or value.get('self_review_status') not in (None, 'CANDIDATE_ACCEPT', 'CANDIDATE'):
         issues.append('the delivery claims %r / %r: a self-check is no admission' % (value.get('admission_status'), value.get('self_review_status')))
     return {'source_id': source_id, 'text': text, 'model': model, 'teacher': value.get('teacher_provider') or (value.get('teacher') or {}).get('provider') or 'Gemini',
-            'check': self_check(value)}, issues
+            'check': self_check(value), 'model': model or 'unknown'}, issues, notes
 
 
 def plan(delivery, pack, out, data_root):
@@ -185,7 +188,8 @@ def import_delivery(delivery, directory):
     for shard in manifest['shards']:
         item = {'path': shard['path'], 'track': shard.get('track'), 'batch_id': shard.get('batch_id'), 'sha256': shard.get('sha256'),
                 'same_source': shard.get('track') in SAME_SOURCE or (shard.get('source_lineage') or {}).get('same_source_pack_used') is True,
-                'lineage': shard.get('source_lineage'), 'imported': 0, 'skipped_same': 0, 'conflicts': [], 'issues': [], 'text_sha256': {}}
+                'lineage': shard.get('source_lineage'), 'imported': 0, 'skipped_same': 0, 'conflicts': [], 'issues': [], 'notes': [],
+                'model_unnamed': 0, 'text_sha256': {}}
         if known.get(shard['path']) not in (None, shard.get('sha256')):
             item['issues'].append('published under another hash than the ledger holds (%s): not imported' % known[shard['path']][:12])
             entry['shards'].append(item)
@@ -197,7 +201,7 @@ def import_delivery(delivery, directory):
             entry['shards'].append(item)                          # listed and hashed; no same-source candidate
             continue
         for index, value in enumerate(values):
-            candidate, problems = normalized(value, pack_records)
+            candidate, problems, notes = normalized(value, pack_records)
             if candidate is None or problems:
                 item['issues'].append('record %d (%s): %s' % (index, value.get('source_id'), '; '.join(problems or ['not a row of the pack'])))
                 continue
@@ -216,13 +220,16 @@ def import_delivery(delivery, directory):
                     'tokens': None, 'cap': None, 'status': 'CANDIDATE_ONLY', 'teacher': TEACHER,
                     'evidence': {'provider': candidate['teacher'], 'model': candidate['model'], 'shard': shard['path'],
                                  'shard_sha256': shard.get('sha256'), 'record': index, 'batch_id': shard.get('batch_id') or value.get('batch_id'),
-                                 'self_check': candidate['check'], 'delivery_id': value.get('id')}}
+                                 'self_check': candidate['check'], 'delivery_id': value.get('id'), 'lineage_notes': notes}}
             with tempfile.TemporaryDirectory(dir=directory) as temp:
                 staged = Path(temp) / 'new'
                 common.write_new(staged, data)
                 os.link(staged, directory / (common.sha(candidate['source_id']) + '.json'))
             item['text_sha256'][candidate['source_id']] = data['text_sha256']
             item['imported'] += 1
+            if notes:
+                item['notes'] = sorted(set(item['notes']) | set(notes))
+                item['model_unnamed'] += int(any('model is not named' in note for note in notes))
         entry['shards'].append(item)
     entry['imported'] = sum(s['imported'] for s in entry['shards'])
     entry['conflicts'] = sum(len(s['conflicts']) for s in entry['shards'])
