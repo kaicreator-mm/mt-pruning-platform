@@ -34,6 +34,8 @@ BATCH = 'R39-DENSE-R1'
 DOCS = REPO / 'docs' / 'research' / 'r39-specialization'
 RESULTS = DOCS / 'results'
 PLAN = DOCS / 'task-dag.json'
+INCREMENTS = DOCS / 'task-dag-increments.json'            # the registered increments of the frozen plan, if any
+CANDIDATES = ('F01', 'F02', 'E02', 'K02', 'K03', 'L02')      # the nodes X01 selects among, as version 1.0 names them
 INVENTORY = REPO / 'docs' / 'research' / 'r39-data' / 'inventory.json'
 WAVE01 = DOCS / 'wave01-snapshot.json'
 TERMINAL = ('PASS', 'COMPLETE_NEGATIVE', 'BLOCKED', 'FAILED_TECHNICAL', 'SKIPPED_CONDITION')
@@ -54,7 +56,8 @@ FULLWIDTH_DIGITS = {ord(c): str(n) for n, c in enumerate('\uff10\uff11\uff12\uff
 SENTENCE_END = '。！？!?．.…။'
 
 FACT_KEYS = ('qualified_data', 'model18_ready', 'model7_ready', 'teacher_available', 'usable18',
-             'usable7', 'paired_fit', 'new_candidate')
+             'usable7', 'paired_fit', 'new_candidate', 'teacher_source_reviewed', 'teacher30b_ready',
+             'multi_teacher_rule')
 
 
 # ---- bytes, files, receipts -----------------------------------------------------------------------------------
@@ -160,8 +163,50 @@ def git(*args):
 
 # ---- the Task DAG --------------------------------------------------------------------------------------------
 
+def file_sha256(path):
+    """The SHA256 of a text file as the repository holds it on every platform: line ends as LF."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
+def registered_increments():
+    """The increments registered in task-dag-increments.json: the frozen task-dag.json is not touched."""
+    return read_json(INCREMENTS).get('increments', []) if INCREMENTS.is_file() else []
+
+
 def load_plan():
-    return read_json(PLAN)
+    """The Task DAG as the tools read it: version 1.0 and, after them, the nodes of every registered increment
+    (task-dag-increments.json, each a file hashed at its registration). The nodes of version 1.0 and their
+    dependencies are not rewritten: an increment adds nodes, conditions and edges, and nothing else."""
+    plan = read_json(PLAN)
+    for step in registered_increments():
+        path = PLAN.with_name(step['file'])
+        if file_sha256(path) != step['sha256']:
+            raise RuntimeError('the increment %s is not the file its registration hashed' % step['id'])
+        delta = read_json(path)
+        known = {n['id'] for n in plan['nodes']}
+        added = [n['id'] for n in delta['nodes']]
+        if (delta['id'] != step['id'] or known & set(added) or len(set(added)) != len(added)
+                or len(added) != delta['node_count'] or len(added) != step['node_count']):
+            raise RuntimeError('the increment %s names a node twice or counts its nodes wrong' % step['id'])
+        plan['nodes'] = plan['nodes'] + [dict(n) for n in delta['nodes']]
+        plan['conditions'] = dict(plan['conditions'], **delta['conditions'])
+        edges = sum(len(n['after_terminal']) for n in delta['nodes'])
+        for target, parents in delta.get('extra_edges', {}).items():
+            node = next(n for n in plan['nodes'] if n['id'] == target)
+            node['after_terminal'] = list(node['after_terminal']) + [k for k in parents if k not in node['after_terminal']]
+            edges += len(parents)
+        if edges != delta['edge_count'] or edges != step['edge_count']:
+            raise RuntimeError('the increment %s counts its dependencies wrong' % step['id'])
+        plan.setdefault('increments_read', []).append(step['id'])
+    known = {n['id'] for n in plan['nodes']}
+    if any(set(n['after_terminal']) - known for n in plan['nodes']):
+        raise RuntimeError('a node depends on a node the Task DAG does not hold')
+    return plan
+
+
+def candidates():
+    """The nodes X01 selects among: those of version 1.0 and every node of an increment marked a candidate."""
+    return CANDIDATES + tuple(n['id'] for n in load_plan()['nodes'] if n.get('candidate'))
 
 
 def node(node_id, plan=None):
@@ -195,12 +240,21 @@ def route(node_dict, states, facts):
         'model18': passed('P02') and facts['model18_ready'],
         'model7': passed('P02') and facts['model7_ready'],
         'teacher': passed('D03') and passed('P01') and facts['teacher_available'],
+        'teacher_pack': passed('D03') and facts['teacher_source_reviewed'],
+        'teacher30b': passed('K01A') and facts['teacher30b_ready'],
+        'teachers_compared': any(passed(k) for k in ('K01B', 'K01C', 'K01D')),
+        'kd_gemini': passed('K01E') and passed('K01B') and facts['usable18'],
+        'kd_30b': passed('K01E') and passed('K01C') and facts['usable18'],
+        'kd_multi': passed('K01E') and facts['multi_teacher_rule'] and facts['usable18'],
+        'kd_reference': passed('K01A') and facts['usable18'],
+        'kd_7b': passed('K01D') and facts['usable18'],
+        'loop_best': passed('L01') and passed('L02') and passed('K01E'),
         'kd18': passed('K01') and facts['usable18'],
         'kd7': passed('K01') and facts['usable7'],
         'engram': passed('E01') and facts['usable18'],
         'loop': passed('D03') and facts['usable18'] and facts['paired_fit'],
         'loop_train': passed('L01'),
-        'select': facts['new_candidate'] and any(passed(k) for k in ('F01', 'F02', 'K02', 'K03', 'E02', 'L02')),
+        'select': facts['new_candidate'] and any(passed(k) for k in candidates()),
     }
     return 'RUN' if ok[node_dict['run_if']] else 'SKIPPED_CONDITION'
 

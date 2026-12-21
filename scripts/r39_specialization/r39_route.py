@@ -1,12 +1,16 @@
 """The nodes the Task DAG routes: X01 selects among the candidates that passed the development gate; Q01, Q02,
-K02, K03 and L02 run only on routes this round opened or closed. CPU, torch-free.
+K02, K03 and L02 run only on routes this round opened or closed; the nodes of a registered increment
+(docs/research/r39-specialization/task-dag-increments.json) on theirs. CPU, torch-free.
 
   python -I -B scripts/r39_specialization/r39_route.py NODE
 
 A node is skipped by its route when its condition does not hold, and the receipt says which dependency
 the condition failed on. X01 keeps the bases when no new candidate passed the full development gate and
-closes the later qualification; nothing is promoted on a cross-entropy or a proxy. Q01 never reads the
-holdout: without an admitted independent set it is blocked.
+closes the later qualification; nothing is promoted on a cross-entropy or a proxy. A skip counts at X01 only
+while it binds every dependency of its node and each of them still counts: a skip that binds none is a stale
+route, not a closed one. D03 is a data entry as long as its structure passed, the receipt being PASS or the
+build of a structure that passed with admission pending: the qualified subset is the review admission.py
+pins. Q01 never reads the holdout: without an admitted independent set it is blocked.
 """
 import argparse
 import json
@@ -22,11 +26,26 @@ import common  # noqa: E402
 import p01_budget  # noqa: E402
 
 CODE = ['r39_route.py']
-CANDIDATES = ('F01', 'F02', 'E02', 'K02', 'K03', 'L02')      # the nodes X01 selects among, in the order of the DAG
+ROUTED = ('X01', 'Q01', 'Q02', 'K02', 'K03', 'L01', 'L02')        # the nodes of version 1.0 this module routes
+INCREMENT = ('K01A', 'K01B', 'K01C', 'K01D', 'K01E', 'K02A', 'K02B', 'K02C', 'K02D', 'K02E', 'L02B')
+READY = {
+    'K01A': 'the source pack over the admitted teacher_source rows: 64 a direction for the pilot, then the pool',
+    'K01B': 'the shards as the Drive holds them: hashes, lineage, two readers, admission, the format for the 1.8B',
+    'K01C': 'the K128 teacher on the sources of the pack, under the lease: identity read first, 64 a direction first',
+    'K01D': 'the 7B control teacher sets as they were admitted; no further generation',
+    'K01E': 'the teachers on their common sources; the selection rule registered before any reading',
+    'K02A': 'the 1.8B on the admitted Gemini translations, beside its reference control on the same sources',
+    'K02B': 'the 1.8B on the admitted 30B translations, beside its reference control on the same sources',
+    'K02C': 'the 1.8B on the translations the registered rule selected, beside its reference control on the same sources',
+    'K02D': 'the 1.8B on the verified references of the common sources',
+    'K02E': 'the 1.8B on the admitted 7B translations, beside its reference control on the same sources',
+    'L02B': 'the Loop on the data of the best teacher, beside the plain 1.8B on the same data and the CE-only Loop',
+}
 
 
 def dag():
-    value = common.read_json(common.RESULTS.parent / 'task-dag.json')
+    """Version 1.0 of the Task DAG and its registered increments, as common.load_plan() reads them."""
+    value = common.load_plan()
     return value['conditions'], {node['id']: node for node in value['nodes']}
 
 
@@ -40,7 +59,7 @@ def receipt(node):
 def head(node):
     routes, nodes = dag()
     return {
-        'node': node, 'title': common.node(node)['title'], 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
+        'node': node, 'title': nodes[node]['title'], 'recorded_at': common.now(), 'operator': p01_budget.OPERATOR,
         'code_commit': common.git('rev-parse', 'HEAD'), 'code_sha256': common.code_sha256(CODE), 'host': common.host_facts(),
         'run_if': nodes[node]['run_if'], 'condition': routes[nodes[node]['run_if']], 'after_terminal': nodes[node]['after_terminal'],
         'work': nodes[node]['work'], 'acceptance': nodes[node]['acceptance'],
@@ -65,11 +84,26 @@ def skipped(node, failed, detail):
     return value, common.write_receipt(node, value, 'route')
 
 
+def structure(receipt_value):
+    """D03 as a data entry: PASS, or the receipt of a build whose structure passed while admission was pending
+    (D02 and D03 write BLOCKED until the reviews are bound). The rows a node may use are the admitted ones."""
+    return bool(receipt_value) and (receipt_value['status'] == 'PASS' or receipt_value.get('structure_passed') is True)
+
+
+def admitted(purpose):
+    """(rows, pin) of a track admission.py binds, or ([], why) when nothing is bound."""
+    import admission
+    try:
+        return admission.admitted(admission.ROOT, purpose)
+    except (RuntimeError, OSError, KeyError, ValueError) as error:
+        return [], str(error)
+
+
 def select():
     """X01: the 7B and the 1.8B apart; a new candidate only when one passed the full development gate."""
-    _, nodes = dag()
-    found = dependencies(CANDIDATES)
-    passed = [name for name in CANDIDATES if found[name]['status'] == 'PASS' and found[name]['new_candidate']]
+    names = common.candidates()
+    found = dependencies(names)
+    passed = [name for name in names if found[name]['status'] == 'PASS' and found[name]['new_candidate']]
     eighteen, _ = receipt('F01')
     seven, _ = receipt('F02')
     value = dict(head('X01'), status='PASS' if passed else 'COMPLETE_NEGATIVE',
@@ -89,16 +123,67 @@ def pending(node, state, detail):
     return {'node': node, 'status': state, 'detail': detail, 'run': False}, None
 
 
+def increment(node, deps):
+    """The condition of a node of an increment, read from the receipts of its dependencies: None when it holds,
+    else the dependency it failed on and why. The facts of common.FACT_KEYS are read where a receipt keeps them
+    (usable18 on F01, teacher30b_ready on K01A, multi_teacher_rule on K01E) or in the review admission.py pins."""
+    rec = dict(deps)
+    for name in ('F01', 'K01A', 'K01B', 'K01C', 'K01D', 'K01E'):      # a condition may read a node the node does not wait on
+        if name not in rec:
+            rec[name] = receipt(name)[0]
+    deps = {k: v for k, v in rec.items() if v}                          # a receipt that does not exist is no dependency
+    passed = {k: v['status'] == 'PASS' for k, v in deps.items()}
+    if node == 'K01A':
+        if not structure(deps['D03']):
+            return 'D03', 'no D03 structure'
+        rows, pin = admitted('teacher_source')
+        return None if rows else ('D03', 'no admitted teacher_source review: the pack has no rows to draw from')
+    if node in ('K01B', 'K01D'):
+        return None
+    if node == 'K01C':
+        return None if deps['K01A'].get('teacher30b_ready') is True else (
+            'K01A', 'the 30B-A3B model and its inference chain are not verified')
+    if node == 'K01E':
+        return None if any(passed[k] for k in ('K01B', 'K01C', 'K01D')) else (
+            'K01B', 'no teacher has admitted translations: there is nothing to compare')
+    if node in ('K02A', 'K02B', 'K02C') and not passed['K01E']:
+        return 'K01E', 'no teacher comparison with a registered selection rule'
+    if node == 'K02A' and not passed['K01B']:
+        return 'K01B', 'no admitted Gemini teacher set'
+    if node == 'K02B' and not passed['K01C']:
+        return 'K01C', 'no admitted 30B teacher set'
+    if node == 'K02C' and deps['K01E'].get('multi_teacher_rule') is not True:
+        return 'K01E', 'no registered selection rule'
+    if node == 'K02D' and not passed['K01A']:
+        return 'K01A', 'no teacher source pack'
+    if node == 'K02E' and not passed['K01D']:
+        return 'K01D', 'no admitted 7B control teacher set'
+    if node == 'L02B':
+        for name, why in (('L01', 'the Loop structure did not qualify'), ('L02', 'the CE-only Loop is not trained and read'),
+                          ('K01E', 'no best teacher is named')):
+            if not passed[name]:
+                return name, why
+    if node.startswith('K02') and deps['F01'].get('usable18') is not True:
+        return 'F01', 'no usable 1.8B start'
+    return None
+
+
 def build(node):
-    parents = dag()[1][node]['after_terminal']
-    deps = {name: receipt(name)[0] for name in parents}
+    nodes = dag()[1]
+    deps = {name: receipt(name)[0] for name in nodes[node]['after_terminal']}
     waiting = [name for name, rec in deps.items() if not rec or rec.get('status') not in common.TERMINAL]
     if waiting:
         return pending(node, 'WAITING', 'nonterminal dependencies: ' + ','.join(waiting))
     if node == 'X01':
-        # A historical skip caused by a missing dependency must not close a new round.
-        for name in ('L02', 'K02', 'K03'):
-            for parent, bound in deps[name].get('dependencies', {}).items():
+        # A historical skip caused by a missing dependency must not close a new round: a skip counts while it
+        # binds every dependency of its node and each of them still counts as it did.
+        for name in common.candidates():
+            rec = deps.get(name)
+            if rec and rec['status'] == 'SKIPPED_CONDITION':
+                bound = rec.get('dependencies') or {}
+                if any(parent not in bound for parent in nodes[name]['after_terminal']):
+                    return pending(node, 'WAITING', 'stale route: %s was skipped without its dependencies' % name)
+            for parent, bound in (rec or {}).get('dependencies', {}).items():
                 current, digest = receipt(parent)
                 if not current or current.get('status') not in common.TERMINAL or digest != bound.get('receipt_sha256'):
                     return pending(node, 'WAITING', 'stale route: ' + name)
@@ -113,18 +198,24 @@ def build(node):
     if node == 'L01':
         if deps['F01'].get('usable18') is not True:
             return skipped(node, 'F01', 'no usable 1.8B start')
-        if deps['D03']['status'] != 'PASS':
+        if not structure(deps['D03']):
             return skipped(node, 'D03', 'no D03 structure')
-        import admission
-        try:
-            rows, pin = admission.admitted(admission.ROOT, 'loop')
-        except (RuntimeError, OSError, KeyError, ValueError) as error:
-            return pending(node, 'WAITING', str(error))
+        rows, pin = admitted('loop')
+        if not rows:
+            return pending(node, 'WAITING', pin)
         return pending(node, 'READY', {'pairs': len(rows) // 2, 'review_sha256': pin})
     if node == 'L02':
         if deps['L01']['status'] != 'PASS':
             return skipped(node, 'L01', 'structure did not qualify')
         return pending(node, 'READY', 'matched teacher' if deps['K01']['status'] == 'PASS' else 'CE_ONLY')
+    if node in INCREMENT:
+        failed = increment(node, deps)
+        if failed:
+            return skipped(node, *failed)
+        if node == 'K01A':
+            rows, pin = admitted('teacher_source')
+            return pending(node, 'READY', {'teacher_source_rows': len(rows), 'review_sha256': pin})
+        return pending(node, 'READY', READY[node])
     x01, _ = receipt('X01')
     if node == 'Q01':
         if x01 and x01['status'] == 'PASS':
@@ -144,7 +235,7 @@ def build(node):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('node', choices=('X01', 'Q01', 'Q02', 'K02', 'K03', 'L01', 'L02'))
+    parser.add_argument('node', choices=ROUTED + INCREMENT)
     args = parser.parse_args()
     value, digest = build(args.node)
     print(json.dumps({'node': args.node, 'status': value['status'], 'failed_on': value.get('failed_on'),

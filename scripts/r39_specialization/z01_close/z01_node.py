@@ -29,8 +29,31 @@ import r39_experience  # noqa: E402
 NODE = 'Z01'
 CODE = ['z01_close/z01_node.py']
 EMPTY_MS = 5000                      # a batch released under this ran nothing that could write a receipt
+# A batch belongs to the node its name begins with; the longer prefixes come first (r39-r1-k02a before r39-r1-k02).
 OWNERS = (('r39-r1-p01', 'P01'), ('r39-r1-p02', 'P02'), ('r39-r1-f01', 'F01'), ('r39-r1-f02', 'F02'),
-          ('r39-r1-e02', 'E02'), ('r39-r1-l01', 'L01'))
+          ('r39-r1-e02', 'E02'), ('r39-r1-l01', 'L01'), ('r39-r1-l02b', 'L02B'), ('r39-r1-l02', 'L02'),
+          ('r39-r1-k01c', 'K01C'), ('r39-r1-k01', 'K01'), ('r39-r1-k02a', 'K02A'), ('r39-r1-k02b', 'K02B'),
+          ('r39-r1-k02c', 'K02C'), ('r39-r1-k02d', 'K02D'), ('r39-r1-k02e', 'K02E'), ('r39-r1-k02', 'K02'))
+NOT_REACHED = {                      # what a node that was not reached needs, by node
+    'L01': 'the structure qualification of a looped window of the 1.8B on the GPU: a window chosen on fit rows by '
+           'perturbation, a zero-output re-entry, the first-pass equivalence, the logical visit of the KV, gradients, '
+           'reload and the extra compute, under the lease after F02 and E02',
+    'K01A': 'the source pack over the admitted teacher_source rows (k01_pack.py): the pilot of 64 a direction and the '
+            'pool, with the manifest and its hashes, uploaded to the Drive for Gemini; CPU',
+    'K01B': 'the shards of the Gemini delivery as the Drive holds them: the hash and the lineage of every shard read, two '
+            'readers and the adjudication on the same-source rows, the admitted rows in the format of the 1.8B; CPU',
+    'K01C': 'the K128 teacher on the V100 under the lease: the identity, the quantization and the hash of the model read, '
+            'then the translations of the pack, 64 a direction first, resumable',
+    'K01D': 'the 7B control teacher sets as they were admitted (K01 of the resume, K01L-01), registered in a receipt; CPU',
+    'K01E': 'the teachers on their common sources with the selection rule registered first; CPU',
+    'K02A': 'the 1.8B on the admitted Gemini translations beside its reference control on the same sources, under the lease',
+    'K02B': 'the 1.8B on the admitted 30B translations beside its reference control on the same sources, under the lease',
+    'K02C': 'the 1.8B on the translations the registered rule selected, beside its reference control, under the lease',
+    'K02D': 'the 1.8B on the verified references of the common sources, beside its controls, under the lease',
+    'K02E': 'the 1.8B on the admitted 7B translations beside its reference control on the same sources, under the lease',
+    'L02B': 'the Loop on the data of the best teacher under the lease, beside the plain 1.8B on the same data and the '
+            'CE-only Loop of L02',
+}
 NOT_REACHED = {                      # what a node that was not reached needs, by node
     'L01': 'the structure qualification of a looped window of the 1.8B on the GPU: a window chosen on fit rows by '
            'perturbation, a zero-output re-entry, the first-pass equivalence, the logical visit of the KV, gradients, '
@@ -39,7 +62,7 @@ NOT_REACHED = {                      # what a node that was not reached needs, b
 
 
 def owner(batch):
-    return next((node for prefix, node in OWNERS if batch.startswith(prefix)), 'other')
+    return next((node for prefix, node in OWNERS if batch.lower().startswith(prefix)), 'other')
 
 
 def lease_resources(history):

@@ -100,9 +100,72 @@ class Routing(unittest.TestCase):
                          'SKIPPED_CONDITION')
 
     def test_every_node_is_reachable_in_order(self):
-        self.assertEqual(len(common.order(self.plan)), 19)
-        self.assertEqual(common.order(self.plan)[0], 'R00')
-        self.assertEqual(common.order(self.plan)[-1], 'Z01')
+        base = common.order(common.read_json(common.PLAN))
+        order = common.order(self.plan)
+        self.assertEqual((len(base), base[0], base[-1]), (19, 'R00', 'Z01'))
+        self.assertEqual(order[-1], 'Z01')
+        self.assertEqual([k for k in order if k in base], base)              # the nodes of version 1.0 keep their order
+
+
+class Increments(unittest.TestCase):
+    """The registered increments of the frozen plan (task-dag-increments.json), read after version 1.0."""
+
+    def setUp(self):
+        self.steps = common.registered_increments()
+
+    def test_the_registered_file_is_the_one_hashed_and_adds_what_it_counts(self):
+        self.assertEqual([step['id'] for step in self.steps], ['R39-DENSE-R1-DELTA-MULTI-TEACHER'])
+        base = {n['id']: n for n in common.read_json(common.PLAN)['nodes']}
+        plan = common.load_plan()
+        self.assertEqual(plan['increments_read'], [step['id'] for step in self.steps])
+        self.assertEqual(len(plan['nodes']), 19 + sum(step['node_count'] for step in self.steps))
+        added = []
+        for step in self.steps:
+            delta = common.read_json(common.DOCS / step['file'])
+            self.assertEqual(common.file_sha256(common.DOCS / step['file']), step['sha256'])
+            self.assertEqual((len(delta['nodes']), delta['node_count'], delta['edge_count']),
+                             (step['node_count'], step['node_count'], step['edge_count']))
+            added += [n['id'] for n in delta['nodes']]
+            for target, parents in delta.get('extra_edges', {}).items():     # edges are appended to version 1.0, nothing else
+                self.assertEqual(common.node(target, plan)['after_terminal'], base[target]['after_terminal'] + parents)
+        self.assertEqual([k for k in common.order(plan) if k not in base], added)
+        for key, node in base.items():
+            self.assertEqual({k: v for k, v in common.node(key, plan).items() if k != 'after_terminal'},
+                             {k: v for k, v in node.items() if k != 'after_terminal'})
+
+    def test_a_file_that_is_not_the_one_hashed_stops_the_reader(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = Path(tmp) / 'task-dag-increments.json'
+            with patch.object(common, 'INCREMENTS', registry):
+                registry.write_text(json.dumps({'increments': [dict(self.steps[0], sha256='0' * 64)]}), encoding='utf-8')
+                with self.assertRaisesRegex(RuntimeError, 'not the file its registration hashed'):
+                    common.load_plan()
+                registry.write_text(json.dumps({'increments': [dict(self.steps[0], edge_count=self.steps[0]['edge_count'] + 1)]}),
+                                     encoding='utf-8')
+                with self.assertRaisesRegex(RuntimeError, 'counts its dependencies wrong'):
+                    common.load_plan()
+                registry.unlink()
+                self.assertEqual(common.load_plan()['nodes'], common.read_json(common.PLAN)['nodes'])   # none registered: version 1.0
+
+    def test_the_increment_check_passes(self):
+        run = subprocess.run([sys.executable, '-I', '-B', str(common.DOCS / 'check_dag_increment.py')],
+                             capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(run.returncode, 0, run.stderr)
+        for step in self.steps:
+            self.assertIn('PASS increment %s: %d nodes, %d dependencies' % (step['id'], step['node_count'], step['edge_count']),
+                          run.stdout)
+
+    def test_the_selection_reads_the_candidates_of_the_increment(self):
+        plan = common.load_plan()
+        marked = [n['id'] for n in plan['nodes'] if n.get('candidate')]
+        self.assertEqual(marked, ['K02A', 'K02B', 'K02C', 'K02D', 'K02E', 'L02B'])
+        self.assertEqual(common.candidates(), common.CANDIDATES + tuple(marked))
+        self.assertEqual(common.node('X01', plan)['after_terminal'][6:], list(common.candidates())[6:])
+        self.assertEqual(sorted(common.node('X01', plan)['after_terminal']), sorted(common.candidates()))
+        states = common.simulate(plan, {}, teacher_source_reviewed=False)
+        self.assertEqual([states[k] for k in ('K01A', 'K01C', 'K02D', 'K02B')], ['SKIPPED_CONDITION'] * 4)
+        self.assertEqual(states['X01'], 'PASS')                               # K02A and K02C pass without a source pack
 
 
 class TextChecks(unittest.TestCase):

@@ -56,6 +56,13 @@ def build(node):
     return r39_route.build(node)
 
 
+def skip(node):
+    """The receipt the route writes for a node it skipped: it binds every dependency of the node as it counts."""
+    assert common.RESULTS != REAL, 'skip() writes a receipt: call it inside a Tree'
+    clear(node)
+    return r39_route.skipped(node, 'K01', 'of the test')
+
+
 class Routes(unittest.TestCase):
     def test_a_node_whose_route_did_not_open_is_skipped_and_names_the_dependency(self):
         with Tree() as results:
@@ -98,20 +105,32 @@ class Routes(unittest.TestCase):
             put('F01', 'COMPLETE_NEGATIVE', new_candidate=False)
             put('F02', 'COMPLETE_NEGATIVE', new_candidate=False)
             for name in ('K02', 'K03', 'L02'):
-                put(name, 'SKIPPED_CONDITION')
+                put(name, 'SKIPPED_CONDITION')                               # a skip that binds no dependency
+            for name in ('K01A', 'K01B', 'K01C', 'K01D', 'K01E'):
+                put(name, 'COMPLETE_NEGATIVE')
+            for name in ('K02A', 'K02B', 'K02C', 'K02D', 'K02E', 'L02B'):
+                skip(name)
             (results / 'E02' / 'receipt.json').unlink(missing_ok=True)      # E02 not reached in this tree
             self.assertEqual(build('X01')[0]['status'], 'WAITING')
             put('E02', 'COMPLETE_NEGATIVE', new_candidate=False)
+            value, _ = build('X01')                                          # a skip without its dependencies is not a closed route
+            self.assertEqual((value['status'], value['detail']),
+                             ('WAITING', 'stale route: K02 was skipped without its dependencies'))
+            for name in ('K02', 'K03', 'L02', 'L02B'):                       # L02B again: its skip was bound to the older L02
+                skip(name)
             value, _ = build('X01')
             self.assertEqual((value['status'], value['passed'], value['new_qualification_closed']), ('COMPLETE_NEGATIVE', [], True))
+            self.assertEqual(list(value['candidates']), list(r39_route.common.candidates()))
             self.assertEqual(value['candidates']['E02']['status'], 'COMPLETE_NEGATIVE')
             self.assertEqual(build('Q01')[0]['status'], 'SKIPPED_CONDITION')
             self.assertEqual(build('Q02')[0]['failed_on'], 'Q01')
 
     def test_x01_passes_a_candidate_and_q01_is_blocked_without_reading_the_holdout(self):
         with Tree() as results:
-            for node in ('F01', 'F02', 'E02', 'K02', 'K03', 'L02'):
+            for node in ('F01', 'F02', 'E02', 'K02', 'K03', 'L02', 'K01A', 'K01B', 'K01C', 'K01D', 'K01E'):
                 put(node, 'COMPLETE_NEGATIVE', new_candidate=False)
+            for name in ('K02A', 'K02B', 'K02C', 'K02D', 'K02E', 'L02B'):
+                skip(name)
             put('E02', 'PASS', new_candidate=True)
             value, _ = build('X01')
             self.assertEqual((value['status'], value['passed']), ('PASS', ['E02']))
@@ -119,6 +138,71 @@ class Routes(unittest.TestCase):
             q01, _ = build('Q01')
             self.assertEqual((q01['status'], q01['holdout_read'], q01['run']), ('BLOCKED', False, False))
             self.assertEqual(build('Q02')[0]['status'], 'SKIPPED_CONDITION')
+
+
+    def test_a_skip_whose_dependency_changed_since_does_not_close_the_selection(self):
+        with Tree():
+            for node in ('F01', 'F02', 'E02'):
+                put(node, 'COMPLETE_NEGATIVE', new_candidate=False)
+            for name in r39_route.common.candidates():
+                skip(name)
+            put('K01', 'PASS')                                               # a teacher set admitted after the skips
+            value, _ = build('X01')
+            self.assertEqual((value['status'], value['detail']), ('WAITING', 'stale route: K02'))
+            self.assertFalse((common.RESULTS / 'X01' / 'receipt.json').exists())
+
+    def test_d03_is_a_data_entry_while_its_structure_passed(self):
+        with Tree():
+            from unittest.mock import patch
+            clear('L01')
+            put('D03', 'BLOCKED', structure_passed=True)                     # what D02/D03 write while admission is pending
+            with patch('admission.admitted', return_value=([1, 2], 'review')):
+                value, digest = build('L01')
+            self.assertEqual((value['status'], digest), ('READY', None))
+            self.assertEqual(value['detail'], {'pairs': 1, 'review_sha256': 'review'})
+            put('D03', 'BLOCKED', structure_passed=False)
+            self.assertEqual(build('L01')[0]['failed_on'], 'D03')
+
+    def test_the_nodes_of_the_increment_route_on_the_receipts_of_their_dependencies(self):
+        from unittest.mock import patch
+        with Tree():
+            with patch('admission.admitted', return_value=([1, 2, 3, 4], 'review')):
+                value, digest = build('K01A')
+            self.assertEqual((value['status'], digest), ('READY', None))
+            self.assertEqual(value['detail'], {'teacher_source_rows': 4, 'review_sha256': 'review'})
+            with patch('admission.admitted', side_effect=RuntimeError('no review')):
+                value, _ = build('K01A')
+            self.assertEqual((value['status'], value['failed_on']), ('SKIPPED_CONDITION', 'D03'))
+            self.assertEqual(value['dependencies']['K01']['status'], 'PASS')
+            for node in ('K01B', 'K01D'):
+                self.assertEqual(build(node)[0]['status'], 'READY')
+            put('K01A', 'PASS', teacher30b_ready=False)
+            self.assertEqual(build('K01C')[0]['failed_on'], 'K01A')
+            put('K01A', 'PASS', teacher30b_ready=True)
+            self.assertEqual(build('K01C')[0]['status'], 'READY')
+            for node, status in (('K01B', 'COMPLETE_NEGATIVE'), ('K01C', 'COMPLETE_NEGATIVE'), ('K01D', 'COMPLETE_NEGATIVE')):
+                put(node, status)
+            self.assertEqual(build('K01E')[0]['failed_on'], 'K01B')
+            put('K01B', 'PASS')
+            self.assertEqual(build('K01E')[0]['status'], 'READY')
+            put('K01E', 'COMPLETE_NEGATIVE')
+            self.assertEqual(build('K02A')[0]['failed_on'], 'K01E')
+            put('K01E', 'PASS', multi_teacher_rule=True)
+            self.assertEqual(build('K02A')[0]['status'], 'READY')
+            self.assertEqual(build('K02B')[0]['failed_on'], 'K01C')          # the 30B teacher has no admitted set here
+            self.assertEqual(build('K02C')[0]['status'], 'READY')
+            put('K01E', 'PASS', multi_teacher_rule=False)
+            self.assertEqual(build('K02C')[0]['failed_on'], 'K01E')
+            self.assertEqual(build('K02D')[0]['status'], 'READY')
+            put('F01', 'COMPLETE_NEGATIVE', new_candidate=False, usable18=False)
+            self.assertEqual(build('K02D')[0]['failed_on'], 'F01')
+            put('F01', 'COMPLETE_NEGATIVE', new_candidate=False, usable18=True)
+            self.assertEqual(build('K02E')[0]['failed_on'], 'K01D')
+            put('K01D', 'PASS')
+            self.assertEqual(build('K02E')[0]['status'], 'READY')
+            self.assertEqual(build('L02B')[0]['failed_on'], 'L02')           # the committed L02 is the skip of the first round
+            put('L02', 'PASS')
+            self.assertEqual(build('L02B')[0]['status'], 'READY')
 
 
 class Teacher(unittest.TestCase):

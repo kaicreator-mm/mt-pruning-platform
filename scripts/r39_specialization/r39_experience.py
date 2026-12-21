@@ -789,12 +789,17 @@ def l01(receipt, attempts):
     }
 
 
-def k02(receipt, attempts):
-    """K02: the distillation against the references of the same rows (the receipt k02_node.py wrote), or the node
-    the route skipped in the first round."""
-    return k02_distillation(receipt, attempts) if 'arms' in receipt else routed(
-        'K02', 'a teacher set admitted for training (the resume point of K01), then the 1.8B against its reference '
-               'SFT on the same sources and updates')(receipt, attempts)
+def distillation(node):
+    """The record of a distillation node: K02 and the K02A to K02E of the multi-teacher increment (k02_node.py writes
+    the receipt for whichever teacher set the node names), or the node the route skipped."""
+    def build(receipt, attempts):
+        return k02_distillation(receipt, attempts) if 'arms' in receipt else routed(
+            node, 'a teacher set admitted for training, then the 1.8B against its reference SFT on the same sources and '
+                  'updates')(receipt, attempts)
+    return build
+
+
+k02 = distillation('K02')
 
 
 def k02_distillation(receipt, attempts):
@@ -918,11 +923,16 @@ def k02_distillation(receipt, attempts):
     }
 
 
-def l02(receipt, attempts):
-    """L02: the Loop trained beside its controls (the receipt l02_node.py wrote), or the node the route skipped in
-    the first round."""
-    return l02_training(receipt, attempts) if 'arms' in receipt else routed(
-        'L02', 'L01 first: the structure qualification of the looped window, with its controls registered')(receipt, attempts)
+def loop_training(node):
+    """The record of a Loop training node: L02 (the CE-only arms and the control-teacher arms) and L02B of the
+    multi-teacher increment (the Loop on the data of the best teacher), or the node the route skipped."""
+    def build(receipt, attempts):
+        return l02_training(receipt, attempts) if 'arms' in receipt else routed(
+            node, 'L01 first: the structure qualification of the looped window, with its controls registered')(receipt, attempts)
+    return build
+
+
+l02 = loop_training('L02')
 
 
 def l02_training(receipt, attempts):
@@ -1148,6 +1158,9 @@ RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p0
                                   'development gate'),
            'L02': l02,
            'F02': f02, 'E02': e02, 'X01': x01, 'Q01': q01,
+           # the multi-teacher increment (task-dag-delta-multi-teacher.json); K01A to K01E are read by the modules of the nodes
+           'K02A': distillation('K02A'), 'K02B': distillation('K02B'), 'K02C': distillation('K02C'),
+           'K02D': distillation('K02D'), 'K02E': distillation('K02E'), 'L02B': loop_training('L02B'),
            'Q02': routed('Q02', 'Q01 first; then the export of the frozen candidate to Q4 and Q8 GGUF, with the merge, the '
                                   'sidecar and the logical loop listed apart'),
            'Z01': z01}
@@ -1211,7 +1224,8 @@ def write(node_id, receipt_name=None):
     and a node that ran again wrote another name beside it)."""
     receipt = (common.read_json(common.RESULTS / node_id / receipt_name) if receipt_name else None) or \
         common.current_receipt(node_id)[0]
-    record = RECORDS[node_id](receipt, ATTEMPTS[node_id])
+    record = RECORDS[node_id](receipt, ATTEMPTS.get(node_id) or sorted(
+        p.name for p in (common.RESULTS / node_id).glob('attempt-*.json')))
     path = common.RESULTS / node_id / 'experience' / (record['experiment_id'] + '.yaml')
     return record, path, common.write_new(path, emit(record).encode('utf-8'))
 

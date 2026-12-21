@@ -1,0 +1,19 @@
+{
+  "of": "R39-DENSE-R1",
+  "meaning": "Registered increments of the frozen Task DAG. docs/research/r39-specialization/task-dag.json stays as the planning commit wrote it (the task pack of R00); an increment is a file of its own, hashed here at its registration and read after version 1.0 by common.load_plan(). An increment adds nodes, conditions and edges; it rewrites nothing of version 1.0 and no receipt.",
+  "increments": [
+    {
+      "id": "R39-DENSE-R1-DELTA-MULTI-TEACHER",
+      "version": "1.1",
+      "registered_at": "2026-12-21T00:40Z",
+      "instruction_label": "MT_PRUNING_R39_R1_MULTI_TEACHER_RECOVERY_CONTINUATION_DELTA",
+      "issue": "kaicreator-mm/mt-pruning-platform#152",
+      "accepted_head": "0d9bbd356e9fe83450ebe6970c8014c0a9ba2d3b",
+      "acceptance_review": 6432369045,
+      "file": "task-dag-delta-multi-teacher.json",
+      "sha256": "29c80d7fff61697679c47cf4acc15a3810f0256dd7250000ad3754b8dff484e7",
+      "node_count": 11,
+      "edge_count": 27
+    }
+  ]
+}
