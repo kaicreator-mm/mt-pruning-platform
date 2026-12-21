@@ -1,0 +1,115 @@
+{
+  "schema": "r39-r2-final-evidence-v1",
+  "code_commit": "02a4eaa96ff7d9b67cb547e8644c1df380d7cc21",
+  "hashes": {
+    "gemini-review-snapshot-final-v1/review_manifest_final.json": "68fff0b306b6c8a7d9884d391de442b26316c43ab7772693526844ddebff568a",
+    "admission-final-v2/summary.json": "effdb3a5d6de8144c9c03d93be3360dcdd1017af48bd85c021e14b0968e8bb52",
+    "prepared-final-v1/summary.json": "a1b9b776642e8b8907106b5eb053756e3614a34604b9f03b363fea0ce3fcb713",
+    "prepared-final-v1/fit_tokens.jsonl": "452786ef4ea87e4d4a46ba831577eafab856793b44c74aad2f6a0802b2fa79c7",
+    "trial-plan-volume320-final-v1/plan.json": "f935f5aa34603ad35030c77dccc6bfa0a54e4d40e93f27fe42433173661df015",
+    "trial-smoke-final-v1/receipt.json": "6952ca5cbb09d171f1eed8b2c0d28f53da41a3d34e5110d0af4463bb5967c9a2",
+    "student-mining-b5-cuda-v2/summary.json": "b78746d6a188f696ea144e830d32a7703a739ad4b5b4e3b3a8dc8286fc335432",
+    "assistant-review-notes-b5-v1/summary.json": "57950b010c5c1372bb42e08bb3ca01ee82518f6dbb28d58bd575e21523766c69",
+    "hard-pool-final-v1/summary.json": "70852f92d1d173c836ea71624989a3a30f87fd3e3701e2fec1ecab1ec9c8728b"
+  },
+  "admission": {
+    "accepted": 5357,
+    "revisions": 315,
+    "quarantine": 18,
+    "student_pending": 8,
+    "direction_counts": {
+      "my-zh": 2897,
+      "zh-my": 2460
+    }
+  },
+  "plan": {
+    "reviewed_base": {
+      "pool_rows": 2954,
+      "unique_sampled": 2954,
+      "draws": 5120,
+      "supervised_tokens": 563727,
+      "schedule_sha256": "8e94c15b60312038801fb144947fa996496f30492d0097e6d15d56ecf7ab0fb5",
+      "expansion_draws": 0,
+      "direction_supervised_tokens": {
+        "zh-my": 510243,
+        "my-zh": 53484
+      },
+      "direction_draws": {
+        "zh-my": 2560,
+        "my-zh": 2560
+      }
+    },
+    "reviewed_augmented": {
+      "pool_rows": 5357,
+      "unique_sampled": 4406,
+      "draws": 5120,
+      "supervised_tokens": 563806,
+      "schedule_sha256": "02b8547b867d829bfdd54f5b4a3a1b19660bdef63b94f50795e725cef414b1f7",
+      "expansion_draws": 2375,
+      "direction_supervised_tokens": {
+        "zh-my": 510075,
+        "my-zh": 53731
+      },
+      "direction_draws": {
+        "zh-my": 2560,
+        "my-zh": 2560
+      }
+    }
+  },
+  "smoke": {
+    "receipt": {
+      "schema": "r39-r2-trial-receipt-v1",
+      "status": "COMPLETE_UNEVALUATED",
+      "arm": "reviewed_augmented",
+      "plan_sha256": "da400b58083a209eeec38aa978c0d2a25dd59db30024557caa803f8a7dff2da8",
+      "schedule_sha256": "7eef783ded7fe3d7282d5f97765a491c1f82185d92aba3781aa16b7f7ff996a4",
+      "tokens_sha256": "452786ef4ea87e4d4a46ba831577eafab856793b44c74aad2f6a0802b2fa79c7",
+      "model_sha256": "60f9eeed302c887606f4fee9e96a3113b751123a5132651fdcfd39f2a82bf9f6",
+      "steps": 1,
+      "seconds": 1.8,
+      "release_ready": false,
+      "steps_sha256": "ae34b6c197586d18d6e6d9e70c3730c0e0de668b5368294b7d944e4910f15251"
+    },
+    "step": {
+      "step": 1,
+      "loss": 2.0821054354310036,
+      "supervised_tokens": 1366,
+      "gradient_norm": 3.065423011779785,
+      "lr": 5e-05
+    }
+  },
+  "hard_pool": {
+    "teacher_assessed": 2,
+    "provisional": 6,
+    "held": 6
+  },
+  "review_pack_drive": "https://drive.google.com/drive/folders/1HoIFMSp4zOAwJhOMSLtx1aAG46law_-a",
+  "limitations": [
+    "No holdout text accessed",
+    "No full training or quality evaluation",
+    "Gemini judgments and assistant spot checks require confirmation",
+    "50 synthetic examples excluded",
+    "Transformers reported unrecognized RoPE configuration keys during loading."
+  ],
+  "mining": {
+    "rows": 64,
+    "directions": {
+      "zh-my": 32,
+      "my-zh": 32
+    },
+    "capped": 0,
+    "all_in_final_fit": true,
+    "assistant_spotcheck": {
+      "probable_major": 6,
+      "possible": 6,
+      "no_obvious_issue": 2
+    },
+    "note": "Targeted limited review. All 64 await semantic confirmation."
+  },
+  "environment": {
+    "gpu": "Tesla V100-SXM2-16GB",
+    "torch": "2.10.0+cu126",
+    "transformers": "5.24.1",
+    "peft": "0.21.2"
+  }
+}
