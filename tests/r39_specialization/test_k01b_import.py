@@ -74,6 +74,7 @@ class Control(unittest.TestCase):
                 common.RESULTS = real
             names = sorted(p.name for p in (Path(tmp) / 'results' / 'K01D').iterdir())
             first = common.read_json(Path(tmp) / 'results' / 'K01D' / 'receipt.json')
+            file_sha = common.sha256_file(Path(tmp) / 'results' / 'K01D' / 'receipt.json')
         self.assertEqual((value['status'], value['new_candidate'], value['not_a_prerequisite']), ('PASS', False, True))
         self.assertEqual(value['accepted_by_direction'], {'zh-my': 84, 'my-zh': 92})
         self.assertEqual([s['name'] for s in value['sets']], ['K01 wave 01', 'K01 wave 02', 'K01 wave 03', 'K01 wave 04',
@@ -82,7 +83,7 @@ class Control(unittest.TestCase):
         self.assertEqual(value['sets'][-1]['by_direction'], {'my-zh': 63, 'zh-my': 59})
         self.assertEqual((names[1], names[0][:16], len(names)), ('receipt.json', 'receipt-register', 2))   # a rerun writes another name
         self.assertEqual((first['recorded_at'], second[0]['recorded_at']), ('2026-12-21T00:00:00Z', '2026-12-21T00:00:01Z'))
-        self.assertEqual(common.sha256_file(Path(real) / 'K01D' / 'receipt.json'), digest)
+        self.assertEqual((first, file_sha), (value, digest))
 
 
 class Import(unittest.TestCase):
