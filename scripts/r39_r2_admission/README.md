@@ -13,6 +13,7 @@
 7. `mine.py` 只从 fit 生成真实模型输出，支持按批续跑。可用 `--exclude-partial` 排除之前中断采集的已生成样本。默认 CPU，可显式指定 CUDA。输出供语义审核，不能直接当作正确译文。
 8. `review_pack.py` 把真实输出打包为按方向分组的审核文件，修订建议需再次核验。
 9. `triage.py` 用机械信号和字符相似度排序待审核样本。排序不能代替语义判断。
+10. `hard_pool.py` 将已有 fit 中的教师评估错误与助手疑似错误分别导出。默认训练计划不会重复加入这些行。
 
 ## 命令
 
@@ -23,16 +24,17 @@ M=/path/to/hy-mt3-1.8b
 S=scripts/r39_r2_admission
 T=scripts/r39_preflight
 
-python "$S/admit.py" --root "$D" --manifest "$D/gemini-review-snapshot-b5/review_manifest_batch5.json" --output "$D/admission-b5-v1"
-python "$S/link_pilot.py" --root "$D" --admission "$D/admission-b5-v1" --output "$D/real-error-ledger-b5-v1"
-python "$S/resolve_conflicts.py" --admission "$D/admission-b5-v1" --ledger "$D/real-error-ledger-b5-v1" --output "$D/admission-b5-v2"
-python "$S/prepare.py" --root "$D" --admission "$D/admission-b5-v2" --model "$M" --tool "$T" --output "$D/prepared-b5-v2"
-python "$S/plan.py" --prepared "$D/prepared-b5-v2" --model "$M" --output "$D/trial-plan-b5-v3"
-python "$S/train.py" --prepared "$D/prepared-b5-v2" --plan "$D/trial-plan-b5-v3" --model "$M" --output "$D/trial-base" --arm reviewed_base
-python "$S/train.py" --prepared "$D/prepared-b5-v2" --plan "$D/trial-plan-b5-v3" --model "$M" --output "$D/trial-augmented" --arm reviewed_augmented
-python "$S/mine.py" --prepared "$D/prepared-b5-v2" --model "$M" --output "$D/student-mining-new-v1" --exclude "$D" --per-direction 16 --batch-size 4 --threads 4 --device cpu
+python "$S/admit.py" --root "$D" --manifest "$D/gemini-review-snapshot-final-v1/review_manifest_final.json" --output "$D/admission-final-v1"
+python "$S/link_pilot.py" --root "$D" --admission "$D/admission-final-v1" --output "$D/real-error-ledger-final-v1"
+python "$S/resolve_conflicts.py" --admission "$D/admission-final-v1" --ledger "$D/real-error-ledger-final-v1" --output "$D/admission-final-v2"
+python "$S/prepare.py" --root "$D" --admission "$D/admission-final-v2" --model "$M" --tool "$T" --output "$D/prepared-final-v1"
+python "$S/plan.py" --prepared "$D/prepared-final-v1" --model "$M" --output "$D/trial-plan-volume320-final-v1" --steps 320
+python "$S/train.py" --prepared "$D/prepared-final-v1" --plan "$D/trial-plan-volume320-final-v1" --model "$M" --output "$D/trial-base" --arm reviewed_base
+python "$S/train.py" --prepared "$D/prepared-final-v1" --plan "$D/trial-plan-volume320-final-v1" --model "$M" --output "$D/trial-augmented" --arm reviewed_augmented
+python "$S/mine.py" --prepared "$D/prepared-final-v1" --model "$M" --output "$D/student-mining-new-v1" --exclude "$D" --exclude-partial "$D/student-mining-b5-v1" --exclude-partial "$D/student-mining-b5-cuda-v2" --per-direction 32 --batch-size 8 --threads 4 --device cuda --budget 768
 python "$S/review_pack.py" --mining "$D/student-mining-new-v1" --output "$D/real-review-pack-new-v1"
 python "$S/triage.py" --mining "$D/student-mining-new-v1" --tool "$T" --output "$D/triage-new-v1"
+python "$S/hard_pool.py" --prepared "$D/prepared-final-v1" --ledger "$D/real-error-ledger-final-v1" --mining "$D/student-mining-b5-cuda-v2" --notes "$D/assistant-review-notes-b5-v1" --output "$D/hard-pool-final-v1"
 ```
 
 新任务的输出目录必须是新目录。续跑需保留原脚本和原计划。模型文件与预处理工具来自现有 R39 环境。完整训练需在资源可用时明确添加 `--execute`，并使用新的输出目录。
