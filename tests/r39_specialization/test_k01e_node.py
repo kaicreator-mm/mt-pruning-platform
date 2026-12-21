@@ -106,6 +106,23 @@ class Comparison(unittest.TestCase):
             read, _ = k01e_node.read_teacher('gemini', root / 'set.json')
             self.assertEqual((read['R-1']['standing'], read['R-1']['teacher'], read['R-1']['capped']), ('teacher_better', 'gemini', False))
             self.assertEqual(read['R-1']['set_sha256'], common.sha256_file(root / 'set.json'))
+            # several bound sets for one teacher: every row once, a row twice stops the reading
+            other = root / 'candidates2'
+            other.mkdir()
+            common.write_new(other / (common.sha('R-2') + '.json'), {'id': 'R-2', 'text': 'another translation', 'text_sha256': common.text_sha('another translation'),
+                                                                     'finish': 'budget', 'status': 'CANDIDATE_ONLY'})
+            common.write_new(root / 'c.json', [dict(verdict('teacher_worse'), key=common.sha('R-2')[:12])])
+            common.write_new(root / 'd.json', [dict(verdict('teacher_worse'), key=common.sha('R-2')[:12])])
+            common.write_new(root / 'set3.json', dict(bound, verdict_files=[str(root / 'c.json'), str(root / 'd.json')],
+                                                       candidates_directory=str(other),
+                                                       rows=[dict(bound['rows'][0], id='R-2', key=common.sha('R-2')[:12], text_sha256=common.text_sha('another translation'))]))
+            both, bounds = k01e_node.read_teacher('gemini', [root / 'set.json', root / 'set3.json'])
+            self.assertEqual((sorted(both), len(bounds)), (['R-1', 'R-2'], 2))
+            self.assertEqual((both['R-2']['standing'], both['R-2']['capped'], both['R-2']['set_sha256']),
+                             ('teacher_worse', True, common.sha256_file(root / 'set3.json')))
+            common.write_new(root / 'set4.json', dict(bound, verdict_files=[str(root / 'a.json'), str(root / 'b.json')]))
+            with self.assertRaisesRegex(RuntimeError, 'two sets'):
+                k01e_node.read_teacher('gemini', [root / 'set.json', root / 'set4.json'])
             bound['status'] = 'DISPUTES_LEFT'
             common.write_new(root / 'set2.json', bound)
             with self.assertRaisesRegex(RuntimeError, 'not bound'):

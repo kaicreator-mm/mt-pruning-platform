@@ -5,7 +5,10 @@ supervised tokens are counted with the tokenizer of the 1.8B (transformers, no t
           --teacher NAME=SET.json [--teacher NAME=SET.json ...]
 
 SET is what k01_review.py bind wrote for one teacher over the rows of the pack: its candidates directory, the
-verdict files of its two readers and the adjudication. The rule (selection-rule-v1.json) is read by hash and
+verdict files of its two readers and the adjudication; a teacher with more than one bound set (the 7B: four waves
+and the loop rows) names each of them. The common sources are the rows every teacher named has a qualified
+candidate for; when Gemini is not among the teachers the comparison is interim (interim_without_gemini in the
+receipt and in the selection) and selects nothing for K02A. The rule (selection-rule-v1.json) is read by hash and
 nothing in it is reinterpreted: a qualified candidate is an ACCEPT of the binding; the standing against the
 reference comes from the readers; the common sources are the rows every teacher compared has a qualified candidate
 for; the selection keeps the reference unless a candidate stands teacher_better. dev192, SCREEN-64 and the holdout
@@ -56,36 +59,42 @@ def standing_of(verdicts, decision):
     return 'equal'
 
 
-def read_teacher(name, set_file):
+def read_teacher(name, set_files):
     """Every row of the pack the teacher has a candidate for, with the decision of the binding and the standing
-    of the readers; the candidate file is read for its text hash, its finish and its tokens."""
-    bound = common.read_json(set_file)
-    if bound.get('status') != 'BOUND':
-        raise RuntimeError('the set of %s is not bound: %s' % (name, bound.get('status')))
-    votes, adjudicated = {}, {}
-    for path in bound['verdict_files']:
-        for key, value in review.verdicts(path).items():
-            votes.setdefault(key, []).append(value)
-    if bound.get('adjudication_file'):
-        adjudicated = review.verdicts(bound['adjudication_file'])
-    directory = Path(bound['candidates_directory'])
-    out = {}
-    for entry in bound['rows']:
-        key = entry['key']
-        verdicts = votes.get(key, []) + ([adjudicated[key]] if key in adjudicated else [])
-        candidate = common.read_json(directory / (common.sha(entry['id']) + '.json'))
-        if candidate['text_sha256'] != entry['text_sha256']:
-            raise RuntimeError('the candidate of %s changed since the binding' % entry['id'])
-        failed = sorted({check for v in verdicts for check, ok in v['checks'].items() if ok is not True})
-        out[entry['id']] = {
-            'id': entry['id'], 'key': key, 'direction': entry['direction'], 'decision': entry['decision'],
-            'reasons': entry['reasons'], 'standing': standing_of(verdicts, entry['decision']),
-            'failed_checks': failed if entry['decision'] == 'REJECT' else [], 'finish': candidate.get('finish'),
-            'capped': candidate.get('finish') != 'eos', 'text_sha256': entry['text_sha256'],
-            'chrfpp_against_reference': entry.get('chrfpp_against_reference'), 'verdicts': entry.get('verdicts'),
-            'adjudicated': entry.get('adjudicated'), 'text': candidate['text'], 'teacher': name,
-            'candidates_directory': str(directory), 'set_sha256': common.sha256_file(set_file)}
-    return out, bound
+    of the readers; the candidate file is read for its text hash, its finish and its tokens. One bound set or
+    several: a row the sets of the teacher hold twice stops the reading."""
+    files = [set_files] if isinstance(set_files, (str, Path)) else list(set_files)
+    out, bounds = {}, []
+    for set_file in files:
+        bound = common.read_json(set_file)
+        if bound.get('status') != 'BOUND':
+            raise RuntimeError('the set of %s is not bound: %s' % (name, bound.get('status')))
+        votes, adjudicated = {}, {}
+        for path in bound['verdict_files']:
+            for key, value in review.verdicts(path).items():
+                votes.setdefault(key, []).append(value)
+        if bound.get('adjudication_file'):
+            adjudicated = review.verdicts(bound['adjudication_file'])
+        directory = Path(bound['candidates_directory'])
+        bounds.append(bound)
+        for entry in bound['rows']:
+            key = entry['key']
+            if entry['id'] in out:
+                raise RuntimeError('the row %s is in two sets of %s' % (entry['id'], name))
+            verdicts = votes.get(key, []) + ([adjudicated[key]] if key in adjudicated else [])
+            candidate = common.read_json(directory / (common.sha(entry['id']) + '.json'))
+            if candidate['text_sha256'] != entry['text_sha256']:
+                raise RuntimeError('the candidate of %s changed since the binding' % entry['id'])
+            failed = sorted({check for v in verdicts for check, ok in v['checks'].items() if ok is not True})
+            out[entry['id']] = {
+                'id': entry['id'], 'key': key, 'direction': entry['direction'], 'decision': entry['decision'],
+                'reasons': entry['reasons'], 'standing': standing_of(verdicts, entry['decision']),
+                'failed_checks': failed if entry['decision'] == 'REJECT' else [], 'finish': candidate.get('finish'),
+                'capped': candidate.get('finish') != 'eos', 'text_sha256': entry['text_sha256'],
+                'chrfpp_against_reference': entry.get('chrfpp_against_reference'), 'verdicts': entry.get('verdicts'),
+                'adjudicated': entry.get('adjudicated'), 'text': candidate['text'], 'teacher': name,
+                'candidates_directory': str(directory), 'set_sha256': common.sha256_file(set_file)}
+    return out, bounds
 
 
 def reference_rates():
@@ -111,8 +120,10 @@ def mean(values):
 
 
 def compare(pack, teachers, tokens):
-    """The readings of every teacher over the common sources, by direction, and what the rule selects."""
+    """The readings of every teacher over the common sources, by direction, and what the rule selects. The order
+    the rule falls back to is the order of the rule (TEACHERS of k01e_rule), then the name."""
     by_id = {record['source_id']: record for record in pack}
+    rule_order = ['gemini', 'hy-mt3-7b', 'k128']
     common_ids = [source_id for source_id in by_id if all(source_id in t and t[source_id]['decision'] == 'ACCEPT' for t in teachers.values())]
     rates = reference_rates()
     readings, kept_out = {}, {}
@@ -138,7 +149,7 @@ def compare(pack, teachers, tokens):
             if readings[name][direction]['kept_out_of_the_selection']:
                 kept_out[name].append(direction)
     # the selection: the reference unless a candidate stands teacher_better
-    order = [name for name in sorted(teachers, key=lambda n: (n != 'gemini', n != 'hy-mt3-7b', n != 'k128'))]
+    order = sorted(teachers, key=lambda n: (rule_order.index(n) if n in rule_order else len(rule_order), n))
     selection = []
     for source_id in common_ids:
         direction = by_id[source_id]['direction']
@@ -184,12 +195,14 @@ def build(pack_dir, rule_file, sets, out_tag, counter=None):
     if rule.get('node') != NODE or rule.get('version') != 'v1':
         raise RuntimeError('not a registered selection rule of K01E')
     teachers = {}
-    for name, set_file in sets.items():
-        teachers[name], _ = read_teacher(name, set_file)
+    for name, files in sets.items():
+        teachers[name], _ = read_teacher(name, files)
     counter = counter or token_count
     tokens = {name: {i: counter(rows[i]['text']) for i in rows} for name, rows in teachers.items()}
     value = compare(pack, teachers, tokens)
     node = common.node(NODE)
+    interim = 'gemini' not in teachers
+    sets_out = {name: [{'file': str(path), 'sha256': common.sha256_file(path)} for path in files] for name, files in sets.items()}
     receipt = {
         'node': NODE, 'title': node['title'], 'work': node['work'], 'acceptance': node['acceptance'],
         'status': 'PASS' if value['common_rows'] else 'COMPLETE_NEGATIVE',
@@ -197,8 +210,8 @@ def build(pack_dir, rule_file, sets, out_tag, counter=None):
         'code_sha256': common.code_sha256(CODE), 'host': common.host_facts(), 'run': True,
         'rule': {'file': Path(rule_file).name, 'sha256': common.sha256_file(rule_file), 'registered_at': rule['registered_at']},
         'pack': {'manifest_sha256': pack_sha256, 'rows': len(pack)},
-        'teachers_compared': sorted(teachers),
-        'sets': {name: {'file': str(path), 'sha256': common.sha256_file(path)} for name, path in sets.items()},
+        'teachers_compared': sorted(teachers), 'interim_without_gemini': interim,
+        'sets': sets_out,
         'new_candidate': False, 'multi_teacher_rule': True, 'best_teacher': value['best_teacher'],
         'readings': value,
         'supervised_tokens': {name: {'common': sum(tokens[name][r['id']] for r in value['selection'])} for name in teachers},
@@ -208,7 +221,8 @@ def build(pack_dir, rule_file, sets, out_tag, counter=None):
     }
     selection = {
         'node': NODE, 'rule_sha256': receipt['rule']['sha256'], 'pack_manifest_sha256': pack_sha256, 'tag': out_tag,
-        'common_rows': value['common_rows'], 'arms': {},
+        'common_rows': value['common_rows'], 'arms': {}, 'teachers_compared': sorted(teachers),
+        'interim_without_gemini': interim, 'sets': sets_out,
         'selection': value['selection'], 'best_teacher': value['best_teacher'],
     }
     for name in teachers:
@@ -234,7 +248,10 @@ def main():
     cli.add_argument('--teacher', action='append', required=True, metavar='NAME=SET.json')
     cli.add_argument('--out', required=True, help='the tag of the selection file and of the receipt')
     args = cli.parse_args()
-    sets = {item.split('=', 1)[0]: Path(item.split('=', 1)[1]) for item in args.teacher}
+    sets = {}
+    for item in args.teacher:
+        name, file = item.split('=', 1)
+        sets.setdefault(name, []).append(Path(file))
     receipt, digest = build(args.pack, args.rule, sets, args.out)
     print(json.dumps({'node': NODE, 'status': receipt['status'], 'common_rows': receipt['readings']['common_rows'],
                       'coverage': receipt['readings']['coverage_of_the_pack'], 'best_teacher': receipt['best_teacher'],

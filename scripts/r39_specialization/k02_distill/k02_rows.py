@@ -89,13 +89,26 @@ def snapshot(data_root):
     return common.read_jsonl(Path(data_root) / 'd03-v2' / names[0]), common.read_jsonl(Path(data_root) / 'd03-v2' / names[1]), facts
 
 
-def build(sets, data_root=DATA_ROOT, tokenizer=None):
+def build(sets, data_root=DATA_ROOT, tokenizer=None, only=None, chosen=None):
     """(arms, cal, facts): the rows of distill and reference by id over the accepted candidates that fit the
-    sequence length, the cal rows of the SFT pool for the diagnostic reading, and what the build read."""
+    sequence length, the cal rows of the SFT pool for the diagnostic reading, and what the build read. `only`
+    restricts the rows to a set of ids every one of which the sets accept (the common sources of the multi-teacher
+    comparison); `chosen` is the accepted mapping itself, for a teacher whose candidates come from more than one
+    set (the selection of K01E): id -> direction, set, candidates directory, plan sha256. A row without a
+    candidates directory has no teacher sequence and builds the reference arm alone (K02D), unless it says
+    distill_is_reference: the selection kept the reference of that row, and the distillation arm trains on it (K02C)."""
     if tokenizer is None:
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(p01_budget.HF[k02_common.MODEL], local_files_only=True)
-    chosen = accepted(sets)
+    chosen = accepted(sets) if chosen is None else dict(chosen)
+    admitted = len(chosen)
+    if only is not None:
+        wanted = set(only)
+        if wanted - set(chosen):
+            raise RuntimeError('%d of the rows asked for are not accepted candidates of the sets' % len(wanted - set(chosen)))
+        chosen = {key: item for key, item in chosen.items() if key in wanted}
+    if not chosen:
+        raise RuntimeError('no accepted candidate in the sets')
     rows_all, tokens_all, facts = snapshot(data_root)
     rows_by_id = {row['id']: row for row in rows_all}
     tokens = {row['id']: row for row in tokens_all}
@@ -113,6 +126,20 @@ def build(sets, data_root=DATA_ROOT, tokenizer=None):
         if turn_of(tokenizer, user_turn(row['direction'], row['source']) + [{'role': 'assistant', 'content': row['target']}], prompt) != reference:
             raise RuntimeError('the reference of %s does not tokenize to the ids D03 holds' % row_id)
         reproduced += 1
+        if item.get('candidates_directory') is None:                 # no teacher sequence: the reference text is the target
+            texts[row_id] = {'reference': common.text_sha(row['target']), 'reference_tokens': len(reference)}
+            if item.get('distill_is_reference'):                     # the selection of K01E kept the reference of this row
+                texts[row_id]['teacher'] = texts[row_id]['reference']
+            if len(prompt) + len(reference) > limit:
+                excluded.append(row_id)
+                continue
+            pair = {'id': row_id, 'track': row['track'], 'role': 'fit', 'direction': row['direction'],
+                    'input_ids': prompt + reference, 'labels': [-100] * len(prompt) + list(reference),
+                    'prompt': len(prompt), 'length': len(prompt) + len(reference)}
+            if item.get('distill_is_reference'):                     # K02C: that row trains the distillation arm too
+                arms['distill'].append(dict(pair))
+            arms['reference'].append(pair)
+            continue
         path = Path(item['candidates_directory']) / (common.sha(row_id) + '.json')
         candidate = common.read_json(path)
         if (candidate['id'] != row_id or candidate['plan_sha256'] != item['plan_sha256']
@@ -143,7 +170,8 @@ def build(sets, data_root=DATA_ROOT, tokenizer=None):
         seen.setdefault(item['set'], None)
     facts.update({
         'sets': [{'file': path, 'sha256': common.sha256_file(path)} for path in sorted(seen)],
-        'accepted_candidates': len(chosen), 'rows_excluded_over_max_sequence': sorted(excluded),
+        'accepted_candidates': len(chosen), 'accepted_candidates_before_restriction': admitted,
+        'restricted_to': sorted(only) if only is not None else None, 'rows_excluded_over_max_sequence': sorted(excluded),
         'reference_tokens_reproduced': reproduced,
         'token_sha256': common.sha(common.canonical(texts)),
         'rows': {arm: {d: sum(r['direction'] == d for r in rows) for d in common.DIRECTIONS} for arm, rows in arms.items()},
@@ -151,6 +179,7 @@ def build(sets, data_root=DATA_ROOT, tokenizer=None):
                               for arm, rows in arms.items()},
         'cal_rows': {d: sum(r['direction'] == d for r in cal) for d in common.DIRECTIONS},
     })
-    if any(facts['rows'][arm][d] < k02_common.RECIPE['rows_per_direction_per_step'] for arm in arms for d in common.DIRECTIONS):
+    if any(facts['rows'][arm][d] < k02_common.RECIPE['rows_per_direction_per_step'] for arm in arms if arms[arm]
+           for d in common.DIRECTIONS):
         raise RuntimeError('a direction has fewer rows than one step holds')
     return arms, cal, facts

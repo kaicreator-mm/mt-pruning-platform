@@ -790,13 +790,160 @@ def l01(receipt, attempts):
 
 
 def distillation(node):
-    """The record of a distillation node: K02 and the K02A to K02E of the multi-teacher increment (k02_node.py writes
-    the receipt for whichever teacher set the node names), or the node the route skipped."""
+    """The record of a distillation node: K02 (k02_node.py) and the K02A to K02E of the multi-teacher increment
+    (k02_multi.py), or the node the route skipped."""
     def build(receipt, attempts):
-        return k02_distillation(receipt, attempts) if 'arms' in receipt else routed(
-            node, 'a teacher set admitted for training, then the 1.8B against its reference SFT on the same sources and '
-                  'updates')(receipt, attempts)
+        if 'arms' not in receipt:
+            return routed(node, 'a teacher set admitted for training, then the 1.8B against its reference SFT on the same '
+                                'sources and updates')(receipt, attempts)
+        return k02_distillation(receipt, attempts) if node == 'K02' else multi_distillation(receipt, attempts, node)
     return build
+
+
+TEACHER_SLUG = {'K02A': 'gemini', 'K02B': 'k128', 'K02C': 'multi-teacher', 'K02D': 'reference-sft', 'K02E': 'hy-mt3-7b'}
+
+
+def multi_distillation(receipt, attempts, node):
+    """K02A to K02E of the multi-teacher increment: one teacher of it against the references of the same common sources
+    under the same steps (K02D: the reference arm alone, the control the other nodes share), read from the receipt."""
+    arms, status, teacher = receipt['arms'], receipt['status'], receipt['teacher']
+    distill, reference = arms.get('distill'), arms.get('reference')
+    comparison = receipt['comparison'] or {}
+    against, weak = comparison.get('distill_against_reference', {}), comparison.get('not_weaker')
+    trained = [c['training'] for c in arms.values()]
+    failed = {arm: [step for step, passed in c['gate']['mechanical'].items() if passed is False] for arm, c in arms.items()}
+    changed = receipt['code_against_the_plan']['changed']
+    control = receipt['control']
+    interim = receipt.get('interim_without_gemini')
+    difference = '; '.join('%s %+.3f over %d rows' % (d, v['chrfpp_sentence_mean']['difference'], v['rows'])
+                           for d, v in sorted(against.items()))
+
+    def classes(c):
+        sets = c['semantic']['sets']
+        if not sets:
+            return 'not read'
+        return '; '.join('%s rows: %s' % (name, ', '.join(
+            '%s correct %d against %d, new major %d, net repairs %+d' % (
+                d, v['candidate']['correct'], v['base']['correct'], v['new_major'], v['net_repairs'])
+            for d, v in table.items())) for name, table in sets.items() if name in ('screen', 'all'))
+
+    what = TEACHER_SLUG[node]
+    if distill is None:
+        if status == 'PASS':
+            cause = ('not a failure: the reference arm over the common sources passed the frozen gate; it is the '
+                     'same-source control of the teacher nodes and the candidate of K02D, no qualification')
+            action = ('K02A, K02B, K02C and K02E read their distillation arm against this run, trained on the same steps')
+        elif status == 'BLOCKED':
+            cause = 'blocked: a gate reading or the classes of the reference arm are missing, and the node decides nothing'
+            action = ('the classes of the reference arm are read on its pairs by two readers and adjudicated (f01_read.py '
+                      'bind); k02_multi.py then decides the node')
+        else:
+            cause = 'the reference arm failed the mechanical step of the frozen gate (%s)' % ', '.join(failed['reference'])
+            action = ('the same-source SFT over the common sources is closed under this recipe; the teacher nodes still '
+                      'read their arms against the run, which stays their control')
+    elif status == 'PASS':
+        cause = ('not a failure: the arm trained on the sequences of %s passed the frozen gate and was not weaker than '
+                 'the same-source reference control on dev192, which is development and no qualification' % teacher['model'])
+        action = ('X01 selects among the candidates by receipt; L02B reads the Loop on the data of the best teacher; '
+                  'nothing is adopted here')
+    elif status == 'BLOCKED':
+        cause = 'blocked: a gate reading or the classes of an arm are missing, and the node decides nothing'
+        action = ('the classes of the distillation arm, and of the reference control where they are not read, are read '
+                  'on their pairs by two readers and adjudicated (f01_read.py bind); k02_multi.py then decides the node')
+    elif failed['distill']:
+        cause = 'the distillation arm failed the mechanical step of the frozen gate (%s)' % ', '.join(failed['distill'])
+        action = ('the distillation of %s on the 1.8B is closed for this recipe%s; the other teachers are read on the '
+                  'same sources and steps' % (teacher['model'], ' over these common sources' if interim else ''))
+    elif distill['status'] != 'PASS':
+        cause = 'the distillation arm passed the mechanical step and failed the classes of the frozen gate on the %s rows' % (
+            'SCREEN-64' if not distill['screen_passed'] else 'dev192')
+        action = ('the distillation of %s on the 1.8B is closed for this recipe; the other teachers are read on the '
+                  'same sources and steps' % teacher['model'])
+    else:
+        turned = weak['rows_turned_major_against_the_base']
+        cause = 'the distillation arm passed the frozen gate but was weaker than the same-source control: %s' % (
+            'its sentence-mean chrF++ is lower in a direction' if not weak['chrfpp_not_lower_in_each_direction'] else
+            'it turned more rows major against the base (%s against %s)' % (turned['distill'], turned['reference']))
+        action = ('a higher chrF++ or fewer major errors than the same-source control is not shown by the sequences of '
+                  '%s; the distillation of this teacher is closed for this recipe' % teacher['model'])
+    per_direction = teacher.get('per_direction') or {}
+    readings = ('; '.join('%s %d of %d candidates accepted (%.3f) over the pack, %d common' % (
+        d, v.get('accepted', 0), v.get('candidates', 0), v.get('acceptance_rate') or 0, v.get('common', 0))
+        for d, v in per_direction.items())) if per_direction else 'not a teacher'
+    return {
+        'experiment_id': 'r39-r1-%s-%s-distillation-%s' % (node.lower(), what, receipt['recorded_at'][:10].replace('-', '')),
+        'hypothesis': common.node(node)['work'],
+        'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152 (task-dag-delta-'
+                            'multi-teacher.json): the K01E selection %s (%s) over %d common sources, the teachers %s%s'
+                            % (receipt['common']['file'], receipt['common']['sha256'][:12], receipt['common']['common_rows'],
+                               ', '.join(receipt['common']['teachers_compared']), '; interim, without Gemini' if interim else ''),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'Hy-MT3-1.8B HF weights in float16 with LoRA (r %s, alpha %s) on the attention projections '
+                          'of every layer, %s trainable parameters an arm; the teacher: %s%s'
+                          % (receipt['plan']['recipe']['lora']['r'], receipt['plan']['recipe']['lora']['lora_alpha'],
+                             trained[0]['trainable_parameters'], teacher['model'],
+                             ' (%s)' % '; '.join('%s %s' % (t['node'], t['file']) for t in [teacher['admitted_by']] if 'admitted_by' in teacher)
+                             if 'admitted_by' in teacher else ''),
+        'data_identity': '%d rows an arm over the common sources of the K01E selection, the same steps in every arm and '
+                         'in every node over these sources (sha256 %s); supervised tokens %s; the cal cross-entropy '
+                         'against the references, a diagnosis only: %s'
+                         % (trained[0]['data']['rows_trained_on'], receipt['plan']['steps']['sha256_by_arm']['reference'][:12],
+                            '; '.join('%s %s' % (arm, ' '.join('%s %d' % (d, n) for d, n in sorted(v.items())))
+                                      for arm, v in receipt['supervised_tokens'].items()),
+                            '; '.join('%s %.3f to %.3f' % (arm, c['training']['cal_readings'][0]['selection_reading'],
+                                                          c['training']['cal_readings'][-1]['selection_reading'])
+                                      for arm, c in arms.items())),
+        'actual_training_updates': sum(t['actual_training_updates'] for t in trained),
+        'actual_training_tokens': sum(t['actual_training_tokens'] for t in trained),
+        'checkpoint_identity': 'the LoRA adapters of each arm at the last step, no checkpoint selected: %s' % '; '.join(
+            '%s %s' % (arm, ', '.join('%s %s' % (n, d[:12]) for n, d in sorted(c['candidate_run']['adapter']['files'].items())
+                                      if n.startswith('adapter_'))) for arm, c in arms.items()),
+        'actual_generation': 'dev192 beside the base of P01, %s wall seconds a run (%d MiB peak allocated at most)%s' % (
+            ' and '.join('%.0f' % c['candidate_run']['speed']['wall_seconds'] for c in arms.values()),
+            max(c['candidate_run']['speed']['peak_allocated_mib'] for c in arms.values()),
+            '; the texts of the two arms differ on %s rows' % ' and '.join('%d %s' % (v['rows_with_another_text'], d)
+                                                                          for d, v in sorted(against.items())) if against else ''),
+        'positive_findings': [
+            'the teacher: %s; %s' % (teacher['model'], readings),
+        ] + ([
+            'the distillation arm against the reference control, sentence-mean chrF++ by direction: %s' % difference,
+            'under the frozen gate: distillation %s, reference %s' % (distill['status'], reference['status']),
+            'the classes on the marked pairs: distillation %s; reference %s' % (classes(distill), classes(reference)),
+            'the rule against the control: chrF++ not lower in each direction %s; rows turned major against the base %s'
+            % (weak['chrfpp_not_lower_in_each_direction'], weak['rows_turned_major_against_the_base']),
+        ] if distill else [
+            'the reference arm under the frozen gate: %s; the classes on the marked pairs: %s' % (reference['status'], classes(reference)),
+        ]) + [
+            'the state learns in each arm: the loss of the first step %s, the mean of the last ten %s, over %s steps'
+            % (', '.join('%.3f' % t['training_quality']['loss_first_step'] for t in trained),
+               ', '.join('%.3f' % t['training_quality']['loss_mean_last_10'] for t in trained),
+               ', '.join('%d' % t['actual_training_updates'] for t in trained)),
+            'with the trained state off the base answers token for token, and the saved adapters reproduce the trained '
+            'answers: %s' % '; '.join('%s %s' % (arm, all(c['training']['checks'].values())) for arm, c in arms.items()),
+            'the control: %s, %s' % ('the reference arm trained by %s over the same steps' % control['trained_by'],
+                                     'shared by the other nodes' if control['shared_from_another_node'] or node == 'K02D'
+                                     else 'trained in this node'),
+        ],
+        'negative_findings': [
+            'the standing of a teacher is read from acceptance rates and two readers over the pack, never from its size',
+            'the arms that failed the mechanical step of the frozen gate: %s' % (
+                ', '.join('%s (%s)' % (arm, ', '.join(steps)) for arm, steps in failed.items() if steps) or 'none'),
+            'the classes were read on %s' % (', '.join(arm for arm, c in arms.items() if c['semantic']['read']) or 'no arm'),
+        ] + (['the selection is interim without Gemini: nothing here says the comparison would hold with it'] if interim else [])           + (['the code changed against the plan in %s' % ', '.join(changed)] if changed else [])           + list(receipt['failures_and_resume_points'][:2]),
+        'root_cause': cause,
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': '%d steps and %d supervised tokens over %d arm(s) in %.0f training seconds; %d run(s) on dev192; '
+                          'lease batches %s' % (
+                              sum(t['actual_training_updates'] for t in trained), sum(t['actual_training_tokens'] for t in trained),
+                              len(trained), sum(t['wall_seconds'] for t in trained), len(arms),
+                              ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes'])
+                                        for b in receipt['resources']['lease_batches']) or 'none'),
+        'reuse_value': 'scripts/r39_specialization/k02_distill/k02_multi.py: plan, train and node for the K02A to K02E over '
+                       'the common sources of K01E, the steps drawn over the reference rows so that the control of K02D is '
+                       'one training every teacher arm faces',
+        'next_action': action,
+        'scope': receipt['scope'],
+    }
 
 
 k02 = distillation('K02')

@@ -119,7 +119,7 @@ def evidence(run_dir, node, train, plan, run, gate, marks_file, variant):
     """Recompute the gate on the exact two outputs before accepting marks."""
     base_path = Path(plan['base']['baseline_records'])
     candidate_path = Path(run_dir) / 'records.json'
-    plan_path = common.RESULTS / node / train['plan']['file']
+    plan_path = common.RESULTS / (train.get('plan_node') or node) / train['plan']['file']
     before = common.sha256_file(base_path)
     after = common.sha256_file(candidate_path)
     if (common.sha256_file(plan_path) != train['plan']['sha256']
@@ -179,12 +179,14 @@ def separate(results):
     return out
 
 
-def candidate(run_dir, train_dir, marks_path=None, node=NODE, variant=None):
-    """What one candidate did: its training, its run on dev192, its gate and, where read, the classes."""
-    train = common.read_json(Path(train_dir) / 'train_receipt.json')
+def candidate(run_dir, train_dir, marks_path=None, node=NODE, variant=None, plan_node=None):
+    """What one candidate did: its training, its run on dev192, its gate and, where read, the classes.
+    `plan_node` is the node whose results hold the plan of the training: a control trained by another node (the
+    reference arm K02D trained, read by K02A to K02E) is read under the plan it was trained with."""
+    train = dict(common.read_json(Path(train_dir) / 'train_receipt.json'), plan_node=plan_node or node)
     run = common.read_json(Path(run_dir) / 'worker_receipt.json')
     gate = common.read_json(Path(run_dir) / 'gate.json')
-    plan = common.read_json(common.RESULTS / node / train['plan']['file'])
+    plan = common.read_json(common.RESULTS / (plan_node or node) / train['plan']['file'])
     marks_file = Path(marks_path) if marks_path else None
     panel, marks = evidence(run_dir, node, train, plan, run, gate, marks_file, variant)
     status, screen, full = decide(gate, marks, panel)

@@ -41,7 +41,7 @@ def steps_digest(steps):
     return common.sha(common.canonical([[row['id'] for row in step] for step in steps]))
 
 
-def train(arm, rows, steps, cal, plan, out, pad=None, device=None, loader=None):
+def train(arm, rows, steps, cal, plan, out, pad=None, device=None, loader=None, node=NODE, targets=None):
     """One arm of a registered plan, from the base to the saved adapters and the training receipt."""
     import torch
     from peft import PeftModel
@@ -49,7 +49,8 @@ def train(arm, rows, steps, cal, plan, out, pad=None, device=None, loader=None):
     if out.exists():
         raise SystemExit('output directory exists; not repeated: %s' % out)
     code = {'code_commit': common.git('rev-parse', 'HEAD'),        # read before anything runs: what the receipt names is what ran
-            'code_sha256': common.code_sha256(['k02_distill/k02_train.py'])}
+            'code_sha256': common.code_sha256(['k02_distill/k02_train.py', 'k02_distill/k02_multi.py'] if node != NODE
+                                             else ['k02_distill/k02_train.py'])}
     on_gpu = torch.cuda.is_available() if device is None else str(device).startswith('cuda')
     device = device or ('cuda' if on_gpu else 'cpu')
     recipe = plan['recipe']
@@ -111,12 +112,12 @@ def train(arm, rows, steps, cal, plan, out, pad=None, device=None, loader=None):
     gc.collect()
     first, last = log[0]['loss'], sum(e['loss'] for e in log[-10:]) / len(log[-10:])
     value = {
-        'node': NODE, 'part': 'distillation_training', 'arm': arm, 'target': k02_common.ARMS[arm],
+        'node': node, 'part': 'distillation_training', 'arm': arm, 'target': (targets or k02_common.ARMS)[arm],
         'model': MODEL, 'runtime_arm': ARM, 'status': 'TRAINED',
         'recorded_at': common.now(), 'operator': p01_budget.OPERATOR, 'code_commit': code['code_commit'],
         'code_sha256': code['code_sha256'], 'host': common.host_facts(),
         'plan': {'file': 'plan-%s.json' % plan['name'],
-                 'sha256': common.sha256_file(common.RESULTS / NODE / ('plan-%s.json' % plan['name']))},
+                 'sha256': common.sha256_file(common.RESULTS / node / ('plan-%s.json' % plan['name']))},
         'environment': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'device': device,
                         'gpu': torch.cuda.get_device_name(0) if on_gpu else None,
                         'bf16_in_hardware': bool(torch.cuda.is_bf16_supported(including_emulation=False)) if on_gpu else None,
@@ -141,7 +142,7 @@ def train(arm, rows, steps, cal, plan, out, pad=None, device=None, loader=None):
                    'the_steps_are_those_of_the_plan': len(steps) == total},
         'actual_training_updates': total, 'actual_training_tokens': sum(e['supervised_tokens'] for e in log),
         'wall_seconds': time.perf_counter() - started, 'log': log,
-        'scope': 'R39_DENSE_R1_%s_%s_TRAINING_NOT_A_QUALITY_RESULT' % (NODE, arm.upper()),
+        'scope': 'R39_DENSE_R1_%s_%s_TRAINING_NOT_A_QUALITY_RESULT' % (node, arm.upper()),
     }
     common.write_new(out / 'train_receipt.json', value)
     return value
