@@ -59,7 +59,7 @@ def admit(table):
 
 
 def gguf(path):
-    """A GGUF file of two tensors: the header, the aligned tensor directory, a little data."""
+    """A GGUF file of two tensors: the header, the tensor directory, the padding, a little data."""
     def string(text):
         data = text.encode('utf-8')
         return struct.pack('<Q', len(data)) + data
@@ -71,7 +71,6 @@ def gguf(path):
         + pair('tokenizer.ggml.tokens', 9, struct.pack('<IQ', 8, 3) + string('a') + string('b') + string('c')) \
         + pair('llama.expert_count', 4, struct.pack('<I', 8))
     head = b'GGUF' + struct.pack('<IQQ', 3, 2, 4) + meta      # version 3, two tensors, four pairs
-    head += b'\x00' * ((32 - len(head) % 32) % 32)
     tensor = string('blk.0.attn') + struct.pack('<I', 2) + struct.pack('<QQ', 4, 4) + struct.pack('<I', 1) + struct.pack('<Q', 0)
     tensor += string('blk.0.expert.0') + struct.pack('<I', 2) + struct.pack('<QQ', 4, 4) + struct.pack('<I', 12) + struct.pack('<Q', 32)
     path.write_bytes(head + tensor + b'\x00' * 64)
