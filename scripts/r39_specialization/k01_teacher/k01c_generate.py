@@ -17,7 +17,7 @@ A teacher sees the source of a row and nothing else.
 The directory is the generation the review reads (k01_review.py sheet and bind): plan.json, one candidate file
 per row named by the sha256 of the row id, written once. Resumable across leases: a row with its file is not
 generated again; a row that failed is not tried again unless asked; a batch writes its own receipt (rows,
-seconds, the peak of the GPU memory, the identity, the route check) and the raw evidence of every request.
+seconds, the peak of the GPU memory, the identity, the route check) and the raw evidence of every request; the batch receipts sit in batches/, apart from the candidate files.
 """
 import argparse
 import hashlib
@@ -323,7 +323,9 @@ def run(directory, pilot_only=False, limit=None, minutes=25, retry_failed=False)
     pilot = set(plan_value['pilot'])
     ids = [key for key in members if key in pilot] + ([] if pilot_only else [key for key in members if key not in pilot])
     done, todo = existing(directory, plan_sha256, ids)
-    number = len(list(directory.glob('batch-*.json'))) + 1
+    batches = directory / 'batches'                              # apart from the candidate files the review reads
+    batches.mkdir(exist_ok=True)
+    number = len(list(batches.glob('batch-*.json'))) + 1
     name = 'batch-%03d' % number
     if not retry_failed:
         failed = {path.stem for path in (directory / 'failed').glob('*/*.json')}
@@ -340,7 +342,7 @@ def run(directory, pilot_only=False, limit=None, minutes=25, retry_failed=False)
     }
     if not todo:
         receipt.update(finished_at=common.now(), stopped='nothing to do', seconds=round(time.monotonic() - started, 1))
-        return receipt, common.write_new(directory / (name + '.json'), receipt)
+        return receipt, common.write_new(batches / (name + '.json'), receipt)
     server = Server(pins, directory / ('server-%s.log' % name))
     memory = Memory()
     evidence = directory / 'evidence' / name
@@ -348,7 +350,7 @@ def run(directory, pilot_only=False, limit=None, minutes=25, retry_failed=False)
     (directory / 'failed' / name).mkdir(parents=True, exist_ok=False)
     try:
         receipt['startup_seconds'] = server.start()
-        receipt['props_sha256'] = common.write_new(directory / ('props-%s.json' % name), server.props)
+        receipt['props_sha256'] = common.write_new(batches / ('props-%s.json' % name), server.props)
         receipt['props'] = {k: server.props.get(k) for k in ('model_path', 'model_ftype', 'build_info', 'bos_token', 'eos_token')}
         with memory:
             first = todo[0]
@@ -383,7 +385,7 @@ def run(directory, pilot_only=False, limit=None, minutes=25, retry_failed=False)
     done_now, left = existing(directory, plan_sha256, ids)
     receipt.update(finished_at=common.now(), seconds=round(time.monotonic() - started, 1), rows_done_now=len(done_now),
                    rows_left=len(left), server_log_sha256=common.sha256_file(server.log), server_log_bytes=server.log.stat().st_size)
-    return receipt, common.write_new(directory / (name + '.json'), receipt)
+    return receipt, common.write_new(batches / (name + '.json'), receipt)
 
 
 def status(directory):
@@ -404,7 +406,8 @@ def status(directory):
                                    'failed': sum(members[by_sha[s]]['direction'] == direction for s in failed if s in by_sha),
                                    'finish': dict(finishes)}
     return {'node': NODE, 'plan_sha256': plan_sha256, 'rows': len(members), 'pilot': len(plan_value['pilot']), 'done': len(done),
-            'left': len(todo), 'failed': len(failed), 'by_direction': by_direction, 'batches': sorted(p.name for p in directory.glob('batch-*.json'))}
+            'left': len(todo), 'failed': len(failed), 'by_direction': by_direction,
+            'batches': sorted(p.name for p in (directory / 'batches').glob('batch-*.json'))}
 
 
 def main():
