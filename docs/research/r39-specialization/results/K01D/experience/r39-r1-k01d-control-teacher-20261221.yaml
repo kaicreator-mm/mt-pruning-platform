@@ -1,0 +1,21 @@
+experiment_id: "r39-r1-k01d-control-teacher-20261221"
+hypothesis: "7B 降为对照教师：保留并复用已生成、已核验的教师译文，完成合理的当前批次；不再作为 K02、L01、L02 的唯一前置条件，不再盲目扩大 7B 教师生成规模。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "a5f2c18c47fc3c77704fd754bd4285397126715a"
+model_identity: "the original Hy-MT3-7B, hf7-nf4, revision 769b1a2c00af445807aa1b623a43f21549b9feae"
+data_identity: "K01 wave 01 2296efeb3ff1; K01 wave 02 d3c07225a3d6; K01 wave 03 6f1b2d523569; K01 wave 04 8e60dd579cd8; K01L-01 (the loop rows) f9fd00ced6d2"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none new"
+actual_generation: "none: the sets are those K01 and K01L-01 generated and the readers admitted"
+positive_findings:
+  - "the admitted sets of the 7B as they stand: K01 wave 01 zh-my 23 and my-zh 27; K01 wave 02 zh-my 24 and my-zh 26; K01 wave 03 zh-my 22 and my-zh 19; K01 wave 04 zh-my 15 and my-zh 20; K01L-01 (the loop rows) zh-my 59 and my-zh 63"
+negative_findings:
+  - "the 7B stands weaker_than_reference and weaker_than_reference: the acceptance of its candidates is zh-my 0.694, my-zh 0.821 against zh-my 0.945, my-zh 0.883 of the references on the same units"
+  - "the readers put its candidates equal 353, teacher_better 7, teacher_worse 106 against the references"
+root_cause: "not a failure: a registration; the teacher is a control from here and nothing more is generated"
+remaining_uncertainty: "that these rows are a fair sample of what the 7B would do on the pack: the waves were drawn by the K01 rule over the same admitted teacher_source rows, before the pack had its pilot"
+resource_usage: "CPU only: nothing generated, no GPU, no lease"
+reuse_value: "scripts/r39_specialization/k01_teacher/k01d_node.py registers a teacher set from the receipts that hold it"
+next_action: "the 7B stands weaker than the reference in both directions (K01) and the distillation on its set is COMPLETE_NEGATIVE (K02 receipt-waves01-04); a larger 7B generation would add control rows only"
+scope: "R39_DENSE_R1_K01D_CONTROL_TEACHER_REGISTERED_NOT_A_QUALIFICATION"

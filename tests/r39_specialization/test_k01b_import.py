@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from collections import Counter
 from pathlib import Path
 
@@ -54,6 +55,34 @@ class Delivery:
             'wave': 'R39-WAVE03-GEMINI-TEACHER-DISTILLATION', 'schema_version': 'r39-gemini-teacher-v1', 'batch_id': 'wave03-batch09',
             'teacher_model': 'gemini-test-1', 'total_shards': len(self.shards), 'total_records': sum(s['record_count'] for s in self.shards),
             'shards': self.shards})
+
+
+class Control(unittest.TestCase):
+    def test_the_control_teacher_is_registered_from_the_receipts_and_generates_nothing(self):
+        import shutil
+        import k01d_node
+        with tempfile.TemporaryDirectory() as tmp:
+            real = common.RESULTS
+            common.RESULTS = Path(tmp) / 'results'
+            shutil.copytree(real, common.RESULTS)
+            shutil.rmtree(common.RESULTS / 'K01D')                      # the node under test has no receipt in the tree
+            try:
+                with patch('common.now', side_effect=['2026-12-21T00:00:00Z', '2026-12-21T00:00:01Z']):
+                    value, digest = k01d_node.build()
+                    second = k01d_node.build()
+            finally:
+                common.RESULTS = real
+            names = sorted(p.name for p in (Path(tmp) / 'results' / 'K01D').iterdir())
+            first = common.read_json(Path(tmp) / 'results' / 'K01D' / 'receipt.json')
+        self.assertEqual((value['status'], value['new_candidate'], value['not_a_prerequisite']), ('PASS', False, True))
+        self.assertEqual(value['accepted_by_direction'], {'zh-my': 84, 'my-zh': 92})
+        self.assertEqual([s['name'] for s in value['sets']], ['K01 wave 01', 'K01 wave 02', 'K01 wave 03', 'K01 wave 04',
+                                                              'K01L-01 (the loop rows)'])
+        self.assertEqual(value['sets'][-1]['sha256'][:12], 'f9fd00ced6d2')
+        self.assertEqual(value['sets'][-1]['by_direction'], {'my-zh': 63, 'zh-my': 59})
+        self.assertEqual((names[1], names[0][:16], len(names)), ('receipt.json', 'receipt-register', 2))   # a rerun writes another name
+        self.assertEqual((first['recorded_at'], second[0]['recorded_at']), ('2026-12-21T00:00:00Z', '2026-12-21T00:00:01Z'))
+        self.assertEqual(common.sha256_file(Path(real) / 'K01D' / 'receipt.json'), digest)
 
 
 class Import(unittest.TestCase):

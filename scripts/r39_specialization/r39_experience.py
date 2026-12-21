@@ -1152,6 +1152,35 @@ def z01(receipt, attempts):
     }
 
 
+def k01d(receipt, attempts):
+    """K01D: the 7B as a control teacher, from the receipt that registers its admitted sets."""
+    standing = receipt['standing_of_the_four_waves']
+    accepted = lambda s: s['by_direction'] if 'K01L' in s['name'] else {d: v['accepted'] for d, v in s['by_direction'].items()}  # noqa: E731
+    return {
+        'experiment_id': 'r39-r1-k01d-control-teacher-20261221',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS,
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'the original Hy-MT3-7B, %s, revision %s' % (receipt['teacher'].get('runtime_arm'), receipt['teacher'].get('revision')),
+        'data_identity': '; '.join('%s %s' % (s['name'], s['sha256'][:12]) for s in receipt['sets']),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none new', 'actual_generation': 'none: the sets are those K01 and K01L-01 generated and the readers admitted',
+        'positive_findings': ['the admitted sets of the 7B as they stand: %s' % '; '.join('%s %s' % (s['name'], pair(accepted(s))) for s in receipt['sets'])],
+        'negative_findings': [
+            'the 7B stands %s: the acceptance of its candidates is %s against %s of the references on the same units' % (
+                ' and '.join(standing[d]['standing'] for d in common.DIRECTIONS),
+                ', '.join('%s %.3f' % (d, standing[d]['acceptance_rate']) for d in common.DIRECTIONS),
+                ', '.join('%s %.3f' % (d, standing[d]['reference']['rate']) for d in common.DIRECTIONS)),
+            'the readers put its candidates %s against the references' % ', '.join('%s %s' % (k, v) for k, v in sorted(receipt['readers_standing'].items()))],
+        'root_cause': 'not a failure: a registration; the teacher is a control from here and nothing more is generated',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'CPU only: nothing generated, no GPU, no lease',
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/k01d_node.py registers a teacher set from the receipts that hold it',
+        'next_action': receipt['generation_stops'],
+        'scope': receipt['scope'],
+    }
+
+
 def k01a(receipt, attempts):
     """K01A: the same-source teacher source pack and the identity reading of the 30B teacher, from the receipt."""
     data, pilot, leak, k128 = receipt['data'], receipt['pilot'], receipt['leak_check'], receipt.get('k128') or {}
@@ -1194,7 +1223,7 @@ def k01a(receipt, attempts):
 
 
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
-           'K01A': k01a,
+           'K01A': k01a, 'K01D': k01d,
            'K01': k01, 'L01': l01, 'K02': k02,
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
