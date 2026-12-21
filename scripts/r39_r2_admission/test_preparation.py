@@ -42,6 +42,12 @@ class PreparationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan.schedule(rows[:3], 2, 1, 0)
 
+    def test_length_matched_expansion(self):
+        rows = [{"id": "b", "direction": "zh-my", "bucket": "02_existing_A1_review", "response_ids": [1] * 20},
+                {"id": "e", "direction": "zh-my", "bucket": "01_expansion_review", "response_ids": [1] * 21},
+                {"id": "far", "direction": "zh-my", "bucket": "01_expansion_review", "response_ids": [1] * 50}]
+        self.assertEqual(plan.match_expansion([["b", "b"]], rows, 0), [["e", "b"]])
+
     def test_loss_mask_and_padding(self):
         b = train.collate([{"prompt_ids": [1, 2], "response_ids": [3, 4]},
                            {"prompt_ids": [5], "response_ids": [6]}], 0)
