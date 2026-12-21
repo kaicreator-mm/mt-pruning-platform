@@ -1070,6 +1070,77 @@ def k02_distillation(receipt, attempts):
     }
 
 
+def k01c(receipt, attempts):
+    """K01C: the K128 teacher (the original Hy-MT3-30B-A3B) translated the pack; the record reads its receipt."""
+    read = receipt['readings']
+    pilot, pack = read['pilot'], read['pack']
+    seven = receipt['against_the_7b']
+
+    def share(table):
+        return ' and '.join('%s %d of %d accepted (%s)' % (d, v['accepted'], v['candidates'],
+                                                           '%.3f' % v['acceptance_rate'] if v['acceptance_rate'] is not None else 'no rows')
+                            for d, v in table.items())
+
+    direction = {name: share(table['by_direction']) for name, table in (('pilot', pilot), ('pack', pack)) if table['rows']}
+    admitted = receipt['status'] == 'PASS'
+    return {
+        'experiment_id': 'r39-r1-k01c-k128-teacher-%s' % receipt['recorded_at'][:10].replace('-', ''),
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152: the pack of K01A '
+                            '(manifest %s, %d rows) translated by the K128 teacher of R38 under the #27 lease'
+                            % (receipt['plan']['pack_manifest_sha256'][:12], receipt['plan']['rows']),
+        'code_commit': receipt['code_commit'],
+        'model_identity': '%s; sha256 %s, architecture %s, quantization version %s (%s)'
+                          % (receipt['teacher']['model'], receipt['teacher']['identity']['model']['sha256'],
+                             receipt['teacher']['identity']['architecture'], receipt['teacher']['identity']['quantization_version'],
+                             ' '.join('%s %d' % kv for kv in sorted((receipt['teacher']['identity']['tensor_types'] or {}).items()))),
+        'data_identity': 'the pack of K01A (%d rows, %d pilot), the source of a row alone as the prompt; the bound set %s (%s), '
+                         'two readers and the adjudication; no frozen teacher data of #95'
+                         % (receipt['plan']['rows'], receipt['plan']['pilot'], Path(receipt['teacher_set']['file']).name,
+                            receipt['teacher_set']['sha256'][:12]),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none: the weights were read, not changed; this node is not the pruning of the 30B',
+        'actual_generation': '%d rows for the pack over %d lease batch(es), %.0f s (%.2f s a row), %d rows failed, %s MiB of GPU '
+                             'memory at the peak, startup %s s' % (
+                                 read['time']['rows'], read['resumability']['batches'], read['time']['seconds'], read['time']['seconds_a_row'],
+                                 read['resumability']['rows_failed'], read['vram']['gpu_memory_peak_mib'],
+                                 ' and '.join('%.1f' % s for s in read['time']['startup_seconds'])),
+        'positive_findings': [
+            'the identity of the teacher verified: the model, the server binary and the protocol at the hashes R38 pinned; %s'
+            % receipt['teacher']['identity']['gpu'],
+            'the pilot (64 a direction): %s' % direction.get('pilot', 'no rows'),
+            'the pack: %s' % direction.get('pack', 'no rows'),
+            'the standing against the reference, pack: %s' % '; '.join('%s %s' % (d, v) for d, v in pack['standing_against_the_reference'].items()),
+            'the control teacher (Hy-MT3-7B) on the rows both translated (%d): %s%s' % (
+                seven.get('rows_both_translated', 0),
+                share(seven.get('hy-mt3-7b', {})) if seven.get('read') else 'not read',
+                '; both accepted on %d' % seven['both_accepted'] if seven.get('read') else ''),
+        ],
+        'negative_findings': [
+            'cut at the budget, pack: %s' % '; '.join('%s %d (%d of them accepted)' % (d, v['candidates_cut_at_the_budget'], v['accepted_among_them'])
+                                                      for d, v in pack['unfinished'].items()),
+            'the failed checks among the rejected candidates, pack: %s' % '; '.join(
+                '%s %s' % (d, v['by_failed_check_among_the_rejected']) for d, v in pack['severe_errors'].items()),
+            'the difference of the directions, acceptance zh-my less my-zh: %s' % read['direction_difference']['acceptance_zh-my_less_my-zh'],
+            '%d disputes left, %d undecided' % (len(receipt['disputes_left']), receipt['undecided']),
+        ] + list(receipt['failures_and_resume_points'][:3]),
+        'root_cause': ('not a failure: %d candidates accepted and admitted for the selection of K01E; the teacher is qualified '
+                       'by what the readers accepted, not by its size' % receipt['accepted']) if admitted else (
+            'blocked: the set holds disputes or undecided rows' if receipt['status'] == 'BLOCKED' else
+            'no candidate was accepted: the K128 teacher is not a teacher for this data'),
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'GPU under the #27 lease: %d rows in %.0f s, %s MiB at the peak; lease batches %s' % (
+            read['time']['rows'], read['time']['seconds'], read['vram']['gpu_memory_peak_mib'],
+            ', '.join('%s (%d minutes at most)' % (b['batch'], b['max_minutes']) for b in receipt['resources']['lease_batches']) or 'none'),
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/: k01c_identity.py verifies the pins of a GGUF teacher, '
+                       'k01c_generate.py translates a pack under a lease (resumable, a receipt a batch), k01_review.py binds '
+                       'the reading, k01c_node.py reads the seven readings of the pilot',
+        'next_action': ('K01E compares this set with the others over the common sources; K02B trains the 1.8B on what it keeps'
+                        if admitted else 'read the disputes with an adjudication, then bind again'),
+        'scope': receipt['scope'],
+    }
+
+
 def loop_training(node):
     """The record of a Loop training node: L02 (the CE-only arms and the control-teacher arms) and L02B of the
     multi-teacher increment (the Loop on the data of the best teacher), or the node the route skipped."""
@@ -1370,7 +1441,7 @@ def k01a(receipt, attempts):
 
 
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
-           'K01A': k01a, 'K01D': k01d,
+           'K01A': k01a, 'K01C': k01c, 'K01D': k01d,
            'K01': k01, 'L01': l01, 'K02': k02,
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
