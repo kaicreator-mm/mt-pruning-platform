@@ -82,6 +82,40 @@ class Comparison(unittest.TestCase):
         self.assertEqual(value['best_teacher'], {'zh-my': 'hy-mt3-7b', 'my-zh': 'reference'})
         self.assertEqual(value['status'] if 'status' in value else 'no common rows', 'no common rows')
 
+    def test_one_teacher_alone_against_the_reference_keeps_every_row_it_qualified_on(self):
+        with patch.object(k01e_node, 'reference_rates', return_value=None):
+            value = k01e_node.compare(self.pack, {'gemini': self.teachers['gemini']}, {'gemini': self.tokens['gemini']})
+        self.assertEqual((value['common_rows'], sorted(value['teachers'])), (6, ['gemini']))     # no other teacher narrows the rows
+        self.assertEqual([s['id'] for s in value['selection'] if s['teacher'] == 'gemini'], ['R-0'])
+        self.assertEqual(value['selected_by_teacher'], {'reference': 5, 'gemini': 1})
+        self.assertEqual(value['best_teacher'], {'zh-my': 'gemini', 'my-zh': 'reference'})
+
+    def test_a_supplementary_comparison_writes_a_receipt_that_never_becomes_the_receipt_of_k01e(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rule = root / 'rule.json'
+            common.write_new(rule, {'node': 'K01E', 'version': 'v1', 'registered_at': 'registered before the first candidate was read'})
+            directory = root / 'candidates'
+            directory.mkdir()
+            common.write_new(directory / (common.sha('R-1') + '.json'), {'id': 'R-1', 'text': 'a translation', 'text_sha256': common.text_sha('a translation'),
+                                                                          'finish': 'eos', 'status': 'CANDIDATE_ONLY'})
+            verdict = {'key': common.sha('R-1')[:12], 'decision': 'ACCEPT', 'reviewer': 'r', 'evidence': 'e', 'standing': 'equal',
+                       'checks': dict.fromkeys(k01e_node.CHECKS, True)}
+            common.write_new(root / 'a.json', [verdict])
+            common.write_new(root / 'b.json', [verdict])
+            common.write_new(root / 'set.json', {'status': 'BOUND', 'verdict_files': [str(root / 'a.json'), str(root / 'b.json')], 'adjudication_file': None,
+                                                 'candidates_directory': str(directory),
+                                                 'rows': [{'id': 'R-1', 'key': common.sha('R-1')[:12], 'direction': 'my-zh', 'decision': 'ACCEPT', 'reasons': [],
+                                                           'text_sha256': common.text_sha('a translation'), 'verdicts': 2, 'adjudicated': False}]})
+            with patch.object(common, 'RESULTS', root / 'results'), patch.object(k01c_generate, 'pack_rows', return_value=(self.pack, 'f' * 64)):
+                beside, _ = k01e_node.build(root, rule, {'gemini': [root / 'set.json']}, 'alone', counter=lambda text: 3, primary=False)
+                self.assertEqual((beside['status'], beside['primary'], beside['teachers_compared'], beside['readings']['common_rows']), ('PASS', False, ['gemini'], 1))
+                self.assertEqual(common.current_receipt('K01E'), (None, None, None))
+                self.assertTrue((root / 'results' / 'K01E' / 'selection-alone.json').is_file())
+                primary, _ = k01e_node.build(root, rule, {'gemini': [root / 'set.json']}, 'every', counter=lambda text: 3)
+                self.assertNotIn('primary', primary)
+                self.assertEqual(common.current_receipt('K01E')[0]['selection']['file'], 'selection-every.json')
+
     def test_the_standing_and_the_reading_of_a_bound_set(self):
         self.assertEqual(k01e_node.standing_of([{'standing': 'teacher_better'}, {'standing': 'teacher_better'}], 'ACCEPT'), 'teacher_better')
         self.assertEqual(k01e_node.standing_of([{'standing': 'teacher_better'}, {'standing': 'equal'}], 'ACCEPT'), 'equal')

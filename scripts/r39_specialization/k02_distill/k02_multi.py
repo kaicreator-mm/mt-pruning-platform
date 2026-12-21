@@ -24,6 +24,10 @@ arm, and a run is read only when its training receipt carries that hash.
 A distillation node passes when its distillation arm passes the frozen gate against the base and is not weaker
 than the reference arm (RULE of k02_common). Resumable across leases: an arm with its training receipt is not
 trained again; a run directory that exists is not repeated. Raw text and token ids stay on the V100.
+A node may hold a second plan over another selection of K01E (one teacher alone against the reference: every
+accepted sequence of that teacher, both arms of the plan trained in the node), read beside the first: the plan is
+read by the hash of its selection, its receipt (node --supplementary) carries primary false and never becomes the
+receipt of the node.
 """
 import argparse
 import json
@@ -85,6 +89,23 @@ def reference_rows(direction_of, selection_file):
             for row_id, direction in direction_of.items()}
 
 
+def comparison(selection_sha):
+    """Of the receipts of K01E, the one recorded last over the selection a plan names by its hash: a node may hold
+    more than one comparison (every teacher on their common sources; one teacher alone against the reference), each
+    with its own selection, and a comparison that ran again is read by its newest receipt. (value, name, sha256),
+    or three Nones."""
+    newest = None
+    for path in sorted((common.RESULTS / 'K01E').glob('receipt*.json')):
+        value = common.read_json(path)
+        if value.get('node') != 'K01E':
+            raise RuntimeError('receipt node mismatch: %s' % path)
+        if (value.get('selection') or {}).get('sha256') != selection_sha:
+            continue
+        if newest is None or (value.get('recorded_at', ''), path.name) > (newest[0].get('recorded_at', ''), newest[1].name):
+            newest = (value, path)
+    return (newest[0], newest[1].name, common.sha256_file(newest[1])) if newest else (None, None, None)
+
+
 def provenance(node, selection_file):
     """What the plan of the node may rely on, each piece read from the receipt that admitted it: the selection of
     K01E and its bound sets, the receipt that admitted the teacher of the node (K01B, K01C or K01D), the pack of
@@ -94,9 +115,10 @@ def provenance(node, selection_file):
     selection_sha = common.sha256_file(selection_file)
     if selection.get('node') != 'K01E':
         raise RuntimeError('not a selection of K01E')
-    k01e, k01e_path, k01e_sha = common.current_receipt('K01E')
-    if not k01e or k01e['status'] != 'PASS' or k01e.get('selection', {}).get('sha256') != selection_sha:
-        raise RuntimeError('K01E did not pass, or the selection file is not the one its receipt names')
+    k01e, k01e_name, k01e_sha = comparison(selection_sha)
+    if not k01e or k01e['status'] != 'PASS':
+        raise RuntimeError('K01E did not pass over this selection, or the selection file is not one a receipt of K01E names')
+    k01e_path = common.RESULTS / 'K01E' / k01e_name
     sets = set_files(k01e)
     direction_of = {row['id']: row['direction'] for row in selection['selection']}
     if set(direction_of) != {r['id'] for r in selection['arms']['reference']}:
@@ -107,7 +129,7 @@ def provenance(node, selection_file):
     facts = {'selection': {'file': Path(selection_file).name, 'sha256': selection_sha, 'common_rows': selection['common_rows'],
                            'teachers_compared': selection['teachers_compared'], 'interim_without_gemini': selection['interim_without_gemini'],
                            'best_teacher': selection['best_teacher']},
-             'k01e_receipt': {'file': k01e_path.name, 'sha256': k01e_sha}, 'rule': k01e['rule']}
+             'k01e_receipt': {'file': k01e_name, 'sha256': k01e_sha}, 'rule': k01e['rule']}
     read = k01e['readings']['teachers'].get(teacher, {})
     per_direction = {d: {k: v for k, v in reading.items() if k in ('candidates', 'accepted', 'acceptance_rate', 'common', 'standing')}
                      for d, reading in read.items()}
@@ -245,9 +267,11 @@ def decided_alone(reference):
     return reference['status'], reference['status'] == 'PASS'
 
 
-def build_receipt(node, plan_name, runs, marks, batches=(), notes=(), out_name='receipt'):
+def build_receipt(node, plan_name, runs, marks, batches=(), notes=(), out_name='receipt', supplementary=False):
     """The receipt of the node from the runs of its arms on dev192; the reference arm may be the run K02D trained
-    over the same steps (the control of every node of the increment), read under the plan it was trained with."""
+    over the same steps (the control of every node of the increment), read under the plan it was trained with.
+    A supplementary receipt (a second plan of the node, read beside the first: both arms of that plan trained in the
+    node) carries primary false and never becomes the receipt of the node."""
     plan_path = common.RESULTS / node / ('plan-%s.json' % plan_name)
     plan = common.read_json(plan_path)
     arms = [arm for arm in ('distill', 'reference') if arm in plan['arms']]
@@ -312,6 +336,11 @@ def build_receipt(node, plan_name, runs, marks, batches=(), notes=(), out_name='
           + ['%s: its classes were not read' % arm for arm, c in results.items() if not c['semantic']['read']],
         'scope': 'R39_DENSE_R1_%s_DISTILLATION_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION' % node,
     }
+    if supplementary:
+        value['primary'] = False
+        value['read_beside'] = ('the receipt of the first plan of %s over the common sources of every teacher of K01E: '
+                                'that receipt alone gives the node its status; this one is a second plan over another '
+                                'selection of K01E, with both arms trained here, and is read beside it' % node)
     return value, common.write_new(common.RESULTS / node / ('receipt-%s.json' % out_name), value)
 
 
@@ -341,7 +370,11 @@ def main():
     p.add_argument('--batch', action='append', default=[], metavar='NAME=MINUTES')
     p.add_argument('--note', action='append', default=[])
     p.add_argument('--out', default='receipt')
+    p.add_argument('--supplementary', action='store_true',
+                   help='the receipt of a second plan of the node, read beside the first: it never becomes the receipt of the node')
     args = cli.parse_args()
+    if args.step == 'node' and args.supplementary and args.out == 'receipt':
+        raise SystemExit('--supplementary names its receipt with --out: receipt-<name>.json')
     split = lambda items: dict(item.split('=', 1) for item in items)  # noqa: E731
     if args.step == 'plan':
         changes = dict(f01_plan.changes(list(args.recipe) + (['epochs=%d' % args.epochs] if args.epochs else []), args.after))
@@ -354,7 +387,7 @@ def main():
         return train(args.node, args.plan, args.out, args.data_root, args.arm, args.device)
     batches = [(item.split('=', 1)[0], int(item.split('=', 1)[1])) for item in args.batch]
     value, digest = build_receipt(args.node, args.plan, split(args.run), {arm: common.RESULTS / name for arm, name in split(args.marks).items()},
-                                  batches, args.note, args.out)
+                                  batches, args.note, args.out, args.supplementary)
     print(json.dumps({'node': args.node, 'status': value['status'], 'new_candidate': value['new_candidate'],
                       'arms': {arm: {'status': c['status'], 'steps': c['gate']['steps']} for arm, c in value['arms'].items()},
                       'not_weaker': (value['comparison'] or {}).get('not_weaker'), 'sha256': digest}, ensure_ascii=False))

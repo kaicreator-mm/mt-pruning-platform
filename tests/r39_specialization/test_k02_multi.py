@@ -27,6 +27,15 @@ from tests.r39_specialization.test_k02_distill import Tree  # noqa: E402
 TEACHERS = ('gemini', 'k128', 'hy-mt3-7b')
 REJECTED = {'k128': ['fit-my-zh-00']}                 # the rows a teacher does not qualify on: out of the common sources
 KEPT = {'k128': ['fit-zh-my-01'], 'gemini': ['fit-zh-my-02']}   # rows where the rule keeps a teacher sequence
+RUN = {'name': 'run-x', 'status': 'PASS', 'gate': {'base': {}, 'mechanical': {}},
+       'candidate_run': {'adapter': {'files': {'adapter_model.safetensors': 'a' * 64}},
+                         'speed': {'wall_seconds': 1.0, 'peak_allocated_mib': 1}},
+       'semantic': {'read': False, 'sets': None},
+       'training': {'trainable_parameters': 1, 'data': {'rows_trained_on': 23},
+                    'cal_readings': [{'selection_reading': 2.0}, {'selection_reading': 1.0}],
+                    'actual_training_updates': 10, 'actual_training_tokens': 100, 'wall_seconds': 1.0,
+                    'training_quality': {'loss_first_step': 3.0, 'loss_mean_last_10': 1.5}, 'checks': {'a': True}}}
+NOT_WEAKER = {'complete': True, 'holds': True, 'chrfpp_not_lower_in_each_direction': True, 'rows_turned_major_against_the_base': {}}
 
 
 def setup(tree, teachers=('k128', 'hy-mt3-7b')):
@@ -158,15 +167,7 @@ class Multi(unittest.TestCase):
                 self.assertEqual((prov['interim'], prov['teacher']['admitted_by']['node'], len(prov['only'])), (False, 'K01B', 23))
 
     def test_the_receipt_reads_only_runs_trained_on_the_registered_steps_and_shares_the_control(self):
-        fake = {'name': 'run-x', 'status': 'PASS', 'gate': {'base': {}, 'mechanical': {}},
-                'candidate_run': {'adapter': {'files': {'adapter_model.safetensors': 'a' * 64}},
-                                  'speed': {'wall_seconds': 1.0, 'peak_allocated_mib': 1}},
-                'semantic': {'read': False, 'sets': None},
-                'training': {'trainable_parameters': 1, 'data': {'rows_trained_on': 23},
-                             'cal_readings': [{'selection_reading': 2.0}, {'selection_reading': 1.0}],
-                             'actual_training_updates': 10, 'actual_training_tokens': 100, 'wall_seconds': 1.0,
-                             'training_quality': {'loss_first_step': 3.0, 'loss_mean_last_10': 1.5}, 'checks': {'a': True}}}
-        weak = {'complete': True, 'holds': True, 'chrfpp_not_lower_in_each_direction': True, 'rows_turned_major_against_the_base': {}}
+        fake, weak = RUN, NOT_WEAKER
         with Tree() as tree:
             file = setup(tree)
             with building(tree):
@@ -208,6 +209,51 @@ class Multi(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'without a run'):
                 k02_multi.build_receipt('K02B', 'k128', {'reference': control}, {}, out_name='missing')
             self.assertEqual(k02_multi.k02_train.steps_digest([[{'id': 'a'}]])[:12], k02_train.steps_digest([[{'id': 'a'}]])[:12])
+
+    def test_a_second_plan_over_another_selection_of_k01e_is_read_beside_the_first_and_never_becomes_the_receipt_of_the_node(self):
+        with Tree() as tree:
+            every = setup(tree, TEACHERS)
+            # K01E for Gemini alone against the reference: its own selection and receipt, recorded after the comparison of every teacher
+            alone = common.read_json(every)
+            alone.update(teachers_compared=['gemini'], sets={'gemini': alone['sets']['gemini']},
+                         selection=[dict(r, teacher='reference', standing={'gemini': 'equal'},
+                                         reason='the verified reference: no candidate stands teacher_better (gemini equal)') for r in alone['selection']],
+                         selected_by_teacher={'reference': alone['common_rows']})
+            second = common.RESULTS / 'K01E' / 'selection-alone.json'
+            common.write_new(second, dict(alone, tag='alone'))
+            receipt = common.read_json(common.RESULTS / 'K01E' / 'receipt-test.json')
+            common.write_new(common.RESULTS / 'K01E' / 'receipt-zz-alone.json',
+                             dict(receipt, recorded_at='2026-12-21T00:40:00Z', teachers_compared=['gemini'], sets={'gemini': receipt['sets']['gemini']},
+                                  primary=False, selection={'file': second.name, 'sha256': common.sha256_file(second)}))
+            self.assertEqual(common.current_receipt('K01E')[1].name, 'receipt-test.json')     # the comparison of every teacher stays the receipt of K01E
+            with building(tree):
+                first, _ = k02_multi.build_plan('K02A', 'every', every, tree.data)
+                plan, _ = k02_multi.build_plan('K02A', 'alone', second, tree.data)
+            self.assertEqual((first['common']['teachers_compared'], plan['common']['teachers_compared'], plan['common']['file']),
+                             (sorted(TEACHERS), ['gemini'], 'selection-alone.json'))
+            self.assertEqual((plan['steps']['total'], plan['recipe']), (first['steps']['total'], first['recipe']))  # the recipe word for word
+            self.assertEqual(k02_multi.provenance('K02A', every)['k01e_receipt']['file'], 'receipt-test.json')
+            self.assertEqual(k02_multi.provenance('K02A', second)['k01e_receipt']['file'], 'receipt-zz-alone.json')
+
+            def run(arm, digest, name):
+                out = tree.root / name
+                common.write_new(out / 'train_receipt.json', {'node': 'K02A', 'data': {'steps_sha256': digest}, 'log': [0] * 10})
+                return str(out)
+
+            with patch.object(f01_node, 'candidate', lambda *a, **k: dict(RUN)), patch.object(f01_node, 'separate', lambda results: []), \
+                    patch.object(k02_node, 'against', lambda a, b: {}), patch.object(k02_multi.f01_gate, 'records', lambda path: []), \
+                    patch.object(k02_node, 'not_weaker', lambda *a: dict(NOT_WEAKER)):
+                runs = {arm: run(arm, first['steps']['sha256_by_arm'][arm], 'every-' + arm) for arm in ('distill', 'reference')}
+                k02_multi.build_receipt('K02A', 'every', runs, {}, out_name='test')
+                runs = {arm: run(arm, plan['steps']['sha256_by_arm'][arm], 'alone-' + arm) for arm in ('distill', 'reference')}
+                beside, _ = k02_multi.build_receipt('K02A', 'alone', runs, {}, out_name='zz-alone', supplementary=True)
+            self.assertEqual((beside['primary'], beside['control']['shared_from_another_node'], sorted(beside['arms'])), (False, False, ['distill', 'reference']))
+            self.assertEqual(common.current_receipt('K02A')[1].name, 'receipt-test.json')          # written last, the supplementary one does not count
+            # a comparison that ran again is read by its newest receipt, and only over the selection it names
+            common.write_new(common.RESULTS / 'K01E' / 'receipt-later.json', dict(receipt, status='COMPLETE_NEGATIVE', recorded_at='2026-12-21T02:00:00Z'))
+            with self.assertRaisesRegex(RuntimeError, 'K01E did not pass'):
+                k02_multi.provenance('K02A', every)
+            self.assertEqual(k02_multi.provenance('K02A', second)['k01e_receipt']['file'], 'receipt-zz-alone.json')
 
 
 if __name__ == '__main__':

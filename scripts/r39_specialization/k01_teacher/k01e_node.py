@@ -14,6 +14,9 @@ reference comes from the readers; the common sources are the rows every teacher 
 for; the selection keeps the reference unless a candidate stands teacher_better. dev192, SCREEN-64 and the holdout
 are not read. Writes results/K01E/selection-TAG.json (the rows of every arm on the common sources, each with its
 teacher and its reason) and the receipt results/K01E/receipt-TAG.json.
+A second comparison may be run for one teacher alone against the reference (--supplementary): the rows it keeps
+are the rows of a second plan of one node of K02, both arms of that plan trained in the node; its receipt is read
+by the hash of its selection and never becomes the receipt of K01E.
 """
 import argparse
 import json
@@ -189,7 +192,10 @@ def compare(pack, teachers, tokens):
     }
 
 
-def build(pack_dir, rule_file, sets, out_tag, counter=None):
+def build(pack_dir, rule_file, sets, out_tag, counter=None, primary=True):
+    """The comparison over the bound sets named, its selection file and its receipt. A comparison that is not the
+    primary one (a teacher alone against the reference, run to select the rows of a second plan of one node) writes
+    primary false: it is read by the hash of its selection and never becomes the receipt of K01E."""
     pack, pack_sha256 = k01c_generate.pack_rows(pack_dir)
     rule = common.read_json(rule_file)
     if rule.get('node') != NODE or rule.get('version') != 'v1':
@@ -219,6 +225,11 @@ def build(pack_dir, rule_file, sets, out_tag, counter=None):
                        'that the common sources are a fair sample of the pack: the coverage and the bias are reported, not repaired'],
         'scope': 'R39_DENSE_R1_K01E_TEACHER_COMPARISON_AND_SELECTION_ON_TRAINING_SOURCES_NOT_AN_EVALUATION',
     }
+    if not primary:
+        receipt['primary'] = False
+        receipt['read_beside'] = ('the comparison of every teacher on their common sources gives K01E its status; this one '
+                                  'compares %s alone and selects the rows of a second plan of one node, read beside the first'
+                                  % ', '.join(sorted(teachers)))
     selection = {
         'node': NODE, 'rule_sha256': receipt['rule']['sha256'], 'pack_manifest_sha256': pack_sha256, 'tag': out_tag,
         'common_rows': value['common_rows'], 'arms': {}, 'teachers_compared': sorted(teachers),
@@ -247,12 +258,14 @@ def main():
     cli.add_argument('--rule', type=Path, default=common.RESULTS / NODE / 'selection-rule-v1.json')
     cli.add_argument('--teacher', action='append', required=True, metavar='NAME=SET.json')
     cli.add_argument('--out', required=True, help='the tag of the selection file and of the receipt')
+    cli.add_argument('--supplementary', action='store_true',
+                     help='a comparison read beside the primary one: its receipt never becomes the receipt of K01E')
     args = cli.parse_args()
     sets = {}
     for item in args.teacher:
         name, file = item.split('=', 1)
         sets.setdefault(name, []).append(Path(file))
-    receipt, digest = build(args.pack, args.rule, sets, args.out)
+    receipt, digest = build(args.pack, args.rule, sets, args.out, primary=not args.supplementary)
     print(json.dumps({'node': NODE, 'status': receipt['status'], 'common_rows': receipt['readings']['common_rows'],
                       'coverage': receipt['readings']['coverage_of_the_pack'], 'best_teacher': receipt['best_teacher'],
                       'selected_by_teacher': receipt['readings']['selected_by_teacher'], 'sha256': digest}, ensure_ascii=False))

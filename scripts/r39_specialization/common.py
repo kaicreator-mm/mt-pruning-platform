@@ -128,13 +128,17 @@ def now():
 
 
 def current_receipt(node, results=None):
-    """The receipt of a node that counts: of results/<node>/receipt*.json the one recorded last. A node that runs
-    again writes another name and leaves what came before as it is. (value, path, sha256), or three Nones."""
+    """The receipt of a node that counts: of results/<node>/receipt*.json the one recorded last, not counting a
+    receipt that says of itself that it is not the primary reading of the node (primary false: the receipt of a
+    second plan of the node, read beside the first). A node that runs again writes another name and leaves what
+    came before as it is. (value, path, sha256), or three Nones."""
     newest = None
     for path in sorted((Path(results) if results else RESULTS).joinpath(node).glob('receipt*.json')):
         value = read_json(path)
         if value.get('node') != node:
             raise RuntimeError('receipt node mismatch: %s' % path)
+        if value.get('primary') is False:
+            continue
         if newest is None or (value.get('recorded_at', ''), path.name) > (newest[0].get('recorded_at', ''), newest[1].name):
             newest = (value, path)
     return (newest[0], newest[1], sha256_file(newest[1])) if newest else (None, None, None)
