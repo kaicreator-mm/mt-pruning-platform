@@ -59,8 +59,8 @@ def rates(entries):
         out[direction] = {'candidates': len(part), 'accepted': len(good), 'rejected': sum(e['decision'] == 'REJECT' for e in part),
                           'undecided': sum(e['decision'] is None for e in part),
                           'acceptance_rate': round(len(good) / len(part), 4) if part else None,
-                          'mean_chrfpp_against_reference': mean(e['chrfpp_against_reference'] for e in part),
-                          'mean_chrfpp_accepted': mean(e['chrfpp_against_reference'] for e in good)}
+                          'mean_chrfpp_against_reference': mean(e.get('chrfpp_against_reference') for e in part),
+                          'mean_chrfpp_accepted': mean(e.get('chrfpp_against_reference') for e in good)}
     return out
 
 
