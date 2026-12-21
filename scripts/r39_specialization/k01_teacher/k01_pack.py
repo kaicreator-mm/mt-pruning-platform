@@ -174,13 +174,13 @@ def exposes(rows):
     another row (a reference, an invariant, a target span). A teacher that reads the pack sees that row beside
     the one the text belongs to, so the row is held out of the pack. What a row's own source is made of is no
     exposure: it is what the teacher is asked to translate."""
+    texts = [(other['id'], kind, text) for other in rows for kind, text in secrets(other) if len(text) >= 4]
     held = {}
     for row in rows:
-        for other in rows:
-            if other['id'] != row['id']:
-                held.setdefault(row['id'], []).extend('%s of %s' % (kind, other['id']) for kind, text in secrets(other)
-                                                       if len(text) >= 4 and text in row['source'])
-    return {k: v for k, v in held.items() if v}
+        carried = ['%s of %s' % (kind, owner) for owner, kind, text in texts if owner != row['id'] and text in row['source']]
+        if carried:
+            held[row['id']] = carried
+    return held
 
 
 def leaks(records, rows):

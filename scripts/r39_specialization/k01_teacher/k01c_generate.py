@@ -37,7 +37,7 @@ from urllib.request import Request, urlopen
 HERE = Path(__file__).resolve().parent
 NODES = HERE.parent
 REPO = NODES.parents[1]
-for _p in (NODES, NODES / 'p01_baseline'):
+for _p in (NODES, NODES / 'p01_baseline', HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
