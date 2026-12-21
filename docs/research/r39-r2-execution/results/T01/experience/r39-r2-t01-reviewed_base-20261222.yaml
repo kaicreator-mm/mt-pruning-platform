@@ -1,0 +1,22 @@
+experiment_id: "r39-r2-t01-reviewed_base-20261222"
+hypothesis: "同起点、同 320 步冻结计划与 LoRA 配方的 SFT 使 1.8B 在双向 dev192/screen64 上不低于基座(机械门全过)。"
+historical_basis: "R39-R2 数据准备报告(r39-r2-data-preparation.md)与冻结计划 volume320-final-v1;P01 hf18-fp16 基座为对照;#154 R01 核验全部哈希一致后开训。"
+code_commit: "f990f51cf83bfd8c6adaaf92502b4e78a4434cbb"
+model_identity: "hy-mt3-1.8b model.safetensors 60f9eeed…(与计划绑定一致)"
+data_identity: "prepared-final-v1 fit_tokens 452786ef…;计划 f935f5aa…;schedule b47274f537492f632fb8ccce19337910dc6c8c36c7e204677d9441202f56511c 前缀见 receipt"
+actual_training_updates: 320
+actual_training_tokens: 563727_supervised_response_tokens_plan_matched
+checkpoint_identity: "adapter/ 于运行目录(trial-volume320-final-v1-20261221T205319Z/reviewed_base)"
+actual_generation: "dev192+screen64 greedy 同预算同参数;零触顶/零空输出/零截断;M1 wall 606.9s 峰值 3491MiB"
+positive_findings:
+  - "训练全绿:两臂各 320 步、token 预算与计划精确一致、loss 1.0539 -> 0.7746 (40-step means)、梯度有限、无中断"
+  - "screen64 双向 chrF++ 均非负(+2.878/+1.798 句均 zh-my/my-zh)且 dev192 zh-my 全过(+full_dev192 sentence-mean -0.171 对比面 zh-my +2.4~+3.2)"
+negative_findings:
+  - "机械门未过:dev192 my-zh full_dev192 sentence-mean -0.171;按冻结协议不读盲表、不进语义步"
+  - "少数行定向回退:M1 22/64 行 < -5(最差 -24.9 且输出变短,漏译式);M2 逐句和 +5.5 为正但语料级被最长行拖负"
+root_cause: "my-zh 完整集存在少数行的定向回退;扩充池在本预算下未修复它(M2 语料回退更重),也与 P02 以来 my-zh 弱于 zh-my 的历史读法一致"
+remaining_uncertainty: "无盲读语义层(机械门未过);dev192 为历史开发集,评价适应风险;单臂 LoRA rank16/lr5e-5 未做容量与学习率扫描"
+resource_usage: "#27 租约 r39-r2-t01-volume320 训练 ~17.7 min + r39-r2-e01-volume320 评价 ~21 min,峰值显存 ~12.3GB(训练)/3.9GB(评价)"
+reuse_value: "冻结门在真实对照上再次有效拦截(my-zh);逐行诊断脚本化(读 records.json 差分)可复用;route C 的证据基础"
+next_action: "路线 C:先 my-zh 数据组成/质量审计(方向配比、样本长度、教师 ACCEPT 率按方向),再设计针对性成对实验(lr、rank、方向权重、my-zh 错误类补数);不重复相同方案"
+scope: "R39_R2_T01_TRIAL_NOT_A_QUALIFICATION"
