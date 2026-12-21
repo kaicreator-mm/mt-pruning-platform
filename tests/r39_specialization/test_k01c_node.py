@@ -54,6 +54,7 @@ class Node(unittest.TestCase):
             for name, reader in (('a.json', 'k128-a'), ('b.json', 'k128-b')):
                 common.write_new(root / name, [verdict(i, reader) for i in ids()])
             (run / 'batches').mkdir()
+            common.write_new(run / 'batches' / 'props-batch-001.json', {'route_check': {'ok': True}})      # not a batch receipt
             common.write_new(run / 'batches' / 'batch-001.json', {
                 'lease': 'r39-r1-k01c-k128-v2', 'started_at': '2026-12-21T01:58:36Z', 'finished_at': '2026-12-21T02:25:17Z',
                 'seconds': 100.0, 'startup_seconds': 1.6, 'gpu_memory_peak_mib': 4677, 'gpu_memory_readings': 12,

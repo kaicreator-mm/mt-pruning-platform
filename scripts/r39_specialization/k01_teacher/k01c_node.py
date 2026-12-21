@@ -154,7 +154,7 @@ def build(set_file, run, identity=None, batches=(), notes=(), out_tag='receipt')
     facts = common.read_json(identity)
     if not facts.get('verified'):
         raise RuntimeError('the identity of the teacher is not verified')
-    receipts = sorted((run / 'batches').glob('*.json'))
+    receipts = sorted((run / 'batches').glob('batch-*.json'))            # the receipt of a batch; props-*.json holds the route check
     batches_read = [common.read_json(p) for p in receipts]
     failed_rows = [item for batch in batches_read for item in batch['rows_failed']]
     if sum(len(b['rows_done']) for b in batches_read) < bound['units']:
