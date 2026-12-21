@@ -40,10 +40,12 @@ def verdict(row_id, reader):
 
 class Node(unittest.TestCase):
     def test_the_receipt_reads_the_set_the_batches_and_the_identity_and_admits_what_was_accepted(self):
+        real_before = sorted(p.name for p in (REAL / 'K01C').glob('receipt*.json'))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             common.RESULTS = root / 'results'
             shutil.copytree(REAL, common.RESULTS)
+            shutil.rmtree(common.RESULTS / 'K01C', ignore_errors=True)
             run = root / 'K01C' / 'k128-v2'
             run.mkdir(parents=True)
             manifest = common.read_json(common.RESULTS / 'K01A' / 'receipt.json')['manifest_sha256']
@@ -95,7 +97,8 @@ class Node(unittest.TestCase):
             self.assertEqual((read['vram']['gpu_memory_peak_mib'], read['resumability']['batches'], read['resumability']['rows_failed']), (4677, 1, 0))
             self.assertEqual(read['pilot']['seconds_a_row'], {'zh-my': 5.0, 'my-zh': None})               # the synthetic pilot is zh-my only
             self.assertFalse(value['against_the_7b']['read'])                                      # the sets of the 7B are on the V100
-            self.assertTrue((REAL / 'K01C').exists() is False or not list((REAL / 'K01C').glob('receipt*.json')))
+            self.assertEqual(sorted(p.name for p in (REAL / 'K01C').glob('receipt*.json')), real_before)       # the real tree is not written
+            self.assertEqual(sorted(p.name for p in (root / 'results' / 'K01C').glob('receipt*.json')), ['receipt.json'])
             record = r39_experience.k01c(value, [])
             self.assertEqual(record['experiment_id'], 'r39-r1-k01c-k128-teacher-%s' % value['recorded_at'][:10].replace('-', ''))
             self.assertTrue(r39_experience.emit(record).startswith('experiment_id:'))
