@@ -10,7 +10,7 @@
 4. `prepare.py` 复核分组与机械规则，使用本地 tokenizer 生成响应标签，并比对已有 token。仅训练 fit，最大长度 1024。
 5. `plan.py` 生成 reviewed_base 和 reviewed_augmented 两个计划。两臂匹配步数和双向抽样数，实际监督 token 数可能不同。默认每步每向 8 行，共 120 步。
 6. `train.py` 默认进行干运行。显式执行时在 CUDA 上用 FP16 基座、LoRA 和按方向等权的 token 平均损失训练。训练前验证计划、数据、模型和脚本散列。输出适配器与逐步日志。
-7. `mine.py` 只从 fit 生成真实模型输出，支持按批续跑。默认 CPU，可显式指定 CUDA。输出供语义审核，不能直接当作正确译文。
+7. `mine.py` 只从 fit 生成真实模型输出，支持按批续跑。可用 `--exclude-partial` 排除之前中断采集的已生成样本。默认 CPU，可显式指定 CUDA。输出供语义审核，不能直接当作正确译文。
 8. `review_pack.py` 把真实输出打包为按方向分组的审核文件，修订建议需再次核验。
 
 ## 命令
@@ -33,7 +33,7 @@ python "$S/mine.py" --prepared "$D/prepared-b5-v2" --model "$M" --output "$D/stu
 python "$S/review_pack.py" --mining "$D/student-mining-new-v1" --output "$D/real-review-pack-new-v1"
 ```
 
-输出目录必须是新目录。模型文件与预处理工具来自现有 R39 环境。完整训练需在资源可用时明确添加 `--execute`，并使用新的输出目录。
+新任务的输出目录必须是新目录。续跑需保留原脚本和原计划。模型文件与预处理工具来自现有 R39 环境。完整训练需在资源可用时明确添加 `--execute`，并使用新的输出目录。
 
 ## 边界
 

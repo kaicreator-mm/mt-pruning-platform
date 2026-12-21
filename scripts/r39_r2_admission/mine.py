@@ -34,6 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     for k in ("prepared", "model", "output", "exclude"):
         p.add_argument("--" + k, required=True, type=pathlib.Path)
+    p.add_argument("--exclude-partial", type=pathlib.Path, action="append", default=[])
     p.add_argument("--per-direction", type=int, default=16)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--threads", type=int, default=4)
@@ -55,6 +56,20 @@ def main():
         if digest(d / "outputs.jsonl") != summary["outputs_sha256"]:
             raise SystemExit("prior pilot changed")
         for r in read(d / "outputs.jsonl"):
+            excluded.add(r["id"])
+            excluded_groups.add(r["group"])
+    partial_hashes = {}
+    for path in a.exclude_partial:
+        prior_plan = json.loads((path / "plan.json").read_text())
+        prior_rows = read(path / "outputs.jsonl")
+        if prior_plan["model_sha256"] != MODEL_SHA or [r["id"] for r in prior_rows] != prior_plan["ids"][:len(prior_rows)]:
+            raise SystemExit("partial pilot lineage mismatch")
+        if path.resolve() == a.output.resolve():
+            raise SystemExit("cannot exclude the current output")
+        partial_hashes[path.name] = digest(path / "outputs.jsonl")
+        for r in prior_rows:
+            if text_hash(r["source"]) != r["source_sha256"] or text_hash(r["target"]) != r["target_sha256"]:
+                raise SystemExit("partial pilot text mismatch")
             excluded.add(r["id"])
             excluded_groups.add(r["group"])
     data = read(a.prepared / "fit_tokens.jsonl")
@@ -89,6 +104,7 @@ def main():
             "preparation_sha256": digest(a.prepared / "summary.json"),
             "script_sha256": digest(pathlib.Path(__file__)), "device": a.device,
             "batch_size": a.batch_size, "threads": a.threads, "budget": a.budget,
+            "excluded_partial_sha256": partial_hashes,
             "ids": [r["id"] for r in chosen], "note": "Fit-only outputs require semantic review."}
     a.output.mkdir(parents=True, exist_ok=True)
     pp, op = a.output / "plan.json", a.output / "outputs.jsonl"
