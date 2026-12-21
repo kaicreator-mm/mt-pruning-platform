@@ -95,6 +95,13 @@ def prepare(node, data_root, per_direction, purpose=None):
     return plan, prompts
 
 
+def intact(prior, key, plan_sha):
+    """A stored candidate is what it says: its id, the plan it was generated under, and a text that hashes to the
+    digest it carries. A file without its text is old or damaged, not a key error (finding of review 6432369045)."""
+    return (isinstance(prior, dict) and prior.get('id') == key and prior.get('plan_sha256') == plan_sha
+            and isinstance(prior.get('text'), str) and prior.get('text_sha256') == common.text_sha(prior['text']))
+
+
 def run_teacher(plan, prompts, directory, plan_sha, limit):
     """Caller holds the #27 GPU lease. Completed rows are immutable and resumable."""
     import torch
@@ -104,9 +111,7 @@ def run_teacher(plan, prompts, directory, plan_sha, limit):
     for key, ids, cap in prompts:
         path = directory / (common.sha(key) + '.json')
         if path.exists():
-            prior = common.read_json(path)
-            if (prior['id'] != key or prior['plan_sha256'] != plan_sha
-                    or prior['text_sha256'] != common.text_sha(prior['text'])):
+            if not intact(common.read_json(path), key, plan_sha):
                 raise RuntimeError('old or damaged candidate')
             continue
         todo.append((key, ids, cap, path))

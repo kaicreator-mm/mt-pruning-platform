@@ -21,6 +21,16 @@ REFERENCE = 'ယနေ့ရာသီဥတုက ကောင်းပါတယ
 GOOD = 'ယနေ့ရာသီဥတုက အလွန်ကောင်းပါတယ်။'
 
 
+class Rerun(unittest.TestCase):
+    def test_a_stored_candidate_without_its_text_is_old_or_damaged_not_a_key_error(self):
+        import rerun
+        good = {'id': 'A', 'plan_sha256': 'p', 'text': 'x', 'text_sha256': common.text_sha('x'), 'status': 'CANDIDATE_ONLY'}
+        self.assertTrue(rerun.intact(good, 'A', 'p'))
+        for bad in ({k: v for k, v in good.items() if k != 'text'}, dict(good, text=None), dict(good, text_sha256='0' * 64),
+                    dict(good, id='B'), dict(good, plan_sha256='q'), None, 'x'):
+            self.assertFalse(rerun.intact(bad, 'A', 'p'), bad)
+
+
 class TeacherSet(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
