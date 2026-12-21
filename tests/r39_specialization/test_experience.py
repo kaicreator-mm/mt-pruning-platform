@@ -72,6 +72,7 @@ class Records(unittest.TestCase):
                 'semantic': {'read': read, 'sets': {'screen': counts, 'all': counts} if read else None},
                 'training': {'arm': 'x', 'recipe': {'lora': {'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.0}}, 'trainable_parameters': 6815744,
                              'data': {'rows_trained_on': 182}, 'training_quality': {'loss_first_step': 3.0, 'loss_mean_last_10': 2.0},
+                             'cal_readings': [{'selection_reading': 1.3}, {'selection_reading': 1.1}],
                              'selected': {'path': '/v100/training/x/candidate'}, 'checks': {'a': True},
                              'actual_training_updates': 110, 'actual_training_tokens': 100000, 'wall_seconds': 200.0},
                 'candidate_run': {'speed': {'wall_seconds': 600.0, 'peak_allocated_mib': 8000},
@@ -87,8 +88,10 @@ class Records(unittest.TestCase):
 
     def test_the_distillation_and_the_loop_training_record_their_receipts(self):
         teacher = {'k01_receipt': {'file': 'receipt-resume-waves01-04.json', 'sha256': 'c' * 64},
-                   'sets': [{'file': '/v100/set.json', 'sha256': 's' * 64}], 'rows': {'zh-my': 84, 'my-zh': 92},
-                   'rows_excluded_over_max_sequence': [], 'meaning': 'sequence distillation with hard targets'}
+                   'sets': [{'file': '/v100/set.json', 'sha256': 's' * 64}],
+                   'per_direction': {'zh-my': {'accepted': 84, 'candidates': 121, 'acceptance_rate': 0.6942, 'standing': 'weaker_than_reference'},
+                                    'my-zh': {'accepted': 92, 'candidates': 112, 'acceptance_rate': 0.8214, 'standing': 'weaker_than_reference'}},
+                   'meaning': 'sequence distillation with hard targets'}
         against, weak = self.comparison()
         k02 = {'status': 'PASS', 'code_commit': 'd' * 40, 'teacher': teacher,
                'arms': {'distill': self.candidate('PASS'), 'reference': self.candidate('PASS')},

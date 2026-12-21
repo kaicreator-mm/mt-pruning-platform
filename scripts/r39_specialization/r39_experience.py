@@ -856,21 +856,27 @@ def k02_distillation(receipt, attempts):
                           'of every layer, %d trainable parameters an arm; the teacher: %s'
                           % (distill['training']['recipe']['lora']['r'], distill['training']['recipe']['lora']['lora_alpha'],
                              distill['training']['trainable_parameters'], teacher['meaning']),
-        'data_identity': 'the accepted teacher candidates of K01 over %d sets (%s) and the references of the same rows; '
-                         'the steps are %s in both arms; rows over the length of the recipe left out: %s'
-                         % (len(teacher['sets']), pair(teacher['rows']),
+        'data_identity': 'the accepted teacher candidates of K01 over %d sets (%s) and the references of the same '
+                         'rows, %d rows an arm; the steps are %s in both arms; the cal cross-entropy against the '
+                         'references, a diagnosis only: distillation %.3f to %.3f, reference %.3f to %.3f'
+                         % (len(teacher['sets']),
+                            ' and '.join('%s %d of %d accepted (%.3f), the teacher %s' % (
+                                d, v['accepted'], v['candidates'], v['acceptance_rate'], v['standing'])
+                                for d, v in teacher['per_direction'].items()),
+                            distill['training']['data']['rows_trained_on'],
                             'the same' if receipt['same_steps_in_both_arms'] else 'not the same',
-                            ', '.join(teacher['rows_excluded_over_max_sequence']) or 'none'),
+                            trained[0]['cal_readings'][0]['selection_reading'], trained[0]['cal_readings'][-1]['selection_reading'],
+                            trained[1]['cal_readings'][0]['selection_reading'], trained[1]['cal_readings'][-1]['selection_reading']),
         'actual_training_updates': sum(t['actual_training_updates'] for t in trained),
         'actual_training_tokens': sum(t['actual_training_tokens'] for t in trained),
         'checkpoint_identity': 'the LoRA adapters of both arms at the last step, no checkpoint selected: %s' % '; '.join(
             '%s %s' % (arm, ', '.join('%s %s' % (n, d[:12]) for n, d in sorted(c['candidate_run']['adapter']['files'].items())
                                       if n.startswith('adapter_'))) for arm, c in receipt['arms'].items()),
         'actual_generation': 'dev192 beside the base of P01, %s wall seconds a run (%d MiB peak allocated at most); the '
-                             'two arms wrote another text on %s of the rows' % (
+                             'texts of the two arms differ on %s rows' % (
                                  ' and '.join('%.0f' % c['candidate_run']['speed']['wall_seconds'] for c in receipt['arms'].values()),
                                  max(c['candidate_run']['speed']['peak_allocated_mib'] for c in receipt['arms'].values()),
-                                 ' and '.join('%d' % v['rows_with_another_text'] for d, v in sorted(against.items()))),
+                                 ' and '.join('%d %s' % (v['rows_with_another_text'], d) for d, v in sorted(against.items()))),
         'positive_findings': [
             'the distillation arm against the reference control, sentence-mean chrF++ by direction: %s' % difference,
             'under the frozen gate: distillation %s, reference %s' % (distill['status'], reference['status']),
@@ -907,8 +913,7 @@ def k02_distillation(receipt, attempts):
                        'tokenizes the references as D03 does, k02_plan.py registers the plan before training, '
                        'k02_train.py trains an arm (resumable, with the off and reload checks), k02_node.py reads the two '
                        'arms against each other with the families resampled; L02 reads its distillation pair the same way',
-        'next_action': action + ('; %s' % receipt['failures_and_resume_points'][-1]
-                                 if receipt['failures_and_resume_points'] else ''),
+        'next_action': action,
         'scope': receipt['scope'],
     }
 
@@ -1018,8 +1023,7 @@ def l02_training(receipt, attempts):
                        'of L01 (the window, the parameters of an arm as the base is shaped), l02_train.py trains a LoRA '
                        'or a structural arm from the same steps, l02_read.py merges two readers and binds the kinds of '
                        'the errors, l02_node.py reads every attempt of a loop arm against its control',
-        'next_action': action + ('; %s' % receipt['failures_and_resume_points'][-1]
-                                 if receipt['failures_and_resume_points'] else ''),
+        'next_action': action,
         'scope': receipt['scope'],
     }
 
