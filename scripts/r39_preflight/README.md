@@ -35,6 +35,17 @@ python3 apply_reviews.py --queue "$QUEUE" --audit "$AUDIT" --decisions "$DECISIO
 
 导入只接收匹配原文和译文散列的 ACCEPT 记录。其余记录进入复核后续列表。导入不会自动授予训练资格。
 
+## 学生真实输出
+
+可在模型本地生成 fit 分区的小样本译文。脚本按方向和原文长度取样，采用贪心生成。生成预算达到上限的结果单独保留，不能据此判定翻译错误。
+
+```bash
+python3 mine_student_outputs.py --screen "$SCREEN" --tokens "$TOKENS" --model "$MODEL" --output "$PILOT" --per-direction 2 --threads 4
+python3 student_review.py --pilot "$PILOT" --notes "$NOTES" --output "$CORRECTIONS"
+```
+
+后续批次可用 `--exclude-pilot` 排除已生成样本。人工记录须绑定原文、参考译文和学生输出的散列。修订候选需要重新核验，不能直接作为训练标签。
+
 ## 训练前核对
 
 先完成语义抽查和隔离核验，再以相同评估集和训练预算比较历史候选与增量候选。按方向记录监督 token、语义错误和指标。对比等 token 预算与更多数据覆盖的效果时分别记录预算。新增教师译文须先复核。
