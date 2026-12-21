@@ -292,7 +292,7 @@ def main():
     print(json.dumps({'node': NODE, 'status': summary['status'], 'manifest_sha256': summary['manifest_sha256'],
                       'pilot_rows': summary['pilot']['rows'], 'pool_rows': summary['pool_rows'],
                       'teacher30b_ready': summary['teacher30b_ready'], 'leaks': summary['leak_check'],
-                      'files': [(f['path'], f['rows']) for f in summary['files']],
+                      'files': [(f['path'], f.get('rows')) for f in summary['files']],
                       'receipt_sha256': written[1]}, ensure_ascii=False))
     return 0
 
