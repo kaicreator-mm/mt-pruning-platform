@@ -1152,7 +1152,49 @@ def z01(receipt, attempts):
     }
 
 
+def k01a(receipt, attempts):
+    """K01A: the same-source teacher source pack and the identity reading of the 30B teacher, from the receipt."""
+    data, pilot, leak, k128 = receipt['data'], receipt['pilot'], receipt['leak_check'], receipt.get('k128') or {}
+    model = k128.get('model') or {}
+    gguf = k128.get('gguf') or {}
+    return {
+        'experiment_id': 'r39-r1-k01a-source-pack-20261221',
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS,
+        'code_commit': receipt['code_commit'],
+        'model_identity': ('none run; the 30B teacher read: %d bytes, sha256 %s, architecture %s, tensors %s; the server '
+                           'binary and the completion protocol of R38 match their pins: %s' % (
+                               model.get('bytes') or 0, (model.get('sha256') or '')[:16], gguf.get('metadata', {}).get('general.architecture'),
+                               json.dumps(gguf.get('tensor_types')), k128.get('verified'))) if k128 else 'none run',
+        'data_identity': 'D03 snapshot %s; teacher_source review %s; %d rows admitted, %d packed, %d held' % (
+            data['snapshot_sha256'][:16], data['review_sha256'][:16], data['admitted_rows'], data['pack_rows'], data['held_rows']),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none', 'actual_generation': 'none',
+        'positive_findings': [
+            'the pack %s holds %d rows (%s) and the pilot holds %d rows a direction, drawn by %s; manifest %s' % (
+                receipt['pack'], data['pack_rows'], pair(data['by_direction']), pilot['rows_a_direction'], pilot['rule'],
+                receipt['manifest_sha256'][:16]),
+            'the leak reading found %d texts of the target side beside the sources over %d rows checked' % (
+                len(leak['texts_of_the_target_side_beside_the_sources']), leak['rows_admitted']),
+            'the files of the pack on the Drive are the ones the manifest hashed: %s' % '; '.join(
+                '%s %d rows %s' % (f['path'], f.get('rows') or 0, f['sha256'][:12]) for f in receipt['files'])],
+        'negative_findings': [
+            '%d admitted rows are not in the pack: their sources carry a text of the target side of another row (the ids '
+            'and the reason are in the manifest)' % data['held_rows'],
+            'the pack is the size of the admission (%d rows): a fit row enters it only once its two-reader review is bound' % data['admitted_rows']],
+        'root_cause': 'not a failure; a pack over what is admitted, with the rows that would expose a reference left out',
+        'remaining_uncertainty': receipt['acceptance'],
+        'resource_usage': 'CPU only: no GPU, no lease; the 18 GB of the teacher hashed on the host',
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/k01_pack.py builds a pack from any bound teacher_source review '
+                       'with the pilot rule inside; k01c_identity.py reads the pins of the teacher runs of R38 from their module',
+        'next_action': 'Gemini delivers the pilot rows first (T01 and T02), then the pool; K01C translates the same sources '
+                       'with the 30B teacher under the lease; the pack grows as more fit rows are reviewed',
+        'scope': receipt['scope'],
+    }
+
+
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
+           'K01A': k01a,
            'K01': k01, 'L01': l01, 'K02': k02,
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),

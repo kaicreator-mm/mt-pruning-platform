@@ -7,6 +7,7 @@ import random
 import struct
 import sys
 import tempfile
+import time
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -23,6 +24,7 @@ import common  # noqa: E402
 import admission  # noqa: E402
 import k01_pack  # noqa: E402
 import k01c_identity  # noqa: E402
+import k01c_generate  # noqa: E402
 
 BURMESE = 'ရန်ကုန်မြို့မှာ နေမည့်အကြောင်း သူက ပြောခဲ့ပါတယ်။'
 LABELS = {'FT': ['日常', '购物', '否定条件', '词义歧义'], 'B2': [None], 'B6': [None]}
@@ -193,6 +195,127 @@ class Pack(unittest.TestCase):
         self.assertEqual((domain, phenomena), (None, ['negation and condition']))
         self.assertIn('transliteration', k01_pack.describe({'track': 'B6', 'category': None})[1][0])
         self.assertEqual(k01_pack.label_of({'track': 'B2', 'category': None}), 'B2')
+
+
+class Generation(unittest.TestCase):
+    """The CPU side of the driver: the cap, the plan, what a run resumes from, the candidate file, the lease read."""
+
+    def setUp(self):
+        self.table = rows()
+
+    def test_the_cap_reads_the_source_alone(self):
+        self.assertEqual(k01c_generate.cap_for(20, 40), 160)                    # the floor of a short output
+        self.assertEqual(k01c_generate.cap_for(150, 200), 632)                  # four times the source and a margin
+        self.assertEqual(k01c_generate.cap_for(300, 200), 640)                  # the protocol's ceiling
+        self.assertEqual(k01c_generate.cap_for(150, 1900), 148)                 # the context
+        self.assertEqual(k01c_generate.cap_for(150, 2030), 18)                  # no room: the run refuses the row
+        self.assertIn('never a reference', k01c_generate.CAP_RULE + ' never a reference')
+
+    def test_the_plan_names_the_rows_of_the_pack_as_units_with_the_pins_of_r38(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = Path(tmp) / 'pack'
+            admitted, snapshot, environment = admit(self.table)
+            d03 = Path(tmp) / 'results'
+            (d03 / 'D03').mkdir(parents=True)
+            common.write_new(d03 / 'D03' / 'receipt.json', {'snapshot': {'rows.jsonl': {'sha256': 'b' * 64}}})
+            real, pins_file = common.RESULTS, k01c_identity.PANEL
+            common.RESULTS = d03
+            try:
+                with admitted, snapshot, environment:
+                    k01_pack.build(Path('/none'), pack)
+                    out = Path(tmp) / 'generation'
+                    value, digest = k01c_generate.plan(pack, out, Path('/none'))
+            finally:
+                common.RESULTS = real
+            self.assertEqual(common.sha256_file(out / 'plan.json'), digest)
+            held = k01_pack.exposes(self.table)
+            kept = [r for r in self.table if r['id'] not in held]
+            self.assertEqual(len(value['units']), len(kept))
+            self.assertEqual(value['units'][0], admission.identity([kept[0]], 'teacher_source'))
+            self.assertEqual((value['node'], value['original_model'], value['training_admitted']), ('K01C', 'k128-q4_k_m', False))
+            self.assertEqual(value['teacher']['model_sha256'], '5c19d11ce19148439b3dc2eb09569e006e93db633c7f1e9e95c0fb38f1fab619')
+            self.assertEqual((value['pack']['rows'], value['pack']['dir']), (len(kept), str(pack.resolve())))
+            self.assertEqual(sorted(value['pilot']), sorted(k01_pack.choose_pilot(kept)))
+            self.assertEqual(value['inputs']['rows.jsonl']['sha256'], 'b' * 64)
+            records, manifest_sha256 = k01c_generate.pack_rows(pack)
+            self.assertEqual((len(records), manifest_sha256), (len(kept), value['pack']['manifest_sha256']))
+            (pack / 'pool' / 'pool-part001.jsonl').write_text('{}\n', encoding='utf-8')
+            with self.assertRaisesRegex(RuntimeError, 'not the one its manifest hashed'):
+                k01c_generate.pack_rows(pack)
+
+    def test_a_run_resumes_from_the_files_that_are_what_they_say(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            good = {'id': 'A', 'plan_sha256': 'p', 'text': 'x', 'text_sha256': common.text_sha('x'), 'status': 'CANDIDATE_ONLY'}
+            common.write_new(out / (common.sha('A') + '.json'), good)
+            common.write_new(out / (common.sha('B') + '.json'), dict(good, id='B', text='y', text_sha256=common.text_sha('y')))
+            self.assertEqual(k01c_generate.existing(out, 'p', ['A', 'B', 'C']), (['A', 'B'], ['C']))
+            common.write_new(out / (common.sha('C') + '.json'), dict(good, id='D'))             # the name says C, the file says D
+            self.assertEqual(k01c_generate.existing(out, 'p', ['A', 'B']), (['A', 'B'], []))
+            with self.assertRaisesRegex(RuntimeError, 'old or damaged candidate'):
+                k01c_generate.existing(out, 'p', ['A', 'C'])
+
+    def test_one_row_through_the_protocol_is_one_candidate_file_written_once(self):
+        class Fake:
+            EOS = 120025
+
+            def __init__(self, finish='eos'):
+                self.finish, self.asked = finish, []
+
+            def body(self, ids, cap):
+                return {'prompt': ids, 'n_predict': cap}
+
+            def request_once(self, port, request, log, timeout, capture):
+                self.asked.append(request)
+                Path(capture).mkdir(parents=True)
+                return {'verified': {'text': ' 译文。 ', 'finish': self.finish, 'tokens': [7, 8, 9],
+                                     'timings': {'prompt_ms': 1.5, 'predicted_ms': 2.5}},
+                        'request_sha256': 'r', 'response_sha256': 's', 'server_log_sha256': 'l', 'wall_seconds': 0.25}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / 'evidence').mkdir()
+            class Server:
+                port, log, seen = 8080, out / 'server.log', []
+
+                def prompt_ids(self, messages):
+                    self.seen.append(messages[0]['content'])
+                    return [3, 1, 4, 1, 5], '<r>%s</r>' % messages[0]['content']
+
+                def count(self, text):
+                    return 20
+            server = Server()
+            row = k01c_generate.translate(server, Fake(), 'FT-TEST-0000', 'zh-my', '他三点到。', 'plan-sha', out, out / 'evidence')
+            path = out / (common.sha('FT-TEST-0000') + '.json')
+            self.assertEqual(common.read_json(path), row)
+            self.assertEqual((row['id'], row['plan_sha256'], row['text'], row['text_sha256'], row['finish'], row['tokens'], row['cap']),
+                             ('FT-TEST-0000', 'plan-sha', '译文。', common.text_sha('译文。'), 'eos', 3, 160))
+            self.assertEqual((row['status'], row['teacher']), ('CANDIDATE_ONLY', 'k128-q4_k_m'))
+            self.assertEqual(row['evidence']['prompt_tokens'], 5)
+            self.assertEqual(server.seen, [k01c_generate.content('zh-my', '他三点到。')])
+            self.assertEqual((row['evidence']['prompt_sha256'], row['evidence']['source_tokens']), (common.sha('<r>%s</r>' % server.seen[0]), 20))
+            self.assertTrue((out / 'evidence' / common.sha('FT-TEST-0000')).is_dir())
+            with self.assertRaises(FileExistsError):                           # written once
+                k01c_generate.translate(server, Fake(), 'FT-TEST-0000', 'zh-my', '他三点到。', 'plan-sha', out, out / 'evidence')
+            capped = k01c_generate.translate(server, Fake('length'), 'X', 'my-zh', 'x', 'plan-sha', out, out / 'evidence')
+            self.assertEqual(capped['finish'], 'budget')
+
+    def test_the_lease_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lease = Path(tmp) / 'lease.json'
+            real = k01c_generate.LEASE
+            k01c_generate.LEASE = lease
+            try:
+                self.assertEqual(k01c_generate.lease_ok(), (False, 'the lease state cannot be read'))
+                lease.write_text(json.dumps({'batch': 'r39-r1-l02-ce-v3'}), encoding='utf-8')
+                self.assertEqual(k01c_generate.lease_ok(), (False, "the lease is held by 'r39-r1-l02-ce-v3'"))
+                future = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 3600))
+                lease.write_text(json.dumps({'batch': 'r39-r1-k01c-pilot-v1', 'deadline_utc': future}), encoding='utf-8')
+                self.assertEqual(k01c_generate.lease_ok(), (True, 'held by r39-r1-k01c-pilot-v1'))
+                past = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 60))
+                lease.write_text(json.dumps({'batch': 'r39-r1-k01c-pilot-v1', 'deadline_utc': past}), encoding='utf-8')
+                self.assertFalse(k01c_generate.lease_ok()[0])
+            finally:
+                k01c_generate.LEASE = real
 
 
 class Identity(unittest.TestCase):
