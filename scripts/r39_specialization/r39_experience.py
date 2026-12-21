@@ -1141,6 +1141,125 @@ def k01c(receipt, attempts):
     }
 
 
+def share(table):
+    """'zh-my 12 of 20 accepted (0.600)' for every direction of a table of the nodes K01B and K01C."""
+    return ' and '.join('%s %d of %d accepted (%s)' % (d, v['accepted'], v['candidates'],
+                                                        '%.3f' % v['acceptance_rate'] if v['acceptance_rate'] is not None else 'no rows')
+                        for d, v in table.items())
+
+
+def teacher_node(node, slug, model, extra):
+    """The record of a teacher node whose candidates came from outside (K01B: Gemini) or from a generation (K01C):
+    what the readers accepted and why they rejected, read from the receipt of the node."""
+    def build(receipt, attempts):
+        read = receipt['readings']
+        pack = read['pack']
+        admitted = receipt['status'] == 'PASS'
+        return {
+            'experiment_id': 'r39-r1-%s-%s-%s' % (node.lower(), slug, receipt['recorded_at'][:10].replace('-', '')),
+            'hypothesis': receipt['work'],
+            'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152: the pack of K01A '
+                                '(manifest %s, %d rows) %s' % (receipt['plan']['pack_manifest_sha256'][:12], receipt['plan']['rows'], extra['basis']),
+            'code_commit': receipt['code_commit'],
+            'model_identity': model,
+            'data_identity': 'the pack of K01A (%d rows, %d pilot), the source of a row alone as the prompt; the bound set %s (%s), '
+                             'two readers and the adjudication; no frozen teacher data of #95'
+                             % (receipt['plan']['rows'], receipt['plan']['pilot'], Path(receipt['teacher_set']['file']).name,
+                                receipt['teacher_set']['sha256'][:12]),
+            'actual_training_updates': 0, 'actual_training_tokens': 0,
+            'checkpoint_identity': 'none: no weight of a teacher was changed',
+            'actual_generation': extra['generation'](receipt, read),
+            'positive_findings': extra['findings'](receipt, read) + [
+                'the standing against the reference, pack: %s' % '; '.join('%s %s' % (d, v) for d, v in pack['standing_against_the_reference'].items()),
+            ],
+            'negative_findings': [
+                'the failed checks among the rejected candidates, pack: %s' % '; '.join('%s %s' % (d, v['by_failed_check_among_the_rejected'])
+                                                                                      for d, v in pack['severe_errors'].items()),
+                'the difference of the directions, acceptance zh-my less my-zh: %s' % read['direction_difference']['acceptance_zh-my_less_my-zh'],
+                '%d disputes left, %d undecided' % (len(receipt['disputes_left']), receipt['undecided']),
+            ] + extra['negatives'](receipt) + list(receipt['failures_and_resume_points'][:3]),
+            'root_cause': ('not a failure: %d candidates accepted and admitted for the comparison of K01E; a teacher is qualified by '
+                           'what the readers accepted, not by its size or its name' % receipt['accepted']) if admitted else (
+                'blocked: the set holds disputes or undecided rows' if receipt['status'] == 'BLOCKED' else
+                'no candidate was accepted: not a teacher for this data'),
+            'remaining_uncertainty': '; '.join(receipt['not_proven']),
+            'resource_usage': extra['resources'](receipt),
+            'reuse_value': extra['reuse'],
+            'next_action': ('K01E compares this set with the others over the common sources; a K02 arm trains the 1.8B on what it keeps'
+                            if admitted else 'read the disputes with an adjudication, then bind again'),
+            'scope': receipt['scope'],
+        }
+    return build
+
+
+def k01b(receipt, attempts):
+    delivery = receipt['delivery']
+    return teacher_node('K01B', 'gemini', 'Gemini at its provider (the Owner arranged the wave): the candidates name %s'
+                        % ', '.join('%s (%d)' % kv for kv in receipt['teacher']['models_the_candidates_name'].items()), {
+        'basis': 'translated by Gemini from the delivery on the Drive, imported incrementally; nothing ran on the GPU',
+        'generation': lambda receipt, read: '%d rows imported over %d import runs (%d records the same again, %d conflicts); %d same-source '
+                                           'shards, %d shards of other tracks listed and hashed only, %d shards with issues'
+                                           % (delivery['imported'], delivery['imports'], delivery['skipped_same'], delivery['conflicts'],
+                                              delivery['same_source_shards'], delivery['other_tracks_listed'], delivery['shards_with_issues']),
+        'findings': lambda receipt, read: ['the pack: %s' % share(read['pack']['by_direction']),
+                                           'the pilot (64 a direction): %s' % share(read['pilot']['by_direction'])],
+        'negatives': lambda receipt: ['the self-check of the teacher against the decision of the readers: %s' % receipt['self_claims']['rows']],
+        'resources': lambda receipt: 'CPU only: no GPU, no lease, no paid API; the teacher ran at its provider',
+        'reuse': 'scripts/r39_specialization/k01_teacher/: k01b_import.py verifies and imports a delivery incrementally with a ledger, '
+                 'k01_review.py binds the reading, k01b_node.py reads the receipt',
+    })(receipt, attempts)
+
+
+def k01e(receipt, attempts):
+    """K01E: the teachers compared over their common sources and the selection the registered rule makes."""
+    read = receipt['readings']
+    interim = receipt.get('interim_without_gemini')
+    compared = ', '.join(receipt['teachers_compared'])
+    lines = ['%s: %s; standing %s; kept out of the selection in %s' % (
+        name, share(read['teachers'][name]), {d: v['standing'] for d, v in read['teachers'][name].items()},
+        ', '.join(read['kept_out_of_the_selection'][name]) or 'no direction') for name in sorted(read['teachers'])]
+    bias = read['selection_bias']
+    return {
+        'experiment_id': 'r39-r1-k01e-teacher-selection-%s' % receipt['recorded_at'][:10].replace('-', ''),
+        'hypothesis': receipt['work'],
+        'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152: the rule %s (%s) registered before '
+                            'any Gemini or 30B candidate was read' % (receipt['rule']['file'], receipt['rule']['sha256'][:12]),
+        'code_commit': receipt['code_commit'],
+        'model_identity': 'the teachers compared: %s%s' % (compared, '; the K128 (Hy-MT3-30B-A3B) and Gemini beside the 7B' if not interim
+                                                          else '; interim, without Gemini'),
+        'data_identity': 'the pack of K01A (%d rows), the common sources with a qualified candidate of every teacher compared: %d rows '
+                         '(coverage %.3f; %s); the selection %s (%s)'
+                         % (read['pack_rows'], read['common_rows'], read['coverage_of_the_pack'],
+                            ' and '.join('%s %s' % (k, v) for k, v in bias['label'].items()), receipt['selection']['file'],
+                            receipt['selection']['sha256'][:12]),
+        'actual_training_updates': 0, 'actual_training_tokens': 0,
+        'checkpoint_identity': 'none: a selection over texts, no weight changed',
+        'actual_generation': 'none: the candidates are those of K01B, K01C and K01D; two readers and the adjudication each',
+        'positive_findings': [
+            'over the common sources: %s' % '; '.join(lines),
+            'the best teacher by direction: %s' % receipt['best_teacher'],
+            'the selection by teacher: %s' % ', '.join('%s %d' % kv for kv in sorted(read['selected_by_teacher'].items())),
+            'the reference acceptance over the reviewed units: %s' % receipt['readings'].get('reference_acceptance'),
+            'the supervised tokens of the qualified candidates over the common sources: %s' % ', '.join(
+                '%s %d' % (name, v['common']) for name, v in receipt['supervised_tokens'].items()),
+        ],
+        'negative_findings': [
+            'the common sources are %.1f%% of the pack: the coverage and the bias are reported, not repaired' % (100 * read['coverage_of_the_pack']),
+            'the source-length quartiles, pack %s against common %s' % (bias['source_length_quartiles']['pack'], bias['source_length_quartiles']['common']),
+        ] + (['interim without Gemini: this selection stands until the delivery of Gemini is read, and trains nothing of K02A'] if interim else []),
+        'root_cause': ('not a failure: the rule selected row by row among the teachers compared; the reference stays the choice of a row '
+                       'unless a candidate stands teacher_better with both readers') if read['common_rows'] else 'no common sources',
+        'remaining_uncertainty': '; '.join(receipt['not_proven']),
+        'resource_usage': 'CPU only: the tokenizer of the 1.8B counted the supervised tokens; no GPU, no lease',
+        'reuse_value': 'scripts/r39_specialization/k01_teacher/k01e_rule.py registers a selection rule before any reading; k01e_node.py '
+                       'reads every bound set, compares the teachers on their common sources and writes the selection with its reason a row',
+        'next_action': ('K02D trains the references of the common sources; K02A, K02B and K02E train their teacher on the same rows and steps; '
+                        'K02C trains the selection; L02B reads the Loop on the data of the best teacher' if read['common_rows'] else
+                        'no training over these teachers: the pack or the teachers change, never the rule'),
+        'scope': receipt['scope'],
+    }
+
+
 def loop_training(node):
     """The record of a Loop training node: L02 (the CE-only arms and the control-teacher arms) and L02B of the
     multi-teacher increment (the Loop on the data of the best teacher), or the node the route skipped."""
@@ -1441,7 +1560,7 @@ def k01a(receipt, attempts):
 
 
 RECORDS = {'R00': r00, 'D01': d01, 'D02': d02, 'D03': d03, 'P01': p01, 'P02': p02, 'F01': f01, 'E01': e01,
-           'K01A': k01a, 'K01C': k01c, 'K01D': k01d,
+           'K01A': k01a, 'K01B': k01b, 'K01C': k01c, 'K01D': k01d, 'K01E': k01e,
            'K01': k01, 'L01': l01, 'K02': k02,
            'K03': routed('K03', 'a teacher set admitted for training (the resume point of K01), then the 7B under the '
                                   'development gate'),
