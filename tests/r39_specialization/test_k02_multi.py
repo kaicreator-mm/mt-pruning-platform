@@ -277,6 +277,10 @@ class Multi(unittest.TestCase):
                 runs = {arm: run(arm, plan['steps']['sha256_by_arm'][arm], 'alone-' + arm) for arm in ('distill', 'reference')}
                 beside, _ = k02_multi.build_receipt('K02A', 'alone', runs, {}, out_name='zz-alone', supplementary=True)
             self.assertEqual((beside['primary'], beside['control']['shared_from_another_node'], sorted(beside['arms'])), (False, False, ['distill', 'reference']))
+            import r39_experience
+            record = r39_experience.multi_distillation(beside, [], 'K02A')
+            self.assertTrue(record['experiment_id'].endswith('-alone'), record['experiment_id'])     # the plan beside the first, its own record
+            self.assertIn('selection-alone.json', record['historical_basis'])
             self.assertEqual(common.current_receipt('K02A')[1].name, 'receipt-test.json')          # written last, the supplementary one does not count
             # a comparison that ran again is read by its newest receipt, and only over the selection it names
             common.write_new(common.RESULTS / 'K01E' / 'receipt-later.json', dict(receipt, status='COMPLETE_NEGATIVE', recorded_at='2026-12-21T02:00:00Z'))

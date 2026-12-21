@@ -870,8 +870,10 @@ def multi_distillation(receipt, attempts, node):
     readings = ('; '.join('%s %d of %d candidates accepted (%.3f) over the pack, %d common' % (
         d, v.get('accepted', 0), v.get('candidates', 0), v.get('acceptance_rate') or 0, v.get('common', 0))
         for d, v in per_direction.items())) if per_direction else 'not a teacher'
+    # a supplementary receipt (a second plan of the node, read beside the first) gets the name of its plan in its id
+    beside = '' if receipt.get('primary') is not False else '-' + receipt['plan']['file'].replace('plan-', '').replace('.json', '')
     return {
-        'experiment_id': 'r39-r1-%s-%s-distillation-%s' % (node.lower(), what, receipt['recorded_at'][:10].replace('-', '')),
+        'experiment_id': 'r39-r1-%s-%s-distillation-%s%s' % (node.lower(), what, receipt['recorded_at'][:10].replace('-', ''), beside),
         'hypothesis': common.node(node)['work'],
         'historical_basis': BASIS + '; the multi-teacher increment of the continuation of Issue #152 (task-dag-delta-'
                             'multi-teacher.json): the K01E selection %s (%s) over %d common sources, the teachers %s%s'
