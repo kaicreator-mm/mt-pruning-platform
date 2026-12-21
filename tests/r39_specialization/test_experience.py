@@ -70,7 +70,7 @@ class Records(unittest.TestCase):
         return {'name': 'run-x', 'status': status, 'screen_passed': screen,
                 'gate': {'mechanical': {'screen_64': mechanical, 'full_dev192': mechanical}},
                 'semantic': {'read': read, 'sets': {'screen': counts, 'all': counts} if read else None},
-                'training': {'arm': 'x', 'recipe': {'lora': {'r': 16, 'alpha': 32}}, 'trainable_parameters': 6815744,
+                'training': {'arm': 'x', 'recipe': {'lora': {'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.0}}, 'trainable_parameters': 6815744,
                              'data': {'rows_trained_on': 182}, 'training_quality': {'loss_first_step': 3.0, 'loss_mean_last_10': 2.0},
                              'selected': {'path': '/v100/training/x/candidate'}, 'checks': {'a': True},
                              'actual_training_updates': 110, 'actual_training_tokens': 100000, 'wall_seconds': 200.0},

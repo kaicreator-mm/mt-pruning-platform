@@ -854,7 +854,7 @@ def k02_distillation(receipt, attempts):
         'code_commit': receipt['code_commit'],
         'model_identity': 'Hy-MT3-1.8B HF weights in float16 with LoRA (r %d, alpha %d) on the attention projections '
                           'of every layer, %d trainable parameters an arm; the teacher: %s'
-                          % (distill['training']['recipe']['lora']['r'], distill['training']['recipe']['lora']['alpha'],
+                          % (distill['training']['recipe']['lora']['r'], distill['training']['recipe']['lora']['lora_alpha'],
                              distill['training']['trainable_parameters'], teacher['meaning']),
         'data_identity': 'the accepted teacher candidates of K01 over %d sets (%s) and the references of the same rows; '
                          'the steps are %s in both arms; rows over the length of the recipe left out: %s'
@@ -962,7 +962,7 @@ def l02_training(receipt, attempts):
         'model_identity': 'Hy-MT3-1.8B HF weights in float16; off: LoRA (r %d, alpha %d) on the attention projections, '
                           '%d parameters; the structural arms: two square matrices on layers %s, %d parameters each'
                           % (trained['off']['recipe']['lora']['r'] if 'off' in trained else 16,
-                             trained['off']['recipe']['lora']['alpha'] if 'off' in trained else 32,
+                             trained['off']['recipe']['lora']['lora_alpha'] if 'off' in trained else 32,
                              counts['off'], window['layers'], counts['loop']),
         'data_identity': 'plans %s; the admitted loop fit rows: %s; %s' % (
             ' and '.join('%s (%s)' % (p['file'], p['sha256'][:12]) for p in receipt['plans']),
