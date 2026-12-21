@@ -1,0 +1,20 @@
+experiment_id: "r39-r1-q01-independent-20261220"
+hypothesis: "每模型冻结至多一个候选，使用获准且未曝光的新独立双向研究集。配对基座、K128和7B参照，统计方向及错误分类。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "af4e944bc8a53f0a3c1a3afdb25a771e9078dfc3"
+model_identity: "none run"
+data_identity: "none read; the holdout was not opened"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the route is recorded as it was: all dependencies PASS (X01 COMPLETE_NEGATIVE)"
+negative_findings:
+  - "X01 is not PASS: there is no candidate to evaluate independently"
+root_cause: "X01 did not pass"
+remaining_uncertainty: "质量改善与追平教师单独裁决。没有独立集合则标阻塞，不读取holdout。"
+resource_usage: "no GPU, no lease"
+reuse_value: "scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped"
+next_action: "X01 passes a new candidate first"
+scope: "R39_DENSE_R1_Q01_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT"

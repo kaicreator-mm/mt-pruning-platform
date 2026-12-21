@@ -1,0 +1,28 @@
+experiment_id: "r39-r1-d01-recovery-20261220"
+hypothesis: "The historical zh-my data the inventory names is on the Drive under the listed ids and hashes, and once the review chains are applied by id it yields candidates whose structure is sound"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; docs/research/r39-data/inventory.json at 69e668c2"
+code_commit: "49ea15921136bc210c394f66266bba2be1431e42"
+model_identity: "none"
+data_identity: "inventory of 145 listings (136 verified, 6 verified under another name, 1 reconstructed from split parts, 1 mismatch, 1 missing); effective records dictionary-E4.jsonl 12d44fe1af52; docs-E1.jsonl 07c933474599; items-E2.jsonl b7680a396a4c; items-E3.jsonl 956e89437fa5; items-FT.jsonl 7c8cac50da7f; items-L.jsonl 9715f0779c81; lineage.jsonl 9d747ae882c3"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "every FT, E1, E2, E3, L and review file is verified by the sha256 the inventory recorded and by its Drive id"
+  - "qualified candidates 8163: FT zh-my 1660 and my-zh 1706; E2 zh-my 1797 and my-zh 1800; E3 zh-my 200 and my-zh 200; L zh-my 400 and my-zh 400"
+  - "E1 documents 3500 with 12195 of 12195 candidate spans found in their text and no Zawgyi marker"
+  - "E4 dictionary: 1140 entities with unique ids and both names"
+  - "review chains applied by id over 1522 rows; 5 unified lineage groups over 19 items; the E3 label agrees with the disposition on 800 of 0 cases"
+negative_findings:
+  - "identity not established for E4/aliases-003.jsonl, E4/translation-examples-005.jsonl"
+  - "attempt-1-e3-cases-misclassified-f9bec121.json kept as written: it read the 400 E3 cases without a translation as failed pairs"
+  - "isolated and not in the qualified set: FT zh-my 56 and my-zh 33 uncertain and zh-my 34 and my-zh 11 for digits or script on the wrong side; E2 zh-my 3 uncertain"
+  - "digits on one side only in 249 FT, 162 E2 and 94 L pairs (a flag, not a fail)"
+  - "the three review manifests record training_admission_claimed false: the reviews are generated"
+root_cause: "not established for the two E4 files whose identity is open; the misclassification of the first run was a reading of the plan, a gating case carrying no translation by design"
+remaining_uncertainty: "Fidelity of any pair: the reviews are generated and their manifests claim no training admission.; Encoding: the Zawgyi check is a marker on rarely used code points, not a classifier.; The Drive id of a file the inventory lists under a logical name: the content hash settles identity, the id check is recorded per file."
+resource_usage: "CPU on the V100; every Drive directory listed by id through rclone; raw text kept under /home/cc/.cache/mt-pruning/r39-r1-data; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/d01_recover.py reads the historical batches by id, applies the review chains, classifies each item and records identity by content hash; the item files are what D03 pools"
+next_action: "D03 pools the qualified candidates; a bounded authored review of a pilot subset stays the open option before any training admission is claimed"
+scope: "R39_DENSE_R1_D01_RECOVERY_NOT_TRAINING_ADMISSION"

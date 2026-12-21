@@ -1,0 +1,28 @@
+experiment_id: "r39-r1-k01b-gemini-20261221"
+hypothesis: "增量导入 R39-WAVE03-GEMINI-TEACHER-DISTILLATION 的交付：核对分片散列、数据谱系、方向与家族完整性；同源译文经双读者语义核验与准入（Gemini 自检不等于训练准入）；转换为 1.8B 的训练格式。不等待全部 4000 条完成。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the multi-teacher increment of the continuation of Issue #152: the pack of K01A (manifest 4b160bd7c871, 230 rows) translated by Gemini from the delivery on the Drive, imported incrementally; nothing ran on the GPU"
+code_commit: "d9c0e7f3bfec826a846d8aaec96f5413458506ad"
+model_identity: "Gemini at its provider (the Owner arranged the wave): the candidates name unknown (230)"
+data_identity: "the pack of K01A (230 rows, 128 pilot), the source of a row alone as the prompt; the bound set gemini-v1.set.json (66f95e7bc213), two readers and the adjudication; no frozen teacher data of #95"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none: no weight of a teacher was changed"
+actual_generation: "230 rows imported over 1 import runs (0 records the same again, 0 conflicts); 4 same-source shards, 10 shards of other tracks listed and hashed only, 0 shards with issues"
+positive_findings:
+  - "the pack: my-zh 100 of 110 accepted (0.909) and zh-my 103 of 120 accepted (0.858)"
+  - "the pilot (64 a direction): my-zh 57 of 64 accepted (0.891) and zh-my 55 of 64 accepted (0.859)"
+  - "the standing against the reference, pack: my-zh {'equal': 87, 'teacher_better': 13, 'teacher_worse': 10}; zh-my {'equal': 84, 'teacher_better': 19, 'teacher_worse': 17}"
+negative_findings:
+  - "the failed checks among the rejected candidates, pack: my-zh {'completeness': 7, 'meaning': 5, 'polarity_roles': 2}; zh-my {'completeness': 12, 'entities': 2, 'meaning': 6, 'naturalness': 4, 'polarity_roles': 1}"
+  - "the difference of the directions, acceptance zh-my less my-zh: {'pack': -0.0508, 'pilot': -0.0312}"
+  - "0 disputes left, 0 undecided"
+  - "the self-check of the teacher against the decision of the readers: {'claim_complete_true__accept': 203, 'claim_complete_true__reject': 27}"
+  - "the delivery names no model: teacher_model is unknown on the manifest and on every record. The importer keeps the gap as a lineage note on each candidate, commit 7fe9574e, and the admission rests on the readers"
+  - "two readers, a and b, read 15 sheets of the pack in the order of the plan. They agreed on 212 of 230 units. The 18 disputes were adjudicated by adjudicator-i152 under READER.md: 3 accepted and 15 rejected"
+  - "the same-source shards T01-part001, T01-part002, T02-part001 and T02-part002, wave03-batch03 and wave03-batch04, cover the whole pack of K01A: 230 records imported, 0 conflicts, 0 issues. The self-written sources of T03 to T06 are listed and hashed only"
+root_cause: "not a failure: 203 candidates accepted and admitted for the comparison of K01E; a teacher is qualified by what the readers accepted, not by its size or its name"
+remaining_uncertainty: "that a Gemini self-check holds: its claims are counted beside the decisions of the readers and admit nothing; that the model the delivery names is the model that wrote a record: the provider is read from the delivery; that Gemini translates better than the 7B, the K128 or the reference: the acceptance rates and the standing here are two readers over these sources, and the selection of K01E reads them with the others; that the records of the other tracks (sources the teacher wrote itself) are anything but listed and hashed"
+resource_usage: "CPU only: no GPU, no lease, no paid API; the teacher ran at its provider"
+reuse_value: "scripts/r39_specialization/k01_teacher/: k01b_import.py verifies and imports a delivery incrementally with a ledger, k01_review.py binds the reading, k01b_node.py reads the receipt"
+next_action: "K01E compares this set with the others over the common sources; a K02 arm trains the 1.8B on what it keeps"
+scope: "R39_DENSE_R1_K01B_GEMINI_CANDIDATES_FILTERED_NOT_A_TRAINING_ADMISSION"

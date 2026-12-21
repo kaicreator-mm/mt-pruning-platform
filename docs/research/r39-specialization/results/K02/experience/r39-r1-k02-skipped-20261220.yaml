@@ -1,0 +1,20 @@
+experiment_id: "r39-r1-k02-skipped-20261220"
+hypothesis: "比较同一初始模型、同一源句、同等更新的参考SFT与筛选教师译文。跨词表不直接逐token KL；确有对齐时另登记状态/词表投影。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "1c78ba183520f73f873401af88e3ce0d8f2fe7ae"
+model_identity: "none run"
+data_identity: "none read"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the route is recorded as it was: K01 PASS, F01 usable 1.8B start (dependencies: F01 COMPLETE_NEGATIVE; K01 BLOCKED)"
+negative_findings:
+  - "K02 did not run: K01 is BLOCKED: no teacher set is admitted for training"
+root_cause: "K01 did not pass"
+remaining_uncertainty: "真实生成双向收益和事实修复；校准交叉熵只用于诊断。"
+resource_usage: "no GPU, no lease"
+reuse_value: "scripts/r39_specialization/r39_route.py writes the receipt of a node its route skipped, with the dependency it failed on"
+next_action: "a teacher set admitted for training (the resume point of K01), then the 1.8B against its reference SFT on the same sources and updates"
+scope: "R39_DENSE_R1_K02_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT"

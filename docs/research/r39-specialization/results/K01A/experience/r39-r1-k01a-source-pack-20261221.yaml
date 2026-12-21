@@ -1,0 +1,23 @@
+experiment_id: "r39-r1-k01a-source-pack-20261221"
+hypothesis: "复用 D03 快照与已核验的 fit 行，生成 R39_TEACHER_SOURCE_PACK：每条含 source_id、family_id、direction、source、允许的上下文、domain、phenomena；不含参考译文、其他教师译文与学生模型输出；保留原始样本身份、用途准入信息与数据散列。先按每向 64 条准备教师比较 pilot，再按实际质量扩展到完整合格数据池。上传到 Gemini 可访问的 Google Drive 目录。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556"
+code_commit: "a9d048848ee3f5628e37fc3b38ede7b18ef15bf4"
+model_identity: "none run; the 30B teacher read: 18236702240 bytes, sha256 5c19d11ce1914843, architecture hy_v3, tensors {\"F32\": 287, \"Q4_K\": 407, \"Q6_K\": 72}; the server binary and the completion protocol of R38 match their pins: True"
+data_identity: "D03 snapshot 564bc2b7c668e649; teacher_source review 705b805782e93123; 234 rows admitted, 230 packed, 4 held"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none"
+actual_generation: "none"
+positive_findings:
+  - "the pack R39_TEACHER_SOURCE_PACK holds 230 rows (zh-my 120 and my-zh 110) and the pilot holds 64 rows a direction, drawn by per direction, the admitted rows by label (the category of an FT row, the track otherwise): seats in proportion to the size of the stratum, the whole part first, the rest to the largest remainders, a tie to the lower sha256(\"R39-K01A-PILOT-V1|stratum|<label>\"); inside a stratum the first rows by sha256(\"R39-K01A-PILOT-V1|<source_id>\"); manifest 4b160bd7c8719f7b"
+  - "the leak reading found 0 texts of the target side beside the sources over 234 rows checked"
+  - "the files of the pack on the Drive are the ones the manifest hashed: README.md 0 rows 83deb2b4c671; pilot/zh-my.jsonl 64 rows bd30b766ea65; pilot/my-zh.jsonl 64 rows 3638bea08dbb; pool/pool-part001.jsonl 128 rows 8c850cf90850; pool/pool-part002.jsonl 102 rows 95b9dc119003"
+negative_findings:
+  - "4 admitted rows are not in the pack: their sources carry a text of the target side of another row (the ids and the reason are in the manifest)"
+  - "the pack is the size of the admission (234 rows): a fit row enters it only once its two-reader review is bound"
+root_cause: "not a failure; a pack over what is admitted, with the rows that would expose a reference left out"
+remaining_uncertainty: "包内没有参考译文、他师译文或学生输出；每条可按 source_id 回溯到 D03 行与核验清单；抽样规则预先确定且不依赖任何教师的结果；分片与清单带散列。"
+resource_usage: "CPU only: no GPU, no lease; the 18 GB of the teacher hashed on the host"
+reuse_value: "scripts/r39_specialization/k01_teacher/k01_pack.py builds a pack from any bound teacher_source review with the pilot rule inside; k01c_identity.py reads the pins of the teacher runs of R38 from their module"
+next_action: "Gemini delivers the pilot rows first (T01 and T02), then the pool; K01C translates the same sources with the 30B teacher under the lease; the pack grows as more fit rows are reviewed"
+scope: "R39_DENSE_R1_K01A_SOURCE_PACK_NOT_A_TEACHER_RESULT_NOT_AN_ADMISSION_OF_ANY_TRANSLATION"

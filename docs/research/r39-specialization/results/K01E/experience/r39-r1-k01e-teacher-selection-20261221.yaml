@@ -1,0 +1,25 @@
+experiment_id: "r39-r1-k01e-teacher-selection-20261221"
+hypothesis: "对同一批原文建立已核验参考译文、Gemini、30B 与可用的 7B 四类输出，分别检查事实忠实度、完整性、自然度、数字与否定保持、专业术语与上下文关系。支持固定 Gemini、固定 30B、固定 7B、按方向选择、按样本与能力类型择优。择优依据训练侧独立核验结果与预先确定的选择规则，不得使用 dev192 或正式 holdout。保存每条教师译文的实际来源与选择原因。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the multi-teacher increment of the continuation of Issue #152: the rule selection-rule-v1.json (5b994898f9a3) registered before any Gemini or 30B candidate was read"
+code_commit: "d9c0e7f3bfec826a846d8aaec96f5413458506ad"
+model_identity: "the teachers compared: gemini, hy-mt3-7b, k128; the K128 (Hy-MT3-30B-A3B) and Gemini beside the 7B"
+data_identity: "the pack of K01A (230 rows), the common sources with a qualified candidate of every teacher compared: 118 rows (coverage 0.513; B2 {'common': 19, 'pack': 31} and B6 {'common': 8, 'pack': 21} and 交通 {'common': 9, 'pack': 15} and 办公 {'common': 8, 'pack': 15} and 否定条件 {'common': 6, 'pack': 13} and 实体称谓 {'common': 5, 'pack': 20} and 技术 {'common': 5, 'pack': 10} and 日常 {'common': 8, 'pack': 20} and 时间数量 {'common': 7, 'pack': 18} and 词义歧义 {'common': 16, 'pack': 23} and 购物 {'common': 14, 'pack': 21} and 跨句指代 {'common': 13, 'pack': 23}); the selection selection-all-v1.json (3e2963b9e025)"
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: "none: a selection over texts, no weight changed"
+actual_generation: "none: the candidates are those of K01B, K01C and K01D; two readers and the adjudication each"
+positive_findings:
+  - "over the common sources: gemini: my-zh 100 of 110 accepted (0.909) and zh-my 103 of 120 accepted (0.858); standing {'my-zh': {'equal': 56, 'teacher_better': 9}, 'zh-my': {'equal': 41, 'teacher_better': 12}}; kept out of the selection in no direction; hy-mt3-7b: my-zh 90 of 109 accepted (0.826) and zh-my 83 of 120 accepted (0.692); standing {'my-zh': {'equal': 64, 'teacher_better': 1}, 'zh-my': {'equal': 53}}; kept out of the selection in no direction; k128: my-zh 80 of 110 accepted (0.727) and zh-my 67 of 120 accepted (0.558); standing {'my-zh': {'equal': 53, 'teacher_better': 12}, 'zh-my': {'equal': 48, 'teacher_better': 5}}; kept out of the selection in zh-my"
+  - "the best teacher by direction: {'my-zh': 'k128', 'zh-my': 'gemini'}"
+  - "the selection by teacher: gemini 21, k128 6, reference 91"
+  - "the reference acceptance over the reviewed units: {'my-zh': {'accepted': 113, 'rate': 0.8828, 'units': 128}, 'zh-my': {'accepted': 121, 'rate': 0.9453, 'units': 128}}"
+  - "the supervised tokens of the qualified candidates over the common sources: gemini 11344, hy-mt3-7b 11778, k128 11681"
+negative_findings:
+  - "the common sources are 51.3% of the pack: the coverage and the bias are reported, not repaired"
+  - "the source-length quartiles, pack [11, 28, 64, 99, 11] against common [14, 28, 66, 103, 14]"
+root_cause: "not a failure: the rule selected row by row among the teachers compared; the reference stays the choice of a row unless a candidate stands teacher_better with both readers"
+remaining_uncertainty: "that a reading of two reviewers generalizes: the standing is theirs, over these sources; that the common sources are a fair sample of the pack: the coverage and the bias are reported, not repaired"
+resource_usage: "CPU only: the tokenizer of the 1.8B counted the supervised tokens; no GPU, no lease"
+reuse_value: "scripts/r39_specialization/k01_teacher/k01e_rule.py registers a selection rule before any reading; k01e_node.py reads every bound set, compares the teachers on their common sources and writes the selection with its reason a row"
+next_action: "K02D trains the references of the common sources; K02A, K02B and K02E train their teacher on the same rows and steps; K02C trains the selection; L02B reads the Loop on the data of the best teacher"
+scope: "R39_DENSE_R1_K01E_TEACHER_COMPARISON_AND_SELECTION_ON_TRAINING_SOURCES_NOT_AN_EVALUATION"

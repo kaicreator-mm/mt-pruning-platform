@@ -1,0 +1,184 @@
+{
+ "id": "R39-DENSE-R1-DELTA-MULTI-TEACHER",
+ "version": "1.1",
+ "of": "R39-DENSE-R1",
+ "registered_at": "2026-12-21T00:40Z",
+ "instruction": {
+  "label": "MT_PRUNING_R39_R1_MULTI_TEACHER_RECOVERY_CONTINUATION_DELTA",
+  "continues": "MT_PRUNING_R39_R1_RECOVERY_K01_L01",
+  "issue": "kaicreator-mm/mt-pruning-platform#152",
+  "pull_request": 153,
+  "ads": "4.19.0",
+  "accepted_head": "0d9bbd356e9fe83450ebe6970c8014c0a9ba2d3b",
+  "accepted_tree": "cfb86cbb8b4255da2de10e46de0d47ad60bf4a06",
+  "acceptance_review": 6432369045,
+  "correction_receipt": "#152/7893405830"
+ },
+ "meaning": "增量登记，不是替换：版本 1.0 的十九个节点与已写出的每个回执保持原样；下面的节点接在它们之后。未运行的实验保持未运行，不改记为通过。",
+ "teacher_priority": [
+  {"priority": "P0", "teacher": "Gemini", "node": "K01B"},
+  {"priority": "P0", "teacher": "原始 Hy-MT3-30B-A3B（K128）", "node": "K01C"},
+  {"priority": "P1", "teacher": "原始 Hy-MT3-7B（对照教师）", "node": "K01D"},
+  {"priority": "P0", "teacher": "经语义核验的参考译文（常规 SFT 对照）", "node": "K02D"}
+ ],
+ "student": "原始 Hy-MT3-1.8B；最终目标是在较小体积下得到高质量中缅互译，并探索 Loop 与 Engram 的进一步增益",
+ "rules": [
+  "教师资格由实际翻译质量决定：教师译文对已核验参考译文读出来，不按参数量排序。",
+  "教师不接触参考译文、其他教师的译文、学生模型输出、dev192 或正式 holdout。",
+  "Gemini 自检不等于训练准入：每条候选由本仓库的两名读者与裁决准入，否则不进训练集。",
+  "教师的选择规则在看任何评价数据之前登记，只依据训练侧的独立核验；每条译文保存实际来源与选择原因。",
+  "K02A 到 K02E 的核心比较共用同一原文子集、同一可训练参数规模、同一步数与同一评价协议；记录并控制有效监督 token 数。",
+  "不使用仍处 #95 冻结的历史教师数据；工具链、模型与经验可以继承，数据准入必须独立确认。",
+  "K03（7B 作学生）维持暂缓；Loop 与 Engram 的联合训练只在取得明确证据后探索。"
+ ],
+ "conditions": {
+  "teacher_pack": "D03 结构通过，且 teacher_source 核验清单已准入",
+  "teacher30b": "K01A PASS，且 30B-A3B 模型与推理链已核对可用",
+  "teachers_compared": "K01B、K01C、K01D 至少一个 PASS（有合格译文的教师）",
+  "kd_gemini": "K01E PASS，Gemini 教师有合格译文，F01 可用的 1.8B 起点",
+  "kd_30b": "K01E PASS，30B 教师有合格译文，F01 可用的 1.8B 起点",
+  "kd_multi": "K01E PASS，择优规则已登记，F01 可用的 1.8B 起点",
+  "kd_reference": "K01A PASS，F01 可用的 1.8B 起点",
+  "kd_7b": "K01D PASS，F01 可用的 1.8B 起点",
+  "loop_best": "L01 与 L02 PASS，K01E PASS 且命名了最优教师"
+ },
+ "extra_edges": {
+  "X01": ["K02A", "K02B", "K02C", "K02D", "K02E", "L02B"]
+ },
+ "node_count": 11,
+ "edge_count": 27,
+ "nodes": [
+  {
+   "id": "K01A",
+   "stage": "P0",
+   "title": "同源教师原文包",
+   "resource": "CPU",
+   "after_terminal": ["D03", "K01"],
+   "run_if": "teacher_pack",
+   "work": "复用 D03 快照与已核验的 fit 行，生成 R39_TEACHER_SOURCE_PACK：每条含 source_id、family_id、direction、source、允许的上下文、domain、phenomena；不含参考译文、其他教师译文与学生模型输出；保留原始样本身份、用途准入信息与数据散列。先按每向 64 条准备教师比较 pilot，再按实际质量扩展到完整合格数据池。上传到 Gemini 可访问的 Google Drive 目录。",
+   "acceptance": "包内没有参考译文、他师译文或学生输出；每条可按 source_id 回溯到 D03 行与核验清单；抽样规则预先确定且不依赖任何教师的结果；分片与清单带散列。",
+   "artifact": "results/K01A/receipt.json",
+   "candidate": false
+  },
+  {
+   "id": "K01B",
+   "stage": "P0",
+   "title": "Gemini 教师导入与准入",
+   "resource": "CPU",
+   "after_terminal": ["K01A"],
+   "run_if": "always",
+   "work": "增量导入 R39-WAVE03-GEMINI-TEACHER-DISTILLATION 的交付：核对分片散列、数据谱系、方向与家族完整性；同源译文经双读者语义核验与准入（Gemini 自检不等于训练准入）；转换为 1.8B 的训练格式。不等待全部 4000 条完成。",
+   "acceptance": "每条导入记录可回溯到交付分片、批次与 source_id；只有核验通过的译文进入训练集；全部拒绝理由保留；未交付或不一致的分片不导入。",
+   "artifact": "results/K01B/receipt.json",
+   "candidate": false
+  },
+  {
+   "id": "K01C",
+   "stage": "P0",
+   "title": "30B-A3B 专业教师",
+   "resource": "GPU",
+   "after_terminal": ["K01A"],
+   "run_if": "teacher30b",
+   "work": "复用 R38 期间已验证的原始 Hy-MT3-30B-A3B 模型与推理工具链：核对模型身份、量化配置、模型散列、推理环境与显存可行性。在与 Gemini 相同的合格训练原文上生成教师译文：先做每向 64 条 pilot（翻译忠实度、严重语义错误、缅语自然度、双向能力差异、实际生成耗时、推理显存、可恢复性），教师资格通过后逐批扩展。与训练共享 V100 时走 #27 租约。这是新的教师译文生成，不是恢复 30B 剪枝研究。",
+   "acceptance": "模型与工具链的身份、散列与配置入回执；pilot 的七项读数完整；只有独立核验通过的译文算合格教师译文；历史冻结教师数据不直接使用。",
+   "artifact": "results/K01C/receipt.json",
+   "candidate": false
+  },
+  {
+   "id": "K01D",
+   "stage": "P0",
+   "title": "7B 对照教师",
+   "resource": "CPU",
+   "after_terminal": ["K01A"],
+   "run_if": "always",
+   "work": "7B 降为对照教师：保留并复用已生成、已核验的教师译文，完成合理的当前批次；不再作为 K02、L01、L02 的唯一前置条件，不再盲目扩大 7B 教师生成规模。",
+   "acceptance": "对照教师集合、来源与准入证据登记在回执里。",
+   "artifact": "results/K01D/receipt.json",
+   "candidate": false
+  },
+  {
+   "id": "K01E",
+   "stage": "P0",
+   "title": "教师质量筛选与组合",
+   "resource": "CPU",
+   "after_terminal": ["K01B", "K01C", "K01D"],
+   "run_if": "teachers_compared",
+   "work": "对同一批原文建立已核验参考译文、Gemini、30B 与可用的 7B 四类输出，分别检查事实忠实度、完整性、自然度、数字与否定保持、专业术语与上下文关系。支持固定 Gemini、固定 30B、固定 7B、按方向选择、按样本与能力类型择优。择优依据训练侧独立核验结果与预先确定的选择规则，不得使用 dev192 或正式 holdout。保存每条教师译文的实际来源与选择原因。",
+   "acceptance": "选择规则在读评价数据之前登记；每条译文带来源与选择原因；各教师共同具备合格译文的原文交集、过滤覆盖率与选择偏差如实报告。",
+   "artifact": "results/K01E/receipt.json",
+   "candidate": false
+  },
+  {
+   "id": "K02A",
+   "stage": "P0",
+   "title": "Gemini 教师蒸馏",
+   "resource": "GPU",
+   "after_terminal": ["F01", "K01E"],
+   "run_if": "kd_gemini",
+   "work": "在原始 1.8B 上用 Gemini 教师译文做目标译文监督的序列级蒸馏（不需要 logits 或隐藏状态）。与其他教师臂共用原文交集、可训练参数规模、步数与评价协议；记录并控制有效监督 token。先做成本低的 pilot，取得可信正向证据再扩大；支持检查点恢复与跨租约续训。",
+   "acceptance": "真实生成双向收益与事实修复（冻结开发门，不降阈值）；对照齐全，收益可归因。",
+   "artifact": "results/K02A/receipt.json",
+   "candidate": true
+  },
+  {
+   "id": "K02B",
+   "stage": "P0",
+   "title": "30B 教师蒸馏",
+   "resource": "GPU",
+   "after_terminal": ["F01", "K01E"],
+   "run_if": "kd_30b",
+   "work": "同 K02A，教师为 30B-A3B 的合格译文。",
+   "acceptance": "同 K02A。",
+   "artifact": "results/K02B/receipt.json",
+   "candidate": true
+  },
+  {
+   "id": "K02C",
+   "stage": "P0",
+   "title": "多教师择优蒸馏",
+   "resource": "GPU",
+   "after_terminal": ["F01", "K01E"],
+   "run_if": "kd_multi",
+   "work": "同 K02A，教师为按 K01E 预登记规则择优后的译文（每条带来源与选择原因）。",
+   "acceptance": "同 K02A；另报告择优带来的来源分布。",
+   "artifact": "results/K02C/receipt.json",
+   "candidate": true
+  },
+  {
+   "id": "K02D",
+   "stage": "P0",
+   "title": "已核验参考译文 SFT 对照",
+   "resource": "GPU",
+   "after_terminal": ["F01", "K01A"],
+   "run_if": "kd_reference",
+   "work": "在原始 1.8B 上用同一原文交集的已核验参考译文做常规 SFT，参数规模、步数与评价协议与各教师臂一致。",
+   "acceptance": "同 K02A。",
+   "artifact": "results/K02D/receipt.json",
+   "candidate": true
+  },
+  {
+   "id": "K02E",
+   "stage": "P0",
+   "title": "7B 教师对照蒸馏",
+   "resource": "GPU",
+   "after_terminal": ["F01", "K01D"],
+   "run_if": "kd_7b",
+   "work": "同 K02A，教师为 7B 的合格译文，按可用性执行。",
+   "acceptance": "同 K02A。",
+   "artifact": "results/K02E/receipt.json",
+   "candidate": true
+  },
+  {
+   "id": "L02B",
+   "stage": "P1",
+   "title": "最优教师的 Loop 训练",
+   "resource": "GPU",
+   "after_terminal": ["L01", "L02", "K01E"],
+   "run_if": "loop_best",
+   "work": "用最优教师的同一批数据训练 Loop 1.8B，与同教师数据训练的普通 1.8B（K02 最优臂）以及 CE-only Loop（L02）对照，分离教师蒸馏收益与 Loop 结构收益。",
+   "acceptance": "相对同基座及等计算对照有生成收益，且真实关系错误改善；教师收益与结构收益分别归因。",
+   "artifact": "results/L02B/receipt.json",
+   "candidate": true
+  }
+ ]
+}

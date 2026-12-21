@@ -1,0 +1,28 @@
+experiment_id: "r39-r1-k02d-reference-sft-distillation-20261221"
+hypothesis: "在原始 1.8B 上用同一原文交集的已核验参考译文做常规 SFT，参数规模、步数与评价协议与各教师臂一致。"
+historical_basis: "Owner pointer-only invocation of 2026-12-20 (complete Issue #152); R39-DENSE-R1 under ADS 4.19.0 with the A1 manual claim (issue 152 comment 7884402743); the plan, the Task DAG and the data contract at the planning commit 6df1fa212649d793ca30db6ca56ddadeb218a556; the multi-teacher increment of the continuation of Issue #152 (task-dag-delta-multi-teacher.json): the K01E selection selection-all-v1.json (3e2963b9e025) over 118 common sources, the teachers gemini, hy-mt3-7b, k128"
+code_commit: "ee11e02d86f7855668c9a25b85ce7b8dcced8f9d"
+model_identity: "Hy-MT3-1.8B HF weights in float16 with LoRA (r 16, alpha 32) on the attention projections of every layer, 6815744 trainable parameters an arm; the teacher: the verified references of the common sources"
+data_identity: "118 rows an arm over the common sources of the K01E selection, the same steps in every arm and in every node over these sources (sha256 a4fbce98d13d); supervised tokens distill my-zh 0 zh-my 0; reference my-zh 1307 zh-my 8950; the cal cross-entropy against the references, a diagnosis only: reference 1.336 to 1.005"
+actual_training_updates: 60
+actual_training_tokens: 90072
+checkpoint_identity: "the LoRA adapters of each arm at the last step, no checkpoint selected: reference adapter_config.json f447a36b7e22, adapter_model.safetensors bc04274b46ac"
+actual_generation: "dev192 beside the base of P01, 581 wall seconds a run (3491 MiB peak allocated at most)"
+positive_findings:
+  - "the teacher: the verified references of the common sources; not a teacher"
+  - "the reference arm under the frozen gate: COMPLETE_NEGATIVE; the classes on the marked pairs: all rows: my-zh correct 47 against 57, new major 9, net repairs -10, zh-my correct 63 against 62, new major 8, net repairs +1; screen rows: my-zh correct 15 against 20, new major 5, net repairs -6, zh-my correct 18 against 17, new major 4, net repairs -2"
+  - "the state learns in each arm: the loss of the first step 1.409, the mean of the last ten 0.302, over 60 steps"
+  - "with the trained state off the base answers token for token, and the saved adapters reproduce the trained answers: reference True"
+  - "the control: the reference arm trained by K02D over the same steps, shared by the other nodes"
+negative_findings:
+  - "the standing of a teacher is read from acceptance rates and two readers over the pack, never from its size"
+  - "the arms that failed the mechanical step of the frozen gate: none"
+  - "the classes were read on reference"
+  - "the reference arm alone: the candidate of K02D is the same-source SFT control of the increment, the references of the 118 common rows in 60 steps"
+  - "two blind readers, a and b, read six chunks of 32 rows without the arm and without any score; they wrote the same line on 123 of the 192 rows; the 42 disputes of class and the 27 of fluency were adjudicated by adjudicator-i152 from the blind sheet"
+root_cause: "the reference arm failed the mechanical step of the frozen gate ()"
+remaining_uncertainty: "anything as an independent qualification: dev192 is exposed development and SCREEN-64 is inside it; that the classes read here would be the classes of an author independent of the builder; that the common sources are a fair sample of the pack: the coverage and the bias are those of the selection of K01E; that the supervised tokens of the arms being different changes nothing: they are recorded, not equalised; that the teacher translates better than the references: the standing is read from acceptance rates and two readers"
+resource_usage: "60 steps and 90072 supervised tokens over 1 arm(s) in 122 training seconds; 1 run(s) on dev192; lease batches r39-r1-k02d-all-v1c (150 minutes at most)"
+reuse_value: "scripts/r39_specialization/k02_distill/k02_multi.py: plan, train and node for the K02A to K02E over the common sources of K01E, the steps drawn over the reference rows so that the control of K02D is one training every teacher arm faces"
+next_action: "the same-source SFT over the common sources is closed under this recipe; the teacher nodes still read their arms against the run, which stays their control"
+scope: "R39_DENSE_R1_K02D_DISTILLATION_DEVELOPMENT_GATE_NOT_AN_INDEPENDENT_QUALIFICATION"
