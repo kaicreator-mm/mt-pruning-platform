@@ -263,7 +263,7 @@ def train(node, plan_name, out, data_root=k02_rows.DATA_ROOT, wanted=(), device=
     if common.code_sha256(CODE) != plan['code_sha256']:
         raise RuntimeError('the code changed since the plan was registered: register another plan with its reason')
     steps, arms, cal = rebuild(node, plan, data_root)
-    for arm in wanted or list(arms):
+    for arm in wanted or [arm for arm in arms if arms[arm]]:      # K02D has no distillation rows: its reference arm alone
         if (Path(out) / arm / 'train_receipt.json').is_file():
             print(json.dumps({'node': node, 'arm': arm, 'status': 'TRAINED_ALREADY', 'at': common.now()}), flush=True)
             continue

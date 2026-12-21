@@ -155,6 +155,28 @@ class Multi(unittest.TestCase):
             path.write_text(json.dumps(value), encoding='utf-8')
             self.assertEqual(k02_multi.provenance('K02C', file)['teacher']['selected_by_teacher'], {'reference': 22, 'k128': 1})
 
+    def test_training_trains_the_arms_that_have_rows_and_no_arm_twice(self):
+        trained = []
+
+        def fake(arm, rows, steps, cal, plan, out, **kw):
+            trained.append((kw['node'], arm, len(steps)))
+            out.mkdir(parents=True)
+            common.write_new(out / 'train_receipt.json', {'node': kw['node'], 'arm': arm})
+            return {'status': 'TRAINED', 'checks': {}, 'training_quality': {}, 'actual_training_tokens': 0, 'wall_seconds': 0.0}
+
+        with Tree() as tree:
+            file = setup(tree, TEACHERS)
+            with building(tree):
+                k02_multi.build_plan('K02D', 'refs', file, tree.data)
+                k02_multi.build_plan('K02B', 'k', file, tree.data)
+                with patch.object(k02_multi.k02_train, 'train', fake):
+                    k02_multi.train('K02D', 'refs', tree.root / 't-d', tree.data)                  # the reference arm alone: no distillation step
+                    self.assertEqual(trained, [('K02D', 'reference', 10)])
+                    k02_multi.train('K02B', 'k', tree.root / 't-b', tree.data, wanted=['distill'])  # the arm of the teacher, under the control of K02D
+                    self.assertEqual(trained[-1], ('K02B', 'distill', 10))
+                    k02_multi.train('K02B', 'k', tree.root / 't-b', tree.data)                       # both arms in the node: the first one is not repeated
+                    self.assertEqual(trained[-2:], [('K02B', 'distill', 10), ('K02B', 'reference', 10)])
+
     def test_nothing_is_planned_from_an_interim_selection_or_from_a_teacher_that_is_not_admitted(self):
         with Tree() as tree:
             file = setup(tree)
