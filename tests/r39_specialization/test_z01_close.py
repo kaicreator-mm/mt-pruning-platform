@@ -18,7 +18,7 @@ import common  # noqa: E402
 import z01_node  # noqa: E402
 
 REAL = common.RESULTS
-KINDS = ('pass', 'complete_negative', 'blocked', 'skipped_by_route', 'failed_technical', 'not_run')
+KINDS = ('pass', 'complete_negative', 'blocked', 'skipped_by_route', 'failed_technical', 'not_run', 'waiting_on_route')
 
 
 class Tree:
@@ -73,12 +73,36 @@ class Close(unittest.TestCase):
         self.assertEqual((value['nodes']['Z01']['status'], value['nodes']['Z01']['receipt_sha256']), ('CLOSING', None))
         self.assertNotIn('Z01', value['not_reached'])
         self.assertEqual(value['not_reached'], missing)
+        # the resume admitted the teacher set of K01: the skip of K03 the route wrote in the round no longer counts,
+        # K03 waits ready on its route, and X01 waits on it: the closing of the resume is BLOCKED, not PASS
+        self.assertEqual((value['nodes']['K03']['status'], value['nodes']['K03']['receipt_status']), ('READY', 'SKIPPED_CONDITION'))
+        self.assertEqual((value['nodes']['X01']['status'], value['nodes']['X01']['receipt_status']),
+                         ('WAITING', 'COMPLETE_NEGATIVE'))
+        self.assertEqual(value['nodes']['X01']['route']['status'], 'WAITING')
+        # L02B is read waiting here too: its skip binds L01, whose receipt this tree lacks
+        self.assertEqual(sorted(value['counts']['waiting_on_route']), ['K03', 'L02B', 'X01'])
+        self.assertTrue({'K03', 'X01'} <= set(value['unresolved']))
         for node in order:                                   # the receipt that counts is the one recorded last
             expected = None if node in ('Z01', 'L01') else common.current_receipt(node, REAL)[2]
             self.assertEqual(value['nodes'][node]['receipt_sha256'], expected, node)
             self.assertEqual(value['nodes'][node].get('receipt_file'), None if expected is None else common.current_receipt(node, REAL)[1].name, node)
         self.assertTrue(value['counts']['blocked_not_counted_as_passed'])
         self.assertIsNone(value['resources']['lease'])                # no history handed over: nothing is claimed
+
+    def test_a_receipt_the_route_wrote_counts_while_the_route_reads_it_again_the_same(self):
+        ready = {'status': 'READY', 'detail': 'matched-source distillation', 'failed_on': None}
+        skip = {'status': 'SKIPPED_CONDITION', 'failed_on': 'K01'}
+        self.assertIn('the route reads READY now', z01_node.reopened('K03', skip, ready))
+        self.assertIsNone(z01_node.reopened('K03', skip, dict(ready, status='SKIPPED_CONDITION', failed_on='K01')))
+        self.assertIn('would write SKIPPED_CONDITION on F02 now',
+                      z01_node.reopened('K03', skip, dict(ready, status='SKIPPED_CONDITION', failed_on='F02')))
+        self.assertIsNone(z01_node.reopened('K02', {'status': 'COMPLETE_NEGATIVE'}, ready))      # a node script wrote it
+        self.assertIsNone(z01_node.reopened('K02', {'status': 'PASS'}, ready))
+        self.assertIsNone(z01_node.reopened('K03', None, ready))
+        waiting = {'status': 'WAITING', 'detail': 'stale route: K03', 'failed_on': None}
+        self.assertIn('the route reads WAITING now', z01_node.reopened('X01', {'status': 'COMPLETE_NEGATIVE'}, waiting))
+        self.assertIsNone(z01_node.reopened('X01', {'status': 'COMPLETE_NEGATIVE'},
+                                             {'status': 'COMPLETE_NEGATIVE', 'detail': 'no new candidate', 'failed_on': None}))
 
 
 if __name__ == '__main__':

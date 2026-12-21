@@ -64,6 +64,18 @@ def skip(node):
 
 
 class Routes(unittest.TestCase):
+    def test_the_route_reads_without_writing_and_reads_what_it_would_write(self):
+        with Tree() as results:
+            put('K01', 'BLOCKED')
+            clear('K02')
+            read, digest = r39_route.build('K02', write=False)
+            self.assertEqual((read['status'], read['failed_on'], digest), ('SKIPPED_CONDITION', 'K01', None))
+            self.assertEqual(list((results / 'K02').glob('receipt*.json')), [])
+            written, digest = build('K02')
+            self.assertEqual(len(digest), 64)
+            for key in ('status', 'failed_on', 'detail', 'dependencies', 'condition', 'run_if', 'after_terminal', 'scope'):
+                self.assertEqual(written[key], read[key], key)
+
     def test_a_node_whose_route_did_not_open_is_skipped_and_names_the_dependency(self):
         with Tree() as results:
             put('K01', 'BLOCKED')

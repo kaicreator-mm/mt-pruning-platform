@@ -4,7 +4,10 @@ resources. CPU, torch-free.
   python -I -B scripts/r39_specialization/z01_close/z01_node.py --lease-history FILE --lease-status FILE
 
 Every node of the Task DAG in its order: the state it ended in, the hash of its receipt, its attempts
-and its experience records; the experiments and their negative results as the receipts hold them; the
+and its experience records; the experiments and their negative results as the receipts hold them;
+the route of every node it routes, read again over the receipts as they are (a skip or a selection the route
+wrote counts while the route reads it again the same: a node whose route opened since waits on it, and the
+closing is BLOCKED while one does); the
 model and data identities; the resources under the #27 lease (the history the lease keeps on the V100,
 brought over as a file) and whether the lease is released; what the next round would do, read from the
 experience records of the nodes. A node that was not reached is listed as such with its resume point;
@@ -25,6 +28,7 @@ for _p in (HERE, NODES, NODES / 'p01_baseline'):
 import common  # noqa: E402
 import p01_budget  # noqa: E402
 import r39_experience  # noqa: E402
+import r39_route  # noqa: E402
 
 NODE = 'Z01'
 CODE = ['z01_close/z01_node.py']
@@ -123,6 +127,34 @@ def facts(node, value):
     return {}
 
 
+ROUTE_WRITTEN = ('X01', 'Q01', 'Q02')      # the nodes whose counting receipt is always one the route wrote
+REOPENED = ('WAITING', 'READY')             # what the route reads for a node it would run and did not
+
+
+def route(node):
+    """What the route reads for a node it routes, over the receipts as they are now; nothing is written."""
+    if node not in r39_route.ROUTED + r39_route.INCREMENT:
+        return None
+    value, _ = r39_route.build(node, write=False)
+    return {'status': value['status'], 'detail': value.get('detail'), 'failed_on': value.get('failed_on')}
+
+
+def reopened(node, value, read):
+    """Why a receipt the route wrote no longer counts, or None while it does: the route, read again, is not
+    terminal (its route opened since: a teacher set was admitted, a model became usable) or would write another
+    decision than the one recorded. A receipt a node script wrote counts whatever the route reads: the route only
+    opens a node."""
+    if value is None or read is None:
+        return None
+    if node not in ROUTE_WRITTEN and value['status'] != 'SKIPPED_CONDITION':
+        return None
+    if read['status'] not in common.TERMINAL:
+        return 'the route reads %s now: %s' % (read['status'], read['detail'])
+    if (read['status'], read['failed_on']) != (value['status'], value.get('failed_on')):
+        return 'the route would write %s on %s now' % (read['status'], read['failed_on'])
+    return None
+
+
 def build(history=None, status=None):
     nodes, missing, next_round = {}, [], {}
     for node in common.order():
@@ -145,6 +177,12 @@ def build(history=None, status=None):
                 entry['meaning'] = 'the closing receipt itself, written after this table was read; its hash is in the issue and the commit'
             else:
                 entry['resume_point'] = NOT_REACHED.get(node, 'not reached in this round')
+        read = route(node)
+        if read is not None:
+            entry['route'] = read
+            why = reopened(node, value, read)
+            if why:                      # the receipt of the route no longer counts: the node waits on its route
+                entry['receipt_status'], entry['status'], entry['meaning'] = entry['status'], read['status'], why
         entry['attempts'] = sorted(p.name for p in folder.glob('attempt-*.json')) if folder.is_dir() else []
         nodes[node] = entry
     p01 = common.read_json(common.RESULTS / 'P01' / 'receipt.json')
@@ -156,6 +194,7 @@ def build(history=None, status=None):
     skipped = [n for n, e in nodes.items() if e['status'] == 'SKIPPED_CONDITION']
     failed = [n for n, e in nodes.items() if e['status'] == 'FAILED_TECHNICAL']
     not_run = [n for n, e in nodes.items() if e['status'] == 'NOT_RUN']
+    waiting = [n for n, e in nodes.items() if e['status'] in REOPENED]
     unresolved = [n for n, e in nodes.items() if n != NODE and e['status'] not in common.TERMINAL]
     lease = lease_resources(history) if history else None
     held = common.read_json(status) if status else None
@@ -169,6 +208,7 @@ def build(history=None, status=None):
         'nodes': nodes,
         'counts': {'nodes': len(nodes), 'pass': passed, 'complete_negative': negative, 'blocked': blocked,
                    'skipped_by_route': skipped, 'failed_technical': failed, 'not_run': not_run,
+                   'waiting_on_route': waiting,
                    'blocked_not_counted_as_passed': True},
         'experiments': {n: nodes[n]['facts'] for n in ('F01', 'F02', 'E02') if nodes[n]['receipt_sha256']},
         'negative_results': {n: nodes[n]['facts'] for n in negative + blocked + failed if nodes[n]['receipt_sha256']},
@@ -185,11 +225,14 @@ def build(history=None, status=None):
                       'on_the_v100': {'hy-mt3-7b_hf_nf4_bytes': 15009178048, 'venv': '/home/cc/venvs/mt-r39-dense-r1',
                                       'cache': '/home/cc/.cache/mt-pruning (r39-r1-*), raw text, token ids and outputs stay there'}},
         'attempts_without_experience': missing,
+        'reopened_routes': {n: nodes[n]['meaning'] for n in waiting},
         'next_round': next_round,
         'not_reached': not_run,
         'publication': {'branch': 'task/mt-pruning-platform-i152-zcode', 'target': 'research/r39-dense-specialization',
                         'read_back': 'made after the push and reported in the issue (the closing comment)'},
         'not_proven': ['anything as an independent qualification: no node read an independent set and Q01 did not run',
+                       'anything of the nodes whose route opened since the receipt the route wrote and that did not run: %s'
+                       % (', '.join(waiting) or 'none'),
                        'anything of the nodes that were not reached: %s' % ', '.join(not_run)],
         'scope': 'R39_DENSE_R1_Z01_CLOSING_NOT_A_QUALIFICATION',
     }

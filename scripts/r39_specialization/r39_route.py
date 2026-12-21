@@ -75,13 +75,13 @@ def dependencies(names):
     return out
 
 
-def skipped(node, failed, detail):
-    """The receipt of a node whose route did not open."""
+def skipped(node, failed, detail, write=True):
+    """The receipt of a node whose route did not open; with write=False the decision only."""
     value = dict(head(node), status='SKIPPED_CONDITION', dependencies=dependencies(dag()[1][node]['after_terminal']),
                  failed_on=failed,
                  detail=detail, run=False,
                  scope='R39_DENSE_R1_%s_SKIPPED_BY_ROUTE_NOT_A_QUALITY_RESULT' % node)
-    return value, common.write_receipt(node, value, 'route')
+    return (value, common.write_receipt(node, value, 'route')) if write else (value, None)
 
 
 def structure(receipt_value):
@@ -99,7 +99,7 @@ def admitted(purpose):
         return [], str(error)
 
 
-def select():
+def select(write=True):
     """X01: the 7B and the 1.8B apart; a new candidate only when one passed the full development gate."""
     names = common.candidates()
     found = dependencies(names)
@@ -115,7 +115,7 @@ def select():
                  usable_start={'hy-mt3-1.8b': (eighteen or {}).get('usable_start'), 'hy-mt3-7b': (seven or {}).get('usable_start')},
                  new_qualification_closed=not passed, promoted_on_cross_entropy_or_proxy=False,
                  scope='R39_DENSE_R1_X01_SELECTION_NOT_AN_INDEPENDENT_QUALIFICATION')
-    return value, common.write_receipt('X01', value, 'selection')
+    return (value, common.write_receipt('X01', value, 'selection')) if write else (value, None)
 
 
 def pending(node, state, detail):
@@ -168,7 +168,10 @@ def increment(node, deps):
     return None
 
 
-def build(node):
+def build(node, write=True):
+    """The decision of the route for a node over the receipts as they are, and the receipt it writes when that
+    decision is terminal. With write=False nothing is written: the closing of Z01 reads what the route would say
+    now about a receipt the route wrote before."""
     nodes = dag()[1]
     deps = {name: receipt(name)[0] for name in nodes[node]['after_terminal']}
     waiting = [name for name, rec in deps.items() if not rec or rec.get('status') not in common.TERMINAL]
@@ -187,31 +190,31 @@ def build(node):
                 current, digest = receipt(parent)
                 if not current or current.get('status') not in common.TERMINAL or digest != bound.get('receipt_sha256'):
                     return pending(node, 'WAITING', 'stale route: ' + name)
-        return select()
+        return select(write)
     if node in ('K02', 'K03'):
         model, flag = ('F01', 'usable18') if node == 'K02' else ('F02', 'usable7')
         if deps['K01']['status'] != 'PASS':
-            return skipped(node, 'K01', 'no admitted teacher set')
+            return skipped(node, 'K01', 'no admitted teacher set', write=write)
         if deps[model].get(flag) is not True:
-            return skipped(node, model, 'no usable model')
+            return skipped(node, model, 'no usable model', write=write)
         return pending(node, 'READY', 'matched-source distillation and reference control')
     if node == 'L01':
         if deps['F01'].get('usable18') is not True:
-            return skipped(node, 'F01', 'no usable 1.8B start')
+            return skipped(node, 'F01', 'no usable 1.8B start', write=write)
         if not structure(deps['D03']):
-            return skipped(node, 'D03', 'no D03 structure')
+            return skipped(node, 'D03', 'no D03 structure', write=write)
         rows, pin = admitted('loop')
         if not rows:
             return pending(node, 'WAITING', pin)
         return pending(node, 'READY', {'pairs': len(rows) // 2, 'review_sha256': pin})
     if node == 'L02':
         if deps['L01']['status'] != 'PASS':
-            return skipped(node, 'L01', 'structure did not qualify')
+            return skipped(node, 'L01', 'structure did not qualify', write=write)
         return pending(node, 'READY', 'matched teacher' if deps['K01']['status'] == 'PASS' else 'CE_ONLY')
     if node in INCREMENT:
         failed = increment(node, deps)
         if failed:
-            return skipped(node, *failed)
+            return skipped(node, *failed, write=write)
         if node == 'K01A':
             rows, pin = admitted('teacher_source')
             return pending(node, 'READY', {'teacher_source_rows': len(rows), 'review_sha256': pin})
@@ -224,12 +227,12 @@ def build(node):
                          holdout_read=False,
                          detail='there is no independent set: the holdout is not read (the acceptance of the node)',
                          scope='R39_DENSE_R1_Q01_INDEPENDENT_EVALUATION_BLOCKED_HOLDOUT_NOT_READ')
-            return value, common.write_receipt(node, value, 'route')
-        return skipped(node, 'X01', 'X01 is not PASS: there is no candidate to evaluate independently')
+            return (value, common.write_receipt(node, value, 'route')) if write else (value, None)
+        return skipped(node, 'X01', 'X01 is not PASS: there is no candidate to evaluate independently', write=write)
     if node == 'Q02':
         if deps['Q01']['status'] == 'PASS':
             return pending(node, 'READY', 'native qualification')
-        return skipped(node, 'Q01', 'Q01 did not pass: no candidate was frozen for a native export')
+        return skipped(node, 'Q01', 'Q01 did not pass: no candidate was frozen for a native export', write=write)
     raise SystemExit('%s is not routed by this module' % node)
 
 

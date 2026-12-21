@@ -1567,10 +1567,15 @@ def z01(receipt, attempts):
         'positive_findings': ['%d nodes: PASS %s; COMPLETE_NEGATIVE %s; BLOCKED %s; SKIPPED_BY_ROUTE %s; FAILED_TECHNICAL %s; '
                              'not reached %s' % (counts['nodes'], counts['pass'], counts['complete_negative'],
                                                  counts['blocked'], counts['skipped_by_route'], counts['failed_technical'],
-                                                 counts['not_run'])],
+                                                 counts['not_run'])]
+                            + (['waiting on a route that opened after the receipt the route wrote, not run: %s'
+                                % '; '.join('%s (%s)' % (n, receipt['reopened_routes'][n]) for n in counts['waiting_on_route'])]
+                               if counts.get('waiting_on_route') else []),
         'negative_findings': ['%s: %s' % (name, json.dumps(facts, ensure_ascii=False)[:300])
                               for name, facts in receipt['negative_results'].items()],
-        'root_cause': 'the round closes on what was reached; a blocked node is not counted as passed',
+        'root_cause': ('the round does not close: %s wait on a route that opened since the receipt the route wrote'
+                       % ', '.join(counts['waiting_on_route'])) if counts.get('waiting_on_route') else \
+            'the round closes on what was reached; a blocked node is not counted as passed',
         'remaining_uncertainty': '; '.join(receipt['not_proven']),
         'resource_usage': '%s hours under the #27 lease over %d batches (%s); %d batches were released under five seconds, '
                           'units that did not start among them, and are listed apart; %d acquisitions waited on a busy lease; '
