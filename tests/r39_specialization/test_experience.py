@@ -61,6 +61,22 @@ class Records(unittest.TestCase):
             common.RESULTS = original
         tmp.cleanup()
 
+    def test_a_route_taken_against_names_the_day_of_its_receipt_and_never_the_record_of_the_round(self):
+        """The nodes the route writes (X01, Q01, Q02, Z01 and a node skipped by route) end the id of their record
+        with the day of the receipt: the first round keeps 20261220, a resume writes beside it."""
+        def skipped(recorded):
+            receipt = {'work': 'w', 'code_commit': 'c', 'condition': 'c', 'dependencies': {}, 'detail': 'd', 'failed_on': 'K01',
+                       'acceptance': 'a', 'scope': 's', 'recorded_at': recorded}
+            return experience.routed('L02B', 'x')(receipt, [])['experiment_id']
+        self.assertEqual(skipped('2026-12-20T18:45:19Z'), 'r39-r1-l02b-skipped-20261220')
+        self.assertEqual(skipped('2026-12-21T09:33:22Z'), 'r39-r1-l02b-skipped-20261221')
+        for node, builder, slug in (('X01', experience.x01, 'selection'), ('Q01', experience.q01, 'independent'),
+                                    ('Z01', experience.z01, 'closing')):
+            receipt = json.loads((common.RESULTS / node / 'receipt.json').read_text(encoding='utf-8'))   # the round
+            self.assertEqual(builder(receipt, [])['experiment_id'], 'r39-r1-%s-%s-20261220' % (node.lower(), slug))
+            self.assertEqual(builder(dict(receipt, recorded_at='2026-12-21T10:00:00Z'), [])['experiment_id'],
+                             'r39-r1-%s-%s-20261221' % (node.lower(), slug))
+
     @staticmethod
     def candidate(status, screen=True, read=True):
         """An arm as f01_node.candidate writes it, with the fields the records of K02 and L02 read."""

@@ -1467,12 +1467,18 @@ def l02_training(receipt, attempts):
     }
 
 
+def day(receipt):
+    """The day a receipt was recorded: the records of the nodes the route wrote end their id with it, so that a
+    route taken again (the resume) writes another record and never covers the one of the round."""
+    return receipt['recorded_at'][:10].replace('-', '')
+
+
 def routed(node, action):
     """The record of a node the route did not open."""
     def build(receipt, attempts):
         dependencies = '; '.join('%s %s' % (name, d['status']) for name, d in receipt['dependencies'].items())
         return {
-            'experiment_id': 'r39-r1-%s-skipped-20261220' % node.lower(),
+            'experiment_id': 'r39-r1-%s-skipped-%s' % (node.lower(), day(receipt)),
             'hypothesis': receipt['work'],
             'historical_basis': BASIS,
             'code_commit': receipt['code_commit'],
@@ -1495,7 +1501,7 @@ def routed(node, action):
 def q01(receipt, attempts):
     blocked = receipt['status'] == 'BLOCKED'
     return {
-        'experiment_id': 'r39-r1-q01-independent-20261220',
+        'experiment_id': 'r39-r1-q01-independent-%s' % day(receipt),
         'hypothesis': receipt['work'],
         'historical_basis': BASIS,
         'code_commit': receipt['code_commit'],
@@ -1522,7 +1528,7 @@ def x01(receipt, attempts):
     lines = ['%s %s%s' % (name, c['status'], ' (a new candidate)' if c['new_candidate'] else '') for name, c in found.items()]
     passed = bool(receipt['passed'])
     return {
-        'experiment_id': 'r39-r1-x01-selection-20261220',
+        'experiment_id': 'r39-r1-x01-selection-%s' % day(receipt),
         'hypothesis': receipt['work'],
         'historical_basis': BASIS,
         'code_commit': receipt['code_commit'],
@@ -1547,7 +1553,7 @@ def x01(receipt, attempts):
 def z01(receipt, attempts):
     counts, lease = receipt['counts'], receipt['resources']['lease'] or {}
     return {
-        'experiment_id': 'r39-r1-z01-closing-20261220',
+        'experiment_id': 'r39-r1-z01-closing-%s' % day(receipt),
         'hypothesis': common.node('Z01')['work'],
         'historical_basis': BASIS,
         'code_commit': receipt['code_commit'],

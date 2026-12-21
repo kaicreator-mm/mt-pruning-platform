@@ -224,7 +224,8 @@ class Multi(unittest.TestCase):
                 self.assertEqual((alone['status'], alone['new_candidate'], alone['comparison'], alone['control']['trained_by']), ('PASS', True, None, 'K02D'))
                 import r39_experience
                 keys = sorted(r39_experience.routed('K01', 'x')({'work': 'w', 'code_commit': 'c', 'condition': 'c', 'dependencies': {},
-                                                                 'detail': 'd', 'failed_on': 'K01', 'acceptance': 'a', 'scope': 's'}, []))
+                                                                 'detail': 'd', 'failed_on': 'K01', 'acceptance': 'a', 'scope': 's',
+                                                                 'recorded_at': '2026-12-20T00:00:00Z'}, []))
                 for node, written in (('K02B', value), ('K02D', alone)):
                     record = r39_experience.multi_distillation(written, [], node)
                     self.assertEqual(sorted(record), keys)

@@ -80,7 +80,8 @@ class Multi(unittest.TestCase):
                    'arms': {'loop_distill': dict(fake), 'equal_compute_nonloop_distill': dict(fake)}}
         record = r39_experience.l02b_training(receipt, [])
         keys = sorted(r39_experience.routed('K01', 'x')({'work': 'w', 'code_commit': 'c', 'condition': 'c', 'dependencies': {},
-                                                        'detail': 'd', 'failed_on': 'K01', 'acceptance': 'a', 'scope': 's'}, []))
+                                                        'detail': 'd', 'failed_on': 'K01', 'acceptance': 'a', 'scope': 's',
+                                                        'recorded_at': '2026-12-20T00:00:00Z'}, []))
         self.assertEqual(sorted(record), keys)
         self.assertIn('+0.400', record['positive_findings'][0])
         self.assertIn('-0.100', record['positive_findings'][2])
