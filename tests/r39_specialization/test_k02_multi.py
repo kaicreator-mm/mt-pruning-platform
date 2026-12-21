@@ -4,6 +4,7 @@ the data root and nothing is written into the real tree."""
 import json
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -71,14 +72,14 @@ def setup(tree, teachers=('k128', 'hy-mt3-7b')):
     arms['multi'] = [dict(r, candidates_directory=str(tree.root / r['teacher']) if r['teacher'] != 'reference' else None) for r in selection]
     value = {'node': 'K01E', 'teachers_compared': sorted(teachers), 'interim_without_gemini': 'gemini' not in teachers, 'sets': sets,
              'common_rows': len(ids), 'selection': selection, 'arms': arms,
-             'selected_by_teacher': {'reference': sum(r['teacher'] == 'reference' for r in selection)},
-             'best_teacher': dict.fromkeys(common.DIRECTIONS, 'reference')}
+             'best_teacher': dict.fromkeys(common.DIRECTIONS, 'reference')}       # as k01e_node writes it: no count by teacher
     file = common.RESULTS / 'K01E' / 'selection-test.json'
     common.write_new(file, value)
     reading = {d: {'candidates': 12, 'accepted': 12, 'acceptance_rate': 1.0, 'common': 11, 'standing': {'equal': 11}} for d in common.DIRECTIONS}
     receipt = {'node': 'K01E', 'status': 'PASS', 'recorded_at': '2026-12-21T00:30:00Z', 'rule': {'file': 'selection-rule-v1.json', 'sha256': 'f' * 64},
                'selection': {'file': file.name, 'sha256': common.sha256_file(file)}, 'sets': sets,
-               'readings': {'teachers': {name: reading for name in teachers}}}
+               'readings': {'teachers': {name: reading for name in teachers},
+                            'selected_by_teacher': dict(Counter(r['teacher'] for r in selection))}}
     common.write_new(common.RESULTS / 'K01E' / 'receipt-test.json', receipt)
     for node, name in (('K01C', 'k128'), ('K01B', 'gemini'), ('K01D', 'hy-mt3-7b')):
         if name in sets:
@@ -145,8 +146,14 @@ class Multi(unittest.TestCase):
             self.assertEqual(seven['teacher']['admitted_by']['node'], 'K01D')
             self.assertEqual([Path(s['file']).name for s in seven['data']['inputs']['sets']], ['hy-mt3-7b-set.json'])
             multi = common.read_json(common.RESULTS / 'K02C' / 'plan-multi.json')
-            self.assertEqual((multi['teacher']['selected_by_teacher'], multi['teacher']['rows_kept_the_reference']), ({'reference': 22}, 22))
+            self.assertEqual((multi['teacher']['selected_by_teacher'], multi['teacher']['rows_kept_the_reference']), ({'reference': 22, 'k128': 1}, 22))
             self.assertEqual(len(multi['data']['inputs']['sets']), 2)            # the set of the teacher it kept and the selection
+            # a receipt of K01E that carries no count by teacher: counted again from the rows of the selection
+            path = common.RESULTS / 'K01E' / 'receipt-test.json'
+            value = common.read_json(path)
+            del value['readings']['selected_by_teacher']
+            path.write_text(json.dumps(value), encoding='utf-8')
+            self.assertEqual(k02_multi.provenance('K02C', file)['teacher']['selected_by_teacher'], {'reference': 22, 'k128': 1})
 
     def test_nothing_is_planned_from_an_interim_selection_or_from_a_teacher_that_is_not_admitted(self):
         with Tree() as tree:

@@ -32,6 +32,7 @@ receipt of the node.
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -106,6 +107,17 @@ def comparison(selection_sha):
     return (newest[0], newest[1].name, common.sha256_file(newest[1])) if newest else (None, None, None)
 
 
+def selected_by(k01e, selection):
+    """How many rows of the selection each teacher keeps: the count the receipt of K01E wrote, or counted again from
+    the rows of the selection when the receipt does not carry it (the selection file itself does not)."""
+    said = (k01e.get('readings') or {}).get('selected_by_teacher')
+    if said:
+        return dict(said)
+    count = Counter(row['teacher'] for row in selection['selection'])
+    order = ['reference', 'gemini', 'hy-mt3-7b', 'k128']
+    return {name: count[name] for name in sorted(count, key=lambda n: (order.index(n) if n in order else len(order), n))}
+
+
 def provenance(node, selection_file):
     """What the plan of the node may rely on, each piece read from the receipt that admitted it: the selection of
     K01E and its bound sets, the receipt that admitted the teacher of the node (K01B, K01C or K01D), the pack of
@@ -154,7 +166,7 @@ def provenance(node, selection_file):
                              'meaning': 'sequence distillation with hard targets over the texts the registered rule of K01E '
                                         'kept row by row: a teacher sequence where one stands teacher_better against the '
                                         'reference, the reference otherwise; the cross-entropy of the translation and the end token',
-                             'selected_by_teacher': dict(selection['selected_by_teacher']), 'best_teacher': selection['best_teacher'],
+                             'selected_by_teacher': selected_by(k01e, selection), 'best_teacher': selection['best_teacher'],
                              'per_direction': per_direction, 'sets': [item for name in sorted(sets) for item in k01e['sets'][name]],
                              'rows_kept_the_reference': sum(item['distill_is_reference'] for item in chosen.values())})
     receipt, path, digest = common.current_receipt(SET_NODE[teacher])
