@@ -204,12 +204,17 @@ class Generation(unittest.TestCase):
         self.table = rows()
 
     def test_the_cap_reads_the_source_alone(self):
-        self.assertEqual(k01c_generate.cap_for(20, 40), 160)                    # the floor of a short output
-        self.assertEqual(k01c_generate.cap_for(150, 200), 632)                  # four times the source and a margin
-        self.assertEqual(k01c_generate.cap_for(300, 200), 640)                  # the protocol's ceiling
+        self.assertEqual(k01c_generate.cap_for(20, 40, 'v1'), 160)              # v1: the floor that cut the zh-my rows
+        self.assertEqual(k01c_generate.cap_for(150, 200, 'v1'), 632)
+        self.assertEqual(k01c_generate.cap_for(20, 40), 384)                    # v2: sixteen times the source and a margin
+        self.assertEqual(k01c_generate.cap_for(150, 200), 640)                  # the protocol's ceiling
+        self.assertEqual(k01c_generate.cap_for(300, 200), 640)
         self.assertEqual(k01c_generate.cap_for(150, 1900), 148)                 # the context
         self.assertEqual(k01c_generate.cap_for(150, 2030), 18)                  # no room: the run refuses the row
-        self.assertIn('never a reference', k01c_generate.CAP_RULE + ' never a reference')
+        self.assertEqual((k01c_generate.cap_for(10, 100), k01c_generate.cap_for(400, 100)), (256, 640))
+        self.assertIn('source alone', k01c_generate.CAP_RULE)
+        with self.assertRaises(KeyError):
+            k01c_generate.cap_for(20, 40, 'v3')
 
     def test_the_plan_names_the_rows_of_the_pack_as_units_with_the_pins_of_r38(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -288,7 +293,7 @@ class Generation(unittest.TestCase):
             path = out / (common.sha('FT-TEST-0000') + '.json')
             self.assertEqual(common.read_json(path), row)
             self.assertEqual((row['id'], row['plan_sha256'], row['text'], row['text_sha256'], row['finish'], row['tokens'], row['cap']),
-                             ('FT-TEST-0000', 'plan-sha', '译文。', common.text_sha('译文。'), 'eos', 3, 160))
+                             ('FT-TEST-0000', 'plan-sha', '译文。', common.text_sha('译文。'), 'eos', 3, 384))
             self.assertEqual((row['status'], row['teacher']), ('CANDIDATE_ONLY', 'k128-q4_k_m'))
             self.assertEqual(row['evidence']['prompt_tokens'], 5)
             self.assertEqual(server.seen, [k01c_generate.content('zh-my', '他三点到。')])

@@ -11,7 +11,8 @@ pipeline builds (mtpruning.corpus.build_prompt: the default translation prompt o
 message; the server renders it with the chat template of the GGUF and tokenizes it, and once a batch the
 token-id prompt is checked against the server's own chat route (as many prompt tokens, the same generated text).
 Decoding is greedy through the frozen protocol of R21 (R38): a token-id prompt, the raw server log read back.
-The cap reads the source alone, never a reference: min(640, max(160, 4 x source tokens + 32)) inside the context.
+The cap reads the source alone, never a reference (CAP_RULES: v2 by default; v1 is the rule the pilot was first run
+under and cut half of its zh-my rows).
 A teacher sees the source of a row and nothing else.
 
 The directory is the generation the review reads (k01_review.py sheet and bind): plan.json, one candidate file
@@ -56,12 +57,21 @@ MAX_PREDICT, CONTEXT = 640, 2048                  # the limits the protocol and 
 MINIMUM_CAP = 64
 PROMPT_RULE = ('the default translation prompt of the model card (mtpruning.corpus.build_prompt), one user message, '
                'rendered with the chat template of the GGUF by the server and tokenized by the server')
-CAP_RULE = 'min(640, max(160, 4 x source tokens + 32)) inside the context of 2048; the source alone is read'
+# The cap of an output in tokens, from the source alone. v1 cut 32 of the 65 zh-my rows of the pilot: a Burmese
+# sentence takes about nine tokens for one of its Chinese source (median 9.1, largest 13.9 over the rows of v1 that
+# ended). Greedy decoding makes a larger cap harmless for a row that ends before it.
+CAP_RULES = {
+    'v1': ('min(640, max(160, 4 x source tokens + 32)) inside the context of 2048; the source alone is read',
+           lambda n: max(160, 4 * n + 32)),
+    'v2': ('min(640, max(256, 16 x source tokens + 64)) inside the context of 2048; the source alone is read',
+           lambda n: max(256, 16 * n + 64)),
+}
+CAP_RULE = CAP_RULES['v2'][0]
 SCOPE = 'R39_DENSE_R1_K01C_TEACHER_CANDIDATES_NOT_A_TRAINING_ADMISSION'
 
 
-def cap_for(source_tokens, prompt_tokens):
-    return min(MAX_PREDICT, max(160, 4 * source_tokens + 32), CONTEXT - prompt_tokens)
+def cap_for(source_tokens, prompt_tokens, rule='v2'):
+    return min(MAX_PREDICT, CAP_RULES[rule][1](source_tokens), CONTEXT - prompt_tokens)
 
 
 def content(direction, source):
@@ -91,7 +101,7 @@ def pack_rows(pack):
     return records, common.sha256_file(pack / 'manifest.json')
 
 
-def plan(pack, out, data_root):
+def plan(pack, out, data_root, cap_rule='v2'):
     """The plan of one generation: the rows of the pack as units, the pins of the teacher, the rules."""
     pack = Path(pack)
     records, manifest_sha256 = pack_rows(pack)
@@ -114,7 +124,7 @@ def plan(pack, out, data_root):
         'inputs': snapshot, 'review_sha256': pin, 'training_admitted': False,
         'units': [admission.identity([by_id[record['source_id']]], 'teacher_source') for record in records],
         'pilot': [record['source_id'] for record in records if record['pilot']],
-        'prompt': PROMPT_RULE, 'cap': CAP_RULE, 'greedy': True, 'seed': 0,
+        'prompt': PROMPT_RULE, 'cap_rule': cap_rule, 'cap': CAP_RULES[cap_rule][0], 'greedy': True, 'seed': 0,
         'source_commit': common.git('rev-parse', 'HEAD'), 'code': common.code_sha256(CODE), 'scope': SCOPE,
     }
     out = Path(out)
@@ -271,11 +281,11 @@ def existing(directory, plan_sha256, ids):
     return done, todo
 
 
-def translate(server, protocol, key, direction, text, plan_sha256, directory, evidence):
+def translate(server, protocol, key, direction, text, plan_sha256, directory, evidence, rule='v2'):
     """One row through the frozen protocol, its candidate file written once, the raw evidence beside it."""
     ids, rendered = server.prompt_ids([{'role': 'user', 'content': content(direction, text)}])
     source_tokens = server.count(text)
-    cap = cap_for(source_tokens, len(ids))
+    cap = cap_for(source_tokens, len(ids), rule)
     if cap < MINIMUM_CAP:
         raise RuntimeError('no room for the output: %d prompt tokens' % len(ids))
     captured = protocol.request_once(server.port, protocol.body(ids, cap), server.log, 600, Path(evidence) / common.sha(key))
@@ -370,7 +380,8 @@ def run(directory, pilot_only=False, limit=None, minutes=25, retry_failed=False)
                     receipt['stopped'] = 'native server exit'
                     break
                 try:
-                    row = translate(server, protocol, key, members[key]['direction'], source[key], plan_sha256, directory, evidence)
+                    row = translate(server, protocol, key, members[key]['direction'], source[key], plan_sha256, directory, evidence,
+                                    plan_value.get('cap_rule', 'v1'))
                     receipt['rows_done'].append({k: row[k] for k in ('id', 'finish', 'tokens', 'cap')} | {'wall_seconds': row['evidence']['wall_seconds']})
                 except Exception as error:                           # recorded; the row stays to do and is not retried unless asked
                     common.write_new(directory / 'failed' / name / (common.sha(key) + '.json'),
@@ -417,6 +428,7 @@ def main():
     p.add_argument('--pack', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--data-root', type=Path, default=admission.ROOT)
+    p.add_argument('--cap-rule', choices=sorted(CAP_RULES), default='v2')
     p = action.add_parser('run')
     p.add_argument('--dir', type=Path, required=True)
     p.add_argument('--pilot-only', action='store_true')
@@ -427,7 +439,7 @@ def main():
     p.add_argument('--dir', type=Path, required=True)
     args = cli.parse_args()
     if args.step == 'plan':
-        value, digest = plan(args.pack, args.out, args.data_root)
+        value, digest = plan(args.pack, args.out, args.data_root, args.cap_rule)
         print(json.dumps({'node': NODE, 'plan_sha256': digest, 'rows': len(value['units']), 'pilot': len(value['pilot'])}))
         return 0
     if args.step == 'run':
