@@ -1,0 +1,18 @@
+experiment_id: r39-r2-v2-fresh-dev-v1
+hypothesis: The seed1 and bidirectional candidates retain gains in both directions on reserved families.
+historical_basis: R39-R2 historical dev192 results and placement audit f4249549.
+code_commit: f4249549ce121a09df255b73a27498c4233de02a
+model_identity: hy-mt3-1.8b model.safetensors 60f9eeed302c887606f4fee9e96a3113b751123a5132651fdcfd39f2a82bf9f6
+data_identity: c96954ddcd54585be8745571c5e4f3b6a72aae33a7975c6988e6c13453ef1430; 24 reserved synthetic families
+actual_training_updates: 0
+actual_training_tokens: 0
+checkpoint_identity: Existing attention seed1 and bidirectional adapters bound in registration.json.
+actual_generation: Three arms each completed 192 rows, exit 0, all record hashes match receipts.
+positive_findings: Bidirectional my-zh corpus delta +5.007 and seed1 +3.794.
+negative_findings: Bidirectional zh-my corpus delta -0.798 and seed1 -2.447.
+root_cause: Directional performance varies across development panels; semantic cause is unverified.
+remaining_uncertainty: Twelve families per direction, synthetic shared lineage, no independent semantic review.
+resource_usage: Shared V100 lease released; peak allocated 3493 to 3519 MiB.
+reuse_value: Reserve entire families and compare paired scores with family bootstrap.
+next_action: Test one fixed half-scale bidirectional delta on both development panels.
+scope: R39_R2_EXPLORATORY_NOT_RELEASE
