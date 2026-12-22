@@ -1,0 +1,18 @@
+experiment_id: r39-r2-myzh-lora-placement-v1
+hypothesis: MLP or combined attention and MLP LoRA improves my-zh at a comparable parameter budget.
+historical_basis: R39-R2 attention seed1 sentence-mean control, same 800-step schedule.
+code_commit: 633c2b081766af8d26f277a4fc8d32e803c2009c
+model_identity: hy-mt3-1.8b model.safetensors 60f9eeed302c887606f4fee9e96a3113b751123a5132651fdcfd39f2a82bf9f6
+data_identity: Same frozen my-zh schedule 91643aa57be6506c6f154699eeebba264e01ac4933693411b04a0c76e815de2f
+actual_training_updates: 800 per arm
+actual_training_tokens: 130224 supervised per arm
+checkpoint_identity: Adapter files and hashes in V100 placement directory and evaluation receipts.
+actual_generation: Both arms completed dev192 and screen64 with frozen greedy protocol.
+positive_findings: Both arms improve zh-my sentence and corpus scores; both complete all steps.
+negative_findings: my-zh corpus deltas -2.1784 and -2.1990 fail full_dev192.
+root_cause: Post-hoc paired audit shows high influence from a small number of rows; semantic cause remains unverified.
+remaining_uncertainty: Placement and rank changed together; development panel has been repeatedly used.
+resource_usage: Shared V100 lease released successfully; training 569.8 and 746.8 seconds respectively.
+reuse_value: Paired CPU audit records length bins and leave-one-out sensitivity without emitting text.
+next_action: Cross-check seed1 and bidirectional adapters on the newly reserved synthetic families.
+scope: R39_R2_EXPLORATORY_NOT_RELEASE

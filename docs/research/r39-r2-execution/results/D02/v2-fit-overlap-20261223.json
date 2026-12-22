@@ -1,0 +1,58 @@
+{
+  "directions": {
+    "my-zh": {
+      "counts": {
+        "both_clean": 227,
+        "both_exact": 336,
+        "families_all_clean": 22,
+        "families_at_least_eight_clean": 22,
+        "families_total": 60,
+        "source_clean": 227,
+        "source_exact": 343,
+        "target_clean": 234,
+        "target_exact": 336
+      },
+      "reviewed_accept": 570
+    },
+    "zh-my": {
+      "counts": {
+        "both_clean": 204,
+        "both_exact": 375,
+        "families_all_clean": 15,
+        "families_at_least_eight_clean": 14,
+        "families_total": 60,
+        "source_clean": 204,
+        "source_exact": 377,
+        "target_clean": 205,
+        "target_exact": 375,
+        "target_near": 1
+      },
+      "reviewed_accept": 581
+    }
+  },
+  "limitations": [
+    "selected pool is a conservative bound on actual sampled rows",
+    "near detection can miss semantic equivalents and capped postings",
+    "data are reviewed synthetic candidates, not independent certification"
+  ],
+  "method": "NFKC casefold remove punctuation/separators/controls; exact, then trigram Jaccard >= 0.8 with length ratio >= 0.8, minimum length 12, posting cap 150",
+  "original_fit_sha256": "452786ef4ea87e4d4a46ba831577eafab856793b44c74aad2f6a0802b2fa79c7",
+  "protected_evaluation_read": false,
+  "review_fragments": {
+    "review-bound-b2/manifest-fragment.json": "b5ab302230c2c961e3baaba0e34bc1a2858c86190b04b6063588de67c69e58a6",
+    "review-bound-b3/manifest-fragment.json": "45ee41ee1a15db05b2f633c874f76b1f5314699f6fabe12bb8296fdd721211bf",
+    "review-bound/manifest-fragment.json": "92f6f8eea0ee2cc1c6363cd6af752874d83433e6bb88f7eff731ad03a5fa70d1"
+  },
+  "scale_inputs": {
+    "normalized_candidates_part01.jsonl": "8ea5b28d5a52ffe6dd3a0145cacd77ce90fb5c0e33fe2c4b73ab643937c49fc5",
+    "normalized_candidates_part02.jsonl": "0681a1aa2f4a5a40c36aa2b6227121422105b062ed2093861369c9344c48a2f4",
+    "normalized_candidates_part03.jsonl": "2b177af539560ea762c600948a139564e0bd14e3a5d9fa61b4d20e4272fdbca5",
+    "normalized_candidates_part04.jsonl": "582f37cbeed69ed21b317ddeb69e643f7a8fffd502ef424937fa0339ace88b41",
+    "normalized_candidates_part05.jsonl": "91f7ea7b0ea04119f357f73db166edf49e3872b179455c5f98756efe9a9d9ec7",
+    "normalized_candidates_part06.jsonl": "188e3ae0e496318b8022a48373c7fb5eb7903450a8bb0fce37f0d052c350a858"
+  },
+  "schema": "r39-r2-v2-fit-overlap-v1",
+  "scope": "reviewed ACCEPT against full original fit and selected scale10k fit pool",
+  "selected_ids_sha256": "f490f807491665ec1fdb76530712f7cacc1cb0964f05244e5f2774f46e60b3bb",
+  "selected_pool_rows": 10000
+}
