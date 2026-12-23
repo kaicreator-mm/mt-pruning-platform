@@ -1,0 +1,12 @@
+[Unit]
+Description=R39 R2 v2.5 queue recovery
+ConditionPathExists=!%h/.cache/mt-pruning/r39-r2-v25-queue-20261223/recovery/complete.json
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B %h/worktrees/mt-pruning-r39r2-v25-recovery/scripts/r39_r2_v25_recovery/recover.py supervise
+Restart=no
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
