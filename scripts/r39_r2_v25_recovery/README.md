@@ -6,6 +6,8 @@
 
 恢复队列仅使用原冻结数据和开发面板。原有匹配实验优先复用，扩展实验仍为探索用途。校验失败时停止并保留日志。未授予正式模型资格。
 
-安装到约定工作树后，将 r39-r2-v25-recovery.service 复制到 ~/.config/systemd/user/，运行 systemctl --user daemon-reload 和 systemctl --user enable --now r39-r2-v25-recovery.service。主机用户启用 linger 时可随重启启动。服务完成后由 complete.json 防止再次运行。可用 systemctl --user status r39-r2-v25-recovery.service 和 journalctl --user -u r39-r2-v25-recovery.service 查看状态。需要暂停时先停用服务，再检查共享租约和其临时单元是否仍在运行。
+共享租约会将名称匹配 r[0-9]+- 的服务视为训练任务。恢复服务名称必须避开该前缀，防止自身阻塞队列。
+
+安装到约定工作树后，将 mt-pruning-v25-recovery.service 复制到 ~/.config/systemd/user/，运行 systemctl --user daemon-reload 和 systemctl --user enable --now mt-pruning-v25-recovery.service。主机用户启用 linger 时可随重启启动。服务完成后由 complete.json 防止再次运行。可用 systemctl --user status mt-pruning-v25-recovery.service 和 journalctl --user -u mt-pruning-v25-recovery.service 查看状态。需要暂停时先停用服务，再检查共享租约和其临时单元是否仍在运行。
 
 CPU 测试可运行 python -B -m unittest -v test_recovery。GPU 中断恢复仍需在实际训练中观察。
