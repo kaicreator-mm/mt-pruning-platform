@@ -1,6 +1,7 @@
 """CPU-only checks for checkpoint restoration and recovery bookkeeping."""
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -71,6 +72,12 @@ class CheckpointTest(unittest.TestCase):
 
 
 class SupervisorTest(unittest.TestCase):
+    def test_service_name_does_not_block_shared_lease(self):
+        name = 'mt-pruning-v25-recovery.service'
+        self.assertIsNone(re.match(r'^r[0-9]+-', name))
+        self.assertTrue((Path(__file__).parent / name).is_file())
+
+
     def test_fixed_order_selection_and_completion(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
