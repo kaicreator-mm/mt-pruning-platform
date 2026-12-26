@@ -1,0 +1,3168 @@
+{
+  "label": "L03_ISOLATION",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "verdict": "OVERLAP_FOUND_AND_EXCLUDED",
+  "lan200": {
+    "files_scanned": 3497,
+    "unique_strings": 2063196,
+    "dev_eval_test_files_with_hits": [
+      "r31-scale-training-v1/builder-focused-r2/pending-review-batches/dev-my-zh-01.jsonl",
+      "r31-scale-training-v1/candidates-v1/dev-candidates.jsonl",
+      "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+      "r31-scale-training-v1/candidates-v3/dev-candidates.jsonl",
+      "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+      "r31-wave01-teacher-v1/panel-02.json",
+      "r31-wave01-teacher-v1/panel-05.json",
+      "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+      "r402-luna-v1/eval/mobile/7t/inputs.jsonl",
+      "r402-luna-v1/eval/mobile/curve/inputs.jsonl",
+      "r402-luna-v1/eval/mobile/j/inputs.jsonl",
+      "r41-student-v1/eval/mobile/c0/inputs.jsonl",
+      "r41-student-v1/eval/mobile/c25/inputs.jsonl"
+    ],
+    "exact": 26,
+    "near": 37
+  },
+  "sealed_drive_sets": {
+    "files_checked": 243,
+    "unique_strings": 220402,
+    "overlap_records": 14,
+    "overlap_by_type": {
+      "near": 36,
+      "exact": 20
+    },
+    "family_id_intersections": [],
+    "sets_with_overlap": [
+      "protected/domain_dev_r39-r2-dialogu/_archive_r4/DLG_dev_shard01_pilot_trilingual.jsonl",
+      "protected/domain_dev_r39-r2-dialogu/candidates/dev/DLG_dev_shard01_pilot_trilingual.jsonl",
+      "protected/mobile_eval_p3_repaired/independent_test/inputs.jsonl",
+      "protected/mobile_eval_p3_repaired/independent_test/review_queue.jsonl",
+      "protected/mobile_eval_p3_repaired/independent_test/units.jsonl",
+      "protected/mobile_eval_p4/independent_test/inputs.jsonl",
+      "protected/mobile_eval_p4/independent_test/review_queue.jsonl",
+      "protected/mobile_eval_p4/independent_test/units.jsonl",
+      "protected/mobile_eval_p5/independent_test/inputs.jsonl",
+      "protected/mobile_eval_p5/independent_test/review_queue.jsonl",
+      "protected/mobile_eval_p5/independent_test/units.jsonl",
+      "protected/mobile_eval_v1/independent_test/inputs.jsonl",
+      "protected/mobile_eval_v1/independent_test/review_queue.jsonl",
+      "protected/mobile_eval_v1/independent_test/units.jsonl",
+      "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl"
+    ],
+    "files": [
+      {
+        "file": "protected/domain_dev_mt-pruning-r39/candidates/dev/GEN_dev_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 58,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-dialogu/_archive_r2/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 99,
+        "family_ids": 26,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-dialogu/_archive_r3/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 244,
+        "family_ids": 64,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-dialogu/_archive_r4/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 1228,
+        "family_ids": 82,
+        "hits": 1
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-dialogu/candidates/dev/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 1228,
+        "family_ids": 82,
+        "hits": 1
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/_archive_r2/ECOM_dev_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 58,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_dev_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 64,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E01_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1722,
+        "family_ids": 16,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E02_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 618,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E03_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 380,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E04_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 157,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E05_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 299,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E06_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 392,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E07_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 247,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E08_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 255,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E09_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 259,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-ecommer/candidates/dev/ECOM_E10_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 300,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-relatio/_archive_r2/REL_dev_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 40,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-relatio/candidates/dev/REL_dev_pilot_trilingual.jsonl",
+        "status": "checked",
+        "unique_strings": 67,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-relatio/candidates/dev/REL_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1797,
+        "family_ids": 14,
+        "hits": 0
+      },
+      {
+        "file": "protected/domain_dev_r39-r2-relatio/candidates/dev/REL_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 1436,
+        "family_ids": 16,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 602,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/manifest.json",
+        "status": "checked",
+        "unique_strings": 37,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 14,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/quality_report.md.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/quarantine.jsonl",
+        "status": "checked",
+        "unique_strings": 3,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/references.jsonl",
+        "status": "checked",
+        "unique_strings": 605,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 313,
+        "family_ids": 300,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.0/units.jsonl",
+        "status": "checked",
+        "unique_strings": 2206,
+        "family_ids": 300,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 1002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/manifest.json",
+        "status": "checked",
+        "unique_strings": 62,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/quality_report.md",
+        "status": "checked",
+        "unique_strings": 61,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/quarantine.jsonl",
+        "status": "checked",
+        "unique_strings": 3,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/references.jsonl",
+        "status": "checked",
+        "unique_strings": 1005,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 513,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.1/units.jsonl",
+        "status": "checked",
+        "unique_strings": 3664,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 1002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/manifest.json",
+        "status": "checked",
+        "unique_strings": 66,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/mapping.jsonl",
+        "status": "checked",
+        "unique_strings": 2031,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/MT-Pruning-Independent-Test-v1.0.2.tar.gz",
+        "status": "archive_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 18,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/quality_report.md",
+        "status": "checked",
+        "unique_strings": 43,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_dating_boundary.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 164,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_dating_boundary_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 111,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_dialogue.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 155,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_dialogue_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 109,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_ecommerce.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 163,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_ecommerce_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 113,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_general.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 156,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_general_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 102,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_hard_semantics.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 169,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/my_zh_hard_semantics_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 111,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_dating_boundary.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 158,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_dating_boundary_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 105,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_dialogue.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 153,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_dialogue_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 104,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_ecommerce.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 166,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_ecommerce_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 119,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_general.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 156,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_general_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 105,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_hard_semantics.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 179,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/raw/zh_my_hard_semantics_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 113,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/references.jsonl",
+        "status": "checked",
+        "unique_strings": 1007,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 520,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/revision_ledger.jsonl",
+        "status": "checked",
+        "unique_strings": 33,
+        "family_ids": 5,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.2/units.jsonl",
+        "status": "checked",
+        "unique_strings": 3680,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/ai_review_dispositions.jsonl",
+        "status": "checked",
+        "unique_strings": 119,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/audit_overlap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/coverage.json",
+        "status": "checked",
+        "unique_strings": 37,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 8,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/README.md",
+        "status": "checked",
+        "unique_strings": 18,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/report.md",
+        "status": "checked",
+        "unique_strings": 26,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/sources_manifest.json",
+        "status": "checked",
+        "unique_strings": 32,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/Exposure-Audit/test_audit_overlap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 998,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/manifest.json",
+        "status": "checked",
+        "unique_strings": 55,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/mapping.jsonl",
+        "status": "checked",
+        "unique_strings": 2075,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/MT-Pruning-Independent-Test-v1.0.3.tar.gz",
+        "status": "archive_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 8,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/quality_report.md",
+        "status": "checked",
+        "unique_strings": 38,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/quarantine.jsonl",
+        "status": "checked",
+        "unique_strings": 13,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_dating_boundary.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 164,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_dating_boundary_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 111,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_dialogue.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 155,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_dialogue_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 109,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_ecommerce.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 163,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_ecommerce_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 113,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_general.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 156,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_general_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 102,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_hard_semantics.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 169,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/my_zh_hard_semantics_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 111,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_dating_boundary.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 158,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_dating_boundary_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 105,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_dialogue.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 153,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_dialogue_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 104,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_ecommerce.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 166,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_ecommerce_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 119,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_general.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 156,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_general_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 105,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_hard_semantics.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 179,
+        "family_ids": 30,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/raw/zh_my_hard_semantics_v101_add.raw.jsonl",
+        "status": "checked",
+        "unique_strings": 113,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/references.jsonl",
+        "status": "checked",
+        "unique_strings": 1003,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 520,
+        "family_ids": 498,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/revision_ledger.jsonl",
+        "status": "checked",
+        "unique_strings": 198,
+        "family_ids": 45,
+        "hits": 0
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/independent_test_v1.0.3/units.jsonl",
+        "status": "checked",
+        "unique_strings": 3766,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/asset_inventory.json",
+        "status": "checked",
+        "unique_strings": 49,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/audit/coverage.json",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/audit/cross_split_and_exposure_audit.json",
+        "status": "checked",
+        "unique_strings": 14,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/audit/evaluation_design.md",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/audit/v100_codex_overlap_instructions.md",
+        "status": "checked",
+        "unique_strings": 20,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/corrections.jsonl",
+        "status": "checked",
+        "unique_strings": 159,
+        "family_ids": 26,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 1115,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 12,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/quality_report.md",
+        "status": "checked",
+        "unique_strings": 81,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/references.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 3100,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch1.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch2.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch3.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch4.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch5.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch6.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch7.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/source/dev_batch8.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/dev/units.jsonl",
+        "status": "checked",
+        "unique_strings": 4143,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 4002,
+        "family_ids": 0,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 2202,
+        "family_ids": 2000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 12,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/quality_report.md",
+        "status": "checked",
+        "unique_strings": 81,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/references.jsonl",
+        "status": "checked",
+        "unique_strings": 4002,
+        "family_ids": 2000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 6187,
+        "family_ids": 2000,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/independent_test/units.jsonl",
+        "status": "checked",
+        "unique_strings": 8257,
+        "family_ids": 2000,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/README.md",
+        "status": "checked",
+        "unique_strings": 13,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/schema.md",
+        "status": "checked",
+        "unique_strings": 19,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/scripts/build_and_audit_p3_repaired.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/scripts/corpus.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/scripts/eval_bootstrap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/scripts/unit.schema.json",
+        "status": "checked",
+        "unique_strings": 65,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p3_repaired/scripts/v100_full_overlap_audit.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/asset_inventory.json",
+        "status": "checked",
+        "unique_strings": 49,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/audit/coverage.json",
+        "status": "checked",
+        "unique_strings": 14,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/audit/cross_split_and_exposure_audit.json",
+        "status": "checked",
+        "unique_strings": 13,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/audit/evaluation_design.md",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 1114,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/quality_report.md",
+        "status": "checked",
+        "unique_strings": 75,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/references.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 3100,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/dev/units.jsonl",
+        "status": "checked",
+        "unique_strings": 4143,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 2802,
+        "family_ids": 0,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 1507,
+        "family_ids": 1400,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/quality_report.md",
+        "status": "checked",
+        "unique_strings": 78,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/references.jsonl",
+        "status": "checked",
+        "unique_strings": 2802,
+        "family_ids": 1400,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 4293,
+        "family_ids": 1400,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/independent_test/units.jsonl",
+        "status": "checked",
+        "unique_strings": 5751,
+        "family_ids": 1400,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p4/README.md",
+        "status": "checked",
+        "unique_strings": 35,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/schema.md",
+        "status": "checked",
+        "unique_strings": 52,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p4/scripts/build_and_audit_p4.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/scripts/corpus.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/scripts/eval_bootstrap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p4/scripts/unit.schema.json",
+        "status": "checked",
+        "unique_strings": 65,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/asset_inventory.json",
+        "status": "checked",
+        "unique_strings": 49,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/audit/coverage.json",
+        "status": "checked",
+        "unique_strings": 14,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/audit/cross_split_and_exposure_audit.json",
+        "status": "checked",
+        "unique_strings": 13,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/audit/evaluation_design.md",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 1114,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/quality_report.md",
+        "status": "checked",
+        "unique_strings": 76,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/references.jsonl",
+        "status": "checked",
+        "unique_strings": 2002,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 3100,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/dev/units.jsonl",
+        "status": "checked",
+        "unique_strings": 4143,
+        "family_ids": 1000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 4002,
+        "family_ids": 0,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 2201,
+        "family_ids": 2000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/quality_report.md",
+        "status": "checked",
+        "unique_strings": 79,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/references.jsonl",
+        "status": "checked",
+        "unique_strings": 4002,
+        "family_ids": 2000,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 6187,
+        "family_ids": 2000,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/independent_test/units.jsonl",
+        "status": "checked",
+        "unique_strings": 8257,
+        "family_ids": 2000,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_p5/README.md",
+        "status": "checked",
+        "unique_strings": 37,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/schema.md",
+        "status": "checked",
+        "unique_strings": 58,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_p5/scripts/build_and_audit_p5.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/scripts/corpus.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/scripts/eval_bootstrap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_p5/scripts/unit.schema.json",
+        "status": "checked",
+        "unique_strings": 65,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/asset_inventory.json",
+        "status": "checked",
+        "unique_strings": 49,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/audit/coverage.json",
+        "status": "checked",
+        "unique_strings": 14,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/audit/cross_split_and_exposure_audit.json",
+        "status": "checked",
+        "unique_strings": 13,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/audit/evaluation_design.md",
+        "status": "checked",
+        "unique_strings": 15,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/audit/mobile-dev-phase1-audit.md",
+        "status": "checked",
+        "unique_strings": 33,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 1002,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 601,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/quality_report.md",
+        "status": "checked",
+        "unique_strings": 74,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/references.jsonl",
+        "status": "checked",
+        "unique_strings": 1002,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 1587,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/dev/units.jsonl",
+        "status": "checked",
+        "unique_strings": 2125,
+        "family_ids": 500,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/inputs.jsonl",
+        "status": "checked",
+        "unique_strings": 402,
+        "family_ids": 0,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/manifest.json",
+        "status": "checked",
+        "unique_strings": 5,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/mobile_tags.jsonl",
+        "status": "checked",
+        "unique_strings": 285,
+        "family_ids": 200,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/overlap_report.json",
+        "status": "checked",
+        "unique_strings": 11,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/quality_report.md",
+        "status": "checked",
+        "unique_strings": 73,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/quarantine_status.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/references.jsonl",
+        "status": "checked",
+        "unique_strings": 402,
+        "family_ids": 200,
+        "hits": 0
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/review_queue.jsonl",
+        "status": "checked",
+        "unique_strings": 671,
+        "family_ids": 200,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/SHA256SUMS",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/independent_test/units.jsonl",
+        "status": "checked",
+        "unique_strings": 892,
+        "family_ids": 200,
+        "hits": 1
+      },
+      {
+        "file": "protected/mobile_eval_v1/README.md.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/schema.md.docx",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/scripts/build_and_audit.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/scripts/corpus.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/scripts/eval_bootstrap.py",
+        "status": "type_skipped"
+      },
+      {
+        "file": "protected/mobile_eval_v1/scripts/unit.schema.json",
+        "status": "checked",
+        "unique_strings": 65,
+        "family_ids": 0,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 42
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D02_workplace_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D03_commerce_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D04_software_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1521,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D05_industry_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D06_medical_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D07_civic_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D08_education_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D09_travel_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1522,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v26/candidates/dev/D10_finance_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1521,
+        "family_ids": 12,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D01_daily_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1527,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D02_workplace_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D03_commerce_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D04_software_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1517,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D05_industry_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1546,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D06_medical_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1609,
+        "family_ids": 18,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D07_civic_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1567,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D08_education_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1532,
+        "family_ids": 22,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D09_travel_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1527,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/candidates/dev/D10_finance_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1534,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D01_daily_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D02_workplace_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1529,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D02_workplace_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 21,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D03_commerce_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1529,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D04_software_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1518,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D05_industry_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1547,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D05_industry_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 26,
+        "family_ids": 6,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D06_medical_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1310,
+        "family_ids": 26,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D07_civic_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1529,
+        "family_ids": 24,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D08_education_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1533,
+        "family_ids": 22,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D08_education_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 21,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D09_travel_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D10_finance_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1535,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.2-REPAIR/candidates/dev/D10_finance_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 16,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D01_daily_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D02_workplace_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1529,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D02_workplace_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 21,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D03_commerce_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1529,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D04_software_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1518,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D05_industry_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1547,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D05_industry_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 26,
+        "family_ids": 6,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D06_medical_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1310,
+        "family_ids": 26,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D07_civic_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1532,
+        "family_ids": 24,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D08_education_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1533,
+        "family_ids": 22,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D08_education_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 21,
+        "family_ids": 4,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D09_travel_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1528,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D10_finance_dev_shard01.jsonl",
+        "status": "checked",
+        "unique_strings": 1535,
+        "family_ids": 20,
+        "hits": 0
+      },
+      {
+        "file": "protected/repair_dev_v261/v2.6.1 验收与整改交接/MT-Pruning-R39-R2-v2.6.3-REPAIR/candidates/dev/D10_finance_dev_shard02.jsonl",
+        "status": "checked",
+        "unique_strings": 16,
+        "family_ids": 2,
+        "hits": 0
+      },
+      {
+        "file": "mpp-tlocaladm-zcode/evidence/d01b-r19/corpus/corpus.jsonl",
+        "status": "checked",
+        "unique_strings": 1331,
+        "family_ids": 0,
+        "hits": 0
+      }
+    ]
+  },
+  "excluded_semantic_families": {
+    "dialogue_v1_2.GRP-DLG04-MYZH-P02": [
+      {
+        "set": "r31-wave01-teacher-v1/panel-02.json",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.75,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r31-wave01-teacher-v1/panel-02.json",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.75,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "dialogue_v1_2.GRP-DLG04-ZHMY-P02": [
+      {
+        "set": "protected/mobile_eval_p3_repaired/independent_test/inputs.jsonl",
+        "lang": "zh",
+        "match_type": "near",
+        "jaccard": 0.8,
+        "source": "sealed Drive Dev/Test sets"
+      },
+      {
+        "set": "protected/mobile_eval_p3_repaired/independent_test/review_queue.jsonl",
+        "lang": "zh",
+        "match_type": "near",
+        "jaccard": 0.8,
+        "source": "sealed Drive Dev/Test sets"
+      },
+      {
+        "set": "protected/mobile_eval_p3_repaired/independent_test/units.jsonl",
+        "lang": "zh",
+        "match_type": "near",
+        "jaccard": 0.8,
+        "source": "sealed Drive Dev/Test sets"
+      }
+    ],
+    "dialogue_v1_2.GRP-DLG06-MYZH-F30": [
+      {
+        "set": "protected/domain_dev_r39-r2-dialogu/_archive_r4/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "lang": "en",
+        "match_type": "near",
+        "jaccard": 0.7727,
+        "source": "sealed Drive Dev/Test sets"
+      },
+      {
+        "set": "protected/domain_dev_r39-r2-dialogu/candidates/dev/DLG_dev_shard01_pilot_trilingual.jsonl",
+        "lang": "en",
+        "match_type": "near",
+        "jaccard": 0.7727,
+        "source": "sealed Drive Dev/Test sets"
+      }
+    ],
+    "general_v2_6_3.RG-V26-D01-MYZH-001": [
+      {
+        "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+        "lang": "my",
+        "match_type": "exact",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+        "lang": "zh",
+        "match_type": "exact",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "general_v2_6_3.RG-V26-D01-MYZH-021": [
+      {
+        "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+        "lang": "zh",
+        "match_type": "near",
+        "jaccard": 0.75,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+        "lang": "zh",
+        "match_type": "near",
+        "jaccard": 0.75,
+        "source": "sealed Drive Dev/Test sets"
+      }
+    ],
+    "mob-f-000596": [
+      {
+        "set": "r39-r1-data/d03/rows.jsonl (FT-001-0027 role=dev_probe)",
+        "lang": "zh",
+        "match_type": "exact",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "mob-f-001603": [
+      {
+        "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+        "lang": "my",
+        "match_type": "exact",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+        "lang": "my",
+        "match_type": "exact",
+        "jaccard": 1.0,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "mob-f-001614": [
+      {
+        "set": "r402-luna-v1/eval/mobile/curve/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8621,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r402-luna-v1/eval/mobile/j/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8621,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r41-student-v1/eval/mobile/c0/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8621,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "mob-f-001623": [
+      {
+        "set": "r41-student-v1/eval/mobile/c25/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8571,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "mob-f-004301": [
+      {
+        "set": "r402-luna-v1/eval/mobile/7t/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.7727,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "mob-f-006651": [
+      {
+        "set": "r402-luna-v1/eval/mobile/7t/inputs.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8605,
+        "source": "V100 cache (LAN200)"
+      }
+    ],
+    "r39_hard_v4.SF_CT_NO_WORRIES": [
+      {
+        "set": "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8261,
+        "source": "V100 cache (LAN200)"
+      },
+      {
+        "set": "r31-scale-training-v1/candidates-v3/dev-candidates.jsonl",
+        "lang": "my",
+        "match_type": "near",
+        "jaccard": 0.8261,
+        "source": "V100 cache (LAN200)"
+      }
+    ]
+  },
+  "records_excluded_for_isolation": 109,
+  "pending_isolation_verification": false,
+  "historical_dev_147": "0 overlap (prepared/panel.jsonl scanned)",
+  "mobile_dev_1000": "0 overlap (r402/r41 mobile-dev.jsonl scanned)",
+  "independent_test_v1_0_3": "0 overlap",
+  "mobile_independent_test_p3_p4_p5_v1": "1 dialogue record near-dup (zh, 0.80) -> family excluded",
+  "minor_note": "sealed test text was only fingerprinted inside the comparison process; no protected text is emitted",
+  "overlaps": [
+    {
+      "sample_id": "dialogue_v1_2.R39R2-DLG-V1-00097",
+      "semantic_family_id": "dialogue_v1_2.GRP-DLG04-MYZH-P02",
+      "source_dataset": "dialogue_v1_2",
+      "hits": [
+        {
+          "set": "r31-wave01-teacher-v1/panel-02.json",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.75,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-wave01-teacher-v1/panel-02.json",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.75,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "dialogue_v1_2.R39R2-DLG-V1-00332",
+      "semantic_family_id": "dialogue_v1_2.GRP-DLG04-ZHMY-P02",
+      "source_dataset": "dialogue_v1_2",
+      "hits": [
+        {
+          "set": "protected/mobile_eval_p3_repaired/independent_test/inputs.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p3_repaired/independent_test/review_queue.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p3_repaired/independent_test/units.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p4/independent_test/inputs.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p4/independent_test/review_queue.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p4/independent_test/units.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p5/independent_test/inputs.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p5/independent_test/review_queue.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_p5/independent_test/units.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_v1/independent_test/inputs.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_v1/independent_test/review_queue.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/mobile_eval_v1/independent_test/units.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "dialogue_v1_2.R39R2-DLG-V1-02728",
+      "semantic_family_id": "dialogue_v1_2.GRP-DLG06-MYZH-F30",
+      "source_dataset": "dialogue_v1_2",
+      "hits": [
+        {
+          "set": "protected/domain_dev_r39-r2-dialogu/_archive_r4/DLG_dev_shard01_pilot_trilingual.jsonl",
+          "lang": "en",
+          "match_type": "near",
+          "jaccard": 0.7727,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/domain_dev_r39-r2-dialogu/candidates/dev/DLG_dev_shard01_pilot_trilingual.jsonl",
+          "lang": "en",
+          "match_type": "near",
+          "jaccard": 0.7727,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-000245",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-021",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.75,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.75,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-001226",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.7609,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.7609,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002527",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.7517,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002534",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002559",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002563",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8205,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.7826,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002576",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002603",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8421,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.8571,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002622",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002639",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002657",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "general_v2_6_3.R39R2-V26-D01-MYZH-002744",
+      "semantic_family_id": "general_v2_6_3.RG-V26-D01-MYZH-001",
+      "source_dataset": "general_v2_6_3",
+      "hits": [
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.7662,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 0.7857,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r39-v26-50k-audit-20261223/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        },
+        {
+          "set": "protected/repair_dev_v26/candidates/dev/D01_daily_dev_shard01.jsonl",
+          "lang": "zh",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "sealed Drive Dev/Test sets"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-services-000128",
+      "semantic_family_id": "mob-f-001603",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/builder-focused-r2/pending-review-batches/dev-my-zh-01.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/builder-focused-r2/pending-review-batches/dev-my-zh-01.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v3/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v3/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v1/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v1/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-wave01-teacher-v1/panel-05.json",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-wave01-teacher-v1/panel-05.json",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/risk-frozen-v1/dataset-frozen/dev-lineage.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-wave01-teacher-v1/panel-05.json",
+          "lang": "my",
+          "match_type": "exact",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-wave01-teacher-v1/panel-05.json",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 1.0,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-services-000139",
+      "semantic_family_id": "mob-f-001614",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "r402-luna-v1/eval/mobile/curve/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8621,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r402-luna-v1/eval/mobile/j/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8621,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r41-student-v1/eval/mobile/c0/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8621,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-services-000148",
+      "semantic_family_id": "mob-f-001623",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "r41-student-v1/eval/mobile/c25/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8571,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-street_shopping-000871",
+      "semantic_family_id": "mob-f-004301",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "r402-luna-v1/eval/mobile/7t/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.7727,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-work-000931",
+      "semantic_family_id": "mob-f-006651",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "r402-luna-v1/eval/mobile/7t/inputs.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8605,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "r39_hard_v4.MYZH_V4_CT_006",
+      "semantic_family_id": "r39_hard_v4.SF_CT_NO_WORRIES",
+      "source_dataset": "hard_v4",
+      "hits": [
+        {
+          "set": "r31-scale-training-v1/candidates-v2/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8261,
+          "source": "V100 cache (LAN200)"
+        },
+        {
+          "set": "r31-scale-training-v1/candidates-v3/dev-candidates.jsonl",
+          "lang": "my",
+          "match_type": "near",
+          "jaccard": 0.8261,
+          "source": "V100 cache (LAN200)"
+        }
+      ]
+    },
+    {
+      "sample_id": "hy_mt3_mob_v1.mob-transport-000086",
+      "semantic_family_id": "mob-f-000596",
+      "source_dataset": "mobile_v1_0_2",
+      "hits": [
+        {
+          "set": "R39-R1 d03 rows.jsonl FT-001-0027 role=dev_probe (zh exact)"
+        }
+      ]
+    }
+  ]
+}

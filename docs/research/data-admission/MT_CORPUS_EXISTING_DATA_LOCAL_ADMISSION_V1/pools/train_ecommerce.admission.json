@@ -1,0 +1,32 @@
+{
+  "schema": "mt-corpus-local-admission-v1",
+  "pool": "train_ecommerce",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "sha256": "90860e83d33a1387e5f60daaf01f9de6e6ea3974f3a3dab07b3857b1f039ede6",
+  "sha256_of": "decompressed fit.jsonl (pool file is its gzip)",
+  "fit_rows": 50222,
+  "unique_records": 8377,
+  "directions": {
+    "en-my": 8365,
+    "en-zh": 8377,
+    "my-en": 8366,
+    "my-zh": 8368,
+    "zh-en": 8377,
+    "zh-my": 8369
+  },
+  "by_dataset": {
+    "ecommerce_v1_3": 50222
+  },
+  "training_admitted": true,
+  "external_accepted": true,
+  "historical_checked": true,
+  "dev_disjoint": true,
+  "test_fingerprints_disjoint": true,
+  "family_disjoint": true,
+  "release_ready": false,
+  "external_review_basis": "Gemini MT_CORPUS_EXISTING_DATA_ADMISSION_V1 audit (model-based) + upstream review ledger; local verification is model-assisted, no native-speaker human review",
+  "tokenizer_limit": {
+    "hard": 1024,
+    "mobile_soft": 512
+  }
+}

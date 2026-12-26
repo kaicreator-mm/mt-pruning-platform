@@ -25,6 +25,7 @@
 | R28–R30 | [#1](https://github.com/kaicreator-mm/mt-pruning-platform/issues/1)、[#28](https://github.com/kaicreator-mm/mt-pruning-platform/issues/28)、[R30收官](https://github.com/kaicreator-mm/mt-pruning-platform/issues/28#issuecomment-7335894995) | 动态激活、NF4实际覆盖、低秩训练、混合精度、原始教师序列恢复 |
 | R31 | [#29](https://github.com/kaicreator-mm/mt-pruning-platform/issues/29) | 训练数据/方向权重、不同检查点、解码影响、源文语义 |
 | R32 | [#30](https://github.com/kaicreator-mm/mt-pruning-platform/issues/30) | 内部计算轨迹、soft label、Router、低秩补偿、学生生成错误边界 |
+| 既有语料本地准入 | [mt-corpus-existing-data-local-admission-v1.md](mt-corpus-existing-data-local-admission-v1.md) | 独立复核、历史训练暴露登记、族级评测隔离、数据集内近重复、双语准入、按模型分词上限、准入与调度解耦 |
 
 本索引整理的是已复查的主要研究问题和证据，不是对每条历史审核、每个代码版本、所有远端原始文件进行重新核验。具体历史结论以记录链接的原始收据为准。任何未完成的计划不能当作实测经验。
 

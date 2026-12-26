@@ -1,0 +1,369 @@
+{
+  "label": "L06_TOKENIZER_COMPATIBILITY",
+  "records": 33364,
+  "hard_limit_tokens": 1024,
+  "mobile_soft_limit_tokens": 512,
+  "gpu_used": false,
+  "unicode_audit": {
+    "zh": {},
+    "my": {
+      "zawgyi_suspect_texts": 6,
+      "zawgyi_suspect_positions": 6,
+      "not_nfc": 2
+    },
+    "en": {},
+    "method": "NFC check; Zawgyi suspect = U+103A asat directly followed by a vowel sign or medial consonant sign; unassigned/private-use/control characters"
+  },
+  "models": {
+    "1.8B": {
+      "tokenizer_json_sha256": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a",
+      "vocab_size": 120000,
+      "added_tokens": 818,
+      "bos": 120000,
+      "eos": 120020,
+      "chat_template_wrapper": "pre",
+      "template_verified_against_apply_chat_template": {
+        "sampled": 150,
+        "mismatch": 0
+      },
+      "directions": 152296,
+      "records_with_directions": 33364,
+      "per_direction": {
+        "en-my": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            94,
+            219,
+            276,
+            317
+          ],
+          "response_p50_p90_p99_max": [
+            316,
+            857,
+            1176,
+            1387
+          ],
+          "total_p50_p90_p99_max": [
+            409,
+            1080,
+            1444,
+            1687
+          ],
+          "over_512": 6310,
+          "over_1024": 2438
+        },
+        "en-zh": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            92,
+            217,
+            274,
+            315
+          ],
+          "response_p50_p90_p99_max": [
+            51,
+            154,
+            199,
+            239
+          ],
+          "total_p50_p90_p99_max": [
+            143,
+            370,
+            471,
+            527
+          ],
+          "over_512": 4,
+          "over_1024": 0
+        },
+        "my-en": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            343,
+            885,
+            1204,
+            1415
+          ],
+          "response_p50_p90_p99_max": [
+            65,
+            189,
+            246,
+            287
+          ],
+          "total_p50_p90_p99_max": [
+            407,
+            1078,
+            1442,
+            1685
+          ],
+          "over_512": 6257,
+          "over_1024": 2428
+        },
+        "my-zh": {
+          "n": 33364,
+          "prompt_p50_p90_p99_max": [
+            255,
+            733,
+            1169,
+            1415
+          ],
+          "response_p50_p90_p99_max": [
+            39,
+            127,
+            195,
+            239
+          ],
+          "total_p50_p90_p99_max": [
+            294,
+            863,
+            1363,
+            1622
+          ],
+          "over_512": 5900,
+          "over_1024": 2264
+        },
+        "zh-en": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            73,
+            177,
+            222,
+            263
+          ],
+          "response_p50_p90_p99_max": [
+            65,
+            189,
+            246,
+            287
+          ],
+          "total_p50_p90_p99_max": [
+            138,
+            365,
+            466,
+            522
+          ],
+          "over_512": 3,
+          "over_1024": 0
+        },
+        "zh-my": {
+          "n": 33364,
+          "prompt_p50_p90_p99_max": [
+            62,
+            151,
+            219,
+            264
+          ],
+          "response_p50_p90_p99_max": [
+            227,
+            705,
+            1141,
+            1387
+          ],
+          "total_p50_p90_p99_max": [
+            290,
+            859,
+            1359,
+            1619
+          ],
+          "over_512": 5835,
+          "over_1024": 2230
+        }
+      },
+      "prompt_tokens_per_prompt_char": {
+        "zh": 0.6109,
+        "my": 0.8243,
+        "en": 0.2193
+      },
+      "flags": {
+        "over_mobile_soft_limit_zh-my": 5835,
+        "over_mobile_soft_limit_my-zh": 5900,
+        "over_mobile_soft_limit_my-en": 6257,
+        "over_mobile_soft_limit_en-my": 6310,
+        "over_hard_limit_zh-my": 2230,
+        "over_hard_limit_my-zh": 2264,
+        "over_hard_limit_my-en": 2428,
+        "over_hard_limit_en-my": 2438,
+        "over_mobile_soft_limit_zh-en": 3,
+        "over_mobile_soft_limit_en-zh": 4
+      },
+      "records_within_hard_limit": 30925,
+      "records_within_mobile_soft_limit": 27054,
+      "special_token_leak_records": 0,
+      "roundtrip_mismatch_examples": []
+    },
+    "7B": {
+      "tokenizer_json_sha256": "4185389a69284fdd3ebf737c6120bbeee36cbed9763151fa5bac5986a39e05d4",
+      "vocab_size": 127957,
+      "added_tokens": 209,
+      "bos": 127958,
+      "eos": 127960,
+      "chat_template_wrapper": "inline",
+      "template_verified_against_apply_chat_template": {
+        "sampled": 150,
+        "mismatch": 0
+      },
+      "directions": 152296,
+      "records_with_directions": 33364,
+      "per_direction": {
+        "en-my": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            93,
+            215,
+            271,
+            316
+          ],
+          "response_p50_p90_p99_max": [
+            523,
+            1438,
+            1964,
+            2298
+          ],
+          "total_p50_p90_p99_max": [
+            617,
+            1656,
+            2227,
+            2596
+          ],
+          "over_512": 14800,
+          "over_1024": 4616
+        },
+        "en-zh": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            91,
+            213,
+            269,
+            314
+          ],
+          "response_p50_p90_p99_max": [
+            55,
+            164,
+            213,
+            250
+          ],
+          "total_p50_p90_p99_max": [
+            146,
+            376,
+            478,
+            536
+          ],
+          "over_512": 15,
+          "over_1024": 0
+        },
+        "my-en": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            550,
+            1466,
+            1992,
+            2326
+          ],
+          "response_p50_p90_p99_max": [
+            65,
+            186,
+            241,
+            287
+          ],
+          "total_p50_p90_p99_max": [
+            616,
+            1655,
+            2226,
+            2594
+          ],
+          "over_512": 14771,
+          "over_1024": 4609
+        },
+        "my-zh": {
+          "n": 33364,
+          "prompt_p50_p90_p99_max": [
+            403,
+            1204,
+            1939,
+            2326
+          ],
+          "response_p50_p90_p99_max": [
+            41,
+            135,
+            208,
+            250
+          ],
+          "total_p50_p90_p99_max": [
+            445,
+            1342,
+            2146,
+            2549
+          ],
+          "over_512": 14609,
+          "over_1024": 4565
+        },
+        "zh-en": {
+          "n": 21392,
+          "prompt_p50_p90_p99_max": [
+            80,
+            190,
+            239,
+            276
+          ],
+          "response_p50_p90_p99_max": [
+            65,
+            186,
+            241,
+            287
+          ],
+          "total_p50_p90_p99_max": [
+            145,
+            374,
+            477,
+            535
+          ],
+          "over_512": 12,
+          "over_1024": 0
+        },
+        "zh-my": {
+          "n": 33364,
+          "prompt_p50_p90_p99_max": [
+            67,
+            162,
+            235,
+            277
+          ],
+          "response_p50_p90_p99_max": [
+            376,
+            1176,
+            1911,
+            2298
+          ],
+          "total_p50_p90_p99_max": [
+            444,
+            1341,
+            2145,
+            2548
+          ],
+          "over_512": 14562,
+          "over_1024": 4559
+        }
+      },
+      "prompt_tokens_per_prompt_char": {
+        "zh": 0.6617,
+        "my": 1.3319,
+        "en": 0.2173
+      },
+      "flags": {
+        "over_mobile_soft_limit_zh-my": 14562,
+        "over_mobile_soft_limit_my-zh": 14609,
+        "over_mobile_soft_limit_my-en": 14771,
+        "over_mobile_soft_limit_en-my": 14800,
+        "over_hard_limit_zh-my": 4559,
+        "over_hard_limit_my-zh": 4565,
+        "over_hard_limit_my-en": 4609,
+        "over_hard_limit_en-my": 4616,
+        "over_mobile_soft_limit_zh-en": 12,
+        "over_mobile_soft_limit_en-zh": 15
+      },
+      "records_within_hard_limit": 28746,
+      "records_within_mobile_soft_limit": 18431,
+      "special_token_leak_records": 0,
+      "roundtrip_mismatch_examples": []
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "decision": "APPROVED",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "parent_release": "MT_CORPUS_EXISTING_DATA_ADMISSION_V1",
+  "snapshot_sha256": "61019d387a23b17f81b43dd5217ac8d3ff41c7f57d83eb03b1c99905e7c17913",
+  "snapshot_file": "pools/admitted_snapshot.jsonl.gz (sha256 of the decompressed JSONL)",
+  "issuer": "controlled local admission (LAN workstation agent) under owner task authorization; Gemini did not issue this",
+  "scope": "per-dataset, per-language-structure, per-direction and per-model admission; NOT a release authorization",
+  "format_note": "mt-multilingual-corpus approval pairs [unit, src_expression, tgt_expression] are given as [sample_id, src_lang, tgt_lang]",
+  "pair_count": 136977,
+  "record_count": 32294,
+  "counts": {
+    "admitted_unique_records": 32294,
+    "trilingual": 20311,
+    "bilingual_zh_my": 11983,
+    "eligible_1p8b": 32294,
+    "eligible_7b": 20311,
+    "mobile_1p8b": 11983
+  },
+  "pools": {
+    "train_1p8b_mobile": {
+      "rows": 23966,
+      "unique_records": 11983,
+      "directions": {
+        "my-zh": 11983,
+        "zh-my": 11983
+      },
+      "by_dataset": {
+        "hard_v2": 3996,
+        "mobile_v1_0_2": 19970
+      },
+      "file": "pools/train_1p8b_mobile.jsonl.gz",
+      "fit_sha256": "380bd1fbb8bb6a696d2b55869c3ee45b528a2a626f01b8d448f540929d74725e"
+    },
+    "train_1p8b_trilingual": {
+      "rows": 113011,
+      "unique_records": 20311,
+      "directions": {
+        "en-my": 18004,
+        "en-zh": 20311,
+        "my-en": 18013,
+        "my-zh": 18170,
+        "zh-en": 20311,
+        "zh-my": 18202
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 13418,
+        "ecommerce_v1_3": 50262,
+        "general_v2_6_3": 5754,
+        "hard_v4": 1122,
+        "relationship_v1_1": 42455
+      },
+      "file": "pools/train_1p8b_trilingual.jsonl.gz",
+      "fit_sha256": "1b30795260fcbe11e19ba4fcd154130ac1bac4419de2afe116460b6c5542a097"
+    },
+    "train_7b_trilingual": {
+      "rows": 104485,
+      "unique_records": 20311,
+      "directions": {
+        "en-my": 15938,
+        "en-zh": 20311,
+        "my-en": 15945,
+        "my-zh": 15987,
+        "zh-en": 20311,
+        "zh-my": 15993
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 11979,
+        "ecommerce_v1_3": 50222,
+        "general_v2_6_3": 5754,
+        "hard_v4": 1122,
+        "relationship_v1_1": 35408
+      },
+      "file": "pools/train_7b_trilingual.jsonl.gz",
+      "fit_sha256": "740a2e80aff71c7ee2f4115156e0521be2b653fc19e603eff70b30095fefa30b"
+    },
+    "train_dialogue": {
+      "rows": 11979,
+      "unique_records": 2378,
+      "directions": {
+        "en-my": 1804,
+        "en-zh": 2378,
+        "my-en": 1804,
+        "my-zh": 1806,
+        "zh-en": 2378,
+        "zh-my": 1809
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 11979
+      },
+      "file": "pools/train_dialogue.jsonl.gz",
+      "fit_sha256": "b327c92d4fd0f90bb5fd7660a83cce8b00a6f1b4599d58cb4ab6580f6a66b45c"
+    },
+    "train_ecommerce": {
+      "rows": 50222,
+      "unique_records": 8377,
+      "directions": {
+        "en-my": 8365,
+        "en-zh": 8377,
+        "my-en": 8366,
+        "my-zh": 8368,
+        "zh-en": 8377,
+        "zh-my": 8369
+      },
+      "by_dataset": {
+        "ecommerce_v1_3": 50222
+      },
+      "file": "pools/train_ecommerce.jsonl.gz",
+      "fit_sha256": "90860e83d33a1387e5f60daaf01f9de6e6ea3974f3a3dab07b3857b1f039ede6"
+    },
+    "train_general": {
+      "rows": 5754,
+      "unique_records": 959,
+      "directions": {
+        "en-my": 959,
+        "en-zh": 959,
+        "my-en": 959,
+        "my-zh": 959,
+        "zh-en": 959,
+        "zh-my": 959
+      },
+      "by_dataset": {
+        "general_v2_6_3": 5754
+      },
+      "file": "pools/train_general.jsonl.gz",
+      "fit_sha256": "86dc59dfc74c0526532a2f1954f4344836f171db750b31e116d617aeed99b4d5"
+    },
+    "train_relationship": {
+      "rows": 35408,
+      "unique_records": 8410,
+      "directions": {
+        "en-my": 4623,
+        "en-zh": 8410,
+        "my-en": 4629,
+        "my-zh": 4667,
+        "zh-en": 8410,
+        "zh-my": 4669
+      },
+      "by_dataset": {
+        "relationship_v1_1": 35408
+      },
+      "file": "pools/train_relationship.jsonl.gz",
+      "fit_sha256": "8c99b6808d40cf1c32e8647a1b2f7a7236e4160d71fa63e45ac151b421c1bccc"
+    },
+    "train_retention": {
+      "rows": 12,
+      "unique_records": 4,
+      "directions": {
+        "en-my": 1,
+        "en-zh": 1,
+        "my-en": 1,
+        "my-zh": 4,
+        "zh-en": 1,
+        "zh-my": 4
+      },
+      "by_dataset": {
+        "hard_v4": 6,
+        "mobile_v1_0_2": 6
+      },
+      "file": "pools/train_retention.jsonl.gz",
+      "fit_sha256": "4b0026e5076d88d3d0887a9b36578fc98c308b2c496f99607c6001cd8e13da8a"
+    },
+    "train_targeted_repair": {
+      "rows": 5118,
+      "unique_records": 2185,
+      "directions": {
+        "en-my": 187,
+        "en-zh": 187,
+        "my-en": 187,
+        "my-zh": 2185,
+        "zh-en": 187,
+        "zh-my": 2185
+      },
+      "by_dataset": {
+        "hard_v2": 3996,
+        "hard_v4": 1122
+      },
+      "file": "pools/train_targeted_repair.jsonl.gz",
+      "fit_sha256": "8819bb48c0fcdbe6eff83c5c8bfba70a2f415579b3bfd6420fcae9015dc12f0c"
+    }
+  },
+  "review_basis": {
+    "deterministic_rules": "all records",
+    "independent_stratified_review": {
+      "n": 83,
+      "severe": 0,
+      "minor": 4,
+      "reviewer": "model-based, not native human"
+    },
+    "isolation": "fingerprint check against 243 sealed Drive Dev/Test files and the V100 dev/probe/panel files",
+    "dedup": "4-gram Jaccard >= 0.75 cliques",
+    "historical_exposure": "V100 fit pools bound to 59 COMPLETE receipts",
+    "tokenizer": "real Hy-MT3 1.8B/7B tokenizers, CPU only"
+  },
+  "limitations": [
+    "No native Burmese human review was performed; all semantic review is model-based.",
+    "22 records with blocking numeric-code flags and the unicode-anomaly records are pending verification.",
+    "hard_v2 (1,994) upstream files were not available on Drive for byte re-verification; texts were matched against the V100 hard-v2 audit instead.",
+    "English backfill for bilingual records was not performed (out of scope)."
+  ],
+  "external_accepted": true,
+  "release_ready": false,
+  "training_started": false,
+  "v100_queue_modified": false,
+  "pairs_note": "full per-direction whitelist (136977 pairs) is in approval.json on Drive"
+}

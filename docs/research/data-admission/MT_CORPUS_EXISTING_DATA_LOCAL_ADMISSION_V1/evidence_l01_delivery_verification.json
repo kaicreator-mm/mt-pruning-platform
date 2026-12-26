@@ -1,0 +1,1168 @@
+{
+  "label": "L01_INDEPENDENT_DELIVERY_VERIFICATION",
+  "parent_release": "MT_CORPUS_EXISTING_DATA_ADMISSION_V1",
+  "download_dir": "D:\\xDev\\_tmp\\mt-localadm-v1\\download",
+  "verdict": "FAIL",
+  "defects": [
+    "bytes.sha256sums_lines_match: {\"checked\": 22, \"mismatched\": [\"manifest.json\"]}",
+    "bytes.files_listed_but_absent: {\"files\": [\"README.md\", \"admission_matrix.jsonl\", \"candidate_registry.jsonl\", \"pools/dialogue.jsonl\", \"pools/ecommerce.jsonl\", \"pools/mobile_core.jsonl\", \"pools/relationship.jsonl\", \"quality_report.md\", \"revision_ledger.jsonl\"], \"note\": \"README/quality_report are Google Docs (.docx); admission_matri",
+    "bytes.manifest_json_hash_consistency: {\"actual\": \"491d0c18ba0fadfca86250c9984691acacd858a394cb0878d63a84ba7ef5ebbc\", \"sha256sums_sha256\": \"b1caec89ae464ce724cdea0fceba3530324b6854a577df6c19f5070ae86e7728\", \"final_manifest\": null, \"note\": \"SHA256SUMS.docx on Drive lists a third value 491d0c18…; the delivered manifest_final.json is the au",
+    "schema.registry_required_fields: {\"problems\": {\"direction\": 33416, \"empty_zh\": 33416, \"empty_my\": 33416}}",
+    "schema.expression_hashes_recomputed: {\"mismatches\": {\"zh_sha256_mismatch\": 52, \"my_sha256_mismatch\": 52, \"en_sha256_mismatch\": 24}}",
+    "count.language_distribution_all_vs_rows: {\"recomputed\": {\"('zh', 'my')\": 11972, \"('zh', 'en', 'my')\": 21392, \"()\": 52}}",
+    "dedup.ready_near_duplicates_jaccard_0_75: {\"threshold\": 0.75, \"per_language\": {\"zh\": 123, \"en\": 866, \"my\": 932}, \"cross_family\": {\"zh\": 107, \"en\": 113, \"my\": 189}, \"examples\": {\"zh\": [[\"ecommerce_v1_3.R39R2-ECV1-E07-MYZH-001614\", \"ecommerce_v1_3.R39R2-ECV1-E07-MYZH-008384\", 0.7736, true], [\"ecommerce_v1_3.R39R2-ECV1-E07-MYZH-008327\", \"ecomm",
+    "manifest.inventory_verdicts_sum: {\"problems\": [\"hard_v4\"], \"inventory_entries_without_verdict_counts\": [\"poi_entities\"]}"
+  ],
+  "warnings": [],
+  "totals": {
+    "registry": 33416,
+    "ready": 33364,
+    "repair": 40,
+    "quarantine": 12,
+    "families": 11121
+  },
+  "file_hashes": {
+    "admission_matrix.jsonl.gz": {
+      "sha256": "14c6a72eccf91aaaebedebf9cea0779b779ff451fc2990ea05174ebdddf17794",
+      "bytes": 322260
+    },
+    "candidate_registry.jsonl.gz": {
+      "sha256": "cd4df6760b891c8eba96928b2805a99dbf691ee52bbfc160d6f244b52f8379b5",
+      "bytes": 4736949
+    },
+    "cross_corpus_overlap_report.json": {
+      "sha256": "12cd2e4664a7b47cb4888d86897efdcaef232931b1fbcb23398f8f919db7f65c",
+      "bytes": 2247
+    },
+    "inventory.json": {
+      "sha256": "6d2432ab86eb1721fb725ddea6d69984d70c9ecbfbad0a3735ba1f4b88106fb0",
+      "bytes": 12125
+    },
+    "language_distribution.json": {
+      "sha256": "e4c6133482cf03a2aa62934bb923213bce456f07d2096a0f929fa54e38b53888",
+      "bytes": 519
+    },
+    "local_verification_tasks.json": {
+      "sha256": "fa0d443a4cf2d36c46b01a8513a75741d44595ee134d89b0d41b5447abd1190a",
+      "bytes": 3414
+    },
+    "manifest.json": {
+      "sha256": "491d0c18ba0fadfca86250c9984691acacd858a394cb0878d63a84ba7ef5ebbc",
+      "bytes": 8226
+    },
+    "manifest_final.json": {
+      "sha256": "b1caec89ae464ce724cdea0fceba3530324b6854a577df6c19f5070ae86e7728",
+      "bytes": 13800
+    },
+    "pools/dialogue.jsonl.gz": {
+      "sha256": "a21bdf3c523485d91e05ec88d43154800f497e8fb87c497e97732e4446a7d319",
+      "bytes": 1453845
+    },
+    "pools/ecommerce.jsonl.gz": {
+      "sha256": "b7bc77e3b4685548a931ad4a1c622cc13a9136ed9c74cb5ee0161b2c8dd9e406",
+      "bytes": 3032327
+    },
+    "pools/general_core.jsonl": {
+      "sha256": "719e26b2a179d9d0aab318165a07f259f1cd054db32724f4534eef194f7f4b2e",
+      "bytes": 1649307
+    },
+    "pools/hard_examples.jsonl": {
+      "sha256": "4d7ed5904a1647224a57527f7f120254c83fd07ac8a4eb68b5a5b65cb4c4fa9d",
+      "bytes": 2531904
+    },
+    "pools/mobile_core.jsonl.gz": {
+      "sha256": "a51e75cca2bae4572aeac27214b24e0eb22c773b0fbadb8df9a4b9e4ded789cb",
+      "bytes": 2056172
+    },
+    "pools/poi_entities.json": {
+      "sha256": "0438b730e714a78c6a4fa39e9e09f091ba595bd9055eb1e63b36c6873eae82d4",
+      "bytes": 1775
+    },
+    "pools/relationship.jsonl.gz": {
+      "sha256": "bc53fc1497e3dc9a6be77ba5029049ca07c8f4be1ae24f48a9f2894a6c7f086d",
+      "bytes": 3826239
+    },
+    "progress.json": {
+      "sha256": "2d1e05bacc4a85974158f7fa779ba2b89329d5020b4b61564477521414fcf5ef",
+      "bytes": 1030
+    },
+    "quality_report.md.docx": {
+      "sha256": "b28b8a03891d3f84db22e680cf4d6b517ea9e44f1bd4d506a8f9bd9048ae1ec9",
+      "bytes": 219880
+    },
+    "quarantine.jsonl": {
+      "sha256": "7c3819ce881f7f2fbf2a892ee6aad1ba0419c00b1dd03c3ee83752b39ebf40bc",
+      "bytes": 5638
+    },
+    "README.md.docx": {
+      "sha256": "89dac854c1ed5812aa718d093333fd151eafa8ab9f7f557486a166022270074a",
+      "bytes": 216958
+    },
+    "ready_for_local_admission.part01.jsonl.gz": {
+      "sha256": "3b219ca90a290d38d03b9dfd764c154cb13e3f70e5aa1c501519470c1c6f27c7",
+      "bytes": 2788437
+    },
+    "ready_for_local_admission.part02.jsonl.gz": {
+      "sha256": "aa99f2ed7af6b402458ed21c1abb39a5a87b8346ff05bdd3f19de8be19404261",
+      "bytes": 4055073
+    },
+    "ready_for_local_admission.part03.jsonl.gz": {
+      "sha256": "0c221a32671765acef31f3be71f7086954a1464f49709249cf79eb8b7d0891fc",
+      "bytes": 4318228
+    },
+    "repair_queue.jsonl": {
+      "sha256": "ea0fb2ee83aeb00285ea1f7c1c28efc3868daf41146870b6b6e3ac5c52404869",
+      "bytes": 24329
+    },
+    "scenario_distribution.json": {
+      "sha256": "218677fe3d79e9b717331db1c2252840aeaf81830748713460fa0cb15e27adf7",
+      "bytes": 3070
+    },
+    "semantic_family_registry.jsonl": {
+      "sha256": "a6468bceb4340c9cdc9701719addd500fbb036fc8168f2ca32a07fff6f6585e6",
+      "bytes": 1808744
+    },
+    "SHA256SUMS.docx": {
+      "sha256": "85a95b4fd123724a83aad93dd6eef0cfb1dc66f155a310ec5a23c8de0811eb5f",
+      "bytes": 8390
+    },
+    "SHA256SUMS.sha256": {
+      "sha256": "f5ed9662bc5d1d40781978dc54b7a294630936053d83080a13fbfd1c7074438b",
+      "bytes": 2822
+    }
+  },
+  "checks": [
+    {
+      "check": "bytes.sha256sums_lines_match",
+      "status": "FAIL",
+      "checked": 22,
+      "mismatched": [
+        "manifest.json"
+      ]
+    },
+    {
+      "check": "bytes.files_listed_but_absent",
+      "status": "FAIL",
+      "files": [
+        "README.md",
+        "admission_matrix.jsonl",
+        "candidate_registry.jsonl",
+        "pools/dialogue.jsonl",
+        "pools/ecommerce.jsonl",
+        "pools/mobile_core.jsonl",
+        "pools/relationship.jsonl",
+        "quality_report.md",
+        "revision_ledger.jsonl"
+      ],
+      "note": "README/quality_report are Google Docs (.docx); admission_matrix/candidate_registry only as .gz; ready_for_local_admission split into 3 shards; revision_ledger 0-byte not uploadable"
+    },
+    {
+      "check": "bytes.files_present_but_unlisted",
+      "status": "PASS",
+      "files": [
+        "README.md.docx",
+        "SHA256SUMS.docx",
+        "manifest_final.json",
+        "quality_report.md.docx"
+      ]
+    },
+    {
+      "check": "bytes.object_count",
+      "status": "PASS",
+      "objects": 27,
+      "drive_listing": 27
+    },
+    {
+      "check": "bytes.compressed_archives_gz_and_raw_identity",
+      "status": "PASS",
+      "archives": 6,
+      "delivered_as_shards": [
+        "ready_for_local_admission.jsonl.gz"
+      ],
+      "problems": []
+    },
+    {
+      "check": "bytes.ready_shards_identity",
+      "status": "PASS",
+      "shards": 3,
+      "problems": []
+    },
+    {
+      "check": "bytes.ready_shards_concat_equals_declared_whole",
+      "status": "PASS",
+      "concatenated_sha256": "30d9c9252f5df09f32935dba00c7f3c49f3912094332f73df9473473b7e3202e",
+      "declared_raw_sha256": "30d9c9252f5df09f32935dba00c7f3c49f3912094332f73df9473473b7e3202e",
+      "bytes": 68979391
+    },
+    {
+      "check": "bytes.ready_shards_are_lossless_split_of_pools",
+      "status": "PASS"
+    },
+    {
+      "check": "bytes.manifest_json_hash_consistency",
+      "status": "FAIL",
+      "actual": "491d0c18ba0fadfca86250c9984691acacd858a394cb0878d63a84ba7ef5ebbc",
+      "sha256sums_sha256": "b1caec89ae464ce724cdea0fceba3530324b6854a577df6c19f5070ae86e7728",
+      "final_manifest": null,
+      "note": "SHA256SUMS.docx on Drive lists a third value 491d0c18…; the delivered manifest_final.json is the authority used"
+    },
+    {
+      "check": "parse.all_json_and_jsonl_gzip",
+      "status": "PASS",
+      "files": 23,
+      "errors": {}
+    },
+    {
+      "check": "parse.poi_entities_json_valid",
+      "status": "PASS",
+      "keys": [
+        "admission_verdict",
+        "census_summary",
+        "external_accepted",
+        "policy",
+        "pool",
+        "source_archive",
+        "source_archive_sha256",
+        "training_admitted"
+      ],
+      "verdict": "ISOLATED_ENTITY_KNOWLEDGE_ASSET_NOT_FOR_PARALLEL_TRAINING"
+    },
+    {
+      "check": "count.registry_and_matrix",
+      "status": "PASS",
+      "registry": 33416,
+      "matrix": 33416,
+      "declared": 33416
+    },
+    {
+      "check": "count.ready_repair_quarantine",
+      "status": "PASS",
+      "ready": 33364,
+      "repair": 40,
+      "quarantine": 12,
+      "declared": {
+        "ready_for_local_admission": 33364,
+        "repair_required": 40,
+        "quarantined": 12
+      }
+    },
+    {
+      "check": "count.semantic_family_registry",
+      "status": "PASS",
+      "rows": 11121,
+      "unique": 11121
+    },
+    {
+      "check": "id.unique_across_ready_repair_quarantine",
+      "status": "PASS",
+      "rows": 33416,
+      "duplicates": []
+    },
+    {
+      "check": "id.registry_unique",
+      "status": "PASS",
+      "duplicates": []
+    },
+    {
+      "check": "id.matrix_unique",
+      "status": "PASS",
+      "duplicates": []
+    },
+    {
+      "check": "id.registry_matrix_same_set",
+      "status": "PASS",
+      "only_registry": 0,
+      "only_matrix": 0
+    },
+    {
+      "check": "id.verdict_sets_pairwise_disjoint",
+      "status": "PASS",
+      "ready_repair": 0,
+      "ready_quarantine": 0,
+      "repair_quarantine": 0
+    },
+    {
+      "check": "id.verdict_sets_cover_registry",
+      "status": "PASS",
+      "uncovered": 0
+    },
+    {
+      "check": "id.verdict_agrees_with_registry_and_matrix",
+      "status": "PASS",
+      "mismatched": []
+    },
+    {
+      "check": "id.governance_flags_all_false",
+      "status": "PASS"
+    },
+    {
+      "check": "schema.registry_required_fields",
+      "status": "FAIL",
+      "problems": {
+        "direction": 33416,
+        "empty_zh": 33416,
+        "empty_my": 33416
+      }
+    },
+    {
+      "check": "schema.rows_required_fields",
+      "status": "PASS",
+      "problems": {
+        "source_version": 52,
+        "source_path": 52,
+        "source_file_sha256": 52,
+        "bilingual_with_en_hash": 12,
+        "direction": 12,
+        "direction_out_of_range": 12
+      }
+    },
+    {
+      "check": "schema.expression_hashes_recomputed",
+      "status": "FAIL",
+      "mismatches": {
+        "zh_sha256_mismatch": 52,
+        "my_sha256_mismatch": 52,
+        "en_sha256_mismatch": 24
+      }
+    },
+    {
+      "check": "count.language_structure_ready",
+      "status": "PASS",
+      "trilingual": 21392,
+      "bilingual_zh_my": 11972,
+      "other": {}
+    },
+    {
+      "check": "count.language_distribution_all_vs_rows",
+      "status": "FAIL",
+      "recomputed": {
+        "('zh', 'my')": 11972,
+        "('zh', 'en', 'my')": 21392,
+        "()": 52
+      }
+    },
+    {
+      "check": "count.language_distribution_by_dataset",
+      "status": "PASS"
+    },
+    {
+      "check": "count.bilingual_rows_never_marked_trilingual",
+      "status": "PASS"
+    },
+    {
+      "check": "id.pool_dataset_mapping",
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "check": "pools.count_hash_and_id_set_equal_ready",
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "check": "pools.content_equals_ready_shards",
+      "status": "PASS"
+    },
+    {
+      "check": "pools.every_pool_row_is_ready",
+      "status": "PASS"
+    },
+    {
+      "check": "pools.bilingual_not_in_trilingual_model_targets",
+      "status": "PASS",
+      "note": "bilingual rows carry only bilingual model targets"
+    },
+    {
+      "check": "id.repair_queue_rows_in_registry",
+      "status": "PASS"
+    },
+    {
+      "check": "id.quarantine_rows_in_registry",
+      "status": "PASS"
+    },
+    {
+      "check": "count.repair_by_dataset",
+      "status": "PASS",
+      "by_dataset": {
+        "mobile_v1_0_2": 22,
+        "ecommerce_v1_3": 12,
+        "hard_v2": 6
+      },
+      "reasons": {
+        "upstream_priority_review_queue": 21,
+        "numeric_value_disjoint": 1,
+        "my_first_person_pronoun_mix": 12,
+        "upstream_hardv2_review_pending": 6
+      }
+    },
+    {
+      "check": "count.quarantine_by_dataset",
+      "status": "PASS",
+      "by_dataset": {
+        "hard_v4": 12
+      }
+    },
+    {
+      "check": "family.registry_rows_unique",
+      "status": "PASS"
+    },
+    {
+      "check": "family.every_record_family_registered",
+      "status": "PASS",
+      "unregistered": 0,
+      "orphan": 0
+    },
+    {
+      "check": "family.member_consistency_count_datasets_pools_statuses",
+      "status": "PASS",
+      "families": 11121,
+      "mismatched": []
+    },
+    {
+      "check": "family.no_family_spans_datasets",
+      "status": "PASS",
+      "spanning": 0,
+      "examples": []
+    },
+    {
+      "check": "family.families_with_mixed_verdicts",
+      "status": "PASS",
+      "count": 7,
+      "examples": [
+        "ecommerce_v1_3.RG-ECV1-E02-F07",
+        "hard_v2.MYZH-HARD-F008",
+        "hard_v2.MYZH-HARD-F146",
+        "hard_v2.MYZH-HARD-F166",
+        "hard_v2.MYZH-HARD-F169",
+        "hard_v2.MYZH-HARD-F186",
+        "hard_v2.MYZH-HARD-F200"
+      ],
+      "note": "not a defect: a quarantined/repair row beside READY rows in one family is handled in L03/L07 family-level exclusion"
+    },
+    {
+      "check": "family.size_distribution",
+      "status": "PASS",
+      "families": 11121,
+      "records": 33416,
+      "size_histogram": {
+        "1": 10146,
+        "2": 71,
+        "3": 17,
+        "4": 19,
+        "5": 419,
+        "6": 14,
+        "7": 19,
+        "8": 13,
+        "9": 18,
+        "10": 17,
+        "11": 11,
+        "12": 18,
+        "13": 6,
+        "14": 4,
+        "15": 5,
+        "16": 8,
+        "17": 4,
+        "18": 9,
+        "19": 7,
+        "20": 2,
+        "21": 3,
+        "22": 6,
+        "23": 2,
+        "24": 4,
+        "25": 2,
+        "26": 5,
+        "27": 5,
+        "28": 2,
+        "29": 2,
+        "31": 1,
+        "32": 1,
+        "33": 2,
+        "34": 1,
+        "37": 3,
+        "38": 7,
+        "39": 2,
+        "40": 6,
+        "41": 3,
+        "42": 1,
+        "43": 1,
+        "47": 2,
+        "49": 1,
+        "50": 18,
+        "51": 1,
+        "52": 3,
+        "53": 2,
+        "54": 5,
+        "55": 4,
+        "56": 3,
+        "57": 6,
+        "58": 4,
+        "59": 3,
+        "60": 24,
+        "61": 6,
+        "62": 6,
+        "63": 8,
+        "64": 2,
+        "65": 4,
+        "66": 1,
+        "67": 3,
+        "68": 5,
+        "69": 5,
+        "70": 7,
+        "71": 5,
+        "72": 3,
+        "73": 3,
+        "74": 3,
+        "75": 3,
+        "76": 4,
+        "77": 5,
+        "78": 2,
+        "79": 1,
+        "80": 10,
+        "81": 3,
+        "83": 3,
+        "84": 1,
+        "85": 1,
+        "86": 2,
+        "87": 1,
+        "88": 2,
+        "89": 1,
+        "90": 2,
+        "92": 2,
+        "93": 1,
+        "95": 1,
+        "96": 1,
+        "98": 1,
+        "99": 7,
+        "100": 31,
+        "102": 3,
+        "103": 1,
+        "104": 2,
+        "106": 2,
+        "108": 1,
+        "109": 1,
+        "110": 1,
+        "111": 1,
+        "115": 1
+      },
+      "largest": [
+        [
+          "ecommerce_v1_3.RG-ECV1-E03-F01",
+          115,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E03-F07",
+          111,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E02-F07",
+          110,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E02-F03",
+          109,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E03-F05",
+          108,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E03-F03",
+          106,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E05-F02",
+          106,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E02-F05",
+          104,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E04-F05",
+          104,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E06-F09",
+          103,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E01-S01-F06",
+          102,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E01-S01-F02",
+          102,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "ecommerce_v1_3.RG-ECV1-E03-F02",
+          102,
+          [
+            "ecommerce_v1_3"
+          ]
+        ],
+        [
+          "relationship_v1_1.REL-V1-G003",
+          100,
+          [
+            "relationship_v1_1"
+          ]
+        ],
+        [
+          "relationship_v1_1.REL-V1-G004",
+          100,
+          [
+            "relationship_v1_1"
+          ]
+        ]
+      ]
+    },
+    {
+      "check": "family.declared_total_11121",
+      "status": "PASS",
+      "families": 11121
+    },
+    {
+      "check": "trace.source_file_hash_bound_per_dataset",
+      "status": "PASS",
+      "per_dataset": {
+        "dialogue_v1_2": {
+          "files": 8,
+          "versions": [
+            "v1.2-TRILINGUAL"
+          ]
+        },
+        "ecommerce_v1_3": {
+          "files": 18,
+          "versions": [
+            "v1.3-TRILINGUAL"
+          ]
+        },
+        "general_v2_6_3": {
+          "files": 38,
+          "versions": [
+            "v2.6.3-TRILINGUAL"
+          ]
+        },
+        "hard_v2": {
+          "files": 20,
+          "versions": [
+            "HARD-V2"
+          ]
+        },
+        "hard_v4": {
+          "files": 1,
+          "versions": [
+            "HARD-V4-TRILINGUAL"
+          ]
+        },
+        "mobile_v1_0_2": {
+          "files": 1,
+          "versions": [
+            "V1.0.2"
+          ]
+        },
+        "relationship_v1_1": {
+          "files": 19,
+          "versions": [
+            "v1.1-TRILINGUAL"
+          ]
+        }
+      }
+    },
+    {
+      "check": "trace.original_language_not_guessed",
+      "status": "PASS",
+      "distribution": {
+        "mobile_v1_0_2|unknown|synthetic_generation_no_native_source_attestation": 10000,
+        "dialogue_v1_2|unknown|synthetic_generation_no_native_source_attestation": 2449,
+        "ecommerce_v1_3|unknown|synthetic_generation_no_native_source_attestation": 9052,
+        "relationship_v1_1|unknown|synthetic_generation_no_native_source_attestation": 8671,
+        "general_v2_6_3|unknown|synthetic_generation_no_native_source_attestation": 1044,
+        "hard_v2|unknown|synthetic_generation_no_native_source_attestation": 2000,
+        "hard_v4|unknown|synthetic_generation_no_native_source_attestation": 200
+      }
+    },
+    {
+      "check": "trace.provenance",
+      "status": "PASS",
+      "distribution": {
+        "synthetic": 33416
+      }
+    },
+    {
+      "check": "dedup.ready_exact_normalized_duplicates",
+      "status": "PASS",
+      "per_language": {
+        "zh": 0,
+        "my": 0,
+        "en": 0
+      },
+      "cross_dataset": {
+        "zh": 0,
+        "my": 0,
+        "en": 0
+      },
+      "examples": {
+        "zh": [],
+        "my": [],
+        "en": []
+      }
+    },
+    {
+      "check": "dedup.ready_identical_pair_in_both_directions",
+      "status": "PASS",
+      "count": 0,
+      "examples": []
+    },
+    {
+      "check": "schema.no_blank_after_normalization",
+      "status": "PASS",
+      "rows": []
+    },
+    {
+      "check": "dedup.ready_near_duplicates_jaccard_0_75",
+      "status": "FAIL",
+      "threshold": 0.75,
+      "per_language": {
+        "zh": 123,
+        "en": 866,
+        "my": 932
+      },
+      "cross_family": {
+        "zh": 107,
+        "en": 113,
+        "my": 189
+      },
+      "examples": {
+        "zh": [
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E07-MYZH-001614",
+            "ecommerce_v1_3.R39R2-ECV1-E07-MYZH-008384",
+            0.7736,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E07-MYZH-008327",
+            "ecommerce_v1_3.R39R2-ECV1-E07-MYZH-008366",
+            0.8113,
+            true
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000618",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000777",
+            0.9379,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000642",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000796",
+            0.8913,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000644",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000661",
+            0.9348,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000693",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000821",
+            0.9055,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000703",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000767",
+            0.8586,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000738",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000754",
+            0.8649,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000781",
+            "relationship_v1_1.R39R2-REL-V1-R01-MYZH-000866",
+            0.9409,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000649",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000751",
+            0.876,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000678",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000698",
+            0.8931,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000762",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000819",
+            0.9136,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000801",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000862",
+            0.8938,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000834",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000888",
+            0.75,
+            true
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000841",
+            "relationship_v1_1.R39R2-REL-V1-R01-ZHMY-000879",
+            0.9343,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R07-MYZH-000039",
+            "relationship_v1_1.R39R2-REL-V1-R07-MYZH-000131",
+            0.7647,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R07-MYZH-000114",
+            "relationship_v1_1.R39R2-REL-V1-R07-MYZH-000151",
+            0.8333,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000291",
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000531",
+            0.8889,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000300",
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000312",
+            0.8351,
+            false
+          ],
+          [
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000300",
+            "relationship_v1_1.R39R2-REL-V1-R02-MYZH-000499",
+            0.8351,
+            false
+          ]
+        ],
+        "en": [
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-000234",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-002879",
+            0.7518,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-000455",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003803",
+            0.7819,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-000471",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003929",
+            0.835,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-002888",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-002922",
+            0.7511,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003763",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003886",
+            0.7907,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003785",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003814",
+            0.8214,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003785",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003861",
+            0.7629,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003785",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003945",
+            0.7811,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003802",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003917",
+            0.7545,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003802",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003918",
+            0.8341,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003814",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003861",
+            0.7706,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003840",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003870",
+            0.7611,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003869",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003918",
+            0.8293,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003893",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003938",
+            0.9239,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003921",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003923",
+            0.7685,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003923",
+            "ecommerce_v1_3.R39R2-ECV1-E01-MYZH-003940",
+            0.7608,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000154",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-002536",
+            0.908,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000251",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000252",
+            0.7536,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000252",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003126",
+            0.8108,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000253",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003252",
+            0.7923,
+            true
+          ]
+        ],
+        "my": [
+          [
+            "hy_mt3_mob_v1.mob-semantics-000363",
+            "hy_mt3_mob_v1.mob-semantics-000364",
+            0.78,
+            true
+          ],
+          [
+            "dialogue_v1_2.R39R2-DLG-V1-00613",
+            "dialogue_v1_2.R39R2-DLG-V1-01027",
+            0.7575,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000154",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-002536",
+            0.9155,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000253",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003252",
+            0.7766,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000257",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003205",
+            0.8216,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000259",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000287",
+            0.7672,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000265",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000281",
+            0.7619,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000265",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003209",
+            0.7849,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000275",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003249",
+            0.8306,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000281",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003209",
+            0.8125,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000286",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003042",
+            0.8308,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000289",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003274",
+            0.7774,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000301",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003212",
+            0.8419,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000305",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003005",
+            0.7624,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000435",
+            0.8841,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003523",
+            0.8429,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003624",
+            0.8369,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003656",
+            0.8824,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003660",
+            0.8369,
+            true
+          ],
+          [
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-000398",
+            "ecommerce_v1_3.R39R2-ECV1-E01-ZHMY-003749",
+            0.8369,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "check": "manifest.counts_agree_across_documents",
+      "status": "PASS",
+      "final": {
+        "total_parallel_records_audited": 33416,
+        "ready_for_local_admission": 33364,
+        "repair_required": 40,
+        "quarantined": 12,
+        "general_quarantine_analyzed_a04": 16453,
+        "poi_priority_isolated": 950
+      }
+    },
+    {
+      "check": "manifest.inventory_verdicts_sum",
+      "status": "FAIL",
+      "problems": [
+        "hard_v4"
+      ],
+      "inventory_entries_without_verdict_counts": [
+        "poi_entities"
+      ]
+    },
+    {
+      "check": "manifest.governance_not_admitted",
+      "status": "PASS"
+    }
+  ]
+}

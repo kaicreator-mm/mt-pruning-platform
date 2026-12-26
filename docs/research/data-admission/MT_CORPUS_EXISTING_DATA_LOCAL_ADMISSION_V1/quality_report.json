@@ -1,0 +1,139 @@
+{
+  "label": "L05_QUALITY",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "deterministic_rules": {
+    "label": "L05_DETERMINISTIC_QUALITY_RULES",
+    "records": 33364,
+    "seed": 20261226,
+    "flag_counts": {
+      "blocking:model_code_missing_in_en": 19,
+      "blocking:model_code_missing_in_my": 8,
+      "lead:currency_cue_asymmetry": 976,
+      "lead:final_punctuation_asymmetry": 2,
+      "lead:high_latin_share_in_myanmar": 19,
+      "lead:length_ratio_outlier": 323,
+      "lead:multi_turn_untagged": 809,
+      "lead:negation_cue_asymmetry": 12544,
+      "lead:numeric_token_differs_zh_en": 174,
+      "lead:numeric_token_differs_zh_my": 446
+    },
+    "per_dataset": {
+      "mobile_v1_0_2": {
+        "records": 9978,
+        "records_with_blocking": 1
+      },
+      "dialogue_v1_2": {
+        "records": 2449,
+        "records_with_blocking": 11
+      },
+      "ecommerce_v1_3": {
+        "records": 9040,
+        "records_with_blocking": 8
+      },
+      "relationship_v1_1": {
+        "records": 8671
+      },
+      "general_v2_6_3": {
+        "records": 1044
+      },
+      "hard_v2": {
+        "records": 1994,
+        "records_with_blocking": 2
+      },
+      "hard_v4": {
+        "records": 188
+      }
+    },
+    "length_ratio_bands_per_dataset_0_5_99_5_pct": {
+      "mobile_v1_0_2": [
+        1.921,
+        5.0
+      ],
+      "relationship_v1_1": [
+        2.681,
+        4.793
+      ],
+      "ecommerce_v1_3": [
+        2.312,
+        4.623
+      ],
+      "general_v2_6_3": [
+        2.172,
+        4.829
+      ],
+      "dialogue_v1_2": [
+        2.413,
+        4.8
+      ],
+      "hard_v2": [
+        2.25,
+        5.846
+      ],
+      "hard_v4": [
+        2.455,
+        5.462
+      ]
+    },
+    "records_with_blocking": 22,
+    "records_with_leads_only": 14032,
+    "records_clean": 19310,
+    "sample_plan": {
+      "mobile_v1_0_2": 50,
+      "general_v2_6_3": 30,
+      "dialogue_v1_2": 40,
+      "ecommerce_v1_3": 40,
+      "relationship_v1_1": 45,
+      "hard_v2": 25,
+      "hard_v4": 15
+    },
+    "sample_size": 245,
+    "note": "Rules are leads and structural gates only; they do not judge meaning. Blocking flags need a reviewer decision. Leads never block by themselves."
+  },
+  "independent_stratified_review": {
+    "sample_plan": "fixed seed 20261226, stratified by dataset and lead-flag stratum",
+    "reviewed": 83,
+    "per_dataset": {
+      "dialogue_v1_2": 18,
+      "ecommerce_v1_3": 12,
+      "general_v2_6_3": 17,
+      "hard_v2": 7,
+      "hard_v4": 4,
+      "mobile_v1_0_2": 14,
+      "relationship_v1_1": 11
+    },
+    "severe_errors": 0,
+    "minor_issues": 4,
+    "minor_issue_records": [
+      "dialogue_v1_2.R39R2-DLG-V1-00910",
+      "general_v2_6_3.R39R2-V26-D01-ZHMY-003680",
+      "general_v2_6_3.R39R2-V26-D04-MYZH-015842",
+      "hy_mt3_mob_v1.mob-chat-001245"
+    ],
+    "reviewer": "local agent (model-based); NOT a native Burmese human review",
+    "strata_read": "clean stratum only (lead-stratum rows were drawn but not read)"
+  },
+  "repair_queue": {
+    "input": 40,
+    "resolved": 40,
+    "repaired": 27,
+    "reviewed_accept": 13,
+    "kept_quarantined": 12
+  },
+  "upstream_quarantine_preserved": {
+    "count": 12,
+    "by_dataset": {
+      "hard_v4": 12
+    }
+  },
+  "general_v2_6_3_quarantine_16453": "not restored (synthetic splice; Gemini A04 analysis accepted, not re-adjudicated here)",
+  "quality_status_counts": {
+    "PASS_RULES_AND_DATASET_SAMPLE": 33251,
+    "PENDING_VERIFICATION:blocking_rule:model_code_missing_in_en": 14,
+    "PENDING_VERIFICATION:blocking_rule:model_code_missing_in_my": 3,
+    "PENDING_VERIFICATION:blocking_rule:model_code_missing_in_my,model_code_missing_in_en": 5,
+    "PENDING_VERIFICATION:unicode_anomaly": 8,
+    "REPAIRED_VERIFIED": 27,
+    "REVIEWED_ACCEPT": 92,
+    "REVIEW_MINOR_ISSUE": 4
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "label": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "parent_release": "MT_CORPUS_EXISTING_DATA_ADMISSION_V1",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "created_at_utc": "2026-12-26T15:44:43Z",
+  "schema": "mt-corpus-local-admission-manifest-v1",
+  "tools_version": "scripts/mt_corpus_local_admission @ MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "inputs": {
+    "delivery_dir": "D:\\xDev\\_tmp\\mt-localadm-v1\\download",
+    "delivery_sha256sums": "download/SHA256SUMS.sha256 (22 of 22 present files match; manifest.json matches SHA256SUMS.docx value)",
+    "tokenizers": {
+      "1.8B": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a",
+      "7B": "4185389a69284fdd3ebf737c6120bbeee36cbed9763151fa5bac5986a39e05d4"
+    }
+  },
+  "counts": {
+    "admitted_unique_records": 32294,
+    "trilingual": 20311,
+    "bilingual_zh_my": 11983,
+    "eligible_1p8b": 32294,
+    "eligible_7b": 20311,
+    "mobile_1p8b": 11983,
+    "total_candidates": 33404,
+    "repair_queue_input": 40,
+    "quarantined_upstream": 12,
+    "repaired": 27,
+    "dev_test_overlap_records_excluded": 109,
+    "near_duplicates_excluded": 992,
+    "pending_verification": 34,
+    "admission_status": {
+      "ADMITTED": 32294,
+      "QUARANTINED": 109,
+      "PENDING_VERIFICATION": 34,
+      "DUPLICATE_EXCLUDED": 979
+    },
+    "historical_exposure_all": {
+      "NEW": 33398,
+      "UNKNOWN": 3,
+      "NEAR_SEEN": 3
+    },
+    "historical_exposure_admitted": {
+      "NEW": 32290,
+      "UNKNOWN": 3,
+      "NEAR_SEEN": 1
+    },
+    "historically_seen": 0,
+    "previously_unused": 33398,
+    "exposure_near_seen": 3,
+    "exposure_unknown": 3
+  },
+  "pools": {
+    "train_1p8b_mobile": {
+      "rows": 23966,
+      "unique_records": 11983,
+      "directions": {
+        "my-zh": 11983,
+        "zh-my": 11983
+      },
+      "by_dataset": {
+        "hard_v2": 3996,
+        "mobile_v1_0_2": 19970
+      },
+      "file": "pools/train_1p8b_mobile.jsonl.gz",
+      "fit_sha256": "380bd1fbb8bb6a696d2b55869c3ee45b528a2a626f01b8d448f540929d74725e"
+    },
+    "train_1p8b_trilingual": {
+      "rows": 113011,
+      "unique_records": 20311,
+      "directions": {
+        "en-my": 18004,
+        "en-zh": 20311,
+        "my-en": 18013,
+        "my-zh": 18170,
+        "zh-en": 20311,
+        "zh-my": 18202
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 13418,
+        "ecommerce_v1_3": 50262,
+        "general_v2_6_3": 5754,
+        "hard_v4": 1122,
+        "relationship_v1_1": 42455
+      },
+      "file": "pools/train_1p8b_trilingual.jsonl.gz",
+      "fit_sha256": "1b30795260fcbe11e19ba4fcd154130ac1bac4419de2afe116460b6c5542a097"
+    },
+    "train_7b_trilingual": {
+      "rows": 104485,
+      "unique_records": 20311,
+      "directions": {
+        "en-my": 15938,
+        "en-zh": 20311,
+        "my-en": 15945,
+        "my-zh": 15987,
+        "zh-en": 20311,
+        "zh-my": 15993
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 11979,
+        "ecommerce_v1_3": 50222,
+        "general_v2_6_3": 5754,
+        "hard_v4": 1122,
+        "relationship_v1_1": 35408
+      },
+      "file": "pools/train_7b_trilingual.jsonl.gz",
+      "fit_sha256": "740a2e80aff71c7ee2f4115156e0521be2b653fc19e603eff70b30095fefa30b"
+    },
+    "train_dialogue": {
+      "rows": 11979,
+      "unique_records": 2378,
+      "directions": {
+        "en-my": 1804,
+        "en-zh": 2378,
+        "my-en": 1804,
+        "my-zh": 1806,
+        "zh-en": 2378,
+        "zh-my": 1809
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 11979
+      },
+      "file": "pools/train_dialogue.jsonl.gz",
+      "fit_sha256": "b327c92d4fd0f90bb5fd7660a83cce8b00a6f1b4599d58cb4ab6580f6a66b45c"
+    },
+    "train_ecommerce": {
+      "rows": 50222,
+      "unique_records": 8377,
+      "directions": {
+        "en-my": 8365,
+        "en-zh": 8377,
+        "my-en": 8366,
+        "my-zh": 8368,
+        "zh-en": 8377,
+        "zh-my": 8369
+      },
+      "by_dataset": {
+        "ecommerce_v1_3": 50222
+      },
+      "file": "pools/train_ecommerce.jsonl.gz",
+      "fit_sha256": "90860e83d33a1387e5f60daaf01f9de6e6ea3974f3a3dab07b3857b1f039ede6"
+    },
+    "train_general": {
+      "rows": 5754,
+      "unique_records": 959,
+      "directions": {
+        "en-my": 959,
+        "en-zh": 959,
+        "my-en": 959,
+        "my-zh": 959,
+        "zh-en": 959,
+        "zh-my": 959
+      },
+      "by_dataset": {
+        "general_v2_6_3": 5754
+      },
+      "file": "pools/train_general.jsonl.gz",
+      "fit_sha256": "86dc59dfc74c0526532a2f1954f4344836f171db750b31e116d617aeed99b4d5"
+    },
+    "train_relationship": {
+      "rows": 35408,
+      "unique_records": 8410,
+      "directions": {
+        "en-my": 4623,
+        "en-zh": 8410,
+        "my-en": 4629,
+        "my-zh": 4667,
+        "zh-en": 8410,
+        "zh-my": 4669
+      },
+      "by_dataset": {
+        "relationship_v1_1": 35408
+      },
+      "file": "pools/train_relationship.jsonl.gz",
+      "fit_sha256": "8c99b6808d40cf1c32e8647a1b2f7a7236e4160d71fa63e45ac151b421c1bccc"
+    },
+    "train_retention": {
+      "rows": 12,
+      "unique_records": 4,
+      "directions": {
+        "en-my": 1,
+        "en-zh": 1,
+        "my-en": 1,
+        "my-zh": 4,
+        "zh-en": 1,
+        "zh-my": 4
+      },
+      "by_dataset": {
+        "hard_v4": 6,
+        "mobile_v1_0_2": 6
+      },
+      "file": "pools/train_retention.jsonl.gz",
+      "fit_sha256": "4b0026e5076d88d3d0887a9b36578fc98c308b2c496f99607c6001cd8e13da8a"
+    },
+    "train_targeted_repair": {
+      "rows": 5118,
+      "unique_records": 2185,
+      "directions": {
+        "en-my": 187,
+        "en-zh": 187,
+        "my-en": 187,
+        "my-zh": 2185,
+        "zh-en": 187,
+        "zh-my": 2185
+      },
+      "by_dataset": {
+        "hard_v2": 3996,
+        "hard_v4": 1122
+      },
+      "file": "pools/train_targeted_repair.jsonl.gz",
+      "fit_sha256": "8819bb48c0fcdbe6eff83c5c8bfba70a2f415579b3bfd6420fcae9015dc12f0c"
+    }
+  },
+  "governance": {
+    "training_admitted": true,
+    "external_accepted": true,
+    "release_ready": false,
+    "v100_queue_modified": false,
+    "gpu_training_started": false,
+    "native_human_review": false
+  }
+}

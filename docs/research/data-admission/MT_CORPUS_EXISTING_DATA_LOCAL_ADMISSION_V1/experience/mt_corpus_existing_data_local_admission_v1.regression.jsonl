@@ -1,0 +1,7 @@
+{"id": "REG-LOCAL-ADM-001", "category": "near_duplicate_prefix_splice", "input": "A: 正好想起一件事，你好呀… / B: 其实我刚想到，你好呀… (same family)", "expected": "one clique, one keeper; not counted as two samples"}
+{"id": "REG-LOCAL-ADM-002", "category": "dev_overlap_family", "input": "record in family F matches a dev shard by normalized exact hash", "expected": "all records of family F excluded from every training pool"}
+{"id": "REG-LOCAL-ADM-003", "category": "bilingual_not_trilingual", "input": "zh/my record without en", "expected": "exported for zh-my and my-zh only; never for en-* directions or 7B trilingual pools"}
+{"id": "REG-LOCAL-ADM-004", "category": "number_spelling_is_not_error", "input": "六点半 -> ၆ နာရီခွဲ; 120万缅币 -> ၁၂ သိန်း", "expected": "not a numeric mismatch; only alnum model codes must be preserved verbatim"}
+{"id": "REG-LOCAL-ADM-005", "category": "bracket_convention", "input": "【细节核对】 -> [အသေးစိတ်စစ်ဆေးချက်]", "expected": "not a placeholder mismatch"}
+{"id": "REG-LOCAL-ADM-006", "category": "unicode_myanmar", "input": "မင်္ဂလာ (U+1039), ကျ (U+103B), ဖြ (U+103C), asat before visarga", "expected": "valid Unicode Burmese; only asat directly followed by a vowel sign or medial is a Zawgyi suspect"}
+{"id": "REG-LOCAL-ADM-007", "category": "screening_is_not_evaluation", "input": "candidate near-dup in catalog screen-v1/review_queue.jsonl", "expected": "not a Dev/Test overlap; a screening batch is an admission artifact"}

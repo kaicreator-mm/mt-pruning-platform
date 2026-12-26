@@ -1,0 +1,30 @@
+{
+  "schema": "mt-corpus-direction-expansion-v1",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "rule": "A trilingual record expands into six directions sharing one semantic_family_id; weights are NOT set here (training recipes decide). Bilingual zh/my records expand into zh-my and my-zh only and are never exported as trilingual.",
+  "source_pool": "train_1p8b_trilingual / train_7b_trilingual / train_general|dialogue|ecommerce|relationship|targeted_repair (rows carry id=<record>#<direction>)",
+  "trilingual_records_admitted": 20311,
+  "available_directions_per_model": {
+    "1.8B": {
+      "en-my": 18004,
+      "en-zh": 20311,
+      "my-en": 18013,
+      "my-zh": 18170,
+      "zh-en": 20311,
+      "zh-my": 18202
+    },
+    "7B": {
+      "en-my": 15938,
+      "en-zh": 20311,
+      "my-en": 15945,
+      "my-zh": 15987,
+      "zh-en": 20311,
+      "zh-my": 15993
+    }
+  },
+  "equal_weighting_applied": false,
+  "extension_slots": {
+    "zh/en/vi": "add vi expressions to the same semantic unit; directions then derive automatically",
+    "zh/en/th": "same pattern"
+  }
+}

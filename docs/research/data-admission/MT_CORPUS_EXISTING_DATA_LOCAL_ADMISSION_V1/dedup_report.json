@@ -1,0 +1,68 @@
+{
+  "label": "L04_DEDUP",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "normalized_exact_duplicates": 0,
+  "cross_dataset_exact": 0,
+  "cross_dataset_near": 0,
+  "near_duplicate_pairs_jaccard_0_75": {
+    "zh": 123,
+    "en": 866,
+    "my": 932
+  },
+  "cross_family_near_pairs": 205,
+  "cliques": 592,
+  "duplicate_records_excluded": 992,
+  "excluded_by_dataset": {
+    "dialogue_v1_2": 1,
+    "ecommerce_v1_3": 667,
+    "general_v2_6_3": 50,
+    "hard_v4": 12,
+    "mobile_v1_0_2": 1,
+    "relationship_v1_1": 261
+  },
+  "keeper_rule": "shortest zh text in the clique (the un-spliced base sentence), ties by id",
+  "oversized_template_families_over_100_records": 13,
+  "largest_families": [
+    [
+      "ecommerce_v1_3.RG-ECV1-E03-F01",
+      115
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E03-F07",
+      111
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E02-F07",
+      110
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E02-F03",
+      109
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E03-F05",
+      108
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E03-F03",
+      106
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E05-F02",
+      106
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E02-F05",
+      104
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E04-F05",
+      104
+    ],
+    [
+      "ecommerce_v1_3.RG-ECV1-E06-F09",
+      103
+    ]
+  ],
+  "note": "producer claimed 0 near-duplicates; independent check found in-dataset prefix-splice variants (relationship, ecommerce, general). Minimal-contrast pairs are preserved (they differ in negation/number and sit below the 0.75 threshold)."
+}

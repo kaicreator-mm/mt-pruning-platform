@@ -1,0 +1,33 @@
+{
+  "schema": "mt-corpus-local-admission-v1",
+  "pool": "train_retention",
+  "admission_id": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "sha256": "4b0026e5076d88d3d0887a9b36578fc98c308b2c496f99607c6001cd8e13da8a",
+  "sha256_of": "decompressed fit.jsonl (pool file is its gzip)",
+  "fit_rows": 12,
+  "unique_records": 4,
+  "directions": {
+    "en-my": 1,
+    "en-zh": 1,
+    "my-en": 1,
+    "my-zh": 4,
+    "zh-en": 1,
+    "zh-my": 4
+  },
+  "by_dataset": {
+    "hard_v4": 6,
+    "mobile_v1_0_2": 6
+  },
+  "training_admitted": true,
+  "external_accepted": true,
+  "historical_checked": true,
+  "dev_disjoint": true,
+  "test_fingerprints_disjoint": true,
+  "family_disjoint": true,
+  "release_ready": false,
+  "external_review_basis": "Gemini MT_CORPUS_EXISTING_DATA_ADMISSION_V1 audit (model-based) + upstream review ledger; local verification is model-assisted, no native-speaker human review",
+  "tokenizer_limit": {
+    "hard": 1024,
+    "mobile_soft": 512
+  }
+}
