@@ -1,0 +1,69 @@
+{
+ "label": "SOURCE_PROVENANCE",
+ "dataset": "hard_v2",
+ "records": 2000,
+ "status": "BYTE_LEVEL_VERIFIED",
+ "finding": "Every one of the 2,000 hard_v2 records matches the real source chain on LAN200 by sha256: Burmese = v1 audit source row, Chinese = v1 audit target or, for the 105 patched rows, the v2 patch target. The 1,998 admitted records are all covered. V1 had only matched these texts against an audit copy and left them 'not byte-verified'; that blocker is closed.",
+ "source_chain": {
+  "host": "LAN200 ~/.cache/mt-pruning (read-only)",
+  "files_sha256": {
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-00.jsonl": "132e54604b07491f1a1cc6260d3bc67abc23fd487739d5cb5948117bf871677d",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-01.jsonl": "0029f9be2acbd722982f1c1890d18cfa1d4b6ab1f606c7fbadb13ebe739e3810",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-02.jsonl": "f54b334eb76f93949be3d7424d65cfabf5d3a3d97481a14677b208b846566b7c",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-03.jsonl": "a59c2ddde2f888ef424e3fa7522cde69b7632de313fda80e1e9e217c255c5bac",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-04.jsonl": "46603677bfeb2e9a169560900535ebdf84625944e3cddf71418acae2da064313",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-05.jsonl": "89f553b755d0ddae7baaca319add64a28c4506255b334e6c462bb546c52453e7",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-06.jsonl": "90d6b3cd972249ffd3c366b7556264711331f8ec368e9fd0efce3aa396aa3540",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-07.jsonl": "52b976fe3444e8932d3e8004ce99ad37b69ff1461d5decb71083feab06a32522",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-08.jsonl": "9e27b476c414107a29a1970f8cb28837ae9a65eb231a27ba732fc2f542905114",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-09.jsonl": "28eb6c590575f5a99697c321a3b1498911df7e8a1cf99c28a81af51f8968309b",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-10.jsonl": "f5d27c81609f93a89e9cbbb308ffdf532b97eff62917f6fa0d443e033b2c2295",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-11.jsonl": "02c9a0154ee12612ae8ea9fbb53b02a10ecf9a0eff486cb4efee86718a0c7caf",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-12.jsonl": "11b9abf468a71de9d8c8540ce260f08728d6238b29c2fc23dd59b86f97491f79",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-13.jsonl": "e0296324eb1a6110766b62fd13e7865c2a9535689d9fc06081bd9a2393595fc7",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-14.jsonl": "8e06a1473663ab116e9abcd8c01d1b93e408c8524dacd4a0beaeac236db22ac5",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-15.jsonl": "ff316153a8bcd647183609f943455c70cc48b8bbdfd56b5963869871077a08e2",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-16.jsonl": "f042b2d51ab8bce1c415b132608026c6f73adaa11c9035a499e8c24bab32896b",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-17.jsonl": "99d5243fa097d2d945f896ccfbd51ffd72cf61d68bdc3643e85fde65f10df295",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-18.jsonl": "4d2b55963c4f356be2d7a6235338b77a9f6f79195a4f3b84e4d98652de14e24a",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-19.jsonl": "0a211e73c3bbb93a257cdd024e81051affee916c6eebb9a66476be38e1b647d4",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-20.jsonl": "5abd0619647df8494180416210435727de4a2cd11b77e0c2b60a359be90a6020",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-21.jsonl": "dc66367b3ea4e129290a4a2c0cb4fa8ac8b63b54d50825281709028eef1f5a30",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-22.jsonl": "5c1a49bffe34af5eed76d33f948c31260ee2ef2a961bb25df1074beb948bb6c7",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v1-audit/v1-23.jsonl": "4d701b7207bed04850b89a46e8ac7c8adf9c5fd9131567b2975da0a0422d3305",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v2-audit/audit.json": "64bbd3989660d632c67db00a3840f3926beee8dc6d959d3a2b75a206a0a3b720",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v2-audit/audit.py": "cf111583e6b18a013754bc40a0387e5e7fa91b8278a88c030199c3b02a5b4e34",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v2-audit/patch.json": "a7699dd492af77ffdb20a9ee4e5b3a84feab5a81eba80c85be99d62e24206140",
+   "/home/cc/.cache/mt-pruning/r39-r2-myzh-hard-v2-audit/triage.jsonl": "d94fef738df3213ef517a330dc351d827b3ed08c1d77f067fe9d9e443e76e2e7"
+  },
+  "v1_audit_rows": {
+   "files": 24,
+   "pattern": "r39-r2-myzh-hard-v1-audit/v1-00..v1-11.jsonl",
+   "rows": 2000
+  },
+  "v2_patch": {
+   "file": "r39-r2-myzh-hard-v2-audit/patch.json",
+   "rows": 105,
+   "patch_sha256_in_audit_json": "a7699dd492af77ffdb20a9ee4e5b3a84feab5a81eba80c85be99d62e24206140"
+  },
+  "triage": "r39-r2-myzh-hard-v2-audit/triage.jsonl (2,000 rows, admitted=false at the time: semantic review was incomplete upstream)"
+ },
+ "registry_path_correction": "The delivery registry names HARDV2_001.jsonl (sha256 6959ec62…) as source file; no such file exists on Drive or on LAN200. The verifiable chain is v1-00..11.jsonl + patch.json.",
+ "per_record": {
+  "my_equals_v1_source": 2000,
+  "zh_equals_v2_target": 2000,
+  "patched_rows": 105,
+  "unpatched_rows": 1895,
+  "patch_status_of_patched": {
+   "SELF_REVIEWED": 99,
+   "REVIEW_PENDING": 6
+  },
+  "admitted": 1998,
+  "pending": 2,
+  "v1_pending_then_patched": 9,
+  "mismatches": 0
+ },
+ "repair_ledger_effect": "The 6 hard_v2 rows V1 listed as REPAIRED adopted the upstream patch target with no local text change; they are relabelled UPSTREAM_REVISION_ADOPTED_NO_LOCAL_CHANGE in the V1.1 ledger.",
+ "residual": "Upstream v2 status REVIEW_PENDING stays on 6 rows; they were read again in D03/D04 sampling without a severe finding, but remain model-assisted only.",
+ "method": "lan200/hardv2_source.py (hashes only; no text left the host) + d05_verify.py"
+}

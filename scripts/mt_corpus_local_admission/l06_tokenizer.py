@@ -40,11 +40,23 @@ MYANMAR_MARKS = {chr(c) for c in list(range(0x102B, 0x1033)) + list(range(0x103B
 
 
 def zawgyi_suspect(t: str) -> int:
-    """Unicode Burmese writes asat (U+103A) at the end of a syllable, typically before visarga (U+1038),
-    a space or the next consonant. Zawgyi reuses U+103A as medial ya, so an asat directly followed by a
-    vowel sign (U+102B-U+1032) or a medial consonant sign (U+103B-U+103E) indicates Zawgyi ordering.
-    U+1039/U+103B/U+103C/U+103E by themselves are normal Unicode (e.g. မင်္ဂလာ, ကိစ္စ)."""
-    return sum(1 for i, ch in enumerate(t[:-1]) if ch == "\u103a" and t[i + 1] in MYANMAR_MARKS)
+    """Zawgyi ordering suspects in Unicode Burmese text.
+
+    Unicode Burmese writes asat (U+103A) at the end of a killed syllable, before a consonant, a space or the
+    visarga. Zawgyi reuses that code point as the medial signs, so an asat directly followed by a vowel sign
+    (U+102B-U+1032) is a Zawgyi ordering. An asat followed by a medial sign is only a suspect when the medial does
+    not itself carry a vowel: asat + medial ya + vowel is the standard spelling of a killed consonant plus a
+    "kya" syllable (ယောက်ျား, မျက်နှာ-type sequences). U+1039/U+103B/U+103C/U+103E by themselves are normal
+    (မင်္ဂလာ, ကျ, ဖြ, ကိစ္စ)."""
+    n = 0
+    for i, ch in enumerate(t[:-1]):
+        if ch == "်":
+            nxt = t[i + 1]
+            if 0x102B <= ord(nxt) <= 0x1032:
+                n += 1
+            elif ord(nxt) in (0x103B, 0x103C, 0x103D, 0x103E) and not (i + 2 < len(t) and 0x102B <= ord(t[i + 2]) <= 0x1032):
+                n += 1
+    return n
 
 
 def unicode_audit(texts):

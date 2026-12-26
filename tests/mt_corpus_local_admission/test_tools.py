@@ -77,6 +77,18 @@ class TestMyanmarUnicode(unittest.TestCase):
     def test_asat_before_vowel_is_a_suspect(self):
         self.assertEqual(zawgyi_suspect("က်ေ"), 1)
 
+    def test_killed_consonant_plus_kya_syllable_is_standard(self):
+        # ယောက်ျား (husband/man): asat + medial ya + vowel. V1 flagged six admitted records as Zawgyi on this.
+        self.assertEqual(zawgyi_suspect("ယောက်ျားရေ၊ ကလေးရဲ့ မိဘဆရာအစည်းအဝေးက"), 0)
+        self.assertEqual(zawgyi_suspect("ကျွန်တော့ လက်ပ်တော့ Wi-Fi ချိတ်နေပေမဲ့"), 0)
+
+    def test_canonical_order_fault_is_not_nfc(self):
+        # ဆယ့် / ထောင့် carry asat before U+1037; NFC gives the standard ဆယ့် / ထောင့်.
+        import unicodedata
+        bad = "နှစ်ဆယ့်ငါးကျပ်သား"
+        self.assertNotEqual(unicodedata.normalize("NFC", bad), bad)
+        self.assertEqual(unicodedata.normalize("NFC", bad), "နှစ်ဆယ့်ငါးကျပ်သား")
+
 
 if __name__ == "__main__":
     unittest.main()

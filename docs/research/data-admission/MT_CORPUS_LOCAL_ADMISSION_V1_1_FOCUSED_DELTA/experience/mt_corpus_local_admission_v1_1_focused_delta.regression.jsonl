@@ -1,0 +1,7 @@
+{"id": "REG-LOCAL-ADM-008", "category": "counts_raw_vs_final", "input": "980 duplicate-flagged rows, one of them also a dev overlap, plus 12 text-less upstream rows", "expected": "raw hits 992 reported separately from final 979; never mixed"}
+{"id": "REG-LOCAL-ADM-009", "category": "pool_without_review_sha256", "input": "admission.json lacking review_sha256", "expected": "real plan.admitted refuses (KeyError); the pool is not loadable"}
+{"id": "REG-LOCAL-ADM-010", "category": "response_token_rule", "input": "zh-my dialogue with a Burmese response of 512+ tokens", "expected": "within the 1024 total limit but rejected by the real loader; removed from the 1.8B whitelist"}
+{"id": "REG-LOCAL-ADM-011", "category": "unicode_myanmar_kya_syllable", "input": "ယောက်ျား (asat + medial ya + vowel)", "expected": "valid Unicode Burmese; not a Zawgyi suspect"}
+{"id": "REG-LOCAL-ADM-012", "category": "unit_spacing", "input": "12×8×15cm (zh/my) vs 12×8×15 cm (en)", "expected": "not a code mismatch"}
+{"id": "REG-LOCAL-ADM-013", "category": "joke_idiom", "input": "နောက်ပြီး ပြောလိုက်တာပါ", "expected": "misspelling of နောက်ပြေး; repaired in every record carrying the span"}
+{"id": "REG-LOCAL-ADM-014", "category": "review_without_row_records", "input": "a reviewed count and an id list but no verdicts", "expected": "not inheritable; re-read the sample"}

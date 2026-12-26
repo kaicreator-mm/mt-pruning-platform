@@ -1,0 +1,129 @@
+{
+ "label": "ACTUAL_LOADER_VALIDATION",
+ "run_host": "LAN200 (CPU, tokenizers only, nice; no GPU, no model, no queue access)",
+ "trainer_code_sha256": {
+  "r42-queue-v1/plan.py": {
+   "live_sha256": "6a909507ed44e87bfe86d934475c3ef1e282b4be5340a4e849b0d5e45a41bafe",
+   "copy_sha256": "6a909507ed44e87bfe86d934475c3ef1e282b4be5340a4e849b0d5e45a41bafe"
+  },
+  "r42-queue-v1/train.py": {
+   "live_sha256": "775b0289f4ced43a0ebf3d0ad337ded8ecd9a205f1bc45a8c6d6cb68b75983f4",
+   "copy_sha256": "775b0289f4ced43a0ebf3d0ad337ded8ecd9a205f1bc45a8c6d6cb68b75983f4"
+  },
+  "r42-queue-v1/checkpoint.py": {
+   "live_sha256": "8dbc1f37e7978669bf328cfa39ae58f1e769db2f3bf9d8559c64eb7c4960159f",
+   "copy_sha256": "8dbc1f37e7978669bf328cfa39ae58f1e769db2f3bf9d8559c64eb7c4960159f"
+  },
+  "r39-r2-7b-qlora-formal-20261224/mt7b_common.py": {
+   "live_sha256": "2cddb9e4098403f34a683dd18910573aa56687f7652f1dc194b5f1bb81b7aa00",
+   "copy_sha256": "2cddb9e4098403f34a683dd18910573aa56687f7652f1dc194b5f1bb81b7aa00"
+  }
+ },
+ "tokenizer_sha256": {
+  "1.8B": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a",
+  "7B": "4185389a69284fdd3ebf737c6120bbeee36cbed9763151fa5bac5986a39e05d4"
+ },
+ "tokenizer_1p8b_matches_r40_prepared": true,
+ "trainer_directions_1p8b": [
+  "my-zh",
+  "zh-my"
+ ],
+ "trainer_row_rule_1p8b": "0 < len(response_ids) < 512 and len(prompt_ids)+len(response_ids) < 1024 and eos not in response_ids",
+ "trainer_row_rule_7b": "mt7b_common.encode chat-template prompt+response; len(prompt)+len(response) <= 1024",
+ "dev_reference": {
+  "r40_fit_rows": 24525,
+  "dev_panel_families": 1024,
+  "dev_normalized_strings": 2294
+ },
+ "behaviour": {
+  "prompt": "mtpruning.corpus.build_prompt (Chinese prompt iff source is zh; English otherwise)",
+  "chat_template": "each model's own chat_template.jinja via apply_chat_template (1.8B adds BOS + hy_User wrapper; 7B inline role markers)",
+  "loss_mask": "train.py: labels = [-100]*len(prompt) + response (+ eos); only response tokens supervised",
+  "truncation": "none: rows with prompt+response > 1024 are dropped, never truncated; plan.extra additionally requires 0 < response < 512"
+ },
+ "results": {
+  "1.8B": {
+   "plan.admitted contract": {
+    "train_1p8b_mobile": "PASS",
+    "train_1p8b_trilingual": "PASS",
+    "train_7b_trilingual": "PASS",
+    "train_dialogue": "PASS",
+    "train_ecommerce": "PASS",
+    "train_general": "PASS",
+    "train_relationship": "PASS",
+    "train_retention": "PASS",
+    "train_targeted_repair": "PASS",
+    "train_zhmy_1p8b": "PASS",
+    "train_zhmy_7b": "PASS"
+   },
+   "train_zhmy_1p8b rows": 0,
+   "genuine plan.extra end-to-end": {
+    "status": "PASS",
+    "new_rows": 58050,
+    "fit_tokens_rows": 82575,
+    "scratch_fit_tokens_sha256": "8b119ec56a1f943a4e18e3a19171851e607b4c998e301b0436b0329e7f35a2d1"
+   }
+  },
+  "7B": {
+   "contract": "the 7B formal trainer (prepare.py) has no admission.json contract; it validates the token path only",
+   "train_zhmy_7b rows": {
+    "rows": 32008,
+    "encoded": 32008,
+    "rejected": 0
+   }
+  },
+  "ACTUAL_LOADER_1P8B_PASS": true,
+  "ACTUAL_LOADER_7B_PASS": true,
+  "NEGATIVE_TESTS_PASS": true
+ },
+ "negative_tests": [
+  {
+   "test": "wrong_fit_hash",
+   "rejected": true,
+   "error": "ValueError: /tmp/mtadm11-loader-49fqyeh2/neg-wrong_fit_hash/fit.jsonl"
+  },
+  {
+   "test": "wrong_review_hash",
+   "rejected": true,
+   "error": "ValueError: /tmp/mtadm11-loader-49fqyeh2/neg-wrong_review_hash/review.md"
+  },
+  {
+   "test": "flag_false",
+   "rejected": true,
+   "error": "ValueError: dev_disjoint"
+  },
+  {
+   "test": "missing_review_sha256_v1_defect",
+   "rejected": true,
+   "error": "KeyError: 'review_sha256'"
+  },
+  {
+   "test": "unadmitted_row",
+   "rejected": true,
+   "error": "ValueError: dialogue_v1_2.R39R2-DLG-V1-00001#my-zh"
+  },
+  {
+   "test": "illegal_direction_en-my",
+   "rejected": true,
+   "error": "ValueError: dialogue_v1_2.R39R2-DLG-V1-00001#my-zh"
+  },
+  {
+   "test": "isolated_family_in_dev_panel",
+   "rejected": true,
+   "error": "ValueError: dialogue_v1_2.R39R2-DLG-V1-00001#my-zh"
+  },
+  {
+   "test": "dev_source_text",
+   "rejected": true,
+   "error": "ValueError: dialogue_v1_2.R39R2-DLG-V1-00001#my-zh"
+  }
+ ],
+ "pass_1_before_exclusions": {
+  "train_zhmy_1p8b_rows_rejected": {
+   "response_tokens_out_of_0_512": 2338
+  },
+  "genuine_plan_extra": "ValueError: dialogue_v1_2.R39R2-DLG-V1-00030#zh-my",
+  "note": "these rows were removed from the 1.8B whitelist before pass 2 (see counts.real_loader_rule)"
+ },
+ "v1_defect_confirmed": "a pool admission.json without review_sha256 is refused with KeyError (negative test missing_review_sha256_v1_defect); V1 pools also shipped fit.jsonl gzip-compressed, which the trainer does not read"
+}

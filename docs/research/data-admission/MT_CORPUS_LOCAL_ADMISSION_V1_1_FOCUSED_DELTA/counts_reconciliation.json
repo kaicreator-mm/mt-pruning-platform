@@ -1,0 +1,101 @@
+{
+  "source_of_truth": "admission_matrix.jsonl.gz (re-derived by build_v11.py)",
+  "counts": {
+    "total_records": 33416,
+    "records_with_text": 33404,
+    "upstream_quarantined_no_text": 12,
+    "admission_status": {
+      "ADMITTED": 32326,
+      "DUPLICATE_EXCLUDED": 979,
+      "PENDING_VERIFICATION": 2,
+      "QUARANTINED": 109
+    },
+    "admitted_unique_records": 32326,
+    "trilingual": 20335,
+    "bilingual_zh_my": 11991,
+    "eligible_1p8b": 32326,
+    "eligible_7b": 20335,
+    "mobile_1p8b": 11991,
+    "isolation": {
+      "dev_test_overlap_records": 97,
+      "dev_test_overlap_families": 12,
+      "upstream_quarantined_not_a_leak": 12,
+      "quarantined_total": 109
+    },
+    "dedup": {
+      "raw_duplicate_hits_with_text": 980,
+      "duplicate_hits_that_are_also_dev_test_overlap": 1,
+      "final_duplicate_excluded": 979,
+      "parent_reported_992": "980 text rows flagged duplicate + 12 upstream-quarantined rows (no text, never dedup-checked)"
+    },
+    "historical_exposure_all": {
+      "NEAR_SEEN": 3,
+      "NEW": 33398,
+      "NOT_EVALUATED_UPSTREAM_QUARANTINED": 12,
+      "UNKNOWN": 3
+    },
+    "historical_exposure_admitted": {
+      "NEAR_SEEN": 1,
+      "NEW": 32322,
+      "UNKNOWN": 3
+    },
+    "pending_verification": 2,
+    "quality_status": {
+      "PASS_RULES_AND_DATASET_SAMPLE": 33188,
+      "PENDING_VERIFICATION:unresolved_semantic_or_wording": 2,
+      "QUARANTINED_UPSTREAM": 12,
+      "REPAIRED_VERIFIED": 68,
+      "REVIEWED_ACCEPT": 102,
+      "REVIEW_MINOR_ISSUE_ADMITTED": 44
+    },
+    "delta_v1_to_v1_1": {
+      "NEWLY_ADMITTED": 32,
+      "REPAIRED": 35,
+      "UNCHANGED": 33349
+    },
+    "repaired_in_v1_1": 42,
+    "repaired_in_v1_text_changed": 12,
+    "review": {
+      "planned_sample": 245,
+      "sample_verdicts": {
+        "OK": 197,
+        "MINOR": 44,
+        "SEVERE": 4
+      },
+      "sample_by_stratum": {
+        "OK:clean": 145,
+        "OK:lead": 52,
+        "MINOR:clean": 23,
+        "MINOR:lead": 21,
+        "SEVERE:clean": 3,
+        "SEVERE:lead": 1
+      },
+      "v1_pending_adjudicated": {
+        "OK": 25,
+        "MINOR": 3,
+        "SEVERE": 6
+      },
+      "cluster_extension_rows_repaired": 34,
+      "reviewer": "local agent review (model-assisted; NOT a native Burmese human review)"
+    },
+    "real_loader_rule": {
+      "rows_removed_from_1p8b_whitelist": 2338,
+      "records_touched": 2338,
+      "rule": "R40/R41/R42 plan.extra: 0 < response_tokens < 512 and prompt+response < 1024 (zh-my / my-zh)"
+    },
+    "valid_bilingual_upgrade_records": 11991,
+    "bilingual_upgrade_records_with_text_repaired": 11
+  },
+  "v1_reported": {
+    "total_candidates": 33404,
+    "near_duplicates_excluded": 992,
+    "dev_test_overlap_records_excluded": 109,
+    "historical_exposure_all": {
+      "NEW": 33398,
+      "UNKNOWN": 3,
+      "NEAR_SEEN": 3
+    },
+    "reviewed": 83,
+    "minor_issues": 4
+  }
+}

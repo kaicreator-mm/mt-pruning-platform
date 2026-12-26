@@ -1,0 +1,341 @@
+{
+  "label": "MT_CORPUS_LOCAL_ADMISSION_V1_1_FOCUSED_DELTA",
+  "parent_release": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+  "admission_id": "MT_CORPUS_LOCAL_ADMISSION_V1_1_FOCUSED_DELTA",
+  "schema": "mt-corpus-local-admission-manifest-v1.1",
+  "parent_manifest_sha256": "f034709dc9924c108c28d29b2b4cf26851c6a425b4e1a84751fbeed80d6a7405",
+  "inputs": {
+    "v1_delivery": "MT_CORPUS_EXISTING_DATA_LOCAL_ADMISSION_V1",
+    "decisions": 112,
+    "retokenized_records": 42
+  },
+  "tokenizer_recheck": {
+    "records_retokenized": 42,
+    "tokenizer_json_sha256": {
+      "1.8B": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a",
+      "7B": "4185389a69284fdd3ebf737c6120bbeee36cbed9763151fa5bac5986a39e05d4"
+    },
+    "template_check": {
+      "1.8B": {
+        "sampled": 150,
+        "mismatch": 0
+      },
+      "7B": {
+        "sampled": 150,
+        "mismatch": 0
+      }
+    }
+  },
+  "counts": {
+    "total_records": 33416,
+    "records_with_text": 33404,
+    "upstream_quarantined_no_text": 12,
+    "admission_status": {
+      "ADMITTED": 32326,
+      "DUPLICATE_EXCLUDED": 979,
+      "PENDING_VERIFICATION": 2,
+      "QUARANTINED": 109
+    },
+    "admitted_unique_records": 32326,
+    "trilingual": 20335,
+    "bilingual_zh_my": 11991,
+    "eligible_1p8b": 32326,
+    "eligible_7b": 20335,
+    "mobile_1p8b": 11991,
+    "isolation": {
+      "dev_test_overlap_records": 97,
+      "dev_test_overlap_families": 12,
+      "upstream_quarantined_not_a_leak": 12,
+      "quarantined_total": 109
+    },
+    "dedup": {
+      "raw_duplicate_hits_with_text": 980,
+      "duplicate_hits_that_are_also_dev_test_overlap": 1,
+      "final_duplicate_excluded": 979,
+      "parent_reported_992": "980 text rows flagged duplicate + 12 upstream-quarantined rows (no text, never dedup-checked)"
+    },
+    "historical_exposure_all": {
+      "NEAR_SEEN": 3,
+      "NEW": 33398,
+      "NOT_EVALUATED_UPSTREAM_QUARANTINED": 12,
+      "UNKNOWN": 3
+    },
+    "historical_exposure_admitted": {
+      "NEAR_SEEN": 1,
+      "NEW": 32322,
+      "UNKNOWN": 3
+    },
+    "pending_verification": 2,
+    "quality_status": {
+      "PASS_RULES_AND_DATASET_SAMPLE": 33188,
+      "PENDING_VERIFICATION:unresolved_semantic_or_wording": 2,
+      "QUARANTINED_UPSTREAM": 12,
+      "REPAIRED_VERIFIED": 68,
+      "REVIEWED_ACCEPT": 102,
+      "REVIEW_MINOR_ISSUE_ADMITTED": 44
+    },
+    "delta_v1_to_v1_1": {
+      "NEWLY_ADMITTED": 32,
+      "REPAIRED": 35,
+      "UNCHANGED": 33349
+    },
+    "repaired_in_v1_1": 42,
+    "repaired_in_v1_text_changed": 12,
+    "review": {
+      "planned_sample": 245,
+      "sample_verdicts": {
+        "OK": 197,
+        "MINOR": 44,
+        "SEVERE": 4
+      },
+      "sample_by_stratum": {
+        "OK:clean": 145,
+        "OK:lead": 52,
+        "MINOR:clean": 23,
+        "MINOR:lead": 21,
+        "SEVERE:clean": 3,
+        "SEVERE:lead": 1
+      },
+      "v1_pending_adjudicated": {
+        "OK": 25,
+        "MINOR": 3,
+        "SEVERE": 6
+      },
+      "cluster_extension_rows_repaired": 34,
+      "reviewer": "local agent review (model-assisted; NOT a native Burmese human review)"
+    },
+    "real_loader_rule": {
+      "rows_removed_from_1p8b_whitelist": 2338,
+      "records_touched": 2338,
+      "rule": "R40/R41/R42 plan.extra: 0 < response_tokens < 512 and prompt+response < 1024 (zh-my / my-zh)"
+    },
+    "valid_bilingual_upgrade_records": 11991,
+    "bilingual_upgrade_records_with_text_repaired": 11
+  },
+  "pools": {
+    "train_1p8b_mobile": {
+      "rows": 23982,
+      "unique_records": 11991,
+      "directions": {
+        "my-zh": 11991,
+        "zh-my": 11991
+      },
+      "by_dataset": {
+        "hard_v2": 3998,
+        "mobile_v1_0_2": 19984
+      },
+      "file": "pools/train_1p8b_mobile/fit.jsonl",
+      "fit_sha256": "f835a33879f66594ac7fb2607e3dfacd5ae81782af81931a86f97e9eb0396ddc",
+      "review_sha256": "69f074b65ac35acd907e3bfff3f3973e01e821475f12241f671ef29b837992eb",
+      "trainer_directions_supported": true
+    },
+    "train_1p8b_trilingual": {
+      "rows": 110789,
+      "unique_records": 20335,
+      "directions": {
+        "en-my": 18021,
+        "en-zh": 20335,
+        "my-en": 18030,
+        "my-zh": 18187,
+        "zh-en": 20335,
+        "zh-my": 15881
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 13087,
+        "ecommerce_v1_3": 50288,
+        "general_v2_6_3": 5766,
+        "hard_v4": 1122,
+        "relationship_v1_1": 40526
+      },
+      "file": "pools/train_1p8b_trilingual/fit.jsonl",
+      "fit_sha256": "0c6a501e1f73d61a8338ebb45eda39578ef5a130af1723da267503a2ca4edf70",
+      "review_sha256": "f9b298bab9bc55c14017478a2fc2361c19a42db29c0e239031d274696d95cea0",
+      "trainer_directions_supported": false
+    },
+    "train_7b_trilingual": {
+      "rows": 104589,
+      "unique_records": 20335,
+      "directions": {
+        "en-my": 15952,
+        "en-zh": 20335,
+        "my-en": 15959,
+        "my-zh": 16001,
+        "zh-en": 20335,
+        "zh-my": 16007
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 12023,
+        "ecommerce_v1_3": 50270,
+        "general_v2_6_3": 5766,
+        "hard_v4": 1122,
+        "relationship_v1_1": 35408
+      },
+      "file": "pools/train_7b_trilingual/fit.jsonl",
+      "fit_sha256": "ff8f7225c2251b28c9edb85220bc7bd9ad620e9c0bc209bb0788f033a88931c5",
+      "review_sha256": "a96249a2a9c26cb6c6e772954b640e71d4815c19129182e0859815f463569fea",
+      "trainer_directions_supported": false
+    },
+    "train_dialogue": {
+      "rows": 12007,
+      "unique_records": 2392,
+      "directions": {
+        "en-my": 1808,
+        "en-zh": 2392,
+        "my-en": 1808,
+        "my-zh": 1810,
+        "zh-en": 2392,
+        "zh-my": 1797
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 12007
+      },
+      "file": "pools/train_dialogue/fit.jsonl",
+      "fit_sha256": "4bb8301d1cf1d4b1bc2d85c3a7dbeae1a9df22e2efc51c603c340786f488ae93",
+      "review_sha256": "873938bdb64fda63317b20e52338f9995990dd3a7737dbdc68048f7ffbcae820",
+      "trainer_directions_supported": false
+    },
+    "train_ecommerce": {
+      "rows": 50256,
+      "unique_records": 8385,
+      "directions": {
+        "en-my": 8373,
+        "en-zh": 8385,
+        "my-en": 8374,
+        "my-zh": 8376,
+        "zh-en": 8385,
+        "zh-my": 8363
+      },
+      "by_dataset": {
+        "ecommerce_v1_3": 50256
+      },
+      "file": "pools/train_ecommerce/fit.jsonl",
+      "fit_sha256": "d79ca79f8e6bcb283867b3b2a7aa59939fb2333c6ed976d72dd2ec08ccc57df0",
+      "review_sha256": "e362d26cc5241b02e221bd17efa47f1249ba3237649346c8c6dec4720f467a68",
+      "trainer_directions_supported": false
+    },
+    "train_general": {
+      "rows": 5766,
+      "unique_records": 961,
+      "directions": {
+        "en-my": 961,
+        "en-zh": 961,
+        "my-en": 961,
+        "my-zh": 961,
+        "zh-en": 961,
+        "zh-my": 961
+      },
+      "by_dataset": {
+        "general_v2_6_3": 5766
+      },
+      "file": "pools/train_general/fit.jsonl",
+      "fit_sha256": "7c3773303364849b7ff79d0282a5c98e90dcacb87b13a9dd5169d091674cc39a",
+      "review_sha256": "d7d8fefc30077761a386654e9fa199cd1b1a132c7b6af5b08f7120ce3167fd2d",
+      "trainer_directions_supported": false
+    },
+    "train_relationship": {
+      "rows": 35310,
+      "unique_records": 8410,
+      "directions": {
+        "en-my": 4623,
+        "en-zh": 8410,
+        "my-en": 4629,
+        "my-zh": 4667,
+        "zh-en": 8410,
+        "zh-my": 4571
+      },
+      "by_dataset": {
+        "relationship_v1_1": 35310
+      },
+      "file": "pools/train_relationship/fit.jsonl",
+      "fit_sha256": "313640fe6f6a91e20032e79de0b493a3d9d8c5bf73a30c223733ca96e08b0a3d",
+      "review_sha256": "87239fb31d060db6f010be08924555c20cd2951ae8e222a92c7e2cd8cd8d1fd5",
+      "trainer_directions_supported": false
+    },
+    "train_retention": {
+      "rows": 12,
+      "unique_records": 4,
+      "directions": {
+        "en-my": 1,
+        "en-zh": 1,
+        "my-en": 1,
+        "my-zh": 4,
+        "zh-en": 1,
+        "zh-my": 4
+      },
+      "by_dataset": {
+        "hard_v4": 6,
+        "mobile_v1_0_2": 6
+      },
+      "file": "pools/train_retention/fit.jsonl",
+      "fit_sha256": "4ed09b6e55dda8a110d7a23466200a6b37de7c2a639aa6bc421f012579bd8a08",
+      "review_sha256": "a86cd81c37622410493574f9fe046969720343c58b2754dde060a5b4ad287638",
+      "trainer_directions_supported": false
+    },
+    "train_targeted_repair": {
+      "rows": 5120,
+      "unique_records": 2186,
+      "directions": {
+        "en-my": 187,
+        "en-zh": 187,
+        "my-en": 187,
+        "my-zh": 2186,
+        "zh-en": 187,
+        "zh-my": 2186
+      },
+      "by_dataset": {
+        "hard_v2": 3998,
+        "hard_v4": 1122
+      },
+      "file": "pools/train_targeted_repair/fit.jsonl",
+      "fit_sha256": "1bc82f90eb905ed8eab782a9e1092369a8853206a0775b11f0f9bddc887da231",
+      "review_sha256": "c893a426bafd7a7c122506c9ef7fc88c4a0a347c30384e70712e1abb7be1e4a5",
+      "trainer_directions_supported": false
+    },
+    "train_zhmy_1p8b": {
+      "rows": 58050,
+      "unique_records": 30178,
+      "directions": {
+        "my-zh": 30178,
+        "zh-my": 27872
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 3978,
+        "ecommerce_v1_3": 16748,
+        "general_v2_6_3": 1922,
+        "hard_v2": 3998,
+        "hard_v4": 374,
+        "mobile_v1_0_2": 19984,
+        "relationship_v1_1": 11046
+      },
+      "file": "pools/train_zhmy_1p8b/fit.jsonl",
+      "fit_sha256": "11cae73333b65d97550dc0998282347d49ca7f57aa6b18de5c3816814e6c4cd7",
+      "review_sha256": "85d35bca864a655144293addbcfaeb48f6b283fe3818f87fd216d70878d74855",
+      "trainer_directions_supported": true
+    },
+    "train_zhmy_7b": {
+      "rows": 32008,
+      "unique_records": 16007,
+      "directions": {
+        "my-zh": 16001,
+        "zh-my": 16007
+      },
+      "by_dataset": {
+        "dialogue_v1_2": 3623,
+        "ecommerce_v1_3": 16753,
+        "general_v2_6_3": 1922,
+        "hard_v4": 374,
+        "relationship_v1_1": 9336
+      },
+      "file": "pools/train_zhmy_7b/fit.jsonl",
+      "fit_sha256": "cdc6715008b27dcc8e068b860e3c3df336e19f6e69834d164e0db491818271fd",
+      "review_sha256": "0b19e16b66793d06c4b57247114d8770c2967c0fb3d1d6f068c6d1e78c7a6e38",
+      "trainer_directions_supported": true
+    }
+  },
+  "governance": {
+    "training_started": false,
+    "v100_queue_modified": false,
+    "release_ready": false,
+    "external_accepted": true
+  }
+}
