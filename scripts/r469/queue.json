@@ -1,0 +1,90 @@
+{
+  "schema": "mt-r468-followup-v1",
+  "test": false,
+  "cancelled": [
+    "G09"
+  ],
+  "parent": "r468-v1",
+  "automatic": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q07",
+    "Q04",
+    "Q05"
+  ],
+  "steps": {
+    "Q01": 4800,
+    "Q02": 4000,
+    "Q03": 4000,
+    "Q07": 7546,
+    "Q04": 7546,
+    "Q05": 7546
+  },
+  "snapshot_interval": 800,
+  "sidecar": {
+    "C07": "Dev900 rare token audit after C05"
+  },
+  "conditional": [
+    [
+      "C06",
+      "C05",
+      "DeepSeek Flash blind semantics, 900 groups + adjudication",
+      "review_pending"
+    ],
+    [
+      "P05",
+      "C06",
+      "If both candidates miss and my-zh declines, source spans and layer 8/16/24/32 CE vs alignment gradients",
+      "conditional"
+    ],
+    [
+      "P06",
+      "P05",
+      "If spans valid, paired G08 CE / source alignment 200 steps each, otherwise inspect output coverage",
+      "conditional"
+    ],
+    [
+      "Q06a",
+      "pool",
+      "Collect and admit 100000 distinct Burmese fit contexts excluding Dev/Test, starting with the 30178 deduplicated strings",
+      "data_gap"
+    ],
+    [
+      "Q06",
+      "Q06a + Q03",
+      "Burmese CPT then same 32k bilingual SFT as Q03, evaluate vs Q03",
+      "blocked_data"
+    ],
+    [
+      "S01",
+      "Q01-Q07 review",
+      "If quality gap remains, train new rows only on frozen model",
+      "conditional"
+    ],
+    [
+      "S02",
+      "S01 + Q06a",
+      "Monolingual CPT",
+      "conditional"
+    ],
+    [
+      "S03",
+      "S02 + P05",
+      "Old/new token semantic transfer with validated alignment",
+      "conditional"
+    ],
+    [
+      "S04",
+      "S03",
+      "Attention r32 and MLP r64 SFT, matched best scale",
+      "conditional"
+    ],
+    [
+      "S05",
+      "S04",
+      "Mobile short sentence fit specialization, Dev only, no automatic release",
+      "conditional"
+    ]
+  ]
+}
