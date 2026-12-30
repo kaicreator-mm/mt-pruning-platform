@@ -51,7 +51,7 @@ G01 首次启动因空新增矩阵仍执行 embedding 查表而在第 1 步前�
 
 ## 2026-12-30 中期核验与取消决定
 
-按用户决定取消 G09，未启动训练。运行目录保留 cancelled-plan.sha256，移除 ready，manifest.tasks 与恢复清单同步移除。旧 worker 在 G08 末尾由独立服务收口。复现入口也已变更。G04 第 220 步出现非有限梯度，前 219 步有效，未生成可评测模型。没有跳过非有限检查，未把异常视为质量结论。G08 尚未评完，当前为部分结果。
+按用户决定取消 G09，未启动训练。运行目录保留 cancelled-plan.sha256，移除 ready，manifest.tasks 与恢复清单同步移除。旧 worker 在 G08 末尾由独立服务收口。复现入口也已变更。G04 第 220 步出现非有限梯度，前 219 步有效，未生成可评测模型。没有跳过非有限检查，未把异常视为质量结论。G08 已完成。G04 失败，整轮仍为 partial。
 
 |相对 G01 的 Dev100 配对差值|缅译中 chrF++ / COMET|中译缅 chrF++ / COMET|中译缅累计秒|
 |---|---|---|---:|
@@ -93,6 +93,12 @@ G01 相对 D00 双向 COMET 差值 -0.0059 / -0.0071，两个 95% 区间均跨�
 
 V100 目录 ~/.cache/mt-pruning/r465-v1。仓库 scripts/r465/prepare.sh 依赖同机 R39、R45、R46.4 缓存和既有 Python 环境。仅在空目标目录准备，拒绝覆盖已有运行。校验 SHA256SUMS 后执行同目录 recover.py（mt-r39-dense-r1 环境），服务模板 mt465-recover.service 用于用户级开机恢复。不可与现有任务重复部署。共享租约串行，100 步保存，首个断点前残留单独隔离。status.json、cpu-status.json、G*/pilot/out/receipt.json、G*/quick、screen.json、paired.json 和 error.json 为运行证据。完整通过须核对 5 个 done、5 份评分、4 份配对且无错误。检查点和语料仅在本机。
 
+### G08 最终结果与交接
+
+G08 完成 1600 步与 Dev100，未截断。缅译中 chrF++ 22.8225、COMET 0.86164；中译缅 43.3093、0.87031。对 G01 的 COMET 差值分别为 -0.01176（95% 区间 -0.02266 至 -0.00074）和 -0.01026（-0.02351 至 +0.00240）。对 D00 为 -0.01771 / -0.01736，两区间均低于零。中译缅 1584 个生成 token，累计 98.76 秒，G01 为 266.33 秒，观察到约 2.70 倍加速。实际输出不同，不能当作手机端基准。462/1600 步梯度范数超过 4。
+
+G08 的双向 COMET 点估计均优于 G03、G05，中译缅 chrF++ 仍落后于 G03。G04 缺失使同容量同初始化比较不完整，无法据此证明 AddedToken 普遍优于 BPE。保留 D00，新增 G08 匹配实验。G08 的 GPU 解码结束后，M01 已在 CPU 评分收尾期间自动启动。
+
 ## R46.6 语义保持迁移 · 2026-12-30
 
 **决策**：G09 取消。G04 的非有限梯度保留为失败证据，恢复时不自动重跑。G08 训练回执为 1600 步且完成 100 条解码后，R46.6 可占用 GPU。CPU 对 G08 的评分可并行收尾。G08 的前 200 步触发裁剪 189 次；与 G03、G05 类似，早期冲击并不限于增量 BPE。
@@ -119,6 +125,10 @@ V100 目录 ~/.cache/mt-pruning/r465-v1。仓库 scripts/r465/prepare.sh 依赖�
 **复现**：[prepare.py](../../scripts/r466/prepare.py) 依赖同机 R46.5 文件和 G01/G03/G05 回执。只在空目标目录使用 mt-r39-dense-r1 解释器准备，生成 mt466-recover.service、SHA256SUMS 及六组计划。V100 运行目录为 ~/.cache/mt-pruning/r466-v1；用户级自启和 100 步断点恢复。核查 status.json、cpu-status.json、screen.json、paired.json、各组 receipt.json 与 error.json。无独立 Test 或自动替换模型。
 
 **准备核验**：六组均完成调度 dry-run 和 Dev100 提示回解。CPU FP32 缩小为两句、两步的 M02/M06 分支冒烟，分别观测到 0 和 256 个 LoRA 张量改变，后者全部为注意力层。首次 CPU 验证因初始行与参数共享内存导致误判，测试副本改为 clone 后通过，GPU 路径会跨设备复制。GPU 质量结论待回执。
+
+### G08 追加对照
+
+[prepare_tail.py](../../scripts/r466/prepare_tail.py) 读取同机 ~/.cache/mt-pruning/prep466.py（即上面的 prepare.py，SHA256 9a22101cbd349056c7c4d5bf0b68fcbcfe71a2f2743075e3c1439bf94504ded2）。主队列六组全部进入结束状态后，独立目录 r466-tail-v1 串行执行 M07、M08，各 800 步。二者从 G01 继承 LoRA 并冻结，使用 G08 的 AddedToken 1024 初始向量。M07 为 CE，M08 加入缅译中 KL。两者与 M01/M02、M03/M04 采用同一 800 步方案。主队列失败项仍记录失败，不计入成功。累计 8 组、8000 步。两组均已通过 dry-run 和 100 条提示验证。mt466tail-recover.service 已启用，开机恢复尚未实机重启验证。
 
 ## 方法依据
 
