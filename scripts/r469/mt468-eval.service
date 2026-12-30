@@ -1,0 +1,13 @@
+[Unit]
+Description=MT R46.8 Dev900 paired evaluation
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+[Service]
+WorkingDirectory=%h/.cache/mt-pruning/r468-v1
+ExecStart=%h/venvs/mt-r39-dense-r1/bin/python -Bu run468.py run
+ExecCondition=/bin/sh -c '! grep -q awaiting_blind_review status.json'
+Restart=on-failure
+RestartSec=60
+UMask=0077
+[Install]
+WantedBy=default.target
