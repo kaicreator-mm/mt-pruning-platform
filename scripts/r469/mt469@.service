@@ -1,0 +1,13 @@
+[Unit]
+Description=MT R46.9 %i after R46.8
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+[Service]
+WorkingDirectory=%h/.cache/mt-pruning/r469-v1
+ExecStartPre=/usr/bin/sha256sum --quiet -c SHA256SUMS
+ExecStart=%h/venvs/mt-r39-dense-r1/bin/python -Bu worker.py %i
+Restart=on-failure
+RestartSec=60
+UMask=0077
+[Install]
+WantedBy=default.target
