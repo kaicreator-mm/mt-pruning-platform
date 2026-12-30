@@ -310,6 +310,18 @@ DELTA
 printf '\n' >> recover.py
 printf '\n' >> build465
 sha256sum -c SHA256SUMS --quiet
+# Owner cancelled G09. Remove it from both construction and dispatch.
+sed -i "s/,'G09':\[2048,'mean'\]//" common.py
+sed -i 's/120818+2048/120818+1024/;s/(512,1024,2048)/(512,1024)/' build465
+sed -i "/^for name in list(read(ROOT/a\\ if name=='G09':continue" worker.py
+python3 - <<'PY'
+import json,pathlib
+p=pathlib.Path('manifest.json')
+z=json.loads(p.read_text())
+z['cancelled']={'G09':z['tasks'].pop('G09')}
+p.write_text(json.dumps(z,indent=2)+'\n')
+PY
+sha256sum *.py *.sh manifest.json build465 construct > SHA256SUMS
 cat > mt465-recover.service <<'UNIT'
 [Unit]
 Description=Resume Hy-MT3 R46.5 matched tokenizer trials
